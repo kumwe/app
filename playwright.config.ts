@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 import { parseBrowserMatrix } from './tests/Browser/manifest.mjs';
 
@@ -32,6 +32,7 @@ const breadthSpec = /nightly-browser-breadth\.spec\.ts/;
  */
 const matrixUrl = new URL('./tests/Browser/projects.json', import.meta.url);
 const matrix = parseBrowserMatrix(readFileSync(matrixUrl, 'utf8'), 'tests/Browser/projects.json');
+const studioTargets = new URL('./storage/tmp/browser-studio-targets.json', import.meta.url);
 
 /** Emulation and comparison options per project; the manifest decides which projects exist. */
 const projectOptions: Record<string, Record<string, unknown>> = {
@@ -128,6 +129,10 @@ export default defineConfig({
         command: process.env.KUMWE_BROWSER_APP_ROOT
           ? 'php bin/kumwe extension:runtime:watch --once && php -S 127.0.0.1:8080 -t public'
           : 'sh tools/development-server.sh',
+        // The signed test extension is installed only by prepare-browser-contribution.php in the checkout.
+        env: !process.env.KUMWE_BROWSER_APP_ROOT && existsSync(studioTargets)
+          ? { KUMWE_STUDIO_CONTENT_TARGETS: readFileSync(studioTargets, 'utf8') }
+          : undefined,
         cwd: process.env.KUMWE_BROWSER_APP_ROOT,
         url: `${process.env.KUMWE_BROWSER_BASE_URL ?? 'http://127.0.0.1:8080'}/health/ready`,
         reuseExistingServer: false,

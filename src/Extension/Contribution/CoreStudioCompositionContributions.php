@@ -12,7 +12,7 @@ use Kumwe\Producer\Canonical\CanonicalJson;
 use stdClass;
 
 /**
- * Core's six canonical Studio contribution kinds and their host renderer bindings.
+ * Core's canonical Studio contributions and their host renderer bindings.
  *
  * @since  2.0.0
  */
@@ -187,7 +187,8 @@ final class CoreStudioCompositionContributions
     }
 
     /**
-     * Build the five remaining canonical contribution kinds.
+     * Build the non-block core contributions. The App's stored lock upgrades run as database
+     * migrations. They have no registered Studio transformation and cannot be offered as one.
      *
      * @param   stdClass  $section  Exact Studio layout definition required by the empty section pattern.
      *
@@ -243,13 +244,6 @@ final class CoreStudioCompositionContributions
                 'id' => 'core/content-design', 'version' => '1.0.0', 'owner' => $owner,
                 'label' => self::message('design', 'Content design'),
                 'designControls' => self::layoutDesignControls(), 'recipes' => self::layoutRecipes(),
-            ]],
-            [CanonicalCompositionKind::Migration, (object) [
-                'contractVersion' => '0.1-draft', 'kind' => 'migration',
-                'id' => 'core/blueprint-v1', 'version' => '1.0.0', 'owner' => $owner,
-                'label' => self::message('migration', 'Blueprint version 1'),
-                'artifactKinds' => ['blueprint'], 'sourceVersions' => '^1.0.0',
-                'targetVersion' => '1.0.0', 'lossClassification' => 'lossless',
             ]],
         ];
     }

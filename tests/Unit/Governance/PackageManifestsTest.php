@@ -305,7 +305,8 @@ final class PackageManifestsTest extends TestCase
         $sdk = self::read(GovernanceFixture::repositoryRoot(), 'extension-sdk');
         self::assertSame('v2-manifested', $sdk->manifestStatus());
         self::assertSame('manifest:resources/public-api/v1.json', $sdk->publicSymbolsSource());
-        self::assertCount(96, $sdk->publicSymbols());
+        self::assertCount(97, $sdk->publicSymbols());
+        self::assertContains('Kumwe\\Extension\\Spi\\Contribution\\StudioAuthoringTarget', $sdk->publicSymbols());
         self::assertNotContains('Kumwe\\Extension\\Manifest\\ExtensionManifestGrammar', $sdk->publicSymbols());
         self::assertContains('Kumwe\\Extension\\Manifest\\ExtensionManifest', $sdk->publicSymbols());
         self::assertNotContains('Kumwe\\Extension\\Spi\\Contribution\\ContributionOwner', $sdk->publicSymbols());

@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
 import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import {
@@ -923,4 +924,55 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await expectNoDocumentOverflow(page, { root: '#administrator-content', detectControlOverlaps: false });
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'blank');
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
+});
+
+/** A signed extension owns one explicit type from its first launch through the accepted item's edit page. */
+test('a signed Studio target only offers its mapped type and saves its item under the same owner', async ({ page }) => {
+  test.slow();
+  await signInToAdministrator(page);
+  const chooser = page.locator('kumwe-studio-hosted-start');
+  const product = chooser.getByRole('radio', { name: /Studio product/u });
+  await openEditor(page, '/administrator/content/new');
+  await expect(chooser.locator('input[value="blank"]')).toBeEnabled();
+  await expect(product).toHaveCount(0);
+
+  const expectProductLaunch = async (intent: 'create' | 'edit'): Promise<void> => {
+    const launch = await page.locator('#kumwe-studio-content-configuration').evaluate((script) =>
+      (JSON.parse(script.textContent ?? '') as StudioHostedDeploymentConfiguration).launch);
+    expect(launch).toMatchObject({
+      intent,
+      targetId: 'kumwe.contract-manifest-seven/product-content',
+      resourceContext: {
+        surface: 'kumwe.contract-manifest-seven/product-editor',
+        resource: { type: 'kumwe.contract-manifest-seven/product' },
+      },
+      start: { kind: intent === 'create' ? 'from-type' : 'existing' },
+    });
+  };
+
+  await openEditor(page, '/administrator/content/new?content_type=studio-product');
+  await expectProductLaunch('create');
+  await expect(chooser.getByRole('radio')).toHaveCount(1);
+  await expect(product).toBeChecked();
+  await chooser.locator('button.primary').click();
+  const shell = shellOf(page);
+  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'from-type');
+  await mode(shell, 'content');
+  for (const outcome of ['save-as-new-type', 'save-new-type-version']) {
+    await expect(shell.getByRole('button', { name: studio(outcome), exact: true })).toHaveCount(0);
+  }
+  const slug = `studio-product-${Date.now().toString(36)}`;
+  await shell.getByRole('textbox', { name: 'Title', exact: true }).fill('Studio product item');
+  const slugField = shell.getByRole('textbox', { name: 'Slug', exact: true });
+  await slugField.fill(slug);
+  await slugField.press('Tab');
+  await save(page, 'save-item');
+  await shell.locator('.contextual-return-button').click();
+  await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await expectProductLaunch('edit');
+  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'existing');
+  await mode(shell, 'content');
+  await expect(slugField).toHaveValue(slug);
+  await expect(shell.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('Studio product item');
 });

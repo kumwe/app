@@ -94,6 +94,8 @@ final class StudioCompositionContributionCatalogTest extends TestCase
             ],
             array_map(static fn (\stdClass $lock): string => $lock->type, $first->blockLocks),
         );
+        // A target of 1.0.0 matches its own ^1.0.0 source range and Studio refuses to register it.
+        self::assertArrayNotHasKey('migration core/blueprint-v1', $first->owners);
         self::assertSame('core', $first->owners['block-definition studio.core/section']);
         self::assertSame('core.renderer/layout', $first->blockRenderers['studio.core/section']);
     }

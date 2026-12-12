@@ -21,6 +21,9 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
   optimistic concurrency, preview and publication boundaries. New mappings are opt-in.
 - Refuse cross-target starts and invalidate existing sessions on owner withdrawal or generation changes.
 
+- Remove the self-applicable `core/blueprint-v1` declaration. The two explicit PHP upgrades for stored
+  field and layout locks remain in place.
+
 ### Contextual Studio authoring after App beta.7
 
 - Adopt the eight Studio beta.11 packages with Producer 0.7.0 and Extension SDK 0.3.7. Generate
