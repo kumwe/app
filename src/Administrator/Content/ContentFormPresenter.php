@@ -117,6 +117,14 @@ final readonly class ContentFormPresenter
                 }
             }
             $input = $this->inputType($key, $type, $fieldSchema, $options !== []);
+            // A single-line HTML input strips line breaks even when the editor only changes the title.
+            // Use the stored value so withdrawal of an extension cannot flatten an existing summary.
+            if (
+                $input === 'text' && $type === 'string' && !isset($fieldSchema['format'])
+                && is_string($value) && strpbrk($value, "\r\n") !== false
+            ) {
+                $input = 'textarea';
+            }
             $fields[] = [
                 'kind' => 'field',
                 'key' => $key,
@@ -126,7 +134,7 @@ final readonly class ContentFormPresenter
                 'description' => $this->description($fieldSchema),
                 'input' => $input,
                 'required' => in_array($key, $required, true),
-                'value' => $this->displayValue($type, $value),
+                'value' => $this->displayValue($type, $value, $input),
                 'checked' => $type === 'boolean' && $value === true,
                 'options' => $options,
                 'min' => $fieldSchema['minimum'] ?? null,
@@ -234,12 +242,13 @@ final readonly class ContentFormPresenter
      *
      * @param   string  $type   JSON Schema type of the property, which selects the formatting rule.
      * @param   mixed   $value  Stored value, or null when the entry holds nothing for this property.
+     * @param   string  $input  Only a datetime-local control needs a date truncated to minutes.
      *
      * @return  string  Lists join on line breaks, date-times truncate to minutes, booleans render empty.
      *
      * @since   2.0.0
      */
-    private function displayValue(string $type, mixed $value): string
+    private function displayValue(string $type, mixed $value, string $input): string
     {
         if ($type === 'array' && is_array($value) && array_is_list($value)) {
             return implode("\n", array_map(
@@ -251,7 +260,10 @@ final readonly class ContentFormPresenter
             return '';
         }
         if (is_string($value) || is_int($value) || is_float($value)) {
-            if ($type === 'string' && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/D', (string) $value) === 1) {
+            if (
+                $input === 'datetime-local'
+                && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/D', (string) $value) === 1
+            ) {
                 return substr((string) $value, 0, 16);
             }
             return (string) $value;
