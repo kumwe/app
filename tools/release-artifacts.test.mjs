@@ -5,18 +5,33 @@ import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync,
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { test } from "node:test";
-import { authority, digest, lanes, qualify, receipt, verify } from "./release-artifacts.mjs";
+import { assertReleaseChannel, authority, digest, lanes, qualify, receipt, verify } from "./release-artifacts.mjs";
 
 const commit = "a".repeat(40);
 const { base, channel } = JSON.parse(readFileSync(".github/release-channel.json"));
 const version = JSON.parse(readFileSync("package.json")).version;
-const nextVersion = `${base}-${channel}.2`;
+const nextVersion = channel ? `${base}-${channel}.2` : base;
 const merged = { number: 152, state: "closed", draft: false, merged_at: "2026-01-01T00:00:00Z",
   base: { ref: "master", repo: { full_name: "kumwe/app" } }, merge_commit_sha: commit };
 const passed = { id: 1, run_attempt: 1, head_sha: commit, head_branch: "master", event: "push",
   status: "completed", conclusion: "success", path: ".github/workflows/ci.yml" };
 
-test("the installer, Docker and npm agree with the selected prerelease channel", () => {
+test("stable aliases require an explicit exit from the prerelease channel", () => {
+  for (const channel of ["beta", "rc"]) {
+    const selection = { base, channel };
+    assertReleaseChannel(`${base}-${channel}.12`, selection);
+    for (const tag of [base, "2.99.99", `2.99.99-${channel}.1`, `${base}-${channel}.0`, `${base}-${channel}.1.2`]) {
+      assert.throws(() => assertReleaseChannel(tag, selection));
+    }
+  }
+  for (const channel of ["", null]) {
+    assertReleaseChannel(base, { base, channel });
+    assert.throws(() => assertReleaseChannel("2.99.99", { base, channel }));
+    assert.throws(() => assertReleaseChannel(`${base}-rc.1`, { base, channel }));
+  }
+});
+
+test("the installer, Docker and npm agree with the selected channel", () => {
   execFileSync(process.execPath, ["tools/release-artifacts.mjs", "identity", version]);
   execFileSync(process.execPath, ["tools/release-artifacts.mjs", "identity", nextVersion]);
   const other = channel === "rc" ? "beta" : "rc";
@@ -135,6 +150,8 @@ test("changed image manifest and incomplete, failed or previous-attempt receipts
 
 test("prerelease promotion preserves digests, refuses occupied aliases and leaves stable aliases alone", () => fixture(
   (root, manifest) => {
+    const version = `${base}-rc.1`;
+    manifest.release = version;
     const script = resolve("tools/promote-release-images.sh");
     const bin = join(root, "bin");
     mkdirSync(bin);

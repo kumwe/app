@@ -31,7 +31,7 @@ permissions:
   attestations: read
 
 env:
-  KUMWE_RELEASE_VERSION: ${{ inputs.release-version || '2.0.0-beta.1' }}
+  KUMWE_RELEASE_VERSION: ${{ inputs.release-version || '2.0.0-rc.1' }}
   KUMWE_RELEASE_COMMIT: ${{ inputs.ref || github.sha }}
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
       APP_BASE_URL: https://127.0.0.1:18081
       APP_TRUSTED_HOSTS: 127.0.0.1,localhost
       EXTENSIONS_ALLOW_UNSIGNED_LOCAL: 'false'
-      KUMWE_RELEASE: ${{ inputs.release-version || '2.0.0-beta.1' }}
+      KUMWE_RELEASE: ${{ inputs.release-version || '2.0.0-rc.1' }}
       DB_DRIVER: mariadb
       DB_HOST: 127.0.0.1
       DB_PORT: '3306'

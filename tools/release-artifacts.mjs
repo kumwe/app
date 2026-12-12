@@ -31,16 +31,26 @@ export function authority(commit, pulls, runs) {
   return { commit, pullRequest: pr.number, mergedAt: pr.merged_at, ciRun: ci.id, ciAttempt: ci.run_attempt };
 }
 
+/** Require a deliberate channel change before a stable tag can move the public aliases. */
+export function assertReleaseChannel(version, { base, channel }) {
+  assert.match(base, /^2\.[0-9]+\.[0-9]+$/);
+  if (channel === "" || channel === null) {
+    assert.equal(version, base, "Stable release tags must match the selected base.");
+    return;
+  }
+  assert.match(channel, /^[a-z]+$/);
+  assert.match(version, /^2\.[0-9]+\.[0-9]+-[a-z]+\.[1-9][0-9]*$/);
+  assert.ok(version.startsWith(`${base}-${channel}.`), "Release tag does not match the selected channel.");
+}
+
 /** Check coherent source defaults and the generated tag without changing continuous release numbering. */
 function identity(version) {
-  assert.match(version, /^2\.[0-9]+\.[0-9]+(?:-[a-z]+\.[0-9]+)?$/);
+  const channel = json(".github/release-channel.json");
+  assertReleaseChannel(version, channel);
   const sourceVersion = json("package.json").version;
   assert.equal(json("package-lock.json").version, sourceVersion);
   assert.equal(json("package-lock.json").packages[""].version, sourceVersion);
-  const channel = json(".github/release-channel.json");
-  if (version.includes("-")) {
-    assert.equal(version.slice(0, version.lastIndexOf(".")), `${channel.base}-${channel.channel}`);
-  }
+  assertReleaseChannel(sourceVersion, channel);
   assert.equal(json("composer.json").version, undefined, "Composer's release version must come from its tag.");
   for (const [path, needle] of versionSurfaces(sourceVersion)) {
     assert.ok(read(path).toString().includes(needle), `${path} has a different release identity.`);
