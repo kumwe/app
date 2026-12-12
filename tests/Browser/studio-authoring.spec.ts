@@ -469,7 +469,7 @@ test('a new item from the reusable type receives its fields with empty values', 
 /**
  * An existing item whose type has no layout opens with the default composition derived from its model.
  *
- * App ADR 0024 (working assumptions A1 and A3): the Content editor opens Studio maximized, and the type saved
+ * App ADR 0024 (working assumptions A1 and A3): Studio uses the available width, and the type saved
  * from the blank canvas with an empty layout hands the session one section holding a field block for each of
  * the type's scalar fields. Selecting a field in the Outline exposes its typed Inspector control. The saved
  * text, integer and boolean values must reopen in Content. A type save that leaves the default untouched
@@ -479,7 +479,7 @@ test('a new item from the reusable type receives its fields with empty values', 
  * changes neither the Model nor the layout; the database journey covers a type save that adds a field. The layout
  * journey that follows therefore starts from an untouched default too.
  */
-test('an existing item whose type has no layout opens maximized with its blocks in the Outline and its title in the Inspector', async ({
+test('an existing item whose type has no layout opens with its blocks in the Outline and its title in the Inspector', async ({
   page,
 }) => {
   test.slow();
@@ -489,9 +489,14 @@ test('an existing item whose type has no layout opens maximized with its blocks 
   await openEditor(page, editPath ?? '');
   const shell = shellOf(page);
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'existing');
-  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', 'maximized');
+  const narrow = await page.evaluate(() => matchMedia('(max-width: 50rem)').matches);
+  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', narrow ? 'inline' : 'maximized');
 
   await mode(shell, 'blueprint');
+  const workspace = await shell.locator('.workspace').boundingBox();
+  const footer = await shell.locator('.contextual-status').boundingBox();
+  if (workspace === null || footer === null) throw new Error('Studio must expose its workspace and status.');
+  expect(workspace.y + workspace.height, 'The status area must not cover authoring controls.').toBeLessThanOrEqual(footer.y + 1);
   await openStudioPanel(shell, 'outline', journeyLocale);
   // Node identities are locale-independent; the summary keeps the field identity authored on the blank canvas.
   for (const node of ['default/section', ...DEFAULT_ORDER]) {

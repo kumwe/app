@@ -109,6 +109,8 @@ export default defineConfig({
   reporter: process.env.CI
     ? [
         ['line'],
+        // Surface failed calls at their source lines even when a full trace archive is large.
+        ...(process.env.GITHUB_ACTIONS ? [['github'] as ['github']] : []),
         ['html', { outputFolder: 'test-results/playwright-report', open: 'never' }],
         ['json', { outputFile: 'test-results/browser-results.json' }],
       ]

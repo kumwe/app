@@ -148,7 +148,16 @@ async function visiblePreviewCanvasPoint(
       ? bottom - edgeInset
       : top + visibleHeight / 2;
 
-  return { x: left + visibleWidth / 2, y };
+  // Empty containers put a live Add button over their centre. Keep the requested drop edge, but
+  // start clicks and drags only where the measured region itself receives the pointer.
+  const x = await region.evaluate((element, band) => {
+    const root = element.getRootNode() as ShadowRoot;
+    return [0.5, 0.25, 0.75]
+      .map((fraction) => band.left + band.width * fraction)
+      .find((candidate) => root.elementFromPoint(candidate, band.y) === element);
+  }, { left, width: visibleWidth, y });
+  if (x === undefined) throw new Error('No visible point hits the requested preview region.');
+  return { x, y };
 }
 
 async function signIn(page: Page): Promise<void> {
@@ -1137,7 +1146,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
   await page.keyboard.press('Escape');
   await page.mouse.up();
   await expect(shell.locator('.preview-canvas-drop-indicator')).toHaveCount(0);
-  await expect(shell.locator('.assistive')).toContainText('Reorder cancelled.');
+  await expect(shell.locator('.assistive[aria-live="polite"]')).toContainText('Reorder cancelled.');
   expect(await documentRoots(shell)).toBe(rootsBeforeCancellation);
   expect((await recordedCommands(page)).length).toBe(commandsBeforeCancellation);
   expect(await nodeParentId(shell, stackId ?? '')).toBe(firstSectionId);

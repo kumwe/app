@@ -31,13 +31,19 @@ const test = (title, status, results) => ({
   }],
 });
 
+// Playwright repeats the primary timeout as the first member of errors. Keep the actionable call log.
+const timeout = test('remains unexpected', 'unexpected', ['failed', 'failed']);
+const primary = { message: 'Timed out on click' };
+timeout.tests[0].results[0].error = primary;
+timeout.tests[0].results[0].errors = [primary, { message: 'The footer intercepted the pointer' }];
+
 const report = {
   suites: [{
     title: 'Browser attempt semantics',
     specs: [
       test('passes as expected', 'expected', ['passed']),
       test('passes only after retry', 'flaky', ['failed', 'passed']),
-      test('remains unexpected', 'unexpected', ['failed', 'failed']),
+      timeout,
       test('is skipped', 'skipped', ['skipped']),
     ],
   }],
@@ -87,6 +93,8 @@ try {
     { encoding: 'utf8' },
   );
   assert.equal(result.status, 0, result.stderr || result.stdout);
+  assert.equal(result.stdout.match(/Timed out on click/g)?.length, 1);
+  assert.match(result.stdout, /The footer intercepted the pointer/);
 
   const summary = JSON.parse(readFileSync(outputPath, 'utf8'));
   assert.equal(summary.total, 4);
