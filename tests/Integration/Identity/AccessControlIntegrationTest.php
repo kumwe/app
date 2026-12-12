@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Integration\Identity;
 
+use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use Kumwe\App\Tests\Support\AuthorizationContext;
 use Doctrine\DBAL\Types\Types;
 use Kumwe\Access\AuthorizationDenied;
 use Kumwe\Context\Value\AuthenticationStrength;
@@ -26,6 +28,11 @@ use Ramsey\Uuid\Uuid;
 #[CoversClass(DoctrineAccessControlRepository::class)]
 final class AccessControlIntegrationTest extends TestCase
 {
+    private static function delegation(): \Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation
+    {
+        return AuthorizationContext::identityWriteDelegation(new DateTimeImmutable());
+    }
+
     public function testCreatesIdentityWithPortableDoctrineDateTimeBindings(): void
     {
         $container = TestKernelFactory::create(Environment::fromGlobals());
@@ -48,6 +55,59 @@ final class AccessControlIntegrationTest extends TestCase
         self::assertCount(1, $created);
         self::assertSame('Database Matrix Editor', $created[0]['display_name']);
         self::assertSame('active', $created[0]['status']);
+    }
+
+    public function testADelegationMustBeHumanIssuedShortLivedAndCannotRenewItself(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $access = $container->get(AccessControlService::class);
+        $identities = $container->get(AdministratorIdentityGateway::class);
+        $tokens = $container->get(AccessTokenVerifier::class);
+        self::assertInstanceOf(AccessControlService::class, $access);
+        self::assertInstanceOf(AdministratorIdentityGateway::class, $identities);
+        self::assertInstanceOf(AccessTokenVerifier::class, $tokens);
+        $administrator = TestKernelFactory::administratorContext($container);
+        $marker = Uuid::uuid7()->toString();
+        $email = sprintf('identity-writer-%s@example.test', $marker);
+        $subject = $access->createUser($administrator, $email, 'Identity writer', 'correct horse battery staple');
+        $role = $access->createRole($administrator, 'writer-' . $marker, 'Identity manager');
+        $access->grant($administrator, $role, 'users.manage');
+        $access->grant($administrator, $role, 'content.read');
+        $access->assignRole($administrator, $subject, $role);
+        $grants = ['users.manage', 'content.read'];
+        $expiry = new DateTimeImmutable('+10 minutes');
+        $ordinary = $identities->issueAccessToken($administrator, $email, 'Reader', $grants);
+        $short = $identities->issueAccessToken($administrator, $email, 'Writer', $grants, $expiry);
+        $reader = $tokens->verify($ordinary['token']);
+        $writer = $tokens->verify($short['token']);
+        self::assertNotNull($reader);
+        self::assertNotNull($writer);
+        $site = SiteContext::default();
+        $read = $reader->context($site, AuthenticationStrength::BearerToken, 'identity-read');
+        $write = $writer->context($site, AuthenticationStrength::BearerToken, 'identity-write');
+        self::assertNotEmpty($access->users($read));
+        foreach (
+            [
+                fn () => $access->createRole($read, 'forbidden-' . $marker, 'Forbidden'),
+                fn () => $identities->issueAccessToken($read, $email, 'Child', ['content.read']),
+                fn () => $identities->rotateAccessToken($read, $ordinary['token_id'], 'New', null),
+                fn () => $identities->issueAccessToken($write, $email, 'Child', $grants, $expiry),
+                fn () => $identities->rotateAccessToken($write, $short['token_id'], 'Renew', null),
+            ] as $change
+        ) {
+            try {
+                $change();
+                self::fail('An ordinary bearer wrote identity state or a delegation renewed itself.');
+            } catch (AuthorizationDenied $denied) {
+                self::assertSame('identity-write-delegation-v1', $denied->policy);
+            }
+        }
+
+        self::assertNotEmpty($access->createRole($write, 'allowed-' . $marker, 'Allowed'));
+        $child = $identities->issueAccessToken($write, $email, 'Reader', ['content.read']);
+        self::assertNotNull($tokens->verify($child['token']));
+        $access->revokeToken($write, $child['token_id']);
+        self::assertNull($tokens->verify($child['token']));
     }
 
     public function testRemovingAGrantInvalidatesAnAlreadyIssuedTokenImmediately(): void
@@ -301,7 +361,7 @@ final class AccessControlIntegrationTest extends TestCase
             'capability' => 'users.manage',
             'scope_type' => 'site',
             'scope_identifier' => 'default',
-        ]]);
+        ]], identityWriteDelegation: self::delegation());
 
         $subjectTokens = array_values(array_filter(
             $access->tokens($siteContext),
@@ -322,7 +382,7 @@ final class AccessControlIntegrationTest extends TestCase
                     'capability' => 'users.manage',
                     'scope_type' => 'site',
                     'scope_identifier' => 'default',
-                ]]),
+                ]], identityWriteDelegation: self::delegation()),
                 $userId,
                 'attempted site escalation',
             );
@@ -501,12 +561,12 @@ final class AccessControlIntegrationTest extends TestCase
                     'capability' => 'users.manage',
                     'scope_type' => 'global',
                     'scope_identifier' => null,
-                ]]),
+                ]], identityWriteDelegation: self::delegation()),
                 TestKernelFactory::contextFromGrantRows($container, [[
                     'capability' => 'users.manage',
                     'scope_type' => 'site',
                     'scope_identifier' => 'default',
-                ]]),
+                ]], identityWriteDelegation: self::delegation()),
             ] as $underPrivileged
         ) {
             try {
@@ -606,7 +666,7 @@ final class AccessControlIntegrationTest extends TestCase
                         'capability' => 'users.manage',
                         'scope_type' => 'site',
                         'scope_identifier' => 'default',
-                    ]]),
+                    ]], identityWriteDelegation: self::delegation()),
                     $userId,
                     'serialized site revocation',
                 );

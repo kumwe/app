@@ -195,7 +195,7 @@ final class ProductionArtifactsTest extends TestCase
         self::assertStringContainsString('KUMWE_BACKUP_SIGNING_SECRET_KEY_FILE="$signing_root', $ci);
         self::assertStringContainsString('KUMWE_BACKUP_SIGNING_PUBLIC_KEY_FILE="$signing_root', $ci);
         self::assertStringContainsString('test -f "$backup_path/checksums.sha256.minisig"', $ci);
-        self::assertStringContainsString('export KUMWE_EXPECTED_RELEASE=2.0.0', $ci);
+        self::assertStringContainsString('export KUMWE_EXPECTED_RELEASE="$KUMWE_RELEASE"', $ci);
         self::assertStringContainsString('bash tests/Support/backup-tamper-drill.sh "$backup_path"', $ci);
         self::assertStringContainsString('KUMWE_TAMPER_DRILL_OCCUPIED_DB=kumwe_restore_test', $ci);
         self::assertStringContainsString('KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM=', $ci);

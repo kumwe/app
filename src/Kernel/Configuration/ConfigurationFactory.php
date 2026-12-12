@@ -135,10 +135,8 @@ final class ConfigurationFactory
                 ? null
                 : $environment->boolean('KUMWE_METRICS_ENABLED'),
             metricsToken: $this->fileBackedSecret($environment, 'KUMWE_METRICS_TOKEN'),
-            studioBrowserBaseUrl: $environment->string(
-                'KUMWE_STUDIO_BROWSER_BASE_URL',
-                ApplicationConfiguration::DEFAULT_STUDIO_BROWSER_BASE_URL,
-            ),
+            studioBrowserBaseUrl: $environment->optionalString('KUMWE_STUDIO_BROWSER_BASE_URL')
+                ?? ApplicationConfiguration::DEFAULT_STUDIO_BROWSER_BASE_URL,
             capacityProfile: strtolower($environment->string('KUMWE_CAPACITY_PROFILE', 'baseline')),
             databaseDataPath: $environment->optionalString('KUMWE_DATABASE_DATA_PATH'),
             studioContentTargets: $this->studioContentTargets(

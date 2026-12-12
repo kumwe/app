@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Support;
 
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use Doctrine\DBAL\Connection;
 use Kumwe\App\Kernel\Container;
 use DateTimeImmutable;
@@ -333,6 +334,7 @@ final class TestKernelFactory
         Container $container,
         array $grants,
         string $site = SiteContext::DEFAULT,
+        ?IdentityWriteDelegation $identityWriteDelegation = null,
     ): ExecutionContext {
         $administrator = self::administratorContext($container);
         $principal = $administrator->principal();
@@ -350,6 +352,7 @@ final class TestKernelFactory
             $principal->subject(),
             $grants,
             'integration-scoped:' . $principal->subject(),
+            identityWriteDelegation: $identityWriteDelegation,
         )->context(
             SiteContext::fromString($site),
             AuthenticationStrength::BearerToken,

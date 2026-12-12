@@ -640,6 +640,23 @@ final class ConfigurationFactoryTest extends TestCase
     }
 
     /**
+     * An empty Compose override must use the same browser origin as a deployment without that key.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testEmptyStudioOverrideUsesTheDefaultOrigin(): void
+    {
+        $factory = new ConfigurationFactory();
+        $default = $factory->create(new Environment($this->values()));
+        $values = [...$this->values(), 'KUMWE_STUDIO_BROWSER_BASE_URL' => ''];
+        $configured = $factory->create(new Environment($values));
+
+        self::assertSame($default->studioBrowserBaseUrl, $configured->studioBrowserBaseUrl);
+    }
+
+    /**
      * The Studio browser asset origin is validated when the configuration is built, before any page could
      * embed a module URL nobody can load; a query string is one of the forms the locator refuses.
      *

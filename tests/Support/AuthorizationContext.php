@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Support;
 
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use Kumwe\Access\AuthorizationDecision;
 use Kumwe\Access\AuthorizationDecisionRecorder;
 use Kumwe\Access\AuthorizationResource;
@@ -71,8 +72,34 @@ final class AuthorizationContext
     public static function principalFromGrantRows(
         array $grants,
         string $subject = self::SUBJECT,
+        ?IdentityWriteDelegation $identityWriteDelegation = null,
     ): AuthenticatedPrincipal {
-        return AuthenticatedPrincipal::issueFromGrantRows(self::provenance(), $subject, $grants);
+        return AuthenticatedPrincipal::issueFromGrantRows(
+            self::provenance(),
+            $subject,
+            $grants,
+            identityWriteDelegation: $identityWriteDelegation,
+        );
+    }
+
+    public static function identityWriteDelegation(\DateTimeImmutable $now): IdentityWriteDelegation
+    {
+        $issuer = self::principal(['users.manage'])->context(
+            SiteContext::default(),
+            AuthenticationStrength::Password,
+            'test-password-issuer',
+        );
+        $expiry = $now->modify('+15 minutes');
+        $credential = IdentityWriteDelegation::markCredential(
+            str_repeat('a', 64),
+            $issuer,
+            ['users.manage'],
+            $now,
+            $expiry,
+        );
+
+        return IdentityWriteDelegation::fromVerifiedCredential($credential, $now, $expiry)
+            ?? throw new \LogicException('A short management token must carry its write delegation.');
     }
 
     public static function system(SystemIdentity $identity): SystemPrincipal

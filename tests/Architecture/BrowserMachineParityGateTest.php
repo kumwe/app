@@ -207,19 +207,21 @@ final class BrowserMachineParityGateTest extends TestCase
         );
     }
 
-    /**
-     * The machine operations that authorize with less assurance than the browser are exactly the pinned set.
-     *
-     * Each is a released v1 machine contract the browser now gates on a step-up or password re-proof; the set is
-     * awaiting a maintainer decision, and this pin makes any addition or removal a reviewed change.
-     *
-     * @return  void
-     *
-     * @since   2.0.0
-     */
+    /** The approved policy covers every identity write. Any new unresolved difference fails this gate. */
     public function testAssuranceGapsArePinned(): void
     {
-        $summary = BrowserMachineParityVerifier::summary((new BrowserMachineParityVerifier($this->root))->record());
+        $record = (new BrowserMachineParityVerifier($this->root))->record();
+        self::assertSame([], BrowserMachineParityVerifier::summary($record)['assurance_gaps']);
+        $delegated = [];
+        foreach ($record['routes'] as $route) {
+            self::assertIsArray($route);
+            foreach ($route['operations'] as $operation) {
+                if (isset($operation['assurance_policy'])) {
+                    self::assertSame('identity-write-delegation-v1', $operation['assurance_policy']);
+                    $delegated[] = $route['name'] . ' ' . $operation['operation'];
+                }
+            }
+        }
         $access = 'administrator.access-control.update ';
 
         self::assertSame([
@@ -235,7 +237,7 @@ final class BrowserMachineParityGateTest extends TestCase
             $access . 'token.revoke',
             $access . 'token.rotate',
             $access . 'token.emergency_revoke',
-        ], $summary['assurance_gaps']);
+        ], $delegated);
     }
 
     /**

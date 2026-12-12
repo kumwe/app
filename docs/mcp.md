@@ -42,8 +42,9 @@ The required `--site` value selects exactly one site for the lifetime of the std
 | `kumwe_menu_item_delete` | `navigation.manage` | Delete a versioned menu item |
 | `kumwe_settings_get` | `settings.manage` | Read browser-managed site settings |
 | `kumwe_settings_update` | `settings.manage` | Update validated identity, homepage, primary menu, schemes, and interaction styles |
-| `kumwe_user_list` | `users.manage` | List users, groups, and assignments |
-| `kumwe_token_list`, `kumwe_token_revoke` | `users.manage` | Inspect token metadata or revoke access |
+| `kumwe_user_list`, `kumwe_role_list`, `kumwe_security_event_list`, `kumwe_token_list` | `users.manage` | Read users, roles, security events and token metadata |
+| `kumwe_user_update`, `kumwe_role_create` | `users.manage` with write delegation | Update a user or create a role |
+| `kumwe_token_revoke`, `kumwe_token_emergency_revoke_subject` | `users.manage` with write delegation | Revoke one token or a subject's tokens |
 | `kumwe_extension_list` | `extensions.manage` | List installed extensions and state |
 | `kumwe_extension_activate` | `extensions.manage` | Activate an installed extension; administrator-theme takeover is refused |
 | `kumwe_schedule_list` | `automation.manage` | List schedules |
@@ -62,6 +63,10 @@ The required `--site` value selects exactly one site for the lifetime of the std
 Each schema stage names only its own capability, so a token granted inspection cannot approve, and one granted approval cannot execute. `execute` and `recover` are annotated destructive because they change physical tables. Approval binds to the plan checksum read from `kumwe_business_schema_plan_get`: a plan that changed after inspection is refused rather than applied.
 
 Two schema operations are deliberately absent. Composing a destructive purge plan, and approving a high-impact plan, both require re-proving the caller's current password, which this surface cannot supply; publishing them would only produce tools that always fail closed. Use the administrator screen or the protected CLI for those.
+
+Identity changes require a human-issued [identity write delegation](machine-contract/README.md#identity-write-delegation)
+for audience `kumwe-mcp` and purpose `mcp`, with an original lifetime of at most 15 minutes. Ordinary
+`users.manage` credentials retain their reads.
 
 MCP never accepts an authentication secret and never returns a newly issued credential. Token creation and
 rotation therefore remain on the administrator, protected CLI, and REST surfaces. Arbitrary package installation

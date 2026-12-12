@@ -195,6 +195,10 @@
           "type": "string",
           "minLength": 1
         },
+        "assurance_policy": {
+          "const": "identity-write-delegation-v1",
+          "description": "An identity mutation requires browser step-up or a human-issued management delegation with at most 15 minutes of original lifetime."
+        },
         "assurance_gap": {
           "type": "object",
           "required": [

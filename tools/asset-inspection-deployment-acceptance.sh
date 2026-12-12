@@ -129,6 +129,7 @@ replace_management_token() {
     output="$(compose exec -T \
         --env "KUMWE_ACCEPTANCE_ADMIN_PASSWORD=$password" \
         --env "KUMWE_ACCEPTANCE_MANAGEMENT_CAPABILITIES=$requested_capabilities" \
+        --env "KUMWE_ACCEPTANCE_IDENTITY_WRITES=${3:-}" \
         --env "KUMWE_ACCEPTANCE_ORGANIZATION=$organization" \
         app /usr/local/bin/kumwe-entrypoint sh -euc '
             umask 077
@@ -138,6 +139,9 @@ replace_management_token() {
             set --
             if [ -n "$KUMWE_ACCEPTANCE_ORGANIZATION" ]; then
                 set -- --organization="$KUMWE_ACCEPTANCE_ORGANIZATION"
+            fi
+            if [ "$KUMWE_ACCEPTANCE_IDENTITY_WRITES" = yes ]; then
+                set -- "--expires-at=+15 minutes" "$@"
             fi
             php bin/kumwe token:create \
                 --site=default \
@@ -160,7 +164,7 @@ replace_management_token() {
 }
 
 refresh_bootstrap_token() {
-    replace_management_token "$bootstrap_capabilities"
+    replace_management_token "$bootstrap_capabilities" "" yes
 }
 
 refresh_management_token() {
@@ -169,7 +173,7 @@ refresh_management_token() {
     if [[ -n "$extension_capabilities" ]]; then
         requested_capabilities+=",$extension_capabilities"
     fi
-    replace_management_token "$requested_capabilities" "$acceptance_organization"
+    replace_management_token "$requested_capabilities" "$acceptance_organization" "${2:-}"
 }
 
 apply_policy_profile() {
@@ -650,6 +654,7 @@ jq -e '.format == "kumwe-asset-inspection-package-v1" and (.package_sha256 | tes
     "$state_file" >/dev/null || fail 'the package-phase state is unavailable'
 
 if [[ "$mode" == grant ]]; then
+    refresh_bootstrap_token
     roles="$(app_token "$KUMWE_ACCEPTANCE_CLI_TOKEN_FILE" access roles)"
     administrator_role="$(jq -er '[.items[] | select(.code == "administrator") | .id]
         | select(length == 1) | .[0]' <<< "$roles")"
@@ -665,7 +670,7 @@ if [[ "$mode" == grant ]]; then
         refresh_bootstrap_token
     done
     apply_policy_profile
-    refresh_management_token "$delegated_capabilities"
+    refresh_management_token "$delegated_capabilities" yes
     roles="$(app_token "$KUMWE_ACCEPTANCE_CLI_TOKEN_FILE" access roles)"
     jq -e --arg role "$administrator_role" '
         [.items[] | select(.id == $role) | .grants[].capability]
@@ -684,6 +689,9 @@ issue_token "$cli_token_file" kumwe-cli management asset-inspection-cli "$common
 issue_token "$api_token_file" kumwe-http api asset-inspection-api "$common_record_capabilities"
 issue_token "$mcp_token_file" kumwe-mcp mcp asset-inspection-mcp \
     'business.record.read,business.record.report,business.record.export,kumwe.asset-inspection-example.view'
+
+# Finish identity writes before the long-running report and restart exercises.
+refresh_management_token 'kumwe.asset-inspection-example.manage,kumwe.asset-inspection-example.view'
 
 location_definition='kumwe.asset-inspection-example.location'
 asset_definition='kumwe.asset-inspection-example.asset'

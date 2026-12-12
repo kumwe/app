@@ -61,10 +61,10 @@ routine by the time one is urgent.
 - `.github/dependabot.yml` opens grouped update pull requests weekly for Composer,
   npm, GitHub Actions and the Docker base images. Security updates are ungrouped so
   they are not held behind an unrelated major.
-- `composer audit --locked --abandoned=fail` and `npm audit --audit-level=high` gate
-  every pull request and every release; the weekly security workflow re-runs them
-  against the committed lockfiles, which is what catches an advisory published after
-  a branch was merged.
+- The PHP quality job runs `composer audit --locked --abandoned=fail`. Frontend
+  verification runs `npm audit --audit-level=high`. CI selects jobs by changed paths.
+  Release preflight and weekly security checks run both audits against the committed
+  lockfiles, including advisories published after a branch was merged.
 - A dependency advisory inherits the remediation window of its severity above.
 
 ## Engineering requirements
@@ -80,4 +80,4 @@ routine by the time one is urgent.
   before activation.
 
 The complete invariants are defined in
-[the architecture](docs/product/kumwe-2.0-architecture.md#9-security-invariants).
+[the architecture](docs/architecture/principles.md#cross-cutting-invariants).

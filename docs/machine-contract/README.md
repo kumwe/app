@@ -43,8 +43,8 @@ destructive operation. Risk is retained orchestration metadata, not an authoriza
 enforces the frozen input grammar and refuses an implementation exit absent from the generation; output format,
 exit meaning, and risk remain compatibility-pinned metadata reviewed with the exact artifact.
 `php tools/verify-cli-machine-contract.php --write` can establish a missing documentation mirror or confirm
-byte-identical v1 content; it refuses different bytes at the retained path. Preserve v1 and add a successor
-contract class and generation-owned artifact when an intentional compatibility change cannot fit v1.
+byte-identical content across the three generations. The dispatcher uses generation 3, which adds protected
+inputs for schema password checks and audit checkpoints. Preserve each retained generation when introducing a successor.
 
 For MCP, `php tools/generate-mcp-machine-contract.php --write` only establishes a missing generation artifact or
 confirms that an existing artifact already has identical bytes. It refuses to overwrite a retained generation.
@@ -110,19 +110,16 @@ same through `StudioContentCompositionService` and `StudioMachineCompositionGate
   conflict, keyed replay and the separate `content.publish` and `content.unpublish` decisions are the browser's.
   Refusals use the Studio authoring problem types, exits and codes.
 
-**Machine inventory.** Three successor generations carry the new surfaces, and each retained generation one is
-still served unchanged beside it:
+**Machine inventory.** The runtime uses the current contracts below. Compatibility checks use the retained artifacts.
 
-| Contract | Current generation | Retained predecessor | Regenerate with |
+| Contract | Current generation | Retained predecessors | Verify with |
 |---|---|---|---|
-| CLI | `cli-v3` — 55 commands (`src/Delivery/Console/Contract/cli-v3.json`, mirrored in `docs/machine-contract/cli-v3.json`) | `cli-v1`, 44 commands; `cli-v2`, 54 commands | `php tools/verify-cli-machine-contract.php --rehash-successor` after adding a reviewed command, then `--write` |
-| MCP | `mcp-v2` — 125 tools (`docs/machine-contract/mcp-v2.json`) | `mcp-v1`, 75 tools | `php tools/generate-mcp-machine-contract.php --write` |
-| REST | `1.1.0` — 143 operations (`api/openapi/generations/1.1.0/`) | `1.0.0` (`api/openapi/kumwe-v1.json`) | `composer openapi:accept-generation` from `api/openapi/generations/1.1.0/core.json` |
+| CLI | `cli-v3` with 55 commands in `src/Delivery/Console/Contract/cli-v3.json`, mirrored in `docs/machine-contract/cli-v3.json` | `cli-v1` with 44 commands and `cli-v2` with 54 | `composer cli:contract` |
+| MCP | `mcp-v2` with 125 tools in `docs/machine-contract/mcp-v2.json` | `mcp-v1` with 75 tools | `composer mcp:contract` |
+| REST | `1.1.0` with 143 operations in `api/openapi/generations/1.1.0/` | `1.0.0` in `api/openapi/kumwe-v1.json` | `composer openapi:check` |
 
-`composer cli:contract` and `composer mcp:contract` prove every generation-one command, tool, resource, prompt and
-error row is still present unchanged. Until these successors are released, an extension of the same unreleased
-generation regenerates its artifact rather than cutting another: re-digest `cli-v3`; delete `mcp-v2.json` and
-re-establish it; or drop the `1.1.0` ledger row and its three generation-owned files and accept again.
+Keep generation-owned artifacts and ledger rows intact. Follow the [compatibility rule](#compatibility-rule)
+when adding a successor and document the migration path.
 `StudioAuthoringMachineParityTest` enumerates the browser's authoring operations and fails when one lacks a REST
 route, CLI action or MCP tool.
 
@@ -151,12 +148,12 @@ gap. Password reset, second-factor revocation and session termination of another
 machine surface publishes them, and `AccessControlService` refuses them to any human context without a consumed
 step-up proof.
 
-An equivalent operation whose machine surfaces authorize with less assurance than the browser records an
-`assurance_gap`. Twelve access-control mutations still run on a bearer token while the browser demands a
-payload-bound step-up. Their correction remains implementation work under the standing agent mandate.
-Schema purge planning and high-impact approval now enforce current-password re-proof in the shared service;
-CLI generation 3 accepts it through a protected password file, and MCP preserves its secret boundary.
-`BrowserMachineParityGateTest` pins the list, so it can only change by a reviewed edit.
+The twelve access-control changes carry `assurance_policy` set to `identity-write-delegation-v1`.
+The browser consumes a single-use proof bound to the requested change. Machine callers use a short
+[identity write delegation](#identity-write-delegation) that can cover multiple authorized changes.
+`BrowserMachineParityGateTest` pins the twelve operations and rejects any unresolved `assurance_gap`.
+Schema purge planning and high-impact approval require the current password in the shared service.
+CLI generation 3 accepts it through a protected password file and MCP withholds these operations.
 
 `composer machine:parity` (`tools/verify-browser-machine-parity.php`, part of `composer qa` and the CI quality job)
 fails on an unrecorded browser route, a stale entry, a gap, a REST operation, CLI action, MCP tool or service method
@@ -164,6 +161,27 @@ the live contracts do not declare, or a missing reason. `--summary` prints the c
 also proves that the literal route table the gate reads is the booted router's, that each refusal fires, and that
 the gate is wired into the quality lane. A new browser route therefore lands with its entry: its REST, CLI and MCP
 equivalents, or a reasoned exemption.
+
+## Identity write delegation
+
+For RC2, replace any ordinary bearer used for user, role, grant or token changes before running the job.
+An existing token retains its authorized reads and unrelated capabilities. A client with `users.manage`
+and an ordinary credential receives an authorization refusal on identity writes.
+
+1. Have an operator issue a fresh `users.manage` token for the correct site and surface through the access
+   screen with step-up, or [the CLI with a protected password file](../cli.md#users-groups-and-grants).
+   Request only the additional capabilities the job must delegate.
+2. Set expiry within 15 minutes of issuance. The issuer marks the credential at creation and the stored
+   digest covers the complete opaque token. A longer-lived or legacy token cannot gain write authority
+   by waiting until its final minutes.
+3. Run the job before expiry. Scope, live grants, epoch and membership checks still apply. Keep the credential
+   out of logs. For a longer job, complete identity changes first and use separate ordinary credentials
+   for subsequent work.
+4. Repeat human authorization for a new delegation. A bearer may issue or rotate ordinary credentials
+   within its delegation ceiling, but cannot create another short `users.manage` credential, even by rotation.
+
+A delegation cannot reset another account's password, revoke its second factors or end its sessions.
+These operations still require interactive step-up or the host's credential recovery procedure.
 
 ## Production `app` and `web`
 

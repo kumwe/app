@@ -16,6 +16,7 @@ use Kumwe\Context\Value\OrganizationContext;
 use Kumwe\Context\Value\WorkspaceContext;
 use Kumwe\App\Identity\Application\Authentication\AccessTokenContext;
 use Kumwe\App\Identity\Application\Authentication\AuthenticatedPrincipal;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use Kumwe\App\Identity\Application\Authentication\ScopedAccessTokenVerifier;
 use Kumwe\App\Identity\Application\Authentication\VerifiedAccessToken;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
@@ -128,7 +129,7 @@ final readonly class DoctrineAccessTokenVerifier implements ScopedAccessTokenVer
         $row = $this->database->fetchAssociative(sprintf(
             'SELECT t.id, t.subject_id, t.capabilities, t.last_used_at, t.site_identifier, '
             . 't.organization_identifier, t.workspace_identifier, t.membership_id, t.membership_version, '
-            . 't.policy_generation, t.family_id, '
+            . 't.policy_generation, t.family_id, t.created_at, t.expires_at, '
             . 'u.security_epoch FROM %s t '
             . 'INNER JOIN %s u ON u.id = t.subject_id '
             . 'INNER JOIN %s s ON s.identifier = t.site_identifier '
@@ -182,6 +183,7 @@ final readonly class DoctrineAccessTokenVerifier implements ScopedAccessTokenVer
                 ),
                 'api-token:' . $row['id'],
                 $this->positiveInteger($row['security_epoch'] ?? null),
+                $this->identityWriteDelegation($token, $row),
             );
             $this->touchUsage($row['id'], $row['last_used_at'] ?? null);
 
@@ -203,6 +205,28 @@ final readonly class DoctrineAccessTokenVerifier implements ScopedAccessTokenVer
         } catch (InvalidArgumentException | JsonException) {
             return null;
         }
+    }
+
+    /** @param array<string, mixed> $row */
+    private function identityWriteDelegation(string $token, array $row): ?IdentityWriteDelegation
+    {
+        $created = $row['created_at'] ?? null;
+        $expires = $row['expires_at'] ?? null;
+        if (!is_string($created) || !is_string($expires)) {
+            return null;
+        }
+
+        $issuedAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $created);
+        $expiresAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $expires);
+        if (
+            !$issuedAt || !$expiresAt
+            || $issuedAt->format('Y-m-d H:i:s') !== $created
+            || $expiresAt->format('Y-m-d H:i:s') !== $expires
+        ) {
+            return null;
+        }
+
+        return IdentityWriteDelegation::fromVerifiedCredential($token, $issuedAt, $expiresAt);
     }
 
     /**

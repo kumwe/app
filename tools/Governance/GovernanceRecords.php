@@ -97,6 +97,7 @@ final readonly class GovernanceRecords
      * @param   string        $root             Absolute repository root.
      * @param   string        $schemaDirectory  Absolute governance schema directory.
      * @param   ComposerLock  $lock             The repository's lock, for package cross-checks.
+     * @param   bool          $forIndex         Catalogue newer installed releases without transferring old attestations.
      *
      * @return  self  The validated records; directories that do not exist yield no records.
      *
@@ -104,8 +105,12 @@ final readonly class GovernanceRecords
      *
      * @since   2.0.0
      */
-    public static function load(string $root, string $schemaDirectory, ComposerLock $lock): self
-    {
+    public static function load(
+        string $root,
+        string $schemaDirectory,
+        ComposerLock $lock,
+        bool $forIndex = false,
+    ): self {
         $validator = new SchemaValidator();
         $architecture = $root . '/docs/architecture';
         $migrations = self::yamlRecords(
@@ -201,7 +206,7 @@ final readonly class GovernanceRecords
             }
         }
         foreach ($migrations as $id => $entry) {
-            self::assertMigration($root, $id, $entry, $changeSets, $conflicts, $nonRoadmap, $evidence, $lock);
+            self::assertMigration($root, $id, $entry, $changeSets, $conflicts, $nonRoadmap, $evidence, $lock, $forIndex);
         }
 
         return new self(
@@ -227,6 +232,7 @@ final readonly class GovernanceRecords
      * @param array<string, array{id: string, path: string, record: array<string, mixed>}> $nonRoadmap NRM records.
      * @param   array<string, array<string, array{path: string, record: array<string, mixed>}>>  $evidence    Evidence.
      * @param   ComposerLock                                                                     $lock        Lock.
+     * @param bool $forIndex Allow newer installed versions for the capability catalogue.
      *
      * @return  void
      *
@@ -243,6 +249,7 @@ final readonly class GovernanceRecords
         array $nonRoadmap,
         array $evidence,
         ComposerLock $lock,
+        bool $forIndex,
     ): void {
         $path = $entry['path'];
         $record = $entry['record'];
@@ -256,7 +263,13 @@ final readonly class GovernanceRecords
                 'adopt the release with composer require before recording the migration',
             );
         }
-        if (self::bareVersion(self::string($record['version'])) !== self::bareVersion($locked['version'])) {
+        // The installed package can move forward after extraction. Its current manifests are
+        // validated by the index builder. The historical receipt still has to prove the original
+        // migration, and callers verifying release eligibility still require an exact match.
+        $adopted = self::bareVersion(self::string($record['version']));
+        $installed = self::bareVersion($locked['version']);
+        $successor = $forIndex && version_compare($installed, $adopted, '>');
+        if (!$successor && $adopted !== $installed) {
             throw GovernanceViolation::at(
                 $path,
                 sprintf('version %s differs from the locked %s', self::string($record['version']), $locked['version']),
@@ -270,14 +283,14 @@ final readonly class GovernanceRecords
             ? PackageManifests::releaseRecordPath($root . '/' . $packagePath, $packagePath)
             : 'MIGRATION-HANDOFF.md';
         $expectedHandoff = $packagePath . '/' . $recordPath;
-        if ($record['handoff_path'] !== $expectedHandoff) {
+        if (!$successor && $record['handoff_path'] !== $expectedHandoff) {
             throw GovernanceViolation::at(
                 $path,
                 sprintf('handoff_path must be %s', $expectedHandoff),
                 'name the installed handoff',
             );
         }
-        if (is_file($root . '/' . $expectedHandoff)) {
+        if (!$successor && is_file($root . '/' . $expectedHandoff)) {
             $actual = hash('sha256', (string) file_get_contents($root . '/' . $expectedHandoff));
             if ($actual !== $record['handoff_sha256']) {
                 throw GovernanceViolation::at(
@@ -382,13 +395,13 @@ final readonly class GovernanceRecords
                 );
             }
         }
-        if (self::bareVersion(self::string($attestation['version'])) !== self::bareVersion($locked['version'])) {
+        if (self::bareVersion(self::string($attestation['version'])) !== $adopted) {
             throw GovernanceViolation::at(
                 $attestationPath,
                 sprintf(
-                    'version %s differs from the locked %s',
+                    'version %s differs from the recorded migration version %s',
                     self::string($attestation['version']),
-                    $locked['version'],
+                    $adopted,
                 ),
                 'adopt exactly the attested release',
             );
@@ -406,7 +419,7 @@ final readonly class GovernanceRecords
                 'record the attested digest',
             );
         }
-        $handoffBytes = is_file($root . '/' . $expectedHandoff)
+        $handoffBytes = !$successor && is_file($root . '/' . $expectedHandoff)
             ? file_get_contents($root . '/' . $expectedHandoff) : false;
         if (is_string($handoffBytes)) {
             $front = PackageManifests::parseReleaseRecord($handoffBytes, $expectedHandoff)['front_matter'];

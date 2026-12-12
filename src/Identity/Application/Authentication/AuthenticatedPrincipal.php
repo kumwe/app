@@ -94,6 +94,7 @@ final readonly class AuthenticatedPrincipal implements Principal
         array $grants,
         private string $credentialId,
         private int $securityEpoch,
+        private ?IdentityWriteDelegation $identityWriteDelegation = null,
     ) {
         $uuidPattern = '/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}'
             . '-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iD';
@@ -231,6 +232,7 @@ final readonly class AuthenticatedPrincipal implements Principal
         array $rows,
         ?string $credentialId = null,
         int $securityEpoch = 1,
+        ?IdentityWriteDelegation $identityWriteDelegation = null,
     ): self {
         $grants = [];
 
@@ -248,6 +250,7 @@ final readonly class AuthenticatedPrincipal implements Principal
             $grants,
             $credentialId ?? 'ephemeral:' . strtolower($subject),
             $securityEpoch,
+            $identityWriteDelegation,
         );
     }
 
@@ -298,6 +301,12 @@ final readonly class AuthenticatedPrincipal implements Principal
     public function securityEpoch(): int
     {
         return $this->securityEpoch;
+    }
+
+    /** Present only on short credentials issued by a human for identity administration. */
+    public function identityWriteDelegation(): ?IdentityWriteDelegation
+    {
+        return $this->identityWriteDelegation;
     }
 
     /**
@@ -369,6 +378,7 @@ final readonly class AuthenticatedPrincipal implements Principal
             $rows,
             $this->credentialId,
             $this->securityEpoch,
+            $this->identityWriteDelegation,
         );
         $current = [];
         foreach ($this->grants as $grant) {
@@ -406,6 +416,10 @@ final readonly class AuthenticatedPrincipal implements Principal
             ]),
             $this->grants,
         );
+
+        if ($this->identityWriteDelegation !== null) {
+            $grants[] = 'identity-write:' . $this->identityWriteDelegation->expiresAt;
+        }
 
         return hash('sha256', implode("\n", [
             $this->subject(),

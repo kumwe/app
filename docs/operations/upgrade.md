@@ -29,45 +29,89 @@ accepted `enforce`, `warn` and `off` before its model was reduced to `scan` and 
 Update the value to `scan` at the next convenient edit. A spelling that was never documented still
 stops the boot, because a typo must not silently select a default.
 
+## Upgrade from RC1
+
+Keep the RC1 ledger and data. The reset above applies only to unsupported pre-alpha snapshots.
+In the database matrix, CI checks out the pinned `v2.0.0-rc.1` source and installs its locked dependencies.
+Each engine gets an isolated database with the complete RC1 migration ledger, encrypted business records,
+relationships, audit data, approvals, sessions and scheduled work. The candidate runs the migration twice,
+compares the retained state with the original manifest and exercises the restored application, including
+a typed update and scheduled job. The rehearsal uses a distinct test release label. Run your own rehearsal
+against a verified backup with the actual target artifacts, keys, extensions and site data before cutover.
+
 ## Procedure
 
-1. Read the release notes and [verify](release-verification.md) checksums, signatures, provenance, SBOMs, and image digests.
-2. Confirm the release supports the installed database engine and exact server line.
-3. Verify every active extension against the target Kumwe and PHP versions.
-4. Quiesce writes at the reverse proxy or maintenance boundary.
-5. Create and independently verify a complete backup from the current release.
-6. Pull or stage the target artifacts without replacing running processes.
-7. Run the target migration command once; competing migration processes must wait or fail safely.
-8. Start the target application, confirm readiness, then replace web and automation processes.
-9. Exercise login, public rendering, a reversible draft mutation, menu read, capability denial, API idempotency replay, and one worker/scheduler iteration.
-10. Record deployed digests and retain the previous artifacts and backup according to policy.
+1. Read the release notes and [verify](release-verification.md) signatures, checksums, provenance, SBOMs
+   and both image digests. Check PHP, the [native runtime](native-runtime.md), database server line,
+   Redis and every active extension against the target. Stage the complete release separately.
+2. Close ingress and stop new scheduled work. Let active requests and jobs finish. Drain **all** replicas
+   of the old scheduler, default worker, exports queue, integration runner and any custom workers.
+   Stop old web processes and their runtime watchers. Prevent supervisors from restarting them.
+3. With writes still closed, create and independently [verify a backup](backup-restore.md) under the
+   **old** release identity. Keep the old artifacts, environment and key material available for recovery.
+4. Set `KUMWE_RELEASE` to the verified target version without the leading `v` on the migration process,
+   web replicas, watchers and workers. Retain site profile selections, deployment identity, secret keys
+   and persistent volumes. Run the target migration once under the migration account.
+5. Start the new application behind the closed ingress. Check `app:health`, HTTP liveness and readiness
+   on each replica. Verify readiness again after 30 seconds to catch a stopped runtime watcher.
+6. Start the target workers and scheduler. Follow [deployment acceptance](deploy.md#post-deployment-acceptance),
+   including login, public rendering, a reversible draft edit, menu reads, denied access, API replay
+   and scheduled work. Check the exports queue and any enabled integrations. Reopen traffic only after
+   acceptance succeeds. Record deployed digests and retain the backup according to site policy.
 
-### Rolling replacement and draining old processes
+### Process compatibility
 
-When web and automation processes are replaced one at a time rather than all at once, old and new binaries
-run side by side for a while. Drain every old worker (`queue:work`, `integration:work`, scheduler) before
-the target migrations that change durable coordination state, such as queue permits, run. This release
-also renames the extension lifecycle advisory lock: it is now scoped by database as well as table prefix,
-so installations that share a MariaDB or MySQL server no longer block each other. An old process and a
-new process therefore **do not exclude each other on extension lifecycle operations** until every old
-process has drained. Do not install, upgrade, disable or uninstall an extension, and do not change trust
-keys or revocations, until no process of the previous release is running.
+Keep extension changes, trust-key rotation and revocations paused until every old process has exited.
+Older binaries can use a different extension lifecycle lock scope or queue permit model. A worker
+predating the per-site export budget can finish an uncharged export, and an older web process can serve
+record browses without the target execution and byte limits. Avoid mixing these binaries.
 
-Two further bounds in this release take effect per process. Exports completed by a worker of the previous
-release are not charged to the new per-site export byte budget (`business_report_export_site_budgets`),
-and record browses served by a previous-release web process run without the new execution-time and byte
-bounds, until those processes have drained.
+### Compose
 
-For Compose:
+Use the same Compose project name and volume bindings across releases. Include any secret or deployment
+overlays on every command. With the **old** configuration, stop the services actually deployed. RC1
+included `worker` and `scheduler` under `automation`. Stop any separately supervised exports or integration
+processes too. Allow enough time for in-flight work to finish and investigate any forced termination.
 
 ```bash
-docker compose -f compose.production.yaml pull
-docker compose -f compose.production.yaml run --rm migrate
-docker compose -f compose.production.yaml --profile automation up -d --no-deps app web worker scheduler
-curl --fail --silent http://127.0.0.1:8080/health/ready
+docker compose -f compose.production.yaml --profile automation stop scheduler
+docker compose -f compose.production.yaml --profile automation stop worker web app
 ```
 
-For Composer or ZIP installations, stage the complete new release in a sibling directory, keep site-specific environment/secrets and persistent storage outside the release tree, run migrations from the staged release, then atomically switch the web-server release link. Do not overwrite vendor or source files in place.
+After the verified backup, load the **target** configuration. Set `KUMWE_APP_IMAGE_REF` and
+`KUMWE_WEB_IMAGE_REF` to the verified image digests and check `KUMWE_RELEASE` before proceeding.
+Leave the existing database and Redis running. The target `automation` profile includes `exports`.
+
+```bash
+set -euo pipefail
+: "${KUMWE_RELEASE:?}" "${KUMWE_APP_IMAGE_REF:?}" "${KUMWE_WEB_IMAGE_REF:?}"
+compose=(docker compose -f compose.production.yaml --profile automation)
+"${compose[@]}" config --quiet
+"${compose[@]}" pull app web
+"${compose[@]}" run --rm --no-deps migrate
+"${compose[@]}" up -d --no-deps --wait app web
+"${compose[@]}" exec -T app /usr/local/bin/kumwe-entrypoint php bin/kumwe app:health
+curl --fail --silent http://127.0.0.1:8080/health/live
+curl --fail --silent http://127.0.0.1:8080/health/ready
+sleep 31
+curl --fail --silent http://127.0.0.1:8080/health/ready
+"${compose[@]}" up -d --no-deps --wait worker scheduler exports
+```
+
+Only for deployments that process integration effects, also run
+`docker compose -f compose.production.yaml --profile integration up -d --no-deps --wait integration`.
+On subsequent upgrades, drain and stop `exports` with the other automation services and use
+`docker compose -f compose.production.yaml --profile integration stop integration` before the backup.
+
+### Composer and release ZIP
+
+Stage a sibling directory with site configuration, secrets and persistent data outside the release tree.
+Provision the target [native engine and independent compatibility tuple](native-runtime.md) for CLI and
+FPM. Set `KUMWE_NATIVE_EXPECTED_TUPLE` to the matching read-only record and rebuild it if the PHP patch,
+toolchain or engine changes. Run `php bin/kumwe database:migrate` from the staged directory. Switch the web
+release link atomically and restart FPM. Follow the [native service checks](install.md#native-services)
+and supervise `extension:runtime:watch` on each new web replica. Restart workers from the new directory,
+including `queue:work --queue=exports` and, where enabled, `integration:work`.
 
 ## Failure handling
 

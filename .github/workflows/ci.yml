@@ -406,6 +406,7 @@ jobs:
 
       - name: Verify author-package independence
         run: |
+          composer extension:contract
           composer extension:independence
 
       - name: Verify browser-machine parity
@@ -579,31 +580,68 @@ jobs:
       - name: Upgrade parent schema to current
         run: php bin/kumwe database:migrate
 
-      - name: Create isolated demo-profile databases
+      - name: Create isolated demo and upgrade databases
         shell: bash
         run: |
           set -euo pipefail
           service='${{ job.services.database.id }}'
           if [[ "$DB_DRIVER" == 'pgsql' ]]; then
             docker exec "$service" psql --username=kumwe --dbname=postgres --set=ON_ERROR_STOP=1 \
+              --command='CREATE DATABASE kumwe_upgrade_test OWNER kumwe'
+            docker exec "$service" psql --username=kumwe --dbname=postgres --set=ON_ERROR_STOP=1 \
               --command='CREATE DATABASE kumwe_demo_docs OWNER kumwe'
             docker exec "$service" psql --username=kumwe --dbname=postgres --set=ON_ERROR_STOP=1 \
               --command='CREATE DATABASE kumwe_demo_placeholder OWNER kumwe'
           elif [[ "$DB_DRIVER" == 'mariadb' ]]; then
             docker exec "$service" mariadb --user=root --execute="
+              CREATE DATABASE kumwe_upgrade_test CHARACTER SET utf8mb4;
               CREATE DATABASE kumwe_demo_docs CHARACTER SET utf8mb4;
               CREATE DATABASE kumwe_demo_placeholder CHARACTER SET utf8mb4;
+              GRANT ALL ON kumwe_upgrade_test.* TO 'kumwe'@'%';
               GRANT ALL ON kumwe_demo_docs.* TO 'kumwe'@'%';
               GRANT ALL ON kumwe_demo_placeholder.* TO 'kumwe'@'%';
             "
           else
             docker exec "$service" mysql --user=root --execute="
+              CREATE DATABASE kumwe_upgrade_test CHARACTER SET utf8mb4;
               CREATE DATABASE kumwe_demo_docs CHARACTER SET utf8mb4;
               CREATE DATABASE kumwe_demo_placeholder CHARACTER SET utf8mb4;
+              GRANT ALL ON kumwe_upgrade_test.* TO 'kumwe'@'%';
               GRANT ALL ON kumwe_demo_docs.* TO 'kumwe'@'%';
               GRANT ALL ON kumwe_demo_placeholder.* TO 'kumwe'@'%';
             "
           fi
+
+      - name: Upgrade a populated RC1 installation and exercise its retained state
+        env:
+          DB_NAME: kumwe_upgrade_test
+          REDIS_NAMESPACE: kumwe.ci.upgrade
+          # Distinguish the candidate process from RC1 without reserving the next publication number.
+          KUMWE_RELEASE: 2.0.0-rehearsal.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Run the released application with its own autoloader, dependencies and migrations.
+          previous="$(mktemp -d "$RUNNER_TEMP/kumwe-rc1.XXXXXXXX")"
+          manifest="$RUNNER_TEMP/rc1-business-runtime.json"
+          rc1=94c80023cf4f4309ed41e3b8def4517a41b10969
+          test "$(git rev-parse 'refs/tags/v2.0.0-rc.1^{commit}')" = "$rc1"
+          git worktree add --detach "$previous" "$rc1"
+          trap 'git worktree remove --force "$previous"' EXIT
+          (
+            cd "$previous"
+            export KUMWE_RELEASE=2.0.0-rc.1
+            composer install --no-interaction --prefer-dist --no-progress
+            php tests/Support/install-parent-schema.php
+            php bin/kumwe database:migrate
+            php tests/Support/business-runtime-backup-acceptance.php seed > "$manifest"
+          )
+          test -s "$manifest"
+          # Keep the same database, secrets and Redis namespace across the binary change.
+          php bin/kumwe database:migrate
+          php bin/kumwe database:migrate
+          php tests/Support/business-runtime-backup-acceptance.php verify "$manifest"
+          php bin/kumwe app:health
 
       - name: Smoke-test documentation and VDM profiles
         env:
@@ -766,6 +804,8 @@ jobs:
             -p "$signing_root/backup-signing.pub" \
             -s "$signing_root/backup-signing.key" >/dev/null
           chmod 0600 "$signing_root/backup-signing.key"
+          KUMWE_RELEASE="$(jq -er '.version' package.json)"
+          export KUMWE_RELEASE
           echo 'Backup acceptance: seed the business runtime.' >&2
           php tests/Support/business-runtime-backup-acceptance.php seed > "$runtime_manifest"
           test -s "$runtime_manifest"
@@ -803,7 +843,6 @@ jobs:
           export KUMWE_EXTENSION_ASSETS_DIR="$source_extension_assets"
           export KUMWE_MEDIA_DIR="$source_media"
           export KUMWE_PRIVATE_DIR="$source_private"
-          export KUMWE_RELEASE=2.0.0
           export KUMWE_BACKUP_SIGNING_SECRET_KEY_FILE="$signing_root/backup-signing.key"
           backup_started="$(date +%s)"
           echo 'Backup acceptance: create the signed backup.' >&2
@@ -812,7 +851,7 @@ jobs:
           test -f "$backup_path/checksums.sha256.minisig"
 
           export KUMWE_BACKUP_SIGNING_PUBLIC_KEY_FILE="$signing_root/backup-signing.pub"
-          export KUMWE_EXPECTED_RELEASE=2.0.0
+          export KUMWE_EXPECTED_RELEASE="$KUMWE_RELEASE"
           export KUMWE_RESTORE_DB_DRIVER="$DB_DRIVER"
           export KUMWE_RESTORE_DB_HOST="$DB_HOST"
           export KUMWE_RESTORE_DB_PORT="$DB_PORT"

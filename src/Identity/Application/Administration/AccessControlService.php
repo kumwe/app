@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Identity\Application\Administration;
 
 use InvalidArgumentException;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use Kumwe\App\Application\Authorization\SystemIdentity;
 use Kumwe\Access\AuthorizationGateway;
 use Kumwe\Access\AuthorizationResource;
@@ -255,7 +256,7 @@ final readonly class AccessControlService
         string $password,
         UserStatus $status = UserStatus::Active,
     ): string {
-        $this->authorize($context, AuthorizationResource::collection('user'));
+        $this->authorizeChange($context, AuthorizationResource::collection('user'));
         $id = Uuid::uuid7()->toString();
         $email = EmailAddress::fromString($email)->value();
         $displayName = $this->displayName($displayName);
@@ -318,7 +319,7 @@ final readonly class AccessControlService
         UserStatus $status,
         int $expectedVersion,
     ): void {
-        $this->authorize($context, AuthorizationResource::item('user', $id));
+        $this->authorizeChange($context, AuthorizationResource::item('user', $id));
         if ($id === $context->actorId() && !$status->canAuthenticate()) {
             throw new InvalidArgumentException('You cannot disable or suspend your own administrator account.');
         }
@@ -627,7 +628,7 @@ final readonly class AccessControlService
      */
     public function createRole(ExecutionContext $context, string $code, string $name): string
     {
-        $this->authorize($context, AuthorizationResource::collection('role'));
+        $this->authorizeChange($context, AuthorizationResource::collection('role'));
         $code = strtolower(trim($code));
         $name = trim($name);
         if (preg_match('/^[a-z][a-z0-9._-]{1,63}$/D', $code) !== 1) {
@@ -669,8 +670,8 @@ final readonly class AccessControlService
      */
     public function assignRole(ExecutionContext $context, string $userId, string $roleId): void
     {
-        $this->authorize($context, AuthorizationResource::item('user', $userId));
-        $this->authorize($context, AuthorizationResource::item('role', $roleId));
+        $this->authorizeChange($context, AuthorizationResource::item('user', $userId));
+        $this->authorizeChange($context, AuthorizationResource::item('role', $roleId));
         $actorId = $context->actorId();
         $at = $this->clock->now();
         $this->transactions->transactional(function () use ($context, $actorId, $userId, $roleId, $at): void {
@@ -702,8 +703,8 @@ final readonly class AccessControlService
      */
     public function revokeRole(ExecutionContext $context, string $userId, string $roleId): void
     {
-        $this->authorize($context, AuthorizationResource::item('user', $userId));
-        $this->authorize($context, AuthorizationResource::item('role', $roleId));
+        $this->authorizeChange($context, AuthorizationResource::item('user', $userId));
+        $this->authorizeChange($context, AuthorizationResource::item('role', $roleId));
         $actorId = $context->actorId();
         if ($actorId === $userId && $this->repository->roleCode($roleId) === 'administrator') {
             throw new InvalidArgumentException('You cannot remove your own administrator role.');
@@ -744,7 +745,7 @@ final readonly class AccessControlService
         string $scopeType = 'global',
         ?string $scopeIdentifier = null,
     ): string {
-        $this->authorize($context, AuthorizationResource::item('role', $roleId));
+        $this->authorizeChange($context, AuthorizationResource::item('role', $roleId));
         $actorId = $context->actorId();
         $capability = Capability::fromString($capability)->value();
         $scopeType = strtolower(trim($scopeType));
@@ -827,7 +828,7 @@ final readonly class AccessControlService
         array $selected,
         string $expectedSnapshot,
     ): void {
-        $this->authorize($context, AuthorizationResource::item('role', $roleId));
+        $this->authorizeChange($context, AuthorizationResource::item('role', $roleId));
         if (preg_match('/^[a-f0-9]{64}$/D', $expectedSnapshot) !== 1) {
             throw new InvalidArgumentException('The role grant snapshot is invalid.');
         }
@@ -863,7 +864,7 @@ final readonly class AccessControlService
             $expectedSnapshot,
         ): void {
             $this->repository->lockRole($roleId);
-            $this->authorize($context, AuthorizationResource::item('role', $roleId));
+            $this->authorizeChange($context, AuthorizationResource::item('role', $roleId));
             $current = $this->repository->roleGrantRecords($roleId);
             if (!hash_equals($expectedSnapshot, $this->grantSnapshot($current))) {
                 throw new InvalidArgumentException(
@@ -882,7 +883,7 @@ final readonly class AccessControlService
                     $kept[$capability] = true;
                     continue;
                 }
-                $this->authorize($context, AuthorizationResource::item('grant', $grant['id']));
+                $this->authorizeChange($context, AuthorizationResource::item('grant', $grant['id']));
                 $remove[] = $grant;
             }
             $add = array_values(array_diff(array_keys($normalized), array_keys($kept)));
@@ -955,10 +956,10 @@ final readonly class AccessControlService
      */
     public function revokeGrant(ExecutionContext $context, string $grantId): void
     {
-        $this->authorize($context, AuthorizationResource::item('grant', $grantId));
+        $this->authorizeChange($context, AuthorizationResource::item('grant', $grantId));
         $grant = $this->repository->grantRecord($grantId)
             ?? throw new InvalidArgumentException('The capability grant does not exist.');
-        $this->authorize($context, AuthorizationResource::item('role', $grant['role_id']));
+        $this->authorizeChange($context, AuthorizationResource::item('role', $grant['role_id']));
         $actorId = $context->actorId();
         $this->transactions->transactional(function () use ($actorId, $grantId, $grant): void {
             $this->repository->lockRole($grant['role_id']);
@@ -991,7 +992,7 @@ final readonly class AccessControlService
      */
     public function revokeToken(ExecutionContext $context, string $tokenId): void
     {
-        $this->authorize($context, AuthorizationResource::item('api_token', $tokenId));
+        $this->authorizeChange($context, AuthorizationResource::item('api_token', $tokenId));
         if ($this->repository->tokenSite($tokenId) !== $context->site()->identifier()) {
             throw new InvalidArgumentException('A token cannot be revoked outside its site context.');
         }
@@ -1025,7 +1026,7 @@ final readonly class AccessControlService
      */
     public function revokeSubjectTokens(ExecutionContext $context, string $userId, string $reason): int
     {
-        $this->authorize($context, AuthorizationResource::item('site', $context->site()->identifier()));
+        $this->authorizeChange($context, AuthorizationResource::item('site', $context->site()->identifier()));
         $actorId = $context->actorId();
         $reason = $this->reason($reason);
         $at = $this->clock->now();
@@ -1079,7 +1080,7 @@ final readonly class AccessControlService
         string $userId,
         string $reason,
     ): int {
-        $this->authorize($context, AuthorizationResource::item('user', $userId));
+        $this->authorizeChange($context, AuthorizationResource::item('user', $userId));
         $reason = $this->reason($reason);
         $at = $this->clock->now();
         return $this->transactions->transactional(function () use ($context, $userId, $reason, $at): int {
@@ -1224,6 +1225,12 @@ final readonly class AccessControlService
             Capability::fromString('users.manage'),
             $resource,
         );
+    }
+
+    private function authorizeChange(ExecutionContext $context, AuthorizationResource $resource): void
+    {
+        $this->authorize($context, $resource);
+        IdentityWriteDelegation::assertAllowed($context, $resource, $this->clock->now());
     }
 
     /**
