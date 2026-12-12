@@ -44,6 +44,7 @@ use Kumwe\App\Studio\Application\Composition\StudioPublishedBlueprintUnavailable
 use Kumwe\App\Studio\Application\Composition\StudioPublishedContentRenderer;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedEnhancementRuntime;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedStylesheet;
+use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
 use Kumwe\App\Tests\Support\AuthorizationContext;
 use Kumwe\App\Http\Middleware\SecurityHeadersMiddleware;
 use Kumwe\Producer\Deployment\StudioBrowserAssetLocator;
@@ -155,7 +156,7 @@ final class PublishedContentHandlerTest extends TestCase
             (string) $response->getBody(),
         );
         self::assertSame(
-            'public, max-age=60, stale-while-revalidate=300',
+            'public, no-cache, must-revalidate',
             $response->getHeaderLine('Cache-Control'),
         );
         self::assertSame('noindex, nofollow, noarchive', $response->getHeaderLine('X-Robots-Tag'));
@@ -181,6 +182,7 @@ final class PublishedContentHandlerTest extends TestCase
         $response = $this->handler($studio, $active)->handle($this->request('/insights/roadmap'));
 
         self::assertSame(200, $response->getStatusCode());
+        self::assertSame('public, max-age=60, stale-while-revalidate=300', $response->getHeaderLine('Cache-Control'));
         self::assertSame(
             'article|/insights/roadmap|https://public.kumwe.test/insights/roadmap|Arabic roadmap|'
                 . '<p>Legacy <strong>body</strong>.</p>|ocean|#0777af',
@@ -188,6 +190,29 @@ final class PublishedContentHandlerTest extends TestCase
         );
         self::assertInstanceOf(ActiveLocale::class, $active);
         self::assertSame('ar', $active->locale()->toString());
+    }
+
+    /**
+     * Keep withdrawn block content private until its renderer or an approved successor is available.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testWithdrawnBlockReturnsAnUncacheableServiceInterruption(): void
+    {
+        $studio = $this->createMock(StudioPublishedContentRenderer::class);
+        $studio->expects(self::once())
+            ->method('render')
+            ->willThrowException(new StudioPublishedBlockRendererUnavailable('grid', '1.0.0', 'grid-block-r1'));
+        $active = null;
+
+        $response = $this->handler($studio, $active)->handle($this->request('/insights/roadmap'));
+
+        self::assertSame(503, $response->getStatusCode());
+        self::assertSame('no-store', $response->getHeaderLine('Cache-Control'));
+        self::assertSame('60', $response->getHeaderLine('Retry-After'));
+        self::assertSame('', (string) $response->getBody());
     }
 
     /**

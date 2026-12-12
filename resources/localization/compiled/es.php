@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for es, carrying 2674 messages.
+ * Compiled interface message catalogue for es, carrying 2675 messages.
  *
  * Generated from es.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'Studio guardó este elemento.',
     'core.administrator.content_form.studio_dependent_entries_remain' => 'Los demás elementos de este tipo conservan la versión actual hasta que se migren.',
     'core.administrator.content_form.studio_item_adopts_successor' => 'Este elemento adopta la nueva versión del tipo; sus valores se conservan.',
+    'core.administrator.content_form.studio_item_block_upgrade' => 'Este elemento usa una versión más reciente de un bloque de extensión. Guarda para aplicar la actualización. El diseño anterior se conserva en el historial de revisiones.',
     'core.administrator.content_form.studio_item_created' => 'Se crea un nuevo elemento de contenido en el estado inicial del flujo de trabajo.',
     'core.administrator.content_form.studio_item_layout_detached' => 'El diseño propio de este elemento se creó para otra versión de su tipo de contenido o para otro tema del sitio, por lo que no se usa. Se conserva.',
     'core.administrator.content_form.studio_item_layout_inherited' => 'Este elemento vuelve a usar el diseño de su tipo de contenido.',

@@ -2268,6 +2268,7 @@ final class ContainerFactory
             self::service($container, StudioCoreCatalog::class),
             self::service($container, StudioBlockRendererRuntime::class),
             self::service($container, Translator::class),
+            self::service($container, StudioPublishedCompositionGuard::class),
         ), true);
         $container->share(
             StudioContextualAuthoringConfigurationProvider::class,

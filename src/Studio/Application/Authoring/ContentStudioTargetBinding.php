@@ -30,6 +30,7 @@ final readonly class ContentStudioTargetBinding
      * @param  string  $generation    Digest of the runtime generation, active release and exact declaration.
      * @param  string  $canonical     Canonical declaration bytes from the signed package.
      * @param  array<string, CanonicalCompositionDocument>  $fieldAdapters  Approved adapter by Content data key.
+     * @param  ?string  $package  Exact signed registry owner, independent of portable owner labels.
      *
      * @since  2.0.0
      */
@@ -40,6 +41,7 @@ final readonly class ContentStudioTargetBinding
         public string $generation,
         public string $canonical,
         public array $fieldAdapters = [],
+        public ?string $package = null,
     ) {
     }
 

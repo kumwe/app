@@ -39,7 +39,7 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 
 ## Current App truth
 
-App uses Studio `0.1.0-beta.13`, Producer `0.8.0` and Extension SDK `0.4.1`.
+App uses Studio `0.1.0-beta.14`, Producer `0.9.0` and Extension SDK `0.4.2`.
 [`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json) records the exact packages.
 The block revisions, schemas and stored layouts did not change in the upgrade from beta.11.
 
@@ -143,7 +143,10 @@ and compiled assets. Production bootstrap and the three-engine deployment checks
 Once that blank-site test succeeds, the external driver installs signed extensions through the ZIP's
 own PHP services. The `@packaged-signed-target` journey saves a multiline summary and a two-column
 pattern, reopens the mapped item, then verifies both in the authenticated preview and on the published
-page. The application runs without the checkout's dependencies or test files.
+page. On this isolated installation it then disables the owner, rejects a signed incompatible package,
+reactivates the original and upgrades the grid. It checks the public response during each interruption
+and compares the stored layout before and after confirmation, including its historical bytes.
+The application runs without the checkout's dependencies or test files.
 
 The journey is automated in `tests/Browser/studio-authoring.spec.ts` on Chromium desktop and mobile, with its
 interface locale as a parameter, and in `tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php`
@@ -201,8 +204,8 @@ replaces the checks on save, preview and publication.
   coordinates restores it. The signed App fixture contributes a reusable grid pattern. Every nested block
   must match an admitted dependency and its lock. The browser journey checks the expanded grid on save,
   reopen, preview and publication. A signed adapter can select the App's multiline control for a plain
-  string. Content models still lack extension field kinds. Applying a versioned
-  composition migration also requires a supported predecessor and successor with an executable migration.
+  string. Content models still lack extension field kinds. The [signed item upgrade](#signed-item-block-upgrades)
+  supports exact, lossless changes to the block coordinates of an individual layout.
 
 The model-version composition route,
 `/administrator/content-models/{id}/versions/{version}/composition`, remains a transitional Blueprint-only
@@ -346,6 +349,44 @@ active package and grants the compiled control only for Content editing. The con
 disclosed, unformatted strings at the top level. Focus alone leaves the item clean. Saving preserves
 line breaks. Removing the mapping restores the ordinary string editor after reopening the item.
 The portable document contains no executable extension code.
+
+### Signed item block upgrades
+
+For a compatible block replacement, ship a canonical `migration` document and a matching
+`contributions.composition.host_bindings` entry in the signed successor package. The active
+package must own the mapped target, migration and live block definition. The following members of
+the migration document select the Content profile for the product fixture.
+
+```json
+{
+  "artifactKinds": ["block-definition"],
+  "sourceVersions": "1.0.0",
+  "targetVersion": "1.1.0",
+  "lossClassification": "lossless",
+  "extensions": {
+    "kumwe.app/content-block": {
+      "targetId": "kumwe.contract-manifest-seven/product-content",
+      "type": "kumwe.contract-manifest-seven/grid",
+      "fromRevision": "grid-block-r1",
+      "toRevision": "grid-block-r2"
+    }
+  }
+}
+```
+
+Rehearse the upgrade on a staging copy first. Disabling the owner leaves the structured Content
+editor available. If installation fails before replacing the release, reactivate the previous
+trusted package and reopen the item. Studio HTML revalidates on each request. An unavailable
+pinned renderer causes an uncacheable HTTP 503, including after a version change until a compatible
+layout has been approved. Plan a maintenance window for affected public pages.
+
+An editor with Blueprint permission reopens the item and reviews the proposed layout. The host
+requires one exact forward step for each changed lock. It updates nested node versions and checks
+all existing properties, bindings, slots, model, theme and renderers against the live publication
+rules. **Save item** requests explicit confirmation before storing a new layout revision. Opening
+the editor leaves the old revision and its pointer untouched. The original remains in history
+after confirmation. This profile excludes shared type layouts, pinned integrity changes, ambiguous
+or lossy steps, version ranges and custom transformations.
 
 ## Implementation sequence and outstanding work
 

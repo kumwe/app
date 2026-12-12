@@ -14,6 +14,8 @@ use Kumwe\App\Http\Middleware\SecurityHeadersMiddleware;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedContentRenderer;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedEnhancementRuntime;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedStylesheet;
+use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
+use Laminas\Diactoros\Response\EmptyResponse;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
@@ -95,7 +97,12 @@ final readonly class HomePageHandler implements RequestHandlerInterface
         $binding = $record === null
             ? ['template' => null, 'color_scheme' => null]
             : $this->pages->presentationBindingFor($record);
-        $studioResult = $record === null ? null : $this->studio?->render($record);
+        try {
+            $studioResult = $record === null ? null : $this->studio?->render($record);
+        } catch (StudioPublishedBlockRendererUnavailable) {
+            return new EmptyResponse(503, ['Cache-Control' => 'no-store', 'Retry-After' => '60']);
+        }
+
         $studioBody = $studioResult?->html;
         $studioEnhancement = $studioResult === null ? null : $this->enhancements?->locationFor($studioResult);
         $template = $record === null
@@ -115,7 +122,9 @@ final readonly class HomePageHandler implements RequestHandlerInterface
             : $this->languages->alternates($record, '/');
 
         $headers = [
-            'Cache-Control' => 'public, max-age=60, stale-while-revalidate=300',
+            'Cache-Control' => $studioResult === null
+                ? 'public, max-age=60, stale-while-revalidate=300'
+                : 'public, no-cache, must-revalidate',
         ];
         if (!$this->renderer->searchIndexingEnabled()) {
             $headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';

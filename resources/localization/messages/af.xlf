@@ -13076,6 +13076,15 @@
         <target>’n Nuwe herbruikbare inhoudtipe word uit hierdie ontwerp geskep en hierdie item neem dit aan.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.studio_item_block_upgrade">
+      <notes>
+        <note category="context">Warning shown before accepting a signed extension block version update for one item.</note>
+      </notes>
+      <segment>
+        <source>This item uses a newer version of an extension block. Save to apply the update. The previous layout remains in the revision history.</source>
+        <target>Hierdie item gebruik ’n nuwer weergawe van ’n uitbreidingsblok. Stoor om die bywerking toe te pas. Die vorige uitleg bly in die hersieningsgeskiedenis.</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.studio_item_layout_kept">
       <notes>
         <note category="context">Save consequence the contextual Studio shows before an item is saved with a layout of its own, which differs from its content type's layout. It names the item's entry and its item Blueprint as the saved artifacts.</note>

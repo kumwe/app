@@ -34,6 +34,7 @@ final readonly class ContentStudioAuthoringState
      *         differs from `$blueprint` only while the item keeps its own layout; null on a blank canvas.
      * @param  ?EntryCompositionOverrides  $overrides      The persisted item's override record, when it has one.
      * @param  list<stdClass>              $diagnostics    Canonical diagnostics the session snapshot carries.
+     * @param  bool  $pendingMigration  A proposed version step still requires a confirmed layout save.
      *
      * @since  2.0.0
      */
@@ -48,6 +49,7 @@ final readonly class ContentStudioAuthoringState
         public ?stdClass $typeBlueprint = null,
         public ?EntryCompositionOverrides $overrides = null,
         public array $diagnostics = [],
+        public bool $pendingMigration = false,
     ) {
     }
 

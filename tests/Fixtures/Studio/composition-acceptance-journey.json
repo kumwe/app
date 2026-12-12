@@ -102,7 +102,7 @@
           "path": "tests/Browser/studio-authoring.spec.ts",
           "marker": "blank creation defines a typed field, saves a reusable type and saves its item in one session"
         },
-        "automationNote": "Automated: compiled module with manifest integrity, PHP host ports only, no development-server or socket request (browser), plus tests/Architecture/StudioProductionRuntimeTest.php refusing Node.js, npm and Vite in images, services, entry points, install hooks and PHP processes. Not automated: authoring from a clean packaged start. The deployed-artifact lane runs without a database by design, and the production-topology job in .github/workflows/deployment-acceptance.yml does not yet drive a Studio session."
+        "automationNote": "The deployment workflow exercises @packaged-studio in a blank ZIP installation through the compiled module and PHP ports. Playwright runs outside the installation. tests/Architecture/StudioProductionRuntimeTest.php checks production runtime dependencies."
       },
       {
         "id": "contextual-core-and-extension-launch",
@@ -111,7 +111,7 @@
           "path": "tests/Browser/studio-authoring.spec.ts",
           "marker": "the existing item reopens with its exact revisions, saves, and refuses a stale concurrent save"
         },
-        "automationNote": "Core target automated from Content New/Edit. Not implemented: an extension-owned content area resolving through the same declaration. The extension SDK (manifest schema 6) declares block-definition, pattern, field-adapter, inspector, design-vocabulary and migration composition documents but no authoring-target kind, so an extension cannot declare a Studio target or bind its own resource authority; App declares one core target (kumwe.app/content-authoring) and must not invent a private declaration shape."
+        "automationNote": "Content New/Edit exercises the core declaration. The @packaged-signed-target browser journey uses the same hosted configuration for a schema 7 mapped Content type and checks its item-only save authority."
       },
       {
         "id": "exact-reopen-hydration",
@@ -183,7 +183,7 @@
           "path": "tests/Browser/studio-authoring.spec.ts",
           "marker": "a layout change with an extension block saves an immutable successor type version"
         },
-        "automationNote": "Automated: the admitted manifest-six grid block is inserted, configured through the inspector, saved into an immutable successor type version, previewed and publicly rendered in the browser journey. On every engine, tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php (testAnExtensionBlockIsAuthoredWithdrawnAndRestoredInTheContextualSession) installs and activates a signed manifest-six package, composes its grid into a new reusable type and saves an item; disabling the package withdraws the grid from the contextual catalogue while the item still opens with the unresolved grid preserved in its layout and lock and its values still save; a type save that could no longer lock the grid is refused (studio.authoring/unlocked-block); and an upgrade that keeps the exact block coordinates restores it. The App's canonical empty-section pattern, registered through the same contribution registrar as extension documents, is applied from the contextual palette by keyboard in the journey spec, and a Blueprint composing the section it creates is saved and locked in the integration journey. Not implemented: extension field-adapter use, because Content models carry no extension field kinds for an adapter to bind; extension pattern use, because the SDK fixture pattern depends on block types the fixture does not declare; and block-version migration, because no Kumwe App path applies a composition migration document and the SDK ships no fixture with a versioned block and its migration."
+        "automationNote": "The signed target journey uses the mapped multiline string adapter and a grid pattern through save, preview and publication. On the installed ZIP it disables the owner, rejects an incompatible release, restores the original and confirms an exact signed lossless block upgrade with immutable history. ContentStudioAuthoringJourneyIntegrationTest covers unresolved blocks, refused type saves and restoration of the same coordinate across database engines. Custom extension field kinds and arbitrary transformations are outside this profile."
       },
       {
         "id": "accessible-operation",

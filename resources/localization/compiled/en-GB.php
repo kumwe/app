@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for en-GB, carrying 2674 messages.
+ * Compiled interface message catalogue for en-GB, carrying 2675 messages.
  *
  * Generated from en-GB.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'Studio saved this item.',
     'core.administrator.content_form.studio_dependent_entries_remain' => 'Other items of this type keep the current version until they are migrated.',
     'core.administrator.content_form.studio_item_adopts_successor' => 'This item adopts the new type version; its values are kept.',
+    'core.administrator.content_form.studio_item_block_upgrade' => 'This item uses a newer version of an extension block. Save to apply the update. The previous layout remains in the revision history.',
     'core.administrator.content_form.studio_item_created' => 'A new content item is created in its initial workflow state.',
     'core.administrator.content_form.studio_item_layout_detached' => 'This item\'s own layout was made for another version of its content type or for another site theme, so it is not used. It is kept.',
     'core.administrator.content_form.studio_item_layout_inherited' => 'This item uses its content type\'s layout again.',

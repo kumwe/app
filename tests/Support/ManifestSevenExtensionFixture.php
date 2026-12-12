@@ -21,7 +21,9 @@ final class ManifestSevenExtensionFixture
     /**
      * Re-own the fixture before signing so repeated database journeys never reuse an installed release.
      *
-     * @param   string  $identifier  Unique package name in the integration vendor namespace.
+     * @param   string  $identifier    Unique package name in the integration vendor namespace.
+     * @param   bool    $upgrade       Include the signed grid successor and its one supported migration.
+     * @param   bool    $incompatible  Require an unavailable PHP version to simulate a failed upgrade.
      *
      * @return  string  Temporary ZIP archive for the production extension manager.
      *
@@ -29,7 +31,7 @@ final class ManifestSevenExtensionFixture
      *
      * @since   2.0.0
      */
-    public static function package(string $identifier): string
+    public static function package(string $identifier, bool $upgrade = false, bool $incompatible = false): string
     {
         $root = InstalledVersions::getInstallPath('kumwe/extension-sdk') . '/resources/fixtures/generations/manifest-7';
         $namespace = 'IntegrationStudioTarget\\R' . substr(hash('sha256', $identifier), 0, 12);
@@ -55,7 +57,13 @@ final class ManifestSevenExtensionFixture
                 }
                 $bytes = strtr($bytes, $replace);
                 if ($file === 'kumwe.json') {
-                    $bytes = self::withSummaryAdapter($bytes, str_replace('/', '.', $identifier));
+                    $owner = str_replace('/', '.', $identifier);
+                    $bytes = self::withSummaryAdapter($bytes, $owner);
+                    if ($upgrade) {
+                        $bytes = self::withGridUpgrade($bytes, $owner, $incompatible);
+                    }
+                } elseif ($upgrade && $file === 'src/GridPreviewRenderer.php') {
+                    $bytes = str_replace('Contributed grid:', 'Updated grid:', $bytes);
                 }
                 if (!$zip->addFromString($file, $bytes)) {
                     throw new RuntimeException('Cannot package the Studio target fixture.');
@@ -73,6 +81,81 @@ final class ManifestSevenExtensionFixture
         }
 
         return $archive;
+    }
+
+    /**
+     * Sign the new block and pattern together. The updated renderer still accepts every old property.
+     *
+     * @param   string  $bytes         Original fixture with the string adapter.
+     * @param   string  $owner         Contribution namespace.
+     * @param   bool    $incompatible  Refuse installation before switching the published generation.
+     *
+     * @return  string  Successor manifest bytes.
+     *
+     * @since   2.0.0
+     */
+    private static function withGridUpgrade(string $bytes, string $owner, bool $incompatible): string
+    {
+        $manifest = json_decode($bytes, true, 64, JSON_THROW_ON_ERROR);
+        if (
+            !is_array($manifest) || !is_array($manifest['requires'] ?? null)
+            || !is_array($manifest['contributions'] ?? null)
+            || !is_array($manifest['contributions']['composition'] ?? null)
+        ) {
+            throw new RuntimeException('Missing grid fixture manifest.');
+        }
+        $manifest['version'] = '1.1.0';
+        if ($incompatible) {
+            $manifest['requires']['php'] = '^9.0.0';
+        }
+        $composition = $manifest['contributions']['composition'];
+        foreach (['authoring_targets', 'documents'] as $group) {
+            if (!is_array($composition[$group] ?? null)) {
+                throw new RuntimeException('Missing signed grid documents.');
+            }
+            foreach ($composition[$group] as $index => $entry) {
+                if (!is_array($entry) || !is_string($entry['canonical'] ?? null)) {
+                    throw new RuntimeException('The grid fixture has no canonical document.');
+                }
+                // Bump owner labels, the block and every expanded pattern reference together.
+                $entry['canonical'] = strtr($entry['canonical'], [
+                    '"version":"1.0.0"' => '"version":"1.1.0"',
+                    '"grid-block-r1"' => '"grid-block-r2"',
+                    '"two-columns-r1"' => '"two-columns-r2"',
+                    '"maximum":12' => '"maximum":16',
+                ]);
+                $composition[$group][$index] = $entry;
+            }
+        }
+        if (!is_array($composition['documents'] ?? null) || !is_array($composition['host_bindings'] ?? null)) {
+            throw new RuntimeException('Missing grid fixture bindings.');
+        }
+        $id = $owner . '/upgrade-grid';
+        $composition['documents'][] = [
+            'kind' => 'migration',
+            'canonical' => CanonicalJson::stringify((object) [
+                'kind' => 'migration',
+                'contractVersion' => '0.1-draft',
+                'id' => $id,
+                'version' => '1.1.0',
+                'owner' => (object) ['id' => $owner . '/catalog', 'version' => $manifest['version']],
+                'label' => (object) ['key' => $id, 'defaultMessage' => 'Upgrade the grid'],
+                'artifactKinds' => ['block-definition'],
+                'sourceVersions' => '1.0.0',
+                'targetVersion' => '1.1.0',
+                'lossClassification' => 'lossless',
+                'extensions' => (object) ['kumwe.app/content-block' => (object) [
+                    'targetId' => $owner . '/product-content',
+                    'type' => $owner . '/grid',
+                    'fromRevision' => 'grid-block-r1',
+                    'toRevision' => 'grid-block-r2',
+                ]],
+            ]),
+        ];
+        $composition['host_bindings'][] = ['kind' => 'migration', 'id' => $id];
+        $manifest['contributions']['composition'] = $composition;
+
+        return json_encode($manifest, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
     }
 
     /**

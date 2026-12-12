@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for he, carrying 2674 messages.
+ * Compiled interface message catalogue for he, carrying 2675 messages.
  *
  * Generated from he.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'Studio שמר פריט זה.',
     'core.administrator.content_form.studio_dependent_entries_remain' => 'פריטים אחרים מסוג זה שומרים על הגרסה הנוכחית עד שיועברו.',
     'core.administrator.content_form.studio_item_adopts_successor' => 'פריט זה מאמץ את גרסת הסוג החדשה; הערכים שלו נשמרים.',
+    'core.administrator.content_form.studio_item_block_upgrade' => 'פריט זה משתמש בגרסה חדשה יותר של בלוק הרחבה. יש לשמור כדי להחיל את העדכון. הפריסה הקודמת נשמרת בהיסטוריית הגרסאות.',
     'core.administrator.content_form.studio_item_created' => 'פריט תוכן חדש נוצר במצב תהליך העבודה ההתחלתי שלו.',
     'core.administrator.content_form.studio_item_layout_detached' => 'הפריסה הייחודית של פריט זה נוצרה עבור גרסה אחרת של סוג התוכן שלו או עבור ערכת עיצוב אחרת של האתר, ולכן אינה בשימוש. היא נשמרת.',
     'core.administrator.content_form.studio_item_layout_inherited' => 'פריט זה משתמש שוב בפריסה של סוג התוכן שלו.',

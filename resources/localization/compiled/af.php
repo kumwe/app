@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for af, carrying 2674 messages.
+ * Compiled interface message catalogue for af, carrying 2675 messages.
  *
  * Generated from af.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'Studio het hierdie item gestoor.',
     'core.administrator.content_form.studio_dependent_entries_remain' => 'Ander items van hierdie tipe behou die huidige weergawe totdat hulle gemigreer word.',
     'core.administrator.content_form.studio_item_adopts_successor' => 'Hierdie item neem die nuwe tipeweergawe aan; sy waardes word behou.',
+    'core.administrator.content_form.studio_item_block_upgrade' => 'Hierdie item gebruik ’n nuwer weergawe van ’n uitbreidingsblok. Stoor om die bywerking toe te pas. Die vorige uitleg bly in die hersieningsgeskiedenis.',
     'core.administrator.content_form.studio_item_created' => '’n Nuwe inhoudsitem word in sy aanvanklike werkvloeistatus geskep.',
     'core.administrator.content_form.studio_item_layout_detached' => 'Hierdie item se eie uitleg is vir ’n ander weergawe van sy inhoudtipe of vir ’n ander werfvoorkoms gemaak en word dus nie gebruik nie. Dit word behou.',
     'core.administrator.content_form.studio_item_layout_inherited' => 'Hierdie item gebruik weer sy inhoudtipe se uitleg.',

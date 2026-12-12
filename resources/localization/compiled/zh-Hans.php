@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for zh-Hans, carrying 2674 messages.
+ * Compiled interface message catalogue for zh-Hans, carrying 2675 messages.
  *
  * Generated from zh-Hans.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'Studio 已保存此项内容。',
     'core.administrator.content_form.studio_dependent_entries_remain' => '此类型的其他项在迁移之前保留当前版本。',
     'core.administrator.content_form.studio_item_adopts_successor' => '此项将采用新的类型版本；其值将保留。',
+    'core.administrator.content_form.studio_item_block_upgrade' => '此内容使用较新版本的扩展区块。保存即可应用更新。原布局仍保留在修订历史记录中。',
     'core.administrator.content_form.studio_item_created' => '将以初始工作流状态创建一个新的内容项。',
     'core.administrator.content_form.studio_item_layout_detached' => '此项自己的布局是为其内容类型的另一个版本或另一个站点主题创建的，因此不会使用。该布局会被保留。',
     'core.administrator.content_form.studio_item_layout_inherited' => '此项将重新使用其内容类型的布局。',

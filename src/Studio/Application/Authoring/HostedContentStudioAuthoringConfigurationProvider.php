@@ -257,7 +257,9 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             [$document, $blockIssues] = $this->catalog->consistently(
                 fn (): array => [
                     $this->deployment($context, $session, $csrfToken),
-                    $blueprint === null ? [] : $this->catalog->blockIssues($blueprint),
+                    $blueprint === null ? [] : $this->catalog->blockIssues(
+                        $this->catalog->migrationDraft($context->site(), $session, $blueprint) ?? $blueprint,
+                    ),
                 ],
             );
             $json = $this->emitter->document(self::MOUNT_ID, $document);
