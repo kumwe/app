@@ -7,6 +7,7 @@ namespace Kumwe\App\BusinessSurface\Delivery\Portal;
 use InvalidArgumentException;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordDefinitionUnavailable;
+use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordNotFound;
 use Kumwe\App\BusinessSurface\Application\BusinessSurface;
 use Kumwe\App\BusinessSurface\Application\GeneratedBusinessActionStepUp;
 use Kumwe\App\BusinessSurface\Application\GeneratedBusinessStepUpInputRejected;
@@ -81,7 +82,7 @@ final readonly class PortalBusinessSurfaceHandler implements RequestHandlerInter
     {
         try {
             return $this->availableResponse($request);
-        } catch (BusinessRecordDefinitionUnavailable) {
+        } catch (BusinessRecordDefinitionUnavailable | BusinessRecordNotFound) {
             // Navigations need a document Firefox can render, including when a hidden action is requested.
             // Keep absence and policy denial indistinguishable, as on the administrator surface.
             if (
@@ -112,6 +113,7 @@ final readonly class PortalBusinessSurfaceHandler implements RequestHandlerInter
      * @return  ResponseInterface  Generated page, redirect, or step-up validation response.
      *
      * @throws  BusinessRecordDefinitionUnavailable  When the definition is absent or intentionally hidden.
+     * @throws  BusinessRecordNotFound              When the record is absent or outside the caller's scope.
      *
      * @since   2.0.0
      */
