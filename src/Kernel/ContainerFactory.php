@@ -452,6 +452,7 @@ use Kumwe\App\Studio\Infrastructure\Host\RandomStudioResourceContextKeyFactory;
 use Kumwe\App\Studio\Infrastructure\Host\SodiumStudioMutationOutcomeCodec;
 use Kumwe\App\Studio\Infrastructure\Observability\StructuredLogStudioPreviewActivityRecorder;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentProjectionBindingRepository;
+use Kumwe\App\Studio\Infrastructure\Authoring\ExtensionContentStudioTargetBindings;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentStudioAuthoringContextRepository;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentStudioAuthoringContextPurger;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineStudioHostStorage;
@@ -2352,6 +2353,10 @@ final class ContainerFactory
             self::service($container, ContentService::class),
             self::service($container, ClockInterface::class),
             $configuration->administratorSessionSeconds,
+            new ExtensionContentStudioTargetBindings(
+                self::service($container, ExtensionContributionRegistrySet::class),
+                $configuration->studioContentTargets,
+            ),
         ), true);
         $container->share(StudioHostSessionAuthority::class, static fn (
             Container $container,

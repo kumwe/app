@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Studio\Application\Authoring;
 
 use Kumwe\App\Studio\Domain\Host\StudioHostSession;
+use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
 use stdClass;
 
 /**
@@ -26,6 +27,7 @@ final readonly class ContentStudioAuthoringSession
      * @param  ContentStudioAuthoringTarget  $target       Freshly re-authorized Content target.
      * @param  string                        $generation   Live session generation proven by authorization.
      * @param  list<string>                  $permissions  Sorted canonical Studio permissions in force.
+     * @param  ?ContentStudioTargetBinding  $binding  Active resource owner, when explicitly mapped.
      *
      * @since  2.0.0
      */
@@ -34,6 +36,7 @@ final readonly class ContentStudioAuthoringSession
         public ContentStudioAuthoringTarget $target,
         public string $generation,
         public array $permissions,
+        public ?ContentStudioTargetBinding $binding = null,
     ) {
     }
 
@@ -70,7 +73,35 @@ final readonly class ContentStudioAuthoringSession
      */
     public function resourceContext(): stdClass
     {
-        return ContentStudioAuthoringDocuments::resourceContext($this->host, $this->target);
+        return ContentStudioAuthoringDocuments::resourceContext($this->host, $this->target, $this->binding);
+    }
+
+    /**
+     * Identify the target only from authorized coordinates.
+     *
+     * @return  string  Qualified target identifier.
+     *
+     * @since   2.0.0
+     */
+    public function targetId(): string
+    {
+        return $this->binding === null ? ContentStudioAuthoringTarget::TARGET_ID : $this->binding->id;
+    }
+
+    /**
+     * Constrain explicitly mapped starts to the selected type.
+     *
+     * @return  list<string>  Permitted start kinds.
+     *
+     * @since   2.0.0
+     */
+    public function availableStarts(): array
+    {
+        if ($this->target->intent === StudioAuthoringIntent::Edit) {
+            return ['existing'];
+        }
+
+        return $this->binding === null ? ['blank', 'from-type'] : ['from-type'];
     }
 
     /**

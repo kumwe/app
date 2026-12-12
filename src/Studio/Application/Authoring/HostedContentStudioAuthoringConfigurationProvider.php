@@ -246,6 +246,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
                 $target,
                 $snapshot->generation,
                 $snapshot->permissions,
+                $this->contexts->targetBinding($context, $target),
             );
             $module = $this->assets->locate('browser-module');
             // One projection answers every catalog member the deployment carries, so its payloads,
@@ -304,7 +305,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             'mount' => '#' . self::MOUNT_ID,
             'release' => $this->emitter->releaseBinding(),
             'launch' => (object) [
-                'targetId' => ContentStudioAuthoringTarget::TARGET_ID,
+                'targetId' => $session->targetId(),
                 'intent' => $session->target->intent->value,
                 'resourceContext' => $resourceContext,
                 'start' => self::start($session->target),

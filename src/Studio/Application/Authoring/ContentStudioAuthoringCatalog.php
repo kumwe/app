@@ -224,16 +224,19 @@ final readonly class ContentStudioAuthoringCatalog
     /**
      * The Content authoring target declaration bound to this catalog.
      *
+     * @param   ?ContentStudioTargetBinding  $binding  Admitted owner or null for core.
+     *
      * @return  stdClass  Schema-valid `authoring-target` declaration.
      *
      * @since   2.0.0
      */
-    public function declaration(): stdClass
+    public function declaration(?ContentStudioTargetBinding $binding = null): stdClass
     {
-        return ContentStudioAuthoringDocuments::declaration(
-            $this->contributionDependencies(),
-            $this->core->coreLayout,
-        );
+        $target = $binding?->declaration() ?? ContentStudioAuthoringDocuments::declaration();
+        $target->contributionDependencies = $this->contributionDependencies();
+        $target->coreLayout = $this->core->coreLayout;
+
+        return $target;
     }
 
     /**

@@ -107,7 +107,7 @@ final class EnvironmentTest extends TestCase
     }
 
     /**
-     * The Studio browser asset origin is an allow-listed deployment setting, read from the process
+     * The Studio asset origin and type bindings are allow-listed settings, read from the process
      * environment like every other `KUMWE_` selector; an unlisted variable never reaches the configuration.
      *
      * @return  void
@@ -119,12 +119,13 @@ final class EnvironmentTest extends TestCase
         $file = tempnam(sys_get_temp_dir(), 'kumwe-env-');
         self::assertIsString($file);
         self::assertNotFalse(file_put_contents($file, ''));
-        $names = ['KUMWE_STUDIO_BROWSER_BASE_URL', 'KUMWE_STUDIO_UNLISTED'];
+        $names = ['KUMWE_STUDIO_BROWSER_BASE_URL', 'KUMWE_STUDIO_CONTENT_TARGETS', 'KUMWE_STUDIO_UNLISTED'];
         $originals = [];
         foreach ($names as $name) {
             $originals[$name] = getenv($name);
         }
         putenv('KUMWE_STUDIO_BROWSER_BASE_URL=http://127.0.0.1:8081');
+        putenv('KUMWE_STUDIO_CONTENT_TARGETS=[]');
         putenv('KUMWE_STUDIO_UNLISTED=ignored');
 
         try {
@@ -133,6 +134,7 @@ final class EnvironmentTest extends TestCase
                 'http://127.0.0.1:8081',
                 $environment->string('KUMWE_STUDIO_BROWSER_BASE_URL', 'https://cdn.jsdelivr.net/npm'),
             );
+            self::assertSame('[]', $environment->string('KUMWE_STUDIO_CONTENT_TARGETS'));
             self::assertNull($environment->optionalString('KUMWE_STUDIO_UNLISTED'));
         } finally {
             unlink($file);

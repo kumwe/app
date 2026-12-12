@@ -14,6 +14,13 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
+### Extension-owned Content authoring
+
+- Adopt Extension SDK 0.4.0. Resolve signed schema-7 targets through the live extension registry.
+  Sites may map individual Content types to an item-only editor with the existing PHP policy,
+  optimistic concurrency, preview and publication boundaries. New mappings are opt-in.
+- Refuse cross-target starts and invalidate existing sessions on owner withdrawal or generation changes.
+
 ### Contextual Studio authoring after App beta.7
 
 - Adopt the eight Studio beta.11 packages with Producer 0.7.0 and Extension SDK 0.3.7. Generate

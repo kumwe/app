@@ -8,6 +8,10 @@ use Kumwe\Record\Model\BusinessRecordReplayWindow;
 use Kumwe\App\Extension\Application\Package\PackageConformanceMode;
 use Kumwe\App\Infrastructure\Observability\ObservabilityContract;
 use Kumwe\App\Shared\Infrastructure\Configuration\Environment;
+use Kumwe\Context\Value\SiteContext;
+use Kumwe\Producer\Error\ContractGrammar;
+use Ramsey\Uuid\Rfc4122\Validator as UuidValidator;
+use Ramsey\Uuid\Uuid;
 use JsonException;
 use InvalidArgumentException;
 use ValueError;
@@ -137,7 +141,85 @@ final class ConfigurationFactory
             ),
             capacityProfile: strtolower($environment->string('KUMWE_CAPACITY_PROFILE', 'baseline')),
             databaseDataPath: $environment->optionalString('KUMWE_DATABASE_DATA_PATH'),
+            studioContentTargets: $this->studioContentTargets(
+                $environment->string('KUMWE_STUDIO_CONTENT_TARGETS', '[]'),
+            ),
         );
+    }
+
+    /**
+     * Index explicit host bindings independently of which extension releases are currently trusted.
+     *
+     * A misspelled or ambiguous binding must stop boot. Otherwise a type intended for a restricted
+     * extension editor could silently open the core editor. Live availability is checked at use time.
+     *
+     * @param   string  $encoded  JSON array of site, contentTypeId and targetId objects.
+     *
+     * @return  array<array-key, array<string, string>>  Qualified targets by normalized site and type UUID.
+     *
+     * @throws  InvalidArgumentException  When the setting cannot name unambiguous extension targets.
+     *
+     * @since   2.0.0
+     */
+    private function studioContentTargets(string $encoded): array
+    {
+        try {
+            $rows = json_decode($encoded, false, 4, JSON_THROW_ON_ERROR);
+        } catch (JsonException $exception) {
+            throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS must be valid JSON.', 0, $exception);
+        }
+        if (!is_array($rows)) {
+            throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS must be a JSON array.');
+        }
+
+        $targets = [];
+        $uuid = new UuidValidator();
+        foreach ($rows as $row) {
+            if (
+                !$row instanceof \stdClass
+                || count(get_object_vars($row)) !== 3
+                || !is_string($row->site ?? null)
+                || !is_string($row->contentTypeId ?? null)
+                || !is_string($row->targetId ?? null)
+            ) {
+                throw new InvalidArgumentException(
+                    'Each KUMWE_STUDIO_CONTENT_TARGETS entry needs exactly site, contentTypeId and targetId strings.',
+                );
+            }
+            try {
+                $site = SiteContext::fromString($row->site)->identifier();
+            } catch (InvalidArgumentException $exception) {
+                throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS has an invalid site.', 0, $exception);
+            }
+            $type = strtolower($row->contentTypeId);
+            if (strlen($type) !== 36 || !$uuid->validate($type) || $type === Uuid::NIL || $type === Uuid::MAX) {
+                throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS requires a Content type UUID.');
+            }
+            $namespace = explode('/', $row->targetId, 2)[0];
+            if (
+                !ContractGrammar::isQualifiedName($row->targetId)
+                || !str_contains($namespace, '.')
+                || $namespace === 'kumwe.app'
+                || str_starts_with($namespace, 'core.')
+                || str_starts_with($namespace, 'studio.')
+            ) {
+                throw new InvalidArgumentException(
+                    'KUMWE_STUDIO_CONTENT_TARGETS requires a qualified extension targetId.',
+                );
+            }
+            if (isset($targets[$site][$type])) {
+                throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS repeats a site and Content type.');
+            }
+            $targets[$site][$type] = $row->targetId;
+        }
+
+        // json_decode keeps the last duplicate key. The three admitted string grammars exclude
+        // quotes, so any extra member delimiter in this flat list identifies an overwritten key.
+        if (preg_match_all('/"\s*:/', $encoded) !== 3 * count($rows)) {
+            throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS contains duplicate object members.');
+        }
+
+        return $targets;
     }
 
     /**

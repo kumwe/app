@@ -100,6 +100,7 @@ final readonly class StudioMachineAuthoringGateway
         $target = $this->target($context, $intent, $contentId, $contentTypeId, $contentTypeVersion);
         try {
             $contextKey = $this->contexts->open($context, $target);
+            $binding = $this->contexts->targetBinding($context, $target);
             $snapshot = $this->sessions->open(
                 $context,
                 StudioSessionMode::Hybrid,
@@ -122,6 +123,7 @@ final readonly class StudioMachineAuthoringGateway
             $target,
             $snapshot->generation,
             $snapshot->permissions,
+            $binding,
         );
 
         return new StudioMachineAuthoringSession(
@@ -131,9 +133,10 @@ final readonly class StudioMachineAuthoringGateway
             $target->intent,
             $session->resourceContext(),
             $session->permissions,
-            $target->intent === StudioAuthoringIntent::Edit ? ['existing'] : ['blank', 'from-type'],
+            $session->availableStarts(),
             self::typeReference($target),
             $target->returnPath,
+            $session->targetId(),
         );
     }
 

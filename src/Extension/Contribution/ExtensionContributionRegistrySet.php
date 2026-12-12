@@ -352,7 +352,7 @@ final readonly class ExtensionContributionRegistrySet
     private OwnedRuntimeContributionRegistry $compositionMigrations;
 
     /**
-     * Canonical Studio composition documents contributed by schema-6 packages.
+     * Canonical Studio composition documents contributed by schema-6 and newer packages.
      *
      * @var    OwnedRuntimeContributionRegistry
      * @since  2.0.0
@@ -366,6 +366,14 @@ final readonly class ExtensionContributionRegistrySet
      * @since  2.0.0
      */
     private OwnedRuntimeContributionRegistry $compositionHostBindings;
+
+    /**
+     * Owner-bound Studio targets admitted by schema 7.
+     *
+     * @var    StudioAuthoringTargetRegistry
+     * @since  2.0.0
+     */
+    private StudioAuthoringTargetRegistry $studioAuthoringTargets;
 
     /**
      * Executable preview renderers activated from reconciled documents and owner-local services.
@@ -503,6 +511,7 @@ final readonly class ExtensionContributionRegistrySet
             ),
         );
         $this->compositionHostBindings = new OwnedRuntimeContributionRegistry('composition_host_binding');
+        $this->studioAuthoringTargets = new StudioAuthoringTargetRegistry();
         $this->studioPreviewRenderers = new OwnedRuntimeContributionRegistry(
             'studio preview renderer',
             StudioPreviewBlockRenderer::class,
@@ -550,6 +559,7 @@ final readonly class ExtensionContributionRegistrySet
             'composition.migrations' => $this->compositionMigrations,
             'composition.documents' => $this->canonicalCompositionDocuments,
             'composition.host_bindings' => $this->compositionHostBindings,
+            'composition.authoring_targets' => $this->studioAuthoringTargets,
         ];
         if ($withCore) {
             CoreExtensionContributions::register(new CoreContributionRegistrar($this), $this->canonicalEncoder);
@@ -580,6 +590,7 @@ final readonly class ExtensionContributionRegistrySet
         ?array $runtimeEntry = null,
     ): OwnedExtensionBindingRegistrar {
         $this->claimOwnerNamespace($manifest->owner);
+        $this->studioAuthoringTargets->activate($manifest, $trust, $execution, $runtimeVersion, $runtimeEntry);
         (new CanonicalManifestActivator($this))->activate($manifest);
 
         return new OwnedExtensionBindingRegistrar(
@@ -1085,7 +1096,7 @@ final readonly class ExtensionContributionRegistrySet
     }
 
     /**
-     * Registry of the canonical Studio composition documents contributed by schema-6 packages.
+     * Registry of the canonical Studio composition documents contributed by schema-6 and newer packages.
      *
      * @return  OwnedRuntimeContributionRegistry  Declared canonical documents.
      *
@@ -1106,6 +1117,18 @@ final readonly class ExtensionContributionRegistrySet
     public function compositionHostBindings(): OwnedRuntimeContributionRegistry
     {
         return $this->compositionHostBindings;
+    }
+
+    /**
+     * Access Studio declarations through current runtime generation and owner trust.
+     *
+     * @return  StudioAuthoringTargetRegistry  Declarative authoring targets from signed manifests.
+     *
+     * @since   2.0.0
+     */
+    public function studioAuthoringTargets(): StudioAuthoringTargetRegistry
+    {
+        return $this->studioAuthoringTargets;
     }
 
     /**

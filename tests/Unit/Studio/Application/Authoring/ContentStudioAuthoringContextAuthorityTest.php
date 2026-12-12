@@ -27,6 +27,8 @@ use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextReposito
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextStale;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTarget;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTargetResolver;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioTargetBinding;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioTargetBindings;
 use Kumwe\App\Studio\Application\Host\StudioResourceContextKeyFactory;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
 use Kumwe\App\Tests\Support\AuthorizationContext;
@@ -287,6 +289,72 @@ final class ContentStudioAuthoringContextAuthorityTest extends TestCase
             self::fail('An unrelated Content logic failure must not be disguised as a context refusal.');
         } catch (LogicException $exception) {
             self::assertSame('unexpected failure', $exception->getMessage());
+        }
+    }
+
+    /**
+     * A context cannot move between core and an extension, or silently adopt a different owner generation.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testAnEntryContextRemainsBoundToTheActiveTargetGeneration(): void
+    {
+        $definition = self::definition();
+        $record = self::record(7);
+        $models = $this->createStub(ContentModelRepository::class);
+        $models->method('contentType')->willReturn($definition);
+        $content = $this->createStub(ContentRepository::class);
+        $content->method('find')->willReturn($record);
+        $context = self::context(['content.read', 'content.update']);
+        $target = (new ContentStudioAuthoringTargetResolver(AuthorizationContext::gateway()))->edit(
+            $context,
+            $record,
+            $definition,
+        );
+        $active = null;
+        $bindings = $this->createMock(ContentStudioTargetBindings::class);
+        $bindings->expects(self::atLeastOnce())
+            ->method('forModel')
+            ->with(SiteContext::DEFAULT, self::TYPE_ID)
+            ->willReturnCallback(static function () use (&$active): ?ContentStudioTargetBinding {
+                return $active;
+            });
+        [$authority, $contexts] = $this->authority($models, $content, bindings: $bindings);
+        $coreKey = $authority->open($context, $target);
+        [$original] = $this->authority($models, $content, $contexts);
+        self::assertSame($target->toArray(), $original->resolve($context, $coreKey)->toArray());
+
+        $path = dirname(__DIR__, 5)
+            . '/vendor/kumwe/extension-sdk/resources/fixtures/generations/manifest-7/kumwe.json';
+        $manifest = json_decode((string) file_get_contents($path), true, 64, JSON_THROW_ON_ERROR);
+        $canonical = $manifest['contributions']['composition']['authoring_targets'][0]['canonical'];
+        self::assertIsString($canonical);
+        $release = static fn (string $version): ContentStudioTargetBinding => new ContentStudioTargetBinding(
+            'kumwe.contract-manifest-seven/product-content',
+            'kumwe.contract-manifest-seven/product-editor',
+            'kumwe.contract-manifest-seven/product',
+            hash('sha256', $version . $canonical),
+            $canonical,
+        );
+        $active = $release('1.0.0');
+        $extensionKey = $authority->open($context, $target);
+        self::assertSame($target->toArray(), $authority->resolve($context, $extensionKey)->toArray());
+
+        foreach (
+            [
+                'newly bound type' => [$coreKey, $active],
+                'changed generation' => [$extensionKey, $release('1.0.1')],
+                'withdrawn target' => [$extensionKey, null],
+            ] as $case => [$key, $active]
+        ) {
+            try {
+                $authority->resolve($context, $key);
+                self::fail('A live context must not cross a binding change: ' . $case);
+            } catch (ContentStudioAuthoringContextRefused $refused) {
+                self::assertSame('The Studio Content authoring context was refused.', $refused->getMessage());
+            }
         }
     }
 
@@ -751,6 +819,7 @@ final class ContentStudioAuthoringContextAuthorityTest extends TestCase
      * @param   ContentStudioAuthoringContextRepository|null  $contexts  Optional context store double.
      * @param   ClockInterface|null                           $clock     Optional deterministic authority clock.
      * @param   int                                           $lifetime  Hard context lifetime in seconds.
+     * @param   ContentStudioTargetBindings|null              $bindings  Live extension mappings.
      *
      * @return  array{ContentStudioAuthoringContextAuthority, ContentStudioAuthoringContextRepository}
      *
@@ -762,6 +831,7 @@ final class ContentStudioAuthoringContextAuthorityTest extends TestCase
         ?ContentStudioAuthoringContextRepository $contexts = null,
         ?ClockInterface $clock = null,
         int $lifetime = 28_800,
+        ?ContentStudioTargetBindings $bindings = null,
     ): array {
         $contexts ??= new class implements ContentStudioAuthoringContextRepository {
             /**
@@ -951,6 +1021,7 @@ final class ContentStudioAuthoringContextAuthorityTest extends TestCase
                 ),
                 $clock,
                 $lifetime,
+                $bindings,
             ),
             $contexts,
         ];

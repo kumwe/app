@@ -39,12 +39,17 @@ contract. The browser suite covers keyboard insertion, typed inspector edits, it
 independent mounts. Distribution qualification also runs a blank-site journey from the installed ZIP,
 including an authenticated preview of the saved revision and the anonymous published result.
 
+The subsequent [SDK 0.4.0](https://github.com/kumwe/extension-sdk/pull/27) adds schema 7 and SPI 5.
+[Site-specific bindings](../configuration.md) can route selected Content types to trusted extension
+declarations. PHP checks ownership on every operation and limits the extension profile to item saves.
+Unmapped types use the core target. The setting defaults to an empty list.
+
 ### Remaining work before RC selection
 
 1. Qualify a published Studio release that draws the host's field values on the local canvas. Repeat the
    package, migration and browser checks against the exact release family before adoption.
-2. Exercise an extension-owned target and the complete contribution lifecycle in the integrated journey.
-   Verify field controls, patterns, version migration, withdrawal and recovery using admitted dependencies.
+2. Complete the integrated extension journey with a declared field control, a versioned block migration
+   and its recovery path. The current signed pattern and target tests do not prove these operations.
 3. Keep accepted-revision preview explicit. Decide whether an authorised, unsaved draft preview belongs
    in the RC and define the corresponding host contract before enabling it.
 4. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly

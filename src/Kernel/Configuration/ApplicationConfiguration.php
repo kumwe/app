@@ -106,6 +106,8 @@ final readonly class ApplicationConfiguration
      *          fails readiness instead of warning.
      * @param   ?string                        $databaseDataPath              Directory on the database data volume
      *          the 30% free-space reserve guardrail measures, or null when it is not visible to the application.
+     * @param   array<array-key, array<string, string>>  $studioContentTargets  Extension authoring target IDs
+     *          keyed by site and Content type UUID. An empty map keeps all Content types on the core editor.
      *
      * @throws  InvalidArgumentException  When a setting is malformed, a secret is too short or
      *          reused, an identity is not a stable identifier, or a production-only rule is violated.
@@ -146,6 +148,7 @@ final readonly class ApplicationConfiguration
         public int $sessionIdleSeconds = 1_800,
         public string $capacityProfile = 'baseline',
         public ?string $databaseDataPath = null,
+        public array $studioContentTargets = [],
     ) {
         if (!in_array($capacityProfile, ['baseline', 'enterprise'], true)) {
             throw new InvalidArgumentException('KUMWE_CAPACITY_PROFILE must be baseline or enterprise.');
