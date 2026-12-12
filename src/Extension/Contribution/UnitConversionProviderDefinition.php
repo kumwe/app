@@ -47,7 +47,7 @@ final readonly class UnitConversionProviderDefinition implements ContributionDef
      * Declare one conversion provider, the units it relates, and where it sits in resolution order.
      *
      * @param   string        $providerId  Namespaced identifier inside the declaring package's namespace.
-     * @param   list<string>  $units       Portable unit identifiers this provider is prepared to convert between.
+     * @param   array<mixed>  $units       Portable unit identifiers this provider is prepared to convert between.
      * @param   int           $priority    Resolution order, lowest first, between -128 and 127.
      *
      * @throws  InvalidArgumentException  When the identifier is not namespaced, the unit list is empty, over
@@ -64,20 +64,28 @@ final readonly class UnitConversionProviderDefinition implements ContributionDef
         if (preg_match('/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+){1,15}$/D', $providerId) !== 1) {
             throw new InvalidArgumentException('A unit conversion provider identifier must be namespaced.');
         }
+        if (!array_is_list($units)) {
+            throw new InvalidArgumentException('A unit conversion provider declaration member has the wrong type.');
+        }
         if ($units === [] || count($units) > self::MAXIMUM_UNITS) {
             throw new InvalidArgumentException('A unit conversion provider must declare between one and 64 units.');
         }
+        $identifiers = [];
         foreach ($units as $unit) {
+            if (!is_string($unit)) {
+                throw new InvalidArgumentException('A unit conversion provider unit must be a string.');
+            }
             if (preg_match(UnitConversionFactor::UNIT_PATTERN, $unit) !== 1) {
                 throw new InvalidArgumentException(
                     'A unit conversion provider unit must be a bounded portable identifier.',
                 );
             }
+            $identifiers[] = $unit;
         }
         if ($priority < -128 || $priority > 127) {
             throw new InvalidArgumentException('A unit conversion provider priority is outside its declared range.');
         }
-        $units = array_values(array_unique($units));
+        $units = array_values(array_unique($identifiers));
         sort($units, SORT_STRING);
         $this->units = $units;
     }
@@ -159,17 +167,10 @@ final readonly class UnitConversionProviderDefinition implements ContributionDef
         $providerId = $data['provider_id'];
         $units = $data['units'];
         $priority = $data['priority'];
-        if (!is_string($providerId) || !is_array($units) || !array_is_list($units) || !is_int($priority)) {
+        if (!is_string($providerId) || !is_array($units) || !is_int($priority)) {
             throw new InvalidArgumentException('A unit conversion provider declaration member has the wrong type.');
         }
-        $identifiers = [];
-        foreach ($units as $unit) {
-            if (!is_string($unit)) {
-                throw new InvalidArgumentException('A unit conversion provider unit must be a string.');
-            }
-            $identifiers[] = $unit;
-        }
 
-        return new self($providerId, $identifiers, $priority);
+        return new self($providerId, $units, $priority);
     }
 }

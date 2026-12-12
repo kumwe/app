@@ -46,7 +46,7 @@ final readonly class MoneyRateProviderDefinition implements ContributionDefiniti
      * Declare one rate provider, the currencies it prices, and where it sits in resolution order.
      *
      * @param   string        $providerId  Namespaced identifier inside the declaring package's namespace.
-     * @param   list<string>  $currencies  Uppercase ISO 4217 codes this provider is prepared to price between.
+     * @param   array<mixed>  $currencies  Uppercase ISO 4217 codes this provider is prepared to price between.
      * @param   int           $priority    Resolution order, lowest first, between -128 and 127.
      *
      * @throws  InvalidArgumentException  When the identifier is not namespaced, the currency list is empty,
@@ -63,18 +63,26 @@ final readonly class MoneyRateProviderDefinition implements ContributionDefiniti
         if (preg_match('/^[a-z][a-z0-9]*(?:[._-][a-z0-9]+){1,15}$/D', $providerId) !== 1) {
             throw new InvalidArgumentException('A money rate provider identifier must be namespaced.');
         }
+        if (!array_is_list($currencies)) {
+            throw new InvalidArgumentException('A money rate provider declaration member has the wrong type.');
+        }
         if ($currencies === [] || count($currencies) > self::MAXIMUM_CURRENCIES) {
             throw new InvalidArgumentException('A money rate provider must declare between one and 64 currencies.');
         }
+        $codes = [];
         foreach ($currencies as $currency) {
+            if (!is_string($currency)) {
+                throw new InvalidArgumentException('A money rate provider currency must be a string.');
+            }
             if (preg_match('/^[A-Z]{3}$/D', $currency) !== 1) {
                 throw new InvalidArgumentException('A money rate provider currency must be an ISO 4217 code.');
             }
+            $codes[] = $currency;
         }
         if ($priority < -128 || $priority > 127) {
             throw new InvalidArgumentException('A money rate provider priority is outside its declared range.');
         }
-        $currencies = array_values(array_unique($currencies));
+        $currencies = array_values(array_unique($codes));
         sort($currencies, SORT_STRING);
         $this->currencies = $currencies;
     }
@@ -154,17 +162,10 @@ final readonly class MoneyRateProviderDefinition implements ContributionDefiniti
         $providerId = $data['provider_id'];
         $currencies = $data['currencies'];
         $priority = $data['priority'];
-        if (!is_string($providerId) || !is_array($currencies) || !array_is_list($currencies) || !is_int($priority)) {
+        if (!is_string($providerId) || !is_array($currencies) || !is_int($priority)) {
             throw new InvalidArgumentException('A money rate provider declaration member has the wrong type.');
         }
-        $codes = [];
-        foreach ($currencies as $currency) {
-            if (!is_string($currency)) {
-                throw new InvalidArgumentException('A money rate provider currency must be a string.');
-            }
-            $codes[] = $currency;
-        }
 
-        return new self($providerId, $codes, $priority);
+        return new self($providerId, $currencies, $priority);
     }
 }

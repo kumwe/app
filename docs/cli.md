@@ -461,11 +461,15 @@ so a lockout is never made worse by a refusal over prose.
 
 ## Extensions
 
+For a signed install, set `PACKAGE_KEY_ID` and `PACKAGE_SIGNATURE` from the detached
+[signature document](extensions.md#install-and-lifecycle) for the matching archive. Use a management
+token with `extensions.manage` scoped to the site in the command.
+
 ```bash
 php bin/kumwe extension:list --site=corporate --token-file=/run/secrets/kumwe-extension-token
 php bin/kumwe extension:install /absolute/package.zip \
   --site=corporate --token-file=/run/secrets/kumwe-extension-token \
-  --key-id=KEY --signature=BASE64
+  --key-id="$PACKAGE_KEY_ID" --signature="$PACKAGE_SIGNATURE"
 php bin/kumwe extension:activate vendor/name \
   --site=corporate --token-file=/run/secrets/kumwe-extension-token
 php bin/kumwe extension:activate vendor/theme \

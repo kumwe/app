@@ -574,7 +574,15 @@ final readonly class DoctrineOutboxStore implements OutboxStore
         ]);
     }
 
-    /** Only settled rows can expire. Recompute their deadline after each dispatch or quarantine. */
+    /**
+     * Apply the retention window again after each dispatch or quarantine, including replay.
+     *
+     * @param   DateTimeImmutable  $now  Time of the state transition.
+     *
+     * @return  DateTimeImmutable  Earliest time the journaled terminal row can be removed.
+     *
+     * @since   2.0.0
+     */
     private function retainedUntil(DateTimeImmutable $now): DateTimeImmutable
     {
         return $now->add(new DateInterval(sprintf('P%dD', $this->retentionDays)));

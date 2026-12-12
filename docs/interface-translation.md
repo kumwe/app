@@ -76,7 +76,7 @@ segment     ::= [a-z0-9] [a-z0-9_-]*
 - **Never the source text.** `Save settings and design` is refused by name, with a message that says
   so, rather than by a generic grammar complaint.
 
-`Kumwe\App\Localization\Domain\MessageIdentifier` is the validator. `fromString()` checks the
+`Kumwe\Localization\Domain\MessageIdentifier` is the validator. `fromString()` checks the
 grammar; `ownedBy()` additionally proves the contributor may claim the namespace; `isValid()`
 answers without raising, which is what the compiler and the extraction gate use to report every
 offending identifier in one pass.
@@ -272,22 +272,37 @@ your-extension/
       en-GB.php          generated, what the runtime reads
 ```
 
-Every identifier sits under your package namespace: `acme.tools.dashboard.title` for `acme/tools`.
-`MessageIdentifier::ownedBy($identifier, 'acme.tools')` is the check, and it refuses an identifier
-that claims another owner's namespace.
+For new messages, use identifiers under your package namespace. For example, check
+`acme.tools.dashboard.title` with
+`Kumwe\Localization\Domain\MessageIdentifier::ownedBy('acme.tools.dashboard.title', 'acme.tools')`
+when building the catalogue. The runtime reads the compiled string map. It does not run the
+ownership check on every key.
 
-The compiled directory is discovered from your package root when the runtime map loads it, beside the
-template directories the loader already finds — there is nothing to declare in the manifest and no
-second registration path. Only the compiled half is read, because nothing on the request path parses
-XML; the XLIFF beside it is what a translator and a translation platform receive.
+The runtime loader discovers `localization/compiled/` under the active package root. It needs
+no manifest declaration for interface messages. Declare [translated content groups](content-translation.md#for-an-extension-author)
+separately in the signed manifest. Keep XLIFF for translators and ship a PHP file returning a map of
+identifiers to ICU patterns for each locale. For example, `localization/compiled/en-GB.php` can contain
 
-An extension may **add** messages and may **override** core's, and a site or an organization may
-override either. Within the extension layer, catalogue directories resolve in runtime-map order, so
-the outcome is a property of the compiled map and not of filesystem enumeration.
+```php
+<?php
 
-Read the translator through the `Kumwe\App\Localization\Application\Translator` port, injected
-through your constructor. Pass the locale explicitly wherever you are not on the request path — a
-queue handler, a scheduled job, a report — because the locale is an argument and never process state.
+return ['acme.tools.dashboard.title' => 'Tools'];
+```
+
+The first active extension catalogue containing a key in runtime-map order wins within that layer.
+An extension can override a core key. Site and organization overrides take precedence over both.
+
+Use the host's Twig functions in an extension view. This example reads the negotiated language
+and direction and renders the translated title with normal HTML escaping.
+
+```twig
+<h1 lang="{{ locale_tag() }}" dir="{{ text_direction() }}">{{ t('acme.tools.dashboard.title') }}</h1>
+```
+
+Reserve [`t_html`](#messages-that-contain-inline-markup) for messages that contain approved inline
+markup. The restricted extension container does not grant a translator service. Host PHP services
+can inject `Kumwe\Localization\Application\Translator` and pass a
+`Kumwe\Localization\Domain\LocaleTag` explicitly to `translate()` outside a request.
 
 Navigation is the one place where contributed wording is declared rather than looked up: an
 `AdministratorNavigationDefinition` or `PortalNavigationDefinition` carries its label and description

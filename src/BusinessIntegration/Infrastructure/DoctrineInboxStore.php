@@ -684,7 +684,7 @@ final readonly class DoctrineInboxStore implements InboxStore
             ) {
                 // An unchanged compatibility probe must not reset settlement time or undo compaction.
                 if ($row === false || $row['status'] !== 'unavailable' || $handlerUpgraded) {
-                    $this->storeUnavailable($consumer, $event, $now, $row !== false);
+                    $this->storeUnavailable($consumer, $event, $now, $row !== false, $handlerUpgraded);
                 }
                 return new InboxClaimResult(InboxDisposition::UNAVAILABLE);
             }
@@ -696,7 +696,7 @@ final readonly class DoctrineInboxStore implements InboxStore
                     return new InboxClaimResult(InboxDisposition::DUPLICATE);
                 }
                 if ($event->aggregateVersion() !== $checkpoint + 1) {
-                    $this->storePending($consumer, $event, $now, $row !== false);
+                    $this->storePending($consumer, $event, $now, $row !== false, $handlerUpgraded);
                     return new InboxClaimResult(InboxDisposition::REORDERED);
                 }
             }
@@ -899,10 +899,11 @@ final readonly class DoctrineInboxStore implements InboxStore
     /**
      * Persist an unavailable receipt without granting a processing lease.
      *
-     * @param   EventConsumerDefinition  $consumer  Signed consumer contract governing the receipt.
-     * @param   IntegrationEvent         $event     Versioned event being validated or processed.
-     * @param   DateTimeImmutable        $now       Authoritative timestamp for the state transition.
-     * @param   bool                     $exists    Existing receipt row, when one has already been recorded.
+     * @param   EventConsumerDefinition  $consumer         Signed consumer contract governing the receipt.
+     * @param   IntegrationEvent         $event            Versioned event being validated or processed.
+     * @param   DateTimeImmutable        $now              Authoritative timestamp for the state transition.
+     * @param   bool                     $exists           Existing receipt row, when one has already been recorded.
+     * @param   bool                     $handlerUpgraded  Whether this handler has a fresh attempt budget.
      *
      * @return  void
      *
@@ -913,12 +914,20 @@ final readonly class DoctrineInboxStore implements InboxStore
         IntegrationEvent $event,
         DateTimeImmutable $now,
         bool $exists,
+        bool $handlerUpgraded,
     ): void {
         if (!$exists) {
             $this->insertReceipt($consumer, $event, 'unavailable', $now, error: 'Unsupported schema or sensitivity.');
             return;
         }
-        $this->updateSimple($consumer, $event, 'unavailable', $now, 'Unsupported schema or sensitivity.');
+        $this->updateSimple(
+            $consumer,
+            $event,
+            'unavailable',
+            $now,
+            'Unsupported schema or sensitivity.',
+            resetAttempts: $handlerUpgraded,
+        );
     }
 
     /**
@@ -949,10 +958,11 @@ final readonly class DoctrineInboxStore implements InboxStore
     /**
      * Persist a pending receipt while an earlier aggregate version remains incomplete.
      *
-     * @param   EventConsumerDefinition  $consumer  Signed consumer contract governing the receipt.
-     * @param   IntegrationEvent         $event     Versioned event being validated or processed.
-     * @param   DateTimeImmutable        $now       Authoritative timestamp for the state transition.
-     * @param   bool                     $exists    Existing receipt row, when one has already been recorded.
+     * @param   EventConsumerDefinition  $consumer         Signed consumer contract governing the receipt.
+     * @param   IntegrationEvent         $event            Versioned event being validated or processed.
+     * @param   DateTimeImmutable        $now              Authoritative timestamp for the state transition.
+     * @param   bool                     $exists           Existing receipt row, when one has already been recorded.
+     * @param   bool                     $handlerUpgraded  Whether this handler has a fresh attempt budget.
      *
      * @return  void
      *
@@ -963,6 +973,7 @@ final readonly class DoctrineInboxStore implements InboxStore
         IntegrationEvent $event,
         DateTimeImmutable $now,
         bool $exists,
+        bool $handlerUpgraded,
     ): void {
         if (!$exists) {
             $this->insertReceipt(
@@ -974,7 +985,14 @@ final readonly class DoctrineInboxStore implements InboxStore
             );
             return;
         }
-        $this->updateSimple($consumer, $event, 'pending', $now, 'Waiting for an earlier aggregate version.');
+        $this->updateSimple(
+            $consumer,
+            $event,
+            'pending',
+            $now,
+            'Waiting for an earlier aggregate version.',
+            resetAttempts: $handlerUpgraded,
+        );
     }
 
     /**
@@ -1102,12 +1120,13 @@ final readonly class DoctrineInboxStore implements InboxStore
     /**
      * Update a receipt status without granting or renewing a processing lease.
      *
-     * @param   EventConsumerDefinition  $consumer     Signed consumer contract governing the receipt.
-     * @param   IntegrationEvent         $event        Versioned event being validated or processed.
-     * @param   string                   $status       Durable state to record for the receipt.
-     * @param   DateTimeImmutable        $now          Authoritative timestamp for the state transition.
-     * @param   ?string                  $error        Sanitized failure detail retained for operators.
-     * @param   ?DateTimeImmutable       $completedAt  Timestamp at which processing completed, when applicable.
+     * @param   EventConsumerDefinition  $consumer       Signed consumer contract governing the receipt.
+     * @param   IntegrationEvent         $event          Versioned event being validated or processed.
+     * @param   string                   $status         Durable state to record for the receipt.
+     * @param   DateTimeImmutable        $now            Authoritative timestamp for the state transition.
+     * @param   ?string                  $error          Sanitized failure detail retained for operators.
+     * @param   ?DateTimeImmutable       $completedAt    Timestamp at which processing completed, when applicable.
+     * @param   bool                     $resetAttempts  Restart the budget when a new handler cannot yet claim.
      *
      * @return  void
      *
@@ -1120,9 +1139,11 @@ final readonly class DoctrineInboxStore implements InboxStore
         DateTimeImmutable $now,
         ?string $error = null,
         ?DateTimeImmutable $completedAt = null,
+        bool $resetAttempts = false,
     ): void {
         $this->database->update($this->tables->raw('integration_inbox'), [
             'status' => $status,
+            ...($resetAttempts ? ['attempts' => 0] : []),
             'queue' => $consumer->queue(),
             'handler_version' => $consumer->handlerVersion(),
             'maximum_attempts' => $consumer->maximumAttempts(),

@@ -34,7 +34,8 @@ stops the boot, because a typo must not silently select a default.
 Keep the RC1 ledger and data. The reset above applies only to unsupported pre-alpha snapshots.
 In the database matrix, CI checks out the pinned `v2.0.0-rc.1` source and installs its locked dependencies.
 Each engine gets an isolated database with the complete RC1 migration ledger, encrypted business records,
-relationships, audit data, approvals, sessions and scheduled work. The candidate runs the migration twice,
+relationships, audit data, approvals, sessions and scheduled work. The drill also compares both signed
+Studio grids, an immutable Blueprint and two Content revisions. The candidate runs the migration twice,
 compares the retained state with the original manifest and exercises the restored application, including
 a typed update and scheduled job. The rehearsal uses a distinct test release label. Run your own rehearsal
 against a verified backup with the actual target artifacts, keys, extensions and site data before cutover.

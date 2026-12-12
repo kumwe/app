@@ -6,12 +6,13 @@ Supported types are `plugin`, `module`, `template`, `component`, `package`, and 
 
 ## What you may build against
 
-Read [the extension contract](extension-contract/README.md) before you design a package. It settles, as
-data rather than prose, which types are public and which are internal, what each supported manifest and
-contribution-SPI generation promises, and how to target one. Every generation still promised ships a
-signed compatibility package that is driven through install, activate, upgrade, disable, reactivate and
-uninstall on every build, and `composer extension:contract` fails when the frozen surface moves without a
-deliberate generation change.
+[The extension contract](extension-contract/README.md) identifies public types, manifest schemas and
+contribution SPI revisions. `composer extension:contract` checks the installed SDK resource inventory and
+file hashes against the SDK pin. The SDK's own verifier recomputes the frozen generation digests.
+
+The App database suite signs and installs the schema 1–5 fixtures, checks their active contributions,
+disables them, upgrades each disabled package, reactivates it and verifies withdrawal and removal.
+Separate Studio tests exercise schema 6 preview renderers and schema 7 authoring targets.
 
 ## Trust posture: read this before you publish
 
@@ -62,12 +63,12 @@ Build a ZIP with `kumwe.json` at its root, not with the example directory as an 
 ```text
 kumwe.json
 src/Provider.php
-src/Migration/Version202608040001CreateAnnouncements.php
+src/Migration/CreateAnnouncements.php
 templates/
 assets/
 ```
 
-Schema 2 is required for application-shell contributions. A minimal graphical component declaration is:
+Schema 2 introduced application-shell contributions. This example defines a graphical component.
 
 ```json
 {
@@ -87,14 +88,12 @@ Schema 2 is required for application-shell contributions. A minimal graphical co
   },
   "dependencies": [],
   "migrations": [
-    "Acme\\Announcements\\Migration\\Version202608040001CreateAnnouncements"
+    "Acme\\Announcements\\Migration\\CreateAnnouncements"
   ],
   "permissions": ["acme.announcements.manage"],
   "configuration": {
     "fields": {}
   },
-  "routes": [],
-  "events": [],
   "assets": [],
   "contributions": {
     "version": 1,
@@ -136,11 +135,12 @@ Schema 2 is required for application-shell contributions. A minimal graphical co
 
 Identifiers use `vendor/name`; compatibility and dependency constraints use semantic versions. The manifest is installation input and part of the extension's compatibility contract. Do not infer registration by scanning PHP files.
 
-Schema-2, schema-3, schema-4, schema-5, and schema-6 manifests reject unknown root, requirement, autoload,
+Manifest schemas 2 through 7 reject unknown root, requirement, autoload,
 dependency, and contribution keys. A schema-6 package declares its composition surface as canonical Studio
 documents (`contributions.composition.documents`, each the exact canonical JSON string of one pinned
 `@kumwe/studio-protocol` document) with separate bounded `host_bindings`; canonical identities follow the
-Studio `namespace/name` grammar inside the documents themselves.
+Studio `namespace/name` grammar inside the documents themselves. Schema 7 adds SPI 5
+[owner-qualified Content authoring targets](studio-composition-authoring.md#extension-reuse).
 Every contribution identifier must begin with the extension namespace (`acme/announcements` becomes
 `acme.announcements`). Graphical workspaces, navigation entries, routes, views, templates, and KIS surfaces
 share an additive 191-character lowercase grammar that starts and ends alphanumerically and otherwise admits
@@ -441,17 +441,26 @@ replacement, and trust revocation remove in reverse order and are enforced on ev
 
 ## Install and lifecycle
 
+Use an `extensions.manage` CLI token scoped to the named site. Set `PACKAGE_KEY_ID` and
+`PACKAGE_SIGNATURE` from the `key_id` and `signature` fields of the detached signature document for
+this exact archive. The signing key must already be trusted. A first install leaves the package disabled.
+
 ```bash
 php bin/kumwe extension:install /absolute/acme-announcements.zip \
-  --key-id=acme-release-2026 \
-  --signature=BASE64_ED25519_SIGNATURE
-php bin/kumwe extension:list
-php bin/kumwe extension:disable acme/announcements \
-  --token-file=/run/secrets/kumwe-extension-token
+  --site=default --token-file=/run/secrets/kumwe-extension-token \
+  --key-id="$PACKAGE_KEY_ID" --signature="$PACKAGE_SIGNATURE"
+php bin/kumwe extension:list --site=default --token-file=/run/secrets/kumwe-extension-token
 php bin/kumwe extension:activate acme/announcements \
-  --token-file=/run/secrets/kumwe-extension-token
+  --site=default --token-file=/run/secrets/kumwe-extension-token
+```
+
+To withdraw and then remove this package, run the following separately.
+
+```bash
+php bin/kumwe extension:disable acme/announcements \
+  --site=default --token-file=/run/secrets/kumwe-extension-token
 php bin/kumwe extension:uninstall acme/announcements \
-  --token-file=/run/secrets/kumwe-extension-token
+  --site=default --token-file=/run/secrets/kumwe-extension-token
 ```
 
 The signature covers the SDK's domain-separated package-signature message, which binds the lowercase SHA-256

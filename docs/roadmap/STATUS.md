@@ -1,15 +1,19 @@
-# Version 2 beta and release-candidate status
+# Version 2 release-candidate status
 
 ## Current position
 
-On 12 December 2026, [v2.0.0-beta.8](https://github.com/kumwe/app/releases/tag/v2.0.0-beta.8)
-was published from [e6499095](https://github.com/kumwe/app/commit/e649909557bfd975fdb558dc5687b64719a5ba90).
-All nine [release jobs](https://github.com/kumwe/app/actions/runs/48983712590) passed, including
-Composer and ZIP installation, production deployment and resilience checks on MariaDB, MySQL and
-PostgreSQL. The [RC1 change](https://github.com/kumwe/app/pull/172) selects the rc channel.
-A successful master build triggers the tag. The [release workflow](../../.github/workflows/release.yml)
-then qualifies and publishes the matching archives and both images. A final install verifies Packagist.
-Check [published releases](https://github.com/kumwe/app/releases) for availability.
+[RC1](https://github.com/kumwe/app/releases/tag/v2.0.0-rc.1) shipped from
+[94c80023](https://github.com/kumwe/app/commit/94c80023cf4f4309ed41e3b8def4517a41b10969).
+All ten [release jobs](https://github.com/kumwe/app/actions/runs/49010213772) passed, including
+Composer and ZIP qualification, production deployment and resilience on the three supported engines,
+publication and installation from Packagist. [PR #173](https://github.com/kumwe/app/pull/173)
+subsequently corrected portal denials, startup during dependency outages and fresh Redis isolation.
+These changes require a later build.
+
+The rc channel numbers candidates automatically after successful master push CI. Check
+[published releases](https://github.com/kumwe/app/releases) for available versions and
+[verify the signed artifacts](../operations/release-verification.md) before deployment.
+The maintainer selects stable separately. Existing RC tags remain immutable.
 
 ### What shipped in beta.7
 
@@ -86,11 +90,12 @@ and [Extension SDK 0.4.2](https://github.com/kumwe/extension-sdk/pull/29) form o
 [Computation 0.3.4](https://github.com/kumwe/computation/pull/19) requires Engine and PHP binding 1.0.4.
 The [native runtime](../operations/native-runtime.md) is built into the images and required on Composer hosts.
 
-The [installed ZIP test](../../.github/workflows/deployment-acceptance.yml) runs the full contextual authoring
-journey after the blank-site check. It withdraws a signed block, refuses an incompatible upgrade,
+The [installed ZIP test](../../.github/workflows/deployment-acceptance.yml) runs the App authoring
+[specification](../../tests/Browser/studio-authoring.spec.ts) after the blank-site check. It withdraws a signed block, refuses an incompatible upgrade,
 restores its original renderer and verifies an explicit lossless upgrade while retaining the prior revision.
 The structured form preserves multiline values. Server preview remains tied to accepted revisions.
-An unsaved preview would need a separate authorization and persistence contract.
+The [Studio requirements](../studio-composition-authoring.md) identify partial contribution support
+and the wider STUDIO-PROD-015 journey that remains open.
 
 The [interactive Composer test](../../.github/workflows/composer-install.yml) configures a fresh installation,
 migrates its database, creates an administrator and opens the protected editor. Production deployments on

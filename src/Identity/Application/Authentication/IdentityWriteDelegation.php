@@ -42,10 +42,8 @@ final readonly class IdentityWriteDelegation
             return $credential;
         }
 
-        if (!in_array($issuer->authenticationStrength(), [
-            AuthenticationStrength::Password,
-            AuthenticationStrength::MultiFactor,
-        ], true)) {
+        $strength = $issuer->authenticationStrength();
+        if ($strength !== AuthenticationStrength::Password && $strength !== AuthenticationStrength::MultiFactor) {
             throw self::denial(
                 $issuer,
                 AuthorizationResource::collection('api_token'),

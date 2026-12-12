@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Unit\Delivery\Http\Api\Idempotency;
 
+use Kumwe\Access\AuthorizationDenied;
 use Kumwe\Access\AuthorizationGateway;
 use Kumwe\Access\AuthorizationResource;
 use Kumwe\Access\Capability;
@@ -95,6 +96,35 @@ final class HttpMutationPreauthorizerTest extends TestCase
         }
     }
 
+    public function testIdentityWritesRequireDelegationBeforeReadingOrReservingAReplay(): void
+    {
+        $preauthorizer = $this->preauthorizer(AuthorizationContext::gateway());
+        $ordinary = AuthorizationContext::human(['users.manage']);
+        $id = '018f22e2-7c8b-7ab0-8f3a-88e8026bb604';
+        $requests = [
+            ['POST', '/api/v1/users'],
+            ['PATCH', '/api/v1/users/' . $id],
+            ['POST', '/api/v1/roles'],
+            ['PUT', '/api/v1/users/' . $id . '/roles/' . $id],
+            ['DELETE', '/api/v1/users/' . $id . '/roles/' . $id],
+            ['POST', '/api/v1/roles/' . $id . '/grants'],
+            ['DELETE', '/api/v1/grants/' . $id],
+            ['POST', '/api/v1/tokens'],
+            ['POST', '/api/v1/tokens/' . $id . '/rotate'],
+            ['DELETE', '/api/v1/tokens/' . $id],
+            ['DELETE', '/api/v1/users/' . $id . '/tokens'],
+            ['DELETE', '/api/v1/users/' . $id . '/tokens/emergency'],
+        ];
+        foreach ($requests as [$method, $path]) {
+            try {
+                $preauthorizer->authorize((new ServerRequestFactory())->createServerRequest($method, $path), $ordinary);
+                self::fail($method . ' ' . $path . ' must be refused before replay.');
+            } catch (AuthorizationDenied $denied) {
+                self::assertSame('identity_write_delegation_required', $denied->reason);
+            }
+        }
+    }
+
     /**
      * A route shape no branch claims, including a schema stage under the wrong verb, is refused by default.
      *
@@ -138,6 +168,7 @@ final class HttpMutationPreauthorizerTest extends TestCase
         $delegation = new TokenDelegationPreauthorizer($repository, $authorization);
 
         return new HttpMutationPreauthorizer(
+            new \Kumwe\App\Tests\Support\MovableAuditClock(new \DateTimeImmutable('2026-08-05T10:00:00Z')),
             $authorization,
             (new ReflectionClass(ContentService::class))->newInstanceWithoutConstructor(),
             $repository,

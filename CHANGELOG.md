@@ -7,12 +7,27 @@ historical context; they do not impose additional acceptance paperwork on ordina
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-Entries cite the commits that carried them. Version 2.0.0 is not released, so everything below sits under
-`Unreleased`; the release simply renames that heading and opens a new one.
+Use the [release history](https://github.com/kumwe/app/releases) and signed manifests to identify
+the exact commit and packages in each candidate.
 
 ---
 
 ## [Unreleased]
+
+### Deployment, data continuity and machine access
+
+- Start the dedicated exports worker with the automation profile. Forward the selected business
+  profile and Studio browser origin. Preserve existing key rings during upgrades.
+- Count a scheduled backup as successful after verification and configured offsite transfer.
+  Measure write interruption through resume and recovery through application checks.
+- Recover compacted deliveries from retained events. Start replay expiry at settlement.
+  Apply the forward projection history migration before restarting workers. Rebuilds refuse to
+  replace live results when prior source history is incomplete.
+- Twelve privileged identity writes now require a human-issued management delegation with an
+  original lifetime of at most 15 minutes for bearer access. Review the
+  [migration instructions](docs/machine-contract/README.md) before replacing automation credentials.
+- Verify populated RC1 upgrades on the supported database matrix and exercise signed extension
+  upgrades and removal for older manifest generations.
 
 ### Release candidate acceptance fixes
 
@@ -24,7 +39,7 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
   Preserve existing configurations. Document per-replica runtime supervision and verify that the watcher
   restores readiness on successive passes after installation.
 
-### Release candidate 1
+## [2.0.0-rc.1](https://github.com/kumwe/app/releases/tag/v2.0.0-rc.1)
 
 - Select the rc channel and reject cross-channel tags before publishing images. Keep the stable aliases
   unchanged until the stable channel is explicitly selected.
@@ -36,6 +51,8 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 - Exercise the complete authoring spec on a fresh ZIP installation, including restoration after a
   refused upgrade. Check interactive Composer provisioning and verify the published tag on Packagist.
 - Verify unattended scheduler and worker processing and persistence after restart on each production database.
+
+## Earlier development history
 
 ### Studio canvas and Content workflow
 

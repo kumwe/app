@@ -1,20 +1,24 @@
 # Verify a release
 
-## Beta1 identity and authority
+## Release identity and authority
 
-The declared prerelease is **`v2.0.0-beta.1`**, with package/runtime version `2.0.0-beta.1`.
-It is a beta, not a stable release or a declaration that Gate B has passed. Composer derives its
-version from the Git tag; `composer.json` deliberately has no version field. npm metadata, the installer,
-PHP's default release stamp, Docker's default/root Composer version and `.env.example` agree.
-Existing `@since 2.0.0` annotations record introduction history and are unchanged.
+Kumwe App 2.0 uses the `rc` channel. Start with a [published release](https://github.com/kumwe/app/releases)
+and its signed manifest. The [RC1 workflow](https://github.com/kumwe/app/actions/runs/49010213772)
+qualified `v2.0.0-rc.1`. Changes after that commit require a later release.
 
-The continuous lane preserves automatic numbering: each green master commit cuts the next
-`<base>-<channel>.<n>` tag. The declared channel is beta, so the first cut is Beta1 when no beta tag
-exists. A rerun of an already tagged commit does not cut another version. After source qualification,
-the builder stamps that generated tag version into the six package/runtime version surfaces. The signed
-manifest records each source and artifact file digest; dependency versions and introduction annotations
-do not change. No tracked version bump, manual tag or repository configuration change is required for
-subsequent beta cuts. Publication refuses unless all of these are true:
+The continuous workflow selects the next `<base>-rc.<n>` for an untagged commit after successful
+`master` push CI. The builder stamps that version into its distribution inputs and records
+their digests. The working tree can still have RC1 defaults. Composer derives its version from the
+Git tag. Leave `composer.json` without a version field.
+
+For a stable transition, prepare one change that clears `channel` in `.github/release-channel.json`
+and aligns `package.json`, both root entries in `package-lock.json`, `.env.example`, `bin/kumwe-install`,
+`src/Kernel/Configuration/ConfigurationFactory.php` and both version arguments in `docker/php/Dockerfile`
+to the stable base. Run `node tools/release-artifacts.mjs identity 2.0.0` and the release tooling
+tests on that change. After maintainer acceptance and successful master CI, the maintainer can tag
+the exact tested commit manually. Stable qualification runs against the tagged bytes.
+
+The release workflow checks each of the following conditions.
 
 - the workflow runs from the release tag, the requested tag and checked-out commit agree, and the
   commit is reachable from `master`;
@@ -24,7 +28,7 @@ subsequent beta cuts. Publication refuses unless all of these are true:
   the qualified digest or publication fails.
 
 Maintainer merge is the acceptance prerequisite. A draft PR, a feature-branch workflow, a tag on an
-unmerged head or a successful subset of CI cannot publish Beta1. A workflow dispatch must use the tag
+unmerged head or a successful subset of CI cannot publish a release. A workflow dispatch must use the tag
 as its workflow ref as well as its `tag` input.
 
 ## Build once, qualify, then publish
@@ -49,12 +53,12 @@ order is now:
    duplicate, failed, substituted or previous-attempt receipts refuse promotion.
 5. Recheck authority, sign the checksum set including `kumwe-release-qualification.json`, attest the
    qualification record, copy the already qualified image manifests to release aliases and verify
-   their digests did not change. Publish the preserved bytes to GitHub as a prerelease.
+   their digests did not change. Publish the preserved bytes with the selected release status.
 
 Candidate registry tags are `candidate-<run>-<attempt>` and are created only after merge/CI authority
-passes. They are not release aliases. Beta1 receives only `2.0.0-beta.1` and its source-commit image
-aliases, with GitHub `prerelease=true` and `latest=false`. Stable versions may additionally receive
-minor, major and `latest` aliases. Deploy signed digests rather than mutable aliases.
+passes. Promotion checks the version and source commit aliases of both images against their digests.
+Prereleases use only those aliases and GitHub `prerelease=true` and `latest=false`. Stable releases also
+receive minor, major and `latest` aliases. Deploy the verified digests.
 
 The signed manifest is never rewritten after qualification. The separately signed qualification record
 references its digest. Four completed installation/deployment receipts and three resilience receipts prove those lanes; they do not by
@@ -64,16 +68,21 @@ receipts is refused; a new complete attempt must rebuild and requalify, and cann
 
 ## Verify downloaded artifacts
 
-Download the complete release asset set before verifying. Substitute the intended exact version and
-source commit; the commands below demonstrate Beta1, not an assertion that it has been published.
+Download the complete asset set for a single release into an empty directory. Run the following
+commands in the same Bash shell from that directory. Enter the version from the release you selected.
 
 ```bash
-version=2.0.0-beta.1
+set -euo pipefail
+read -r -p 'Release tag or version: ' version
+version="${version#v}"
+[[ "$version" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[1-9][0-9]*)?$ ]] || exit 1
 identity="https://github.com/kumwe/app/.github/workflows/release.yml@refs/tags/v$version"
 cosign verify-blob --bundle SHA256SUMS.cosign.bundle \
   --certificate-identity="$identity" \
   --certificate-oidc-issuer=https://token.actions.githubusercontent.com SHA256SUMS
 sha256sum --strict --check SHA256SUMS
+jq -e --arg version "$version" '.release == $version and .source.commit == .authority.commit
+  and .source.repository == "https://github.com/kumwe/app"' kumwe-release-manifest.json
 ```
 
 Inspect the signed manifest's source commit, merged PR, build identity and artifact digests. Check that
@@ -85,34 +94,35 @@ same source. Refuse a missing artifact, unexpected source or mismatched digest.
 ## Verify images and attestations
 
 ```bash
-# Use the exact references from the verified manifest.
-app_ref="$(jq -er '.images.application | .reference + "@" + .digest' kumwe-release-manifest.json)"
 commit="$(jq -er '.source.commit' kumwe-release-manifest.json)"
-cosign verify --certificate-identity="$identity" \
-  --certificate-oidc-issuer=https://token.actions.githubusercontent.com "$app_ref"
-cosign verify-attestation --type cyclonedx --certificate-identity="$identity" \
-  --certificate-oidc-issuer=https://token.actions.githubusercontent.com "$app_ref"
-gh attestation verify "oci://$app_ref" --repo kumwe/app \
-  --signer-workflow kumwe/app/.github/workflows/release.yml --source-digest "$commit"
+for image in application web; do
+  ref="$(jq -er --arg image "$image" '.images[$image] | .reference + "@" + .digest' kumwe-release-manifest.json)"
+  cosign verify --certificate-identity="$identity" \
+    --certificate-oidc-issuer=https://token.actions.githubusercontent.com "$ref"
+  cosign verify-attestation --type cyclonedx --certificate-identity="$identity" \
+    --certificate-oidc-issuer=https://token.actions.githubusercontent.com "$ref"
+  gh attestation verify "oci://$ref" --repo kumwe/app \
+    --signer-workflow kumwe/app/.github/workflows/release.yml --source-digest "$commit"
+done
 gh attestation verify "kumwe-app-$version.zip" --repo kumwe/app \
   --signer-workflow kumwe/app/.github/workflows/release.yml --source-digest "$commit"
 gh attestation verify "kumwe-composer-$version.zip" --repo kumwe/app \
   --signer-workflow kumwe/app/.github/workflows/release.yml --source-digest "$commit"
 ```
 
-Repeat image checks for the manifest's web image. Review the SBOM and scan evidence; a passing scan
+Review the SBOM and scan evidence. A passing scan
 records the artifact and vulnerability database at scan time, not absence of every vulnerability.
 
 ## Install the qualified Composer distribution
 
 The published `composer-repository.json` binds the root package version, source reference and preserved
 `kumwe-composer-<version>.zip` URL/checksum. After verifying it with the signed checksum set, use it as
-the Composer repository:
+the Composer repository. Provision the [native runtime](native-runtime.md) first.
 
 ```bash
+repository="$(jq -cn --arg url "file://$PWD/composer-repository.json" '{type:"composer",url:$url}')"
 composer create-project --no-dev --prefer-dist \
-  --repository='{"type":"composer","url":"file:///absolute/path/composer-repository.json"}' \
-  kumwe/app ./kumwe 2.0.0-beta.1
+  --repository="$repository" kumwe/app ./kumwe "$version"
 ```
 
 Preserve `composer.lock` and run `composer audit --locked --abandoned=fail`. Composer also checks the
@@ -126,21 +136,10 @@ must not be represented as qualification of these exact bytes.
 Signing uses the existing GitHub Actions OIDC identity with `id-token: write`, `attestations: write`,
 `packages: write` and `contents: write`; no manually supplied signing key is required. Authority queries
 also require `actions: read` and `pull-requests: read`. The reusable acceptance caller grants read-only
-package/attestation access. Existing continuous-release and release jobs already use these token permissions to create tags and
-publish signed alpha releases. The repository's rulesets response was empty and master reported
-`protected=false` when checked on 2026-09-28; this workflow adds no protection or environment approval
-requirement. It uses the existing Actions authority and access to GHCR and Sigstore's identity,
-certificate and transparency services. Branch/ruleset or environment requirements still apply. A local
-shell cannot manufacture GitHub's workflow OIDC identity or replace that prerequisite with a fake key.
-
-This document specifies the implemented release path, not a successful publication record. Actual
-Beta1 qualification still requires the integrated source to pass checks, maintainer merge, release tag,
-and a successful release workflow with retained signed assets. Current Point 5 obligations also include
-`P7-B` scaled chaos/backlog recovery, `GM-SUP-05` out-of-process isolation, `P7-F` separately signed
-vertical-neutral proof extensions on all three engines, `P7-H` synchronized release documentation,
-and `P7-I` independent candidate review. The portfolio and isolation require their own implementation
-owners. Optional long operator soaks remain distinct under ADR 0021. The parent integration owns the
-acceptance ledger, baseline and changelog; none of these obligations is silently declared delivered here.
+package/attestation access. The runner needs access to GHCR and
+Sigstore. Repository and environment protections still apply. Check the release run and the final public
+Packagist installation for the selected commit. The [status history](../roadmap/STATUS.md) separates
+publication evidence from broader product assessments.
 
 ## Business-security acceptance
 

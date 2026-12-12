@@ -4453,6 +4453,7 @@ final class ContainerFactory
             self::service($container, ProblemDetailsResponseFactory::class),
             self::service($container, TransactionManager::class),
             new HttpMutationPreauthorizer(
+                self::service($container, ClockInterface::class),
                 self::service($container, AuthorizationGateway::class),
                 self::service($container, ContentService::class),
                 self::service($container, AccessControlRepository::class),
@@ -4467,6 +4468,7 @@ final class ContainerFactory
             self::service($container, SecretOnceIdempotencyLedger::class),
             self::service($container, ProblemDetailsResponseFactory::class),
             new HttpMutationPreauthorizer(
+                self::service($container, ClockInterface::class),
                 self::service($container, AuthorizationGateway::class),
                 self::service($container, ContentService::class),
                 self::service($container, AccessControlRepository::class),

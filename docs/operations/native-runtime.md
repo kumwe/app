@@ -8,7 +8,7 @@ For a source checkout on a compatible host, install the PHP 8.5 development head
 Autoconf, Make, CMake 3.25 or newer, pkg-config, curl and tar. Before running Composer:
 
 ```bash
-sudo bash tools/install-native-engine.sh
+sudo env CC=gcc-13 CXX=g++-13 bash tools/install-native-engine.sh
 ```
 
 Enable `/usr/local/lib/kumwe-native/kumwe_engine.ini` in the CLI and FPM configuration scan directories.

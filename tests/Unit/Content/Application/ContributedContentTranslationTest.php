@@ -17,9 +17,13 @@ use Kumwe\App\Content\Application\ContentService;
 use Kumwe\Content\Application\TranslationGroupRepository;
 use Kumwe\Content\Domain\ContentEntry;
 use Kumwe\Content\Domain\ContentStatus;
-use Kumwe\Contribution\ContributionOwner;
+use Kumwe\App\BusinessSurface\Presentation\Field\SdkFieldConfigurationAdmission;
+use Kumwe\App\Extension\Contribution\ExtensionContributionRegistrySet;
 use Kumwe\App\Extension\Contribution\OwnedRuntimeContributionRegistry;
 use Kumwe\App\Extension\Contribution\TranslationGroupDeclaration;
+use Kumwe\App\Tests\Support\DeterministicCanonicalEncoder;
+use Kumwe\Extension\Manifest\ExtensionIdentifier;
+use Kumwe\Extension\Manifest\ManifestContributions;
 use Kumwe\Extension\Spi\Contribution\TranslationSetItemAssociation;
 use Kumwe\Localization\Domain\LocaleTag;
 use Kumwe\App\Tests\Support\AuthorizationContext;
@@ -33,6 +37,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Clock\ClockInterface;
 
 #[CoversClass(ContentService::class)]
+#[UsesClass(ExtensionContributionRegistrySet::class)]
 #[UsesClass(OwnedRuntimeContributionRegistry::class)]
 #[UsesClass(TranslationGroupDeclaration::class)]
 /**
@@ -221,7 +226,7 @@ final class ContributedContentTranslationTest extends TestCase
     }
 
     /**
-     * The active registry every resolving case consults, holding one declared set.
+     * Activate the schema-4 example from the content translation guide through the host registry.
      *
      * @return  OwnedRuntimeContributionRegistry  Registry with `acme.blog.articles` active for `acme/blog`.
      *
@@ -229,13 +234,30 @@ final class ContributedContentTranslationTest extends TestCase
      */
     private function registry(): OwnedRuntimeContributionRegistry
     {
-        $registry = new OwnedRuntimeContributionRegistry('content translation group');
-        $registry->register(
-            ContributionOwner::extension('acme/blog'),
-            new TranslationGroupDeclaration('acme.blog.articles', ['de', 'en-GB'], 'en-GB'),
+        $encoder = new DeterministicCanonicalEncoder();
+        $registries = new ExtensionContributionRegistrySet(
+            $encoder,
+            new SdkFieldConfigurationAdmission(),
+            withCore: false,
         );
+        $manifest = ManifestContributions::fromManifest(
+            $encoder,
+            ExtensionIdentifier::fromString('acme/blog'),
+            [
+                'version' => 2,
+                'content' => [
+                    'translation_groups' => [[
+                        'group_id' => 'acme.blog.articles',
+                        'locales' => ['en-GB', 'af', 'de'],
+                        'fallback_locale' => 'en-GB',
+                    ]],
+                ],
+            ],
+            4,
+        );
+        $registries->activateManifest($manifest)->complete();
 
-        return $registry;
+        return $registries->contentTranslationGroups();
     }
 
     /**

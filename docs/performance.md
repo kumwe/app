@@ -81,9 +81,8 @@ without an additional manual hardware or browser acceptance checklist.
 
 ## Capability reuse and ownership
 
-The locked inventory contains `kumwe/sequence 0.2.1`, `kumwe/transaction 0.1.2`, `kumwe/record-model 0.1.4`
-and `kumwe/computation 0.3.3`; capability index digest
-`ea1e5091c8c846ec8434e6e45cc04a384e43187b1f5aae9d147b9c0814783826`.
+Check the [generated capability index](architecture/capability-index.md) for the package versions,
+references and digest corresponding to the source being measured. RC1 uses `kumwe/computation 0.3.4`.
 The Sequence and Transaction charters and public manifests retain ownership of numbering declarations,
 allocator and transaction ports. The workload reuses App's existing `BusinessRecordService`, commands,
 `NeutralBusinessFixture`, authentication helper and production container, so those package/runtime

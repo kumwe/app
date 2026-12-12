@@ -440,7 +440,14 @@ final class RetentionStoreDrainIntegrationTest extends TestCase
             ), 'Every row past the lowest live checkpoint survives; the rest are removed.');
             self::assertContains($events[$first + 2], $expected);
             self::assertSame(0, $this->drain($container, RetentionStore::SequencedJournal)->rowsDrained);
+            self::assertSame($effective >= $first ? 1 : 0, (int) $database->fetchOne(sprintf(
+                'SELECT COUNT(*) FROM %s WHERE event_type = ? AND schema_version = 1',
+                $tables->quoted('business_projection_pruned_sources'),
+            ), ['acme.retention.floor']));
         } finally {
+            $database->delete($tables->raw('business_projection_pruned_sources'), [
+                'event_type' => 'acme.retention.floor',
+            ]);
             $database->delete($tables->raw('business_projection_generations'), ['generation_id' => $generation]);
             $database->executeStatement(sprintf(
                 'DELETE FROM %s WHERE source_sequence >= ?',

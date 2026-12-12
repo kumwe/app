@@ -24,6 +24,33 @@ use PHPUnit\Framework\TestCase;
  */
 final class CliMachineContractTest extends TestCase
 {
+    /** Validate the documented lifecycle arguments through the same contract used by the dispatcher. */
+    public function testExtensionLifecycleExamplesUseTheLiveInvocationGrammar(): void
+    {
+        $contract = CliV3MachineContract::contract();
+        foreach (['extensions', 'templates', 'cli'] as $guide) {
+            $markdown = file_get_contents(dirname(__DIR__, 5) . '/docs/' . $guide . '.md');
+            self::assertIsString($markdown);
+            $commands = str_replace(
+                ["\\\n", '"$PACKAGE_KEY_ID"', '"$PACKAGE_SIGNATURE"'],
+                [' ', 'acme.release', base64_encode(str_repeat('x', 64))],
+                $markdown,
+            );
+            preg_match_all(
+                '/^php bin\/kumwe (extension:(?:install|list|activate|disable|uninstall))\b(.*)$/m',
+                $commands,
+                $matches,
+                PREG_SET_ORDER,
+            );
+            self::assertNotEmpty($matches, $guide);
+            foreach ($matches as [$example, $command, $tail]) {
+                $arguments = preg_split('/\s+/', trim($tail), flags: PREG_SPLIT_NO_EMPTY);
+                self::assertIsArray($arguments);
+                self::assertSame($arguments, $contract->validateInvocation($command, $arguments), $example);
+            }
+        }
+    }
+
     /**
      * Admit protected re-proof input only on the two schema stages in the successor contract.
      *

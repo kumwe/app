@@ -615,15 +615,18 @@ jobs:
       - name: Upgrade a populated RC1 installation and exercise its retained state
         env:
           DB_NAME: kumwe_upgrade_test
+          EXTENSIONS_ALLOW_UNSIGNED_LOCAL: 'false'
           REDIS_NAMESPACE: kumwe.ci.upgrade
           # Distinguish the candidate process from RC1 without reserving the next publication number.
           KUMWE_RELEASE: 2.0.0-rehearsal.1
         shell: bash
         run: |
           set -euo pipefail
-          # Run the released application with its own autoloader, dependencies and migrations.
+          # Keep the upgrade's extension files and local caches out of the primary test installation.
           previous="$(mktemp -d "$RUNNER_TEMP/kumwe-rc1.XXXXXXXX")"
           manifest="$RUNNER_TEMP/rc1-business-runtime.json"
+          studio="$PWD/tests/Support/upgrade-studio-acceptance.php"
+          candidate="$(git rev-parse HEAD)"
           rc1=94c80023cf4f4309ed41e3b8def4517a41b10969
           test "$(git rev-parse 'refs/tags/v2.0.0-rc.1^{commit}')" = "$rc1"
           git worktree add --detach "$previous" "$rc1"
@@ -634,14 +637,29 @@ jobs:
             composer install --no-interaction --prefer-dist --no-progress
             php tests/Support/install-parent-schema.php
             php bin/kumwe database:migrate
+            php "$studio" install > "$RUNNER_TEMP/studio-targets.json"
+            KUMWE_STUDIO_CONTENT_TARGETS="$(cat "$RUNNER_TEMP/studio-targets.json")"
+            export KUMWE_STUDIO_CONTENT_TARGETS
+            php "$studio" seed > "$RUNNER_TEMP/rc1-studio.sha256"
             php tests/Support/business-runtime-backup-acceptance.php seed > "$manifest"
+            php bin/kumwe app:health
           )
           test -s "$manifest"
-          # Keep the same database, secrets and Redis namespace across the binary change.
-          php bin/kumwe database:migrate
-          php bin/kumwe database:migrate
-          php tests/Support/business-runtime-backup-acceptance.php verify "$manifest"
-          php bin/kumwe app:health
+          test -s "$RUNNER_TEMP/rc1-studio.sha256"
+          # Switch only tracked source and locked packages. Keep the installation and secrets intact.
+          (
+            cd "$previous"
+            git switch --detach "$candidate"
+            composer install --no-interaction --prefer-dist --no-progress
+            KUMWE_STUDIO_CONTENT_TARGETS="$(cat "$RUNNER_TEMP/studio-targets.json")"
+            export KUMWE_STUDIO_CONTENT_TARGETS
+            php bin/kumwe database:migrate
+            php bin/kumwe database:migrate
+            php bin/kumwe app:health
+            php "$studio" verify > "$RUNNER_TEMP/candidate-studio.sha256"
+            cmp "$RUNNER_TEMP/rc1-studio.sha256" "$RUNNER_TEMP/candidate-studio.sha256"
+            php tests/Support/business-runtime-backup-acceptance.php verify "$manifest"
+          )
 
       - name: Smoke-test documentation and VDM profiles
         env:
