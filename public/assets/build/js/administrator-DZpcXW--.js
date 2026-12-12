@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/studio-composition-SHXqYVT-.js","js/reveal-validation-wAhBlOpF.js","js/studio-insertion-DBKTa8Yi.js","js/studio-launch-_4Rhmo-S.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/studio-composition-BX5TB5Ls.js","js/reveal-validation-wAhBlOpF.js","js/studio-insertion-DBKTa8Yi.js","js/studio-launch-_4Rhmo-S.js"])))=>i.map(i=>d[i]);
 import { a as n, c as A, d as b, i as r, n as setupCopyValues, o as t, p as i$1, r as __decorate, s as i, t as setupValidationReveal } from "./reveal-validation-wAhBlOpF.js";
 import { t as setupAppearance } from "./appearance-iEBP8yYc.js";
 // assets/administrator/components/command-palette.ts
@@ -1293,7 +1293,7 @@ setupValidationReveal();
 setupNavigationTargets();
 setupPolicyStepFlows();
 if (document.querySelector("[data-studio-composition]") !== null) __vitePreload(async () => {
-	const { setupStudioComposition } = await import("./studio-composition-SHXqYVT-.js");
+	const { setupStudioComposition } = await import("./studio-composition-BX5TB5Ls.js");
 	return { setupStudioComposition };
 }, __vite__mapDeps([0,1,2])).then(({ setupStudioComposition }) => setupStudioComposition());
 if (document.querySelector("[data-kumwe-studio][data-studio-module-url]") !== null) __vitePreload(async () => {

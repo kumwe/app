@@ -33,6 +33,7 @@ final class ConfigurationFactoryTest extends TestCase
         self::assertSame(['kumwe.test'], $configuration->trustedHosts);
         self::assertSame('default', $configuration->publicSite);
         self::assertSame('documentation', $configuration->siteContentProfile);
+        self::assertSame([], $configuration->studioContentTargets);
         self::assertSame('vdm', $configuration->businessProfile);
         self::assertSame('kumwe_', $configuration->database->tablePrefix);
         self::assertSame('pgsql', $configuration->database->driver);
@@ -556,6 +557,70 @@ final class ConfigurationFactoryTest extends TestCase
 
         $configuration = (new ConfigurationFactory())->create(new Environment($values));
         self::assertNull($configuration->recordEncryption->activeKeyId);
+    }
+
+    /** The same type UUID can have different host-selected targets in different sites. */
+    public function testStudioTargetsAreIndexedBySiteAndType(): void
+    {
+        $type = '2d4dad82-d352-48db-b32c-3fac0bbb89ee';
+        $values = $this->values();
+        $values['KUMWE_STUDIO_CONTENT_TARGETS'] = json_encode([
+            ['site' => 'Default', 'contentTypeId' => strtoupper($type), 'targetId' => 'acme.catalog/product'],
+            ['site' => 'branch:2', 'contentTypeId' => $type, 'targetId' => 'acme.books/title'],
+        ], JSON_THROW_ON_ERROR);
+
+        $configuration = (new ConfigurationFactory())->create(new Environment($values));
+
+        self::assertSame([
+            'default' => [$type => 'acme.catalog/product'],
+            'branch:2' => [$type => 'acme.books/title'],
+        ], $configuration->studioContentTargets);
+    }
+
+    /** Bad bindings must never disappear silently and leave a restricted type on the default editor. */
+    public function testInvalidOrAmbiguousStudioTargetsAreRefusedAtBoot(): void
+    {
+        $row = [
+            'site' => 'default',
+            'contentTypeId' => '2d4dad82-d352-48db-b32c-3fac0bbb89ee',
+            'targetId' => 'acme.catalog/product',
+        ];
+        $json = json_encode([$row], JSON_THROW_ON_ERROR);
+        $invalid = [
+            '[',
+            '{}',
+            'null',
+            '[{}]',
+            '[1]',
+            str_replace('"site":', '"site":"elsewhere","site":', $json),
+            json_encode([$row, [...$row, 'site' => 'DEFAULT']], JSON_THROW_ON_ERROR),
+        ];
+        foreach (
+            [
+                ['site' => '../other'],
+                ['contentTypeId' => 'product'],
+                ['contentTypeId' => '00000000-0000-0000-0000-000000000000'],
+                ['targetId' => 200],
+                ['targetId' => 'core/content'],
+                ['targetId' => 'kumwe.app/content-authoring'],
+                ['targetId' => 'studio.port/authoring'],
+                ['targetId' => 'core.vendor/content'],
+                ['targetId' => 'acme.catalog'],
+                ['targetId' => 'acme.catalog/product/extra'],
+                ['permission' => 'admin'],
+            ] as $change
+        ) {
+            $invalid[] = json_encode([[...$row, ...$change]], JSON_THROW_ON_ERROR);
+        }
+        foreach ($invalid as $value) {
+            $values = [...$this->values(), 'KUMWE_STUDIO_CONTENT_TARGETS' => $value];
+            try {
+                (new ConfigurationFactory())->create(new Environment($values));
+                self::fail('An invalid Studio target binding was accepted.');
+            } catch (InvalidArgumentException $exception) {
+                self::assertStringContainsString('KUMWE_STUDIO_CONTENT_TARGETS', $exception->getMessage());
+            }
+        }
     }
 
     /**

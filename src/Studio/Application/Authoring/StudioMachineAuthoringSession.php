@@ -41,6 +41,7 @@ final readonly class StudioMachineAuthoringSession
      * @param  list<string>           $availableStarts    Start sources the target admits.
      * @param  ?stdClass              $type               Reusable-type reference of a typed target, or null.
      * @param  string                 $returnPath         Server-derived administrator path back to the editor.
+     * @param  string  $targetId  Owner-qualified target backed by the authorized model.
      *
      * @since  2.0.0
      */
@@ -54,6 +55,7 @@ final readonly class StudioMachineAuthoringSession
         public array $availableStarts,
         public ?stdClass $type,
         public string $returnPath,
+        public string $targetId = ContentStudioAuthoringTarget::TARGET_ID,
     ) {
     }
 
@@ -72,7 +74,7 @@ final readonly class StudioMachineAuthoringSession
             'sessionId' => $this->sessionId,
             'sessionGeneration' => $this->sessionGeneration,
             'protocolVersion' => RequestEnvelope::WIRE_PROTOCOL_VERSION,
-            'targetId' => ContentStudioAuthoringTarget::TARGET_ID,
+            'targetId' => $this->targetId,
             'intent' => $this->intent->value,
             'resourceContext' => $this->resourceContext,
             'permissions' => $this->permissions,

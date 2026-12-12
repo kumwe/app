@@ -186,17 +186,18 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
     /**
      * Compose the PHP authorities one mount is derived from.
      *
-     * @param  ContentStudioAuthoringContextAuthority  $contexts  Opaque exact-target authoring contexts.
-     * @param  StudioHostSessionAuthority              $sessions  Canonical host session authority.
-     * @param  ContentStudioAuthoringCatalog           $catalog   The one catalog the session locks.
-     * @param  StudioPublishedTheme                    $theme     Exact active public theme.
-     * @param  ActiveLocale                            $locale    Resolved administrator locale.
-     * @param  SiteSettings                            $settings  Site settings holding the time zone.
-     * @param  StudioDeploymentEmitter                 $emitter   Producer's pinned deployment emitter.
-     * @param  StudioBrowserAssetLocator               $assets    Configured pinned browser-asset origin.
-     * @param  StudioPreviewTransportGuard             $preview   Origin, channel and source authority of the
+     * @param  ContentStudioAuthoringContextAuthority  $contexts   Opaque exact-target authoring contexts.
+     * @param  StudioHostSessionAuthority              $sessions   Canonical host session authority.
+     * @param  ContentStudioAuthoringCatalog           $catalog    The one catalog the session locks.
+     * @param  StudioPublishedTheme                    $theme      Exact active public theme.
+     * @param  ActiveLocale                            $locale     Resolved administrator locale.
+     * @param  SiteSettings                            $settings   Site settings holding the time zone.
+     * @param  StudioDeploymentEmitter                 $emitter    Producer's pinned deployment emitter.
+     * @param  StudioBrowserAssetLocator               $assets     Configured pinned browser-asset origin.
+     * @param  StudioPreviewTransportGuard             $preview    Origin, channel and source authority of the
      *         authenticated preview channel.
-     * @param  ?LoggerInterface                        $logger    Sink for a refused or invalid mount.
+     * @param  ?LoggerInterface                        $logger     Sink for a refused or invalid mount.
+     * @param  ?ContentStudioAuthoringPreflight        $preflight  Saved layout reader for the Content editor.
      *
      * @since  2.0.0
      */
@@ -211,6 +212,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         private StudioBrowserAssetLocator $assets,
         private StudioPreviewTransportGuard $preview,
         private ?LoggerInterface $logger = null,
+        private ?ContentStudioAuthoringPreflight $preflight = null,
     ) {
     }
 
@@ -246,12 +248,17 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
                 $target,
                 $snapshot->generation,
                 $snapshot->permissions,
+                $this->contexts->targetBinding($context, $target),
             );
             $module = $this->assets->locate('browser-module');
             // One projection answers every catalog member the deployment carries, so its payloads,
             // generation and session locks cannot come from two different renderer registry decisions.
-            $document = $this->catalog->consistently(
-                fn (): stdClass => $this->deployment($context, $session, $csrfToken),
+            $blueprint = $this->preflight?->savedBlueprint($context, $session);
+            [$document, $blockIssues] = $this->catalog->consistently(
+                fn (): array => [
+                    $this->deployment($context, $session, $csrfToken),
+                    $blueprint === null ? [] : $this->catalog->blockIssues($blueprint),
+                ],
             );
             $json = $this->emitter->document(self::MOUNT_ID, $document);
         } catch (
@@ -276,6 +283,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             $module->integrity(),
             $module->origin(),
             $target->returnPath,
+            $blockIssues,
         );
     }
 
@@ -304,7 +312,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             'mount' => '#' . self::MOUNT_ID,
             'release' => $this->emitter->releaseBinding(),
             'launch' => (object) [
-                'targetId' => ContentStudioAuthoringTarget::TARGET_ID,
+                'targetId' => $session->targetId(),
                 'intent' => $session->target->intent->value,
                 'resourceContext' => $resourceContext,
                 'start' => self::start($session->target),

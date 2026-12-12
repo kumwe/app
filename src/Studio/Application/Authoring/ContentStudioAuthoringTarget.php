@@ -64,8 +64,8 @@ final readonly class ContentStudioAuthoringTarget
     /**
      * Present the closed host-owned view needed by the Content template and boundary tests.
      *
-     * This is not sent to Studio. Keeping the view App-native makes it impossible for the current
-     * withdrawn RC package to be mistaken for the unpublished contextual protocol.
+     * These are the underlying App Content coordinates. An explicitly bound extension target
+     * receives its own Studio surface and resource type on the authorized session.
      *
      * @return  array{
      *          target_id: string,

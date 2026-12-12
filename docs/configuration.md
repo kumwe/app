@@ -69,6 +69,7 @@ Start from `.env.example` for development. Production Compose maps operator-faci
 | `KUMWE_METRICS_ENABLED` | Whether `/metrics` answers at all | Unset (off). Set `true` only where a scraper exists |
 | `KUMWE_METRICS_TOKEN` | Bearer token a private `/metrics` requires | 32+ random bytes; prefer `KUMWE_METRICS_TOKEN_FILE` in containers |
 | `KUMWE_STUDIO_BROWSER_BASE_URL` | Base the pinned Studio browser module and enhancement runtime load from, in the npm package layout `<base>/<package>@<version>/dist/browser/<path>` | `https://cdn.jsdelivr.net/npm` (default); a self-hosted mirror or site-absolute path keeping the same layout for air-gapped sites |
+| `KUMWE_STUDIO_CONTENT_TARGETS` | JSON list of site and Content type bindings to trusted extension targets | `[]` keeps all types on the core editor |
 | `EXTENSIONS_ALLOW_UNSIGNED_LOCAL` | Allow unsigned local packages | `false` in production |
 
 `KUMWE_STUDIO_BROWSER_BASE_URL` decides where a browser fetches the two Studio runtime assets the App never
@@ -79,6 +80,23 @@ the public npm registry CDN; an exact HTTPS mirror or a site-absolute path (for 
 the web server from an extracted copy of the eight packages) keeps the same `<package>@<version>/dist/browser/`
 layout. Only the configured origin is added to the `script-src` directive of the pages that load it; every
 other directive stays same-origin.
+
+Set `KUMWE_STUDIO_CONTENT_TARGETS` in the deployment environment to route a specific site's Content type
+to a signed extension editor. For example, a site with the schema-seven SDK fixture installed could use
+
+```dotenv
+KUMWE_STUDIO_CONTENT_TARGETS='[{"site":"default","contentTypeId":"2d4dad82-d352-48db-b32c-3fac0bbb89ee","targetId":"kumwe.contract-manifest-seven/product-content"}]'
+```
+
+Use the site's identifier, the type's UUID and the exact qualified target ID from the extension manifest.
+Set the same value on every replica and restart the processes. Invalid rows or a repeated site and type
+stop startup. Unmapped types continue to use the core editor. A mapped target must be active and trusted
+each time App resolves it. If it becomes unavailable or incompatible, App refuses Studio authoring for
+that mapping until the target is restored or the mapping is changed.
+
+The supported extension profile creates an item from the mapped type or edits an existing item. It can
+save only that item. The host controls permissions, renderer dependencies and layout policy. A mapping
+grants no access and cannot be supplied by a browser.
 
 `KUMWE_LOG_LEVEL` exists so log verbosity stops riding on `APP_DEBUG`. Turning debug on to chase one
 incident also widens the detail `ProblemDetailsMiddleware` puts into a 500 response, which turns a

@@ -260,11 +260,9 @@ final readonly class ContentStudioAuthoringService
         }
 
         return $this->validated('authoring-target', 'resolution', (object) [
-            'target' => $this->catalog->declaration(),
+            'target' => $this->catalog->declaration($session->binding),
             'resourceContext' => $session->resourceContext(),
-            'availableStarts' => $session->target->intent === StudioAuthoringIntent::Edit
-                ? ['existing']
-                : ['blank', 'from-type'],
+            'availableStarts' => $session->availableStarts(),
             'initialPresentation' => $presentation,
             'returnContext' => $session->returnContext($this->returnLabel()),
         ]);
@@ -341,6 +339,9 @@ final readonly class ContentStudioAuthoringService
         // field) is not a reusable type for this surface; it is left out rather than failing the page.
         $projectable = [];
         foreach ($matching as $definition) {
+            if (!$this->contexts->admitsType($context, $session, $definition->id)) {
+                continue;
+            }
             try {
                 $projectable[] = [
                     'definition' => $definition,
@@ -421,7 +422,7 @@ final readonly class ContentStudioAuthoringService
         $state = match (true) {
             $session->target->intent === StudioAuthoringIntent::Edit && $kind === 'existing'
                 => $this->existingState($context, $session),
-            $session->target->intent === StudioAuthoringIntent::Create && $kind === 'blank'
+            $kind === 'blank' && in_array($kind, $session->availableStarts(), true)
                 => $this->blankState($context, $session),
             $session->target->intent === StudioAuthoringIntent::Create && $kind === 'from-type'
                 => $this->typeState(
@@ -667,6 +668,9 @@ final readonly class ContentStudioAuthoringService
         stdClass $request,
     ): stdClass {
         $session = $this->session($context, $snapshot, false);
+        if ($session->binding !== null) {
+            StudioProducerError::refuse('forbidden', 'studio.authoring/outcome-unavailable');
+        }
         $draft = $this->draft($request, 'save-new-type-version');
         $model = $draft->model ?? null;
         $blueprint = $draft->blueprint ?? null;
@@ -764,6 +768,9 @@ final readonly class ContentStudioAuthoringService
         stdClass $request,
     ): stdClass {
         $session = $this->session($context, $snapshot, false);
+        if ($session->binding !== null) {
+            StudioProducerError::refuse('forbidden', 'studio.authoring/outcome-unavailable');
+        }
         $draft = $this->draft($request, 'save-as-new-type');
         $model = $draft->model ?? null;
         $blueprint = $draft->blueprint ?? null;
@@ -840,7 +847,13 @@ final readonly class ContentStudioAuthoringService
             $target = $stale->current;
         }
 
-        return new ContentStudioAuthoringSession($host, $target, $snapshot->generation, $snapshot->permissions);
+        return new ContentStudioAuthoringSession(
+            $host,
+            $target,
+            $snapshot->generation,
+            $snapshot->permissions,
+            $this->held(fn () => $this->contexts->targetBinding($context, $target)),
+        );
     }
 
     /**
@@ -900,7 +913,7 @@ final readonly class ContentStudioAuthoringService
         mixed $targetId,
         mixed $resourceContext,
     ): void {
-        if ($targetId !== ContentStudioAuthoringTarget::TARGET_ID) {
+        if ($targetId !== $session->targetId()) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/unknown-target');
         }
         if (
@@ -965,6 +978,10 @@ final readonly class ContentStudioAuthoringService
         ContentStudioAuthoringSession $session,
         ContentTypeDefinition $definition,
     ): ContentStudioAuthoringState {
+        if (!$this->contexts->admitsType($context, $session, $definition->id)) {
+            StudioProducerError::refuse('forbidden', 'studio.authoring/start-unavailable');
+        }
+
         return $this->stateOf($context, $session, $definition, null, null);
     }
 
@@ -1245,7 +1262,11 @@ final readonly class ContentStudioAuthoringService
     ): array {
         $layout = null;
         $outcome = $draft->outcome ?? null;
-        if (!is_string($outcome) || !in_array($outcome, $this->admittedOutcomes($state), true)) {
+        if (
+            !is_string($outcome)
+            || !in_array($outcome, $this->admittedOutcomes($state), true)
+            || ($session->binding !== null && $outcome !== 'save-item')
+        ) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/outcome-unavailable');
         }
         $consequences = [];
@@ -1545,7 +1566,7 @@ final readonly class ContentStudioAuthoringService
             'kind' => 'authoring-session',
             'sessionId' => $session->sessionId(),
             'sessionGeneration' => $session->generation,
-            'target' => $this->catalog->declaration(),
+            'target' => $this->catalog->declaration($session->binding),
             'resourceContext' => $session->resourceContext(),
             'start' => $start,
         ];
@@ -1563,7 +1584,7 @@ final readonly class ContentStudioAuthoringService
         $document->capabilities = (object) [
             'modes' => ['model', 'blueprint', 'content'],
             'presentationStates' => self::PRESENTATIONS,
-            'saveOutcomes' => self::saveOutcomes(),
+            'saveOutcomes' => $session->binding === null ? self::saveOutcomes() : ['save-item'],
         ];
         $document->presentation = (object) ['current' => $presentation, 'returnContext' => $returnContext];
         $document->contributionGeneration = $this->contributionGeneration();
@@ -1708,7 +1729,13 @@ final readonly class ContentStudioAuthoringService
         ContentStudioAuthoringSession $session,
         ContentStudioAuthoringTarget $target,
     ): ContentStudioAuthoringSession {
-        return new ContentStudioAuthoringSession($session->host, $target, $session->generation, $session->permissions);
+        return new ContentStudioAuthoringSession(
+            $session->host,
+            $target,
+            $session->generation,
+            $session->permissions,
+            $session->binding,
+        );
     }
 
     /**

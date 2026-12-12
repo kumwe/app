@@ -365,6 +365,7 @@ use Kumwe\App\Content\Infrastructure\Persistence\DoctrineContentRepository;
 use Kumwe\App\Content\Infrastructure\Persistence\DoctrineTranslationGroupRepository;
 use Kumwe\App\Content\Presentation\TranslationGroupPresenter;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringCatalog;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringPreflight;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringLaunchResolver;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextAuthority;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextPurger;
@@ -452,6 +453,7 @@ use Kumwe\App\Studio\Infrastructure\Host\RandomStudioResourceContextKeyFactory;
 use Kumwe\App\Studio\Infrastructure\Host\SodiumStudioMutationOutcomeCodec;
 use Kumwe\App\Studio\Infrastructure\Observability\StructuredLogStudioPreviewActivityRecorder;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentProjectionBindingRepository;
+use Kumwe\App\Studio\Infrastructure\Authoring\ExtensionContentStudioTargetBindings;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentStudioAuthoringContextRepository;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentStudioAuthoringContextPurger;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineStudioHostStorage;
@@ -2281,6 +2283,11 @@ final class ContainerFactory
                     self::service($container, StudioBrowserAssetLocator::class),
                     self::service($container, StudioPreviewTransportGuard::class),
                     self::service($container, LoggerInterface::class),
+                    new ContentStudioAuthoringPreflight(
+                        self::service($container, StudioContentCompositionService::class),
+                        self::service($container, ContentProjectionBindingRepository::class),
+                        self::service($container, StudioItemCompositionPolicy::class),
+                    ),
                 ),
             true,
         );
@@ -2352,6 +2359,11 @@ final class ContainerFactory
             self::service($container, ContentService::class),
             self::service($container, ClockInterface::class),
             $configuration->administratorSessionSeconds,
+            new ExtensionContentStudioTargetBindings(
+                self::service($container, ExtensionContributionRegistrySet::class),
+                $configuration->studioContentTargets,
+                self::service($container, RuntimeMaterializationState::class)->generation,
+            ),
         ), true);
         $container->share(StudioHostSessionAuthority::class, static fn (
             Container $container,
@@ -2630,6 +2642,7 @@ final class ContainerFactory
             self::service($container, StudioResourceHostPort::class),
             self::service($container, StudioTelemetryHostPort::class),
             self::service($container, StudioAuthoringHostPort::class),
+            self::service($container, ContentStudioAuthoringContextAuthority::class),
         ), true);
         $container->share(NavigationRepository::class, static fn (Container $container): NavigationRepository =>
             new DoctrineNavigationRepository(

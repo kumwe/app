@@ -39,11 +39,10 @@ final readonly class ContentStudioAuthoringLaunch
     }
 
     /**
-     * Present the host-owned launch state without serializing Studio's unpublished configuration.
+     * Present the host-owned launch state without serializing the signed configuration.
      *
-     * The opaque configuration stays in the PHP template context as the same object returned by the
-     * canonical provider. The current production provider always returns null, so no browser-facing
-     * configuration is emitted before the published contract supplies its own encoder.
+     * The PHP template uses the Content coordinates for its structured fallback. The verified
+     * deployment carries the admitted target identity and resource context for the exact mount.
      *
      * @return  array{
      *          available: bool,

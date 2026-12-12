@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for pt-BR, carrying 2667 messages.
+ * Compiled interface message catalogue for pt-BR, carrying 2674 messages.
  *
  * Generated from pt-BR.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1287,13 +1287,20 @@ return [
     'core.administrator.content_form.studio_block_date' => 'Data',
     'core.administrator.content_form.studio_block_date_and_time' => 'Data e hora',
     'core.administrator.content_form.studio_block_decimal' => 'Decimal',
+    'core.administrator.content_form.studio_block_guidance' => 'Use o formulário estruturado para editar os campos. Peça a um administrador que verifique estes blocos antes de alterar o layout.',
     'core.administrator.content_form.studio_block_integer' => 'Número inteiro',
+    'core.administrator.content_form.studio_block_integrity' => 'Falha na verificação de integridade do bloco',
     'core.administrator.content_form.studio_block_keyboard' => 'Selecione o bloco e use o inspetor para escolher o vínculo de campo dele.',
     'core.administrator.content_form.studio_block_media' => 'Mídia',
+    'core.administrator.content_form.studio_block_renderer' => 'Renderizador indisponível',
     'core.administrator.content_form.studio_block_resource' => 'Recurso',
+    'core.administrator.content_form.studio_block_review' => 'Alguns blocos do layout precisam de revisão',
+    'core.administrator.content_form.studio_block_revision' => 'Outra revisão instalada',
     'core.administrator.content_form.studio_block_rich_text' => 'Texto formatado',
     'core.administrator.content_form.studio_block_text' => 'Texto',
+    'core.administrator.content_form.studio_block_unavailable' => 'Bloco indisponível',
     'core.administrator.content_form.studio_block_value' => 'Valor',
+    'core.administrator.content_form.studio_block_version' => 'Outra versão instalada',
     'core.administrator.content_form.studio_block_yes_or_no' => 'Sim ou não',
     'core.administrator.content_form.studio_breaking_schema_change' => 'A nova versão remove ou restringe campos; os itens armazenados podem precisar de migração.',
     'core.administrator.content_form.studio_changes_saved' => 'O Studio salvou este item.',

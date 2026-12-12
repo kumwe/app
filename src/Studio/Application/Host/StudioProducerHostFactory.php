@@ -8,6 +8,7 @@ use Kumwe\Transaction\Contract\TransactionManager;
 use Kumwe\Transaction\Contract\TransactionState;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Audit\Application\AuditRecorder;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextAuthority;
 use Kumwe\App\Studio\Application\Media\StudioMediaHostPort;
 use Kumwe\App\Studio\Application\Media\StudioMediaOperations;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewHostPort;
@@ -41,6 +42,7 @@ final readonly class StudioProducerHostFactory
      * @param  StudioResourceHostPort          $resource          App resource port prototype.
      * @param  StudioTelemetryHostPort         $telemetry         App telemetry port prototype.
      * @param  ?StudioAuthoringHostPort        $authoring         App contextual authoring port prototype.
+     * @param  ?ContentStudioAuthoringContextAuthority  $contexts  Required for contextual authoring requests.
      *
      * @since  2.0.0
      */
@@ -62,6 +64,7 @@ final readonly class StudioProducerHostFactory
         private StudioResourceHostPort $resource,
         private StudioTelemetryHostPort $telemetry,
         private ?StudioAuthoringHostPort $authoring = null,
+        private ?ContentStudioAuthoringContextAuthority $contexts = null,
     ) {
     }
 
@@ -83,6 +86,7 @@ final readonly class StudioProducerHostFactory
             $context,
             $this->sessions,
             $previewTransport,
+            $this->contexts,
         );
         $mutations = new StudioProducerMutationBoundary(
             $this->transactions,

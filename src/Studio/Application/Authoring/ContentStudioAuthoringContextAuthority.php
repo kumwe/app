@@ -44,6 +44,8 @@ final readonly class ContentStudioAuthoringContextAuthority
      * @param   ClockInterface                           $clock                   Trusted expiry clock.
      * @param   int                                      $sessionLifetimeSeconds  Configured administrator upper bound.
      *
+     * @param   ?ContentStudioTargetBindings  $bindings  Live deployment mappings for extension-owned targets.
+     *
      * @throws  InvalidArgumentException  When the supplied lifetime falls outside the administrator-session bounds.
      *
      * @since   2.0.0
@@ -56,6 +58,7 @@ final readonly class ContentStudioAuthoringContextAuthority
         private ContentService $content,
         private ClockInterface $clock,
         private int $sessionLifetimeSeconds,
+        private ?ContentStudioTargetBindings $bindings = null,
     ) {
         if ($sessionLifetimeSeconds < 300 || $sessionLifetimeSeconds > 604_800) {
             throw new InvalidArgumentException('The Studio Content authoring lifetime is invalid.');
@@ -85,7 +88,6 @@ final readonly class ContentStudioAuthoringContextAuthority
         if (!StudioSessionSurfaceBinding::admits($context->surface())) {
             self::refuse();
         }
-        $sessionBinding = self::sessionBinding($context);
         $target = $this->revalidate($context, $target);
         $key = $this->keys->create();
         $createdAt = $this->clock->now();
@@ -96,7 +98,7 @@ final readonly class ContentStudioAuthoringContextAuthority
             $context->organization()?->identifier(),
             $context->workspace()?->identifier(),
             $context->surface()->value,
-            $sessionBinding,
+            $this->sessionBinding($context, $target),
             $context->approvalFingerprint(),
             $target,
             $createdAt,
@@ -125,7 +127,7 @@ final readonly class ContentStudioAuthoringContextAuthority
             self::refuse();
         }
         $binding = $this->contexts->find($contextKey);
-        if ($binding === null || !self::sameTrustedScope($context, $binding)) {
+        if ($binding === null || !$this->sameTrustedScope($context, $binding)) {
             self::refuse();
         }
         if ($this->clock->now() >= $binding->expiresAt) {
@@ -240,13 +242,13 @@ final readonly class ContentStudioAuthoringContextAuthority
      *
      * @since   2.0.0
      */
-    private function assertHeld(ExecutionContext $context, string $contextKey): void
+    public function assertHeld(ExecutionContext $context, string $contextKey): void
     {
         if (!self::validContextKey($contextKey)) {
             self::refuse();
         }
         $binding = $this->contexts->find($contextKey);
-        if ($binding === null || !self::sameTrustedScope($context, $binding)) {
+        if ($binding === null || !$this->sameTrustedScope($context, $binding)) {
             self::refuse();
         }
         if ($this->clock->now() >= $binding->expiresAt) {
@@ -281,7 +283,7 @@ final readonly class ContentStudioAuthoringContextAuthority
             self::refuse();
         }
         $binding = $this->contexts->find($contextKey);
-        if ($binding === null || !self::sameTrustedScope($context, $binding)) {
+        if ($binding === null || !$this->sameTrustedScope($context, $binding)) {
             self::refuse();
         }
         if ($this->clock->now() >= $binding->expiresAt) {
@@ -292,7 +294,10 @@ final readonly class ContentStudioAuthoringContextAuthority
         } catch (ContentStudioAuthoringContextStale $stale) {
             $fresh = $stale->current;
         }
-        if ($fresh->toArray() !== $successor->toArray()) {
+        if (
+            $fresh->toArray() !== $successor->toArray()
+            || !hash_equals($binding->sessionBinding, $this->sessionBinding($context, $fresh))
+        ) {
             self::refuse();
         }
         $this->contexts->advance(new ContentStudioAuthoringContextBinding(
@@ -466,7 +471,7 @@ final readonly class ContentStudioAuthoringContextAuthority
      *
      * @since   2.0.0
      */
-    private static function sameTrustedScope(
+    private function sameTrustedScope(
         ExecutionContext $context,
         ContentStudioAuthoringContextBinding $binding,
     ): bool {
@@ -478,7 +483,7 @@ final readonly class ContentStudioAuthoringContextAuthority
             && $binding->organizationId === $context->organization()?->identifier()
             && $binding->workspaceId === $context->workspace()?->identifier()
             && $binding->surface === $context->surface()->value
-            && hash_equals($binding->sessionBinding, $surfaceBinding);
+            && hash_equals($binding->sessionBinding, $this->sessionBinding($context, $binding->target));
     }
 
     /**
@@ -506,7 +511,61 @@ final readonly class ContentStudioAuthoringContextAuthority
     }
 
     /**
-     * Bind an authoring context to the browser session or machine credential without storing either.
+     * Resolve a currently authorized target through its exact model. Blank starts belong to core.
+     *
+     * @param   ExecutionContext              $context  Current site and actor.
+     * @param   ContentStudioAuthoringTarget  $target   Authorized resource coordinates.
+     *
+     * @return  ?ContentStudioTargetBinding  Active owner binding or null for core.
+     *
+     * @throws  ContentStudioAuthoringContextRefused  When a configured target is unavailable.
+     *
+     * @since   2.0.0
+     */
+    public function targetBinding(
+        ExecutionContext $context,
+        ContentStudioAuthoringTarget $target,
+    ): ?ContentStudioTargetBinding {
+        if ($target->modelId === null || $this->bindings === null) {
+            return null;
+        }
+
+        $type = ContentStudioProjector::contentTypeId($target->modelId) ?? self::refuse();
+
+        return $this->bindings->forModel($context->site()->identifier(), $type);
+    }
+
+    /**
+     * Keep explicitly mapped models out of the general chooser, even after their owner is withdrawn.
+     *
+     * @param   ExecutionContext               $context  Current site and actor.
+     * @param   ContentStudioAuthoringSession  $session  Already authorized session.
+     * @param   string                         $typeId   Candidate Content type UUID.
+     *
+     * @return  bool  Whether this session may use this type as a start or a save source.
+     *
+     * @since   2.0.0
+     */
+    public function admitsType(
+        ExecutionContext $context,
+        ContentStudioAuthoringSession $session,
+        string $typeId,
+    ): bool {
+        if ($session->binding !== null) {
+            return $session->target->modelId === ContentStudioProjector::modelId($typeId);
+        }
+        try {
+            return $this->bindings?->forModel($context->site()->identifier(), $typeId) === null;
+        } catch (ContentStudioAuthoringContextRefused) {
+            return false;
+        }
+    }
+
+    /**
+     * Bind the session to the selected target generation as well as the browser or machine credential.
+     * Preserve the original digest for unbound types. Withdrawal must never downgrade a live context.
+     *
+     * @param   ContentStudioAuthoringTarget  $target  Server-derived Content coordinates.
      *
      * @param   ExecutionContext  $context  Fresh trusted execution context.
      *
@@ -516,9 +575,14 @@ final readonly class ContentStudioAuthoringContextAuthority
      *
      * @since   2.0.0
      */
-    private static function sessionBinding(ExecutionContext $context): string
+    private function sessionBinding(ExecutionContext $context, ContentStudioAuthoringTarget $target): string
     {
-        return StudioSessionSurfaceBinding::digest($context) ?? self::refuse();
+        $digest = StudioSessionSurfaceBinding::digest($context) ?? self::refuse();
+        $binding = $this->targetBinding($context, $target);
+
+        return $binding === null
+            ? $digest
+            : hash('sha256', $digest . "\0" . $binding->id . "\0" . $binding->generation);
     }
 
     /**

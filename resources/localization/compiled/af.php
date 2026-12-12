@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for af, carrying 2667 messages.
+ * Compiled interface message catalogue for af, carrying 2674 messages.
  *
  * Generated from af.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1287,13 +1287,20 @@ return [
     'core.administrator.content_form.studio_block_date' => 'Datum',
     'core.administrator.content_form.studio_block_date_and_time' => 'Datum en tyd',
     'core.administrator.content_form.studio_block_decimal' => 'Desimaal',
+    'core.administrator.content_form.studio_block_guidance' => 'Gebruik die gestruktureerde vorm om velde te wysig. Vra ’n administrateur om hierdie blokke na te gaan voordat jy die uitleg verander.',
     'core.administrator.content_form.studio_block_integer' => 'Heelgetal',
+    'core.administrator.content_form.studio_block_integrity' => 'Die integriteitskontrole van die blok het misluk',
     'core.administrator.content_form.studio_block_keyboard' => 'Kies die blok en gebruik dan die inspekteur om sy veldbinding te kies.',
     'core.administrator.content_form.studio_block_media' => 'Media',
+    'core.administrator.content_form.studio_block_renderer' => 'Weergewer nie beskikbaar nie',
     'core.administrator.content_form.studio_block_resource' => 'Hulpbron',
+    'core.administrator.content_form.studio_block_review' => 'Sommige uitlegblokke verg aandag',
+    'core.administrator.content_form.studio_block_revision' => 'Ander hersiening geïnstalleer',
     'core.administrator.content_form.studio_block_rich_text' => 'Ryk teks',
     'core.administrator.content_form.studio_block_text' => 'Teks',
+    'core.administrator.content_form.studio_block_unavailable' => 'Blok nie beskikbaar nie',
     'core.administrator.content_form.studio_block_value' => 'Waarde',
+    'core.administrator.content_form.studio_block_version' => 'Ander weergawe geïnstalleer',
     'core.administrator.content_form.studio_block_yes_or_no' => 'Ja of nee',
     'core.administrator.content_form.studio_breaking_schema_change' => 'Die nuwe weergawe verwyder of vernou velde; gestoorde items het dalk migrasie nodig.',
     'core.administrator.content_form.studio_changes_saved' => 'Studio het hierdie item gestoor.',

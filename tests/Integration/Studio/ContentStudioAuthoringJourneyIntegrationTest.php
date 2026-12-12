@@ -10,6 +10,7 @@ use Throwable;
 use DateTimeImmutable;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTarget;
 use Kumwe\App\Tests\Support\ManifestSixExtensionFixture;
+use Kumwe\App\Tests\Support\ManifestSevenExtensionFixture;
 use Kumwe\App\Extension\Application\Trust\TrustStore;
 use Kumwe\App\Extension\Application\ExtensionManager;
 use InvalidArgumentException;
@@ -1839,7 +1840,14 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertNull(self::catalogPattern($withdrawn, $patternId));
             $context = self::administratorContext($withdrawn);
             $target = self::editTarget($withdrawn, $context, $entryId);
-            [$held, $heldDispatch] = self::started($withdrawn, $context, $target, 'existing');
+            [$held, $heldDispatch, $mount] = self::started($withdrawn, $context, $target, 'existing');
+            self::assertSame([[
+                'type' => $grid,
+                'version' => '1.0.0',
+                'revision' => 'grid-block-r1',
+                'reason' => 'unavailable',
+            ]], $mount->blockIssues);
+            self::assertStringNotContainsString($grid, $mount->configurationJson);
             self::assertSame([$grid], self::rootTypes($held->state->blueprint));
             self::assertSame(3, $held->state->blueprint->roots[0]->properties->columns);
             self::assertSame([$grid], self::lockTypes($held->state->blueprint));
@@ -1884,7 +1892,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertInstanceOf(stdClass::class, self::catalogPattern($restored, $patternId));
             $context = self::administratorContext($restored);
             $target = self::editTarget($restored, $context, $entryId);
-            [$reopened] = self::started($restored, $context, $target, 'existing');
+            [$reopened, , $mount] = self::started($restored, $context, $target, 'existing');
+            self::assertSame([], $mount->blockIssues);
             self::assertSame([$grid], self::rootTypes($reopened->state->blueprint));
             self::assertSame(3, $reopened->state->blueprint->roots[0]->properties->columns);
             self::assertSame('Edited while the grid was withdrawn', $reopened->state->entry->values->title);
@@ -1903,6 +1912,261 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
                 if (is_file($archive)) {
                     unlink($archive);
                 }
+            }
+        }
+    }
+
+    /**
+     * One explicitly mapped type uses the signed target throughout the normal mount, save and edit path.
+     *
+     * A client cannot switch owners or substitute a different resource under that session. Disabling
+     * the package closes both the existing session and new mounts without granting core save outcomes.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testSignedTargetIsBoundToOneContentTypeUntilWithdrawal(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $typeId = self::layoutType($container, self::administratorContext($container));
+        $manager = self::service($container, ExtensionManager::class);
+        $trust = self::service($container, TrustStore::class);
+        $owner = TestKernelFactory::administratorContext($container);
+        $marker = bin2hex(random_bytes(5));
+        $identifier = 'integration/studio-target-' . $marker;
+        $namespace = str_replace('/', '.', $identifier);
+        $targetId = $namespace . '/product-content';
+        $environment = ManifestSevenExtensionFixture::mappedEnvironment($typeId, $targetId);
+        $keyId = 'integration.studio-target.' . $marker;
+        $keyPair = sodium_crypto_sign_keypair();
+        $archive = ManifestSevenExtensionFixture::package($identifier);
+        $installed = false;
+
+        try {
+            $trust->add(
+                $owner,
+                $keyId,
+                base64_encode(sodium_crypto_sign_publickey($keyPair)),
+                'integration',
+                '*',
+                new DateTimeImmutable('+1 year'),
+            );
+            $signature = ManifestSixExtensionFixture::signature($archive, sodium_crypto_sign_secretkey($keyPair));
+            $manager->install($archive, $owner, $keyId, $signature);
+            $installed = true;
+            $manager->activate($identifier, $owner);
+            $trust->synchronizeRuntimeMaterialization();
+
+            $active = TestKernelFactory::create($environment);
+            $context = self::administratorContext($active);
+            $models = self::service($active, ContentModelService::class);
+            $targets = self::service($active, ContentStudioAuthoringTargetResolver::class);
+            $hosts = self::service($active, StudioProducerHostFactory::class);
+            $type = $models->contentType($context, $typeId, 1);
+            $page = $models->contentType($context, ContentService::CORE_PAGE_TYPE_ID);
+            [$core, $coreDispatch] = self::mounted($active, $context, $targets->create($context, $page));
+            self::assertSame(ContentStudioAuthoringTarget::TARGET_ID, $core->target->id);
+            self::assertSame(ContentStudioAuthoringDocuments::RESOURCE_TYPE, $core->resourceContext->resource->type);
+            $unmapped = $coreDispatch('authoring/list-types', 'query', (object) [
+                'targetId' => $core->target->id,
+                'resourceContext' => $core->resourceContext,
+                'search' => $type->name,
+                'limit' => 100,
+            ], false);
+            self::assertSame([], $unmapped->items);
+
+            [$created, $dispatch, $key, $generation, $deployment, $resolution] = self::mounted(
+                $active,
+                $context,
+                $targets->create($context, $type),
+            );
+            self::assertSame($targetId, $deployment->launch->targetId);
+            self::assertSame(['from-type'], $resolution->availableStarts);
+            self::assertEquals($resolution->target, $created->target);
+            self::assertSame($targetId, $created->target->id);
+            self::assertSame($namespace . '/catalog', $created->target->owner->id);
+            self::assertSame($namespace . '/product-editor', $created->resourceContext->surface);
+            self::assertSame($namespace . '/product', $created->resourceContext->resource->type);
+            self::assertSame(['save-item'], $created->capabilities->saveOutcomes);
+            self::assertEquals($core->target->coreLayout, $created->target->coreLayout);
+            self::assertSame(self::DEFAULT_ORDER, self::contentIds($created->state->blueprint));
+            $query = (object) [
+                'targetId' => $targetId,
+                'resourceContext' => $created->resourceContext,
+                'limit' => 100,
+            ];
+            $catalogue = $dispatch('authoring/list-types', 'query', $query, false);
+            self::assertEquals([ContentStudioAuthoringDocuments::typeReference($type)], array_column(
+                $catalogue->items,
+                'reference',
+            ));
+
+            $targetSwap = self::clone($query);
+            $targetSwap->targetId = ContentStudioAuthoringTarget::TARGET_ID;
+            $resourceSwap = self::clone($query);
+            $resourceSwap->resourceContext->resource->type = ContentStudioAuthoringDocuments::RESOURCE_TYPE;
+            $swaps = ['unknown-target' => $targetSwap, 'resource-context-mismatch' => $resourceSwap];
+            foreach ($swaps as $code => $swap) {
+                $reply = self::respond(
+                    $hosts,
+                    $context,
+                    $key,
+                    $generation,
+                    'authoring/list-types',
+                    'query',
+                    $swap,
+                    false,
+                );
+                self::assertSame('validation-failed', $reply->refusalCategory, $reply->body);
+                self::assertStringContainsString('studio.authoring/' . $code, $reply->body);
+            }
+            $sources = [
+                'validation-failed' => (object) ['kind' => 'blank'],
+                'forbidden' => (object) [
+                    'kind' => 'from-type',
+                    'type' => ContentStudioAuthoringDocuments::typeReference($page),
+                ],
+            ];
+            foreach ($sources as $category => $source) {
+                $reply = self::respond($hosts, $context, $key, $generation, 'authoring/start', 'request', (object) [
+                    'targetId' => $targetId,
+                    'resourceContext' => $created->resourceContext,
+                    'source' => $source,
+                    'presentation' => 'inline',
+                ], true);
+                self::assertSame($category, $reply->refusalCategory, $reply->body);
+                self::assertStringContainsString('studio.authoring/start-unavailable', $reply->body);
+            }
+
+            $draft = self::itemDraft($created);
+            $draft->entry->values->title = 'Signed target item';
+            $draft->entry->values->slug = 'signed-target-' . $marker;
+            $saved = self::saved($dispatch, $created->sessionId, $created->state->coordinates, $draft);
+            self::assertSame($targetId, $saved->session->target->id);
+            $entryId = ContentStudioProjector::contentEntryId($saved->session->state->coordinates->entry->id);
+            self::assertIsString($entryId);
+            $target = self::editTarget($active, $context, $entryId);
+            [$edit, $editDispatch, $key, $generation, , $resolvedEdit] = self::mounted($active, $context, $target);
+            self::assertSame(['existing'], $resolvedEdit->availableStarts);
+            self::assertSame($targetId, $edit->target->id);
+            self::assertSame($namespace . '/product', $edit->resourceContext->resource->type);
+            self::assertSame('Signed target item', $edit->state->entry->values->title);
+            self::assertSame(['save-item'], $edit->capabilities->saveOutcomes);
+            $intent = (object) [
+                'contractVersion' => '0.1-draft',
+                'kind' => 'authoring-save-intent',
+                'sessionId' => $edit->sessionId,
+                'expected' => $edit->state->coordinates,
+                'draft' => (object) [
+                    'outcome' => 'save-new-type-version',
+                    'model' => $edit->state->model,
+                    'blueprint' => $edit->state->blueprint,
+                ],
+            ];
+            $reply = self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/plan-save',
+                'intent',
+                $intent,
+                false,
+            );
+            self::assertSame('validation-failed', $reply->refusalCategory, $reply->body);
+            self::assertStringContainsString('studio.authoring/outcome-unavailable', $reply->body);
+
+            // Establish a successful, keyed start whose response includes the item's saved values.
+            $retryStart = static fn (): Response => self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/start',
+                'request',
+                (object) [
+                    'targetId' => $targetId,
+                    'resourceContext' => $edit->resourceContext,
+                    'source' => $edit->start,
+                    'presentation' => 'inline',
+                ],
+                true,
+                idempotencyKey: 'studio-idempotency/' . $marker,
+            );
+            $started = $retryStart();
+            self::assertNull($started->refusalCategory, $started->body);
+            self::assertStringContainsString('Signed target item', $started->body);
+            self::assertSame($started->body, $retryStart()->body);
+
+            // Neither an accepted plan nor an earlier successful result outlives its signed owner.
+            $change = self::itemDraft($edit);
+            $change->entry->values->title = 'Do not commit after withdrawal';
+            $plan = self::plannedSave($editDispatch, $edit, $change);
+            $manager->disable($identifier, $owner);
+            $trust->synchronizeRuntimeMaterialization();
+            $replayed = $retryStart();
+            self::assertSame('forbidden', $replayed->refusalCategory, $replayed->body);
+            self::assertStringNotContainsString('Signed target item', $replayed->body);
+            $request = (object) [
+                'contractVersion' => '0.1-draft',
+                'kind' => 'authoring-save-item-request',
+                'plan' => (object) [
+                    'id' => $plan->id,
+                    'revision' => $plan->revision,
+                    'successorContext' => $plan->successorContext,
+                ],
+                'acceptedConsequences' => self::codes($plan),
+                'draft' => $change,
+            ];
+            $response = self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/save-item',
+                'request',
+                $request,
+                true,
+            );
+            self::assertSame('forbidden', $response->refusalCategory, $response->body);
+            $withdrawn = TestKernelFactory::create($environment);
+            // Each kernel must issue its own trusted identity for the same browser session.
+            $context = self::administratorContext($withdrawn, $context->sessionId());
+            $editor = self::service($withdrawn, StudioContextualAuthoringConfigurationProvider::class);
+            $target = self::editTarget($withdrawn, $context, $entryId);
+            self::assertNull($editor->forMount($context, $target, 'test-csrf'));
+            $record = self::service($withdrawn, ContentService::class)->get($context, $entryId);
+            self::assertSame('Signed target item', $record->entry->title());
+
+            // Keep the original browser session across a fresh boot of the exact same signed release.
+            $manager->activate($identifier, $owner);
+            $trust->synchronizeRuntimeMaterialization();
+            $restored = TestKernelFactory::create($environment);
+            $context = self::administratorContext($restored, $context->sessionId());
+            $hosts = self::service($restored, StudioProducerHostFactory::class);
+            $response = self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/save-item',
+                'request',
+                $request,
+                true,
+            );
+            self::assertSame('forbidden', $response->refusalCategory, $response->body);
+            self::assertStringContainsString('studio.authoring/context-refused', $response->body);
+            [$reopened] = self::mounted($restored, $context, self::editTarget($restored, $context, $entryId));
+            self::assertSame($targetId, $reopened->target->id);
+            self::assertSame('Signed target item', $reopened->state->entry->values->title);
+        } finally {
+            try {
+                if ($installed) {
+                    $manager->uninstall($identifier, $owner);
+                }
+            } finally {
+                unlink($archive);
             }
         }
     }
@@ -3079,9 +3343,9 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
      *              1: callable(string, string, stdClass, bool): stdClass,
      *              2: string,
      *              3: string,
-     *              4: stdClass
-     *          }  Started snapshot, the session's dispatcher, its host session key and generation, and the
-     *          deployment document.
+     *              4: stdClass,
+     *              5: stdClass
+     *          }  Started snapshot, dispatcher, session key, generation, deployment and target resolution.
      *
      * @since   2.0.0
      */
@@ -3106,7 +3370,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $key,
             $generation,
         );
-        $dispatch('authoring/resolve-target', 'request', (object) [
+        $resolution = $dispatch('authoring/resolve-target', 'request', (object) [
             'targetId' => $deployment->launch->targetId,
             'intent' => $deployment->launch->intent,
             'resourceContext' => $resourceContext,
@@ -3119,7 +3383,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             'presentation' => 'inline',
         ], true);
 
-        return [$snapshot, $dispatch, $key, $generation, $deployment];
+        return [$snapshot, $dispatch, $key, $generation, $deployment, $resolution];
     }
 
     /**
@@ -3469,8 +3733,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
      * @param   ContentStudioAuthoringTarget  $target     Exact create or edit target.
      * @param   string                        $kind       `blank` or `existing`.
      *
-     * @return  array{0: stdClass, 1: callable(string, string, stdClass, bool): stdClass}  Started snapshot and
-     *          the session's dispatcher.
+     * @return  array{stdClass, callable(string, string, stdClass, bool): stdClass, StudioHostedDeploymentConfiguration}
+     *          Started snapshot, session dispatcher and original server mount.
      *
      * @since   2.0.0
      */
@@ -3505,7 +3769,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             'presentation' => 'inline',
         ], true);
 
-        return [$snapshot, $dispatch];
+        return [$snapshot, $dispatch, $configuration];
     }
 
     /**
@@ -3786,12 +4050,13 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
      * Authenticate the integration administrator on the administrator surface with a session.
      *
      * @param   Container  $container  Booted container.
+     * @param   ?string    $sessionId  Existing browser session for a request handled by a new kernel.
      *
      * @return  ExecutionContext  Administrator context bound to one administrator session.
      *
      * @since   2.0.0
      */
-    private static function administratorContext(Container $container): ExecutionContext
+    private static function administratorContext(Container $container, ?string $sessionId = null): ExecutionContext
     {
         TestKernelFactory::administratorContext($container);
         $identities = self::service($container, AdministratorIdentityGateway::class);
@@ -3807,7 +4072,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             AuthenticationStrength::Password,
             'integration-studio-journey-' . bin2hex(random_bytes(8)),
             surface: AuthenticatedSurface::Administrator,
-            sessionId: 'administrator-studio-journey-' . bin2hex(random_bytes(8)),
+            sessionId: $sessionId ?? 'administrator-studio-journey-' . bin2hex(random_bytes(8)),
         );
     }
 }

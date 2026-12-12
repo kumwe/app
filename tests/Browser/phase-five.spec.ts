@@ -205,6 +205,13 @@ test('Phase 5 presentation modes preserve focus, touch, zoom, high contrast, mot
 
   await page.goto('/administrator/content-models');
   await expect(page.locator('#create-content-type')).toHaveAttribute('open', '');
+  // A malformed HTML pattern is silently ignored. Exercise the browser's native constraint.
+  const typeHandle = page.locator('#create-content-type input[name="handle"]');
+  await typeHandle.fill('invalid handle');
+  expect(await typeHandle.evaluate((input: HTMLInputElement) => input.validity.patternMismatch)).toBe(true);
+  await typeHandle.fill('news_article-2');
+  expect(await typeHandle.evaluate((input: HTMLInputElement) => input.checkValidity())).toBe(true);
+  await typeHandle.clear();
   const defaultContentModels = await expectNoDocumentOverflow(page, {
     root: '#administrator-content',
     detectControlOverlaps: false,

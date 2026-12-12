@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0755bdb3908c1c4ceb227cdd207b5539",
+    "content-hash": "2a7b7b1e04a3e10a5dcb2e5cb9b74fdb",
     "packages": [
         {
             "name": "brick/math",
@@ -1000,16 +1000,16 @@
         },
         {
             "name": "kumwe/extension-sdk",
-            "version": "v0.3.7",
+            "version": "v0.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/extension-sdk.git",
-                "reference": "8998681dca8278a135fde2af6d77d1902f1dfbc3"
+                "reference": "a000bd845a312edcdeb1a33fe5061cf21fa2880a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/8998681dca8278a135fde2af6d77d1902f1dfbc3",
-                "reference": "8998681dca8278a135fde2af6d77d1902f1dfbc3",
+                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/a000bd845a312edcdeb1a33fe5061cf21fa2880a",
+                "reference": "a000bd845a312edcdeb1a33fe5061cf21fa2880a",
                 "shasum": ""
             },
             "require": {
@@ -1066,8 +1066,8 @@
                 "issues": "https://github.com/kumwe/extension-sdk/issues",
                 "source": "https://github.com/kumwe/extension-sdk"
             },
-            "time": "2026-12-12T10:19:12+00:00",
-            "published-time": "2026-12-12T10:21:29+00:00"
+            "time": "2026-12-12T10:27:51+00:00",
+            "published-time": "2026-12-12T10:29:42+00:00"
         },
         {
             "name": "kumwe/idempotency",

@@ -14,6 +14,7 @@ use Kumwe\App\Content\Application\ContentModelService;
 use Kumwe\App\Content\Application\ContentService;
 use Kumwe\Content\Application\ContentModelRepository;
 use Kumwe\Content\Application\ContentRepository;
+use Kumwe\Content\Domain\ContentTypeDefinition;
 use Kumwe\Content\Domain\JsonSchemaValidator;
 use Kumwe\Content\Domain\SchemaCompatibilityChecker;
 use Kumwe\App\Extension\Contribution\ExtensionContributionRegistrySet;
@@ -30,6 +31,7 @@ use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextReposito
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringDocuments;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTarget;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTargetResolver;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioTargetBindings;
 use Kumwe\App\Studio\Application\Authoring\HostedContentStudioAuthoringConfigurationProvider;
 use Kumwe\App\Studio\Application\Authoring\StudioHostedDeploymentConfiguration;
 use Kumwe\App\Studio\Application\Composition\StudioBuiltInThemeRelease;
@@ -47,8 +49,10 @@ use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
 use Kumwe\App\Studio\Domain\Host\StudioHostSession;
 use Kumwe\App\Studio\Domain\Host\StudioResourceKind;
+use Kumwe\App\Studio\Infrastructure\Authoring\ExtensionContentStudioTargetBindings;
 use Kumwe\App\Tests\Support\AuthorizationContext;
 use Kumwe\App\Tests\Support\InterfaceTranslation;
+use Kumwe\App\Tests\Support\StudioAuthoringTargetFixtures;
 use Kumwe\Transaction\Testing\ImmediateTransactionManager;
 use Kumwe\Content\Workflow\Domain\Workflow;
 use Kumwe\Producer\Deployment\StudioBrowserAssetLocator;
@@ -71,6 +75,8 @@ use Kumwe\App\Tests\Support\DeterministicCanonicalEncoder;
 #[CoversClass(ContentStudioAuthoringCatalog::class)]
 final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCase
 {
+    use StudioAuthoringTargetFixtures;
+
     /**
      * A blank create mount yields a deployment the pinned schema admits and both authorities can resolve.
      *
@@ -109,6 +115,12 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         self::assertSame(StudioContractResources::releaseRecord()->release(), $document->release->version);
         self::assertSame('create', $document->launch->intent);
         self::assertSame('blank', $document->launch->start->kind);
+        self::assertSame(ContentStudioAuthoringTarget::TARGET_ID, $document->launch->targetId);
+        self::assertSame(ContentStudioAuthoringTarget::SURFACE, $document->launch->resourceContext->surface);
+        self::assertSame(
+            ContentStudioAuthoringDocuments::RESOURCE_TYPE,
+            $document->launch->resourceContext->resource->type,
+        );
         // A create mount opens Studio maximized (App ADR 0024); the integration journey pins the edit intent.
         self::assertSame('maximized', $document->launch->initialPresentation);
         self::assertEquals($document->launch->resourceContext, $document->session->resourceContext);
@@ -199,6 +211,69 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
     }
 
     /**
+     * An explicitly mapped type launches its extension surface while PHP retains the exact Content coordinates.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testAnExtensionTargetLaunchesOnlyForItsExactContentType(): void
+    {
+        $time = new DateTimeImmutable('2026-09-09T00:00:00+00:00');
+        $definition = new ContentTypeDefinition(
+            '018f22e2-7c8b-7ab0-8f3a-88e8026be810',
+            SiteContext::default(),
+            'product',
+            'Product',
+            ContentService::CORE_WORKFLOW_ID,
+            1,
+            ['type' => 'object', 'properties' => []],
+            3,
+            $time,
+            $time,
+        );
+        $registries = self::targetRegistries();
+        $bindings = new ExtensionContentStudioTargetBindings(
+            $registries,
+            [SiteContext::DEFAULT => [$definition->id => 'kumwe.contract-manifest-seven/product-content']],
+            1,
+        );
+        [$provider, $contexts, $sessions, $catalog] = $this->provider($definition, $bindings, $registries);
+        $context = self::context(['content.create', 'content.read', 'studio.mode.hybrid']);
+        $target = (new ContentStudioAuthoringTargetResolver(AuthorizationContext::gateway()))->create(
+            $context,
+            $definition,
+        );
+        $configuration = $provider->forMount($context, $target, 'csrf-token-value');
+        self::assertInstanceOf(StudioHostedDeploymentConfiguration::class, $configuration);
+        self::assertSame($target->returnPath, $configuration->returnPath);
+        $document = json_decode($configuration->configurationJson, false, 32, JSON_THROW_ON_ERROR);
+        self::assertInstanceOf(stdClass::class, $document);
+        $registry = StudioDocumentSchemaRegistry::fromVendoredCorpus();
+        self::assertTrue($registry->validate('studio-deployment', $document)->valid());
+
+        $launch = $document->launch;
+        self::assertSame('kumwe.contract-manifest-seven/product-content', $launch->targetId);
+        self::assertSame('kumwe.contract-manifest-seven/product-editor', $launch->resourceContext->surface);
+        self::assertSame('kumwe.contract-manifest-seven/product', $launch->resourceContext->resource->type);
+        self::assertSame('from-type', $launch->start->kind);
+        self::assertEquals(ContentStudioAuthoringDocuments::typeReference($definition), $launch->start->type);
+        self::assertEquals($launch->resourceContext, $document->session->resourceContext);
+        $host = $sessions->find($launch->resourceContext->key);
+        self::assertInstanceOf(StudioHostSession::class, $host);
+        self::assertSame($target->toArray(), $contexts->find($host->resourceId)?->target->toArray());
+
+        $binding = $bindings->forModel(SiteContext::DEFAULT, $definition->id);
+        self::assertNotNull($binding);
+        $declaration = $catalog->declaration($binding);
+        self::assertTrue($registry->validateDefinition('authoring-target', 'declaration', $declaration)->valid());
+        self::assertSame($launch->targetId, $declaration->id);
+        self::assertSame(['save-item'], $declaration->saveOutcomes);
+        self::assertEquals($catalog->contributionDependencies(), $declaration->contributionDependencies);
+        self::assertEquals(StudioCoreCatalog::bundled()->coreLayout, $declaration->coreLayout);
+    }
+
+    /**
      * An actor the context authority refuses gets no deployment and no host session is minted.
      *
      * @return  void
@@ -244,6 +319,10 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
     /**
      * Compose one provider over in-memory context and host-session stores.
      *
+     * @param   ContentTypeDefinition|null             $definition  Exact selected reusable Content type, if any.
+     * @param   ContentStudioTargetBindings|null       $bindings    Active extension target mappings.
+     * @param   ExtensionContributionRegistrySet|null  $registries  Shared active contributions.
+     *
      * @return  array{
      *              HostedContentStudioAuthoringConfigurationProvider,
      *              ContentStudioAuthoringContextRepository,
@@ -253,8 +332,11 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
      *
      * @since   2.0.0
      */
-    private function provider(): array
-    {
+    private function provider(
+        ?ContentTypeDefinition $definition = null,
+        ?ContentStudioTargetBindings $bindings = null,
+        ?ExtensionContributionRegistrySet $registries = null,
+    ): array {
         $contexts = new class implements ContentStudioAuthoringContextRepository {
             /**
              * In-memory bindings by key.
@@ -451,12 +533,14 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         $clock->method('now')->willReturn(new DateTimeImmutable('2026-09-09T00:00:00+00:00'));
         $transactions = new ImmediateTransactionManager();
         $audit = $this->createStub(AuditRecorder::class);
+        $models = $this->createStub(ContentModelRepository::class);
+        $models->method('contentType')->willReturn($definition);
         $contextAuthority = new ContentStudioAuthoringContextAuthority(
             $contexts,
             $keys,
             new ContentStudioAuthoringTargetResolver($gateway),
             new ContentModelService(
-                $this->createStub(ContentModelRepository::class),
+                $models,
                 new JsonSchemaValidator(),
                 new SchemaCompatibilityChecker(),
                 $gateway,
@@ -476,6 +560,7 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
             ),
             $clock,
             28_800,
+            $bindings,
         );
         $settings = $this->createStub(SiteSettings::class);
         $settings->method('current')->willReturn([
@@ -483,7 +568,7 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
             'timezone' => 'Africa/Windhoek',
             'presentation' => SitePresentation::defaults(),
         ]);
-        $registries = new ExtensionContributionRegistrySet(
+        $registries ??= new ExtensionContributionRegistrySet(
             new DeterministicCanonicalEncoder(),
             new SdkFieldConfigurationAdmission(),
         );

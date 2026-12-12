@@ -17,6 +17,7 @@ x-kumwe-environment: &kumwe-environment
   # `placeholder` (one welcome page), and `blank` (no content). A fork may drop its
   # own profile beside the shipped ones and name it here.
   KUMWE_SITE_CONTENT_PROFILE: ${KUMWE_SITE_CONTENT_PROFILE:-documentation}
+  KUMWE_STUDIO_CONTENT_TARGETS: '${KUMWE_STUDIO_CONTENT_TARGETS-[]}'
   # KUMWE_BUSINESS_DEMO installs the released VDM business demonstration by default:
   # twelve definitions, eighty records across six client companies, workflows, and
   # portal-scoped access policies. Set `false` to install no business data, or set

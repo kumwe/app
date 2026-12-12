@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for he, carrying 2667 messages.
+ * Compiled interface message catalogue for he, carrying 2674 messages.
  *
  * Generated from he.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1287,13 +1287,20 @@ return [
     'core.administrator.content_form.studio_block_date' => 'תאריך',
     'core.administrator.content_form.studio_block_date_and_time' => 'תאריך ושעה',
     'core.administrator.content_form.studio_block_decimal' => 'מספר עשרוני',
+    'core.administrator.content_form.studio_block_guidance' => 'אפשר לערוך שדות בטופס המובנה. לפני שינוי הפריסה יש לבקש ממנהל המערכת לבדוק את הבלוקים האלה.',
     'core.administrator.content_form.studio_block_integer' => 'מספר שלם',
+    'core.administrator.content_form.studio_block_integrity' => 'בדיקת שלמות הבלוק נכשלה',
     'core.administrator.content_form.studio_block_keyboard' => 'בחרו את הבלוק ואז השתמשו בבודק כדי לבחור את קישור השדה שלו.',
     'core.administrator.content_form.studio_block_media' => 'מדיה',
+    'core.administrator.content_form.studio_block_renderer' => 'מנוע התצוגה אינו זמין',
     'core.administrator.content_form.studio_block_resource' => 'משאב',
+    'core.administrator.content_form.studio_block_review' => 'כמה בלוקים בפריסה דורשים בדיקה',
+    'core.administrator.content_form.studio_block_revision' => 'מותקנת מהדורה אחרת',
     'core.administrator.content_form.studio_block_rich_text' => 'טקסט עשיר',
     'core.administrator.content_form.studio_block_text' => 'טקסט',
+    'core.administrator.content_form.studio_block_unavailable' => 'הבלוק אינו זמין',
     'core.administrator.content_form.studio_block_value' => 'ערך',
+    'core.administrator.content_form.studio_block_version' => 'מותקנת גרסה אחרת',
     'core.administrator.content_form.studio_block_yes_or_no' => 'כן או לא',
     'core.administrator.content_form.studio_breaking_schema_change' => 'הגרסה החדשה מסירה או מצמצמת שדות; ייתכן שפריטים שמורים יצטרכו העברה.',
     'core.administrator.content_form.studio_changes_saved' => 'Studio שמר פריט זה.',

@@ -112,19 +112,23 @@ final readonly class ContentStudioAuthoringDocuments
      *
      * @param   StudioHostSession             $session  Opened contextual host session.
      * @param   ContentStudioAuthoringTarget  $target   PHP-resolved Content target.
+     * @param   ?ContentStudioTargetBinding    $binding  Explicit resource owner or null for core.
      *
      * @return  stdClass  Schema-valid common `resourceContext`.
      *
      * @since   2.0.0
      */
-    public static function resourceContext(StudioHostSession $session, ContentStudioAuthoringTarget $target): stdClass
-    {
+    public static function resourceContext(
+        StudioHostSession $session,
+        ContentStudioAuthoringTarget $target,
+        ?ContentStudioTargetBinding $binding = null,
+    ): stdClass {
         return (object) [
             'key' => $session->resourceContextKey,
-            'surface' => ContentStudioAuthoringTarget::SURFACE,
+            'surface' => $binding === null ? ContentStudioAuthoringTarget::SURFACE : $binding->surface,
             'scopes' => [(object) ['kind' => self::SITE_SCOPE, 'id' => 'sites/' . $session->siteId]],
             'resource' => (object) [
-                'type' => self::RESOURCE_TYPE,
+                'type' => $binding === null ? self::RESOURCE_TYPE : $binding->resourceType,
                 'id' => $target->entryId ?? self::draftEntryId($session->resourceContextKey),
             ],
         ];

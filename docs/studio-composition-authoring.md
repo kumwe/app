@@ -153,12 +153,20 @@ results; the inventory is not an additional release gate. Acceptance follows
 [ADR 0021](roadmap/decisions/0021-automated-acceptance-and-sampled-capacity.md): the maintainer's merge after every
 automated check is green is the acceptance, and no separate human qualification run exists.
 
-What remains open, and why:
+### When a saved layout depends on an unavailable block
 
-- **Extension-owned targets.** App declares one core target, `kumwe.app/content-authoring`. The extension SDK's
-  manifest schema 6 declares block, pattern, field-adapter, inspector, design-vocabulary and migration documents
-  but no authoring-target kind, so an extension cannot yet declare a Studio target or bind its own resource
-  authority. That needs an SDK successor contract; App must not invent a private declaration.
+The Content editor checks the authorized layout before mounting Studio. If a stored block is missing,
+its version, revision or integrity differs, or its renderer is unavailable, the editor lists its saved
+identity and the reason. The notice stays visible beside the structured form even when Studio cannot
+open. Use the form to work on fields. Restore the matching trusted block and renderer before editing
+the layout, then reopen the item. The check never changes a saved layout, authorizes a renderer or
+replaces the checks on save, preview and publication.
+
+### Remaining work
+
+- **Extension target scope.** The [supported profile](#extension-reuse) binds a managed Content type to
+  a signed declaration. Other resource stores, custom save operations and new field kinds need their own
+  host implementation before admission.
 - **Host blocks on the page canvas.** Studio beta.11 renders the page canvas itself, because the hosted preview
   stays disabled, and its renderer shows each App Content-field block as an "Unsupported Studio block
   core/field-…" status line. Bound values appear in the Outline, the inspector, Content mode and the
@@ -198,7 +206,7 @@ surface and is not the authoring entry point.
 | `STUDIO-PROD-005` | Implemented, automated | Hydrate the item's exact accepted type, Model, Blueprint, Entry revisions, and values. |
 | `STUDIO-PROD-006` | Implemented, automated | Implement separately confirmed item-save, new-type-version, and new-type outcomes. |
 | `STUDIO-PROD-007` | Implemented with pinned-release limits | Preserve full session state across inline/minimized/maximized/fullscreen presentation and return. |
-| `STUDIO-PROD-008` | Partial | Resolve core and extension content areas through one generic Studio target declaration. |
+| `STUDIO-PROD-008` | Implemented for mapped Content types | Resolve core and extension content areas through one generic Studio target declaration. |
 | `STUDIO-PROD-009` | Partial | Apply the canonical contribution lifecycle to blocks, field adapters, and patterns on admitted targets. |
 | `STUDIO-PROD-010` | Implemented, automated | Route every durable effect through declared host APIs and PHP App authority. |
 | `STUDIO-PROD-011` | Implemented, automated refusal | Ship compiled assets; require no Node.js, npm, Vite, or JavaScript server in production. |
@@ -304,10 +312,20 @@ Extensions do not embed or fork Studio. A schema-6 extension declares canonical 
 bounded App host bindings. The App resolves them into the same Studio generation as first-party tools. An
 extension surface must not create a new editor, expose Editor.js, or bypass the PHP host operations above.
 
-Contribution admission, activation, disable and upgrade already reach the contextual catalogue. An extension
-surface cannot yet request contextual authoring for its own resource: schema 6 has no Studio target declaration,
-so seamless contextual use from extension-owned content areas stays open until the SDK defines one, and it must
-then be proven by `STUDIO-PROD-015`.
+Schema 7 adds signed Studio targets under `contributions.composition.authoring_targets`.
+[Configure a binding](configuration.md) with the site identifier, the exact Content type UUID and the
+qualified target ID. An empty list keeps all existing authoring behavior. PHP selects the owner from
+the authorized Content model and checks the installed release and active trust generation. The host
+supplies the same renderer requirements, field dependencies and revision checks as the core session.
+
+The admitted extension profile has one resource type. It supports create from the selected reusable
+type and edit of an existing entry. Authors can use Model, Blueprint and Content in all four presentation
+states. Only **Save item** is admitted. Publishing and review still use the ordinary Content workflow.
+The host rejects attempts to create or version a type through this session. The general blank chooser
+excludes mapped types. A client-supplied target ID or a resource of another owner cannot override that
+selection. A change to the extension runtime generation invalidates open extension sessions, including
+pending saves and retries of earlier requests. Even if the same signed package is reactivated, reopen
+the item to start a new session. Stored entries and revisions remain intact.
 
 ## Implementation sequence and outstanding work
 
@@ -315,7 +333,7 @@ The earlier S-G1 through S-G7 milestones cover the contract, contextual launch, 
 existing-item and existing-type flows, blank creation and the three save outcomes. The test suites
 above exercise those flows. The remaining S-G8 contribution work is tracked under the extension
 boundaries above. S-G9 now exercises the installed package. Full product acceptance still requires
-the extension-owned target and contribution lifecycle in steps 4 and 12 of `STUDIO-PROD-015`.
+a complete integrated run including the target and contribution lifecycle in steps 4 and 12 of `STUDIO-PROD-015`.
 
 ## Focused references
 
