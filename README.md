@@ -6,12 +6,14 @@
 [![PHP][php-badge]][requirements-url]
 [![License][license-badge]][license-url]
 
-Kumwe is a modern CMS, built around explicit application contracts and shared libraries. It is two platforms
-behind one set of rules: a content-management system — managed pages, media, nested menus, and
-governed publishing workflows in a graphical administrator — and a business application platform — a
-typed business definition and record runtime with policies, approvals, reports, and an isolated
-client portal. Both halves run through the same application services, so what the browser allows, the
-REST API, CLI, MCP tools, workers, and scheduler allow, and what one refuses, the others refuse too.
+Kumwe App 2.0 is in release-candidate testing. Choose a [published release](https://github.com/kumwe/app/releases)
+and follow the instructions for that version. The default branch can include changes awaiting publication.
+
+Kumwe combines a CMS for pages, media, navigation and publishing with a business application platform
+for records, policies, approvals, reports and a client portal. The browser, REST API, CLI, MCP tools
+and workers share application services and authorization rules for the operations they expose.
+Some actions require an interactive session. See the [machine contract](docs/machine-contract/README.md)
+for supported operations and the additional requirements for privileged identity writes.
 
 - Content, media, and navigation are managed records with revisions, workflow states, and audit trails.
 - Business definitions declare typed entities, relationships, views, actions, and safe formulas; the
@@ -130,8 +132,7 @@ asset router, plus a watcher that keeps the extension runtime verified), `databa
 default; MySQL and PostgreSQL are supported), and `redis`. `docker compose up -d --wait` returns only
 once `/health/ready` answers. `KUMWE_HTTP_PORT` in `.env` moves the published port.
 
-Background work is real infrastructure, not an afterthought. Queued report exports are completed by a
-worker on the `exports` queue — without one they stay queued forever:
+Run a worker for each active queue. The default worker does not process report exports.
 
 ```bash
 php bin/kumwe queue:work --queue=default --sleep-ms=1000
@@ -143,7 +144,9 @@ Production Compose runs the web, PHP-FPM, one-shot migrate, database, and Redis 
 the same worker and scheduler commands as dedicated services:
 
 ```bash
-docker compose -f compose.production.yaml --profile automation up -d worker scheduler
+docker compose -f compose.production.yaml --profile automation up -d worker exports scheduler
+# For deployments using integration event delivery
+docker compose -f compose.production.yaml --profile integration up -d integration
 ```
 
 [Workers and scheduler](docs/automation.md) covers queues, schedules, and operating rules;
@@ -151,9 +154,10 @@ docker compose -f compose.production.yaml --profile automation up -d worker sche
 
 ## Studio content authoring
 
-Studio provides contextual composition authoring through `kumwe/producer`. App owns resource context,
-authentication, authorization, persistence and delivery; Studio owns its product and serialized composition
-contracts. Extensions contribute only through admitted, host-authorized targets.
+Create or edit an item in Content to open Studio on a supported target. The canvas reflects local
+edits. Save a revision before opening server preview. App RC1 integrates Studio `0.1.0-beta.14`
+through Producer `0.9.0`. The browser loads the pinned modules from jsDelivr by default. Configure
+a [browser asset mirror](docs/configuration.md#studio-browser-assets) for isolated deployments.
 
 [Studio authoring in Kumwe App](docs/studio-composition-authoring.md) records the product requirements,
 host boundary, implementation state and qualification gaps. Package publication alone does not establish
@@ -169,12 +173,8 @@ author, preview, publish, or render content.
 composer qa
 ```
 
-That is the local gate every change runs before it is pushed; CI runs the same
-member set. The authoritative member list is
-[`docs/quality/contract.json`](docs/quality/contract.json), reproduced in
-[`AGENTS.md`](AGENTS.md) section 6 — this file deliberately does not carry a
-third copy. A fresh sandbox is provisioned by `bash tools/agent-setup.sh`
-([`AGENTS.md`](AGENTS.md) section 0).
+Run `bash tools/agent-setup.sh` to prepare a checkout. See the [setup and checks](AGENTS.md#setup-and-useful-checks)
+and [quality contract](docs/quality/contract.json) for local, CI and release coverage.
 
 Contributors who change browser sources use Node.js and npm to build and test the committed browser assets. These
 are source-development commands, not production installation or server-operation steps:

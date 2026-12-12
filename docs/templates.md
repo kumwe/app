@@ -378,16 +378,20 @@ Production packages also require an enabled signing-key identifier and detached 
 
 ## Install, activate, and recover
 
-Install the package disabled:
+For the signed Horizon example, set `PACKAGE_KEY_ID` and `PACKAGE_SIGNATURE` from the detached
+[signature document](extensions.md#install-and-lifecycle) for the exact ZIP. Install with a CLI token
+that has `extensions.manage` on the selected site. The new template starts disabled.
 
 ```bash
-php bin/kumwe extension:install /absolute/path/to/template.zip
+php bin/kumwe extension:install /absolute/path/to/horizon-theme.zip \
+  --site=default --token-file=/run/secrets/kumwe-extension-token \
+  --key-id="$PACKAGE_KEY_ID" --signature="$PACKAGE_SIGNATURE"
 ```
 
-Activate a site theme for the authenticated site context:
+Activate the site theme for the same site.
 
 ```bash
-php bin/kumwe extension:activate vendor/site-template --surface=site \
+php bin/kumwe extension:activate kumwe/horizon-theme-example --surface=site --site=default \
   --token-file=/run/secrets/kumwe-extension-token
 ```
 

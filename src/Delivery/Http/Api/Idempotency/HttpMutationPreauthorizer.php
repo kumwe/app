@@ -17,6 +17,8 @@ use Kumwe\App\Identity\Application\Administration\TokenDelegationPreauthorizer;
 use Kumwe\App\Identity\Application\Administration\TokenRotationPreauthorizer;
 use Kumwe\Access\Capability;
 use Kumwe\Access\GrantScope;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
+use Psr\Clock\ClockInterface;
 use Psr\Http\Message\ServerRequestInterface;
 
 /**
@@ -39,6 +41,7 @@ final readonly class HttpMutationPreauthorizer
     /**
      * Wire the checker to the gateway and to the services that resolve a route's real target.
      *
+     * @param  ClockInterface                $clock            Evaluates delegation expiry before replay.
      * @param  AuthorizationGateway          $authorization    Gateway every capability and delegation check
      *         is put to.
      * @param  ContentService                $content          Resolves which capability a requested workflow
@@ -55,6 +58,7 @@ final readonly class HttpMutationPreauthorizer
      * @since  2.0.0
      */
     public function __construct(
+        private ClockInterface $clock,
         private AuthorizationGateway $authorization,
         private ContentService $content,
         private AccessControlRepository $access,
@@ -288,6 +292,11 @@ final readonly class HttpMutationPreauthorizer
             return;
         }
         if ($method === 'POST' && $path === '/api/v1/tokens') {
+            IdentityWriteDelegation::assertAllowed(
+                $context,
+                AuthorizationResource::item('site', $context->site()->identifier()),
+                $this->clock->now(),
+            );
             $input = $this->jsonObject($request);
             $capabilities = $input['capabilities'] ?? null;
             if (!is_array($capabilities)) {
@@ -305,6 +314,11 @@ final readonly class HttpMutationPreauthorizer
             return;
         }
         if ($method === 'POST' && preg_match('#^/api/v1/tokens/([^/]+)/rotate$#D', $path, $match) === 1) {
+            IdentityWriteDelegation::assertAllowed(
+                $context,
+                AuthorizationResource::item('api_token', rawurldecode($match[1])),
+                $this->clock->now(),
+            );
             $this->tokenRotation->authorize($context, rawurldecode($match[1]));
             return;
         }
@@ -459,6 +473,9 @@ final readonly class HttpMutationPreauthorizer
     private function assert(ExecutionContext $context, string $action, AuthorizationResource $resource): void
     {
         $this->authorization->assertAllowed($context, Capability::fromString($action), $resource);
+        if ($action === 'users.manage') {
+            IdentityWriteDelegation::assertAllowed($context, $resource, $this->clock->now());
+        }
     }
 
     /**

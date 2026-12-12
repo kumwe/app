@@ -62,6 +62,17 @@ final class ExtensionDevelopmentSdkTest extends TestCase
      */
     private string $temporary;
 
+    /** Keep the guide's first complete package declaration usable with the installed SDK. */
+    public function testDocumentedComponentManifestMatchesTheSdkAndMigrationExample(): void
+    {
+        $guide = file_get_contents(dirname(__DIR__, 4) . '/docs/extensions.md');
+        self::assertIsString($guide);
+        self::assertSame(1, preg_match('/```json\R(\{.*?\})\R```/s', $guide, $match));
+        $manifest = ExtensionManifest::fromJson(new DeterministicCanonicalEncoder(), $match[1]);
+        self::assertSame(2, $manifest->schemaVersion());
+        self::assertSame(['Acme\\Announcements\\Migration\\CreateAnnouncements'], $manifest->migrations());
+    }
+
     /**
      * Allocate a private test root with a canonical absolute path.
      *

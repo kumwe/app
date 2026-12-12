@@ -52,10 +52,11 @@ final readonly class ProjectionHistoryMigration implements RepeatableMigration
         }
 
         // Repeat the check after interrupted DDL. Existing markers already account for past pruning.
-        if ($database->fetchOne(sprintf(
+        $seen = $database->fetchOne(sprintf(
             'SELECT 1 FROM %s LIMIT 1',
             $this->tables->quoted('business_projection_pruned_sources'),
-        )) !== false) {
+        ));
+        if ($seen !== false) {
             return;
         }
 

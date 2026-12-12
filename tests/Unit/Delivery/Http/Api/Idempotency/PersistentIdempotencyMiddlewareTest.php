@@ -316,6 +316,7 @@ final class PersistentIdempotencyMiddlewareTest extends TestCase
                 }
             },
             new HttpMutationPreauthorizer(
+                $clock,
                 AuthorizationContext::gateway(),
                 (new \ReflectionClass(ContentService::class))->newInstanceWithoutConstructor(),
                 $repository = $this->createStub(AccessControlRepository::class),

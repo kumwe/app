@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Identity\Infrastructure\Authentication;
 
 use DateTimeImmutable;
+use DateTimeZone;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Doctrine\DBAL\Types\Types;
@@ -216,10 +217,11 @@ final readonly class DoctrineAccessTokenVerifier implements ScopedAccessTokenVer
             return null;
         }
 
-        $issuedAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $created);
-        $expiresAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $expires);
+        $utc = new DateTimeZone('UTC');
+        $issuedAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $created, $utc);
+        $expiresAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $expires, $utc);
         if (
-            !$issuedAt || !$expiresAt
+            $issuedAt === false || $expiresAt === false
             || $issuedAt->format('Y-m-d H:i:s') !== $created
             || $expiresAt->format('Y-m-d H:i:s') !== $expires
         ) {

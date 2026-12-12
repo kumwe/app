@@ -64,7 +64,14 @@ identifier.
 
 | Package | Release | Record ids | Kumwe requirements | Identifier status |
 |---|---|---|---|---|
-| `kumwe/conversion-extension` | `0.1.4` | `MIG-028` / `CS-028` | contribution, conversion | free — the shipped `MIGRATION-HANDOFF.md` carries multi-line plain scalars outside the StrictYaml subset the capability index reads, so the installed `0.1.4` cannot be indexed; a successor release with a conforming record precedes its adoption, and App keeps its two conversion provider definitions until then |
+| `kumwe/conversion-extension` | `0.1.4` | `MIG-028` / `CS-028` | contribution, conversion | Free. App cannot index the multi-line YAML scalars in the published handoff. |
+
+[Conversion Extension PR #9](https://github.com/kumwe/conversion-extension/pull/9) proposes `0.1.5`.
+The App package reader accepts the candidate release record. Until the published archive and its dependencies
+are independently verified, App retains both provider definitions. Direct construction and manifest decoding
+now reject keyed or sparse lists and non-string entries consistently. At adoption, verify the installed
+record through the capability index, keep the binding and provider selection tests, and remove the local
+definitions and their temporary declaration parity test together.
 
 The extension-sdk train landed as `KUMWE-TRAIN-2026-033`: `kumwe/extension-sdk 0.3.3` selects, at exact
 versions, access-control `0.1.2`, administrator-contract `0.2.2`, automation `0.2.2`, business-policy `0.1.1`,

@@ -286,8 +286,6 @@ final class DoctrineProjectionStore implements ProjectionEventSource, Projection
         $generationId = $this->requireGeneration();
         $checksum = $this->transactions->transactional(function () use ($definition, $generationId): string {
             $head = $this->lockJournalHead();
-            // Retention can commit while the replacement is consuming pages.
-            $this->assertReplayable($definition);
             [$predicate, $parameters, $types] = $this->sourcePredicate($definition);
             $pending = $this->database->fetchOne(sprintf(
                 'SELECT event_id FROM %s WHERE %s LIMIT 1',
@@ -300,6 +298,9 @@ final class DoctrineProjectionStore implements ProjectionEventSource, Projection
             if ($this->latestRelevantSequence($definition, $head) > $this->lastSequence) {
                 throw new RuntimeException('The projection source advanced during rebuild; retry the rebuild.');
             }
+            // Under READ COMMITTED a purge can change the latest visible sequence between reads.
+            // Check its transactional marker after the final journal read, before activation.
+            $this->assertReplayable($definition);
             $checksum = $this->rowsChecksum($generationId);
             $now = $this->clock->now();
             $this->database->executeStatement(sprintf(

@@ -14,15 +14,11 @@ use Throwable;
 /**
  * Console command that verifies an extension archive and records it in the registry.
  *
- * Installation is the one extension step that reads a file from the host, which is why it is driven
- * from a shell rather than the browser: the operator names an absolute ZIP path and, where the
- * installation demands signed packages, the key identifier and detached signature to check it
- * against. A first install lands disabled and contributes nothing to the compiled runtime map until
- * `extension:activate` is run, so installing and enabling stay separately authorized decisions; an
- * in-place upgrade of an already-active extension keeps the status it had, which is why the success
- * line prints the status the registry actually recorded rather than assuming one. Every failure is
- * reduced to one message on stderr and exit status `1`, so a deployment script can branch on the
- * status rather than parse output.
+ * The operator supplies a site, a protected management token file and an absolute ZIP path. Signed
+ * packages also need the trusted key identifier and detached signature. A first install leaves the
+ * extension disabled until an operator runs `extension:activate`. An upgrade preserves status except
+ * for templates, which require reactivation. The success line prints the recorded registry status.
+ * Failures return exit status `1` with a diagnostic on stderr.
  *
  * @since  2.0.0
  */
@@ -94,7 +90,8 @@ final readonly class InstallExtensionCommand implements Command
 
             if ($archive === '' || str_starts_with($archive, '--')) {
                 throw new InvalidArgumentException(
-                    'Usage: extension:install /absolute/package.zip [--key-id=ID --signature=BASE64]',
+                    'Usage: extension:install /absolute/package.zip --site=SITE --token-file=/absolute/token '
+                    . '[--key-id=ID --signature=BASE64]',
                 );
             }
 

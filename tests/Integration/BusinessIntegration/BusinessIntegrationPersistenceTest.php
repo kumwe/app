@@ -271,6 +271,46 @@ final class BusinessIntegrationPersistenceTest extends TestCase
         self::assertSame('2.0.0', $claim->lease->consumer->handlerVersion());
     }
 
+    public function testNewHandlerCanWaitForCompatibilityWithoutInheritingExhaustedAttempts(): void
+    {
+        $inbox = new DoctrineInboxStore(
+            $this->database,
+            $this->tables,
+            $this->transactions,
+            $this->clock,
+            $this->contracts,
+        );
+        $consumer = $this->contracts->consumer('acme.search-index');
+        $event = $this->event(1);
+        $first = $inbox->receive($consumer, $event, 'first', '7', 30);
+        self::assertNotNull($first->lease);
+        $inbox->fail($first->lease, FailureClassification::PERMANENT, new RuntimeException('poison'), null);
+
+        $upgrade = new EventConsumerDefinition(
+            $consumer->identifier(),
+            $event->eventType(),
+            [2],
+            '2.0.0',
+            maximumAttempts: 1,
+        );
+        self::assertSame(
+            InboxDisposition::UNAVAILABLE,
+            $inbox->receive($upgrade, $event, 'second', '8', 30)->disposition,
+        );
+        self::assertSame(0, (int) $inbox->recent($consumer->identifier())[0]['attempts']);
+        $compatible = new EventConsumerDefinition(
+            $consumer->identifier(),
+            $event->eventType(),
+            [1, 2],
+            '2.0.0',
+            maximumAttempts: 1,
+        );
+        $replacement = $inbox->receive($compatible, $event, 'third', '9', 30);
+        self::assertNotNull($replacement->lease);
+        self::assertSame(1, $replacement->lease->attempts);
+        $inbox->complete($replacement->lease);
+    }
+
     public function testPermanentConsumerFailureBecomesTerminalPoison(): void
     {
         $inbox = new DoctrineInboxStore(

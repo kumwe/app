@@ -127,8 +127,8 @@ interface AdministratorIdentityGateway
      *          belong to that site.
      * @param   string               $tokenId    UUID of the live token being replaced.
      * @param   string               $name       Operator-facing label for the replacement.
-     * @param   ?\DateTimeImmutable  $expiresAt  Expiry for the replacement, or null for the default
-     *          lifetime; the old token's remaining life is not carried over.
+     * @param   ?\DateTimeImmutable  $expiresAt  Expiry no later than the original token expiry.
+     *          Null preserves the original expiry.
      *
      * @return  array{token: string, token_id: string}  The replacement's plaintext secret under `token`
      *          and its new UUID under `token_id`.

@@ -33,7 +33,7 @@ use Kumwe\App\Tests\Support\DeterministicCanonicalEncoder;
 final class ExtensionContentTranslationTest extends TestCase
 {
     /**
-     * Prove a package declares locale variants through the same registrar it declares everything else with.
+     * Prove the host activates locale variants directly from the canonical manifest.
      *
      * @return  void
      *

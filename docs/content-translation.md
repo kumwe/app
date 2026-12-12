@@ -42,6 +42,9 @@ To translate one:
    written in and the group identifier, and the first call for a group also records the fallback:
 
    ```php
+   use Kumwe\Localization\Domain\LocaleTag;
+   use Ramsey\Uuid\Uuid;
+
    $group = Uuid::uuid7()->toString();
    $content->translate($context, $englishId, $englishVersion, LocaleTag::fromString('en-GB'), $group);
    $content->translate($context, $germanId, $germanVersion, LocaleTag::fromString('de'), $group);
@@ -119,25 +122,22 @@ looks exactly as it did.
 
 ## Business definition labels
 
-`EntityTypeDefinition` and `FieldDefinition` carry an optional locale dimension beside their declared
-wording:
+The `kumwe/business-definition` package supports translated singular and plural labels on
+`EntityTypeDefinition`. Supply `labelTranslations` keyed by `singular_label` and `plural_label`,
+each mapping locale tags to text. Fields take the same kind of map under `textTranslations`.
 
 ```php
-new EntityTypeDefinition(
-    // …
-    labelTranslations: [
-        'singular_label' => ['de' => 'Rechnung'],
-        'plural_label'   => ['de' => 'Rechnungen'],
-    ],
-);
+use Kumwe\BusinessDefinition\Domain\FieldDefinition;
 
-new FieldDefinition(
+$field = new FieldDefinition(
     'reference',
     'Reference',
     'core.uuid',
     'Unique identifier.',
     textTranslations: ['label' => ['de' => 'Kennung']],
 );
+
+$label = $field->labelIn('de'); // Kennung
 ```
 
 Read it back with `singularLabelIn()`, `pluralLabelIn()`, `labelIn()`, `descriptionIn()` and
@@ -159,10 +159,13 @@ translations of one thing and declaration order cannot change a published checks
 
 ## For an extension author
 
-Schema 4 lets a package declare the translation-group inventory it expects to contribute:
+For a package named `acme/blog`, include this fragment in its signed `kumwe.json`.
+Manifest schemas 4 through 7 support `content.translation_groups`. The example uses schema 4.
 
 ```json
 {
+  "schema": 4,
+  "name": "acme/blog",
   "contributions": {
     "version": 2,
     "content": {
@@ -178,45 +181,33 @@ Schema 4 lets a package declare the translation-group inventory it expects to co
 }
 ```
 
-The signed manifest is the complete declaration. The host consumes the canonical
-`Kumwe\Extension\Manifest\ManifestContributions` graph directly; provider code neither reconstructs the
-translation group nor receives a declaration registrar. Translation groups have no executable binding.
+The SDK parses the signed contributions into `Kumwe\Extension\Manifest\ManifestContributions`.
+During activation App reads that graph and registers the declared groups. There is no translation
+registrar or executable group binding for the provider to supply. Omit the section for a package
+with no groups.
 
-The declaration sits with the contract rather than in `Content\Domain` because it is admission and
-inventory metadata: nothing in the content model reads it, and what it describes is a promise a
-*package* makes when its contribution set is admitted.
-
-That boundary is important. The canonical manifest parser validates and inventories the declaration, and no runtime
-item identifier is carried by it: content entries only come into existence after install, so the
-declaration cannot name them. Attaching a stored entry to a declared set is therefore its own
-**additive, versioned contract** — the frozen declaration is never reinterpreted after release.
-
-The locale list is a **closed declaration**, not a hint: an operator can read which languages a package
-claims before installing it, and provider registration cannot widen the manifest declaration. The
-declared fallback must be one of the declared locales. These admission guarantees are enforced against
-individual contributed items by the association contract below.
-
-The registrar is a separate one-method interface, so a package that publishes in one language is source
-compatible and untouched. Its signature, the manifest section it is read from and the members a
-declaration carries are pinned by the SDK that owns the type: the association contract in
-`vendor/kumwe/extension-sdk/resources/fixtures/pins/content-translation-association-v1.json` and the
-registrar's generation in `vendor/kumwe/extension-sdk/resources/contract/generations.json`.
-
-A manifest that declares no content set exports no `content` section at all, so an already-published
-package's bytes are the bytes it was admitted against.
+Each set identifies **one logical item per site**. Use a separate set for each item that needs its
+own variants. Declare one to 64 locales and include the fallback among them. The manifest records
+the languages the package can publish. Actual entry IDs and publication states belong to stored content.
 
 ### Associating a stored entry with a declared set
 
-The runtime half of the contract is `TranslationSetItemAssociation`, generation one. A package
-constructs it with its own identifier and one of its declared sets, and hands it to the same
-`ContentService` every host-service consumer stores content through:
+Once the package is active, App grants its restricted extension container access to
+`Kumwe\App\Content\Application\ContentService`. Inject that service as `$content` into the code
+that handles the write. Use the authorized `Kumwe\Context\Value\ExecutionContext` for this site
+and the ID and current version of the entry written in German. The actor needs both
+`content.update` and `content.read` on that entry.
 
 ```php
-use Kumwe\App\Extension\Contribution\TranslationSetItemAssociation;
+use Kumwe\Extension\Spi\Contribution\TranslationSetItemAssociation;
+use Kumwe\Localization\Domain\LocaleTag;
 
 $association = new TranslationSetItemAssociation('acme/blog', 'acme.blog.articles');
-$content->translateContributed($context, $entryId, $version, LocaleTag::fromString('de'), $association);
+$stored = $content->translateContributed($context, $entryId, $version, LocaleTag::fromString('de'), $association);
 ```
+
+Use the same association for the English and Afrikaans entries, passing each entry's own ID,
+version and locale. Save the returned record's new version for the next write.
 
 Core resolves the association against the **active** contribution registry before anything is stored,
 and the resolved declaration — never the caller — supplies both the runtime group and the fallback:
@@ -237,21 +228,23 @@ and the resolved declaration — never the caller — supplies both the runtime 
 Delivery needs no second path: the derived group is an ordinary translation group, so negotiation,
 fallback, `hreflang` and the language selector treat extension-contributed variants exactly as they
 treat core content — and stored variants keep rendering after the contributing package is disabled,
-because content is content. The association class, its exported members, the derivation (down to a
-recorded byte-for-byte example) and the one `ContentService` method it travels through are pinned in
-`vendor/kumwe/extension-sdk/resources/fixtures/pins/content-translation-association-v1.json`; a future generation is added
-beside generation one, never edited into it.
+because delivery reads the stored group.
+
+The SDK fixture `vendor/kumwe/extension-sdk/resources/fixtures/pins/content-translation-association-v1.json`
+records the association members and the generation-one UUID calculation. Its historical
+`application_path` names do not resolve to the App services. Use the imports above and the
+[host method](../src/Content/Application/ContentService.php) for the actual call.
 
 ## The checks
 
 | Check | What it proves |
 |---|---|
 | `kumwe/content-model` suite, `tests/Domain/TranslationGroupTest.php` at the released tag | One entry per locale, per-locale publication, fallback resolution, and that an untranslated entry's snapshot keys are unchanged; the package owns the group model and carries its proofs |
-| `tests/Unit/BusinessDefinition/Domain/LocalizedDefinitionLabelTest.php` | An untranslated definition checksums to a hand-written pre-dimension document |
-| `tests/Unit/Content/Application/ExtensionContentTranslationTest.php` | Canonical manifest activation cannot widen the inventoried language declaration |
+| `kumwe/business-definition` suite, `tests/Unit/Domain/LocalizedDefinitionLabelTest.php` | An untranslated definition checksums to a hand-written pre-dimension document |
+| `tests/Unit/Content/Application/ExtensionContentTranslationTest.php` | Manifest activation inventories the declared locales and removal withdraws the set |
 | `tests/Unit/Content/Presentation/TranslationGroupPresenterTest.php` | Alternates list exactly the published locales, named in their own language |
-| `kumwe/extension-sdk` suite, `composer extension:contract` | The association contract's bytes, members and group derivation are the released ones, and the claim is closed over owner, namespace and generation with a stable derivation; the library owns those types now, so it carries their proofs, and the App verifies the vendored records on every build |
-| `tests/Unit/Content/Application/ContributedContentTranslationTest.php` | The resolved declaration decides group and fallback, the refusals leave the store untouched, and the audit trail names the set |
+| `kumwe/extension-sdk` suite, `composer extension:contract` | The SDK tests association identity and UUID derivation. App checks the installed SDK resource inventory and hashes |
+| `tests/Unit/Content/Application/ContributedContentTranslationTest.php` | The manifest example above supplies the active declaration. Storage uses its group and fallback, refusals leave the store untouched, and the audit trail names the set |
 | `tests/Integration/Content/MultilingualContentIntegrationTest.php` | All of it on a real database, including both uniqueness constraints and the rendered public page |
 | `tests/Integration/Extension/ContributedContentTranslationIntegrationTest.php` | The signed fixture: a package installs through the trust path, stores two variants through the public application path, renders both through real negotiation, and every promised refusal refuses |
 

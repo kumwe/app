@@ -166,6 +166,7 @@ final class PersistentIdempotencyAuthorizationTest extends TestCase
             new ProblemDetailsResponseFactory(),
             $this->transactions(),
             new HttpMutationPreauthorizer(
+                $this->clock(),
                 AuthorizationContext::gateway(),
                 (new ReflectionClass(ContentService::class))->newInstanceWithoutConstructor(),
                 $this->createStub(AccessControlRepository::class),
@@ -212,6 +213,7 @@ final class PersistentIdempotencyAuthorizationTest extends TestCase
             new ProblemDetailsResponseFactory(),
             $this->transactions(),
             new HttpMutationPreauthorizer(
+                $this->clock(),
                 AuthorizationContext::gateway(),
                 (new ReflectionClass(ContentService::class))->newInstanceWithoutConstructor(),
                 $this->createStub(AccessControlRepository::class),
@@ -227,7 +229,11 @@ final class PersistentIdempotencyAuthorizationTest extends TestCase
     public function testUndelegableTokenRequestCannotReserveIdempotencyRow(): void
     {
         $subjectId = '018f22e2-7c8b-7ab0-8f3a-88e8026bb421';
-        $principal = AuthorizationContext::principal(['users.manage']);
+        $principal = AuthorizationContext::principalFromGrantRows([[
+            'capability' => 'users.manage',
+            'scope_type' => 'global',
+            'scope_identifier' => null,
+        ]], identityWriteDelegation: AuthorizationContext::identityWriteDelegation($this->clock()->now()));
         $context = $principal->context(
             \Kumwe\Context\Value\SiteContext::default(),
             \Kumwe\Context\Value\AuthenticationStrength::BearerToken,
@@ -264,6 +270,7 @@ final class PersistentIdempotencyAuthorizationTest extends TestCase
             new ProblemDetailsResponseFactory(),
             $this->transactions(),
             new HttpMutationPreauthorizer(
+                $this->clock(),
                 AuthorizationContext::gateway(),
                 (new ReflectionClass(ContentService::class))->newInstanceWithoutConstructor(),
                 $repository,
@@ -287,6 +294,7 @@ final class PersistentIdempotencyAuthorizationTest extends TestCase
     {
         $repository = $this->createStub(AccessControlRepository::class);
         return new HttpMutationPreauthorizer(
+            $this->clock(),
             $authorization,
             (new ReflectionClass(ContentService::class))->newInstanceWithoutConstructor(),
             $repository,
