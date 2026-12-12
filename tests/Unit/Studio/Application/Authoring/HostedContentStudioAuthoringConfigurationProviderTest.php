@@ -189,7 +189,10 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         self::assertCount(count($document->contributions->payloads), $catalog->contributionDependencies());
         self::assertEquals($catalog->declaration(), ContentStudioAuthoringDocuments::declaration(
             $catalog->contributionDependencies(),
+            StudioCoreCatalog::bundled()->coreLayout,
         ));
+        self::assertTrue($registry->validateDefinition('authoring-target', 'declaration', $catalog->declaration())
+            ->valid());
         foreach ($document->contributions->payloads as $payload) {
             self::assertNotSame('studio.core/section', $payload->type ?? null);
         }

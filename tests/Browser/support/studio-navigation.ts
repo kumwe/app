@@ -7,7 +7,7 @@ function studioLocale(locale: string): InterfaceLocale {
   return supported;
 }
 
-/** Open a workspace pane through the responsive navigation when the shell needs it. */
+/** Open a workspace pane through the narrow sheet switcher or the wide Outline and Inspector controls. */
 export async function openStudioPanel(
   shell: Locator,
   panel: 'canvas' | 'blocks' | 'outline' | 'inspector',
@@ -19,7 +19,22 @@ export async function openStudioPanel(
     includeHidden: true,
   });
   await expect(navigation).toBeAttached();
-  if (!await navigation.isVisible()) return;
+  if (!await navigation.isVisible()) {
+    const inspector = shell.locator('aside.inspector');
+    if (panel === 'inspector') {
+      if (!await inspector.isVisible()) await shell.locator('button.outline-edit').click();
+      await expect(inspector).toBeVisible();
+    } else if (panel === 'outline' || panel === 'blocks') {
+      if (await inspector.isVisible()) await inspector.locator('button.panel-back').click();
+      await expect(shell.locator('aside.outline')).toBeVisible();
+      if (panel === 'blocks') {
+        const toggle = shell.locator('button.add-blocks-toggle');
+        if (await toggle.getAttribute('aria-expanded') === 'false') await toggle.click();
+        await expect(shell.locator('aside.library')).toBeVisible();
+      }
+    }
+    return;
+  }
   const labels = {
     canvas: 'canvas-pane',
     blocks: 'palette-heading',
@@ -32,6 +47,38 @@ export async function openStudioPanel(
   });
   if (await button.getAttribute('aria-pressed') !== 'true') await button.click();
   await expect(button).toHaveAttribute('aria-pressed', 'true');
+}
+
+/** Preset cards share the list with definitions, so the DOM position is not a catalogue index. */
+export async function blockPaletteButton(shell: Locator, type: string, locale = 'en-GB'): Promise<Locator> {
+  await openStudioPanel(shell, 'blocks', locale);
+  const palette = shell.getByRole('complementary', {
+    name: message(studioLocale(locale), 'core.studio.shell.palette-label'),
+  });
+  const button = palette.locator(`button[data-block-type="${type}"]`);
+  await expect(button, `Block ${type} must be present in the admitted authoring catalogue.`).toBeVisible();
+  return button;
+}
+
+/** Use Add to page so a selected container cannot redirect insertion into a slot. */
+export async function insertStudioRoot(shell: Locator, type: string, locale = 'en-GB'): Promise<void> {
+  await openStudioPanel(shell, 'outline', locale);
+  await shell.locator('button.outline-add-page').click();
+  const block = await blockPaletteButton(shell, type, locale);
+  await block.click();
+}
+
+/** Bind a new page-level block to an existing Entry field through the Inspector's picker. */
+export async function insertBoundField(shell: Locator, type: string, field: string, locale = 'en-GB'): Promise<void> {
+  await insertStudioRoot(shell, type, locale);
+  await openStudioAdvanced(shell, locale);
+  const inspector = shell.getByRole('complementary', {
+    name: message(studioLocale(locale), 'core.studio.shell.inspector-heading'),
+  });
+  const path = JSON.stringify([field]);
+  const binding = inspector.locator('select', { has: shell.page().locator(`option[value='${path}']`) });
+  await binding.selectOption(path);
+  await expect(binding).toHaveValue(path);
 }
 
 /** Advanced JSON editing is an explicit disclosure inside the Inspector. */

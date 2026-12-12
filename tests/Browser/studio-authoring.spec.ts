@@ -10,7 +10,7 @@ import {
   type FocusStop,
 } from './support/studio-authoring';
 import { journeyLocale, localized, studio, text } from './support/studio-journey-text';
-import { openStudioAdvanced, openStudioPanel } from './support/studio-navigation';
+import { insertBoundField, insertStudioRoot, openStudioAdvanced, openStudioPanel } from './support/studio-navigation';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL ?? 'browser-administrator@kumwe.test';
 const administratorPassword = process.env.KUMWE_BROWSER_ADMIN_PASSWORD ?? 'browser administrator password';
@@ -136,6 +136,10 @@ test('the Studio page builder mounts on Content New and swaps with the structure
 
 /** The manifest-six extension block the browser fixture admits for the contextual target. */
 const EXTENSION_BLOCK = 'kumwe.contract-manifest-six/grid';
+const EXTENSION_PATTERN = 'kumwe.contract-manifest-six/three-column-grid';
+const TYPE_ROOTS = ['studio.core/section', 'core/field-text', EXTENSION_BLOCK, EXTENSION_BLOCK];
+const DEFAULT_ORDER = ['default/field/title', 'default/field/summary', 'default/field/tickets', 'default/field/verified'];
+const MOVED_ORDER = ['default/field/summary', 'default/field/title', 'default/field/tickets', 'default/field/verified'];
 
 interface JourneyState {
   editPath?: string;
@@ -249,19 +253,28 @@ async function save(
   await expect(shellOf(page).locator('.dirty-summary')).toHaveAttribute('data-dirty', String(retainsEntryDraft));
 }
 
-/** Insert one admitted block from the Blueprint palette by its exact type. */
-async function insertBlock(shell: Locator, type: string): Promise<void> {
-  const index = await shell.evaluate((element, blockType) => {
-    const canvas = (element as HTMLElement & { blueprintElement?: HTMLElement & {
-      configuration?: { blockDefinitions: Array<{ type: string }> };
-    } }).blueprintElement;
-    return canvas?.configuration?.blockDefinitions.findIndex((definition) => definition.type === blockType) ?? -1;
-  }, type);
-  expect(index, `Block ${type} must be admitted in the contextual authoring catalogue.`).toBeGreaterThanOrEqual(0);
-  await openStudioPanel(shell, 'blocks', journeyLocale);
-  await shell.getByRole('complementary', { name: text('core.studio.shell.palette-label') })
-    .locator('ul.palette').first().getByRole('button').nth(index).click();
-  await expect.poll(() => rootTypes(shell)).toContain(type);
+async function inspectDefaultField(shell: Locator, field: string): Promise<void> {
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  await shell.locator(`button.outline-entry[data-node-id="default/field/${field}"]`).click();
+  await openStudioPanel(shell, 'inspector', journeyLocale);
+}
+
+/** Insert a two-column preset before the default section, then undo the entire insertion. */
+async function inspectColumnsPreset(shell: Locator): Promise<void> {
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  await shell.locator('button.outline-entry[data-node-id="default/section"]').click();
+  await shell.locator('button.outline-add-before').click();
+  await shell.locator('button.palette-columns[data-columns="2"]').click();
+  await expect.poll(() => rootTypes(shell)).toEqual(['studio.core/columns', ...TYPE_ROOTS]);
+  const stacks = await slotChildIds(shell, 0, 'items');
+  expect(stacks).toHaveLength(2);
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  for (const id of stacks) {
+    await expect(shell.locator(`button.outline-entry[data-node-id="${id}"]`)).toBeVisible();
+  }
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  await shell.getByRole('button', { name: text('core.studio.shell.undo'), exact: true }).click();
+  await expect.poll(() => rootTypes(shell)).toEqual(TYPE_ROOTS);
 }
 
 async function rootTypes(shell: Locator): Promise<string[]> {
@@ -320,11 +333,17 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
   await expect(shell.getByRole('tab', { name: studio('mode-blueprint') })).toHaveAttribute('aria-selected', 'true');
   await mode(shell, 'model');
 
-  await shell.getByLabel(studio('field-identifier')).fill('summary');
-  await shell.getByLabel(studio('field-label'), { exact: true }).fill('Summary');
-  await shell.getByLabel(studio('field-type')).selectOption('string');
-  await shell.getByRole('button', { name: studio('add-field') }).press('Enter');
-  await expect(shell.locator('li[data-field-path="summary"]')).toBeVisible();
+  for (const [id, label, type] of [
+    ['summary', 'Summary', 'string'],
+    ['tickets', 'Tickets', 'integer'],
+    ['verified', 'Verified', 'boolean'],
+  ] as const) {
+    await shell.getByLabel(studio('field-identifier')).fill(id);
+    await shell.getByLabel(studio('field-label'), { exact: true }).fill(label);
+    await shell.getByLabel(studio('field-type')).selectOption(type);
+    await shell.getByRole('button', { name: studio('add-field') }).press('Enter');
+    await expect(shell.locator(`li[data-field-path="${id}"]`)).toBeVisible();
+  }
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
 
   // Presentation continuity: every declared state keeps the resource, the mode and the unsaved field.
@@ -344,6 +363,9 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
   await shell.getByRole('textbox', { name: 'Slug', exact: true }).fill(journey.slug);
   await shell.getByRole('textbox', { name: 'Summary', exact: true }).fill(journey.summary);
   await shell.getByRole('textbox', { name: 'Summary', exact: true }).press('Tab');
+  await shell.getByRole('spinbutton', { name: 'Tickets', exact: true }).fill('7');
+  await shell.getByRole('spinbutton', { name: 'Tickets', exact: true }).press('Tab');
+  await shell.getByRole('checkbox', { name: 'Verified', exact: true }).check();
   await shell.getByRole('button', { name: studio('presentation-maximized'), exact: true }).click();
   await save(page, 'save-as-new-type', ['kumwe.app/new-content-type'], true);
   const identity = await shell.locator('.contextual-identity p').innerText();
@@ -357,6 +379,8 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
   await expect(shell.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('Studio journey item');
   await expect(shell.getByRole('textbox', { name: 'Slug', exact: true })).toHaveValue(journey.slug);
   await expect(shell.getByRole('textbox', { name: 'Summary', exact: true })).toHaveValue(journey.summary);
+  await expect(shell.getByRole('spinbutton', { name: 'Tickets', exact: true })).toHaveValue('7');
+  await expect(shell.getByRole('checkbox', { name: 'Verified', exact: true })).toBeChecked();
   await save(page, 'save-item');
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', 'maximized');
 
@@ -436,6 +460,8 @@ test('a new item from the reusable type receives its fields with empty values', 
   await mode(shell, 'content');
   await expect(shell.getByRole('textbox', { name: 'Summary', exact: true })).toHaveValue('');
   await expect(shell.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('');
+  await expect(shell.getByRole('spinbutton', { name: 'Tickets', exact: true })).toHaveValue('');
+  await expect(shell.getByRole('checkbox', { name: 'Verified', exact: true })).not.toBeChecked();
   await expectAccessible(page);
 });
 
@@ -444,10 +470,9 @@ test('a new item from the reusable type receives its fields with empty values', 
  *
  * App ADR 0024 (working assumptions A1 and A3): the Content editor opens Studio maximized, and the type saved
  * from the blank canvas with an empty layout hands the session one section holding a field block for each of
- * the type's scalar fields. The Outline lists the section, the title and the summary, and selecting the title
- * shows its stored value in an editable Inspector field; a value typed there is saved with the item and is the
- * Title when the item reopens. A type save that leaves the default untouched keeps the layout a draft: the
- * successor stores an empty draft, so the reopened item is handed the default derived again from the saved model,
+ * the type's scalar fields. Selecting a field in the Outline exposes its typed Inspector control. The saved
+ * text, integer and boolean values must reopen in Content. A type save that leaves the default untouched
+ * keeps the successor's layout an empty draft, so the reopened item gets the default derived from the saved model,
  * still a draft. A stored copy of the default would have been published instead. The pinned shell adds a Model
  * field only while the handed Model is a draft, and an existing item's type is published, so this type save
  * changes neither the Model nor the layout; the database journey covers a type save that adds a field. The layout
@@ -468,30 +493,38 @@ test('an existing item whose type has no layout opens maximized with its blocks 
   await mode(shell, 'blueprint');
   await openStudioPanel(shell, 'outline', journeyLocale);
   // Node identities are locale-independent; the summary keeps the field identity authored on the blank canvas.
-  for (const node of ['default/section', 'default/field/title', 'default/field/summary']) {
+  for (const node of ['default/section', ...DEFAULT_ORDER]) {
     await expect(shell.locator(`button.outline-entry[data-node-id="${node}"]`)).toBeVisible();
   }
 
-  await shell.locator('button.outline-entry[data-node-id="default/field/title"]').click();
-  await openStudioPanel(shell, 'inspector', journeyLocale);
-  const value = shell.getByRole('textbox', {
-    name: text('core.administrator.content_form.studio_block_value'),
-    exact: true,
-  });
+  const port = { name: text('core.administrator.content_form.studio_block_value'), exact: true };
+  await inspectDefaultField(shell, 'title');
+  const value = shell.getByRole('textbox', port);
   await expect(value).toHaveValue('Studio journey item');
   await expect(value).toBeEditable();
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
   await expectAccessible(page);
 
-  // An Inspector edit of the bound title is an item value: Save item stores it and the reopened item shows it.
+  // These are bound Entry edits. They must not cause a layout divergence or require a type save.
   await value.fill('Studio journey item edited');
   await value.press('Tab');
+  await inspectDefaultField(shell, 'tickets');
+  const tickets = shell.getByRole('spinbutton', port);
+  await expect(tickets).toHaveValue('7');
+  await tickets.fill('42');
+  await tickets.press('Tab');
+  await inspectDefaultField(shell, 'verified');
+  const verified = shell.getByRole('checkbox', port);
+  await expect(verified).toBeChecked();
+  await verified.uncheck();
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
   await save(page, 'save-item');
   await openEditor(page, editPath ?? '');
   await mode(shellOf(page), 'content');
   await expect(shellOf(page).getByRole('textbox', { name: 'Title', exact: true }))
     .toHaveValue('Studio journey item edited');
+  await expect(shellOf(page).getByRole('spinbutton', { name: 'Tickets', exact: true })).toHaveValue('42');
+  await expect(shellOf(page).getByRole('checkbox', { name: 'Verified', exact: true })).not.toBeChecked();
 
   // A type save from the untouched default: the successor's layout stays an empty draft, so the reopened item is
   // handed the default derived again, still a draft. A stored copy of the default would reopen published.
@@ -509,7 +542,7 @@ test('an existing item whose type has no layout opens maximized with its blocks 
   expect(await blueprintStatus(successor)).toBe('draft');
   await mode(successor, 'blueprint');
   await openStudioPanel(successor, 'outline', journeyLocale);
-  for (const node of ['default/section', 'default/field/title', 'default/field/summary']) {
+  for (const node of ['default/section', ...DEFAULT_ORDER]) {
     await expect(successor.locator(`button.outline-entry[data-node-id="${node}"]`)).toBeVisible();
   }
   await expect(successor.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
@@ -535,26 +568,31 @@ test('a layout change with an extension block saves an immutable successor type 
   const inspector = shell.getByRole('complementary', { name: text('core.studio.shell.inspector-heading') });
 
   // A core field block bound, through the explicit inspector control, to the type's typed field.
-  await insertBlock(shell, 'core/field-text');
-  await openStudioAdvanced(shell, journeyLocale);
-  const binding = inspector.locator('select', { has: shell.page().locator('option[value=\'["summary"]\']') });
-  await binding.selectOption(JSON.stringify(['summary']));
+  await insertBoundField(shell, 'core/field-text', 'summary', journeyLocale);
 
   // The admitted manifest-six extension block, configured through the same non-drag inspector control.
-  await insertBlock(shell, EXTENSION_BLOCK);
+  await insertStudioRoot(shell, EXTENSION_BLOCK, journeyLocale);
   await openStudioAdvanced(shell, journeyLocale);
   for (const [name, value] of [['columns', '2'], ['collapse', '"stack"']] as const) {
     await inspector.getByLabel(text('core.studio.shell.inspector-add-property-name-label')).fill(name);
     await inspector.getByLabel(text('core.studio.shell.inspector-add-property-value-label')).fill(value);
     await inspector.getByRole('button', { name: text('core.studio.shell.inspector-add-property') }).click();
   }
+  // The signed pattern expands to a separate three-column instance of the same block.
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  await shell.locator('button.outline-add-page').click();
+  await openStudioPanel(shell, 'blocks', journeyLocale);
+  const pattern = shell.locator(`button[data-pattern-id="${EXTENSION_PATTERN}"]`);
+  await expect(pattern).toBeEnabled();
+  await pattern.click();
+  await expect.poll(() => rootTypes(shell)).toEqual(TYPE_ROOTS);
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
   await save(page, 'save-new-type-version', ['kumwe.app/dependent-entries-remain', 'kumwe.app/item-adopts-successor']);
   const after = await shell.locator('.contextual-identity p').innerText();
   expect(after).not.toBe(before);
   expect(after).toMatch(/@0\.0\.\d+#content-type-v\d+$/u);
-  // The reopened item carried the default section; both inserted blocks follow it at the root.
-  expect(await rootTypes(shell)).toEqual(['studio.core/section', 'core/field-text', EXTENSION_BLOCK]);
+  // The saved type retains the field and both grids after the default section.
+  expect(await rootTypes(shell)).toEqual(TYPE_ROOTS);
 
   await openEditor(page, editPath ?? '');
   await expect(shellOf(page).locator('.contextual-identity p')).toHaveText(after);
@@ -577,6 +615,30 @@ test('the accepted item previews through the authenticated channel and renders p
   const requests = recordRequests(page);
   await signInToAdministrator(page);
   await openEditor(page, editPath ?? '');
+
+  const shell = shellOf(page);
+  const identity = await shell.locator('.contextual-identity p').innerText();
+  await mode(shell, 'blueprint');
+  expect(await rootTypes(shell)).toEqual(TYPE_ROOTS);
+
+  // The complete preset occupies the chosen position and is one undo step.
+  await inspectColumnsPreset(shell);
+
+  // Keep one extra block on this item only. Editing its port updates the same Entry field as the default block.
+  await insertBoundField(shell, 'core/field-integer', 'tickets', journeyLocale);
+  const tickets = shell.getByRole('spinbutton', {
+    name: text('core.administrator.content_form.studio_block_value'),
+    exact: true,
+  });
+  await expect(tickets).toHaveValue('42');
+  await tickets.fill('0');
+  await tickets.press('Tab');
+  await save(page, 'save-item', ['kumwe.app/item-revision-advances', 'kumwe.app/item-layout-kept']);
+  await openEditor(page, editPath ?? '');
+  await expect(shell.locator('.contextual-identity p')).toHaveText(identity);
+  expect(await rootTypes(shell)).toEqual([...TYPE_ROOTS, 'core/field-integer']);
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
+
   // The accepted-revision preview is a closed disclosure below the shell (App ADR 0024).
   await page.locator('[data-studio-preview-region] > summary').click();
   const preview = page.getByRole('button', { name: text('core.administrator.content_form.preview_this_item') });
@@ -588,14 +650,18 @@ test('the accepted item previews through the authenticated channel and renders p
   await expect(frame).toBeVisible();
   const document = page.frameLocator('[data-studio-contextual-preview]');
   await expect(document.locator('[data-kis-surface="core.administrator.content-editor"]')).toBeAttached();
-  // One marker per node: the default section, its title and summary, the inserted field and the extension.
-  await expect(document.locator('[data-studio-preview-marker]')).toHaveCount(5);
+  // Every root and section child renders. Zero and false must survive as values, not empty output.
+  await expect(document.locator('[data-studio-preview-marker]')).toHaveCount(TYPE_ROOTS.length + 1 + DEFAULT_ORDER.length);
+  await expect(document.locator('.studio-preview-field-integer')).toHaveText(['0', '0']);
+  await expect(document.locator('.studio-preview-field-boolean')).toHaveText('false');
   // The default summary block and the inserted block both render the accepted summary.
   const previewed = document.locator('.studio-preview-field-text', { hasText: 'Accepted by the first editor.' });
   await expect(previewed).toHaveCount(2);
   await expect(previewed.first()).toBeVisible();
   await expect(previewed.nth(1)).toBeVisible();
   await expect(document.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 2 columns' }))
+    .toBeVisible();
+  await expect(document.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 3 columns' }))
     .toBeVisible();
   const previewCalls = requests.filter((request) => request.url().includes('/administrator/studio/ports/preview/render'));
   expect(previewCalls.length).toBeGreaterThan(0);
@@ -615,7 +681,10 @@ test('the accepted item previews through the authenticated channel and renders p
   await expect(published).toHaveCount(2);
   await expect(published.first()).toBeVisible();
   await expect(published.nth(1)).toBeVisible();
+  await expect(page.locator('.studio-preview-field-integer')).toHaveText(['0', '0']);
+  await expect(page.locator('.studio-preview-field-boolean')).toHaveText('false');
   await expect(page.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 2 columns' })).toBeVisible();
+  await expect(page.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 3 columns' })).toBeVisible();
   expect(await page.locator('script[src*="studio-browser"], link[href*="studio-browser"]').count()).toBe(0);
   expect(await page.locator('[data-studio-preview-marker]').count()).toBe(0);
 });
@@ -641,7 +710,7 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   const shell = shellOf(page);
   const identity = await shell.locator('.contextual-identity p').innerText();
   await mode(shell, 'blueprint');
-  expect(await slotChildIds(shell, 0, 'content')).toEqual(['default/field/title', 'default/field/summary']);
+  expect(await slotChildIds(shell, 0, 'content')).toEqual(DEFAULT_ORDER);
 
   // The explicit, non-drag move control of the Outline moves the selected block within its section.
   await openStudioPanel(shell, 'outline', journeyLocale);
@@ -650,8 +719,7 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   const moveUp = shell.locator('button.outline-move-up');
   await expect(moveUp).toBeEnabled();
   await moveUp.click();
-  await expect.poll(() => slotChildIds(shell, 0, 'content'))
-    .toEqual(['default/field/summary', 'default/field/title']);
+  await expect.poll(() => slotChildIds(shell, 0, 'content')).toEqual(MOVED_ORDER);
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
   await save(page, 'save-item', [
     'kumwe.app/item-revision-advances',
@@ -664,7 +732,8 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   await openEditor(page, editPath ?? '');
   const reopened = shellOf(page);
   await expect(reopened.locator('.contextual-identity p')).toHaveText(identity);
-  expect(await slotChildIds(reopened, 0, 'content')).toEqual(['default/field/summary', 'default/field/title']);
+  expect(await slotChildIds(reopened, 0, 'content')).toEqual(MOVED_ORDER);
+  expect(await rootTypes(reopened)).toEqual([...TYPE_ROOTS, 'core/field-integer']);
   await expect(reopened.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
   await expectAccessible(page);
 
@@ -675,11 +744,12 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   await expect(fields.first()).toContainText('Accepted by the first editor.');
   await expect(fields.nth(1)).toContainText('Studio journey item edited');
 
-  // A new item of the same type still receives the type's own order.
+  // A new item of the same type inherits neither the extra integer block nor the moved order or item value.
   await openEditor(page, '/administrator/content/new');
   await startFrom(page, new RegExp(`content-type:${modelId ?? ''}@`, 'u'));
   const created = shellOf(page);
   await mode(created, 'content');
+  await expect(created.getByRole('spinbutton', { name: 'Tickets', exact: true })).toHaveValue('');
   await created.getByRole('textbox', { name: 'Title', exact: true }).fill('Studio sibling item');
   await created.getByRole('textbox', { name: 'Slug', exact: true }).fill(`studio-sibling-${Date.now().toString(36)}`);
   await created.getByRole('textbox', { name: 'Slug', exact: true }).press('Tab');
@@ -688,7 +758,8 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
   await openEditor(page, new URL(page.url()).pathname);
   const sibling = shellOf(page);
-  expect(await slotChildIds(sibling, 0, 'content')).toEqual(['default/field/title', 'default/field/summary']);
+  expect(await rootTypes(sibling)).toEqual(TYPE_ROOTS);
+  expect(await slotChildIds(sibling, 0, 'content')).toEqual(DEFAULT_ORDER);
   await expectAccessible(page);
 });
 
@@ -816,19 +887,24 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await tabUntil(page, inPalette, 40);
   await page.keyboard.press('Enter');
   await expect.poll(() => rootTypes(shell)).toHaveLength(1);
-  // Insertion selects the canvas; reopen the responsive Blocks pane through the keyboard controls.
+  // Navigate to Add to page so the pattern goes beside the first block, even if it accepts children.
   if (await panels.isVisible()) {
-    await tabUntil(page, isBlocksSwitch, 16, 'Shift+Tab');
+    const outline = text('core.studio.shell.outline-heading');
+    await tabUntil(page, (stop) => stop.role === 'button' && stop.name === outline, 16, 'Shift+Tab');
     await page.keyboard.press('Enter');
-    await expect(panels.getByRole('button', { name: text('core.studio.shell.palette-heading'), exact: true }))
+    await expect(panels.getByRole('button', { name: outline, exact: true }))
       .toHaveAttribute('aria-pressed', 'true');
   }
-  // The App's canonical empty-section pattern is offered beside the blocks, named in the interface locale, and
-  // applies from the keyboard too.
-  const pattern = text('core.administrator.content_form.studio_pattern_empty_section');
-  await tabUntil(page, (stop) => stop.name === pattern, 80);
+  await tabUntil(page, (stop) => stop.locator.evaluate((node) => node.classList.contains('outline-add-page')), 24);
   await page.keyboard.press('Enter');
-  await expect.poll(() => rootTypes(shell)).toContain('studio.core/section');
+  const search = shell.getByRole('searchbox', { name: text('core.studio.shell.library-search') });
+  await expect(search).toBeFocused();
+  // Find the pattern by its translated label without tabbing through the whole catalogue.
+  const pattern = text('core.administrator.content_form.studio_pattern_empty_section');
+  await page.keyboard.insertText(pattern);
+  await tabUntil(page, (stop) => stop.name === pattern, 4);
+  await page.keyboard.press('Enter');
+  await expect.poll(() => rootTypes(shell)).toEqual([expect.any(String), 'studio.core/section']);
   await expectAccessible(page);
 
   // Touch: on a touch-capable device the same explicit controls answer a tap.

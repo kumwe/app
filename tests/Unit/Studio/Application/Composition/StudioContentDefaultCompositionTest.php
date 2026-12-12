@@ -14,6 +14,7 @@ use Kumwe\App\Studio\Application\Composition\StudioContentDefaultComposition;
 use Kumwe\App\Studio\Application\Host\StudioArtifactAdmission;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Application\Projection\RecordAuthorizedStudioContentFieldDisclosure;
+use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
 use Kumwe\App\Tests\Support\AuthorizationContext;
@@ -242,7 +243,7 @@ final class StudioContentDefaultCompositionTest extends TestCase
         self::assertSame([], StudioContentDefaultComposition::roots($model, $withoutSection));
         self::assertSame([], StudioContentDefaultComposition::roots($model, []));
 
-        $withoutFields = [self::lock('studio.core/section', '1.0.0', 'layout-section-r1')];
+        $withoutFields = [self::locks()[0]];
         self::assertSame([], StudioContentDefaultComposition::roots($model, $withoutFields));
         self::assertSame(
             [],
@@ -588,7 +589,8 @@ final class StudioContentDefaultCompositionTest extends TestCase
      */
     private static function locks(): array
     {
-        $locks = [self::lock('studio.core/section', '1.0.0', 'layout-section-r1')];
+        $section = StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/section'];
+        $locks = [self::lock($section->type, $section->version, $section->revision)];
         foreach (self::FIELD_TYPES as $type) {
             $locks[] = self::lock($type, '1.0.0', 'core-block-r2');
         }

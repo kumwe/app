@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Kumwe\App\Tests\Unit\Studio\Application\Release;
 
 use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
+use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
+use Kumwe\App\Studio\Application\Rendering\StudioLayoutBlockRenderer;
 use Kumwe\Producer\Render\BlockCoordinate;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -44,7 +46,8 @@ final class StudioCoreCatalogTest extends TestCase
         self::assertTrue($catalog->hasBlock('studio.core/heading'));
         self::assertTrue($catalog->hasBlock('studio.core/section'));
         self::assertFalse($catalog->hasBlock('core/field-text'));
-        self::assertTrue($catalog->hasPattern('studio.pattern/hero'));
+        self::assertTrue($catalog->hasPattern('studio.pattern/faq'));
+        self::assertFalse($catalog->hasPattern('studio.pattern/hero'));
         self::assertFalse($catalog->hasPattern('core/pattern-empty-section'));
         $coordinates = $catalog->blockCoordinates();
         self::assertCount(count($catalog->blocks), $coordinates);
@@ -55,7 +58,68 @@ final class StudioCoreCatalogTest extends TestCase
         ));
         self::assertCount(1, $section);
         self::assertSame('1.0.0', $section[0]->version);
-        self::assertSame('layout-section-r1', $section[0]->revision);
+        self::assertMatchesRegularExpression('/^layout-section-h[0-9a-f]{16}$/D', $section[0]->revision);
+        self::assertSame($catalog->layoutDefinitions['studio.core/section']->revision, $section[0]->revision);
+        self::assertEqualsCanonicalizing(
+            StudioContentFieldBlockRenderer::BLOCK_TYPES,
+            $catalog->coreLayout->acceptedChildTypes,
+        );
+        self::assertEqualsCanonicalizing(
+            StudioLayoutBlockRenderer::BLOCK_TYPES,
+            array_keys($catalog->layoutDefinitions),
+        );
+        foreach ($catalog->layoutDefinitions as $definition) {
+            self::assertEqualsCanonicalizing(
+                array_merge(StudioLayoutBlockRenderer::BLOCK_TYPES, StudioContentFieldBlockRenderer::BLOCK_TYPES),
+                $definition->slots[0]->accepts->types,
+            );
+            self::assertEquals($catalog->coreLayout->rendererRequirements, $definition->rendererRequirements);
+        }
+    }
+
+    /**
+     * A stale coordinate, widened slot, missing layout or unbound host type must refuse the whole family.
+     *
+     * @param   string  $drift  Single change to an otherwise valid record.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    #[DataProvider('layoutDrift')]
+    public function testMixedLayoutFamiliesAreRefused(string $drift): void
+    {
+        $path = dirname(__DIR__, 5) . '/resources/studio-contract/core-catalog.json';
+        $record = json_decode((string) file_get_contents($path), false, 32, JSON_THROW_ON_ERROR);
+        $definition = $record->layoutDefinitions[0];
+        match ($drift) {
+            'stale lock' => $definition->revision = 'layout-section-r1',
+            'missing layout' => array_pop($record->layoutDefinitions),
+            'extra host type' => $record->coreLayout->acceptedChildTypes[] = 'vendor/card',
+            'widened slot' => $definition->slots[0]->accepts->types[] = 'studio.core/heading',
+            'wrong slot' => $definition->slots[0]->id = 'other',
+            'different renderer' => $definition->rendererRequirements[0]->capability = 'vendor/layout',
+        };
+
+        $this->expectException(RuntimeException::class);
+        StudioCoreCatalog::fromJson(json_encode($record, JSON_THROW_ON_ERROR), $record->release);
+    }
+
+    /**
+     * Enumerate drifts between the host and Studio package families.
+     *
+     * @return  iterable<string, array{string}>  Named changes.
+     *
+     * @since   2.0.0
+     */
+    public static function layoutDrift(): iterable
+    {
+        $drifts = [
+            'stale lock', 'missing layout', 'extra host type', 'widened slot', 'wrong slot', 'different renderer',
+        ];
+        foreach ($drifts as $drift) {
+            yield $drift => [$drift];
+        }
     }
 
     /**
@@ -89,11 +153,20 @@ final class StudioCoreCatalogTest extends TestCase
             'version' => '1.0.0',
             'revision' => $revision,
         ], JSON_THROW_ON_ERROR);
+        $path = dirname(__DIR__, 5) . '/resources/studio-contract/core-catalog.json';
+        $base = json_decode((string) file_get_contents($path), false, 32, JSON_THROW_ON_ERROR);
         $record = static fn (
             string $blocks,
             string $release = '0.1.0-beta.3',
             string $kind = 'studio-core-catalog',
-        ): string => sprintf('{"kind":"%s","release":"%s","blocks":[%s],"patterns":[]}', $kind, $release, $blocks);
+        ): string => sprintf(
+            '{"kind":"%s","release":"%s","blocks":[%s],"patterns":[],"coreLayout":%s,"layoutDefinitions":%s}',
+            $kind,
+            $release,
+            $blocks,
+            json_encode($base->coreLayout, JSON_THROW_ON_ERROR),
+            json_encode($base->layoutDefinitions, JSON_THROW_ON_ERROR),
+        );
 
         yield 'not JSON' => ['{"kind":'];
         yield 'another kind' => [$record($block('studio.core/a'), kind: 'studio-release')];

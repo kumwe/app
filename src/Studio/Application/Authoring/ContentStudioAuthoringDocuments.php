@@ -75,12 +75,13 @@ final readonly class ContentStudioAuthoringDocuments
      * The immutable core Content authoring target declaration.
      *
      * @param   list<stdClass>  $contributionDependencies  Exact App-owned contributions the target requires.
+     * @param   ?stdClass       $coreLayout                Pinned options for Studio's host layout factory.
      *
      * @return  stdClass  Schema-valid `authoring-target` declaration.
      *
      * @since   2.0.0
      */
-    public static function declaration(array $contributionDependencies = []): stdClass
+    public static function declaration(array $contributionDependencies = [], ?stdClass $coreLayout = null): stdClass
     {
         return (object) [
             'contractVersion' => self::CONTRACT_VERSION,
@@ -97,6 +98,7 @@ final readonly class ContentStudioAuthoringDocuments
             'saveOutcomes' => ['save-item', 'save-new-type-version', 'save-as-new-type'],
             'requiredCapabilities' => [],
             'contributionDependencies' => $contributionDependencies,
+            ...($coreLayout === null ? [] : ['coreLayout' => $coreLayout]),
         ];
     }
 

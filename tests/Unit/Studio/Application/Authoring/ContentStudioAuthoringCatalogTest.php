@@ -74,6 +74,48 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
         );
         self::assertNotContains('studio.core/accordion', $payloadTypes);
         self::assertNotContains('studio.core/section', $payloadTypes);
+
+        $target = $catalog->declaration();
+        $core = StudioCoreCatalog::bundled();
+        self::assertEquals($core->coreLayout, $target->coreLayout);
+        self::assertNotContains('acme.shop/grid', $target->coreLayout->acceptedChildTypes);
+        $required = [];
+        foreach ($target->contributionDependencies as $dependency) {
+            if ($dependency->kind === 'block-definition' && $dependency->required) {
+                $required[] = $dependency->id;
+            }
+        }
+        self::assertSame([], array_diff($target->coreLayout->acceptedChildTypes, $required));
+        self::assertSame([], array_diff($target->coreLayout->acceptedChildTypes, $payloadTypes));
+        foreach ($catalog->contributionPayloads() as $payload) {
+            if (($payload->id ?? null) === 'core/pattern-empty-section') {
+                self::assertSame(
+                    $core->layoutDefinitions['studio.core/section']->revision,
+                    $payload->blockDependencies[0]->revision,
+                );
+                self::assertSame('pattern-r2', $payload->revision);
+            }
+        }
+    }
+
+    /**
+     * A session cannot declare a slot child without a live required block definition.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testMissingHostFieldsRefuseTheTarget(): void
+    {
+        $catalog = self::catalog(new ExtensionContributionRegistrySet(
+            new DeterministicCanonicalEncoder(),
+            new SdkFieldConfigurationAdmission(),
+            withCore: false,
+        ));
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('required block definition');
+        $catalog->declaration();
     }
 
     /**
@@ -193,6 +235,11 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
         foreach ($record['blocks'] as $index => $block) {
             if (($block['type'] ?? null) === 'studio.core/section') {
                 $record['blocks'][$index]['version'] = '9.9.9';
+                foreach ($record['layoutDefinitions'] as $position => $definition) {
+                    if ($definition['type'] === 'studio.core/section') {
+                        $record['layoutDefinitions'][$position]['version'] = '9.9.9';
+                    }
+                }
                 $drifted = true;
             }
         }

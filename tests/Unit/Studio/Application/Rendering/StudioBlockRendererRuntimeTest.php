@@ -10,6 +10,7 @@ use Kumwe\App\Extension\Application\Trust\TrustStoreRepository;
 use Kumwe\App\Extension\Contribution\ExtensionContributionRegistrySet;
 use Kumwe\App\BusinessSurface\Presentation\Field\SdkFieldConfigurationAdmission;
 use Kumwe\App\Extension\Runtime\TrustEnforcingStudioPreviewBlockRenderer;
+use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\FragmentStudioPreviewBlockRenderer;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
@@ -80,10 +81,16 @@ final class StudioBlockRendererRuntimeTest extends TestCase
         );
         $runtime = new StudioBlockRendererRuntime($registries, new StudioContentFieldBlockRenderer());
         $registry = $runtime->registry();
-        self::assertTrue($registry->supports(new BlockCoordinate(
+        $section = StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/section'];
+        self::assertFalse($registry->supports(new BlockCoordinate(
             'studio.core/section',
             '1.0.0',
             'layout-section-r1',
+        )));
+        self::assertTrue($registry->supports(new BlockCoordinate(
+            'studio.core/section',
+            '1.0.0',
+            $section->revision,
         )));
         self::assertTrue($registry->supports(new BlockCoordinate(
             'core/field-text',
@@ -96,7 +103,7 @@ final class StudioBlockRendererRuntimeTest extends TestCase
                 (object) [
                     'type' => 'studio.core/section',
                     'version' => '1.0.0',
-                    'revision' => 'layout-section-r1',
+                    'revision' => $section->revision,
                 ],
                 (object) [
                     'type' => 'core/field-text',
@@ -471,7 +478,7 @@ final class StudioBlockRendererRuntimeTest extends TestCase
         self::assertTrue($registry->supports(new BlockCoordinate(
             'studio.core/section',
             '1.0.0',
-            'layout-section-r1',
+            StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/section']->revision,
         )));
         self::assertNotInstanceOf(
             FragmentStudioPreviewBlockRenderer::class,

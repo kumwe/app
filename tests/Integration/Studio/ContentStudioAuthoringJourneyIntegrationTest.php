@@ -1772,7 +1772,9 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $owner = TestKernelFactory::administratorContext($container);
         $marker = bin2hex(random_bytes(5));
         $identifier = 'integration/studio-contextual-' . $marker;
-        $grid = str_replace('/', '.', $identifier) . '/grid';
+        $namespace = str_replace('/', '.', $identifier);
+        $grid = $namespace . '/grid';
+        $patternId = $namespace . '/three-column-grid';
         $keyId = 'integration.studio-contextual.' . $marker;
         $keyPair = sodium_crypto_sign_keypair();
         $secretKey = sodium_crypto_sign_secretkey($keyPair);
@@ -1797,19 +1799,15 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             // Active: the grid is a declared dependency, and a new reusable type composes it.
             $active = TestKernelFactory::create($environment);
             self::assertContains($grid, self::catalogBlocks($active));
+            $pattern = self::catalogPattern($active, $patternId);
+            self::assertInstanceOf(stdClass::class, $pattern);
             $context = self::administratorContext($active);
             $targets = self::service($active, ContentStudioAuthoringTargetResolver::class);
             [$snapshot, $dispatch] = self::started($active, $context, $targets->create($context), 'blank');
             $blueprint = self::clone($snapshot->state->blueprint);
-            $blueprint->roots = [(object) [
-                'id' => 'nodes/contributed-grid',
-                'type' => $grid,
-                'version' => '1.0.0',
-                'properties' => (object) ['columns' => 2, 'collapse' => 'stack'],
-                'bindings' => new stdClass(),
-                'slots' => (object) ['items' => []],
-                'authoring' => (object) ['mode' => 'structural'],
-            ]];
+            // A pattern inserts fresh node identities. Only its expanded blocks are persisted.
+            $blueprint->roots = $pattern->roots;
+            $blueprint->roots[0]->id = 'nodes/contributed-grid';
             $typeDraft = (object) [
                 'outcome' => 'save-as-new-type',
                 'label' => (object) ['key' => 'kumwe.app/journey-type', 'defaultMessage' => 'Grid type ' . $marker],
@@ -1822,6 +1820,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             ];
             $typed = self::saved($dispatch, $snapshot->sessionId, $snapshot->state->coordinates, $typeDraft);
             self::assertSame([$grid], self::lockTypes($typed->session->state->blueprint));
+            self::assertSame(3, $typed->session->state->blueprint->roots[0]->properties->columns);
             $item = self::clone($typed->session->state->entry);
             $item->values->title = 'Contributed grid item';
             $item->values->slug = 'contributed-grid-' . $marker;
@@ -1837,10 +1836,12 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $trust->synchronizeRuntimeMaterialization();
             $withdrawn = TestKernelFactory::create($environment);
             self::assertNotContains($grid, self::catalogBlocks($withdrawn));
+            self::assertNull(self::catalogPattern($withdrawn, $patternId));
             $context = self::administratorContext($withdrawn);
             $target = self::editTarget($withdrawn, $context, $entryId);
             [$held, $heldDispatch] = self::started($withdrawn, $context, $target, 'existing');
             self::assertSame([$grid], self::rootTypes($held->state->blueprint));
+            self::assertSame(3, $held->state->blueprint->roots[0]->properties->columns);
             self::assertSame([$grid], self::lockTypes($held->state->blueprint));
             $values = self::clone($held->state->entry);
             $values->values->title = 'Edited while the grid was withdrawn';
@@ -1880,10 +1881,12 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $trust->synchronizeRuntimeMaterialization();
             $restored = TestKernelFactory::create($environment);
             self::assertContains($grid, self::catalogBlocks($restored));
+            self::assertInstanceOf(stdClass::class, self::catalogPattern($restored, $patternId));
             $context = self::administratorContext($restored);
             $target = self::editTarget($restored, $context, $entryId);
             [$reopened] = self::started($restored, $context, $target, 'existing');
             self::assertSame([$grid], self::rootTypes($reopened->state->blueprint));
+            self::assertSame(3, $reopened->state->blueprint->roots[0]->properties->columns);
             self::assertSame('Edited while the grid was withdrawn', $reopened->state->entry->values->title);
         } finally {
             if ($installed) {
@@ -3434,6 +3437,28 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             static fn (stdClass $lock): string => (string) $lock->type,
             self::service($container, ContentStudioAuthoringCatalog::class)->blockLocks(),
         );
+    }
+
+    /**
+     * Read one live pattern from the same contextual catalogue the deployment sends to Studio.
+     *
+     * @param   Container  $container  Booted runtime container.
+     * @param   string     $id         Exact owner-qualified pattern identifier.
+     *
+     * @return  stdClass|null  Admitted pattern, or null once withdrawn.
+     *
+     * @since   2.0.0
+     */
+    private static function catalogPattern(Container $container, string $id): ?stdClass
+    {
+        $catalog = self::service($container, ContentStudioAuthoringCatalog::class);
+        foreach ($catalog->contributionPayloads() as $document) {
+            if ($document->kind === 'pattern' && $document->id === $id) {
+                return $document;
+            }
+        }
+
+        return null;
     }
 
     /**

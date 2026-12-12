@@ -21991,11 +21991,11 @@
     </unit>
     <unit id="core.studio.shell.outline-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/outline-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-hint.</note>
       </notes>
       <segment>
-        <source>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it.</source>
-        <target>Las teclas de flecha mueven el foco. Alt+Flecha mueve el bloque. Supr lo elimina. Ctrl+D o Cmd+D lo duplica.</target>
+        <source>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container, or a block&apos;s details. Arrow Left, Back or Escape returns.</source>
+        <target>Las teclas de flecha mueven el foco. Alt+Flecha mueve el bloque. Supr lo elimina. Ctrl+D o Cmd+D lo duplica. La flecha derecha abre un contenedor o los detalles de un bloque. Para volver, pulsa la flecha izquierda, Atrás o Escape.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.outline-slot">
@@ -22473,6 +22473,159 @@
       <segment>
         <source>Workspace panels</source>
         <target>Paneles del espacio de trabajo</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-block-after">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-block-after.</note>
+      </notes>
+      <segment>
+        <source>Add block after</source>
+        <target>Añadir bloque después</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-block-before">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-block-before.</note>
+      </notes>
+      <segment>
+        <source>Add block before</source>
+        <target>Añadir bloque antes</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-block-into">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-block-into.</note>
+      </notes>
+      <segment>
+        <source>Add block into {slot}</source>
+        <target>Añadir bloque en {slot}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-blocks-toggle">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-blocks-toggle.</note>
+      </notes>
+      <segment>
+        <source>Add blocks</source>
+        <target>Añadir bloques</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-columns">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-columns.</note>
+      </notes>
+      <segment>
+        <source>{count} columns</source>
+        <target>{count} columnas</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-destination">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-destination.</note>
+      </notes>
+      <segment>
+        <source>Adding to {destination}</source>
+        <target>Añadiendo a {destination}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-to-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-to-page.</note>
+      </notes>
+      <segment>
+        <source>Add to page</source>
+        <target>Añadir a la página</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.announce-panel-layer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/announce-panel-layer.</note>
+      </notes>
+      <segment>
+        <source>Showing {layer} for {label}</source>
+        <target>Se muestra {layer} para {label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-add-into">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/canvas-add-into.</note>
+      </notes>
+      <segment>
+        <source>Add block into {slot} of {parent}</source>
+        <target>Añadir bloque en {slot} de {parent}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-add-zones">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/canvas-add-zones.</note>
+      </notes>
+      <segment>
+        <source>Empty containers</source>
+        <target>Contenedores vacíos</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-column-of">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-column-of.</note>
+      </notes>
+      <segment>
+        <source>{label}, column {position} of {count}</source>
+        <target>{label}, columna {position} de {count}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-edit">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-edit.</note>
+      </notes>
+      <segment>
+        <source>Edit</source>
+        <target>Editar</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-open">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-open.</note>
+      </notes>
+      <segment>
+        <source>Open</source>
+        <target>Abrir</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-whole-tree">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-whole-tree.</note>
+      </notes>
+      <segment>
+        <source>Show whole tree</source>
+        <target>Mostrar todo el árbol</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.panel-back">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/panel-back.</note>
+      </notes>
+      <segment>
+        <source>Back</source>
+        <target>Atrás</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.panel-back-to">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/panel-back-to.</note>
+      </notes>
+      <segment>
+        <source>Back to {label}</source>
+        <target>Volver a {label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.panel-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/panel-page.</note>
+      </notes>
+      <segment>
+        <source>Page</source>
+        <target>Página</target>
       </segment>
     </unit>
   </file>

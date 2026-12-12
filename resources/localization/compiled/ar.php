@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for ar, carrying 2650 messages.
+ * Compiled interface message catalogue for ar, carrying 2667 messages.
  *
  * Generated from ar.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'تنتمي القيم إلى {entry}؛ وهي ليست جزءًا من النوع القابل لإعادة الاستخدام.',
     'core.studio.contextual.values-heading' => 'قيم المحتوى',
     'core.studio.contextual.workspace-size' => 'حجم مساحة العمل',
+    'core.studio.shell.add-block-after' => 'إضافة كتلة بعد هذه الكتلة',
+    'core.studio.shell.add-block-before' => 'إضافة كتلة قبل هذه الكتلة',
+    'core.studio.shell.add-block-into' => 'إضافة كتلة إلى {slot}',
+    'core.studio.shell.add-blocks-toggle' => 'إضافة كتل',
+    'core.studio.shell.add-columns' => 'عدد الأعمدة {count}',
+    'core.studio.shell.add-destination' => 'جارٍ الإضافة إلى {destination}',
+    'core.studio.shell.add-to-page' => 'إضافة إلى الصفحة',
     'core.studio.shell.announce-binding-removed' => 'أُزيل ربط {port}',
     'core.studio.shell.announce-binding-set' => 'تم ضبط ربط {port}',
     'core.studio.shell.announce-canvas-mode' => 'وضع اللوحة: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'أدخل اسمًا قبل تطبيق التغيير.',
     'core.studio.shell.announce-override-removed' => 'أُزيل تجاوز {property} لنافذة العرض {viewport}',
     'core.studio.shell.announce-override-set' => 'تم ضبط تجاوز {property} لنافذة العرض {viewport}',
+    'core.studio.shell.announce-panel-layer' => 'عرض {layer} لـ {label}',
     'core.studio.shell.announce-pattern-applied' => 'تم تطبيق نمط {pattern}',
     'core.studio.shell.announce-preview-reloaded' => 'أُعيد تحميل المعاينة ({reason}). المستند دون تغيير.',
     'core.studio.shell.announce-preview-torn-down' => 'أُغلقت المعاينة ({reason}). المستند دون تغيير.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'معاينة نافذة العرض {label}',
     'core.studio.shell.block-actions' => 'إجراءات الكتلة',
     'core.studio.shell.breadcrumb-label' => 'مسار التحديد',
+    'core.studio.shell.canvas-add-into' => 'إضافة كتلة إلى {slot} في {parent}',
+    'core.studio.shell.canvas-add-zones' => 'حاويات فارغة',
     'core.studio.shell.canvas-edit-toggle' => 'تحديد الكتل المعروضة ونقلها',
     'core.studio.shell.canvas-empty' => 'اختر كتلة لبدء التأليف.',
     'core.studio.shell.canvas-label' => 'بنية Blueprint',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'نقل إلى الأسفل',
     'core.studio.shell.move-slot-collection' => '{parent}: فتحة {slot}',
     'core.studio.shell.move-up' => 'نقل إلى الأعلى',
+    'core.studio.shell.outline-column-of' => '{label}، العمود {position} من {count}',
+    'core.studio.shell.outline-edit' => 'تعديل',
     'core.studio.shell.outline-empty' => 'يسرد المخطط التفصيلي الكتل عندما يحتوي المستند على محتوى.',
     'core.studio.shell.outline-heading' => 'المخطط التفصيلي',
-    'core.studio.shell.outline-hint' => 'تنقل مفاتيح الأسهم التركيز. Alt+سهم ينقل الكتلة. Delete يزيلها. Ctrl+D أو Cmd+D يكررها.',
+    'core.studio.shell.outline-hint' => 'تنقل مفاتيح الأسهم التركيز. Alt+سهم ينقل الكتلة. Delete يزيلها. Ctrl+D أو Cmd+D يكررها. يفتح السهم الأيمن حاوية أو تفاصيل كتلة. للرجوع، استخدم السهم الأيسر أو زر الرجوع أو مفتاح Escape.',
+    'core.studio.shell.outline-open' => 'فتح',
     'core.studio.shell.outline-slot' => 'الفتحة: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'عرض الشجرة كاملة',
     'core.studio.shell.palette-heading' => 'الكتل',
     'core.studio.shell.palette-label' => 'لوحة الكتل',
+    'core.studio.shell.panel-back' => 'رجوع',
+    'core.studio.shell.panel-back-to' => 'الرجوع إلى {label}',
+    'core.studio.shell.panel-page' => 'صفحة',
     'core.studio.shell.patterns-heading' => 'الأنماط',
     'core.studio.shell.preview-closed' => 'المعاينة غير متصلة. يبقى التعديل متاحًا.',
     'core.studio.shell.preview-connecting' => 'جارٍ اتصال المعاينة.',

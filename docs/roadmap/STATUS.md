@@ -26,16 +26,27 @@ The earlier beta failures are recorded below for diagnosis. RC selection and sta
 [capacity sampling](https://github.com/kumwe/app/actions/runs/48949077688) also passed on the maintenance
 branch. These results apply to their own workflow subjects. Capacity samples describe bounded workloads.
 
-### From beta to RC
+### Changes after beta.7
 
-1. Align the Studio layout definitions and renderer requirements across the released Studio, Producer,
-   SDK and App packages. Preserve saved compositions and enforce the host's field and slot policies.
-2. Exercise typed edits, keyboard navigation, block insertion and item isolation in a browser. Run the
-   create, save, reopen, preview and publish journey against an installed package alongside an independent
-   local Studio mount. Check the public PHP result.
-3. Reconcile the [authoring guide](../studio-composition-authoring.md) with each change. Keep saved-revision
-   preview distinct from live unsaved preview. Extension-owned targets, field adapters, patterns and block
-   migrations require explicit scope and contract decisions before the RC.
+[App #168](https://github.com/kumwe/app/pull/168) aligns the eight Studio packages at `0.1.0-beta.11` with
+[Producer 0.7.0](https://github.com/kumwe/producer/pull/17) and
+[Extension SDK 0.3.7](https://github.com/kumwe/extension-sdk/pull/26). PHP and Studio now share the
+same section, stack, grid and column definitions. The [upgrade](../studio-artifact-persistence.md) moves
+recognised legacy layout locks forward and preserves the authored nodes and item revisions.
+
+The [authoring guide](../studio-composition-authoring.md) maps the implementation to Studio's product
+contract. The browser suite covers keyboard insertion, typed inspector edits, item isolation and two
+independent mounts. Distribution qualification also runs a blank-site journey from the installed ZIP,
+including an authenticated preview of the saved revision and the anonymous published result.
+
+### Remaining work before RC selection
+
+1. Qualify a published Studio release that draws the host's field values on the local canvas. Repeat the
+   package, migration and browser checks against the exact release family before adoption.
+2. Exercise an extension-owned target and the complete contribution lifecycle in the integrated journey.
+   Verify field controls, patterns, version migration, withdrawal and recovery using admitted dependencies.
+3. Keep accepted-revision preview explicit. Decide whether an authorised, unsaved draft preview belongs
+   in the RC and define the corresponding host contract before enabling it.
 4. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly
    schema/bootstrap work separately to improve feedback time.
 

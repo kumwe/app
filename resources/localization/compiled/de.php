@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for de, carrying 2650 messages.
+ * Compiled interface message catalogue for de, carrying 2667 messages.
  *
  * Generated from de.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'Werte gehören zu {entry}; sie sind nicht Teil des wiederverwendbaren Typs.',
     'core.studio.contextual.values-heading' => 'Content-Werte',
     'core.studio.contextual.workspace-size' => 'Arbeitsbereichsgröße',
+    'core.studio.shell.add-block-after' => 'Block danach einfügen',
+    'core.studio.shell.add-block-before' => 'Block davor einfügen',
+    'core.studio.shell.add-block-into' => 'Block in {slot} einfügen',
+    'core.studio.shell.add-blocks-toggle' => 'Blöcke hinzufügen',
+    'core.studio.shell.add-columns' => '{count} Spalten',
+    'core.studio.shell.add-destination' => 'Einfügen in {destination}',
+    'core.studio.shell.add-to-page' => 'Zur Seite hinzufügen',
     'core.studio.shell.announce-binding-removed' => 'Die Bindung {port} wurde entfernt',
     'core.studio.shell.announce-binding-set' => 'Die Bindung {port} wurde festgelegt',
     'core.studio.shell.announce-canvas-mode' => 'Canvas-Modus: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'Geben Sie einen Namen ein, bevor Sie die Änderung anwenden.',
     'core.studio.shell.announce-override-removed' => 'Die Überschreibung von {property} für den Viewport {viewport} wurde entfernt',
     'core.studio.shell.announce-override-set' => 'Die Überschreibung von {property} für den Viewport {viewport} wurde festgelegt',
+    'core.studio.shell.announce-panel-layer' => '{layer} für {label} wird angezeigt',
     'core.studio.shell.announce-pattern-applied' => 'Das Muster {pattern} wurde angewendet',
     'core.studio.shell.announce-preview-reloaded' => 'Die Vorschau wurde neu geladen ({reason}). Das Dokument ist unverändert.',
     'core.studio.shell.announce-preview-torn-down' => 'Die Vorschau wurde geschlossen ({reason}). Das Dokument ist unverändert.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'Vorschau für den Viewport {label}',
     'core.studio.shell.block-actions' => 'Blockaktionen',
     'core.studio.shell.breadcrumb-label' => 'Auswahlpfad',
+    'core.studio.shell.canvas-add-into' => 'Block in {slot} von {parent} einfügen',
+    'core.studio.shell.canvas-add-zones' => 'Leere Container',
     'core.studio.shell.canvas-edit-toggle' => 'Gerenderte Blöcke auswählen und verschieben',
     'core.studio.shell.canvas-empty' => 'Wählen Sie einen Block aus, um mit der Komposition zu beginnen.',
     'core.studio.shell.canvas-label' => 'Blueprint-Struktur',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'Nach unten verschieben',
     'core.studio.shell.move-slot-collection' => '{parent}: Slot {slot}',
     'core.studio.shell.move-up' => 'Nach oben verschieben',
+    'core.studio.shell.outline-column-of' => '{label}, Spalte {position} von {count}',
+    'core.studio.shell.outline-edit' => 'Bearbeiten',
     'core.studio.shell.outline-empty' => 'Die Gliederung listet Blöcke auf, sobald das Dokument Inhalt hat.',
     'core.studio.shell.outline-heading' => 'Gliederung',
-    'core.studio.shell.outline-hint' => 'Pfeiltasten bewegen den Fokus. Alt+Arrow verschiebt den Block. Delete entfernt ihn. Ctrl+D oder Cmd+D dupliziert ihn.',
+    'core.studio.shell.outline-hint' => 'Pfeiltasten bewegen den Fokus. Alt+Arrow verschiebt den Block. Delete entfernt ihn. Ctrl+D oder Cmd+D dupliziert ihn. Die rechte Pfeiltaste öffnet einen Container oder die Details eines Blocks. Mit der linken Pfeiltaste, Zurück oder Escape kehren Sie zurück.',
+    'core.studio.shell.outline-open' => 'Öffnen',
     'core.studio.shell.outline-slot' => 'Slot: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'Gesamten Baum anzeigen',
     'core.studio.shell.palette-heading' => 'Blöcke',
     'core.studio.shell.palette-label' => 'Blockpalette',
+    'core.studio.shell.panel-back' => 'Zurück',
+    'core.studio.shell.panel-back-to' => 'Zurück zu {label}',
+    'core.studio.shell.panel-page' => 'Seite',
     'core.studio.shell.patterns-heading' => 'Muster',
     'core.studio.shell.preview-closed' => 'Die Vorschau ist getrennt. Die Bearbeitung bleibt verfügbar.',
     'core.studio.shell.preview-connecting' => 'Die Vorschau wird verbunden.',

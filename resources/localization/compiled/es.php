@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for es, carrying 2650 messages.
+ * Compiled interface message catalogue for es, carrying 2667 messages.
  *
  * Generated from es.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'Los valores pertenecen a {entry}; no forman parte del tipo reutilizable.',
     'core.studio.contextual.values-heading' => 'Valores de contenido',
     'core.studio.contextual.workspace-size' => 'Tamaño del espacio de trabajo',
+    'core.studio.shell.add-block-after' => 'Añadir bloque después',
+    'core.studio.shell.add-block-before' => 'Añadir bloque antes',
+    'core.studio.shell.add-block-into' => 'Añadir bloque en {slot}',
+    'core.studio.shell.add-blocks-toggle' => 'Añadir bloques',
+    'core.studio.shell.add-columns' => '{count} columnas',
+    'core.studio.shell.add-destination' => 'Añadiendo a {destination}',
+    'core.studio.shell.add-to-page' => 'Añadir a la página',
     'core.studio.shell.announce-binding-removed' => 'Se eliminó la vinculación de {port}',
     'core.studio.shell.announce-binding-set' => 'Se estableció la vinculación de {port}',
     'core.studio.shell.announce-canvas-mode' => 'Modo de lienzo: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'Introduce un nombre antes de aplicar el cambio.',
     'core.studio.shell.announce-override-removed' => 'Se eliminó la anulación de {property} para el viewport {viewport}',
     'core.studio.shell.announce-override-set' => 'Se estableció la anulación de {property} para el viewport {viewport}',
+    'core.studio.shell.announce-panel-layer' => 'Se muestra {layer} para {label}',
     'core.studio.shell.announce-pattern-applied' => 'Se aplicó el patrón {pattern}',
     'core.studio.shell.announce-preview-reloaded' => 'La vista previa se recargó ({reason}). El documento no se modificó.',
     'core.studio.shell.announce-preview-torn-down' => 'La vista previa se cerró ({reason}). El documento no se modificó.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'Previsualizando el viewport {label}',
     'core.studio.shell.block-actions' => 'Acciones del bloque',
     'core.studio.shell.breadcrumb-label' => 'Ruta de selección',
+    'core.studio.shell.canvas-add-into' => 'Añadir bloque en {slot} de {parent}',
+    'core.studio.shell.canvas-add-zones' => 'Contenedores vacíos',
     'core.studio.shell.canvas-edit-toggle' => 'Seleccionar y mover bloques representados',
     'core.studio.shell.canvas-empty' => 'Elige un bloque para empezar a componer.',
     'core.studio.shell.canvas-label' => 'Estructura del Blueprint',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'Bajar',
     'core.studio.shell.move-slot-collection' => '{parent}: ranura {slot}',
     'core.studio.shell.move-up' => 'Subir',
+    'core.studio.shell.outline-column-of' => '{label}, columna {position} de {count}',
+    'core.studio.shell.outline-edit' => 'Editar',
     'core.studio.shell.outline-empty' => 'El esquema muestra los bloques cuando el documento tiene contenido.',
     'core.studio.shell.outline-heading' => 'Esquema',
-    'core.studio.shell.outline-hint' => 'Las teclas de flecha mueven el foco. Alt+Flecha mueve el bloque. Supr lo elimina. Ctrl+D o Cmd+D lo duplica.',
+    'core.studio.shell.outline-hint' => 'Las teclas de flecha mueven el foco. Alt+Flecha mueve el bloque. Supr lo elimina. Ctrl+D o Cmd+D lo duplica. La flecha derecha abre un contenedor o los detalles de un bloque. Para volver, pulsa la flecha izquierda, Atrás o Escape.',
+    'core.studio.shell.outline-open' => 'Abrir',
     'core.studio.shell.outline-slot' => 'Ranura: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'Mostrar todo el árbol',
     'core.studio.shell.palette-heading' => 'Bloques',
     'core.studio.shell.palette-label' => 'Paleta de bloques',
+    'core.studio.shell.panel-back' => 'Atrás',
+    'core.studio.shell.panel-back-to' => 'Volver a {label}',
+    'core.studio.shell.panel-page' => 'Página',
     'core.studio.shell.patterns-heading' => 'Patrones',
     'core.studio.shell.preview-closed' => 'La vista previa está desconectada. La edición sigue disponible.',
     'core.studio.shell.preview-connecting' => 'La vista previa se está conectando.',
