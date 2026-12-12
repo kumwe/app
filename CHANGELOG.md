@@ -14,6 +14,19 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
+### Studio canvas and Content workflow
+
+- Adopt Studio beta.13 through Producer 0.8.0 and Extension SDK 0.4.1. Show current field values
+  on the canvas and preserve built-in starter patterns when exporting and importing a local project.
+- After saving in Studio, open the accepted item's structured form and workflow with fresh values
+  and revision checks. Keep unsaved work when the author cancels navigation.
+- Bind a signed multiline control to a disclosed string on a mapped Content type. Keep the saved
+  text when switching back to the standard editor and require a fresh session after a binding change.
+- Check the signed control and two-column pattern through save, reopen, preview and publication in
+  the installed ZIP after the blank-site check.
+- Allow a same-repository PR to request the nightly Firefox and WebKit browser checks by including
+  `- [x] Run nightly browser checks` in its description. Upload the result summary separately from traces.
+
 ### Content authoring feedback
 
 - Identify saved blocks with unavailable definitions, incompatible locks or missing renderers before
@@ -44,6 +57,21 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
   item-only block insertion, sibling isolation, and keyboard and mobile controls.
 - Run blank-site authoring, preview and publication against the installed ZIP. Check the deployment
   scheduler's own completed job even when other maintenance tasks are due.
+
+### Release and recovery evidence
+
+- [App beta.7](https://github.com/kumwe/app/actions/runs/48955082474) published the qualified image
+  digests and distribution bytes with signed checksums (`V2-REL-001`). Its three production restore
+  jobs also refused reuse of a spent approval and consumed a fresh control (`V2-DR-002`, `GM-BAK-04`).
+- [Recovery checks](https://github.com/kumwe/app/actions/runs/48980466532) replayed native logs on all
+  three engines, refused a target beyond its payload snapshot and measured the Restic storage delta
+  (`V2-DR-001`, `V2-DR-004`, `V2-DR-003`). A separate MariaDB drill verified restored HTTP login and
+  replayed the original idempotency key (`V2-DR-002`, `GM-BAK-04`).
+- [Security checks](https://github.com/kumwe/app/actions/runs/48980466552/job/150652046209) evaluated
+  the source SBOM against the licence policy and attested the result (`GM-SUP-09`). The
+  [database suite](https://github.com/kumwe/app/actions/runs/48980466620) verified separate audit
+  retention authority and checkpoint detection on all three engines (`GM-AUD-02`). Operators remain
+  responsible for trigger privileges, separate identities and independent checkpoint custody.
 
 ### Studio item layout (beta.7 baseline)
 
@@ -250,7 +278,7 @@ with their reversal. Studio stays pinned at `0.1.0-beta.9`, with no Producer or 
   empty table can read as an idle installation; an unavailable or over-budget answer names a fixed reason.
   PostgreSQL row-lock waiters are attributed to the tables they hold. Tests drive every engine branch and
   refusal, prove REST, console and MCP refuse a caller holding every other capability alike, and observe a
-  real lock wait on the database engines (`cea61fa9`, `4f591132`).
+  real lock wait on the database engines (`af9c426f`, `76616bc7`).
 
 - Require protected archive evidence and immutable retention claims before pruning audit events.
   Verify archived ranges against their original anchors, including concurrent changes during export.

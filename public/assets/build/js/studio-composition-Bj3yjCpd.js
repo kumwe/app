@@ -1,5 +1,5 @@
 import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-wAhBlOpF.js";
-import { t as __vitePreload } from "./administrator-DZpcXW--.js";
+import { t as __vitePreload } from "./administrator-DbQ8gYZi.js";
 import { a as CORE_LAYOUT_THEME_CONTROLS, c as isCoreLayoutBlockType, d as STUDIO_WIRE_PROTOCOL_VERSION, f as cloneContractValue, i as CORE_LAYOUT_BLOCK_TYPES, l as STUDIO_CONTRACT_VERSION, n as computePreviewDraftDigest, o as buildCoreLayoutFamily, p as canonicalStringify, r as planColumnsInsertion, s as coreLayoutInitialProperties, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
@@ -57,7 +57,7 @@ function n$18(e, t) {
 	};
 }
 function r$17(t, n, r) {
-	let i = r.modelCompatible ? r.fields.filter((e) => e.field.authoring?.hidden !== !0 && l$15(e.field, n)).map(({ field: e, fieldPath: t }) => o$17(e, t)) : [], s = t.bindings[n.id];
+	let i = r.modelCompatible ? r.fields.filter((e) => e.field.authoring?.hidden !== !0 && l$14(e.field, n)).map(({ field: e, fieldPath: t }) => o$17(e, t)) : [], s = t.bindings[n.id];
 	if (s === void 0) return n.required && r.diagnostics.push(m$13(`studio.binding/required-port-unbound`, `Required block port {port} is not bound to a source.`, `warning`, { port: n.id }, {
 		artifactId: r.blueprintId,
 		nodeId: t.id
@@ -173,7 +173,7 @@ function s$15(e) {
 function c$14(e, t) {
 	return e.find((e) => g$12(e.fieldPath, t));
 }
-function l$15(e, t) {
+function l$14(e, t) {
 	return u$15(e) === t.multiple && d$13(e, t.valueType);
 }
 function u$15(e) {
@@ -283,9 +283,9 @@ function c$13(e) {
 		`width`
 	].includes(e))) return !1;
 	let n = Object.hasOwn(e, `viewport`), r = Object.hasOwn(e, `width`), i = Object.hasOwn(e, `height`);
-	return n === (r || i) ? !1 : n ? M$6(e.viewport) : (!r || l$14(e.width)) && (!i || l$14(e.height));
+	return n === (r || i) ? !1 : n ? M$6(e.viewport) : (!r || l$13(e.width)) && (!i || l$13(e.height));
 }
-function l$14(e) {
+function l$13(e) {
 	return typeof e == `number` && Number.isSafeInteger(e) && e >= 240 && e <= 1e4;
 }
 function u$14(e) {
@@ -9487,17 +9487,17 @@ function applyOperation(t, n) {
 function c$12(e, t, n) {
 	let r = u$13(t), i = /* @__PURE__ */ new Map();
 	for (let [e, t] of Object.entries(n)) i.set(e, t);
-	if (i.size !== r.size) throw l$13();
+	if (i.size !== r.size) throw l$12();
 	let a = /* @__PURE__ */ new Set();
 	for (let t of r) {
 		let n = i.get(t);
-		if (n === void 0) throw l$13();
+		if (n === void 0) throw l$12();
 		if (a.has(n)) throw new StudioCommandError(`invalid-id-map`, `The identifier map assigns ${n} more than once.`);
 		if (a.add(n), D$8(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 	}
 	return i;
 }
-function l$13() {
+function l$12() {
 	return new StudioCommandError(`invalid-id-map`, `The identifier map must remap every node of the duplicated subtree exactly once.`);
 }
 function u$13(e) {
@@ -9519,7 +9519,7 @@ function f$13(e, t) {
 		let e = n.pop();
 		if (e === void 0) break;
 		let r = t.get(e.id);
-		if (r === void 0) throw l$13();
+		if (r === void 0) throw l$12();
 		e.id = r;
 		for (let t of Object.values(e.slots)) n.push(...t);
 	}
@@ -9530,11 +9530,11 @@ function p$12(t, n) {
 	for (let e of n.nodes) for (let t of u$13(e)) r.add(t);
 	let i = /* @__PURE__ */ new Map();
 	for (let [e, t] of Object.entries(n.idMap)) i.set(e, t);
-	if (i.size !== r.size) throw l$13();
+	if (i.size !== r.size) throw l$12();
 	let a = /* @__PURE__ */ new Set();
 	for (let e of r) {
 		let n = i.get(e);
-		if (n === void 0) throw l$13();
+		if (n === void 0) throw l$12();
 		if (a.has(n)) throw new StudioCommandError(`invalid-id-map`, `The identifier map assigns ${n} more than once.`);
 		if (a.add(n), D$8(t.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 	}
@@ -9800,24 +9800,24 @@ function o$15(e, n) {
 		case `studio.command/remove-node`: {
 			let t = s$13(e.roots, n.payload.nodeId);
 			if (t === void 0) return;
-			d$10(t.node), l$12(t.parent, t.slot);
+			d$10(t.node), l$11(t.parent, t.slot);
 			return;
 		}
 		case `studio.command/move-node`: {
 			let t = s$13(e.roots, n.payload.nodeId);
 			if (t === void 0) return;
-			d$10(t.node), l$12(t.parent, t.slot), c$11(e, n.payload.destination, t.node);
+			d$10(t.node), l$11(t.parent, t.slot), c$11(e, n.payload.destination, t.node);
 			return;
 		}
 		case `studio.command/duplicate-node`: {
 			let t = s$13(e.roots, n.payload.nodeId);
 			if (t === void 0) return;
-			d$10(t.node), n.payload.destination === void 0 ? (l$12(t.parent, t.slot), t.parent !== void 0 && u$12(t.parent, t.slot, t.node)) : c$11(e, n.payload.destination, t.node);
+			d$10(t.node), n.payload.destination === void 0 ? (l$11(t.parent, t.slot), t.parent !== void 0 && u$12(t.parent, t.slot, t.node)) : c$11(e, n.payload.destination, t.node);
 			return;
 		}
 		case `studio.command/reorder-children`:
 			if (n.payload.parentNodeId === void 0) throw f$12();
-			l$12(s$13(e.roots, n.payload.parentNodeId)?.node, n.payload.slot);
+			l$11(s$13(e.roots, n.payload.parentNodeId)?.node, n.payload.slot);
 			return;
 		default: throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${n.type} is not permitted in hybrid mode.`);
 	}
@@ -9841,9 +9841,9 @@ function s$13(e, t, n, r) {
 function c$11(e, t, n) {
 	if (t.parentNodeId === void 0) throw f$12();
 	let r = s$13(e.roots, t.parentNodeId)?.node;
-	r !== void 0 && (l$12(r, t.slot), u$12(r, t.slot, n));
+	r !== void 0 && (l$11(r, t.slot), u$12(r, t.slot, n));
 }
-function l$12(e, n) {
+function l$11(e, n) {
 	if (e === void 0) throw f$12();
 	if (e.authoring.mode !== `structural` && (n === void 0 || e.authoring.slots?.[n]?.composable !== !0)) throw new StudioCommandError(`mode-forbidden`, `Hybrid composition is bounded to structural slots; node ${e.id} declares neither structural authoring nor a composable marker for the affected slot.`);
 }
@@ -10028,11 +10028,7 @@ function n$14(e, n, o) {
 		if ((c.minContains !== void 0 || c.maxContains !== void 0) && c.contains === void 0) throw TypeError(`${p} declares contains bounds without contains.`);
 		if (typeof c.minContains == `number` && typeof c.maxContains == `number` && c.minContains > c.maxContains) throw TypeError(`${p} declares minContains greater than maxContains.`);
 	}, l = (t, n) => {
-		if (typeof t == `boolean`) {
-			e.schemaPointers.add(n);
-			return;
-		}
-		c(t, n);
+		typeof t == `boolean` ? e.schemaPointers.add(n) : c(t, n);
 	}, u = (t, n) => {
 		if (!T$9(t)) throw TypeError(`${N$5(e, n)} must be an object of schemas.`);
 		for (let [e, r] of D$7(t)) l(r, A$6(n, e));
@@ -10112,7 +10108,7 @@ function c$10(e, t, n, r, i, a, o) {
 	a.add(e);
 	let c = r.length, u;
 	try {
-		u = l$11(e, t, n, r, i, a, o);
+		u = l$10(e, t, n, r, i, a, o);
 	} finally {
 		a.delete(e);
 	}
@@ -10123,7 +10119,7 @@ function c$10(e, t, n, r, i, a, o) {
 		valid: u
 	}), u;
 }
-function l$11(e, t, n, r, i, a, o) {
+function l$10(e, t, n, r, i, a, o) {
 	let s = !0, l = (e, t, i = n) => {
 		s = !1, r.push({
 			instancePath: i,
@@ -10407,38 +10403,30 @@ function a$10(n, r, i) {
 	if (r.type === `studio.command/batch`) {
 		let a = cloneContractValue(n);
 		for (let e of r.payload.operations) o$13(a, e, i), applyOperation(a, e);
-		return;
-	}
-	if (r.type === `studio.command/apply-pattern`) {
+	} else if (r.type === `studio.command/apply-pattern`) {
 		s$11(n, r.payload.destination.parentNodeId, i);
-		for (let e of r.payload.nodes) l$10(e, i);
-		return;
-	}
-	if (r.type === `studio.command/reset-inherited-property`) {
-		c$9(n, r.payload.nodeId, i);
-		return;
-	}
-	o$13(n, r, i);
+		for (let e of r.payload.nodes) l$9(e, i);
+	} else r.type === `studio.command/reset-inherited-property` ? c$9(n, r.payload.nodeId, i) : o$13(n, r, i);
 }
 function o$13(e, t, n) {
 	switch (t.type) {
 		case `studio.command/insert-node`:
 		case `studio.command/restore-node`:
-			s$11(e, t.payload.destination.parentNodeId, n), l$10(t.payload.node, n);
+			s$11(e, t.payload.destination.parentNodeId, n), l$9(t.payload.node, n);
 			return;
 		case `studio.command/remove-node`: {
 			let r = d$8(e, t.payload.nodeId);
-			u$10(r.parent, n), l$10(r.node, n);
+			u$10(r.parent, n), l$9(r.node, n);
 			return;
 		}
 		case `studio.command/move-node`: {
 			let r = d$8(e, t.payload.nodeId);
-			u$10(r.parent, n), l$10(r.node, n), s$11(e, t.payload.destination.parentNodeId, n);
+			u$10(r.parent, n), l$9(r.node, n), s$11(e, t.payload.destination.parentNodeId, n);
 			return;
 		}
 		case `studio.command/duplicate-node`: {
 			let r = d$8(e, t.payload.nodeId);
-			u$10(r.parent, n), l$10(r.node, n), s$11(e, t.payload.destination?.parentNodeId, n);
+			u$10(r.parent, n), l$9(r.node, n), s$11(e, t.payload.destination?.parentNodeId, n);
 			return;
 		}
 		case `studio.command/reorder-children`:
@@ -10461,7 +10449,7 @@ function s$11(e, t, n) {
 function c$9(e, t, n) {
 	u$10(d$8(e, t).node, n);
 }
-function l$10(e, t) {
+function l$9(e, t) {
 	let n = [e];
 	for (; n.length > 0;) {
 		let e = n.pop();
@@ -10496,18 +10484,13 @@ function p$9(e, t) {
 	for (; n.length > 0;) {
 		let e = n.pop();
 		if (typeof e == `object` && e) {
-			if (Array.isArray(e)) {
-				n.push(...e);
-				continue;
-			}
-			if (e.type === `doc` && Array.isArray(e.content)) {
+			if (Array.isArray(e)) n.push(...e);
+			else if (e.type === `doc` && Array.isArray(e.content)) {
 				let n = _$10(e);
 				if (n > t.maxRichTextBytes) throw b$10(`maxRichTextBytes`, n, t.maxRichTextBytes);
 				let r = m$9(e);
 				if (r > t.maxRichTextDepth) throw b$10(`maxRichTextDepth`, r, t.maxRichTextDepth);
-				continue;
-			}
-			for (let t of Object.values(e)) n.push(t);
+			} else for (let t of Object.values(e)) n.push(t);
 		}
 	}
 }
@@ -10602,11 +10585,11 @@ var StudioHistory = class {
 	}
 	redo() {
 		let e = this.#r.pop();
-		return e === void 0 ? this.current : (this.#i.push(this.#n), this.#n = e, this.#a += 1, this.current);
+		return e === void 0 || (this.#i.push(this.#n), this.#n = e, this.#a += 1), this.current;
 	}
 	undo() {
 		let e = this.#i.pop();
-		return e === void 0 ? this.current : (this.#r.push(this.#n), this.#n = e, this.#a += 1, this.current);
+		return e === void 0 || (this.#r.push(this.#n), this.#n = e, this.#a += 1), this.current;
 	}
 };
 // node_modules/@kumwe/studio-core/dist/model-commands.js
@@ -10632,7 +10615,7 @@ var StudioSession = class {
 		this.#n = resolveStudioSessionPolicy({
 			...e.limits === void 0 ? {} : { limits: e.limits },
 			...e.permissions === void 0 ? {} : { permissions: e.permissions }
-		}), this.#e = new StudioHistory(e.document, e.maximumHistoryEntries ?? 100, this.#n), this.#t = l$9(e), this.#r = e.sessionGeneration, this.#i = e.document.revision;
+		}), this.#e = new StudioHistory(e.document, e.maximumHistoryEntries ?? 100, this.#n), this.#t = l$8(e), this.#r = e.sessionGeneration, this.#i = e.document.revision;
 	}
 	get canRedo() {
 		return this.#e.canRedo;
@@ -10709,7 +10692,7 @@ var StudioSession = class {
 		this.#o.length > 0 && (this.#o = this.#o.filter((t) => u$9(e.roots, t)));
 	}
 };
-function l$9(e) {
+function l$8(e) {
 	let { mode: t, sessionState: n } = e;
 	if (t === void 0) {
 		if (n === void 0) throw RangeError(`A session requires an explicit mode or session state.`);
@@ -11230,7 +11213,7 @@ var StudioSchemaProfileError = class extends TypeError {
 		super(n, r), this.name = `StudioSchemaProfileError`, this.code = e, this.schemaPath = t;
 	}
 };
-var l$8 = new Set(`$defs.$ref.$schema.additionalProperties.allOf.anyOf.const.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxLength.maxProperties.maximum.minItems.minLength.minProperties.minimum.multipleOf.not.oneOf.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
+var l$7 = new Set(`$defs.$ref.$schema.additionalProperties.allOf.anyOf.const.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxLength.maxProperties.maximum.minItems.minLength.minProperties.minimum.multipleOf.not.oneOf.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
 var u$8 = /* @__PURE__ */ new Set([
 	`array`,
 	`boolean`,
@@ -11270,7 +11253,7 @@ function p$7(e, t, r, i) {
 	Y$2(e) || L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a JSON Schema object.`), J$2(e, t, i), _$8(t, r, i);
 	for (let [a, o] of G$2(e)) {
 		let e = R$3(t, a);
-		switch (N$3(a, t), l$8.has(a) || L$2(`unsupported-keyword`, e, `${z$2(e)} uses keyword ${JSON.stringify(a)}, which is not allowed by the Studio Schema Profile.`), a) {
+		switch (N$3(a, t), l$7.has(a) || L$2(`unsupported-keyword`, e, `${z$2(e)} uses keyword ${JSON.stringify(a)}, which is not allowed by the Studio Schema Profile.`), a) {
 			case `$defs`:
 			case `properties`:
 				m$7(o, e, r + 1, i);
@@ -11351,15 +11334,11 @@ function m$7(e, t, n, r) {
 	for (let a of i.sort(q$2)) N$3(a, t), p$7(e[a], R$3(t, a), n, r);
 }
 function h$7(e, t, n, r) {
-	(!Array.isArray(e) || !K$2(e)) && L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense JSON array of schemas.`), e.length === 0 && L$2(`invalid-keyword-value`, t, `${z$2(t)} must contain at least one schema.`), e.length > 64 && L$2(`limit-exceeded`, t, `${z$2(t)} must contain at most 64 schemas.`), J$2(e, t, r);
+	Array.isArray(e) && K$2(e) || L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense JSON array of schemas.`), e.length === 0 && L$2(`invalid-keyword-value`, t, `${z$2(t)} must contain at least one schema.`), e.length > 64 && L$2(`limit-exceeded`, t, `${z$2(t)} must contain at most 64 schemas.`), J$2(e, t, r);
 	for (let [i, a] of e.entries()) g$7(a, R$3(t, String(i)), n, r);
 }
 function g$7(e, t, n, r) {
-	if (typeof e == `boolean`) {
-		_$8(t, n, r);
-		return;
-	}
-	p$7(e, t, n, r);
+	typeof e == `boolean` ? _$8(t, n, r) : p$7(e, t, n, r);
 }
 function _$8(e, t, n) {
 	t > 32 && L$2(`limit-exceeded`, e, `${z$2(e)} exceeds the Studio Schema Profile depth limit.`), n.schemaNodes += 1, n.schemaNodes > s$10 && L$2(`limit-exceeded`, e, `Studio property schema exceeds ${s$10} schema nodes.`);
@@ -11368,7 +11347,7 @@ function v$8(e, t, n) {
 	V$3(e) || L$2(`invalid-reference`, t, `${z$2(t)} must be a bounded local JSON Pointer reference.`), n.references += 1, n.references > 128 && L$2(`limit-exceeded`, t, `Studio property schema exceeds 128 references.`);
 }
 function y$8(t, n, i, a) {
-	(!Array.isArray(t) || !K$2(t)) && L$2(`invalid-keyword-value`, n, `${z$2(n)} must be a dense JSON array.`), t.length === 0 && L$2(`invalid-keyword-value`, n, `${z$2(n)} must contain at least one value.`), t.length > r$12 && L$2(`limit-exceeded`, n, `${z$2(n)} exceeds ${r$12} members.`), J$2(t, n, a);
+	Array.isArray(t) && K$2(t) || L$2(`invalid-keyword-value`, n, `${z$2(n)} must be a dense JSON array.`), t.length === 0 && L$2(`invalid-keyword-value`, n, `${z$2(n)} must contain at least one value.`), t.length > r$12 && L$2(`limit-exceeded`, n, `${z$2(n)} exceeds ${r$12} members.`), J$2(t, n, a);
 	let o = /* @__PURE__ */ new Set();
 	for (let [r, s] of t.entries()) {
 		D$5(s, R$3(n, String(r)), i, a);
@@ -11377,7 +11356,7 @@ function y$8(t, n, i, a) {
 	}
 }
 function b$8(e, t, n, r) {
-	(!Array.isArray(e) || !K$2(e)) && L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense JSON array.`), e.length > 100 && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds 100 examples.`), J$2(e, t, r);
+	Array.isArray(e) && K$2(e) || L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense JSON array.`), e.length > 100 && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds 100 examples.`), J$2(e, t, r);
 	for (let [i, a] of e.entries()) D$5(a, R$3(t, String(i)), n, r);
 }
 function x$8(e, t, n) {
@@ -11387,7 +11366,7 @@ function x$8(e, t, n) {
 	for (let i of r.sort(q$2)) N$3(i, t), S$8(e[i], R$3(t, i), 512, n);
 }
 function S$8(e, t, n, r) {
-	(!Array.isArray(e) || !K$2(e)) && L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense array of property names.`), e.length > n && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds ${n} property names.`), J$2(e, t, r);
+	Array.isArray(e) && K$2(e) || L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense array of property names.`), e.length > n && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds ${n} property names.`), J$2(e, t, r);
 	let i = /* @__PURE__ */ new Set();
 	for (let [n, r] of e.entries()) typeof r != `string` && L$2(`invalid-keyword-value`, R$3(t, String(n)), `${z$2(t)} must contain only property-name strings.`), N$3(r, t, R$3(t, String(n))), i.has(r) && L$2(`invalid-keyword-value`, R$3(t, String(n)), `${z$2(t)} must list unique property names.`), i.add(r);
 }
@@ -11407,23 +11386,19 @@ function T$7(e, t) {
 	(typeof e != `number` || !Number.isInteger(e) || e < 0) && L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a non-negative integer.`);
 }
 function E$6(e, t) {
-	(typeof e != `number` || !Number.isFinite(e)) && L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a finite number.`);
+	typeof e == `number` && Number.isFinite(e) || L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a finite number.`);
 }
 function D$5(e, t, n, r) {
 	if (!(e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) {
 		if (n > 64 && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds the Studio Schema Profile JSON depth limit.`), Array.isArray(e)) {
 			K$2(e) || L$2(`invalid-keyword-value`, t, `${z$2(t)} must be a dense JSON array.`), J$2(e, t, r), e.length > i$12 && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds ${i$12} JSON items.`);
 			for (let [i, a] of e.entries()) D$5(a, R$3(t, String(i)), n + 1, r);
-			return;
-		}
-		if (Y$2(e)) {
+		} else if (Y$2(e)) {
 			J$2(e, t, r);
 			let i = Object.keys(e);
 			i.length > a$9 && L$2(`limit-exceeded`, t, `${z$2(t)} exceeds ${a$9} JSON properties.`);
 			for (let a of i.sort(q$2)) N$3(a, t), D$5(e[a], R$3(t, a), n + 1, r);
-			return;
-		}
-		L$2(`invalid-keyword-value`, t, `${z$2(t)} is not JSON-compatible.`);
+		} else L$2(`invalid-keyword-value`, t, `${z$2(t)} is not JSON-compatible.`);
 	}
 }
 function O$4(e) {
@@ -11731,9 +11706,9 @@ function W$2(e, t) {
 }
 function G$2(e) {
 	let t = Object.keys(e);
-	if (t.length <= l$8.size) return t.sort(q$2).map((t) => [t, e[t]]);
+	if (t.length <= l$7.size) return t.sort(q$2).map((t) => [t, e[t]]);
 	let n = [], r;
-	for (let e of t) l$8.has(e) ? n.push(e) : (r === void 0 || q$2(e, r) < 0) && (r = e);
+	for (let e of t) l$7.has(e) ? n.push(e) : (r === void 0 || q$2(e, r) < 0) && (r = e);
 	return r !== void 0 && n.push(r), n.sort(q$2).map((t) => [t, e[t]]);
 }
 function K$2(e) {
@@ -11906,9 +11881,7 @@ var RegistryGeneration = class {
 			let t = this.#i(e);
 			if (t === void 0) {
 				if (e.required) return;
-				continue;
-			}
-			r.push(t);
+			} else r.push(t);
 		}
 		return {
 			contributions: cloneContractValue(r),
@@ -12266,7 +12239,7 @@ var c$7 = Object.freeze({
 	id: `studio.core/blocks`,
 	version: s$9
 });
-var l$7 = Object.freeze([{
+var l$6 = Object.freeze([{
 	capability: `studio.renderer/semantic-web`,
 	surface: `preview`,
 	versions: `^1.0.0`
@@ -12886,7 +12859,7 @@ var C$6 = Object.freeze({
 	}
 });
 function createCoreProductionBlockDefinitions() {
-	let e = buildCoreLayoutFamily(d$6, l$7, (e) => `layout-${e}-r1`).map(T$5), t = Object.keys(C$6).map((e) => w$6(e, C$6[e]));
+	let e = buildCoreLayoutFamily(d$6, l$6, (e) => `layout-${e}-r1`).map(T$5), t = Object.keys(C$6).map((e) => w$6(e, C$6[e]));
 	return [...e, ...t];
 }
 function coreProductionInitialProperties(e) {
@@ -12967,7 +12940,7 @@ function w$6(t, r) {
 			...r.required === void 0 ? {} : { required: [...r.required] },
 			type: `object`
 		},
-		rendererRequirements: cloneContractValue([...l$7]),
+		rendererRequirements: cloneContractValue([...l$6]),
 		revision: `production-${L$1(t)}-r1`,
 		slots: (r.slots ?? []).map((e) => ({
 			accepts: { types: cloneContractValue([...e.accepts]) },
@@ -13378,7 +13351,7 @@ function validateBlueprint(e, t, n = {}) {
 		diagnostics: s,
 		valid: !1
 	};
-	let u = l$6(e);
+	let u = l$5(e);
 	if (u !== void 0) return {
 		diagnostics: [u],
 		valid: !1
@@ -13446,7 +13419,7 @@ function c$5(e, t, n) {
 	}
 	return [];
 }
-function l$6(e) {
+function l$5(e) {
 	let t = /* @__PURE__ */ new WeakSet(), n = [{
 		depth: 0,
 		value: e
@@ -13591,11 +13564,7 @@ function x$5(e, t) {
 	return n;
 }
 function S$5(e, t, n, r, i) {
-	if (r === void 0) {
-		i.push(E$3(`block-lock-missing`, `Block ${e.type}@${e.version} is absent from the Blueprint dependency lock.`, e.id));
-		return;
-	}
-	r.revision !== t.revision && i.push(E$3(`block-lock-revision-mismatch`, `Block ${e.type}@${e.version} resolves to revision ${t.revision}, not locked revision ${r.revision}.`, e.id)), r.integrity !== void 0 && n === void 0 ? i.push(E$3(`block-lock-integrity-unverified`, `Block ${e.type}@${e.version} has a locked integrity value that the registry cannot verify.`, e.id)) : r.integrity !== void 0 && r.integrity !== n && i.push(E$3(`block-lock-integrity-mismatch`, `Block ${e.type}@${e.version} does not match its locked integrity value.`, e.id));
+	r === void 0 ? i.push(E$3(`block-lock-missing`, `Block ${e.type}@${e.version} is absent from the Blueprint dependency lock.`, e.id)) : (r.revision !== t.revision && i.push(E$3(`block-lock-revision-mismatch`, `Block ${e.type}@${e.version} resolves to revision ${t.revision}, not locked revision ${r.revision}.`, e.id)), r.integrity !== void 0 && n === void 0 ? i.push(E$3(`block-lock-integrity-unverified`, `Block ${e.type}@${e.version} has a locked integrity value that the registry cannot verify.`, e.id)) : r.integrity !== void 0 && r.integrity !== n && i.push(E$3(`block-lock-integrity-mismatch`, `Block ${e.type}@${e.version} does not match its locked integrity value.`, e.id)));
 }
 function C$5(e, t) {
 	return `${e}@${t}`;
@@ -13604,12 +13573,11 @@ function w$5(e, t, n) {
 	let r = new Map(t.slots.map((e) => [e.id, e]));
 	for (let [t, i] of Object.entries(e.slots)) {
 		let a = r.get(t);
-		if (a === void 0) {
-			n.push(E$3(`slot-unknown`, `Slot ${t} is not declared by ${e.type}.`, e.id));
-			continue;
+		if (a === void 0) n.push(E$3(`slot-unknown`, `Slot ${t} is not declared by ${e.type}.`, e.id));
+		else {
+			i.length > a.maximum && n.push(E$3(`slot-maximum`, `Slot ${t} accepts at most ${a.maximum} children.`, e.id));
+			for (let e of i) a.accepts.types !== void 0 && !a.accepts.types.includes(e.type) && n.push(E$3(`slot-rejects-type`, `Slot ${t} does not accept ${e.type}.`, e.id));
 		}
-		i.length > a.maximum && n.push(E$3(`slot-maximum`, `Slot ${t} accepts at most ${a.maximum} children.`, e.id));
-		for (let e of i) a.accepts.types !== void 0 && !a.accepts.types.includes(e.type) && n.push(E$3(`slot-rejects-type`, `Slot ${t} does not accept ${e.type}.`, e.id));
 	}
 	for (let t of r.values()) (Object.hasOwn(e.slots, t.id) ? e.slots[t.id]?.length ?? 0 : 0) < t.minimum && n.push(E$3(`slot-minimum`, `Slot ${t.id} requires at least ${t.minimum} children.`, e.id));
 }
@@ -14287,11 +14255,7 @@ var PreviewHost = class {
 			sessionGeneration: this.#l,
 			type: `studio.preview/measurements`
 		};
-		if (!isPreviewMessage(c)) {
-			this.#O(e, o$8());
-			return;
-		}
-		this.#h = void 0, this.#E(c);
+		isPreviewMessage(c) ? (this.#h = void 0, this.#E(c)) : this.#O(e, o$8());
 	}
 	#j(e) {
 		this.#I(e) && (this.#g = void 0, this.#k(e.requestId, {
@@ -14302,27 +14266,26 @@ var PreviewHost = class {
 	}
 	#M(e, t) {
 		if (this.#I(e)) {
-			if (!isPreviewRenderedPayload(t) || t.draftDigest !== e.draftDigest || t.requestId !== e.requestId) {
-				this.#j(e);
-				return;
+			if (!isPreviewRenderedPayload(t) || t.draftDigest !== e.draftDigest || t.requestId !== e.requestId) this.#j(e);
+			else {
+				this.#g = void 0, this.#b = e.draftDigest, this.#c.clear();
+				for (let e of t.markers) this.#c.add(e);
+				this.#E({
+					channelId: this.#e,
+					contractVersion: STUDIO_CONTRACT_VERSION,
+					kind: `preview-message`,
+					payload: {
+						diagnostics: t.diagnostics,
+						draftDigest: e.draftDigest,
+						markers: t.markers,
+						markerMap: t.markerMap,
+						requestId: e.requestId
+					},
+					sequence: this.#S,
+					sessionGeneration: this.#l,
+					type: `studio.preview/rendered`
+				});
 			}
-			this.#g = void 0, this.#b = e.draftDigest, this.#c.clear();
-			for (let e of t.markers) this.#c.add(e);
-			this.#E({
-				channelId: this.#e,
-				contractVersion: STUDIO_CONTRACT_VERSION,
-				kind: `preview-message`,
-				payload: {
-					diagnostics: t.diagnostics,
-					draftDigest: e.draftDigest,
-					markers: t.markers,
-					markerMap: t.markerMap,
-					requestId: e.requestId
-				},
-				sequence: this.#S,
-				sessionGeneration: this.#l,
-				type: `studio.preview/rendered`
-			});
 		}
 	}
 	#N(e) {
@@ -14486,7 +14449,7 @@ function enhancePopover(e, t) {
 			r.open = !0;
 		}, t = (e) => {
 			let t = e instanceof FocusEvent || e instanceof MouseEvent ? e.relatedTarget : null;
-			(!(t instanceof Node) || !r.contains(t)) && (r.open = !1);
+			t instanceof Node && r.contains(t) || (r.open = !1);
 		};
 		n$10(a, i, `mouseenter`, e), n$10(a, i, `focus`, e), n$10(a, r, `mouseleave`, t), n$10(a, r, `focusout`, t);
 	}
@@ -14520,7 +14483,7 @@ function enhanceCountdown(e, t) {
 	if (n == null || r == null) return () => void 0;
 	let a = Date.parse(t.target), o = () => {
 		let n = Math.max(0, a - Date.now()), o = Math.floor(n / 1e3), s = Math.floor(o / 86400), c = Math.floor(o % 86400 / 3600), l = Math.floor(o % 3600 / 60), u = o % 60;
-		r.textContent = t.display === `compact` ? `${String(s)}:${String(c).padStart(2, `0`)}:${String(l).padStart(2, `0`)}:${String(u).padStart(2, `0`)}` : `${String(s)} days ${String(c)} hours ${String(l)} minutes ${String(u)} seconds`, !(n > 0) && (t.expiredBehavior === `hide` && (e.hidden = !0), t.expiredBehavior === `message` && (r.hidden = !0, i != null && (i.textContent = t.completionMessage || `Complete`, i.hidden = !1)));
+		r.textContent = t.display === `compact` ? `${String(s)}:${String(c).padStart(2, `0`)}:${String(l).padStart(2, `0`)}:${String(u).padStart(2, `0`)}` : `${String(s)} days ${String(c)} hours ${String(l)} minutes ${String(u)} seconds`, n > 0 || (t.expiredBehavior === `hide` && (e.hidden = !0), t.expiredBehavior === `message` && (r.hidden = !0, i != null && (i.textContent = t.completionMessage || `Complete`, i.hidden = !1)));
 	};
 	o();
 	let s = window.setInterval(o, 1e3);
@@ -14938,7 +14901,7 @@ var StudioListTool = class {
 			}],
 			type: `bulletList`
 		});
-		this.#t = t, this.#e = e.readOnly === !0, this.#n = l$5(t);
+		this.#t = t, this.#e = e.readOnly === !0, this.#n = l$4(t);
 	}
 	render() {
 		return this.#r = y$4(`List`), this.#i(), this.#r;
@@ -14962,7 +14925,7 @@ var StudioListTool = class {
 				e !== u$5(this.#t) && (e === 1 ? delete this.#t.attrs : this.#t.attrs = { start: e });
 			}), e.append(t);
 		}
-		this.#n = l$5(this.#t);
+		this.#n = l$4(this.#t);
 		let n = document.createElement(`ol`);
 		n.setAttribute(`aria-label`, `List items`);
 		for (let [e, t] of this.#n.entries()) {
@@ -15347,7 +15310,7 @@ function c$4(e) {
 	let r = n.getRangeAt(0);
 	r.deleteContents(), r.insertNode(document.createTextNode(t.slice(0, 25e4))), r.collapse(!1);
 }
-function l$5(e, t = 0, n, r) {
+function l$4(e, t = 0, n, r) {
 	let i = [];
 	for (let a of e.content ?? []) {
 		let o = (a.content ?? []).find((e) => e.type === `paragraph` || e.type === `heading`), s = o ?? { type: `paragraph` };
@@ -15360,7 +15323,7 @@ function l$5(e, t = 0, n, r) {
 			...r === void 0 ? {} : { parentListParent: r },
 			syntheticEditable: o === void 0
 		});
-		for (let n of a.content ?? []) (n.type === `bulletList` || n.type === `orderedList`) && i.push(...l$5(n, t + 1, a, e));
+		for (let n of a.content ?? []) (n.type === `bulletList` || n.type === `orderedList`) && i.push(...l$4(n, t + 1, a, e));
 	}
 	return i;
 }
@@ -15505,11 +15468,11 @@ function s$5() {
 }
 var c$3 = class {
 	async mount(e) {
-		let t = (await __vitePreload(async () => {
+		let t = new (await (__vitePreload(async () => {
 			const { default: __vite_default__ } = await import("./editorjs-eyam8ohn.js");
 			return { default: __vite_default__ };
-		}, [])).default, n = new t({
-			data: l$4(e.initialValue),
+		}, []))).default({
+			data: l$3(e.initialValue),
 			holder: e.holder,
 			inlineToolbar: [
 				`bold`,
@@ -15525,17 +15488,17 @@ var c$3 = class {
 				marker: StudioMarkerTool
 			}
 		});
-		return await n.isReady, {
-			destroy: () => n.destroy(),
+		return await t.isReady, {
+			destroy: () => t.destroy(),
 			focus: () => {
-				n.caret?.focus(!0);
+				t.caret?.focus(!0);
 			},
-			read: async () => u$4(await n.save()),
-			replace: async (e) => n.render(l$4(e))
+			read: async () => u$4(await t.save()),
+			replace: async (e) => t.render(l$3(e))
 		};
 	}
 };
-function l$4(e) {
+function l$3(e) {
 	return {
 		blocks: toStudioEditorJsBlocks(e),
 		version: `2.31.6`
@@ -15563,11 +15526,7 @@ var r$5 = class {
 	}
 	focus() {
 		let e = this.#n.querySelector(`[contenteditable="true"], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), button:not(:disabled)`);
-		if (e !== null) {
-			e.focus();
-			return;
-		}
-		this.#n.tabIndex = -1, this.#n.focus();
+		e === null ? (this.#n.tabIndex = -1, this.#n.focus()) : e.focus();
 	}
 	read() {
 		return Promise.resolve(structuredClone(this.#p()));
@@ -15597,16 +15556,13 @@ var r$5 = class {
 	}
 	#l(e) {
 		let r = studioEditorJsTools(), i = toStudioEditorJsBlocks(e);
-		this.#r = i.map((e) => {
-			let t = r[e.type];
-			return {
-				tool: new t({
-					data: e.data,
-					readOnly: this.#t.readOnly
-				}),
-				type: e.type
-			};
-		}), this.#n.replaceChildren(), this.#t.readOnly || this.#n.append(this.#d()), this.#e.replaceChildren(...this.#r.map((e, t) => this.#u(e, t))), this.#n.append(this.#e);
+		this.#r = i.map((e) => ({
+			tool: new r[e.type]({
+				data: e.data,
+				readOnly: this.#t.readOnly
+			}),
+			type: e.type
+		})), this.#n.replaceChildren(), this.#t.readOnly || this.#n.append(this.#d()), this.#e.replaceChildren(...this.#r.map((e, t) => this.#u(e, t))), this.#n.append(this.#e);
 	}
 	#u(e, n) {
 		let r = document.createElement(`section`), a = studioEditorJsTools()[e.type].toolbox.title;
@@ -15641,7 +15597,7 @@ var r$5 = class {
 			return;
 		}
 		if (r.collapsed) return;
-		let o = l$3(e), u = c$2(r.commonAncestorContainer, i, o);
+		let o = l$2(e), u = c$2(r.commonAncestorContainer, i, o);
 		if (u !== void 0) {
 			let e = u.parentNode;
 			for (; u.firstChild !== null;) e?.insertBefore(u.firstChild, u);
@@ -15696,7 +15652,7 @@ function c$2(e, t, n) {
 		r = r.parentElement;
 	}
 }
-function l$3(e) {
+function l$2(e) {
 	return e === `bold` ? `strong` : e === `italic` ? `em` : e === `strike` ? `s` : e === `code` ? `code` : `mark`;
 }
 function u$3(t) {
@@ -16281,9 +16237,9 @@ async function renderStudioWeb(e, t = {}) {
 	};
 }
 async function f$3(t, n) {
-	let r = Ne(t.id), i = n.context.scopedStyles, a = i !== void 0 && Object.hasOwn(i, t.id) ? i[t.id] : void 0;
+	let r = Le(t.id), i = n.context.scopedStyles, a = i !== void 0 && Object.hasOwn(i, t.id) ? i[t.id] : void 0;
 	a !== void 0 && n.css.push(compileStudioScopedStyleSheet(r, a));
-	let o = Pe(t, r, n), s = await ee(t, r, n), u = `data-studio-block="${escapeAttribute(Me(t.type))}" data-studio-node="${escapeAttribute(t.id)}" data-studio-scope="${r}"${o}`;
+	let o = Re(t, r, n), s = await ee(t, r, n), u = `data-studio-block="${escapeAttribute(Ie(t.type))}" data-studio-node="${escapeAttribute(t.id)}" data-studio-scope="${r}"${o}`;
 	return t.type === CORE_PRODUCTION_BLOCK_TYPES.descriptionItem ? `<div data-studio-description-item ${u}>${s}</div>` : t.type === CORE_PRODUCTION_BLOCK_TYPES.navigationItem ? `<li data-studio-navigation-item ${u}>${s}</li>` : `<div ${u}>${s}</div>`;
 }
 async function p$2(e, t) {
@@ -16304,82 +16260,150 @@ async function p$2(e, t) {
 }
 async function ee(t, n, r) {
 	switch (t.type) {
-		case CORE_PRODUCTION_BLOCK_TYPES.section: return m$2(t, `section`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.stack: return m$2(t, `stack`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.grid: return h$2(t, `grid`, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.columns: return h$2(t, `columns`, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.heading: return te(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.richText: return ne(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.image: return re(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.gallery: return ie(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.video: return ae(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.audio: return oe(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.attachment: return se(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.code: return ce(t, `code`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.math: return le(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.diagram: return ue$1(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.dialog: return de$1(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.chart: return fe$1(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.drawing: return pe$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.embed: return me$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.callToAction: return he$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.card: return ge$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.accordion: return P(t, `items`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.accordionItem: return _e(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.tabs: return ve(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.tab: return ye(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.callout: return be(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.contentReference: return xe(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.contentCollection: return g$2(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.money: return _$2(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.notice: return v$2(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.popover: return y$2(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.article: return b$2(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.badge: return x$2(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.countdown: return S$2(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.cover: return C$2(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.descriptionItem: return w$2(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.descriptionList: return T$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.divider: return E$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.icon: return D$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.label: return O$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.navigation: return k$1(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.navigationItem: return A$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.progress: return j$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.search: return M(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.spinner: return N(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.table: return Se(t, r);
-		default: return `<p role="status">Unsupported Studio block ${escapeHtml(t.type)}</p>`;
+		case CORE_PRODUCTION_BLOCK_TYPES.section: return g$2(t, `section`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.stack: return g$2(t, `stack`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.grid: return _$2(t, `grid`, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.columns: return _$2(t, `columns`, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.heading: return re(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.richText: return ie(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.image: return ae(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.gallery: return oe(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.video: return se(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.audio: return ce(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.attachment: return le(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.code: return ue$1(t, `code`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.math: return de$1(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.diagram: return fe$1(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.dialog: return pe$1(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.chart: return me$1(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.drawing: return he$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.embed: return ge$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.callToAction: return _e(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.card: return ve(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.accordion: return N(t, `items`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.accordionItem: return ye(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.tabs: return be(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.tab: return xe(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.callout: return v$2(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.contentReference: return y$2(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.contentCollection: return b$2(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.money: return x$2(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.notice: return S$2(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.popover: return C$2(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.article: return w$2(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.badge: return T$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.countdown: return E$1(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.cover: return D$1(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.descriptionItem: return O$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.descriptionList: return k$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.divider: return A$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.icon: return j$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.label: return M(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.navigation: return Se(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.navigationItem: return Ce(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.progress: return we(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.search: return Te(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.spinner: return Ee(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.table: return De(t, r);
+		default: return te(t, r) ?? `<p role="status">Unsupported Studio block ${escapeHtml(t.type)}</p>`;
 	}
 }
-async function m$2(e, t, n) {
-	return `<div data-studio-layout="${t}" data-studio-part="content">${await P(e, t === `section` ? `content` : `items`, n)}</div>`;
+var m$2 = 1e5;
+var h$2 = m$2 * 2;
+function te(e, t) {
+	let n = t.context.localFields?.find(({ type: t, version: n }) => t === e.type && n === e.version);
+	if (n === void 0) return;
+	let r = () => P(e, `value`, t), i = ``;
+	switch (n.valueType) {
+		case `text`:
+		case `date`:
+		case `date-time`:
+			i = Z$1(r());
+			break;
+		case `boolean`: {
+			let e = r();
+			typeof e == `boolean` && (i = String(e));
+			break;
+		}
+		case `integer`: {
+			let e = r();
+			Number.isSafeInteger(e) && (i = String(e));
+			break;
+		}
+		case `decimal`: {
+			let e = r();
+			i = Number.isFinite(e) ? String(e) : Z$1(e);
+			break;
+		}
+		case `media`:
+		case `resource`: {
+			let e = r();
+			if (i = Z$1(e), $$1(e)) {
+				for (let t of [
+					`label`,
+					`alt`,
+					`title`,
+					`id`
+				]) if (Object.hasOwn(e, t) && typeof e[t] == `string`) {
+					i = e[t];
+					break;
+				}
+			}
+			break;
+		}
+		case `rich-text`:
+			i = ne(r());
+			break;
+		default: return;
+	}
+	let a = n.valueType === `rich-text` ? `article` : `p`;
+	return `<${a} data-studio-part="value">${escapeHtml(i.length > m$2 ? Array.from(i.slice(0, h$2)).slice(0, m$2).join(``) : i)}</${a}>`;
 }
-async function h$2(e, t, n, r) {
+function ne(e) {
+	let t = ``, n = 1e5;
+	function r(e, i) {
+		if (--n, typeof e == `string`) t += e.slice(0, h$2 - t.length);
+		else {
+			if ($$1(e)) {
+				if (Object.hasOwn(e, `text`) && (t += Z$1(e.text).slice(0, h$2 - t.length)), !Object.hasOwn(e, `content`)) return;
+				e = e.content;
+			}
+			if (i !== 128 && Array.isArray(e)) for (let a of e) {
+				if (n === 0 || t.length >= h$2) break;
+				r(a, i + 1);
+			}
+		}
+	}
+	return r(e, 0), t;
+}
+async function g$2(e, t, n) {
+	return `<div data-studio-layout="${t}" data-studio-part="content">${await N(e, t === `section` ? `content` : `items`, n)}</div>`;
+}
+async function _$2(e, t, n, r) {
 	let i = J$1(e.properties.columns, 1, 12, 1), a = J$1(e.responsive?.columns?.medium, 1, 12, i), o = J$1(e.responsive?.columns?.expanded, 1, 12, a);
-	return r.css.push(`[data-studio-scope=${n}]{--studio-columns-compact:${i};--studio-columns-medium:${a};--studio-columns-expanded:${o}}`), `<div data-studio-layout="${t}" data-studio-part="content">${await P(e, `items`, r)}</div>`;
+	return r.css.push(`[data-studio-scope=${n}]{--studio-columns-compact:${i};--studio-columns-medium:${a};--studio-columns-expanded:${o}}`), `<div data-studio-layout="${t}" data-studio-part="content">${await N(e, `items`, r)}</div>`;
 }
-async function te(e, t) {
+async function re(e, t) {
 	let n = J$1(e.properties.level, 1, 6, 2);
-	return `<h${n} data-studio-part="heading">${escapeHtml(Z$1(await F(e, `text`, t)))}</h${n}>`;
+	return `<h${n} data-studio-part="heading">${escapeHtml(Z$1(await P(e, `text`, t)))}</h${n}>`;
 }
-async function ne(e, t) {
-	let n = await F(e, `content`, t);
-	if (je(n)) return `<div data-studio-part="content">${renderSafeMarkupFragment(n)}</div>`;
+async function ie(e, t) {
+	let n = await P(e, `content`, t);
+	if (G$1(n)) return `<div data-studio-part="content">${renderSafeMarkupFragment(n)}</div>`;
 	try {
-		return `<div data-studio-part="content">${z(parseRichTextDocument(n))}</div>`;
+		return `<div data-studio-part="content">${R(parseRichTextDocument(n))}</div>`;
 	} catch {
 		return `<div data-studio-part="content"></div>`;
 	}
 }
-async function re(e, t) {
-	let n = await I(await F(e, `asset`, t), t);
+async function ae(e, t) {
+	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Image unavailable</p>`;
 	let r = K$1(n), i = n.caption === void 0 ? `` : `<figcaption>${escapeHtml(n.caption)}</figcaption>`;
 	return `<figure><img data-studio-part="media" src="${escapeAttribute(n.src)}" alt="${escapeAttribute(n.altText)}" loading="${e.properties.loading === `eager` ? `eager` : `lazy`}"${r}>${i}</figure>`;
 }
-async function ie(e, t, n) {
-	let r = await F(e, `items`, n), i = Array.isArray(r) ? r : [], a = (await Promise.all(i.map((e) => I(e, n)))).filter((e) => e !== void 0), o = e.properties.presentation === `slideshow` ? `slideshow` : `grid`, s = e.properties.lightbox === !0, c = e.properties.autoplay === !0, d = J$1(e.properties.columns, 1, 12, 4);
+async function oe(e, t, n) {
+	let r = await P(e, `items`, n), i = Array.isArray(r) ? r : [], a = (await Promise.all(i.map((e) => F(e, n)))).filter((e) => e !== void 0), o = e.properties.presentation === `slideshow` ? `slideshow` : `grid`, s = e.properties.lightbox === !0, c = e.properties.autoplay === !0, d = J$1(e.properties.columns, 1, 12, 4);
 	n.css.push(`[data-studio-scope=${t}]{--studio-gallery-columns:${d}}`), o === `slideshow` && a.length > 0 && n.enhancements.push({
 		autoplay: c,
 		kind: `slideshow`,
@@ -16393,30 +16417,30 @@ async function ie(e, t, n) {
 	let f = a.map((e, t) => `<figure data-studio-slide="${t}">${s ? `<a data-studio-lightbox-open="${t}" href="${escapeAttribute(e.src)}">` : ``}<img data-studio-part="media" src="${escapeAttribute(e.src)}" alt="${escapeAttribute(e.altText)}"${K$1(e)}>${s ? `</a>` : ``}${e.caption === void 0 ? `` : `<figcaption>${escapeHtml(e.caption)}</figcaption>`}</figure>`).join(``);
 	return `<section data-studio-gallery="${o}"${o === `slideshow` ? ` data-studio-slideshow-autoplay="${String(c)}"` : ``} aria-label="Media gallery"><div data-studio-part="content">${f}</div>${o === `slideshow` && a.length > 0 ? `<p><button type="button" data-studio-slide-previous>Previous</button><button type="button" data-studio-slide-next>Next</button></p>` : ``}</section>`;
 }
-async function ae(e, t) {
-	let n = await I(await F(e, `asset`, t), t);
+async function se(e, t) {
+	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Video unavailable</p>`;
-	let r = await I(await F(e, `poster`, t), t), i = `${e.properties.controls === !1 ? `` : ` controls`}${e.properties.autoplay === !0 ? ` autoplay` : ``}${e.properties.muted === !0 ? ` muted` : ``}`;
-	return `<video data-studio-part="media" src="${escapeAttribute(n.src)}"${r === void 0 ? `` : ` poster="${escapeAttribute(r.src)}"`}${i}>${escapeHtml(Z$1(await F(e, `captions`, t)))}</video>`;
+	let r = await F(await P(e, `poster`, t), t), i = `${e.properties.controls === !1 ? `` : ` controls`}${e.properties.autoplay === !0 ? ` autoplay` : ``}${e.properties.muted === !0 ? ` muted` : ``}`;
+	return `<video data-studio-part="media" src="${escapeAttribute(n.src)}"${r === void 0 ? `` : ` poster="${escapeAttribute(r.src)}"`}${i}>${escapeHtml(Z$1(await P(e, `captions`, t)))}</video>`;
 }
-async function oe(e, t) {
-	let n = await I(await F(e, `asset`, t), t);
+async function ce(e, t) {
+	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Audio unavailable</p>`;
-	let r = `${e.properties.controls === !1 ? `` : ` controls`}${e.properties.autoplay === !0 ? ` autoplay` : ``}`, i = Z$1(await F(e, `transcript`, t));
+	let r = `${e.properties.controls === !1 ? `` : ` controls`}${e.properties.autoplay === !0 ? ` autoplay` : ``}`, i = Z$1(await P(e, `transcript`, t));
 	return `<audio data-studio-part="media" src="${escapeAttribute(n.src)}"${r}></audio>${i.length === 0 ? `` : `<details><summary>Transcript</summary><p>${escapeHtml(i)}</p></details>`}`;
 }
-async function se(e, t) {
-	let n = await I(await F(e, `asset`, t), t);
+async function le(e, t) {
+	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Attachment unavailable</p>`;
-	let r = Z$1(await F(e, `label`, t)) || `Download attachment`;
+	let r = Z$1(await P(e, `label`, t)) || `Download attachment`;
 	return `<a data-studio-part="action" href="${escapeAttribute(n.src)}"${e.properties.download === !1 ? `` : ` download`}>${escapeHtml(r)}</a>`;
 }
-async function ce(e, t, n) {
-	let r = Z$1(await F(e, `source`, n));
+async function ue$1(e, t, n) {
+	let r = Z$1(await P(e, `source`, n));
 	return `<pre data-studio-part="content"><code data-language="${escapeAttribute(Y$1(e.properties.language, t))}">${escapeHtml(r)}</code></pre>`;
 }
-async function le(e, t, n) {
-	let r = Z$1(await F(e, `source`, n)), i = e.properties[`display-mode`] !== !1;
+async function de$1(e, t, n) {
+	let r = Z$1(await P(e, `source`, n)), i = e.properties[`display-mode`] !== !1;
 	return n.enhancements.push({
 		displayMode: i,
 		kind: `math`,
@@ -16425,8 +16449,8 @@ async function le(e, t, n) {
 		source: r
 	}), `<code data-studio-math-source>${escapeHtml(r)}</code>`;
 }
-async function ue$1(e, t, n) {
-	let r = Z$1(await F(e, `source`, n));
+async function fe$1(e, t, n) {
+	let r = Z$1(await P(e, `source`, n));
 	return n.enhancements.push({
 		kind: `diagram`,
 		nodeId: e.id,
@@ -16434,8 +16458,8 @@ async function ue$1(e, t, n) {
 		source: r
 	}), `<pre data-studio-diagram-source><code>${escapeHtml(r)}</code></pre>`;
 }
-async function de$1(e, t, n) {
-	let r = Z$1(await F(e, `trigger-label`, n)) || `Open dialog`, i = Z$1(await F(e, `title`, n)) || `Dialog`, a = e.properties.modal !== !1, o = Y$1(e.properties.presentation, ``), s = [
+async function pe$1(e, t, n) {
+	let r = Z$1(await P(e, `trigger-label`, n)) || `Open dialog`, i = Z$1(await P(e, `title`, n)) || `Dialog`, a = e.properties.modal !== !1, o = Y$1(e.properties.presentation, ``), s = [
 		`modal`,
 		`offcanvas`,
 		`overlay`
@@ -16445,12 +16469,12 @@ async function de$1(e, t, n) {
 		modal: a,
 		nodeId: e.id,
 		scope: t
-	}), `<details data-studio-dialog data-studio-dialog-modal="${String(a)}" data-studio-dialog-presentation="${s}"><summary data-studio-dialog-trigger>${escapeHtml(r)}</summary><section data-studio-dialog-panel role="dialog" aria-modal="${String(a)}" aria-labelledby="${t}-dialog-title" tabindex="-1"><h2 data-studio-part="heading" id="${t}-dialog-title">${escapeHtml(i)}</h2><div data-studio-part="content">${await P(e, `content`, n)}</div><button type="button" data-studio-dialog-close>Close</button></section></details>`;
+	}), `<details data-studio-dialog data-studio-dialog-modal="${String(a)}" data-studio-dialog-presentation="${s}"><summary data-studio-dialog-trigger>${escapeHtml(r)}</summary><section data-studio-dialog-panel role="dialog" aria-modal="${String(a)}" aria-labelledby="${t}-dialog-title" tabindex="-1"><h2 data-studio-part="heading" id="${t}-dialog-title">${escapeHtml(i)}</h2><div data-studio-part="content">${await N(e, `content`, n)}</div><button type="button" data-studio-dialog-close>Close</button></section></details>`;
 }
-async function fe$1(e, n, r) {
+async function me$1(e, n, r) {
 	let i;
 	try {
-		i = parseStudioChartSpec(await F(e, `chart`, r));
+		i = parseStudioChartSpec(await P(e, `chart`, r));
 	} catch {
 		return `<p role="status">Chart data unavailable</p>`;
 	}
@@ -16463,53 +16487,53 @@ async function fe$1(e, n, r) {
 	let a = i.labels.map((e) => `<th scope="col">${escapeHtml(e)}</th>`).join(``), o = i.datasets.map((e) => `<tr><th scope="row">${escapeHtml(e.label)}</th>${e.values.map((e) => `<td>${escapeHtml(String(e))}</td>`).join(``)}</tr>`).join(``);
 	return `${i.title === void 0 ? `` : `<h3 data-studio-part="heading">${escapeHtml(i.title)}</h3>`}<div data-studio-chart-visual aria-hidden="true"></div><table data-studio-chart-table><thead><tr><th scope="col">Series</th>${a}</tr></thead><tbody>${o}</tbody></table>`;
 }
-async function pe$1(e, t) {
+async function he$1(e, t) {
 	let r;
 	try {
-		r = parseStudioDrawingDocument(await F(e, `drawing`, t));
+		r = parseStudioDrawingDocument(await P(e, `drawing`, t));
 	} catch {
 		return `<p role="status">Drawing unavailable</p>`;
 	}
 	let i = r.strokes.map((e) => `<polyline fill="none" stroke="${e.color.startsWith(`#`) ? e.color : `currentColor`}" stroke-width="${e.width}" points="${e.points.map((e) => `${e.x},${e.y}`).join(` `)}"></polyline>`).join(``);
 	return `<svg data-studio-part="media" viewBox="0 0 ${r.width} ${r.height}" role="img" aria-label="${escapeAttribute(r.alt)}" xmlns="http://www.w3.org/2000/svg">${i}</svg>`;
 }
-async function me$1(e, t) {
-	let n = L(await F(e, `resource`, t));
-	return n === void 0 ? `<p role="status">Embedded resource unavailable</p>` : R(n, !0);
+async function ge$1(e, t) {
+	let n = I(await P(e, `resource`, t));
+	return n === void 0 ? `<p role="status">Embedded resource unavailable</p>` : L(n, !0);
 }
-async function he$1(e, t) {
-	let n = Z$1(await F(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``));
+async function _e(e, t) {
+	let n = Z$1(await P(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``));
 	return r === void 0 ? `<span data-studio-part="action">${escapeHtml(n)}</span>` : `<a data-studio-part="action" href="${escapeAttribute(r)}">${escapeHtml(n)}</a>`;
 }
-async function ge$1(e, t) {
-	let n = await I(await F(e, `media`, t), t), r = Z$1(await F(e, `title`, t)), i = await F(e, `summary`, t), a;
+async function ve(e, t) {
+	let n = await F(await P(e, `media`, t), t), r = Z$1(await P(e, `title`, t)), i = await P(e, `summary`, t), a;
 	try {
-		a = z(parseRichTextDocument(i));
+		a = R(parseRichTextDocument(i));
 	} catch {
 		a = escapeHtml(Z$1(i));
 	}
-	return `<article>${n === void 0 ? `` : `<img data-studio-part="media" src="${escapeAttribute(n.src)}" alt="${escapeAttribute(n.altText)}"${K$1(n)}>`}<h3 data-studio-part="heading">${escapeHtml(r)}</h3><div data-studio-part="content">${a}</div><div data-studio-part="action">${await P(e, `actions`, t)}</div></article>`;
+	return `<article>${n === void 0 ? `` : `<img data-studio-part="media" src="${escapeAttribute(n.src)}" alt="${escapeAttribute(n.altText)}"${K$1(n)}>`}<h3 data-studio-part="heading">${escapeHtml(r)}</h3><div data-studio-part="content">${a}</div><div data-studio-part="action">${await N(e, `actions`, t)}</div></article>`;
 }
-async function _e(e, t) {
-	let n = Z$1(await F(e, `title`, t));
-	return `<details${e.properties.expanded === !0 ? ` open` : ``}><summary>${escapeHtml(n)}</summary><div data-studio-part="content">${await P(e, `content`, t)}</div></details>`;
+async function ye(e, t) {
+	let n = Z$1(await P(e, `title`, t));
+	return `<details${e.properties.expanded === !0 ? ` open` : ``}><summary>${escapeHtml(n)}</summary><div data-studio-part="content">${await N(e, `content`, t)}</div></details>`;
 }
-async function ve(e, t, n) {
+async function be(e, t, n) {
 	let r = e.properties.activation === `manual` ? `manual` : `automatic`, i = e.slots.items ?? [];
 	return i.length > 0 && n.enhancements.push({
 		activation: r,
 		kind: `tabs`,
 		nodeId: e.id,
 		scope: t
-	}), `<div data-studio-tabs data-studio-tabs-activation="${r}"><div data-studio-tab-list hidden>${(await Promise.all(i.map(async (e, t) => `<button type="button" data-studio-tab="${t}">${escapeHtml(Z$1(await F(e, `title`, n)))}</button>`))).join(``)}</div><div data-studio-part="content">${(await p$2(i, n)).join(``)}</div></div>`;
+	}), `<div data-studio-tabs data-studio-tabs-activation="${r}"><div data-studio-tab-list hidden>${(await Promise.all(i.map(async (e, t) => `<button type="button" data-studio-tab="${t}">${escapeHtml(Z$1(await P(e, `title`, n)))}</button>`))).join(``)}</div><div data-studio-part="content">${(await p$2(i, n)).join(``)}</div></div>`;
 }
-async function ye(e, t) {
-	return `<section data-studio-tab-panel><h3 data-studio-part="heading">${escapeHtml(Z$1(await F(e, `title`, t)))}</h3><div data-studio-part="content">${await P(e, `content`, t)}</div></section>`;
+async function xe(e, t) {
+	return `<section data-studio-tab-panel><h3 data-studio-part="heading">${escapeHtml(Z$1(await P(e, `title`, t)))}</h3><div data-studio-part="content">${await N(e, `content`, t)}</div></section>`;
 }
-async function be(e, t) {
-	let n = Z$1(await F(e, `title`, t)), r = await F(e, `content`, t), i;
+async function v$2(e, t) {
+	let n = Z$1(await P(e, `title`, t)), r = await P(e, `content`, t), i;
 	try {
-		i = z(parseRichTextDocument(r));
+		i = R(parseRichTextDocument(r));
 	} catch {
 		i = escapeHtml(Z$1(r));
 	}
@@ -16521,12 +16545,12 @@ async function be(e, t) {
 		`warning`
 	].includes(a) ? a : `information`}"><h3 data-studio-part="heading">${escapeHtml(n)}</h3><div data-studio-part="content">${i}</div></aside>`;
 }
-async function xe(e, t) {
-	let n = L(await F(e, `item`, t));
-	return n === void 0 ? `<p role="status">Content unavailable</p>` : R(n, e.properties.presentation !== `title`);
+async function y$2(e, t) {
+	let n = I(await P(e, `item`, t));
+	return n === void 0 ? `<p role="status">Content unavailable</p>` : L(n, e.properties.presentation !== `title`);
 }
-async function g$2(e, t, n) {
-	let r = await F(e, `items`, n), i = (Array.isArray(r) ? r : []).map(L).filter((e) => e !== void 0).slice(0, J$1(e.properties.limit, 1, 100, 12)), a = typeof e.properties.presentation == `string` ? e.properties.presentation : ``, o = [
+async function b$2(e, t, n) {
+	let r = await P(e, `items`, n), i = (Array.isArray(r) ? r : []).map(I).filter((e) => e !== void 0).slice(0, J$1(e.properties.limit, 1, 100, 12)), a = typeof e.properties.presentation == `string` ? e.properties.presentation : ``, o = [
 		`cards`,
 		`grid`,
 		`list`,
@@ -16537,18 +16561,18 @@ async function g$2(e, t, n) {
 		kind: `slideshow`,
 		nodeId: e.id,
 		scope: t
-	}), `<div data-studio-collection="${o}"${o === `slideshow` ? ` data-studio-slideshow-autoplay="false"` : ``} data-studio-part="content">${i.map((e, t) => `<article${o === `slideshow` ? ` data-studio-slide="${t}"` : ``}>${R(e, !0)}</article>`).join(``)}</div>`;
+	}), `<div data-studio-collection="${o}"${o === `slideshow` ? ` data-studio-slideshow-autoplay="false"` : ``} data-studio-part="content">${i.map((e, t) => `<article${o === `slideshow` ? ` data-studio-slide="${t}"` : ``}>${L(e, !0)}</article>`).join(``)}</div>`;
 }
-async function _$2(e, t) {
+async function x$2(e, t) {
 	try {
-		let n = parseStudioMoneyValue(await F(e, `amount`, t));
+		let n = parseStudioMoneyValue(await P(e, `amount`, t));
 		return `<data value="${escapeAttribute(`${n.currency} ${n.amount}`)}">${escapeHtml(`${n.amount} ${n.currency}`)}</data>`;
 	} catch {
 		return `<span role="status">Amount unavailable</span>`;
 	}
 }
-async function v$2(e, t, n) {
-	let r = Z$1(await F(e, `title`, n)), i = await F(e, `content`, n), a = typeof e.properties.tone == `string` ? e.properties.tone : ``, s = [
+async function S$2(e, t, n) {
+	let r = Z$1(await P(e, `title`, n)), i = await P(e, `content`, n), a = typeof e.properties.tone == `string` ? e.properties.tone : ``, s = [
 		`comment`,
 		`error`,
 		`information`,
@@ -16562,14 +16586,14 @@ async function v$2(e, t, n) {
 	});
 	let d;
 	try {
-		d = z(parseRichTextDocument(i));
+		d = R(parseRichTextDocument(i));
 	} catch {
 		d = escapeHtml(Z$1(i));
 	}
 	return `<aside data-studio-notice data-studio-tone="${s}" role="${c ? `alert` : `status`}" aria-live="${c ? `assertive` : `polite`}">${r.length === 0 ? `` : `<h3 data-studio-part="heading">${escapeHtml(r)}</h3>`}<div data-studio-part="content">${d}</div>${l ? `<button type="button" data-studio-notice-dismiss>Dismiss</button>` : ``}</aside>`;
 }
-async function y$2(e, t, n) {
-	let r = Z$1(await F(e, `trigger-label`, n)) || `Show details`, i = Z$1(await F(e, `title`, n)), a = typeof e.properties.placement == `string` ? e.properties.placement : ``, o = [
+async function C$2(e, t, n) {
+	let r = Z$1(await P(e, `trigger-label`, n)) || `Show details`, i = Z$1(await P(e, `title`, n)), a = typeof e.properties.placement == `string` ? e.properties.placement : ``, o = [
 		`auto`,
 		`bottom`,
 		`left`,
@@ -16582,23 +16606,23 @@ async function y$2(e, t, n) {
 		nodeId: e.id,
 		presentation: c,
 		scope: t
-	}), `<details data-studio-popover data-studio-popover-placement="${o}" data-studio-popover-presentation="${c}" data-studio-popover-dismiss-on-blur="${String(e.properties[`dismiss-on-blur`] !== !1)}"><summary data-studio-popover-trigger>${escapeHtml(r)}</summary><aside data-studio-popover-panel role="${c === `tooltip` ? `tooltip` : `region`}" aria-labelledby="${t}-popover-title" tabindex="-1">${i.length === 0 ? `<span class="studio-visually-hidden" id="${t}-popover-title">${escapeHtml(r)}</span>` : `<h3 data-studio-part="heading" id="${t}-popover-title">${escapeHtml(i)}</h3>`}<div data-studio-part="content">${await P(e, `content`, n)}</div></aside></details>`;
+	}), `<details data-studio-popover data-studio-popover-placement="${o}" data-studio-popover-presentation="${c}" data-studio-popover-dismiss-on-blur="${String(e.properties[`dismiss-on-blur`] !== !1)}"><summary data-studio-popover-trigger>${escapeHtml(r)}</summary><aside data-studio-popover-panel role="${c === `tooltip` ? `tooltip` : `region`}" aria-labelledby="${t}-popover-title" tabindex="-1">${i.length === 0 ? `<span class="studio-visually-hidden" id="${t}-popover-title">${escapeHtml(r)}</span>` : `<h3 data-studio-part="heading" id="${t}-popover-title">${escapeHtml(i)}</h3>`}<div data-studio-part="content">${await N(e, `content`, n)}</div></aside></details>`;
 }
-async function b$2(e, t) {
-	let n = Z$1(await F(e, `title`, t));
-	return `<article>${n.length === 0 ? `` : `<h2 data-studio-part="heading">${escapeHtml(n)}</h2>`}<div data-studio-part="content">${await P(e, `content`, t)}</div></article>`;
+async function w$2(e, t) {
+	let n = Z$1(await P(e, `title`, t));
+	return `<article>${n.length === 0 ? `` : `<h2 data-studio-part="heading">${escapeHtml(n)}</h2>`}<div data-studio-part="content">${await N(e, `content`, t)}</div></article>`;
 }
-async function x$2(e, t) {
+async function T$1(e, t) {
 	return `<span data-studio-badge="${[
 		`outline`,
 		`soft`,
 		`solid`
-	].includes(Y$1(e.properties.appearance, ``)) ? Y$1(e.properties.appearance, ``) : `solid`}" data-studio-tone="${X$1(e.properties.tone)}">${escapeHtml(Z$1(await F(e, `label`, t)))}</span>`;
+	].includes(Y$1(e.properties.appearance, ``)) ? Y$1(e.properties.appearance, ``) : `solid`}" data-studio-tone="${X$1(e.properties.tone)}">${escapeHtml(Z$1(await P(e, `label`, t)))}</span>`;
 }
-async function S$2(e, t, n) {
-	let r = Z$1(await F(e, `target`, n)), i = Date.parse(r);
+async function E$1(e, t, n) {
+	let r = Z$1(await P(e, `target`, n)), i = Date.parse(r);
 	if (!Number.isFinite(i)) return `<span role="status">Countdown unavailable</span>`;
-	let a = new Date(i).toISOString(), o = Z$1(await F(e, `completion-message`, n)), s = e.properties.display === `compact` ? `compact` : `detailed`, c = [
+	let a = new Date(i).toISOString(), o = Z$1(await P(e, `completion-message`, n)), s = e.properties.display === `compact` ? `compact` : `detailed`, c = [
 		`hide`,
 		`message`,
 		`zero`
@@ -16613,43 +16637,43 @@ async function S$2(e, t, n) {
 		target: a
 	}), `<time data-studio-countdown data-studio-countdown-display="${s}" data-studio-countdown-expired-behavior="${c}" datetime="${a}" aria-live="polite"><span data-studio-countdown-value>${escapeHtml(a)}</span><span data-studio-countdown-complete hidden>${escapeHtml(o)}</span></time>`;
 }
-async function C$2(e, t, n) {
-	let r = await I(await F(e, `background`, n), n), i = Y$1(e.properties.overlay, `medium`), a = i === `none` ? 0 : i === `light` ? .2 : i === `strong` ? .65 : .4;
+async function D$1(e, t, n) {
+	let r = await F(await P(e, `background`, n), n), i = Y$1(e.properties.overlay, `medium`), a = i === `none` ? 0 : i === `light` ? .2 : i === `strong` ? .65 : .4;
 	return n.css.push(`[data-studio-scope=${t}]{--studio-cover-overlay:${a}}`), `<section data-studio-cover data-studio-cover-align="${[
 		`center`,
 		`end`,
 		`start`
-	].includes(Y$1(e.properties.alignment, ``)) ? Y$1(e.properties.alignment, ``) : `center`}">${r === void 0 ? `` : `<img src="${escapeAttribute(r.src)}" alt="" aria-hidden="true"${K$1(r)}>`}<div data-studio-part="content">${await P(e, `content`, n)}</div></section>`;
+	].includes(Y$1(e.properties.alignment, ``)) ? Y$1(e.properties.alignment, ``) : `center`}">${r === void 0 ? `` : `<img src="${escapeAttribute(r.src)}" alt="" aria-hidden="true"${K$1(r)}>`}<div data-studio-part="content">${await N(e, `content`, n)}</div></section>`;
 }
-async function w$2(e, t) {
-	let n = Z$1(await F(e, `term`, t)), r = await F(e, `description`, t), i;
+async function O$1(e, t) {
+	let n = Z$1(await P(e, `term`, t)), r = await P(e, `description`, t), i;
 	try {
-		i = z(parseRichTextDocument(r));
+		i = R(parseRichTextDocument(r));
 	} catch {
 		i = escapeHtml(Z$1(r));
 	}
 	return `<dt>${escapeHtml(n)}</dt><dd>${i}</dd>`;
 }
-async function T$1(e, t) {
-	let n = Z$1(await F(e, `title`, t)), r = await p$2(e.slots.items ?? [], t);
+async function k$1(e, t) {
+	let n = Z$1(await P(e, `title`, t)), r = await p$2(e.slots.items ?? [], t);
 	return `${n.length === 0 ? `` : `<h3 data-studio-part="heading">${escapeHtml(n)}</h3>`}<dl>${r.join(``)}</dl>`;
 }
-async function E$1(e, t) {
+async function A$1(e, t) {
 	let n = [
 		`dashed`,
 		`dotted`,
 		`solid`
-	].includes(Y$1(e.properties.style, ``)) ? Y$1(e.properties.style, ``) : `solid`, r = Z$1(await F(e, `label`, t));
+	].includes(Y$1(e.properties.style, ``)) ? Y$1(e.properties.style, ``) : `solid`, r = Z$1(await P(e, `label`, t));
 	return `<hr data-studio-divider="${n}"${r.length === 0 ? `` : ` aria-label="${escapeAttribute(r)}"`}>`;
 }
-async function D$1(e, t) {
-	let n = Y$1(e.properties.name, `symbol`), r = /^[a-z][a-z0-9-]{0,62}(?:\/[a-z][a-z0-9-]{0,62})?$/u.test(n) ? n : `symbol`, i = e.properties.decorative !== !1, a = Z$1(await F(e, `alternative-text`, t)) || `Icon`;
+async function j$1(e, t) {
+	let n = Y$1(e.properties.name, `symbol`), r = /^[a-z][a-z0-9-]{0,62}(?:\/[a-z][a-z0-9-]{0,62})?$/u.test(n) ? n : `symbol`, i = e.properties.decorative !== !1, a = Z$1(await P(e, `alternative-text`, t)) || `Icon`;
 	return `<span data-studio-icon="${escapeAttribute(r)}" aria-hidden="true"></span>${i ? `` : `<span class="studio-visually-hidden">${escapeHtml(a)}</span>`}`;
 }
-async function O$1(e, t) {
-	return `<span data-studio-label data-studio-tone="${X$1(e.properties.tone)}">${escapeHtml(Z$1(await F(e, `text`, t)))}</span>`;
+async function M(e, t) {
+	return `<span data-studio-label data-studio-tone="${X$1(e.properties.tone)}">${escapeHtml(Z$1(await P(e, `text`, t)))}</span>`;
 }
-async function k$1(e, t, n) {
+async function Se(e, t, n) {
 	let r = Y$1(e.properties.presentation, ``), i = [
 		`breadcrumbs`,
 		`dotnav`,
@@ -16659,7 +16683,7 @@ async function k$1(e, t, n) {
 		`pagination`,
 		`subnav`,
 		`thumbnav`
-	].includes(r) ? r : `nav`, a = Z$1(await F(e, `label`, n)) || `Navigation`;
+	].includes(r) ? r : `nav`, a = Z$1(await P(e, `label`, n)) || `Navigation`;
 	(e.slots.items ?? []).some((e) => (e.slots.children ?? []).length > 0) && n.enhancements.push({
 		kind: `navigation`,
 		nodeId: e.id,
@@ -16668,61 +16692,61 @@ async function k$1(e, t, n) {
 	let o = await p$2(e.slots.items ?? [], n);
 	return `<nav data-studio-navigation="${i}" aria-label="${escapeAttribute(a)}"><ul>${o.join(``)}</ul></nav>`;
 }
-async function A$1(e, t) {
-	let n = Z$1(await F(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``)), i = r === void 0 ? `<span>${escapeHtml(n)}</span>` : `<a href="${escapeAttribute(r)}"${e.properties.current === !0 ? ` aria-current="page"` : ``}>${escapeHtml(n)}</a>`, a = await p$2(e.slots.children ?? [], t);
+async function Ce(e, t) {
+	let n = Z$1(await P(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``)), i = r === void 0 ? `<span>${escapeHtml(n)}</span>` : `<a href="${escapeAttribute(r)}"${e.properties.current === !0 ? ` aria-current="page"` : ``}>${escapeHtml(n)}</a>`, a = await p$2(e.slots.children ?? [], t);
 	return `${i}${a.length === 0 ? `` : `<button type="button" data-studio-navigation-toggle aria-label="Toggle ${escapeAttribute(n)} navigation">Expand</button><ul data-studio-navigation-children>${a.join(``)}</ul>`}`;
 }
-async function j$1(e, t) {
-	let n = J$1(e.properties.maximum, 1, 1e6, 100), r = await F(e, `value`, t), i = typeof r == `number` && Number.isFinite(r) ? Math.max(0, Math.min(n, r)) : 0;
-	return `<label>${escapeHtml(Z$1(await F(e, `label`, t)) || `Progress`)} <progress max="${n}" value="${i}">${i} / ${n}</progress></label>`;
+async function we(e, t) {
+	let n = J$1(e.properties.maximum, 1, 1e6, 100), r = await P(e, `value`, t), i = typeof r == `number` && Number.isFinite(r) ? Math.max(0, Math.min(n, r)) : 0;
+	return `<label>${escapeHtml(Z$1(await P(e, `label`, t)) || `Progress`)} <progress max="${n}" value="${i}">${i} / ${n}</progress></label>`;
 }
-async function M(e, t) {
-	let n = Q$1(Y$1(e.properties.action, ``)), r = Y$1(e.properties[`query-parameter`], `q`), i = /^[A-Za-z][A-Za-z0-9_-]{0,99}$/u.test(r) ? r : `q`, a = Z$1(await F(e, `label`, t)) || `Search`, o = Z$1(await F(e, `placeholder`, t));
+async function Te(e, t) {
+	let n = Q$1(Y$1(e.properties.action, ``)), r = Y$1(e.properties[`query-parameter`], `q`), i = /^[A-Za-z][A-Za-z0-9_-]{0,99}$/u.test(r) ? r : `q`, a = Z$1(await P(e, `label`, t)) || `Search`, o = Z$1(await P(e, `placeholder`, t));
 	return `<form role="search" method="get"${n === void 0 ? `` : ` action="${escapeAttribute(n)}"`}><label>${escapeHtml(a)} <input type="search" name="${i}"${o.length === 0 ? `` : ` placeholder="${escapeAttribute(o)}"`}></label><button type="submit">Search</button></form>`;
 }
-async function N(e, t) {
-	let n = Z$1(await F(e, `label`, t)) || `Loading`;
+async function Ee(e, t) {
+	let n = Z$1(await P(e, `label`, t)) || `Loading`;
 	return e.properties.active === !1 ? `<span role="status">${escapeHtml(n)}</span>` : `<span role="status"><span data-studio-spinner data-studio-spinner-size="${[
 		`large`,
 		`medium`,
 		`small`
 	].includes(Y$1(e.properties.size, ``)) ? Y$1(e.properties.size, ``) : `medium`}" aria-hidden="true"></span><span class="studio-visually-hidden">${escapeHtml(n)}</span></span>`;
 }
-async function Se(e, t) {
+async function De(e, t) {
 	try {
-		let n = parseStudioTableDocument(await F(e, `table`, t)), r = n.columns.map((e) => `<th scope="col">${escapeHtml(e)}</th>`).join(``), i = n.rows.map((e) => `<tr>${e.map((e) => `<td>${escapeHtml(e)}</td>`).join(``)}</tr>`).join(``);
+		let n = parseStudioTableDocument(await P(e, `table`, t)), r = n.columns.map((e) => `<th scope="col">${escapeHtml(e)}</th>`).join(``), i = n.rows.map((e) => `<tr>${e.map((e) => `<td>${escapeHtml(e)}</td>`).join(``)}</tr>`).join(``);
 		return `<table data-studio-table>${n.caption === void 0 ? `` : `<caption>${escapeHtml(n.caption)}</caption>`}<thead><tr>${r}</tr></thead><tbody>${i}</tbody></table>`;
 	} catch {
 		return `<p role="status">Table data unavailable</p>`;
 	}
 }
-async function P(e, t, n) {
+async function N(e, t, n) {
 	return (await p$2(e.slots[t] ?? [], n)).join(``);
 }
-function F(e, t, n) {
+function P(e, t, n) {
 	if (n.context.resolveBinding !== void 0) return n.context.resolveBinding(e, t);
 	let r = e.bindings[t];
 	return r?.source.kind === `static-value` ? r.source.value : void 0;
 }
-async function I(e, t) {
-	if (!we(e) || t.context.resolveMedia === void 0) return;
-	let n = await t.context.resolveMedia(e), r = Ce(n, t.context.allowBlobMedia === !0);
+async function F(e, t) {
+	if (!ke(e) || t.context.resolveMedia === void 0) return;
+	let n = await t.context.resolveMedia(e), r = Oe(n, t.context.allowBlobMedia === !0);
 	return r === void 0 ? void 0 : {
 		...n,
 		src: r
 	};
 }
-function Ce(e, t) {
+function Oe(e, t) {
 	let n = Q$1(e.src);
 	if (n !== void 0) return n;
 	if (!t || !/^blob:https?:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?\/[A-Za-z0-9._~-]+$/u.test(e.src)) return;
 	let r = e.mediaType?.toLowerCase();
 	if (r !== `image/svg+xml` && r !== `text/html` && r !== `application/xhtml+xml`) return e.src;
 }
-function we(e) {
+function ke(e) {
 	return $$1(e) && e.kind === `media-reference` && typeof e.assetId == `string`;
 }
-function L(e) {
+function I(e) {
 	if (!$$1(e) || typeof e.id != `string` || typeof e.label != `string`) return;
 	let t = {
 		id: e.id,
@@ -16734,37 +16758,37 @@ function L(e) {
 	}
 	return t;
 }
-function R(e, t) {
+function L(e, t) {
 	let n = `<span>${escapeHtml(e.label)}</span>${t && e.summary !== void 0 ? `<p>${escapeHtml(e.summary)}</p>` : ``}`;
 	return e.url === void 0 ? n : `<a href="${escapeAttribute(e.url)}">${n}</a>`;
 }
-function z(e) {
-	return e.content.map(B).join(``);
+function R(e) {
+	return e.content.map(z).join(``);
 }
-function B(e) {
-	let t = (e.content ?? []).map(B).join(``);
+function z(e) {
+	let t = (e.content ?? []).map(z).join(``);
 	switch (e.type) {
 		case `doc`: return t;
 		case `paragraph`: return `<p>${t}</p>`;
-		case `heading`: return `<h${G$1(e.attrs?.level)}>${t}</h${G$1(e.attrs?.level)}>`;
+		case `heading`: return `<h${W$1(e.attrs?.level)}>${t}</h${W$1(e.attrs?.level)}>`;
 		case `blockquote`: return `<blockquote>${t}</blockquote>`;
-		case `callout`: return `<aside data-studio-rich-text-callout data-studio-tone="${Oe(e.attrs?.tone)}">${t}</aside>`;
+		case `callout`: return `<aside data-studio-rich-text-callout data-studio-tone="${Ne(e.attrs?.tone)}">${t}</aside>`;
 		case `bulletList`: return `<ul>${t}</ul>`;
 		case `orderedList`: return `<ol${typeof e.attrs?.start == `number` ? ` start="${e.attrs.start}"` : ``}>${t}</ol>`;
 		case `listItem`: return `<li>${t}</li>`;
-		case `checklist`: return De(e);
-		case `checklistItem`: return H$1(e, W$1(e.attrs?.level), []);
-		case `table`: return Ee(e);
+		case `checklist`: return Me(e);
+		case `checklistItem`: return V$1(e, U$1(e.attrs?.level), []);
+		case `table`: return je(e);
 		case `tableRow`: return `<tr>${t}</tr>`;
 		case `tableCell`: return `<td>${t}</td>`;
-		case `codeBlock`: return `<pre><code data-language="${escapeAttribute(Ae(e.attrs?.language, `text`))}">${escapeHtml(e.text ?? ``)}</code></pre>`;
+		case `codeBlock`: return `<pre><code data-language="${escapeAttribute(Fe(e.attrs?.language, `text`))}">${escapeHtml(e.text ?? ``)}</code></pre>`;
 		case `horizontalRule`: return `<hr>`;
 		case `hardBreak`: return `<br>`;
-		case `text`: return Te(escapeHtml(e.text ?? ``), e.marks ?? []);
+		case `text`: return Ae(escapeHtml(e.text ?? ``), e.marks ?? []);
 		default: return ``;
 	}
 }
-function Te(e, t) {
+function Ae(e, t) {
 	let n = e;
 	for (let e of [
 		`bold`,
@@ -16776,7 +16800,7 @@ function Te(e, t) {
 		let r = t.find((t) => t.type === e);
 		if (r === void 0) continue;
 		if (e === `highlight`) {
-			n = `<mark data-studio-tone="${ke(r.attrs?.tone)}">${n}</mark>`;
+			n = `<mark data-studio-tone="${Pe(r.attrs?.tone)}">${n}</mark>`;
 			continue;
 		}
 		let i = e === `bold` ? `strong` : e === `italic` ? `em` : e === `strike` ? `del` : `code`;
@@ -16784,9 +16808,9 @@ function Te(e, t) {
 	}
 	return n;
 }
-function Ee(e) {
+function je(e) {
 	let t = e.content ?? [], n = (e, t) => `<tr>${(e.content ?? []).map((e) => {
-		let n = (e.content ?? []).map(B).join(``);
+		let n = (e.content ?? []).map(z).join(``);
 		return t ? `<th scope="col">${n}</th>` : `<td>${n}</td>`;
 	}).join(``)}</tr>`;
 	if (e.attrs?.header === !0) {
@@ -16795,10 +16819,10 @@ function Ee(e) {
 	}
 	return `<table data-studio-rich-text-table><tbody>${t.map((e) => n(e, !1)).join(``)}</tbody></table>`;
 }
-function De(e) {
+function Me(e) {
 	let t = [], n = [t];
 	for (let t of e.content ?? []) {
-		let e = W$1(t.attrs?.level);
+		let e = U$1(t.attrs?.level);
 		for (n.length = Math.min(e + 1, n.length); n.length <= e;) {
 			let e = n.at(-1);
 			if (e === void 0) break;
@@ -16814,37 +16838,37 @@ function De(e) {
 			node: t
 		});
 	}
-	return `<ul data-studio-rich-text-checklist>${V$1(t)}</ul>`;
+	return `<ul data-studio-rich-text-checklist>${B(t)}</ul>`;
 }
-function V$1(e) {
+function B(e) {
 	return e.map((e) => {
-		let t = e.children.length === 0 ? `` : `<ul data-studio-rich-text-checklist-level="${e.level + 1}">${V$1(e.children)}</ul>`;
-		return e.node === void 0 ? `<li role="none" data-studio-rich-text-checklist-bridge>${t}</li>` : H$1(e.node, e.level, e.children);
+		let t = e.children.length === 0 ? `` : `<ul data-studio-rich-text-checklist-level="${e.level + 1}">${B(e.children)}</ul>`;
+		return e.node === void 0 ? `<li role="none" data-studio-rich-text-checklist-bridge>${t}</li>` : V$1(e.node, e.level, e.children);
 	}).join(``);
 }
-function H$1(e, t, n) {
-	let r = e.attrs?.checked === !0, i = (e.content ?? []).map(B).join(``), a = U$1(e) ? `` : ` aria-label="Checklist item"`, o = n.length === 0 ? `` : `<ul data-studio-rich-text-checklist-level="${t + 1}">${V$1(n)}</ul>`;
+function V$1(e, t, n) {
+	let r = e.attrs?.checked === !0, i = (e.content ?? []).map(z).join(``), a = H$1(e) ? `` : ` aria-label="Checklist item"`, o = n.length === 0 ? `` : `<ul data-studio-rich-text-checklist-level="${t + 1}">${B(n)}</ul>`;
 	return `<li data-studio-rich-text-checklist-item data-studio-checked="${String(r)}" data-studio-level="${t}" aria-level="${t + 1}"><label><input type="checkbox" disabled${a}${r ? ` checked` : ``}><span data-studio-rich-text-checklist-content>${i}</span></label>${o}</li>`;
 }
-function U$1(e) {
-	return (e.content ?? []).some((e) => e.type === `text` && (e.text?.length ?? 0) > 0 || U$1(e));
+function H$1(e) {
+	return (e.content ?? []).some((e) => e.type === `text` && (e.text?.length ?? 0) > 0 || H$1(e));
 }
-function Oe(e) {
+function Ne(e) {
 	return e === `danger` || e === `success` || e === `warning` ? e : `info`;
 }
-function ke(e) {
+function Pe(e) {
 	return e === `danger` || e === `info` || e === `success` || e === `warning` ? e : `accent`;
 }
-function W$1(e) {
+function U$1(e) {
 	return e === 1 || e === 2 || e === 3 || e === 4 ? e : 0;
 }
-function Ae(e, t) {
+function Fe(e, t) {
 	return typeof e == `string` ? e : t;
 }
-function G$1(e) {
+function W$1(e) {
 	return e === 3 || e === 4 ? e : 2;
 }
-function je(e) {
+function G$1(e) {
 	return $$1(e) && e.kind === `safe-markup-fragment` && Array.isArray(e.nodes) && typeof e.policy == `string`;
 }
 function K$1(e) {
@@ -16875,16 +16899,16 @@ function Z$1(e) {
 function Q$1(e) {
 	return e.startsWith(`/`) || e.startsWith(`#`) || /^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?(?:[/#?]|$)/u.test(e) ? e : void 0;
 }
-function Me(e) {
+function Ie(e) {
 	return e.slice(e.indexOf(`/`) + 1);
 }
-function Ne(e) {
+function Le(e) {
 	if (!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,239}$/u.test(e)) throw TypeError(`Studio node id must be a schema-valid stable identifier.`);
 	let t = `s`;
 	for (let n = 0; n < e.length; n += 1) t += e.charCodeAt(n).toString(16).padStart(2, `0`);
 	return t;
 }
-function Pe(e, t, n) {
+function Re(e, t, n) {
 	if (e.properties.design === void 0) return ``;
 	let r;
 	try {
@@ -17013,7 +17037,7 @@ var StudioLocalCanvas = class {
 .canvas-page{display:flow-root;min-block-size:320px;padding:24px;box-sizing:border-box;overflow-wrap:anywhere}
 .canvas-page :is(h1,h2,h3,h4,h5,h6){line-height:1.2}
 .canvas-page [data-studio-layout]:empty{min-block-size:4rem;outline:1px dashed #c5cad2;outline-offset:-1px}
-.canvas-page :is(h1,h2,h3,h4,h5,h6):empty{min-block-size:1.2em;outline:1px dashed #c5cad2}
+.canvas-page :is(h1,h2,h3,h4,h5,h6,[data-studio-part=value]):empty{min-block-size:1.2em;outline:1px dashed #c5cad2}
 .canvas-page [data-studio-block]{position:relative}
 .canvas-page img{max-inline-size:100%;block-size:auto}
 .canvas-page [data-studio-part=action]{display:inline-block;padding:.7em 1.2em;border:1px solid currentColor;border-radius:.3rem;text-decoration:none}
@@ -17773,13 +17797,8 @@ function destinationEntries(e, n) {
 }
 function insertedRootIds(e, t) {
 	let n = [], r = (t) => {
-		for (let i of t) {
-			if (!e.has(i.id)) {
-				n.push(i.id);
-				continue;
-			}
-			for (let e of Object.values(i.slots)) r(e);
-		}
+		for (let i of t) if (!e.has(i.id)) n.push(i.id);
+		else for (let e of Object.values(i.slots)) r(e);
 	};
 	return r(t), n;
 }
@@ -18494,21 +18513,17 @@ var StudioMediaFieldController = class {
 	async #m(t) {
 		if (t.state !== `complete` || t.asset === void 0) return;
 		let n = await this.#i.get(t.asset.id);
-		if (n === null) {
-			this.#f = {
-				accessibility: {
-					altText: t.request.filename,
-					mode: `informative`
-				},
-				assetId: t.asset.id,
-				assetRevision: t.asset.revision,
-				contractVersion: STUDIO_CONTRACT_VERSION,
-				kind: `media-reference`,
-				usage: this.#s
-			}, this.#c = void 0, this.#u = `orphaned`, this.#h(!0);
-			return;
-		}
-		this.select(n);
+		n === null ? (this.#f = {
+			accessibility: {
+				altText: t.request.filename,
+				mode: `informative`
+			},
+			assetId: t.asset.id,
+			assetRevision: t.asset.revision,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `media-reference`,
+			usage: this.#s
+		}, this.#c = void 0, this.#u = `orphaned`, this.#h(!0)) : this.select(n);
 	}
 	#h(e) {
 		let t = this.state;
@@ -18786,7 +18801,7 @@ function o$1(e) {
 		kind: `media-reference`,
 		usage: i
 	};
-	if (n.assetRevision !== void 0 && (a.assetRevision = m$1(n.assetRevision, /^.{1,200}$/u, 200, `revision`)), n.focalPoint !== void 0 && (a.focalPoint = c$1(n.focalPoint)), n.cropIntent !== void 0 && (a.cropIntent = l$2(n.cropIntent)), n.renditionIntent !== void 0 && (a.renditionIntent = u$2(n.renditionIntent)), validateMediaReference(a).some((e) => e.severity === `error`)) throw TypeError(`Media value must be a canonical Studio media reference.`);
+	if (n.assetRevision !== void 0 && (a.assetRevision = m$1(n.assetRevision, /^.{1,200}$/u, 200, `revision`)), n.focalPoint !== void 0 && (a.focalPoint = c$1(n.focalPoint)), n.cropIntent !== void 0 && (a.cropIntent = l$1(n.cropIntent)), n.renditionIntent !== void 0 && (a.renditionIntent = u$2(n.renditionIntent)), validateMediaReference(a).some((e) => e.severity === `error`)) throw TypeError(`Media value must be a canonical Studio media reference.`);
 	return a;
 }
 function s$1(e) {
@@ -18835,7 +18850,7 @@ function c$1(e) {
 		y: _$1(t.y, `Focal y`)
 	};
 }
-function l$2(e) {
+function l$1(e) {
 	let t = f$2(e, [
 		`height`,
 		`mode`,
@@ -18976,14 +18991,14 @@ var StudioAuthoringControlRegistry = class StudioAuthoringControlRegistry {
 		this.#e = e.codeField ?? new u$1(), this.#n = e.media, this.#r = e.richTextFactory ?? new StudioRichTextEditorFactory(e.strictContentSecurityPolicy === !0 ? new StudioStrictCspRichTextSurfaceAdapter() : void 0), this.#i = e.sourcePreview;
 		let t = /* @__PURE__ */ new Map();
 		for (let n of e.extensionControls ?? []) {
-			if (l$1(n.control)) throw TypeError(`Extension control ${n.control} cannot replace a first-party Studio control.`);
+			if (isStudioAuthoringControlId(n.control)) throw TypeError(`Extension control ${n.control} cannot replace a first-party Studio control.`);
 			if (t.has(n.control)) throw TypeError(`Extension control ${n.control} is registered more than once.`);
 			t.set(n.control, n);
 		}
 		this.#t = t;
 	}
 	supports(e) {
-		return l$1(e) || this.#t.has(e);
+		return isStudioAuthoringControlId(e) || this.#t.has(e);
 	}
 	forAdmittedExtensionControls(e) {
 		let t = new Set(e);
@@ -19047,7 +19062,7 @@ var StudioAuthoringControlRegistry = class StudioAuthoringControlRegistry {
 		return this.#n;
 	}
 };
-function l$1(e) {
+function isStudioAuthoringControlId(e) {
 	return Object.values(STUDIO_AUTHORING_CONTROL_IDS).some((t) => t === e);
 }
 var u$1 = class {
@@ -19185,14 +19200,10 @@ var f$1 = class {
 				let i = document.createElement(`td`), a = T(`Value for label ${e + 1}, dataset ${t + 1}`, String(n.values[e] ?? 0), this.readOnly);
 				a.inputMode = `decimal`, a.addEventListener(`input`, () => {
 					let t = Number(a.value);
-					if (!Number.isFinite(t)) {
-						this.#t?.({
-							valid: !1,
-							value: this.value()
-						});
-						return;
-					}
-					n.values[e] = t, this.#i();
+					Number.isFinite(t) ? (n.values[e] = t, this.#i()) : this.#t?.({
+						valid: !1,
+						value: this.value()
+					});
 				}), i.append(a), r.append(i);
 			}
 			n.append(r);
@@ -19276,11 +19287,7 @@ var m = class {
 			x: Number(this.#o.value),
 			y: Number(this.#s.value)
 		};
-		if (!this.#M(e)) {
-			this.#E();
-			return;
-		}
-		this.#_(e), this.#A();
+		this.#M(e) ? (this.#_(e), this.#A()) : this.#E();
 	}
 	#_(e) {
 		if (this.#m.length >= 1e4) {
@@ -20837,7 +20844,7 @@ var KumweStudioElement = class extends i$19 {
 			await this.#wt(), this.#Nt();
 		});
 		let i = this.#C;
-		i !== void 0 && (this.#C = void 0, this.#se(i));
+		i !== void 0 && (this.#C = void 0, this.activePane === `canvas` && this.#pr() ? (this.shadowRoot?.querySelector(`.preview-stage`) ?? this.shadowRoot?.querySelector(`.canvas-chip[aria-pressed="true"]`) ?? this.shadowRoot?.querySelector(`.pane-switcher button[aria-pressed="true"]`))?.focus() : this.#se(i));
 	}
 	render() {
 		this.#a = void 0;
@@ -21579,9 +21586,7 @@ var KumweStudioElement = class extends i$19 {
 				this.#Or(t, n, a.value, r);
 				let o = this.#X(t.id) ?? t;
 				i.value = this.#Sr(o, n, r);
-				return;
-			}
-			if (e.key === `Escape`) {
+			} else if (e.key === `Escape`) {
 				e.preventDefault(), e.stopPropagation();
 				let a = this.#X(t.id) ?? t;
 				i.value = this.#Sr(a, n, r), this.#H(`studio.shell/announce-edit-cancelled`, { property: n });
@@ -21611,9 +21616,7 @@ var KumweStudioElement = class extends i$19 {
 			this.#kr(t, n, a);
 			let o = this.#X(t.id) ?? t;
 			r.value = this.#W(o, n, i) ?? ``;
-			return;
-		}
-		if (e.key === `Escape`) {
+		} else if (e.key === `Escape`) {
 			e.preventDefault(), e.stopPropagation();
 			let a = this.#X(t.id) ?? t;
 			r.value = this.#W(a, n, i) ?? ``, this.#H(`studio.shell/announce-edit-cancelled`, { property: this.#G(n) });
@@ -21627,53 +21630,25 @@ var KumweStudioElement = class extends i$19 {
 			return;
 		}
 		let n = e.altKey || e.ctrlKey || e.metaKey || e.shiftKey;
-		if (e.key === `ArrowRight` && !n) {
-			e.preventDefault(), hasListedChildren(t) ? this.#$n(t.id) : this.#An(t.id);
-			return;
-		}
-		if (e.key === `ArrowLeft` && !n) {
-			this.panelScopeId !== void 0 && (e.preventDefault(), this.#er());
-			return;
-		}
-		if (e.key === `Delete`) {
-			e.preventDefault(), this.#Z(t);
-			return;
-		}
-		(e.key === `d` || e.key === `D`) && (e.ctrlKey || e.metaKey) && (e.preventDefault(), this.#te(t));
+		e.key === `ArrowRight` && !n ? (e.preventDefault(), hasListedChildren(t) ? this.#$n(t.id) : this.#An(t.id)) : e.key === `ArrowLeft` && !n ? this.panelScopeId !== void 0 && (e.preventDefault(), this.#er()) : e.key === `Delete` ? (e.preventDefault(), this.#Z(t)) : (e.key === `d` || e.key === `D`) && (e.ctrlKey || e.metaKey) && (e.preventDefault(), this.#te(t));
 	}
 	#We(e) {
 		if (e.key !== `ArrowUp` && e.key !== `ArrowDown`) return;
 		e.preventDefault();
 		let t = this.#it(), n = t.findIndex((t) => t === e.currentTarget);
-		if (n !== -1) {
-			if (e.key === `ArrowDown`) {
-				t[n + 1]?.focus();
-				return;
-			}
-			if (n === 0) {
-				this.shadowRoot?.querySelector(`.command-palette input`)?.focus();
-				return;
-			}
-			t[n - 1]?.focus();
-		}
+		n !== -1 && (e.key === `ArrowDown` ? t[n + 1]?.focus() : n === 0 ? this.shadowRoot?.querySelector(`.command-palette input`)?.focus() : t[n - 1]?.focus());
 	}
 	#Ge(e) {
-		if (e.key === `ArrowDown`) {
-			e.preventDefault(), this.#it()[0]?.focus();
-			return;
-		}
-		if (e.key === `Enter`) {
+		if (e.key === `ArrowDown`) e.preventDefault(), this.#it()[0]?.focus();
+		else if (e.key === `Enter`) {
 			e.preventDefault();
 			let t = this.#re().find((e) => !e.disabled);
 			t !== void 0 && this.#Vn(t);
 		}
 	}
 	#Ke(e) {
-		if ((e.key === `k` || e.key === `K`) && (e.ctrlKey || e.metaKey)) {
-			e.preventDefault(), this.#Fr(e);
-			return;
-		}
-		if (e.key === `Escape`) {
+		if ((e.key === `k` || e.key === `K`) && (e.ctrlKey || e.metaKey)) e.preventDefault(), this.#Fr(e);
+		else if (e.key === `Escape`) {
 			if (this.#K()) {
 				e.preventDefault();
 				return;
@@ -21743,7 +21718,7 @@ var KumweStudioElement = class extends i$19 {
 		if (this.#Hn(i)) {
 			this.#Ce();
 			let t = i.payload.idMap[e.roots[0]?.id ?? ``];
-			t !== void 0 && (this.#Un(t), this.#C = t), this.#H(`studio.shell/announce-pattern-applied`, { pattern: Q(e.label) });
+			t !== void 0 && (this.#Un(t), this.activePane = `canvas`, this.#C = t), this.#H(`studio.shell/announce-pattern-applied`, { pattern: Q(e.label) });
 		}
 	}
 	#et(e) {
@@ -21903,11 +21878,7 @@ var KumweStudioElement = class extends i$19 {
 		}
 	}
 	#ot(e, t) {
-		if (this.#u && this.isUpdatePending) {
-			this.#D.push(messageText(e, this.messages, t));
-			return;
-		}
-		this.#H(e, t);
+		this.#u && this.isUpdatePending ? this.#D.push(messageText(e, this.messages, t)) : this.#H(e, t);
 	}
 	#st() {
 		let e = new BlockRegistry();
@@ -22267,7 +22238,7 @@ var KumweStudioElement = class extends i$19 {
 			t !== void 0 && n.set(t, e);
 		}
 		let r = new Set(t.map((e) => e.key));
-		for (let [e, t] of this.#o) (!r.has(e) || n.get(e) !== t.holder) && this.#kt(e, t);
+		for (let [e, t] of this.#o) r.has(e) && n.get(e) === t.holder || this.#kt(e, t);
 		for (let e of [...this.#c.keys()]) r.has(e) || this.#c.delete(e);
 		let i = this.authoringControlRegistry ?? this.#l;
 		for (let e of t) {
@@ -22417,9 +22388,7 @@ var KumweStudioElement = class extends i$19 {
 		if (t === void 0) {
 			if (n === void 0) return;
 			this.#c.delete(e), this.requestUpdate();
-			return;
-		}
-		(n?.code !== t.code || n.message.defaultMessage !== t.message.defaultMessage) && (this.#c.set(e, t), this.requestUpdate());
+		} else (n?.code !== t.code || n.message.defaultMessage !== t.message.defaultMessage) && (this.#c.set(e, t), this.requestUpdate());
 	}
 	#kt(e, t) {
 		try {
@@ -22482,7 +22451,7 @@ var KumweStudioElement = class extends i$19 {
 			t !== void 0 && r.set(t, e);
 		}
 		let i = new Set(n.map((e) => e.key));
-		for (let [e, t] of this.#I) (!i.has(e) || r.get(e) !== t.holder) && this.#It(e, t);
+		for (let [e, t] of this.#I) i.has(e) && r.get(e) === t.holder || this.#It(e, t);
 		let a = !1;
 		for (let e of [...this.#c.keys()]) e.startsWith(`resource:`) && !i.has(e) && (this.#c.delete(e), a = !0);
 		a && this.requestUpdate();
@@ -23658,11 +23627,7 @@ var KumweStudioElement = class extends i$19 {
 			return;
 		}
 		let n = this.document, r = n === void 0 ? void 0 : findOutlineLocation(n.roots, t.nodeId)?.node;
-		if (r === void 0 || t.target === void 0) {
-			this.#H(`studio.shell/announce-drag-cancelled`, { label: t.label });
-			return;
-		}
-		this.#Ne(r, t.target);
+		r === void 0 || t.target === void 0 ? this.#H(`studio.shell/announce-drag-cancelled`, { label: t.label }) : this.#Ne(r, t.target);
 	}
 	#pn(e) {
 		this.#j?.pointerId === e.pointerId && this.#K();
@@ -23828,13 +23793,7 @@ var KumweStudioElement = class extends i$19 {
 	}
 	#Tn(e) {
 		let t = this.#M;
-		if (t?.pointerId === e.pointerId && (this.#M = void 0, this.#On(t), this.requestUpdate(), (t.active || t.cancelled) && (this.#Dn(), !t.cancelled))) {
-			if (t.target === void 0) {
-				this.#H(`studio.shell/announce-drag-cancelled`, { label: t.label });
-				return;
-			}
-			this.#ce(t.definition, t.target.destination);
-		}
+		t?.pointerId === e.pointerId && (this.#M = void 0, this.#On(t), this.requestUpdate(), (t.active || t.cancelled) && (this.#Dn(), t.cancelled || (t.target === void 0 ? this.#H(`studio.shell/announce-drag-cancelled`, { label: t.label }) : this.#ce(t.definition, t.target.destination))));
 	}
 	#En(e) {
 		this.#M?.pointerId === e.pointerId && this.#K();
@@ -24089,7 +24048,7 @@ var KumweStudioElement = class extends i$19 {
 				if (t.focus === `control`) {
 					if (this.selectedNodeId !== e) return;
 					let t = this.#sr();
-					t?.focus(), (t === null || !this.#cr(t)) && this.#ur();
+					t?.focus(), t !== null && this.#cr(t) || this.#ur();
 				} else n && this.#ur();
 			}
 		}), this.#ir(`details`, e);
@@ -24164,11 +24123,7 @@ var KumweStudioElement = class extends i$19 {
 		(e?.querySelector(`button.panel-back`) ?? e)?.focus();
 	}
 	#dr() {
-		if (this.libraryOpen && this.activePane !== `library` && this.#pr()) {
-			this.activePane = `library`;
-			return;
-		}
-		this.libraryOpen && this.#Yn() && this.shadowRoot?.querySelector(`button.add-blocks-toggle`)?.focus(), this.libraryOpen = !this.libraryOpen, this.libraryOpen ? this.activePane = `library` : (this.#Ce(), this.activePane === `library` && (this.activePane = `outline`));
+		this.libraryOpen && this.activePane !== `library` && this.#pr() ? this.activePane = `library` : (this.libraryOpen && this.#Yn() && this.shadowRoot?.querySelector(`button.add-blocks-toggle`)?.focus(), this.libraryOpen = !this.libraryOpen, this.libraryOpen ? this.activePane = `library` : (this.#Ce(), this.activePane === `library` && (this.activePane = `outline`)));
 	}
 	#fr(e) {
 		this.pendingInsertDestination = e, this.#w = destinationEntries(this.document?.roots ?? [], e), this.panelView !== `structure` && (this.panelView = `structure`, this.activePane === `inspector` && (this.activePane = `outline`), this.#ir(`structure`, this.panelScopeId)), (!this.libraryOpen || this.#pr() && this.activePane !== `library`) && this.#dr(), this.updateComplete.then(() => {
@@ -24251,11 +24206,7 @@ var KumweStudioElement = class extends i$19 {
 	}
 	#xr() {
 		let e = this.previewBinding, t = this.configuration?.session.sessionGeneration;
-		if (!this.#yr() || e === void 0 || t === void 0) {
-			this.#A !== void 0 && this.#A.teardown(`studio.preview/capability-revoked`), this.#A = void 0, this.#O = void 0, this.#k = void 0, this.previewState = `unavailable`, this.canvasGeometry = void 0;
-			return;
-		}
-		(this.#A === void 0 || this.#O !== e || this.#k !== t) && (this.#A?.teardown(`studio.preview/session-replaced`), this.#O = e, this.#k = t, this.#A = new StudioPreviewSurface(e, {
+		!this.#yr() || e === void 0 || t === void 0 ? (this.#A !== void 0 && this.#A.teardown(`studio.preview/capability-revoked`), this.#A = void 0, this.#O = void 0, this.#k = void 0, this.previewState = `unavailable`, this.canvasGeometry = void 0) : (this.#A === void 0 || this.#O !== e || this.#k !== t) && (this.#A?.teardown(`studio.preview/session-replaced`), this.#O = e, this.#k = t, this.#A = new StudioPreviewSurface(e, {
 			onActivated: (e) => {
 				this.#Wn(e, { notifyPreview: !1 });
 			},
@@ -24956,7 +24907,7 @@ async function setupStudioComposition() {
 	if (shell === null) return;
 	try {
 		const boot = JSON.parse(encoded.textContent ?? "");
-		if (boot.release !== "0.1.0-beta.11") throw new Error("Studio release binding mismatch.");
+		if (boot.release !== "0.1.0-beta.13") throw new Error("Studio release binding mismatch.");
 		const opened = await openHostSession(boot);
 		const advertised = new Set(opened.hostCapabilities);
 		const adapter = createStudioHttpHostAdapter(boot.endpoints.ports, {

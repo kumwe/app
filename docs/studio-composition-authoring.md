@@ -39,9 +39,9 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 
 ## Current App truth
 
-The pinned coordinated Studio family is `0.1.0-beta.11`; exact package and corpus bytes are recorded by
-[`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json). The beta label describes that
-coordinated Studio package family; it does **not** by itself prove Kumwe App's integrated journey.
+App uses Studio `0.1.0-beta.13`, Producer `0.8.0` and Extension SDK `0.4.1`.
+[`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json) records the exact packages.
+The block revisions, schemas and stored layouts did not change in the upgrade from beta.11.
 
 Content New and Content Edit mount the pinned, compiled Studio browser module in place for the exact PHP-resolved
 target. PHP opens an opaque authoring context and a hybrid host session per mount, emits one Producer-proven
@@ -140,6 +140,11 @@ runs the browser driver from the checkout against the installed ZIP on a separat
 It uses PHP's loopback server with testing configuration. The package contains production dependencies
 and compiled assets. Production bootstrap and the three-engine deployment checks remain separate.
 
+Once that blank-site test succeeds, the external driver installs signed extensions through the ZIP's
+own PHP services. The `@packaged-signed-target` journey saves a multiline summary and a two-column
+pattern, reopens the mapped item, then verifies both in the authenticated preview and on the published
+page. The application runs without the checkout's dependencies or test files.
+
 The journey is automated in `tests/Browser/studio-authoring.spec.ts` on Chromium desktop and mobile, with its
 interface locale as a parameter, and in `tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php`
 on every engine. The same spec proves keyboard-only operation, an accessible name and reading order for every
@@ -152,6 +157,18 @@ records the historical beta.3 assessment. The existing behavioral tests above es
 results; the inventory is not an additional release gate. Acceptance follows
 [ADR 0021](roadmap/decisions/0021-automated-acceptance-and-sampled-capacity.md): the maintainer's merge after every
 automated check is green is the acceptance, and no separate human qualification run exists.
+
+### Editing on the canvas and returning to the form
+
+The Blueprint canvas displays current values of bound Content fields, including unsaved changes.
+It shows text for rich content and available labels or identifiers for media and resource references.
+The local renderer does not fetch those resources or run authored markup. Use the authenticated
+preview after saving to inspect the actual PHP rendering of the accepted revision.
+
+After saving in Studio, **Use the structured form** opens the accepted item's edit page. Section
+links such as **Workflow** open the corresponding section with the current version and actions.
+If Studio still holds unsaved edits, cancel the discard prompt to keep working on them. For example,
+saving a reusable type leaves an item's draft values unsaved.
 
 ### When a saved layout depends on an unavailable block
 
@@ -167,12 +184,7 @@ replaces the checks on save, preview and publication.
 - **Extension target scope.** The [supported profile](#extension-reuse) binds a managed Content type to
   a signed declaration. Other resource stores, custom save operations and new field kinds need their own
   host implementation before admission.
-- **Host blocks on the page canvas.** Studio beta.11 renders the page canvas itself, because the hosted preview
-  stays disabled, and its renderer shows each App Content-field block as an "Unsupported Studio block
-  core/field-…" status line. Bound values appear in the Outline, the inspector, Content mode and the
-  accepted-revision preview. Rendering host blocks on the canvas is a Studio release item and reaches App with
-  the next re-pin.
-- **Per-item layout on beta.11.** The pinned shell has no "use the type's layout" action, so an author restores
+- **Per-item layout.** The pinned shell has no "use the type's layout" action, so an author restores
   inheritance by moving the blocks back to the type's arrangement. Its save confirmation lists consequences, not
   affected artifacts, so the consequence text names the item's entry and item Blueprint. In the Hybrid session
   the default section's field blocks can be reordered inside the section, while root nodes stay fixed. A
@@ -188,7 +200,8 @@ replaces the checks on save, preview and publication.
   still save, a type save that could no longer lock the block is refused, and an upgrade keeping the block's exact
   coordinates restores it. The signed App fixture contributes a reusable grid pattern. Every nested block
   must match an admitted dependency and its lock. The browser journey checks the expanded grid on save,
-  reopen, preview and publication. Content models still lack extension field kinds. Applying a versioned
+  reopen, preview and publication. A signed adapter can select the App's multiline control for a plain
+  string. Content models still lack extension field kinds. Applying a versioned
   composition migration also requires a supported predecessor and successor with an executable migration.
 
 The model-version composition route,
@@ -326,6 +339,13 @@ excludes mapped types. A client-supplied target ID or a resource of another owne
 selection. A change to the extension runtime generation invalidates open extension sessions, including
 pending saves and retries of earlier requests. Even if the same signed package is reactivated, reopen
 the item to start a new session. Stored entries and revisions remain intact.
+
+For a multiline editor, map the field's data key to a signed adapter in
+[`KUMWE_STUDIO_CONTENT_TARGETS`](configuration.md). PHP resolves the target and adapter from the same
+active package and grants the compiled control only for Content editing. The control applies to
+disclosed, unformatted strings at the top level. Focus alone leaves the item clean. Saving preserves
+line breaks. Removing the mapping restores the ordinary string editor after reopening the item.
+The portable document contains no executable extension code.
 
 ## Implementation sequence and outstanding work
 

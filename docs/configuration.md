@@ -98,6 +98,24 @@ The supported extension profile creates an item from the mapped type or edits an
 save only that item. The host controls permissions, renderer dependencies and layout policy. A mapping
 grants no access and cannot be supplied by a browser.
 
+An extension can offer a multiline editor for a plain string. Map the Content data key to the exact
+signed adapter ID in that site's target. For example, the App's signed browser test package adds a
+`summary-adapter` declaration to the SDK fixture.
+
+```dotenv
+KUMWE_STUDIO_CONTENT_TARGETS='[{"site":"default","contentTypeId":"2d4dad82-d352-48db-b32c-3fac0bbb89ee","targetId":"kumwe.contract-manifest-seven/product-content","fieldAdapters":{"summary":"kumwe.contract-manifest-seven/summary-adapter"}}]'
+```
+
+The adapter and its matching host binding must belong to the active target package. Use the target's
+exact Studio owner and version, a control ID in that package namespace, `fieldKinds: ["studio.field/string"]`
+and `requiredCapability: "kumwe.app/multiline"`. The host binding names just the kind and ID. Missing or
+incompatible adapters prevent the mapped editor from opening. App supplies the compiled control only
+for Content editing and keeps the existing permission, field disclosure and save checks.
+
+Use top-level data keys such as `summary`, even when Studio displays a different field ID. Missing,
+hidden, formatted and non-string fields receive no override. Changing a mapping requires reopening
+the editor. Removing `fieldAdapters` restores the ordinary controls without rewriting any model or item.
+
 `KUMWE_LOG_LEVEL` exists so log verbosity stops riding on `APP_DEBUG`. Turning debug on to chase one
 incident also widens the detail `ProblemDetailsMiddleware` puts into a 500 response, which turns a
 logging decision into a disclosure decision; the level variable changes only what is written. It accepts

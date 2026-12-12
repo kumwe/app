@@ -36,6 +36,7 @@ import type {
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
 import { insertStudioBlock } from './studio-insertion';
+import { studioFieldControls } from './studio-field-controls';
 
 const MOUNT_SELECTOR = '[data-kumwe-studio][data-studio-module-url]';
 
@@ -418,7 +419,7 @@ export async function setupStudioLaunch(): Promise<void> {
 
   const moduleUrl = mount.dataset.studioModuleUrl ?? '';
   const returnPath = mount.dataset.studioReturnPath ?? '/administrator/content';
-  let currentReturnPath = returnPath;
+  let savedReturnPath: string | undefined;
   let client: HostPortClient | undefined;
   let shell: KumweStudioContextualElement | undefined;
   let preview: { markStale(): void } = { markStale: () => undefined };
@@ -507,7 +508,10 @@ export async function setupStudioLaunch(): Promise<void> {
       if (routing.kind === 'operation-map' && authentication.kind === 'same-origin-session') {
         client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
       }
-      const registry = new imported.StudioAuthoringControlRegistry({ strictContentSecurityPolicy: true });
+      const registry = new imported.StudioAuthoringControlRegistry({
+        strictContentSecurityPolicy: true,
+        extensionControls: studioFieldControls(configuration),
+      });
       const messages = client === undefined ? undefined : await shellMessages(client).catch((error: unknown) => {
         console.error('Studio message catalogue unavailable; built-in labels remain.', error);
         return undefined;
@@ -538,27 +542,75 @@ export async function setupStudioLaunch(): Promise<void> {
     }
   };
 
-  toggle.addEventListener('click', () => {
-    const next: Surface = surface === 'studio' ? 'form' : 'studio';
+  const leaveStudio = (destination: string): boolean => {
+    if (shell?.dirty === true && !window.confirm(status.dataset.messageDiscard ?? 'Discard unsaved changes and return?')) {
+      return false;
+    }
+    leaving = true;
+    window.location.assign(destination);
+    return true;
+  };
+
+  const switchSurface = (next: Surface): void => {
+    // Keep an explicit URL in sync. Leaving ?surface=form on Studio would turn a later Workflow link
+    // into a fragment-only navigation and bypass the fresh PHP response.
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('surface')) {
+      url.searchParams.set('surface', next);
+      window.history.replaceState(window.history.state, '', url);
+    }
     rememberSurface(next);
     show(next);
-    if (next === 'studio') void launch();
+  };
+
+  // The original form can still create a second item or submit a superseded revision after a Studio save.
+  // Ask PHP for the accepted target's fields, workflow actions and version together.
+  const openForm = (section = ''): void => {
+    if (savedReturnPath === undefined) {
+      switchSurface('form');
+      return;
+    }
+    const destination = new URL(savedReturnPath, window.location.origin);
+    destination.searchParams.set('surface', 'form');
+    const locale = new URL(window.location.href).searchParams.get('locale');
+    if (locale !== null) destination.searchParams.set('locale', locale);
+    destination.hash = section;
+    leaveStudio(destination.href);
+  };
+
+  toggle.addEventListener('click', () => {
+    if (surface === 'studio') {
+      openForm();
+      return;
+    }
+    switchSurface('studio');
+    void launch();
   });
+
+  const sections = region.closest('[data-kis-surface]')?.querySelectorAll<HTMLAnchorElement>(
+    '[data-studio-form-sections] a[href^="#"]',
+  );
+  for (const link of sections ?? []) {
+    link.addEventListener('click', (event) => {
+      if (surface !== 'studio' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // A same-page anchor scrolls normally once the form is visible. A fresh page needs the fragment instead.
+      if (savedReturnPath !== undefined) event.preventDefault();
+      openForm(link.hash);
+    });
+  }
 
   mount.addEventListener('studio-contextual-return-request', (event) => {
     const detail = (event as CustomEvent<ReturnRequestDetail>).detail;
-    if (detail?.returnContext === undefined) return;
-    if (shell?.dirty === true && !window.confirm(status.dataset.messageDiscard ?? 'Discard unsaved changes and return?')) {
-      event.preventDefault();
-      return;
-    }
-    leaving = true;
-    window.location.assign(currentReturnPath);
+    if (detail?.returnContext !== undefined && !leaveStudio(savedReturnPath ?? returnPath)) event.preventDefault();
   });
 
   mount.addEventListener('studio-contextual-save-complete', (event) => {
     const next = returnPathOf((event as CustomEvent<SaveCompleteDetail>).detail);
-    if (next !== undefined) currentReturnPath = next;
+    if (next !== undefined) {
+      savedReturnPath = next;
+      // A save may have finished while the editor was switching surfaces.
+      if (surface === 'form') switchSurface('studio');
+    }
     status.textContent = status.dataset.messageSaved ?? 'Saved.';
     status.dataset.studioLaunchState = 'saved';
     preview.markStale();
@@ -590,8 +642,9 @@ export async function setupStudioLaunch(): Promise<void> {
   // Unsaved Studio work is protected the way the structured form's dirty state is: leaving the page
   // asks first, unless the editor already confirmed the shell's own return request.
   window.addEventListener('beforeunload', (event) => {
-    if (leaving || shell?.dirty !== true) return;
-    event.preventDefault();
+    if (!leaving && shell?.dirty === true) event.preventDefault();
+    // A dirty structured form can still veto this navigation.
+    leaving = false;
   });
 
   if (surface === 'form') {

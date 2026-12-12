@@ -936,13 +936,18 @@ test('draft lifecycle control sends the canonical publication envelope', async (
 
 test('private target authority hides and refuses publication despite the shared protocol permission', async ({ page }) => {
   await openDraftComposition(page);
-  await page.route('**/administrator/studio/session', async (route) => {
-    const response = await route.fetch();
-    const document = await response.json() as Record<string, unknown>;
-    await route.fulfill({
-      response,
-      json: { ...document, lifecycle: { canPublish: false, canUnpublish: true } },
-    });
+  // Keep the browser's authenticated request intact. Only change the private lifecycle grant
+  // delivered to the shell, leaving the shared protocol permission and server session unchanged.
+  await page.addInitScript(() => {
+    const request = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+      const response = await request(...args);
+      if (response.status !== 201 || new URL(response.url).pathname !== '/administrator/studio/session') {
+        return response;
+      }
+      const session = await response.json() as Record<string, unknown>;
+      return Response.json({ ...session, lifecycle: { canPublish: false, canUnpublish: true } }, { status: 201 });
+    };
   });
   let publicationAttempts = 0;
   await page.route('**/administrator/studio/ports/artifact/publish', async (route) => {
@@ -1294,21 +1299,31 @@ test('rapid superseded preview navigations stay hidden, ordered and cancel each 
   let markFirstDocumentClaimed = (): void => undefined;
   const firstDocumentRelease = new Promise<void>((resolve) => { releaseFirstDocument = resolve; });
   const firstDocumentClaimed = new Promise<void>((resolve) => { markFirstDocumentClaimed = resolve; });
-  let documentCount = 0;
   page.on('request', (request) => {
     if (!new URL(request.url()).pathname.endsWith('/ports/preview/cancel')) return;
     const body = request.postDataJSON() as { arguments?: { draftDigest?: string } };
     const digest = body.arguments?.draftDigest ?? 'unknown';
     cancellations.set(digest, (cancellations.get(digest) ?? 0) + 1);
   });
-  await page.route('**/administrator/studio/preview?*', async (route) => {
-    const response = await route.fetch();
-    documentCount += 1;
-    if (documentCount === 1) {
-      markFirstDocumentClaimed();
-      await firstDocumentRelease;
-    }
-    await route.fulfill({ response });
+  // Hold delivery of the first real iframe load after the server claims its single-use URL.
+  // Keep the original browser navigation and its authenticated response together.
+  await page.exposeFunction('holdFirstPreview', async () => {
+    markFirstDocumentClaimed();
+    await firstDocumentRelease;
+  });
+  await page.addInitScript(() => {
+    if (window !== window.top) return;
+    const intercept = (event: Event): void => {
+      const frame = event.target;
+      if (!(frame instanceof HTMLIFrameElement)
+        || !frame.src.startsWith(location.origin + '/administrator/studio/preview?')
+        || frame.contentWindow?.location.pathname !== '/administrator/studio/preview') return;
+      document.removeEventListener('load', intercept, true);
+      event.stopImmediatePropagation();
+      const bridge = window as unknown as { holdFirstPreview(): Promise<void> };
+      void bridge.holdFirstPreview().then(() => frame.dispatchEvent(new Event('load')));
+    };
+    document.addEventListener('load', intercept, true);
   });
 
   const shell = await openDraftComposition(page);
@@ -1354,34 +1369,39 @@ test('an in-flight render is cancelled concurrently and repeated same-digest cyc
   const firstGate = makeGate();
   let gate: Gate | undefined = firstGate;
   let cancellationGate: Gate | undefined;
-  await page.route('**/administrator/studio/ports/preview/render', async (route) => {
-    const body = route.request().postDataJSON() as {
-      arguments?: { payload?: { draftDigest?: string } };
-    };
-    renderDigests.push(body.arguments?.payload?.draftDigest ?? 'unknown');
-    const response = await route.fetch();
-    const held = gate;
-    gate = undefined;
-    if (held !== undefined) {
-      held.start();
-      await held.released;
-    }
-    await route.fulfill({ response });
-  });
   page.on('request', (request) => {
-    if (!new URL(request.url()).pathname.endsWith('/ports/preview/cancel')) return;
-    const body = request.postDataJSON() as { arguments?: { draftDigest?: string } };
-    cancelledDigests.push(body.arguments?.draftDigest ?? 'unknown');
+    const path = new URL(request.url()).pathname;
+    if (path.endsWith('/ports/preview/render')) {
+      const body = request.postDataJSON() as { arguments?: { payload?: { draftDigest?: string } } };
+      renderDigests.push(body.arguments?.payload?.draftDigest ?? 'unknown');
+    } else if (path.endsWith('/ports/preview/cancel')) {
+      const body = request.postDataJSON() as { arguments?: { draftDigest?: string } };
+      cancelledDigests.push(body.arguments?.draftDigest ?? 'unknown');
+    }
   });
-  await page.route('**/administrator/studio/ports/preview/cancel', async (route) => {
-    const response = await route.fetch();
-    const held = cancellationGate;
-    cancellationGate = undefined;
+  await page.exposeFunction('holdPreviewResponse', async (operation: 'render' | 'cancel') => {
+    const held = operation === 'render' ? gate : cancellationGate;
+    if (operation === 'render') gate = undefined;
+    else cancellationGate = undefined;
     if (held !== undefined) {
       held.start();
       await held.released;
     }
-    await route.fulfill({ response });
+  });
+  // A pause belongs between the server accepting a sequence and the shell observing its result.
+  // Keep cookies, CSRF, cancellation and request ordering under the browser's own fetch implementation.
+  await page.addInitScript(() => {
+    const request = window.fetch.bind(window);
+    window.fetch = async (...args) => {
+      const response = await request(...args);
+      const path = new URL(response.url).pathname;
+      if (path === '/administrator/studio/ports/preview/render'
+        || path === '/administrator/studio/ports/preview/cancel') {
+        const bridge = window as unknown as { holdPreviewResponse(operation: string): Promise<void> };
+        await bridge.holdPreviewResponse(path.endsWith('/render') ? 'render' : 'cancel');
+      }
+      return response;
+    };
   });
 
   const shell = await openDraftComposition(page);

@@ -7,6 +7,14 @@ on:
   schedule:
     - cron: '23 2 * * *'
   workflow_dispatch:
+  # Exercise both jobs against master when this workflow itself changes.
+  push:
+    branches: [master]
+    paths: ['.github/workflows/nightly.yml']
+  # Check this box in a same-repository PR description to run the browser matrix before merge.
+  pull_request:
+    branches: [master]
+    types: [opened, reopened, synchronize, edited]
 
 permissions:
   contents: read
@@ -18,6 +26,7 @@ concurrency:
 jobs:
   performance:
     name: Nightly performance breakpoint
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     services:
@@ -100,6 +109,10 @@ jobs:
 
   browser:
     name: Nightly browser breadth / ${{ matrix.database.name }}
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(github.event.pull_request.body, '- [x] Run nightly browser checks'))
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:
@@ -280,11 +293,14 @@ jobs:
 
       - name: Summarize first-attempt and retried results
         if: always()
+        shell: bash
         env:
           KUMWE_BROWSER_ENGINE: ${{ matrix.database.driver }}
-        run: >-
-          node tools/summarize-browser-attempts.mjs
-          --critical=tests/Browser/nightly-critical-journeys.json
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          node tools/summarize-browser-attempts.mjs --critical=tests/Browser/nightly-critical-journeys.json \
+            | tee test-results/browser-attempts.md
 
       - name: Enforce the nightly browser acceptance figures
         if: always()
@@ -317,6 +333,17 @@ jobs:
             cat "$report" >&2
             exit 1
           fi
+
+      - name: Upload the acceptance figures and errors separately from the traces
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: nightly-browser-summary-${{ matrix.database.driver }}
+          path: |
+            test-results/browser-attempts.json
+            test-results/browser-attempts.md
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload browser evidence
         if: always()

@@ -203,3 +203,33 @@ export async function tabStops(page: Page, count: number, key: 'Tab' | 'Shift+Ta
 
   return stops;
 }
+
+/**
+ * Read the same-origin, scriptless PHP preview from its parent. A frame locator would require
+ * Playwright to execute a selector inside the sandbox, which can stall in Firefox.
+ */
+export async function readAcceptedPreview(page: Page) {
+  const frame = page.locator('iframe[data-studio-contextual-preview]');
+  await expect(frame).toBeVisible();
+  await expect(frame).toHaveAttribute('sandbox', 'allow-same-origin');
+  return frame.evaluate((element: HTMLIFrameElement) => {
+    const doc = element.contentDocument;
+    if (!doc?.querySelector('[data-kis-surface="core.administrator.content-editor"]')) {
+      throw new Error('The accepted Content preview is unavailable.');
+    }
+    const values = (selector: string) => Array.from(doc.querySelectorAll<HTMLElement>(selector), (field) => {
+      const rect = field.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0 || doc.defaultView?.getComputedStyle(field).visibility !== 'visible') {
+        throw new Error('Hidden preview output for ' + selector);
+      }
+      return field.textContent?.trim() ?? '';
+    });
+    return {
+      markers: doc.querySelectorAll('[data-studio-preview-marker]').length,
+      text: values('.studio-preview-field-text'),
+      integers: values('.studio-preview-field-integer'),
+      booleans: values('.studio-preview-field-boolean'),
+      grids: values('.studio-preview-extension-grid'),
+    };
+  });
+}

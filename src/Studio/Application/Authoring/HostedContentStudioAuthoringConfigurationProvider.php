@@ -304,7 +304,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         string $csrfToken,
     ): stdClass {
         $resourceContext = $session->resourceContext();
-        $payloads = $this->catalog->contributionPayloads();
+        $payloads = $this->catalog->contributionPayloads($session->binding);
         $document = (object) [
             'contractVersion' => ContentStudioAuthoringDocuments::CONTRACT_VERSION,
             'kind' => 'studio-deployment',
@@ -323,7 +323,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         ];
         if ($payloads !== []) {
             $document->contributions = (object) [
-                'generation' => $this->catalog->contributionGeneration(),
+                'generation' => $this->catalog->contributionGeneration($session->binding),
                 'payloads' => $payloads,
             ];
         }
@@ -368,6 +368,13 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         $ports = [];
         foreach (self::PORTS as $id => $operations) {
             $ports[] = (object) ['id' => $id, 'version' => '1.0.0', 'operations' => $operations];
+        }
+        $capabilities = [];
+        if (
+            ($session->binding->fieldAdapters ?? []) !== []
+            && in_array('studio.permission/edit-content', $session->permissions, true)
+        ) {
+            $capabilities[] = (object) ['id' => ContentStudioTargetBinding::MULTILINE, 'version' => '1.0.0'];
         }
 
         return (object) [
@@ -415,7 +422,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
                 ],
                 'protocolVersions' => [RequestEnvelope::WIRE_PROTOCOL_VERSION],
                 'ports' => $ports,
-                'capabilities' => [],
+                'capabilities' => $capabilities,
             ],
             'limits' => (object) self::LIMITS,
             'features' => (object) self::FEATURES,

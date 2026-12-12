@@ -298,9 +298,24 @@ jobs:
       # and locale each result came from, so the evidence identifies its own run.
       - name: Summarize first-attempt and retried results
         if: always()
+        shell: bash
         env:
           KUMWE_BROWSER_ENGINE: ${{ matrix.database.driver }}
-        run: node tools/summarize-browser-attempts.mjs
+        run: |
+          set -euo pipefail
+          mkdir -p test-results
+          node tools/summarize-browser-attempts.mjs | tee test-results/browser-attempts.md
+
+      - name: Upload the browser results separately from the traces
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: browser-summary-${{ matrix.database.driver }}
+          path: |
+            test-results/browser-attempts.json
+            test-results/browser-attempts.md
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Upload browser and screenshot evidence
         if: always()

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Support;
 
+use Composer\InstalledVersions;
 use FilesystemIterator;
 use Kumwe\Extension\Package\PackageChecksum;
 use Kumwe\Extension\Package\PackageSignatureMessage;
@@ -87,7 +88,7 @@ final class ManifestSixExtensionFixture
         if ($zip->open($archive, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
             throw new RuntimeException('The Studio preview fixture archive cannot be opened.');
         }
-        $root = dirname(__DIR__, 2) . '/vendor/kumwe/extension-sdk/resources/fixtures/generations/manifest-6';
+        $root = InstalledVersions::getInstallPath('kumwe/extension-sdk') . '/resources/fixtures/generations/manifest-6';
         $dotted = str_replace('/', '.', $identifier);
         $phpNamespace = 'IntegrationStudioPreview\\R' . substr(hash('sha256', $identifier), 0, 12);
         $jsonNamespace = str_replace('\\', '\\\\', $phpNamespace);
@@ -208,7 +209,13 @@ final class ManifestSixExtensionFixture
         }
         $manifest = json_decode($contents, true, 64, JSON_THROW_ON_ERROR);
         $requirements = is_array($manifest) ? ($manifest['requires'] ?? null) : null;
-        if (!is_array($manifest) || !is_array($requirements)) {
+        if (
+            !is_array($manifest) || !is_array($requirements)
+            || !is_array($manifest['contributions'] ?? null)
+            || !is_array($manifest['contributions']['composition'] ?? null)
+            || !is_array($manifest['contributions']['composition']['documents'] ?? null)
+            || !is_array($manifest['contributions']['composition']['host_bindings'] ?? null)
+        ) {
             throw new RuntimeException('The Studio preview fixture manifest is invalid.');
         }
         $manifest['version'] = $version;

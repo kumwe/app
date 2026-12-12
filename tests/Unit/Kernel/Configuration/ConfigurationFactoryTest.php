@@ -567,6 +567,10 @@ final class ConfigurationFactoryTest extends TestCase
         $values['KUMWE_STUDIO_CONTENT_TARGETS'] = json_encode([
             ['site' => 'Default', 'contentTypeId' => strtoupper($type), 'targetId' => 'acme.catalog/product'],
             ['site' => 'branch:2', 'contentTypeId' => $type, 'targetId' => 'acme.books/title'],
+            [
+                'site' => 'branch:3', 'contentTypeId' => $type, 'targetId' => 'acme.books/title',
+                'fieldAdapters' => ['summary' => 'acme.books/multiline'],
+            ],
         ], JSON_THROW_ON_ERROR);
 
         $configuration = (new ConfigurationFactory())->create(new Environment($values));
@@ -574,6 +578,10 @@ final class ConfigurationFactoryTest extends TestCase
         self::assertSame([
             'default' => [$type => 'acme.catalog/product'],
             'branch:2' => [$type => 'acme.books/title'],
+            'branch:3' => [$type => [
+                'targetId' => 'acme.books/title',
+                'fieldAdapters' => ['summary' => 'acme.books/multiline'],
+            ]],
         ], $configuration->studioContentTargets);
     }
 
@@ -593,6 +601,7 @@ final class ConfigurationFactoryTest extends TestCase
             '[{}]',
             '[1]',
             str_replace('"site":', '"site":"elsewhere","site":', $json),
+            str_replace('}]', ',"fieldAdapters":{"body":"acme.catalog/a","body":"acme.catalog/b"}}]', $json),
             json_encode([$row, [...$row, 'site' => 'DEFAULT']], JSON_THROW_ON_ERROR),
         ];
         foreach (
@@ -608,6 +617,13 @@ final class ConfigurationFactoryTest extends TestCase
                 ['targetId' => 'acme.catalog'],
                 ['targetId' => 'acme.catalog/product/extra'],
                 ['permission' => 'admin'],
+                ['fieldAdapters' => null],
+                ['fieldAdapters' => []],
+                ['fieldAdapters' => ['body' => 'other.catalog/a']],
+                ['fieldAdapters' => ['body' => 'acme.catalog/invalid/id']],
+                ['fieldAdapters' => ['body' => 1]],
+                ['fieldAdapters' => ['body.path' => 'acme.catalog/a']],
+                ['fieldAdapters' => ['constructor' => 'acme.catalog/a']],
             ] as $change
         ) {
             $invalid[] = json_encode([[...$row, ...$change]], JSON_THROW_ON_ERROR);

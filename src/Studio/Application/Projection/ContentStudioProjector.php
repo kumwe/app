@@ -15,6 +15,7 @@ use Kumwe\Content\Domain\InvalidContentData;
 use Kumwe\Content\Domain\JsonSchemaValidator;
 use Kumwe\App\Studio\Domain\Projection\ContentBlueprintBinding;
 use Kumwe\App\Studio\Domain\Projection\EntryCompositionOverrides;
+use Kumwe\Extension\Spi\Contribution\CanonicalCompositionDocument;
 use Kumwe\Producer\Canonical\CanonicalJson;
 use Kumwe\Producer\Schema\StudioDocumentSchemaRegistry;
 use Kumwe\App\Studio\Domain\Projection\StudioProjectionRejection;
@@ -101,6 +102,7 @@ final readonly class ContentStudioProjector
      * @param   ExecutionContext          $context     Authorized actor and site.
      * @param   ContentTypeDefinition     $definition  Exact published Content definition version.
      * @param   ?ContentBlueprintBinding  $binding     Optional Blueprint selected for that exact version.
+     * @param   array<string, CanonicalCompositionDocument>  $fieldAdapters  Admitted controls by source field.
      *
      * @return  stdClass  Schema-valid Studio `content-model` document.
      *
@@ -112,6 +114,7 @@ final readonly class ContentStudioProjector
         ExecutionContext $context,
         ContentTypeDefinition $definition,
         ?ContentBlueprintBinding $binding = null,
+        array $fieldAdapters = [],
     ): stdClass {
         if ($definition->site->identifier() !== $context->site()->identifier()) {
             throw new StudioProjectionRejected(StudioProjectionRejection::InvalidDocument, '/owner');
@@ -134,7 +137,7 @@ final readonly class ContentStudioProjector
             if (!$this->disclosure->mayDescribe($context, $definition, $field->key)) {
                 continue;
             }
-            $fields[] = $this->field(
+            $projected = $this->field(
                 $binding?->fieldId($field->key) ?? 'data_' . $field->key,
                 $field->key,
                 $field->schema,
@@ -142,6 +145,17 @@ final readonly class ContentStudioProjector
                 [$field->key],
                 $order++,
             );
+            // Bind by source key only after disclosure. A field may have a different Blueprint ID
+            // or a different kind on a previous immutable type revision.
+            if (
+                isset($fieldAdapters[$field->key])
+                && $projected->kind === 'string'
+                && !isset($field->schema['format'])
+                && $projected->authoring instanceof stdClass
+            ) {
+                $projected->authoring->control = $fieldAdapters[$field->key]->document()->control;
+            }
+            $fields[] = $projected;
         }
         if (count($fields) > 1000) {
             throw new StudioProjectionRejected(

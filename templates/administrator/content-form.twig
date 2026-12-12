@@ -16,7 +16,7 @@
       {% block actions %}<div class="page-actions"><a class="button" href="/administrator/content">{{ t('core.administrator.content_form.back_to_content') }}</a>{% if entry and entry.public_url %}<a class="button" href="{{ entry.public_url }}" target="_blank" rel="noopener">{{ t('core.administrator.content_form.view_page') }}</a>{% endif %}</div>{% endblock %}
     {% endembed %}
 
-    <nav class="kis-phase-five-section-nav" aria-label="{{ t('core.administrator.content_form.content_editor_sections') }}">
+    <nav class="kis-phase-five-section-nav" data-studio-form-sections aria-label="{{ t('core.administrator.content_form.content_editor_sections') }}">
       <a href="#content-details">{{ t('core.administrator.business_choices.details') }}</a>
       <a href="#content-fields">{{ t('core.administrator.content_form.content_fields') }}</a>
       <a href="#content-publication">{{ t('core.administrator.business_definitions.publication') }}</a>

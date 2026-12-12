@@ -7,6 +7,7 @@ namespace Kumwe\App\Tests\Unit\Studio\Infrastructure\Authoring;
 use Kumwe\App\Extension\Application\Trust\TrustStoreRepository;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextRefused;
 use Kumwe\App\Studio\Infrastructure\Authoring\ExtensionContentStudioTargetBindings;
+use Kumwe\App\Tests\Support\ManifestSevenExtensionFixture;
 use Kumwe\App\Tests\Support\StudioAuthoringTargetFixtures;
 use Kumwe\Producer\Canonical\CanonicalJson;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -63,6 +64,49 @@ final class ExtensionContentStudioTargetBindingsTest extends TestCase
             ['default' => [self::TYPE => 'kumwe.contract-manifest-seven/missing']],
             1,
         );
+
+        $this->expectException(ContentStudioAuthoringContextRefused::class);
+        $bindings->forModel('default', self::TYPE);
+    }
+
+    /** @return iterable<string, array{string, mixed}> */
+    public static function incompatibleAdapters(): iterable
+    {
+        yield 'unavailable' => ['id', 'kumwe.contract-manifest-seven/missing'];
+        yield 'foreign control' => ['control', 'other.catalog/editor'];
+        yield 'unsupported capability' => ['requiredCapability', 'kumwe.app/rich-text'];
+        yield 'unsupported field' => ['fieldKinds', ['studio.field/integer']];
+        yield 'different owner' => ['owner', (object) ['id' => 'other.catalog/fields', 'version' => '1.0.0']];
+    }
+
+    #[DataProvider('incompatibleAdapters')]
+    public function testAnExplicitAdapterMustResolveToTheSupportedOwnerAndControl(string $member, mixed $value): void
+    {
+        [$release, $entry] = self::targetPublication();
+        $namespace = 'kumwe.contract-manifest-seven';
+        $manifest = CanonicalJson::decode(ManifestSevenExtensionFixture::withSummaryAdapter(
+            $release['manifest'],
+            $namespace,
+        ));
+        $composition = $manifest->contributions->composition;
+        $declaration = $composition->documents[array_key_last($composition->documents)];
+        $adapter = CanonicalJson::decode($declaration->canonical);
+        $adapter->{$member} = $value;
+        $declaration->canonical = CanonicalJson::stringify($adapter);
+        $composition->host_bindings[array_key_last($composition->host_bindings)]->id = $adapter->id;
+        $release['manifest'] = CanonicalJson::stringify($manifest);
+        $entry['contributions'] = json_decode($release['manifest'], true, 64, JSON_THROW_ON_ERROR)['contributions'];
+        $trust = self::probeTrustStore(self::probeRepository(
+            self::createStub(TrustStoreRepository::class),
+            [$release['identifier']],
+            $release,
+        ));
+        [$registries] = self::loadTarget($entry, $trust);
+        self::assertNotNull($registries->studioAuthoringTargets()->find(self::TARGET));
+        $bindings = new ExtensionContentStudioTargetBindings($registries, ['default' => [self::TYPE => [
+            'targetId' => self::TARGET,
+            'fieldAdapters' => ['summary' => $namespace . '/summary-adapter'],
+        ]]], 1);
 
         $this->expectException(ContentStudioAuthoringContextRefused::class);
         $bindings->forModel('default', self::TYPE);
