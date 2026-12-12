@@ -59,7 +59,7 @@ final class ProductionArtifactsTest extends TestCase
     {
         $compose = $this->contents('compose.production.yaml');
 
-        foreach (['web:', 'app:', 'worker:', 'scheduler:', 'migrate:', 'database:', 'redis:'] as $service) {
+        foreach (['web:', 'app:', 'worker:', 'exports:', 'scheduler:', 'migrate:', 'database:', 'redis:'] as $service) {
             self::assertStringContainsString($service, $compose);
         }
 
@@ -376,7 +376,7 @@ final class ProductionArtifactsTest extends TestCase
         self::assertStringContainsString('KUMWE_ACCEPTANCE_ASSET_MANIFEST', $acceptance);
         self::assertStringContainsString('KUMWE_ACCEPTANCE_ASSET_STATE', $acceptance);
         self::assertStringContainsString('$source_private/report-exports/objects', $acceptance);
-        self::assertStringContainsString('app web worker scheduler', $acceptance);
+        self::assertStringContainsString('app web worker scheduler exports', $acceptance);
         self::assertStringContainsString(
             'exec -T app /usr/local/bin/kumwe-entrypoint sh -euc',
             str_replace("\\\n            ", '', $acceptance),
@@ -439,7 +439,7 @@ final class ProductionArtifactsTest extends TestCase
         self::assertStringContainsString('kumwe.asset-inspection-example.integration', $driver);
         self::assertStringContainsString('business-report export', $driver);
         self::assertStringContainsString('kumwe_business_report_execute', $driver);
-        self::assertStringContainsString('--force-recreate app web worker scheduler', $driver);
+        self::assertStringContainsString('--force-recreate app web worker scheduler exports', $driver);
         self::assertStringContainsString('$database->quoteSingleIdentifier($table->physicalName)', $support);
         self::assertStringNotContainsString('$tables->quoted($table->physicalName)', $support);
 
@@ -460,13 +460,13 @@ final class ProductionArtifactsTest extends TestCase
         self::assertStringNotContainsString('sleep ', $boundedDrain);
 
         $initialDrain = strpos($driver, "\ndrain_integrations\n");
-        $baselineStop = strpos($driver, "\n    compose --profile automation stop worker scheduler\n");
+        $baselineStop = strpos($driver, "\n    compose --profile automation stop worker scheduler exports\n");
         $baselineDrain = strpos($driver, "\n    drain_existing_integrations\n");
         $packageBuild = strpos($driver, 'app php bin/kumwe extension:build');
-        $packageRestart = strpos($driver, '--force-recreate app web worker scheduler', $packageBuild);
+        $packageRestart = strpos($driver, '--force-recreate app web worker scheduler exports', $packageBuild);
         $exerciseStop = strpos(
             $driver,
-            "\ncompose --profile automation stop worker scheduler\n",
+            "\ncompose --profile automation stop worker scheduler exports\n",
             $packageRestart === false ? 0 : $packageRestart,
         );
         $firstExerciseToken = strpos(
@@ -481,7 +481,7 @@ final class ProductionArtifactsTest extends TestCase
         );
         $lifecycleStop = strpos(
             $driver,
-            "\ncompose --profile automation stop worker scheduler\n",
+            "\ncompose --profile automation stop worker scheduler exports\n",
             $lifecycleRefresh === false ? 0 : $lifecycleRefresh,
         );
         $finalDrain = strpos(
@@ -536,7 +536,7 @@ final class ProductionArtifactsTest extends TestCase
         );
         $restart = strpos(
             $acceptance,
-            'restart app web worker scheduler',
+            'restart app web worker scheduler exports',
             $preRestartAuthorization === false ? 0 : $preRestartAuthorization,
         );
         $postRestartAuthorization = strpos(

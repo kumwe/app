@@ -49,8 +49,8 @@ read_job() {
 }
 
 daemon_instances() {
-    docker inspect "$(compose ps -q scheduler)" "$(compose ps -q worker)" \
-        | jq -ce 'select(length == 2 and all(.[]; .State.Running)) | map([.Id, .State.StartedAt])'
+    docker inspect "$(compose ps -q scheduler)" "$(compose ps -q worker)" "$(compose ps -q exports)" \
+        | jq -ce 'select(length == 3 and all(.[]; .State.Running)) | map([.Id, .State.StartedAt])'
 }
 
 if [[ "${1:-}" == verify ]]; then
@@ -63,13 +63,13 @@ fi
 [[ "${1:-}" == exercise ]] || { echo 'Expected exercise or verify.' >&2; exit 1; }
 
 # Preserve the isolated one-shot check before the daemons start.
-compose stop worker scheduler
+compose stop worker scheduler exports
 schedule="$(create_schedule deployment-acceptance deployment-acceptance)"
 compose exec -T app /usr/local/bin/kumwe-entrypoint php bin/kumwe schedule:run
 compose exec -T app /usr/local/bin/kumwe-entrypoint php bin/kumwe queue:work --queue=deployment-acceptance --once
 read_job "$schedule" deployment-acceptance | jq -e 'select(.status == "completed")'
 
-compose up --detach --wait worker scheduler
+compose up --detach --wait worker scheduler exports
 instances="$(daemon_instances)"
 schedule="$(create_schedule deployment-daemons default)"
 # The scheduler polls every 15 seconds. Allow several passes on a loaded runner.

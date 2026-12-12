@@ -36,10 +36,11 @@ php bin/kumwe queue:work --queue=exports --sleep-ms=1000
 php bin/kumwe schedule:run --loop
 ```
 
-Production Compose runs the same commands as dedicated services:
+Production Compose runs the default queue on `worker`, the exports queue on `exports` and the scheduler on
+`scheduler`. All three share the automation profile. Start them together.
 
 ```bash
-docker compose -f compose.production.yaml --profile automation up -d worker scheduler
+docker compose -f compose.production.yaml --profile automation up -d --wait worker scheduler exports
 ```
 
 Use `queue:work --once` and `schedule:run` without `--loop` for deployment smoke tests. A built-in recurring schedule purges expired administrator sessions every 15 minutes.
@@ -47,8 +48,7 @@ Use `queue:work --once` and `schedule:run` without `--loop` for deployment smoke
 The development server (`tools/development-server.sh`, used by development Compose and the browser test
 harness) supervises one `queue:work --queue=exports` worker beside the HTTP server, so a CSV export
 queued from a report or record workspace completes without a manually started worker. The supervisor
-restarts the worker whenever extension reconciliation publishes a new runtime generation. Every other
-queue still requires an explicitly started worker, exactly as in production.
+restarts the worker whenever extension reconciliation publishes a new runtime generation. In production, provision another worker for each additional queue.
 
 ## Manage schedules
 

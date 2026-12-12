@@ -72,6 +72,8 @@ Start from `.env.example` for development. Production Compose maps operator-faci
 | `KUMWE_STUDIO_CONTENT_TARGETS` | JSON list of site and Content type bindings to trusted extension targets | `[]` keeps all types on the core editor |
 | `EXTENSIONS_ALLOW_UNSIGNED_LOCAL` | Allow unsigned local packages | `false` in production |
 
+### Studio browser assets
+
 `KUMWE_STUDIO_BROWSER_BASE_URL` decides where a browser fetches the two Studio runtime assets the App never
 serves itself: the contextual authoring module the Content editor mounts and the enhancement runtime published
 pages defer. Producer pins both to exact package paths and subresource-integrity values, so whichever origin is
@@ -80,6 +82,18 @@ the public npm registry CDN; an exact HTTPS mirror or a site-absolute path (for 
 the web server from an extracted copy of the eight packages) keeps the same `<package>@<version>/dist/browser/`
 layout. Only the configured origin is added to the `script-src` directive of the pages that load it; every
 other directive stays same-origin.
+
+For production Compose, export `KUMWE_STUDIO_BROWSER_BASE_URL` before starting the services. Serve the
+versioned paths under that base. Copy both files listed in `browser_artifacts.resolved_assets` in the
+locked Producer package's `resources/studio-contract/PIN.json`. The source path is relative to the PIN file.
+Use `<package>@<version>/<package_path>` at the mirror, using the exact version from the `packages`
+map. Keep the redistribution files and verify each file against its SHA-256 digest. An HTTPS mirror on
+a different origin must allow cross-origin module loads from the site. A site-absolute base requires the
+reverse proxy or web server to serve that path. Recreate App after changing the setting. With external
+requests blocked, verify that the editor opens, saves and reloads, and the published page loads the
+enhancement runtime from the intended origin.
+
+### Studio content targets
 
 Set `KUMWE_STUDIO_CONTENT_TARGETS` in the deployment environment to route a specific site's Content type
 to a signed extension editor. For example, a site with the schema-seven SDK fixture installed could use

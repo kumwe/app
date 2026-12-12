@@ -64,6 +64,7 @@ export KUMWE_REPLICA_ID=administrator-demo-1
 # the provisioned staff and portal sign-ins (KUMWE_DEMO_ACCESS=false opts out; the
 # generated credentials land in the state directory, never in the repository).
 export KUMWE_SITE_CONTENT_PROFILE=documentation
+export KUMWE_BUSINESS_PROFILE=vdm
 export KUMWE_BUSINESS_DEMO=true
 export KUMWE_DB_DRIVER=mariadb
 export KUMWE_DB_PORT=3306
@@ -171,7 +172,7 @@ if [[ "${KUMWE_DEMO_EXTENSIONS:-true}" != false ]]; then
     unset administrator_password
 fi
 
-"${compose[@]}" --profile automation up --detach --wait app web worker scheduler
+"${compose[@]}" --profile automation up --detach --wait app web worker scheduler exports
 curl --fail --silent --show-error --retry 20 --retry-connrefused \
     "http://127.0.0.1:$http_port/health/ready" >/dev/null
 

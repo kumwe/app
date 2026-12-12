@@ -119,7 +119,7 @@ test("one immutable manifest binds every image and distribution to every mandato
 
 test("substituted artifacts, missing subjects and wrong source cannot qualify", () => fixture((root, manifest, save) => {
   assert.throws(() => verify(root, "d".repeat(40), version));
-  assert.throws(() => verify(root, commit, "2.0.0"));
+  assert.throws(() => verify(root, commit, version === base ? `${base}-rc.1` : base));
   writeFileSync(join(root, `kumwe-composer-${version}.zip`), "substituted source ZIP");
   assert.throws(() => verify(root, commit, version), /digest mismatch/);
   manifest.artifacts.pop();
@@ -148,16 +148,17 @@ test("changed image manifest and incomplete, failed or previous-attempt receipts
   },
 ));
 
-test("prerelease promotion preserves digests, refuses occupied aliases and leaves stable aliases alone", () => fixture(
+for (const release of [`${base}-rc.1`, base]) {
+  test(`promotion of ${release} preserves digests and publishes only the selected aliases`, () => fixture(
   (root, manifest) => {
-    const version = `${base}-rc.1`;
-    manifest.release = version;
-    const script = resolve("tools/promote-release-images.sh");
-    const bin = join(root, "bin");
-    mkdirSync(bin);
-    mkdirSync(join(root, "dist"));
-    writeFileSync(join(root, "dist/kumwe-release-manifest.json"), JSON.stringify(manifest));
-    writeFileSync(join(bin, "curl"), `#!/bin/bash
+      const version = release;
+      manifest.release = version;
+      const script = resolve("tools/promote-release-images.sh");
+      const bin = join(root, "bin");
+      mkdirSync(bin);
+      mkdirSync(join(root, "dist"));
+      writeFileSync(join(root, "dist/kumwe-release-manifest.json"), JSON.stringify(manifest));
+      writeFileSync(join(bin, "curl"), `#!/bin/bash
 set -eu
 if [[ "$*" == *https://ghcr.io/token* ]]; then
   printf '{"token":"test-token"}'
@@ -175,7 +176,7 @@ case "$MOCK_STATUS" in
   *) printf 200 ;;
 esac
 `, { mode: 0o755 });
-    writeFileSync(join(bin, "docker"), `#!/bin/bash
+      writeFileSync(join(bin, "docker"), `#!/bin/bash
 set -eu
 printf '%s\\n' "$*" >> "$MOCK_TRACE"
 if [[ "$*" == *'imagetools inspect'* ]]; then
@@ -185,28 +186,35 @@ if [[ "$*" == *'imagetools inspect'* ]]; then
   printf '"%s"' "$image_digest"
 fi
 `, { mode: 0o755 });
-    const trace = join(root, "docker-calls");
-    const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_ACTOR: "test",
-      GH_TOKEN: "test-token", KUMWE_RELEASE_VERSION: version, KUMWE_RELEASE_COMMIT: commit,
-      APP_DIGEST: manifest.images.application.digest, WEB_DIGEST: manifest.images.web.digest,
-      MOCK_TRACE: trace, MOCK_COPY: "same" };
-    for (const status of ["mismatch", "unauthorized"]) {
-      assert.throws(() => execFileSync("bash", [script], { cwd: root, env: { ...env, MOCK_STATUS: status },
-        stdio: "pipe" }));
-      assert.equal(existsSync(trace), false, "Both image aliases must be checked before any promotion.");
-    }
-    for (const status of ["missing", "same"]) {
-      execFileSync("bash", [script], { cwd: root, env: { ...env, MOCK_STATUS: status }, stdio: "pipe" });
-      const calls = readFileSync(trace, "utf8");
-      assert.ok(calls.includes("--prefer-index=false"));
-      assert.ok(calls.includes(`app:${version}`));
-      assert.ok(calls.includes(`web:${commit}`));
-      assert.doesNotMatch(calls, /:(?:latest|2|2\.0)(?:\s|$)/);
-    }
-    assert.throws(() => execFileSync("bash", [script], { cwd: root,
-      env: { ...env, MOCK_STATUS: "missing", MOCK_COPY: "changed" }, stdio: "pipe" }));
-  },
-));
+      const trace = join(root, "docker-calls");
+      const env = { ...process.env, PATH: `${bin}:${process.env.PATH}`, GITHUB_ACTOR: "test",
+        GH_TOKEN: "test-token", KUMWE_RELEASE_VERSION: version, KUMWE_RELEASE_COMMIT: commit,
+        APP_DIGEST: manifest.images.application.digest, WEB_DIGEST: manifest.images.web.digest,
+        MOCK_TRACE: trace, MOCK_COPY: "same" };
+      for (const status of ["mismatch", "unauthorized"]) {
+        assert.throws(() => execFileSync("bash", [script], { cwd: root, env: { ...env, MOCK_STATUS: status },
+          stdio: "pipe" }));
+        assert.equal(existsSync(trace), false, "Both image aliases must be checked before any promotion.");
+      }
+      for (const status of ["missing", "same"]) {
+        execFileSync("bash", [script], { cwd: root, env: { ...env, MOCK_STATUS: status }, stdio: "pipe" });
+        const calls = readFileSync(trace, "utf8");
+        rmSync(trace);
+        assert.ok(calls.includes("--prefer-index=false"));
+        assert.ok(calls.includes(`app:${version}`));
+        assert.ok(calls.includes(`web:${commit}`));
+        const expected = [version, commit];
+        if (release === base) expected.push(base.slice(0, base.lastIndexOf(".")), "2", "latest");
+        const promoted = [...calls.matchAll(/--tag ghcr\.io\/kumwe\/app\/(app|web):([^\s]+)/g)].map(([, image, tag]) =>
+          `${image}:${tag}`);
+        assert.deepEqual(promoted, expected.flatMap((tag) => [`app:${tag}`, `web:${tag}`]));
+      }
+      assert.throws(() => execFileSync("bash", [script], { cwd: root,
+        env: { ...env, MOCK_STATUS: "missing", MOCK_COPY: "changed" }, stdio: "pipe" }));
+      assert.doesNotMatch(readFileSync(trace, "utf8"), /:(?:latest|2|2\.0)(?:\s|$)/);
+    },
+  ));
+}
 
 test("the Composer archive excludes the runtime state and installed packages a tested checkout carries", () => {
   const excluded = JSON.parse(readFileSync("composer.json", "utf8")).archive.exclude;
