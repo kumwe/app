@@ -17,4 +17,12 @@ jobs:
         run: |
           set -euo pipefail
           gh api --allow-escape-sequences repos/kumwe/app/actions/jobs/150595656609/logs > "$RUNNER_TEMP/journeys.log"
-          sed -n '/### Browser journeys/,/Upload browser and screenshot evidence/p' "$RUNNER_TEMP/journeys.log" | cut -c1-600 | sed 's/^/Report /' | tail -2400
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          import { stripVTControlCharacters } from 'node:util'
+          const log = stripVTControlCharacters(readFileSync(process.env.RUNNER_TEMP + '/journeys.log', 'utf8'))
+          const lines = log.split(/[\r\n]+/).map(line => line.replace(/^[0-9:T.Z-]+ /, '')).filter(line => !line.includes('[WebServer]'))
+          const index = lines.findIndex(line => /1\) \[(mobile|desktop)-chromium\]/.test(line))
+          const end = lines.findIndex((line,i) => i > index && /### Browser journeys/.test(line))
+          for (const line of lines.slice(Math.max(0,index),end).filter(l=>l.trim()).slice(-1000)) console.log('Evidence '+line.slice(0,480))
+          JS
