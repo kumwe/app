@@ -9,6 +9,9 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\MySQL84Platform;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use Kumwe\App\Identity\Application\Authentication\AuthenticatedPrincipal;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
+use Kumwe\Context\Value\AuthenticationStrength;
+use Kumwe\Context\Value\SiteContext;
 use Kumwe\App\Identity\Application\Authentication\PrincipalGrant;
 use Kumwe\Access\Capability;
 use Kumwe\Access\GrantScope;
@@ -76,6 +79,59 @@ final class DoctrineAccessTokenVerifierTest extends TestCase
             Capability::fromString('content.update'),
             [GrantScope::named('content_type', 'events')],
         ));
+    }
+
+    public function testManagementDelegationSurvivesProductionTimestampPrecision(): void
+    {
+        $issuer = AuthorizationContext::principal(['users.manage'])->context(
+            SiteContext::default(),
+            AuthenticationStrength::Password,
+            'operator',
+        );
+        $issued = new DateTimeImmutable('2026-08-04T11:59:00.123400Z');
+        $token = IdentityWriteDelegation::markCredential(
+            str_repeat('a', 64),
+            $issuer,
+            ['users.manage'],
+            $issued,
+            $issued->modify('+15 minutes'),
+        );
+
+        foreach (
+            [
+                ['11:59:00.123400', '12:14:00.123400', true],
+                ['11:59:00.1234', '12:14:00.1234', true],
+                ['11:59:00', '12:14:00', true],
+                ['11:59:00.1234', '12:14:00.123401', false],
+                ['11:59:00', '12:14:00.0000001', false],
+                ['11:59:00', '12:13:60', false],
+            ] as [$created, $expires, $allowed]
+        ) {
+            $database = $this->createStub(Connection::class);
+            $database->method('getDatabasePlatform')->willReturn(new MySQL84Platform());
+            $database->method('quoteSingleIdentifier')->willReturnCallback(static fn (string $name): string => $name);
+            $database->method('fetchAssociative')->willReturn([
+                'id' => '018f22e2-7c8b-7ab0-8f3a-88e8026bb399',
+                'subject_id' => self::SUBJECT,
+                'capabilities' => '["users.manage"]',
+                'created_at' => '2026-08-04 ' . $created,
+                'expires_at' => '2026-08-04 ' . $expires,
+                'last_used_at' => '2026-08-04 12:00:00',
+                'security_epoch' => 1,
+            ]);
+            $database->method('fetchAllAssociative')->willReturn([
+                ['capability' => 'users.manage', 'scope_type' => 'global', 'scope_identifier' => null],
+            ]);
+            $verifier = new DoctrineAccessTokenVerifier(
+                $database,
+                new TableNames($database, 'kumwe_'),
+                $this->clock(),
+                AuthorizationContext::provenance(),
+            );
+            $principal = $verifier->verify($token, 'kumwe-cli', 'management', 'default');
+            self::assertNotNull($principal);
+            self::assertSame($allowed, $principal->identityWriteDelegation() !== null, $expires);
+        }
     }
 
     public function testRejectsMalformedTokenBeforeDatabaseLookup(): void

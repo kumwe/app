@@ -29,14 +29,20 @@ openssl rand -base64 32 | tr -d '\n' > /srv/kumwe/secrets/redis-password
 chmod 0600 /srv/kumwe/secrets/*
 ```
 
-Set deployment inputs in a protected service environment or operator shell:
+From the directory containing the verified `kumwe-release-manifest.json`, use Bash and `jq` to bind
+the release and both image digests to that same manifest. Persist these settings in your protected
+service environment.
 
 ```bash
-read -r -p 'Signed release version including any prerelease suffix: ' version
-export KUMWE_RELEASE="${version#v}"
-[[ "$KUMWE_RELEASE" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
-export KUMWE_APP_IMAGE_REF="ghcr.io/kumwe/app/app:${KUMWE_RELEASE:?}"
-export KUMWE_WEB_IMAGE_REF="ghcr.io/kumwe/app/web:${KUMWE_RELEASE:?}"
+set -euo pipefail
+manifest=kumwe-release-manifest.json
+release="$(jq -er '.release' "$manifest")"
+[[ "$release" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[1-9][0-9]*)?$ ]] || exit 1
+app_image="$(jq -er '.images.application | .reference + "@" + .digest' "$manifest")"
+web_image="$(jq -er '.images.web | .reference + "@" + .digest' "$manifest")"
+export KUMWE_RELEASE="$release"
+export KUMWE_APP_IMAGE_REF="$app_image"
+export KUMWE_WEB_IMAGE_REF="$web_image"
 export KUMWE_BASE_URL=https://cms.example.org
 export KUMWE_TRUSTED_HOSTS=cms.example.org
 export KUMWE_TRUSTED_PROXIES=10.20.0.10
@@ -51,7 +57,7 @@ export KUMWE_DB_PASSWORD_FILE=/srv/kumwe/secrets/database-password
 export KUMWE_REDIS_PASSWORD_FILE=/srv/kumwe/secrets/redis-password
 ```
 
-Production change control should replace version tags with verified digests. To select MySQL or PostgreSQL, add the coherent variables from [Deployment](deploy.md#database-choice).
+Keep the digests with the deployment record. To select MySQL or PostgreSQL, add the coherent variables from [Deployment](deploy.md#database-choice).
 
 The example above installs the default Kumwe documentation site and the separate VDM business demonstration. For a
 clean production database with no example pages or business records, set both values before the first migration:
@@ -103,16 +109,25 @@ that a scheduled job completes in one attempt and retains its ID and completion 
 ### 3. Create the owner
 
 ```bash
-install -m 0600 /dev/null /srv/kumwe/secrets/administrator-password
-# Put a password of at least 12 characters in the file.
-docker compose -f compose.production.yaml run --rm \
-  --volume /srv/kumwe/secrets/administrator-password:/run/secrets/administrator-password:ro \
-  app php bin/kumwe user:create-admin \
-  --email=owner@example.com \
-  --name="Site owner" \
-  --password-file=/run/secrets/administrator-password
-rm /srv/kumwe/secrets/administrator-password
+(
+  set -euo pipefail
+  IFS= read -r -s -p 'Owner password (at least 12 characters): ' owner_password
+  printf '\n'
+  printf %s "$owner_password" | docker compose -f compose.production.yaml run --rm -T --no-deps app sh -euc '
+    umask 077
+    password_file="$(mktemp)"
+    trap '\''rm -f "$password_file"'\'' EXIT
+    cat > "$password_file"
+    php bin/kumwe user:create-admin \
+      --email=owner@example.com \
+      --name="Site owner" \
+      --password-file="$password_file"
+  '
+)
 ```
+
+The container creates the temporary password file under the service account in its in-memory `/tmp`.
+The password travels through standard input and stays out of container arguments and environment variables.
 
 Open the canonical `/administrator` URL, sign in, and follow [Administrator](../administration.md).
 
@@ -125,7 +140,9 @@ prerelease suffix. Run the following in a protected terminal as the deployment a
 
 ```bash
 read -r -p 'Exact Kumwe App version from Packagist: ' version
-composer create-project --no-dev --prefer-dist kumwe/app /srv/kumwe "${version#v}"
+release="${version#v}"
+[[ "$release" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[1-9][0-9]*)?$ ]] || exit 1
+composer create-project --no-dev --prefer-dist kumwe/app /srv/kumwe "$release"
 ```
 
 The post-create hook asks for the canonical HTTPS URL, initial site-content and business-demo profiles,
@@ -176,7 +193,7 @@ Example extraction:
 ```bash
 read -r -p 'Verified ZIP release version including any prerelease suffix: ' version
 release="${version#v}"
-[[ "$release" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
+[[ "$release" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[1-9][0-9]*)?$ ]] || exit 1
 install -d -m 0750 "/srv/kumwe/releases/${release:?}"
 unzip -q "kumwe-app-$release.zip" -d "/srv/kumwe/releases/$release"
 cd "/srv/kumwe/releases/$release"

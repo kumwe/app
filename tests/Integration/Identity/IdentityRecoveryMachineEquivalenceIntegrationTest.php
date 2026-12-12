@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Integration\Identity;
 
+use DateTimeImmutable;
 use Kumwe\App\Delivery\Console\Command\ManageAccessCommand;
 use Kumwe\App\Delivery\Console\Command\SecurityEventsCommand;
 use Kumwe\App\Delivery\Http\Api\Identity\AccessControlApiHandler;
@@ -95,6 +96,49 @@ final class IdentityRecoveryMachineEquivalenceIntegrationTest extends TestCase
         foreach ([$restEvents['body'], $cliEvents['stdout'], $mcpEvents['value']] as $document) {
             self::assertIsArray($document);
             self::assertSame(self::ids($expected), self::ids($document['items']));
+        }
+    }
+
+    /** An unauthorized attempt must leave the operation key available to a newly authorized caller. */
+    public function testOnlyShortHumanDelegationsCanCreateRolesAcrossMachineSurfaces(): void
+    {
+        [, $harness] = $this->boot();
+        $suffix = bin2hex(random_bytes(8));
+        $key = 'identity-parity-' . $suffix;
+        $role = ['code' => 'rest-' . $suffix, 'name' => 'REST role'];
+        $arguments = ['create-role', '--code=cli-' . $suffix, '--name=CLI role'];
+        $tool = ['operationId' => $key, 'code' => 'mcp-' . $suffix, 'name' => 'MCP role'];
+
+        foreach ([null, new DateTimeImmutable('+10 minutes')] as $expiresAt) {
+            $rest = $harness->rest(
+                $harness->token('rest', self::MANAGE, $expiresAt),
+                'POST',
+                '/api/v1/roles',
+                $role,
+                ['Idempotency-Key' => $key],
+            );
+            $cli = $harness->cli(
+                ManageAccessCommand::class,
+                $harness->token('cli', self::MANAGE, $expiresAt),
+                $arguments,
+            );
+            $mcp = $harness->mcp($harness->token('mcp', self::MANAGE, $expiresAt), 'kumwe_role_create', $tool);
+
+            if ($expiresAt === null) {
+                self::assertSame(403, $rest['status']);
+                self::assertSame(1, $cli['status']);
+                self::assertTrue($mcp['error']);
+                self::assertSame('authorization.denied', $mcp['value']['code']);
+                continue;
+            }
+
+            self::assertSame(201, $rest['status'], $rest['raw']);
+            self::assertSame(0, $cli['status'], $cli['stderr']);
+            self::assertFalse($mcp['error']);
+            foreach ([$rest['body'], $cli['stdout'], $mcp['value']] as $result) {
+                self::assertIsArray($result);
+                self::assertIsString($result['id']);
+            }
         }
     }
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Identity\Application\Authentication;
 
+use DateInterval;
 use DateTimeImmutable;
 use Kumwe\Access\AuthorizationDenied;
 use Kumwe\Access\AuthorizationResource;
@@ -19,10 +20,13 @@ use Kumwe\Context\Value\ExecutionContext;
  */
 final readonly class IdentityWriteDelegation
 {
-    private const string PREFIX = 'identity_write_v1_';
-    private const int MAX_SECONDS = 900;
+    /** Policy identifier shared by authorization denials and the browser-to-machine inventory. */
+    public const string POLICY = 'identity-write-delegation-v1';
 
-    private function __construct(public int $issuedAt, public int $expiresAt)
+    private const string PREFIX = 'identity_write_v1_';
+    private const string MAX_LIFETIME = 'PT15M';
+
+    private function __construct(private DateTimeImmutable $issuedAt, public DateTimeImmutable $expiresAt)
     {
     }
 
@@ -68,7 +72,7 @@ final readonly class IdentityWriteDelegation
             return null;
         }
 
-        return new self($issuedAt->getTimestamp(), $expiresAt->getTimestamp());
+        return new self($issuedAt, $expiresAt);
     }
 
     /** Check the clock again for calls made through an already authenticated execution context. */
@@ -82,17 +86,14 @@ final readonly class IdentityWriteDelegation
         }
 
         $delegation = AuthenticatedPrincipal::of($context)?->identityWriteDelegation();
-        $at = $now->getTimestamp();
-        if ($delegation === null || $at < $delegation->issuedAt || $at >= $delegation->expiresAt) {
+        if ($delegation === null || $now < $delegation->issuedAt || $now >= $delegation->expiresAt) {
             throw self::denial($context, $resource, 'identity_write_delegation_required');
         }
     }
 
     private static function bounded(DateTimeImmutable $issuedAt, DateTimeImmutable $expiresAt): bool
     {
-        $seconds = $expiresAt->getTimestamp() - $issuedAt->getTimestamp();
-
-        return $seconds > 0 && $seconds <= self::MAX_SECONDS;
+        return $expiresAt > $issuedAt && $expiresAt <= $issuedAt->add(new DateInterval(self::MAX_LIFETIME));
     }
 
     private static function denial(
@@ -106,7 +107,7 @@ final readonly class IdentityWriteDelegation
             $resource->type(),
             $resource->identifier(),
             $context->site()->identifier(),
-            'identity-write-delegation-v1',
+            self::POLICY,
             $reason,
         );
     }

@@ -44,7 +44,7 @@ The required `--site` value selects exactly one site for the lifetime of the std
 | `kumwe_settings_update` | `settings.manage` | Update validated identity, homepage, primary menu, schemes, and interaction styles |
 | `kumwe_user_list`, `kumwe_role_list`, `kumwe_security_event_list`, `kumwe_token_list` | `users.manage` | Read users, roles, security events and token metadata |
 | `kumwe_user_update`, `kumwe_role_create` | `users.manage` with write delegation | Update a user or create a role |
-| `kumwe_token_revoke`, `kumwe_token_emergency_revoke_subject` | `users.manage` with write delegation | Revoke one token or a subject's tokens |
+| `kumwe_token_revoke`, `kumwe_token_revoke_subject_site`, `kumwe_token_emergency_revoke_subject` | `users.manage` with write delegation | Revoke one token or a subject's tokens on this site or across all sites |
 | `kumwe_extension_list` | `extensions.manage` | List installed extensions and state |
 | `kumwe_extension_activate` | `extensions.manage` | Activate an installed extension; administrator-theme takeover is refused |
 | `kumwe_schedule_list` | `automation.manage` | List schedules |

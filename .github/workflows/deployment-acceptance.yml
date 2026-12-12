@@ -205,6 +205,22 @@ jobs:
           cmp composer.lock "$RUNNER_TEMP/kumwe-composer/composer.lock"
           cmp composer.lock "$RUNNER_TEMP/kumwe-zip/composer.lock"
 
+      - name: Replay the deployed production lock from cached archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/kumwe-composer"
+          replay="$(mktemp -d "$RUNNER_TEMP/replay.XXXXXXXX")"
+          COMPOSER_DISABLE_NETWORK=1 COMPOSER_CACHE_READ_ONLY=1 COMPOSER_VENDOR_DIR="$replay/vendor" \
+            composer install --working-dir="$project" --no-dev --no-interaction --no-progress \
+              --no-plugins --no-scripts --prefer-dist --classmap-authoritative
+          cmp composer.lock "$project/composer.lock"
+          jq -e 'all(.packages[]; .["installation-source"] == "dist")' "$replay/vendor/composer/installed.json"
+          for tree in "$project" "$RUNNER_TEMP/kumwe-zip"; do
+            diff -qr "$tree/vendor/kumwe" "$replay/vendor/kumwe"
+          done
+          php tools/verify-extension-contract.php --resources="$replay/vendor/kumwe/extension-sdk/resources"
+
       - name: Verify non-interactive ZIP bootstrap
         working-directory: ${{ runner.temp }}/kumwe-zip
         env:
@@ -577,26 +593,36 @@ jobs:
           export RECORD_ENCRYPTION_KEY_ID=acceptance-v1
           export RECORD_ENCRYPTION_KEY_FILE="$directory/record"
           export RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE="$directory/retired"
+          export RECORD_ENCRYPTION_LEGACY_SECRET_FILE="$directory/legacy"
+          openssl rand -base64 48 > "$RECORD_ENCRYPTION_LEGACY_SECRET_FILE"
           openssl rand -base64 48 > "$KUMWE_METRICS_TOKEN_FILE"
           openssl rand -base64 48 > "$RECORD_ENCRYPTION_KEY_FILE"
           printf '{}\n' > "$RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE"
           compose=(docker compose -f compose.production.yaml -f deploy/compose.metrics.yaml
-                   -f deploy/compose.record-keys.yaml --profile automation --profile integration)
+                   -f deploy/compose.record-keys.yaml -f deploy/compose.record-legacy-secret.yaml
+                   --profile automation --profile integration)
           "${compose[@]}" config --quiet
-          "${compose[@]}" run --rm -T --no-deps app sh -euc '
-            test "$(id -u)" != 0
-            test -n "$APP_SECRET"
-            test "$KUMWE_METRICS_ENABLED" = true
-            test "${#KUMWE_METRICS_TOKEN}" -ge 32
-            test "${#RECORD_ENCRYPTION_KEY}" -ge 32
-            test "$RECORD_ENCRYPTION_KEY_ID" = acceptance-v1
-            test "$RECORD_ENCRYPTION_PREVIOUS_KEYS" = "{}"
-          '
-          "${compose[@]}" run --rm -T --no-deps integration sh -euc '
-            test -z "${KUMWE_METRICS_TOKEN:-}"
-            test ! -e /run/secrets/metrics_token
-            test "${#RECORD_ENCRYPTION_KEY}" -ge 32
-          '
+          for service in app migrate scheduler worker exports integration; do
+            "${compose[@]}" run --rm -T --no-deps "$service" sh -euc '
+              test "$(id -u)" != 0
+              test "$KUMWE_RELEASE" = "$2"
+              test -n "$APP_SECRET"
+              test -n "$EXTENSION_RUNTIME_SIGNING_KEY"
+              test -n "$EXTENSION_RUNTIME_PREVIOUS_KEYS"
+              test "${#RECORD_ENCRYPTION_KEY}" -ge 32
+              test "$RECORD_ENCRYPTION_KEY_ID" = acceptance-v1
+              test "$RECORD_ENCRYPTION_PREVIOUS_KEYS" = "{}"
+              test "${#RECORD_ENCRYPTION_LEGACY_SECRET}" -ge 32
+              test "$RECORD_ENCRYPTION_LEGACY_SECRET" != "$APP_SECRET"
+              if [ "$1" = app ]; then
+                test "$KUMWE_METRICS_ENABLED" = true
+                test "${#KUMWE_METRICS_TOKEN}" -ge 32
+              else
+                test -z "${KUMWE_METRICS_TOKEN:-}"
+                test ! -e /run/secrets/metrics_token
+              fi
+            ' sh "$service" "$KUMWE_RELEASE_VERSION"
+          done
 
       - name: Deploy database, Redis and migrations
         shell: bash
@@ -609,22 +635,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          administrator_password="$(<"$KUMWE_ACCEPTANCE_ADMIN_PASSWORD_FILE")"
-          docker compose --file compose.production.yaml run \
-            --rm \
-            --no-deps \
-            --env KUMWE_ACCEPTANCE_ADMIN_PASSWORD="$administrator_password" \
-            app \
-            sh -euc '
-              umask 077
-              password_file=/tmp/kumwe-acceptance-admin-password
-              trap '\''rm -f "$password_file"'\'' EXIT
-              printf %s "$KUMWE_ACCEPTANCE_ADMIN_PASSWORD" > "$password_file"
-              php bin/kumwe user:create-admin \
-                --email=administrator@kumwe.test \
-                --name=Administrator \
-                --password-file="$password_file"
-            '
+          docker compose --file compose.production.yaml run --rm -T --no-deps app sh -euc '
+            umask 077
+            password_file="$(mktemp)"
+            trap '\''rm -f "$password_file"'\'' EXIT
+            cat > "$password_file"
+            php bin/kumwe user:create-admin \
+              --email=administrator@kumwe.test \
+              --name=Administrator \
+              --password-file="$password_file"
+          ' < "$KUMWE_ACCEPTANCE_ADMIN_PASSWORD_FILE"
 
       - name: Start the complete production topology
         run: >-
@@ -1213,6 +1233,7 @@ jobs:
       REDIS_PORT: '6379'
       REDIS_DATABASE: '0'
       KUMWE_RELEASE_VERSION: ${{ inputs.release-version }}
+      KUMWE_RELEASE: ${{ inputs.release-version }}
       REDIS_NAMESPACE: kumwe.release.resilience
       KUMWE_SITE_CONTENT_PROFILE: blank
       KUMWE_BUSINESS_DEMO: 'false'

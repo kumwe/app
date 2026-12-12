@@ -3,7 +3,7 @@
 /**
  * Verify exact, reproducible coordinates for every extracted first-party dependency.
  *
- * App consumes Conversion, Extension SDK, and Producer as exact Composer releases and the coordinated
+ * App consumes Kumwe packages as exact Composer releases and the coordinated
  * Studio family as exact npm releases or digest-verified local tarballs. A manifest-only check is not
  * enough: a stale or hand-edited lock can still resolve a branch, an alias, or a foreign repository.
  * This gate therefore binds both manifests to both locks, requires immutable Composer commit references,
@@ -75,6 +75,19 @@ $studioPackages = [
 $errors = [];
 
 $composer = dependencyManifest($paths['composer'], $errors);
+// Keep the three Studio integration dependencies mandatory and check every other direct Kumwe
+// package against the same exact version and official source/dist coordinates.
+foreach (['require', 'require-dev'] as $section) {
+    $requirements = $composer[$section] ?? [];
+    if (!is_array($requirements)) {
+        continue;
+    }
+    foreach (array_keys($requirements) as $packageName) {
+        if (is_string($packageName) && str_starts_with($packageName, 'kumwe/')) {
+            $composerRepositories[$packageName] = substr($packageName, strlen('kumwe/'));
+        }
+    }
+}
 $composerAliases = [];
 $composerPins = $composer === null
     ? []
@@ -199,7 +212,7 @@ function normalizedDependencyVersion(string $version): string
 }
 
 /**
- * Read and validate the three direct first-party Composer pins.
+ * Read and validate the direct first-party Composer pins.
  *
  * @param   array<string, mixed>   $manifest      Decoded composer.json.
  * @param   array<string, string>  $repositories  Package names mapped to official GitHub repositories.

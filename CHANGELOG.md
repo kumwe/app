@@ -16,6 +16,8 @@ the exact commit and packages in each candidate.
 
 ### Deployment, data continuity and machine access
 
+- Preserve saved RC1 and RC2 Studio Blueprints when the built-in renderer, templates, browser assets
+  and site presentation are unchanged. Reopen active editing sessions after upgrading.
 - Start the dedicated exports worker with the automation profile. Forward the selected business
   profile and Studio browser origin. Preserve existing key rings during upgrades.
 - Count a scheduled backup as successful after verification and configured offsite transfer.
@@ -29,7 +31,7 @@ the exact commit and packages in each candidate.
 - Verify populated RC1 upgrades on the supported database matrix and exercise signed extension
   upgrades and removal for older manifest generations.
 
-### Release candidate acceptance fixes
+## [2.0.0-rc.2](https://github.com/kumwe/app/tree/v2.0.0-rc.2)
 
 - Return the same uncacheable denial for missing and inaccessible portal records.
 - Keep the liveness endpoint available during a database or Redis outage. Defer connection setup until

@@ -48,7 +48,8 @@ final readonly class StudioPublishedTheme
      */
     public function reference(SiteContext $site): StudioPublishedThemeReference
     {
-        $release = $this->extensions->siteThemeRelease($site->identifier()) ?? [
+        $extension = $this->extensions->siteThemeRelease($site->identifier());
+        $release = $extension ?? [
             'id' => 'core.theme/site',
             'version' => '1.0.0',
             'revision' => $this->builtIn->revision,
@@ -58,17 +59,36 @@ final readonly class StudioPublishedTheme
             throw new RuntimeException('The validated public presentation projection is unavailable.');
         }
         /** @var array<string, mixed> $presentation */
-        $revision = 'published-' . hash('sha256', (string) json_encode(
+        $publish = static fn (string $revision): string => 'published-' . hash('sha256', json_encode(
             [
                 'contract' => 'kumwe.app/published-theme-v1',
                 'id' => $release['id'],
                 'presentation' => $presentation,
-                'release_revision' => $release['revision'],
+                'release_revision' => $revision,
                 'version' => $release['version'],
             ],
             JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES,
         ));
 
-        return new StudioPublishedThemeReference($release['id'], $release['version'], $revision);
+        return new StudioPublishedThemeReference(
+            $release['id'],
+            $release['version'],
+            $publish($release['revision']),
+            $extension === null ? array_map($publish, $this->builtIn->legacyRevisions) : [],
+        );
+    }
+
+    /**
+     * Bind open sessions to the running binary even when its persisted theme is unchanged.
+     *
+     * @param   SiteContext  $site  Site whose presentation is in use.
+     *
+     * @return  string  Release-specific host generation input.
+     *
+     * @since   2.0.0
+     */
+    public function sessionRevision(SiteContext $site): string
+    {
+        return hash('sha256', $this->builtIn->applicationRelease . "\n" . $this->reference($site)->revision);
     }
 }

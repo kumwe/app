@@ -16,9 +16,10 @@ final readonly class StudioPublishedThemeReference
     /**
      * Capture one schema-valid locked artifact reference.
      *
-     * @param  string  $id        Active built-in or signed extension theme identifier.
-     * @param  string  $version   Active theme package version.
-     * @param  string  $revision  Digest binding package bytes and validated site presentation.
+     * @param  string        $id               Active built-in or signed extension theme identifier.
+     * @param  string        $version          Active theme package version.
+     * @param  string        $revision         Digest binding package bytes and validated site presentation.
+     * @param  list<string>  $legacyRevisions  Exact prior locks for that same presentation and renderer.
      *
      * @since  2.0.0
      */
@@ -26,6 +27,7 @@ final readonly class StudioPublishedThemeReference
         public string $id,
         public string $version,
         public string $revision,
+        private array $legacyRevisions = [],
     ) {
     }
 
@@ -64,6 +66,6 @@ final readonly class StudioPublishedThemeReference
         return count($members) === 3
             && ($members['id'] ?? null) === $this->id
             && ($members['version'] ?? null) === $this->version
-            && ($members['revision'] ?? null) === $this->revision;
+            && in_array($members['revision'] ?? null, [$this->revision, ...$this->legacyRevisions], true);
     }
 }

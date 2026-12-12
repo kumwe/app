@@ -7,10 +7,9 @@ responsibility, and App composes it. This page is the single place that explains
 that policy executable — the capability index, the Core Growth gate, the governance records, their
 identifiers and states, and the two-phase migration lifecycle.
 
-The policy text is `AGENTS.md` section 7, items 11 and 12. The operator recipe is `AGENTS.md` section 5,
-"Reuse before you build". The maintainer rulings that reconcile the Version 2 documents are in
-[decisions.md](decisions.md) and are cited below as `D-GOV-n`. A maintainer who has never opened the
-Version 2 documents should be able to run the gates, write a record and adopt a package from this page.
+See the [current working guidance](../../../AGENTS.md) for package reuse and test ownership.
+[Earlier decisions](decisions.md) are cited below as `D-GOV-n`. The optional reports describe
+the extraction history. For active checks consult the [quality contract](../../quality/contract.json).
 
 ---
 
@@ -161,7 +160,7 @@ is why the gate can tell when they change.
 
 | Command | Does |
 |---|---|
-| `composer kumwe:core-growth-check` | The check above; in `composer qa` and CI; exit `1` on any failure |
+| `composer kumwe:core-growth-check` | Run the historical ownership check explicitly. Any failure returns `1`. |
 | `composer kumwe:core-growth-record` | Re-runs the check, then rewrites the baseline when nothing else fails |
 
 `--record` refuses while a duplicate owner, a reintroduction, an overlap or a missing, pending or rejected
@@ -515,11 +514,12 @@ additionally support the JSON object front matter described in section 3.11; Cor
 
 ```bash
 composer kumwe:capability-index         # regenerate build/capability-index/ and the markdown
-composer kumwe:capability-index-check   # refuse a stale index; in composer qa and CI
+composer kumwe:capability-index-check   # compare with the committed index
 composer kumwe:core-growth-check        # refuse duplicate owners, reintroductions, unrecorded growth
 composer kumwe:core-growth-record       # re-record core-growth-baseline.json when the check permits
 php tools/generate-capability-index.php --digest   # print the current index digest
 ```
 
-Both checks run in `composer qa` immediately after `studio:dependencies`, in the CI preflight step that
-verifies recorded baselines, and in the quality job. They read files only; nothing here runs at runtime.
+These diagnostics run on demand. The index follows installed packages. The stricter historical
+check can report a mismatch when the current lock has advanced beyond a migration receipt.
+Do not relabel old attestations to make that check pass.

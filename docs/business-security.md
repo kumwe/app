@@ -186,8 +186,9 @@ reserved identifier and cannot be claimed by configuration.
    it and restart. `skipped_installations` in the report names any installation the pass could not fence — a
    disabled or preserved schema — which must be re-activated and rotated before the key is dropped.
 
-Rotating `APP_SECRET` is now independent: set `RECORD_ENCRYPTION_LEGACY_SECRET` to the outgoing value first, so
-envelopes still carrying `application-secret-v1` keep opening, and drop it once re-encryption has moved them.
+Before rotating `APP_SECRET`, preserve the original secret that sealed `application-secret-v1` envelopes in
+`RECORD_ENCRYPTION_LEGACY_SECRET`. Keep it available while any retained revision needs it, even when the
+live re-encryption pass reports completion. See the [Compose rotation instructions](operations/deploy.md#preserve-legacy-record-access-across-an-application-secret-rotation).
 
 ### KMS and HSM adapter contract
 

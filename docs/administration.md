@@ -114,7 +114,7 @@ Open **Users and access** to:
 - create groups (roles);
 - assign or remove a user from a group;
 - apply one global-capability change set to a group, or manage an individual scoped grant;
-- issue a capability-scoped API/MCP token for an existing user;
+- issue a capability-scoped REST, CLI or MCP token for an existing user;
 - inspect token metadata and revoke active credentials immediately.
 
 Grants can be global or scoped to a component or content type. Prefer task-specific groups such as Editors, Reviewers, Publishers, Extension managers, and Operators instead of sharing an all-powerful account.
@@ -129,6 +129,11 @@ and is consumed once.
 Kumwe prevents an administrator from disabling their own account or removing their own administrator role through the same request. Keep at least two separately controlled owner accounts for production recovery.
 
 Tokens are shown once and stored only as a digest. Copy a new token directly into its destination secret manager. Give it the smallest capability set and an expiry; never paste tokens into issue trackers, templates, or content fields.
+
+When issuing `users.manage` for identity changes, use the intended delivery surface, set expiry within
+15 minutes and complete the step-up challenge. This creates an [identity write delegation](machine-contract/README.md#identity-write-delegation).
+It can authorize multiple changes within that window. Longer-lived management tokens can still read
+authorized identity data. To renew write access, repeat human authorization.
 
 ## Credential rotation and recovery
 

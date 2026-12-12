@@ -47,6 +47,21 @@ authenticated requests receive 200 as described in [Monitoring](monitoring.md#me
 direct value. Keep all retired secrets required by revisions. Read [key rotation](../business-security.md#record-encryption-key-lifecycle)
 before changing keys, including the legacy-secret requirement when rotating the application secret.
 
+### Preserve legacy record access across an application secret rotation
+
+Before replacing the original `APP_SECRET`, save its value in a separate protected file and set
+`RECORD_ENCRYPTION_LEGACY_SECRET_FILE` to its absolute path. When using the dedicated record key overlay,
+include the legacy secret overlay as well on the first rollout and on every subsequent invocation.
+
+```bash
+docker compose -f compose.production.yaml -f deploy/compose.record-keys.yaml \
+  -f deploy/compose.record-legacy-secret.yaml --profile automation --profile integration config --quiet
+```
+
+This supplies the same legacy secret to the migration service, web application, scheduler and all workers,
+including exports. Keep the original file across later rotations until all live records, revisions and retained
+backups that need `application-secret-v1` have expired or have a separate recovery copy of that key.
+
 ## Select and pin images
 
 Release images are published at:

@@ -24,7 +24,8 @@ exec 8>>"$root/.kumwe-cycle.lock"
 flock -n 8 || fail 'another scheduled backup cycle is running'
 resume_writers() {
     "$KUMWE_BACKUP_RESUME_HOOK" || return 1
-    recovery_log info 'Kumwe backup writers resumed.' outcome resumed backup_quiesce_seconds "$((SECONDS - quiesce_started))"
+    recovery_log info 'Kumwe backup writers resumed.' outcome resumed \
+        backup_quiesce_seconds "$((SECONDS - quiesce_started))"
 }
 resume() {
     local status=$?
