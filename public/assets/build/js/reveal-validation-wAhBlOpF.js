@@ -1,4 +1,4 @@
-//#region node_modules/@lit/reactive-element/css-tag.js
+// node_modules/@lit/reactive-element/css-tag.js
 /**
 * @license
 * Copyright 2019 Google LLC
@@ -46,8 +46,7 @@ var c$2 = e$2 ? (t) => t : (t) => t instanceof CSSStyleSheet ? ((t) => {
 	for (const s of t.cssRules) e += s.cssText;
 	return r$4(e);
 })(t) : t;
-//#endregion
-//#region node_modules/@lit/reactive-element/reactive-element.js
+// node_modules/@lit/reactive-element/reactive-element.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -276,8 +275,7 @@ var y$1 = class extends HTMLElement {
 	firstUpdated(t) {}
 };
 y$1.elementStyles = [], y$1.shadowRootOptions = { mode: "open" }, y$1[d$1("elementProperties")] = /* @__PURE__ */ new Map(), y$1[d$1("finalized")] = /* @__PURE__ */ new Map(), p$1?.({ ReactiveElement: y$1 }), (a$1.reactiveElementVersions ??= []).push("2.1.2");
-//#endregion
-//#region node_modules/lit-html/lit-html.js
+// node_modules/lit-html/lit-html.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -555,8 +553,7 @@ var D = (t, i, s) => {
 	}
 	return h._$AI(t), h;
 };
-//#endregion
-//#region node_modules/lit-element/lit-element.js
+// node_modules/lit-element/lit-element.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -588,8 +585,7 @@ i._$litElement$ = !0, i["finalized"] = !0, s.litElementHydrateSupport?.({ LitEle
 var o$1 = s.litElementPolyfillSupport;
 o$1?.({ LitElement: i });
 (s.litElementVersions ??= []).push("4.2.2");
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/custom-element.js
+// node_modules/@lit/reactive-element/decorators/custom-element.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -600,8 +596,7 @@ var t = (t) => (e, o) => {
 		customElements.define(t, e);
 	}) : customElements.define(t, e);
 };
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/property.js
+// node_modules/@lit/reactive-element/decorators/property.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -643,8 +638,7 @@ function n(t) {
 		return e.constructor.createProperty(o, t), r ? Object.getOwnPropertyDescriptor(e, o) : void 0;
 	})(t, e, o);
 }
-//#endregion
-//#region node_modules/@lit/reactive-element/decorators/state.js
+// node_modules/@lit/reactive-element/decorators/state.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -656,16 +650,14 @@ function n(t) {
 		attribute: !1
 	});
 }
-//#endregion
-//#region \0@oxc-project+runtime@0.152.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.155.0/helpers/esm/decorate.js
 function __decorate(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);
 	else for (var i = decorators.length - 1; i >= 0; i--) if (d = decorators[i]) r = (c < 3 ? d(r) : c > 3 ? d(target, key, r) : d(target, key)) || r;
 	return c > 3 && r && Object.defineProperty(target, key, r), r;
 }
-//#endregion
-//#region assets/interface-standard/kis-tabs.ts
+// assets/interface-standard/kis-tabs.ts
 var KumweTabs = class KumweTabs extends i {
 	pendingInvalid = null;
 	invalidActivationTimer = null;
@@ -813,8 +805,7 @@ var KumweTabs = class KumweTabs extends i {
 	}
 };
 KumweTabs = __decorate([t("kumwe-tabs")], KumweTabs);
-//#endregion
-//#region assets/interface-standard/kis-master-detail.ts
+// assets/interface-standard/kis-master-detail.ts
 var KumweMasterDetail = class KumweMasterDetail extends i {
 	createRenderRoot() {
 		return this;
@@ -853,8 +844,7 @@ var KumweMasterDetail = class KumweMasterDetail extends i {
 	}
 };
 KumweMasterDetail = __decorate([t("kumwe-master-detail")], KumweMasterDetail);
-//#endregion
-//#region assets/interface-standard/kis-drawer.ts
+// assets/interface-standard/kis-drawer.ts
 var focusable = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
 var KumweDrawer = class KumweDrawer extends i {
 	invokingControl = null;
@@ -954,8 +944,7 @@ var KumweDrawer = class KumweDrawer extends i {
 	}
 };
 KumweDrawer = __decorate([t("kumwe-drawer")], KumweDrawer);
-//#endregion
-//#region assets/interface-standard/copy-value.ts
+// assets/interface-standard/copy-value.ts
 function setupCopyValues(root = document) {
 	root.querySelectorAll("[data-copy-value]").forEach((button) => {
 		button.addEventListener("click", async () => {
@@ -968,8 +957,7 @@ function setupCopyValues(root = document) {
 		});
 	});
 }
-//#endregion
-//#region assets/interface-standard/reveal-validation.ts
+// assets/interface-standard/reveal-validation.ts
 function setupValidationReveal(root = document) {
 	root.addEventListener("click", (event) => {
 		const source = event.target;
@@ -994,5 +982,4 @@ function setupValidationReveal(root = document) {
 		});
 	});
 }
-//#endregion
 export { n as a, A as c, b as d, w as f, r as i, D as l, setupCopyValues as n, t as o, i$3 as p, __decorate as r, i as s, setupValidationReveal as t, E as u };

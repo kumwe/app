@@ -1,4 +1,4 @@
-//#region node_modules/@editorjs/editorjs/dist/editorjs.mjs
+// node_modules/@editorjs/editorjs/dist/editorjs.mjs
 (function() {
 	"use strict";
 	try {
@@ -10992,5 +10992,4 @@ var Aa = class {
 		});
 	}
 };
-//#endregion
 export { Aa as default };

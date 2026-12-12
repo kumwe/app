@@ -1,6 +1,5 @@
-import { t as __vitePreload } from "./administrator-B5FQp3wc.js";
-import { i as coreLayoutInitialProperties, o as isCoreLayoutBlockType, t as computePreviewDraftDigest } from "./preview-identity-Bvgz1vbs.js";
-//#region assets/administrator/components/studio-launch.ts
+import { i as coreLayoutInitialProperties, o as isCoreLayoutBlockType, t as computePreviewDraftDigest } from "./preview-identity-OzEKDE3f.js";
+// assets/administrator/components/studio-launch.ts
 /**
 * Start module for the contextual Studio mount on the Content editor.
 *
@@ -419,10 +418,10 @@ async function setupStudioLaunch() {
 			console.error("Studio message catalogue unavailable; built-in labels remain.", error);
 		});
 		try {
-			const imported = await __vitePreload(() => import(
+			const imported = await import(
 				/* @vite-ignore */
 				moduleUrl
-), []);
+);
 			if (!isStudioBrowserModule(imported)) throw new TypeError("The Studio browser module does not export the hosted runtime.");
 			const configurationElement = document.getElementById(mount.dataset.kumweStudio ?? "");
 			if (!(configurationElement instanceof HTMLScriptElement) || !region.contains(configurationElement)) throw new TypeError("The Content target has no associated deployment configuration.");
@@ -495,5 +494,4 @@ async function setupStudioLaunch() {
 	}
 	await launch();
 }
-//#endregion
 export { setupStudioLaunch };
