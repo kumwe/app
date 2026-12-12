@@ -107,6 +107,7 @@ async function visiblePreviewCanvasPoint(
   shell: Locator,
   region: Locator,
   verticalAnchor: PreviewPointAnchor = 'center',
+  intent: 'press' | 'drop' = 'press',
 ): Promise<{ x: number; y: number }> {
   const [regionBox, stageBox] = await Promise.all([
     region.boundingBox(),
@@ -147,6 +148,10 @@ async function visiblePreviewCanvasPoint(
     : verticalAnchor === 'end'
       ? bottom - edgeInset
       : top + visibleHeight / 2;
+
+  // Studio captures the pointer on the source. It ranks drop destinations by geometry,
+  // including collection boundaries covered by an insertion affordance or child block.
+  if (intent === 'drop') return { x: left + visibleWidth / 2, y };
 
   // Empty containers put a live Add button over their centre. Keep the requested drop edge, but
   // start clicks and drags only where the measured region itself receives the pointer.
@@ -1103,6 +1108,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
     shell,
     firstSectionRegion,
     'start',
+    'drop',
   );
 
   await page.mouse.move(secondSectionDragPoint.x, secondSectionDragPoint.y);
@@ -1138,7 +1144,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
   const commandsBeforeCancellation = (await recordedCommands(page)).length;
   await revealPreviewCanvasRegions(page, shell, [source, gridRegion]);
   const cancellationSourcePoint = await visiblePreviewCanvasPoint(page, shell, source);
-  const cancellationGridPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end');
+  const cancellationGridPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end', 'drop');
   await page.mouse.move(cancellationSourcePoint.x, cancellationSourcePoint.y);
   await page.mouse.down();
   await page.mouse.move(cancellationGridPoint.x, cancellationGridPoint.y, { steps: 8 });
@@ -1153,7 +1159,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
 
   await revealPreviewCanvasRegions(page, shell, [source, gridRegion]);
   const sourceAfterCancellationPoint = await visiblePreviewCanvasPoint(page, shell, source);
-  const gridAfterCancellationPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end');
+  const gridAfterCancellationPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end', 'drop');
   await page.mouse.move(sourceAfterCancellationPoint.x, sourceAfterCancellationPoint.y);
   await page.mouse.down();
   await page.mouse.move(gridAfterCancellationPoint.x, gridAfterCancellationPoint.y, { steps: 8 });
