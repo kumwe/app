@@ -4,7 +4,8 @@
 
 - `GET /health/live` reports HTTP-process liveness and does not query dependencies.
 - `GET /health/ready` verifies the local runtime marker against the loaded generation. A missing or invalid
-  marker returns 503, as does a marker older than 30 seconds. A 200 can briefly outlast a dependency outage.
+  marker returns 503, as does a marker older than 30 seconds. After database loss the last verified marker
+  can remain fresh for that interval. A Redis outage alone can leave this endpoint green indefinitely.
 - `php bin/kumwe app:health` checks the database, migration ledger, configured Redis connection,
   runtime authority and other configured readiness checks directly. A nonzero exit indicates failure.
 
@@ -479,11 +480,12 @@ budget fails *closed*: an unreachable server refuses the attempt rather than adm
 refusal is deliberately not the throttling error that callers already absorb, so no handler can turn an outage
 into an open door. The public settings cache degrades: reads are served from the authoritative table and each one
 records a warning naming the operation that failed, because SQL is the source of truth and refusing would turn a
-dead cache into a site-wide outage. Locks are never reported as taken. Readiness reports not-ready rather than
-raising, so the replica drains. **An established client does not heal when Redis returns** — a request-scoped
-process picks up a new connection on its next request, and a long-lived worker picks one up when it is restarted,
-which is what the supervisor's restart policy is for. Alert on the warning above: a steady stream of it means
-every public read is now a query.
+dead cache into a site-wide outage. Locks are never reported as taken. Monitor `php bin/kumwe app:health`
+and Redis directly. The CLI returns 1 while Redis is unavailable, even if the runtime watcher can still
+refresh the local marker. Use the CLI verdict to gate operations that require all dependencies.
+A request-scoped container gets a new connection attempt on the next request. Recycle long-lived processes
+after restoring Redis, including any that started while it was unavailable. A failed connection attempt
+is remembered for that runtime to avoid repeatedly waiting for a timeout on every cache or metric call.
 
 **The database is gone.** There is no reconnect wrapper, by design, but the behaviour is not uniform and the
 difference matters when reading an incident. A *severed session* — a failover, an idle-session reaper, an
