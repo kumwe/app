@@ -1,4 +1,4 @@
-//#region assets/interface-standard/appearance.ts
+// assets/interface-standard/appearance.ts
 /**
 * Keep the root colour scheme in step with the operating-system appearance while a page stays open.
 *
@@ -27,5 +27,4 @@ function setupAppearance(root = document.documentElement) {
 	apply(preferredScheme(media));
 	media.addEventListener("change", () => apply(preferredScheme(media)));
 }
-//#endregion
 export { setupAppearance as t };
