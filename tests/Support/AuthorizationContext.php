@@ -90,7 +90,7 @@ final class AuthorizationContext
             'test-password-issuer',
         );
         $expiry = $now->modify('+15 minutes');
-        $credential = IdentityWriteDelegation::markCredential(
+        [$credential] = IdentityWriteDelegation::prepareCredential(
             str_repeat('a', 64),
             $issuer,
             ['users.manage'],

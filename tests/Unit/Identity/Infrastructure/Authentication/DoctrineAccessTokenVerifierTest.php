@@ -89,7 +89,7 @@ final class DoctrineAccessTokenVerifierTest extends TestCase
             'operator',
         );
         $issued = new DateTimeImmutable('2026-08-04T11:59:00.123400Z');
-        $token = IdentityWriteDelegation::markCredential(
+        [$token] = IdentityWriteDelegation::prepareCredential(
             str_repeat('a', 64),
             $issuer,
             ['users.manage'],

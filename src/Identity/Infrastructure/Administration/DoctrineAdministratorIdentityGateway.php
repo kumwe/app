@@ -6,6 +6,7 @@ namespace Kumwe\App\Identity\Infrastructure\Administration;
 
 use DateTimeImmutable;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Types\Types;
 use InvalidArgumentException;
@@ -639,12 +640,15 @@ final readonly class DoctrineAdministratorIdentityGateway implements Administrat
             throw new InvalidArgumentException('The rotated-from token ID must be a canonical UUID.');
         }
 
-        $token = IdentityWriteDelegation::markCredential(
+        // TokenAndTrustLifecycleMigration made expires_at a whole-second DATETIME on MySQL and MariaDB.
+        // MySQL can round fractions up, extending the stored interval beyond the authorized deadline.
+        [$token, $expiresAt] = IdentityWriteDelegation::prepareCredential(
             $this->base64Url(random_bytes(48)),
             $context,
             $uniqueCapabilities,
             $now,
             $expiresAt,
+            wholeSecondExpiry: $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform,
         );
         $tokenId = Uuid::uuid7()->toString();
         $this->transactions->transactional(function () use (
