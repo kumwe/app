@@ -3,7 +3,7 @@
 # PHP 8.5.10 FPM on Debian Trixie supplies glibc; the released native engine builds with GCC 13.
 ARG PHP_IMAGE=php:8.5.10-fpm-trixie@sha256:70076c1cae0cd0ba6761832417e3a1df3e5560f0544eb0fe40357373e54420fe
 ARG COMPOSER_IMAGE=composer:2
-ARG NGINX_IMAGE=nginx:1.30.4-alpine3.24
+ARG NGINX_IMAGE=nginx:1.30.9-alpine3.24
 
 FROM ${COMPOSER_IMAGE} AS composer
 
