@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Tests\Unit\Identity\Application\Authentication;
 
 use DateTimeImmutable;
+use InvalidArgumentException;
 use Kumwe\Access\AuthorizationDenied;
 use Kumwe\Access\AuthorizationResource;
 use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
@@ -28,19 +29,59 @@ final class IdentityWriteDelegationTest extends TestCase
         $now = new DateTimeImmutable('2026-08-04T10:00:00Z');
         $expiry = $now->modify('+15 minutes');
         $long = $expiry->modify('+1 microsecond');
-        $token = IdentityWriteDelegation::markCredential($secret, $issuer, ['users.manage'], $now, $expiry);
+        [$token] = IdentityWriteDelegation::prepareCredential($secret, $issuer, ['users.manage'], $now, $expiry);
 
         self::assertNotNull(IdentityWriteDelegation::fromVerifiedCredential($token, $now, $expiry));
         self::assertNull(IdentityWriteDelegation::fromVerifiedCredential($token, $now, $long));
         self::assertNull(IdentityWriteDelegation::fromVerifiedCredential($token, $now, $now));
         self::assertNull(IdentityWriteDelegation::fromVerifiedCredential($secret, $now, $expiry));
         self::assertSame(
-            $secret,
-            IdentityWriteDelegation::markCredential($secret, $issuer, ['users.manage'], $now, $long),
+            [$secret, $long],
+            IdentityWriteDelegation::prepareCredential($secret, $issuer, ['users.manage'], $now, $long),
         );
         self::assertSame(
+            [$secret, $expiry],
+            IdentityWriteDelegation::prepareCredential($secret, $issuer, ['content.read'], $now, $expiry),
+        );
+    }
+
+    public function testWholeSecondExpiryCannotExtendOrConferADelegation(): void
+    {
+        $issuer = AuthorizationContext::principal(['users.manage'])->context(
+            SiteContext::default(),
+            AuthenticationStrength::Password,
+            'operator',
+        );
+        $secret = str_repeat('a', 64);
+        $issued = new DateTimeImmutable('2026-08-04T10:00:00.788383Z');
+        $deadline = $issued->modify('+15 minutes');
+        [$token, $stored] = IdentityWriteDelegation::prepareCredential(
             $secret,
-            IdentityWriteDelegation::markCredential($secret, $issuer, ['content.read'], $now, $expiry),
+            $issuer,
+            ['users.manage'],
+            $issued,
+            $deadline,
+            wholeSecondExpiry: true,
+        );
+        self::assertSame('10:15:00.000000', $stored->format('H:i:s.u'));
+        self::assertNotNull(IdentityWriteDelegation::fromVerifiedCredential($token, $issued, $stored));
+        $roundedUp = $stored->modify('+1 second');
+        self::assertNull(IdentityWriteDelegation::fromVerifiedCredential($token, $issued, $roundedUp));
+
+        $over = $deadline->modify('+1 microsecond');
+        self::assertSame(
+            [$secret, $over],
+            IdentityWriteDelegation::prepareCredential($secret, $issuer, ['users.manage'], $issued, $over, true),
+        );
+
+        $this->expectException(InvalidArgumentException::class);
+        IdentityWriteDelegation::prepareCredential(
+            $secret,
+            $issuer,
+            ['users.manage'],
+            $issued,
+            $issued->modify('+100 milliseconds'),
+            wholeSecondExpiry: true,
         );
     }
 
@@ -69,7 +110,7 @@ final class IdentityWriteDelegationTest extends TestCase
         }
 
         $this->expectException(AuthorizationDenied::class);
-        IdentityWriteDelegation::markCredential(
+        IdentityWriteDelegation::prepareCredential(
             str_repeat('b', 64),
             $context,
             ['users.manage'],
