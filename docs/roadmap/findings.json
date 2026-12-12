@@ -173,7 +173,12 @@
                 {
                     "file": "tests/Browser/studio-mount-isolation.spec.ts",
                     "symbol": "@packaged-studio",
-                    "note": "The installed ZIP exercises independent standalone and hosted editing, PHP save, reopen, preview and publication. The complete extension upgrade and migration journey remains open."
+                    "note": "The installed ZIP exercises independent standalone and hosted editing, PHP save, reopen, preview and publication."
+                },
+                {
+                    "file": "tests/Browser/studio-authoring.spec.ts",
+                    "symbol": "verifyPackagedUpgrade",
+                    "note": "On the same installation, reject an incompatible signed package, restore the original owner, confirm a lossless upgrade and read back the original stored revision."
                 }
             ],
             "acceptance_test": "Against one exact pinned Studio release, the packaged App executes and records every step of STUDIO-PROD-015 and satisfies STUDIO-PROD-001 through STUDIO-PROD-014 without an App-local redefinition: core and extension Content targets resolve through the generic declaration path; Content create/edit opens the exact resource in Studio; exact type, Model, Blueprint, Entry revisions and values hydrate; blank and reusable-type creation, layout, typed fields and Entry values remain one session; save item, save as new type and save new type version have explicit scopes, empty-value reuse and immutable successors; declared inline/expanded states preserve context; canonical extension contributions and accessible non-drag paths work; and every durable effect reaches an authorized PHP application service through a PHP HTTP endpoint. A clean production runtime starts, authors, previews, saves, publishes and renders compiled Studio assets with no Node.js, npm, Vite, development server or server-side JavaScript process. No top-level or catalogue Studio page, pre-created Blueprint/type, copy/paste transfer or manual revision reconciliation is required, and the legacy form is labelled only as a transitional or exceptional fallback.",

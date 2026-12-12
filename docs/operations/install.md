@@ -29,15 +29,17 @@ chmod 0600 /srv/kumwe/secrets/*
 Set deployment inputs in a protected service environment or operator shell:
 
 ```bash
-export KUMWE_RELEASE=2.0.0
-export KUMWE_APP_IMAGE_REF=ghcr.io/kumwe/app/app:2.0.0
-export KUMWE_WEB_IMAGE_REF=ghcr.io/kumwe/app/web:2.0.0
+read -r -p 'Signed release version including any prerelease suffix: ' version
+export KUMWE_RELEASE="${version#v}"
+[[ "$KUMWE_RELEASE" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
+export KUMWE_APP_IMAGE_REF="ghcr.io/kumwe/app/app:${KUMWE_RELEASE:?}"
+export KUMWE_WEB_IMAGE_REF="ghcr.io/kumwe/app/web:${KUMWE_RELEASE:?}"
 export KUMWE_BASE_URL=https://cms.example.org
 export KUMWE_TRUSTED_HOSTS=cms.example.org
 export KUMWE_TRUSTED_PROXIES=10.20.0.10
 export KUMWE_APP_SECRET_FILE=/srv/kumwe/secrets/app-secret
 export KUMWE_RUNTIME_SIGNING_KEY_FILE=/srv/kumwe/secrets/runtime-signing-key
-export KUMWE_DEPLOYMENT_ID=production-2-0-0
+export KUMWE_DEPLOYMENT_ID=production-primary
 export KUMWE_REPLICA_ID=cms-primary
 export KUMWE_SITE_CONTENT_PROFILE=documentation
 export KUMWE_BUSINESS_DEMO=true
@@ -81,7 +83,15 @@ curl --fail --silent http://127.0.0.1:8080/health/ready
 
 The one-shot `migrate` service applies the portable Doctrine schema and reconciles the frozen initial-data profiles
 before `app` starts. The shared Compose environment passes both selectors to that service and every application
-process. Add `--profile automation` to run the worker and scheduler.
+process. To run schedules and queued jobs continuously, enable both daemons and check their status.
+
+```bash
+docker compose -f compose.production.yaml --profile automation up -d --wait
+docker compose -f compose.production.yaml --profile automation ps worker scheduler
+```
+
+The production deployment test checks both a one-shot job and an unattended scheduled job. It verifies
+that the latter completes in a single attempt and retains the same job ID and completion time after restart.
 
 ### 3. Create the owner
 
@@ -161,9 +171,12 @@ The ZIP contains production dependencies and is intended for hosts that cannot r
 Example extraction:
 
 ```bash
-install -d -m 0750 /srv/kumwe/releases/2.0.0
-unzip -q kumwe-app-2.0.0.zip -d /srv/kumwe/releases/2.0.0
-cd /srv/kumwe/releases/2.0.0
+read -r -p 'Verified ZIP release version including any prerelease suffix: ' version
+release="${version#v}"
+[[ "$release" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
+install -d -m 0750 "/srv/kumwe/releases/${release:?}"
+unzip -q "kumwe-app-$release.zip" -d "/srv/kumwe/releases/$release"
+cd "/srv/kumwe/releases/$release"
 php bin/kumwe-install
 ```
 

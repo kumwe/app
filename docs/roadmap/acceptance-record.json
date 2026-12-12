@@ -143,7 +143,7 @@
       "id": "S",
       "name": "Studio contextual Content authoring",
       "gate": "A, with a B integration",
-      "blocked_on": "Qualify the complete extension lifecycle with Studio beta.13, Producer 0.8.0 and Extension SDK 0.4.1 in the installed App.",
+      "blocked_on": "Qualify the complete extension lifecycle with Studio beta.14, Producer 0.9.0 and Extension SDK 0.4.2 in the installed App.",
       "delivered_packages": [
         "S-A",
         "S-B",
@@ -2420,7 +2420,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Content New and Edit support core and signed targets. The multiline control requires an explicit binding to a disclosed string field. Prove the entire STUDIO-PROD-015 journey in one installed release, including contribution withdrawal, upgrade, migration and recovery with saved values intact.",
+      "outstanding": "Verify the complete STUDIO-PROD-015 journey in the published candidate. The installed ZIP check now covers a withdrawn target, rejected package, restored item, signed lossless block migration and preserved prior revision.",
       "gate_b_criteria": [
         12
       ],
@@ -2525,7 +2525,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Content New and Edit support core and signed targets. The multiline control requires an explicit binding to a disclosed string field. Prove the entire STUDIO-PROD-015 journey in one installed release, including contribution withdrawal, upgrade, migration and recovery with saved values intact.",
+      "outstanding": "Verify the complete STUDIO-PROD-015 journey in the published candidate. The installed ZIP check now covers a withdrawn target, rejected package, restored item, signed lossless block migration and preserved prior revision.",
       "gate_b_criteria": [
         1,
         12
