@@ -391,6 +391,9 @@ the editor leaves the old revision and its pointer untouched. The original remai
 after confirmation. This profile excludes shared type layouts, pinned integrity changes, ambiguous
 or lossy steps, version ranges and custom transformations.
 
+When opening a generated default draft, Studio omits obsolete, unused palette entries from the
+editor view while preserving the stored revision, every block in use and all integrity pins.
+
 ## Implementation sequence and outstanding work
 
 The earlier S-G1 through S-G7 milestones cover the contract, contextual launch, workspace state,

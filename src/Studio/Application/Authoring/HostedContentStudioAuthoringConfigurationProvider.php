@@ -253,14 +253,20 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             $module = $this->assets->locate('browser-module');
             // One projection answers every catalog member the deployment carries, so its payloads,
             // generation and session locks cannot come from two different renderer registry decisions.
-            $blueprint = $this->preflight?->savedBlueprint($context, $session);
             [$document, $blockIssues] = $this->catalog->consistently(
-                fn (): array => [
-                    $this->deployment($context, $session, $csrfToken),
-                    $blueprint === null ? [] : $this->catalog->blockIssues(
-                        $this->catalog->migrationDraft($context->site(), $session, $blueprint) ?? $blueprint,
-                    ),
-                ],
+                function () use ($context, $session, $csrfToken): array {
+                    $blueprint = $this->preflight?->savedBlueprint(
+                        $context,
+                        $session,
+                        $this->catalog->renderableBlockLocks(),
+                    );
+                    return [
+                        $this->deployment($context, $session, $csrfToken),
+                        $blueprint === null ? [] : $this->catalog->blockIssues(
+                            $this->catalog->migrationDraft($context->site(), $session, $blueprint) ?? $blueprint,
+                        ),
+                    ];
+                },
             );
             $json = $this->emitter->document(self::MOUNT_ID, $document);
         } catch (

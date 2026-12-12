@@ -1165,4 +1165,12 @@ async function verifyPackagedUpgrade(
   expect((await page.goto(`/${slug}`))?.status()).toBe(200);
   await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
   await expect(page.locator('.studio-preview-extension-grid')).toContainText('Updated grid: 2 columns');
+
+  // The type was provisioned while the original grid was installed. Its generated default never used it.
+  await openEditor(page, '/administrator/content/new?content_type=studio-product');
+  await startFrom(page, /Studio product/u);
+  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'from-type');
+  await mode(shell, 'content');
+  await expect(summary).toHaveValue('');
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
 }

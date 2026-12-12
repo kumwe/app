@@ -363,6 +363,42 @@ final class StudioContentDefaultCompositionTest extends TestCase
     }
 
     /**
+     * A withdrawn palette member may leave a pristine draft, never a used, pinned or authored lock.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testOnlyUnusedStalePaletteLocksAreOmittedFromTheGeneratedDefault(): void
+    {
+        $model = self::model([self::title()]);
+        $old = self::lock('acme.shop/grid', '1.0.0', 'grid-r1');
+        $locks = [...self::locks(), $old];
+        $stored = self::blueprint($model, $locks, StudioContentDefaultComposition::roots($model, $locks));
+        $before = CanonicalJson::stringify($stored);
+        $live = [...self::locks(), self::lock('acme.shop/grid', '1.1.0', 'grid-r2')];
+        $presented = StudioContentDefaultComposition::presented($stored, $model, $live);
+        self::assertEquals(self::locks(), $presented->dependencyLock->blocks);
+        self::assertSame($stored->roots, $presented->roots);
+        self::assertSame($stored->revision, $presented->revision);
+        self::assertSame($before, CanonicalJson::stringify($stored));
+
+        $published = clone $stored;
+        $published->status = 'published';
+        self::assertSame($published, StudioContentDefaultComposition::presented($published, $model, $live));
+        $authored = clone $stored;
+        $authored->revision = 'authored-' . str_repeat('c', 64);
+        self::assertSame($authored, StudioContentDefaultComposition::presented($authored, $model, $live));
+        $old->integrity = 'sha256-' . base64_encode(hash('sha256', 'pinned', true));
+        // The title's section and field also remain exact when their renderers are absent.
+        $kept = StudioContentDefaultComposition::presented($stored, $model, []);
+        self::assertSame(['studio.core/section', 'core/field-text', 'acme.shop/grid'], array_column(
+            $kept->dependencyLock->blocks,
+            'type',
+        ));
+    }
+
+    /**
      * The default under the live deployment lock is a schema-valid Blueprint that canonical admission accepts.
      *
      * @return  void

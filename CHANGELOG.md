@@ -22,6 +22,7 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
   Upgrade Computation to 0.3.4 with the verified 1.0.4 native runtime.
 - Preserve multiline strings during structured edits. Offer signed, lossless block upgrades on mapped
   items only after confirmation. Retain earlier revisions and revalidate public pages on withdrawal.
+  Keep new items editable when an extension upgrades a block the default layout never used.
 - Exercise the complete authoring spec on a fresh ZIP installation, including restoration after a
   refused upgrade. Check interactive Composer provisioning and verify the published tag on Packagist.
 - Verify unattended scheduler and worker processing and persistence after restart on each production database.
