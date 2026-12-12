@@ -2131,6 +2131,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             );
             self::assertSame('forbidden', $response->refusalCategory, $response->body);
             $withdrawn = TestKernelFactory::create($environment);
+            // Each kernel must issue its own trusted identity for the same browser session.
+            $context = self::administratorContext($withdrawn, $context->sessionId());
             $editor = self::service($withdrawn, StudioContextualAuthoringConfigurationProvider::class);
             $target = self::editTarget($withdrawn, $context, $entryId);
             self::assertNull($editor->forMount($context, $target, 'test-csrf'));
@@ -2141,6 +2143,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $manager->activate($identifier, $owner);
             $trust->synchronizeRuntimeMaterialization();
             $restored = TestKernelFactory::create($environment);
+            $context = self::administratorContext($restored, $context->sessionId());
             $hosts = self::service($restored, StudioProducerHostFactory::class);
             $response = self::respond(
                 $hosts,
@@ -4047,12 +4050,13 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
      * Authenticate the integration administrator on the administrator surface with a session.
      *
      * @param   Container  $container  Booted container.
+     * @param   ?string    $sessionId  Existing browser session for a request handled by a new kernel.
      *
      * @return  ExecutionContext  Administrator context bound to one administrator session.
      *
      * @since   2.0.0
      */
-    private static function administratorContext(Container $container): ExecutionContext
+    private static function administratorContext(Container $container, ?string $sessionId = null): ExecutionContext
     {
         TestKernelFactory::administratorContext($container);
         $identities = self::service($container, AdministratorIdentityGateway::class);
@@ -4068,7 +4072,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             AuthenticationStrength::Password,
             'integration-studio-journey-' . bin2hex(random_bytes(8)),
             surface: AuthenticatedSurface::Administrator,
-            sessionId: 'administrator-studio-journey-' . bin2hex(random_bytes(8)),
+            sessionId: $sessionId ?? 'administrator-studio-journey-' . bin2hex(random_bytes(8)),
         );
     }
 }
