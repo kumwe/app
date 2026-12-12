@@ -9,8 +9,6 @@ use Kumwe\Access\AuthorizationGateway;
 use Kumwe\Access\AuthorizationResource;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Access\Capability;
-use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextAuthority;
-use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextRefused;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedTheme;
 use Kumwe\App\Studio\Domain\Host\StudioHostSession;
 use Kumwe\App\Studio\Domain\Projection\EntryCompositionOverrides;
@@ -111,11 +109,11 @@ final readonly class StudioHostSessionAuthority
     /**
      * Compose audited authorization, opaque binding persistence and context-key allocation.
      *
-     * @param  AuthorizationGateway                     $authorization  Canonical audited policy gateway.
-     * @param  StudioHostSessionRepository              $sessions       Opaque resource-context bindings.
-     * @param  StudioResourceContextKeyFactory          $keys           CSPRNG-backed production allocator.
-     * @param  ?StudioPublishedTheme                    $theme          Public theme authority in the App.
-     * @param  ?ContentStudioAuthoringContextAuthority  $authoring      Content binding in the App.
+     * @param  AuthorizationGateway             $authorization  Canonical audited policy gateway.
+     * @param  StudioHostSessionRepository      $sessions       Opaque resource-context bindings.
+     * @param  StudioResourceContextKeyFactory  $keys           CSPRNG-backed production allocator.
+     * @param  ?StudioPublishedTheme            $theme          Exact public-theme authority; null is
+     *         retained only for isolated pre-AP7 tests.
      *
      * @since  2.0.0
      */
@@ -124,7 +122,6 @@ final readonly class StudioHostSessionAuthority
         private StudioHostSessionRepository $sessions,
         private StudioResourceContextKeyFactory $keys,
         private ?StudioPublishedTheme $theme = null,
-        private ?ContentStudioAuthoringContextAuthority $authoring = null,
     ) {
     }
 
@@ -246,14 +243,6 @@ final readonly class StudioHostSessionAuthority
         $session = $this->sessions->find($resourceContextKey);
         if ($session === null || !self::sameTrustedScope($context, $session)) {
             throw new StudioHostAccessRefused('studio.host/context-refused', 'forbidden');
-        }
-        // Keyed replays skip the authoring port. Check the current owner before returning a stored result.
-        if ($session->resourceKind === StudioResourceKind::ContentAuthoring) {
-            try {
-                $this->authoring?->assertHeld($context, $session->resourceId);
-            } catch (ContentStudioAuthoringContextRefused) {
-                throw new StudioHostAccessRefused('studio.authoring/context-refused', 'forbidden');
-            }
         }
         $modeAllowed = $this->modeAllowed($context, $session->mode);
         $lifecycle = $this->lifecycleAuthority($context, $session->mode, $session->resourceKind, $modeAllowed);

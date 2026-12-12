@@ -2372,7 +2372,6 @@ final class ContainerFactory
             self::service($container, StudioHostSessionRepository::class),
             self::service($container, StudioResourceContextKeyFactory::class),
             self::service($container, StudioPublishedTheme::class),
-            self::service($container, ContentStudioAuthoringContextAuthority::class),
         ), true);
         $container->share(DoctrineStudioHostStorage::class, static fn (
             Container $container,
@@ -2643,6 +2642,7 @@ final class ContainerFactory
             self::service($container, StudioResourceHostPort::class),
             self::service($container, StudioTelemetryHostPort::class),
             self::service($container, StudioAuthoringHostPort::class),
+            self::service($container, ContentStudioAuthoringContextAuthority::class),
         ), true);
         $container->share(NavigationRepository::class, static fn (Container $container): NavigationRepository =>
             new DoctrineNavigationRepository(

@@ -6,6 +6,8 @@ namespace Kumwe\App\Studio\Application\Host;
 
 use LogicException;
 use Kumwe\Context\Value\ExecutionContext;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextAuthority;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextRefused;
 use Kumwe\App\Studio\Domain\Host\StudioResourceKind;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewTransport;
 use Kumwe\Producer\Error\HostError;
@@ -42,6 +44,7 @@ final class StudioProducerRequestAuthority implements AuthorizationInterface
      * @param  ExecutionContext             $context           Fresh authenticated App execution context.
      * @param  StudioHostSessionAuthority   $sessions          Canonical Studio session and policy authority.
      * @param  StudioPreviewTransport|null  $previewTransport  HTTP-only evidence for preview operations.
+     * @param  ?ContentStudioAuthoringContextAuthority  $contexts  Required for contextual authoring requests.
      *
      * @since  2.0.0
      */
@@ -49,6 +52,7 @@ final class StudioProducerRequestAuthority implements AuthorizationInterface
         private readonly ExecutionContext $context,
         private readonly StudioHostSessionAuthority $sessions,
         private readonly ?StudioPreviewTransport $previewTransport = null,
+        private readonly ?ContentStudioAuthoringContextAuthority $contexts = null,
     ) {
     }
 
@@ -91,6 +95,17 @@ final class StudioProducerRequestAuthority implements AuthorizationInterface
         }
         if (!$snapshot->modeAllowed || !$this->permitsOperation($operation, $snapshot)) {
             return StudioProducerError::error('forbidden', 'studio.host/session-refused');
+        }
+        // A keyed retry can return a stored result without entering the authoring port.
+        if ($snapshot->session->resourceKind === StudioResourceKind::ContentAuthoring) {
+            if ($this->contexts === null) {
+                return StudioProducerError::error('forbidden', 'studio.authoring/context-refused');
+            }
+            try {
+                $this->contexts->assertHeld($this->context, $snapshot->session->resourceId);
+            } catch (ContentStudioAuthoringContextRefused) {
+                return StudioProducerError::error('forbidden', 'studio.authoring/context-refused');
+            }
         }
 
         $this->snapshot = $snapshot;
