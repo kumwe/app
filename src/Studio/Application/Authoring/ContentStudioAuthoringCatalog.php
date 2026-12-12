@@ -206,21 +206,23 @@ final readonly class ContentStudioAuthoringCatalog
     }
 
     /**
-     * The App-owned canonical documents the browser must admit for its target: field blocks and patterns.
+     * Canonical documents the browser must admit for this target.
      *
      * Documents whose coordinates the pinned module already compiles in are never shipped twice, and
-     * executable-adjacent kinds (field adapters, inspectors, design vocabularies, migrations) stay on
-     * the server: the contextual surface binds fields through Studio's first-party controls. Studio renders a
+     * field adapters require an explicit site and type binding to the active owner. Studio renders a
      * contribution's labels by their default text, so the App's own field blocks and pattern are shipped with
      * that text in the interface locale; extension documents keep the text their owner declared.
      *
-     * @return  list<stdClass>  Canonical `block-definition` and `pattern` documents in identity order.
+     * @return  list<stdClass>  Canonical block definitions, patterns and admitted adapters in identity order.
      *
      * @since   2.0.0
      */
-    public function contributionPayloads(): array
+    public function contributionPayloads(?ContentStudioTargetBinding $binding = null): array
     {
         $payloads = [];
+        foreach ($binding->fieldAdapters ?? [] as $adapter) {
+            $payloads['field-adapter' . "\0" . $adapter->identity()] = $adapter->document();
+        }
         foreach ($this->projection()->documents as $document) {
             $kind = $document->kind ?? null;
             if ($kind === 'block-definition') {
@@ -251,11 +253,11 @@ final readonly class ContentStudioAuthoringCatalog
      *
      * @since   2.0.0
      */
-    public function contributionDependencies(): array
+    public function contributionDependencies(?ContentStudioTargetBinding $binding = null): array
     {
         $dependencies = [];
         $blockTypes = [];
-        foreach ($this->contributionPayloads() as $payload) {
+        foreach ($this->contributionPayloads($binding) as $payload) {
             $kind = $payload->kind;
             $id = $kind === 'block-definition' ? $payload->type : $payload->id;
             $version = $payload->version ?? null;
@@ -287,12 +289,12 @@ final readonly class ContentStudioAuthoringCatalog
      *
      * @since   2.0.0
      */
-    public function contributionGeneration(): string
+    public function contributionGeneration(?ContentStudioTargetBinding $binding = null): string
     {
         return 'contributions-' . substr(hash('sha256', CanonicalJson::stringify((object) [
             'blocks' => $this->blockLocks(),
             'coreLayout' => $this->core->coreLayout,
-            'payloads' => $this->contributionPayloads(),
+            'payloads' => $this->contributionPayloads($binding),
             'release' => $this->core->release,
         ])), 0, 24);
     }
@@ -309,7 +311,7 @@ final readonly class ContentStudioAuthoringCatalog
     public function declaration(?ContentStudioTargetBinding $binding = null): stdClass
     {
         $target = $binding?->declaration() ?? ContentStudioAuthoringDocuments::declaration();
-        $target->contributionDependencies = $this->contributionDependencies();
+        $target->contributionDependencies = $this->contributionDependencies($binding);
         $target->coreLayout = $this->core->coreLayout;
 
         return $target;

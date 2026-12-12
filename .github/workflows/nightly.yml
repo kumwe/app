@@ -7,6 +7,10 @@ on:
   schedule:
     - cron: '23 2 * * *'
   workflow_dispatch:
+  # Exercise both jobs against master when this workflow itself changes.
+  push:
+    branches: [master]
+    paths: ['.github/workflows/nightly.yml']
   # Check this box in a same-repository PR description to run the browser matrix before merge.
   pull_request:
     branches: [master]

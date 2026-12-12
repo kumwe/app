@@ -1,7 +1,7 @@
 {
     "ledger": "kumwe-consolidated-findings",
     "version": "2.0.0",
-    "verified_at_sha": "509da426d65d9b5ded66a88c0500495931be31ed",
+    "verified_at_sha": "dd9d2d2d30f0f5418f700fcb20bc083e76d7bcf0",
     "authority": "docs/roadmap/README.md",
     "completed_work": "CHANGELOG.md",
     "note": "This ledger holds open work only. A finding that reaches 'closed' leaves this file in the same change that closes it, and its substance becomes an entry in CHANGELOG.md under the category it belongs to; the roadmap therefore shrinks as the programme advances instead of accumulating a tail of finished items. 'closed' is deliberately absent from states for that reason, and tools/verify-roadmap.php fails the build when an entry carries it. Every source anchor in this file was resolved against the repository at verified_at_sha. The 56 entries closed before this rule was introduced were moved to CHANGELOG.md with the commits that closed them.",
@@ -38,150 +38,29 @@
             "product_owner_decision": "Removed from the critical path. Only the seams the aggregate command and the scale work require are extracted, in phase 3. The remainder runs in lane M, parallel to or after scale work, and never blocks a gate."
         },
         {
-            "id": "V2-REL-001",
-            "title": "Release and distribution artifacts are not proven by one exact-SHA build-once chain",
-            "severity": "high",
-            "state": "open",
-            "phase": "2",
-            "gate": "B",
-            "origin": "review",
-            "source_anchors": [
-                {
-                    "file": ".github/workflows/release.yml",
-                    "symbol": "the release job",
-                    "note": "Artifacts are produced and scanned, but the published subject is not proven to be the identical digest that was tested."
-                }
-            ],
-            "acceptance_test": "The candidate SHA is proven to belong to the protected branch; each artifact is built exactly once; those exact digests are scanned, installed into empty directories, probed on all three engines and run together in the tested topology; and a signed qualification manifest contains every published digest, with published digests equal to tested digests.",
-            "owner": "UNASSIGNED",
-            "closure_sha": null
-        },
-        {
-            "id": "V2-DR-001",
-            "title": "Point-in-time recovery is adopted as a platform-supported, operator-configured capability",
-            "severity": "high",
-            "state": "in_progress",
-            "phase": "6",
-            "gate": "B",
-            "origin": "review",
-            "source_anchors": [
-                {
-                    "file": "tools/backup.sh",
-                    "symbol": "the database dump leg",
-                    "note": "Line 161 passes --set-gtid-purged=OFF on the MySQL leg, which strips the position marker replay needs. The MariaDB leg at lines 165-193 passes no --source-data or --master-data, so it records no binary-log coordinate at all. The PostgreSQL leg at line 149 uses pg_dump --format=custom, a logical dump that carries no write-ahead-log location and cannot be a base backup for replay."
-                },
-                {
-                    "file": "docs/operations/backup-restore.md",
-                    "symbol": "Point-in-time recovery is a database-layer responsibility",
-                    "note": "The Wave 8 position, merged in 687707c: PITR is documented as the database administrator's and explicitly not owned by this repository."
-                }
-            ],
-            "acceptance_test": "Kumwe captures the backup coordinate on every engine (binary-log file and position plus GTID set on MariaDB and MySQL; write-ahead-log location and timeline against a physical base backup on PostgreSQL), records it in the backup manifest, ships restore-with-replay tooling that consumes an operator-configured archive, documents the procedure per engine, executes a drill that restores to a chosen point before and after a selected transaction, and enforces the media-versus-database ordering rule. The archive destination stays operator-owned.",
-            "owner": "UNASSIGNED",
-            "closure_sha": null,
-            "product_owner_decision": "Decision D3. The Wave 8 position — PITR disowned as a database-layer responsibility — is superseded. Kumwe owns coordinate capture, restore-with-replay tooling, per-engine documentation, the drill and the ordering rule. The operator owns the archive destination. Restic is the documented reference off-site transport; Kumwe takes no dependency on it."
-        },
-        {
-            "id": "V2-DR-002",
-            "title": "Key-restoration order and encrypted-envelope restore proof",
-            "severity": "high",
-            "state": "in_progress",
-            "phase": "6",
-            "gate": "B",
-            "origin": "review",
-            "source_anchors": [
-                {
-                    "file": "docs/operations/backup-restore.md",
-                    "symbol": "Restore keys first",
-                    "note": "The documented eight-step order, the four excluded secrets and the permanence of each loss."
-                },
-                {
-                    "file": "tests/Support/RestoreSecurityAcceptance.php",
-                    "symbol": "RestoreSecurityAcceptance",
-                    "note": "Added by 687707c. A restored operator authenticates, is allowed a read and denied an update, its session is accepted for its own user agent and refused for another, its restored TOTP credential passes a live challenge and is refused on replay, and recovery codes are reissued and spent."
-                }
-            ],
-            "acceptance_test": "The remaining open halves: approval spent state after restore, which needs an approval-rule administration surface first, and an HTTP replay of one login and one Idempotency-Key mutation against the restored container.",
-            "owner": "UNASSIGNED",
-            "closure_sha": "687707cfd8c4e42154b2a8d2f60bbd8ca165a09e",
-            "correction_to_review": "The review, pinned at 309db888, listed key-restoration order and post-restore proofs as incomplete. Wave 8 closed both — the documented order and an end-to-end envelope decryption through the production cipher — after that revision. Only the two named residuals remain.",
-            "cross_reference": [
-                "GM-BAK-04"
-            ],
-            "completed_reference": "GM-BAK-02 and GM-BAK-03 closed in 687707c; their substance is in CHANGELOG.md."
-        },
-        {
-            "id": "V2-DR-003",
-            "title": "The backup artifact is shaped so that off-site deduplication cannot work",
-            "severity": "high",
-            "state": "in_progress",
-            "phase": "6",
-            "gate": "B",
-            "origin": "new",
-            "source_anchors": [
-                {
-                    "file": "tools/backup.sh",
-                    "symbol": "the archive creation block",
-                    "note": "Lines 198-202 create four gzip-compressed tarballs: media.tar.gz, private.tar.gz, extensions.tar.gz and extension-assets.tar.gz. Compression randomises the byte stream, so a content-defined chunker sees almost entirely new chunks after any change and an hourly off-site snapshot re-stores nearly the whole payload."
-                },
-                {
-                    "file": "tools/backup.sh",
-                    "symbol": "the PostgreSQL dump",
-                    "note": "Line 149 uses pg_dump --format=custom, which compresses by default. The MySQL and MariaDB dumps at lines 182-193 are already plain SQL text and need no change."
-                },
-                {
-                    "file": "tools/restore.sh",
-                    "symbol": "the payload restore leg",
-                    "note": "Restores the four archives and must follow the artifact shape change; the completion manifest and the .partial claim it writes are part of the contract that must survive."
-                }
-            ],
-            "acceptance_test": "Media, private, extension and extension-asset payloads are snapshotted as plain directory trees rather than compressed tarballs, and the PostgreSQL dump is taken uncompressed, leaving compression and deduplication to the transport. The existing sixteen fail-closed refusals in tests/Support/backup-tamper-drill.sh still pass, unchanged in meaning. A measured demonstration shows the stored delta of a second hourly snapshot after a small change is proportional to the change rather than to the payload.",
-            "owner": "UNASSIGNED",
-            "closure_sha": null,
-            "product_owner_decision": "Decision D4."
-        },
-        {
-            "id": "V2-DR-004",
-            "title": "The media-versus-database restore ordering rule is stated as a trap, not enforced as a rule",
-            "severity": "medium",
-            "state": "in_progress",
-            "phase": "6",
-            "gate": "B",
-            "origin": "new",
-            "source_anchors": [
-                {
-                    "file": "docs/operations/backup-restore.md",
-                    "symbol": "Point-in-time recovery is a database-layer responsibility",
-                    "note": "Records the fact that no log covers the filesystem payloads, so a database rolled forward past the snapshot references media and export objects that are not there. It is documented as a fact to be aware of, with no rule the tooling applies."
-                },
-                {
-                    "file": "tools/restore.sh",
-                    "symbol": "the completion manifest",
-                    "note": "The restore path already reads backup_created_at at line 316, records it in kumwe-restore-manifest.json at line 338 and records the restored trees at lines 345–353. What remains absent is a field and validator that bind a requested database replay target at or before that payload snapshot instant."
-                }
-            ],
-            "acceptance_test": "The restore tooling refuses, or loudly records, a replay target later than the filesystem payload snapshot instant, and the drill exercises both the permitted and the refused case. The rule is stated once, in the operator documentation and in the tool, with the same wording.",
-            "owner": "UNASSIGNED",
-            "closure_sha": null
-        },
-        {
             "id": "V2-UX-001",
-            "title": "Workflow acceptance of the interface standard's five archetype task journeys remains unexecuted",
+            "title": "Verify the five implemented task journeys and translated cases on the release candidate",
             "severity": "medium",
-            "state": "open",
+            "state": "in_progress",
             "phase": "7",
             "gate": "B",
             "origin": "review",
             "source_anchors": [
                 {
-                    "file": "docs/interface-standard",
-                    "symbol": "the programme ledger",
-                    "note": "composer interface:programme reports 43 surfaces, 90 templates, 24 navigation entries, 19 generated instances, 16 actors, 28 tasks, 13 journeys, 60 work items, 8 findings and 3 verification reports. The five archetype task journeys are not among the executed workflow evidence."
+                    "file": "tests/Browser/user-acceptance-journeys.spec.ts",
+                    "symbol": "P7-E archetype task journeys",
+                    "note": "Covers Content, a thousand-line document, portal relationships, mobile assignments and fulfilment."
+                },
+                {
+                    "file": "tests/Browser/locale-journeys.spec.ts",
+                    "symbol": "German content authoring and Hebrew generated business work",
+                    "note": "Exercises translated and right-to-left journeys."
                 }
             ],
             "acceptance_test": "Workflows complete the five archetype task journeys with task-based evidence: content authoring with media, navigation, workflow and publication; an exact-value thousand-line document drafted, reviewed, approved, posted, inspected in history and exported; a relationship and self-service portal flow; a mobile assignment flow with parts, labour, measurements and media; and a public catalogue to authenticated order and fulfilment flow with out-of-process payment status. The evidence covers the supported browser engines on desktop and mobile, keyboard and focus, WCAG 2.2 AA assertions, touch targets, zoom and reflow, forced colours, loading, empty, error, denied and confirmation states, essential no-JavaScript flows and visual comparison, with two journeys in a non-source language, one of them right-to-left. Under ADR 0021 that workflow evidence and the maintainer's merge are the acceptance record: no named human reviewer, manual browser, screen-reader or language checklist is required, and a WebKit result is reported as WebKit evidence, never as native Safari.",
             "owner": "UNASSIGNED",
-            "closure_sha": null
+            "closure_sha": null,
+            "progress": "The five task journeys and the German and Hebrew companion cases ran in CI 36714022462 and nightly 36723428470. The subsequent corrected nightly 37127282091 passed all 274 cases on the first attempt. Verify current Chromium, Firefox and WebKit results against the release candidate."
         },
         {
             "id": "V2-ERP-007",
@@ -206,7 +85,7 @@
         },
         {
             "id": "V2-LNG-010",
-            "title": "The eight non-source catalogues and per-locale qualification are unbuilt",
+            "title": "Qualify the nine shipped catalogues against the candidate browser and visual matrix",
             "severity": "medium",
             "state": "in_progress",
             "phase": "L",
@@ -217,6 +96,11 @@
                     "file": "docs/roadmap/decisions/0002-interface-translation-architecture.md",
                     "symbol": "the Version 2 language set",
                     "note": "Nine: en-GB (source), en-US, af, de, he, ar, es, pt-BR, zh-Hans. Traditional Chinese (zh-Hant) is not in Version 2 scope."
+                },
+                {
+                    "file": "tests/Browser/locale-qualification.spec.ts",
+                    "symbol": "interface qualification",
+                    "note": "Each locale exercises the administrator, portal and public site. Full CI also runs the separate right-to-left projects."
                 }
             ],
             "acceptance_test": "All nine catalogues are complete with no identifier missing that the source catalogue declares, and the browser, accessibility and visual matrix runs per locale with right-to-left carrying its own baselines. Zero horizontal overflow and zero inaccessible critical control in any of the nine. The proof-set sequencing is the point: en-GB, af, de and he first, because together they stress every hard axis — source extraction at scale, a smaller language with a thin tooling ecosystem, a layout-stressing language of long compounds, and a right-to-left script. After those four the remaining five are translation work rather than engineering work, and are scheduled and resourced as translation.",
@@ -224,37 +108,8 @@
             "closure_sha": null,
             "work_package": "PL-G",
             "product_owner_decision": "Decision D11 — the translated catalogues for the nine languages and per-locale visual qualification are Gate B; everything that shapes a contract is Gate A.",
-            "enforcing_check": "A catalogue-completeness check failing when any of the nine is missing an identifier the source catalogue declares, so 'we shipped eight and a half languages' is not a state the build permits."
-        },
-        {
-            "id": "GM-AUD-02",
-            "title": "Audit retention authority and continuity must resist a compromised database writer",
-            "severity": "high",
-            "state": "in_progress",
-            "phase": "evidence",
-            "origin": "gap-matrix",
-            "source_anchors": [
-                {
-                    "file": "src/Audit/Infrastructure/Persistence/AuditAppendOnlyGuard.php",
-                    "symbol": "AuditAppendOnlyGuard"
-                },
-                {
-                    "file": "src/Audit/Infrastructure/Persistence/AuditRetentionAuthority.php",
-                    "symbol": "AuditRetentionAuthority"
-                },
-                {
-                    "file": "src/Audit/Infrastructure/Storage/FilesystemAuditCheckpointStore.php",
-                    "symbol": "FilesystemAuditCheckpointStore"
-                },
-                {
-                    "file": "docs/security/reviews/2026-09-28-p7c-threat-review.md",
-                    "symbol": "P7C-20260928-01"
-                }
-            ],
-            "acceptance_test": "A real runtime DML principal cannot authorize audit-event or anchor deletion by setting the retention session flag. Qualified separate retention authority preserves archived-range evidence; independently protected checkpoints detect disappearance or rollback. Exercise legitimate retention and adversarial erasure on MariaDB, MySQL and PostgreSQL. Fresh verification reports missing or invalid enforcement rather than a clean verdict.",
-            "owner": "Kumwe platform agents",
-            "closure_sha": null,
-            "residual": "Remediated in PR #152 pending the three-engine CI proof: deletion of audit events and every non-anchor ledger row is refused by triggers unless the session is authenticated as the separately assigned retention login, which only the schema owner can name; the retention session flag grants nothing, an unassigned installation refuses every deletion, and retention refuses unless the runtime login is separate. Verification checks an append-only private checkpoint and an optional operator-retained checkpoint, so erasure or rollback of trail and ledger together is reported (exit 1). Adversarial tests with real DML-only and retention logins pass on MariaDB 10.11 and PostgreSQL 16 locally; MySQL 8.4 runs in the CI database lane. Tamper evidence is bounded by the threat model: it holds against a principal limited to the documented runtime grant; against the schema owner, a database superuser, an anonymous MySQL account or host/filesystem compromise, database-local hashes prove nothing on their own and only the retained and operator checkpoints detect erasure, and only while that custody is intact. Deployment operators own the three-identity privilege separation and off-host checkpoint custody. The managed-service CREATE TRIGGER limitation remains a separate explicit control condition reported as not_installed."
+            "enforcing_check": "A catalogue-completeness check failing when any of the nine is missing an identifier the source catalogue declares, so 'we shipped eight and a half languages' is not a state the build permits.",
+            "progress": "All nine catalogues compile and pass ICU checks. Verify the candidate across the locale matrix, including the four dedicated Hebrew and Arabic desktop and mobile Chromium baseline projects in full CI."
         },
         {
             "id": "GM-SUP-05",
@@ -275,43 +130,6 @@
             "closure_sha": null
         },
         {
-            "id": "GM-SUP-09",
-            "title": "The per-commit source SBOM is short-retention CI evidence nothing consumes",
-            "severity": "low",
-            "state": "open",
-            "phase": "2",
-            "origin": "gap-matrix",
-            "source_anchors": [
-                {
-                    "file": ".github/workflows/security.yml",
-                    "symbol": "the SBOM upload",
-                    "note": "14-day artifact retention; no workflow step reads it."
-                }
-            ],
-            "acceptance_test": "A license-and-policy evaluation over the CycloneDX output, and publication as a build attestation or with longer retention. Blocked on a license policy nobody has agreed; a gate over an undecided policy would be scanning theatre.",
-            "owner": "UNASSIGNED",
-            "closure_sha": null,
-            "forward_reference": "V2-REL-001 is the natural home for this once the build-once chain exists."
-        },
-        {
-            "id": "GM-BAK-04",
-            "title": "Post-restore identity and security acceptance was manual",
-            "severity": "medium",
-            "state": "in_progress",
-            "phase": "6",
-            "origin": "gap-matrix",
-            "source_anchors": [
-                {
-                    "file": "tests/Support/RestoreSecurityAcceptance.php",
-                    "symbol": "RestoreSecurityAcceptance"
-                }
-            ],
-            "acceptance_test": "Still open: approval spent state, which needs an approval-rule administration surface first, and an HTTP replay of one login and one Idempotency-Key mutation against the restored container.",
-            "owner": "UNASSIGNED",
-            "closure_sha": "687707cfd8c4e42154b2a8d2f60bbd8ca165a09e",
-            "cross_reference": "V2-DR-002"
-        },
-        {
             "id": "GM-BAK-08",
             "title": "Backup scheduling, retention and off-host copy are operator-owned, and whole-table parity is not asserted",
             "severity": "low",
@@ -326,12 +144,11 @@
             ],
             "acceptance_test": "Documented: a reference hourly timer and unit, the four-step cycle, a retention prune that refuses to empty the directory, and an explicit list of what stays operator-owned. Open by choice: whole-table row-count parity is not in the acceptance manifest.",
             "owner": "UNASSIGNED",
-            "closure_sha": "687707cfd8c4e42154b2a8d2f60bbd8ca165a09e",
-            "forward_reference": "V2-DR-003 changes the artifact this section documents; the reference schedule and the off-host step must be restated for the reshaped payload and the reference transport."
+            "closure_sha": "687707cfd8c4e42154b2a8d2f60bbd8ca165a09e"
         },
         {
             "id": "V2-STU-007",
-            "title": "Studio is a separate Blueprint-only model-version surface instead of contextual Content authoring",
+            "title": "Qualify the complete Studio extension lifecycle in the installed App",
             "severity": "critical",
             "state": "in_progress",
             "phase": "S",
@@ -340,18 +157,23 @@
             "source_anchors": [
                 {
                     "file": "templates/administrator/content-form.twig",
-                    "symbol": "the content editor surface",
-                    "note": "Ordinary Content create/edit remains a server-rendered form and does not launch Studio for the exact Content item. That form is now a transitional or exceptional fallback under STUDIO-PROD-014, not the target default journey."
+                    "symbol": "studio-authoring-region",
+                    "note": "The item editor mounts Studio with its PHP deployment configuration and provides a structured fallback."
                 },
                 {
-                    "file": "src/Administrator/Http/Handler/AdministratorStudioCompositionHandler.php",
-                    "symbol": "AdministratorStudioCompositionHandler",
-                    "note": "The implemented Studio route is bound to one content-type identifier and version and opens a Blueprint composition slice from the model catalogue. It is useful foundation but not the contextual Content create/edit, exact Entry hydration, and coordinated save journey required by STUDIO-PROD-001 through STUDIO-PROD-015."
+                    "file": "src/Studio/Infrastructure/Authoring/ExtensionContentStudioTargetBindings.php",
+                    "symbol": "ExtensionContentStudioTargetBindings",
+                    "note": "PHP resolves signed contributions for the mapped site and Content type. Removing the binding restores default controls without rewriting saved content."
                 },
                 {
-                    "file": "docs/roadmap/decisions/0020-studio-contextual-content-authoring.md",
-                    "symbol": "the subordinate App integration decision",
-                    "note": "ADR 0020 records the product-owner correction, current Blueprint-only limitation, PHP and production-runtime boundaries, and one-PR small-goal implementation ladder without redefining Studio's normative product contract."
+                    "file": "assets/administrator/components/studio-field-controls.ts",
+                    "symbol": "studioFieldControls",
+                    "note": "The compiled multiline adapter requires the matching capability and a disclosed string field."
+                },
+                {
+                    "file": "tests/Browser/studio-mount-isolation.spec.ts",
+                    "symbol": "@packaged-studio",
+                    "note": "The installed ZIP exercises independent standalone and hosted editing, PHP save, reopen, preview and publication. The complete extension upgrade and migration journey remains open."
                 }
             ],
             "acceptance_test": "Against one exact pinned Studio release, the packaged App executes and records every step of STUDIO-PROD-015 and satisfies STUDIO-PROD-001 through STUDIO-PROD-014 without an App-local redefinition: core and extension Content targets resolve through the generic declaration path; Content create/edit opens the exact resource in Studio; exact type, Model, Blueprint, Entry revisions and values hydrate; blank and reusable-type creation, layout, typed fields and Entry values remain one session; save item, save as new type and save new type version have explicit scopes, empty-value reuse and immutable successors; declared inline/expanded states preserve context; canonical extension contributions and accessible non-drag paths work; and every durable effect reaches an authorized PHP application service through a PHP HTTP endpoint. A clean production runtime starts, authors, previews, saves, publishes and renders compiled Studio assets with no Node.js, npm, Vite, development server or server-side JavaScript process. No top-level or catalogue Studio page, pre-created Blueprint/type, copy/paste transfer or manual revision reconciliation is required, and the legacy form is labelled only as a transitional or exceptional fallback.",
@@ -544,7 +366,7 @@
         },
         {
             "id": "V2-QA-014",
-            "title": "WebKit kept stale theme colours after a live colour-scheme change",
+            "title": "Confirm the live theme repaint fix across the candidate browser engines",
             "severity": "medium",
             "state": "in_progress",
             "phase": "7",
@@ -552,20 +374,25 @@
             "origin": "new",
             "source_anchors": [
                 {
-                    "file": "tests/Browser/interface-standard.spec.ts",
-                    "symbol": "KIS production component gallery",
-                    "note": "Run 32443342932 flipped prefers-color-scheme to dark on an already-rendered page. Desktop-webkit then reported color-contrast 1.1:1 on .button[href$=\"administrator\"], foreground #eef5fb over background #ffffff. The breadth journey now also switches both directions live without navigation and asserts the repaint on Chromium, Firefox and WebKit."
+                    "file": "assets/interface-standard/appearance.ts",
+                    "symbol": "data-kumwe-scheme",
+                    "note": "The preferred scheme is reflected on the document root."
                 },
                 {
                     "file": "assets/administrator/styles.css",
-                    "symbol": "the reduced-motion rule at line 588",
-                    "note": "An in-flight transition is ruled out: the same emulateMedia call sets reducedMotion reduce, and this rule forces transition-duration to .01ms !important for every element. The reported #ffffff is also exactly the pre-flip value rather than an interpolated midpoint, and axe samples hundreds of milliseconds later. The value is stuck, not settling, so no change to the transition list can reach it."
+                    "symbol": "data-kumwe-scheme",
+                    "note": "Explicit descendant rules refresh inherited colours after a live change."
+                },
+                {
+                    "file": "tests/Browser/nightly-browser-breadth.spec.ts",
+                    "symbol": "live appearance switches repaint existing controls and preserve keyboard state",
+                    "note": "Checks foreground, background, focus and accessibility through dark, light and dark again on the same page."
                 }
             ],
             "acceptance_test": "The browser workflow changes the colour scheme while an administrator page stays open and asserts on Chromium, Firefox and WebKit that every themed surface, backgrounds and inherited text colour alike, follows the switch with no contrast violation. A reproducible defect receives a cascade-level repair and a regression journey. Under ADR 0021 the result is reported as WebKit evidence, never as a claim that a person used native Safari, and no manual Safari check is part of acceptance.",
             "owner": "UNASSIGNED",
             "closure_sha": null,
-            "progress": "Run 32443342932 reproduced the stale background on Playwright WebKit. The head mirrors the preferred appearance onto a root attribute so WebKit recomputes every light-dark() consumer on a live switch, and the breadth journey asserts both live directions. A later nightly WebKit breadth run then showed descendants that only inherit colour keeping the light foreground; agent/browser names the scheme on every element so the whole subtree re-resolves. ADR 0021 retires the real-Safari experiment: the WebKit workflow journey is the evidence. This entry closes when agent/browser lands and the nightly WebKit breadth job passes on it."
+            "progress": "The repaired appearance switch passed the WebKit and Firefox breadth checks in nightly 37127282091. Verify live colour changes, contrast and focus on the candidate. The later failure in nightly 48846423910 alone does not identify a theme regression."
         }
     ]
 }

@@ -68,10 +68,16 @@ After a Studio save the structured form and workflow links reopen the accepted i
 current fields and optimistic version. The browser suite checks creation, reopening, a concurrent
 save refusal and cancellation with unsaved values.
 
+The signed target can now bind a [multiline control](../configuration.md) to a disclosed plain string
+on one mapped type. The App supplies the compiled control. Database tests exercise withdrawal,
+reactivation and removal of the field mapping while preserving the saved value.
+After the blank-site check, the installed ZIP journey uses the signed control and grid pattern
+on one item and checks both in the preview and published page.
+
 ### Remaining work before RC selection
 
-1. Complete the integrated extension journey with a declared field control, a versioned block migration
-   and its recovery path. The current signed pattern and target tests do not prove these operations.
+1. Extend the installed-package journey to cover withdrawal, versioned block migration and recovery
+   after a failed upgrade. Check the preserved item against both versions.
 2. Keep accepted-revision preview explicit. Decide whether an authorised, unsaved draft preview belongs
    in the RC and define the corresponding host contract before enabling it.
 3. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly
@@ -228,17 +234,17 @@ record, never this table. A phase with any open or pending entry cannot read as 
 |---|---|---|---|
 | 0 — Truth, contracts and decisions | A | In progress — `P0-C`, `P0-D` delivered; `P0-A`, `P0-B`, `P0-E` open; 2 findings open | — |
 | 1 — Correctness, security, data entry | A | Delivered — every package complete, including resident extension withdrawal and stale-generation fencing | — |
-| 2 — Truthful gates | A | In progress — `P2-F`, `P2-G`, `P2-I` delivered; `P2-B`, `P2-C`, `P2-D`, `P2-E`, `P2-H` open; 4 findings open | Phase 0 decisions 1, 7 and 8 (`P0-E`) |
+| 2 — Truthful gates | A | In progress — `P2-F`, `P2-G`, `P2-I` delivered; `P2-B`, `P2-C`, `P2-D`, `P2-E`, `P2-H` open; 2 findings open | Phase 0 decisions 1, 7 and 8 (`P0-E`) |
 | 3 — Seams and the ownership model | A | Delivered — transaction proof, delivery boundaries, the two aggregate seams, business-group ownership, and the `P3-D` domain-and-application reconciliation recorded in ADR 0012 | — |
 | 4 — Atomic aggregate documents | A | Delivered — `P4-A` … `P4-D` complete: the command, the bulk persistence mechanics, the numbering proof set with ADR 0011 and the bounded invariant | — |
 | E — Enterprise document primitives | A | Delivered — every package and follow-up finding complete | — |
 | L — Language, locale and multilingual content | A, with a B tail | In progress — `PL-A`, `PL-B`, `PL-C`, `PL-D`, `PL-E`, `PL-F` delivered; `PL-G` open; 1 finding open | — |
 | **Gate A** | | **Passed — 13/13 executable criteria met** | — |
 | 5 — Enterprise scale | B | In progress — `P5-A`, `P5-B`, `P5-C`, `P5-D`, `P5-E`, `P5-F`, `P5-G`, `P5-I` delivered; `P5-H` open | — |
-| 6 — Continuity and introspection | B | In progress — `P6-D` delivered; `P6-A`, `P6-B`, `P6-C` open; 6 findings open | — |
-| 7 — Qualification | B | In progress — `P7-A`, `P7-D` delivered; `P7-B`, `P7-C`, `P7-E`, `P7-F`, `P7-G`, `P7-H`, `P7-I` open; 3 findings open; in flight on `agent/browser` | Final Phases 5, 6, PL-G and release-artifact evidence in #152 |
-| S — Studio contextual Content authoring | A, with a B integration | In progress — `S-A`, `S-B`, `S-C`, `S-D`, `S-E`, `S-F` delivered; `S-G` open; 1 finding open, 1 requirement open | Published Studio beta.9, Producer 0.6.0 and Extension SDK 0.3.6 adopted in `ada12fdb`; earlier package blocker resolved |
-| **Gate B** | | **Not assessed — criteria: 3 delivered, 0 pending integration, 9 open** | Final runtime, Studio, recovery, diagnostics and release qualification evidence; Beta 1 is a prerelease, not a stable Gate B declaration |
+| 6 — Continuity and introspection | B | In progress — `P6-D` delivered; `P6-A`, `P6-B`, `P6-C` open; 1 finding open | — |
+| 7 — Qualification | B | In progress — `P7-A`, `P7-D` delivered; `P7-B`, `P7-C`, `P7-E`, `P7-F`, `P7-G`, `P7-H`, `P7-I` open; 3 findings open | Candidate checks for recovery, security, language, interface and deployment. |
+| S — Studio contextual Content authoring | A, with a B integration | In progress — `S-A`, `S-B`, `S-C`, `S-D`, `S-E`, `S-F` delivered; `S-G` open; 1 finding open, 1 requirement open | Qualify the complete extension lifecycle with Studio beta.13, Producer 0.8.0 and Extension SDK 0.4.1 in the installed App. |
+| **Gate B** | | **Not assessed — criteria: 3 delivered, 0 pending integration, 9 open** | Release candidate qualification remains open, including Studio, recovery and cross-browser results. |
 | M — Maintainability | — | In progress — 2 findings open | Phase 3 seams settled. Blocks nothing. |
 | N — Native client platform contracts | — | Not started — Version 3 seed | Nothing in Version 2; blocks nothing. Decision D17, ADR 0009. |
 <!-- acceptance-record:phase-board:end -->
@@ -255,15 +261,14 @@ definition remains in README, and the per-requirement detail is in
 | Phase | Packages | Findings and requirements | Track | Pending integration from |
 |---|---|---|---|---|
 | 0 | `P0-A`, `P0-B`, `P0-E` | `V2-DOC-002`, `V2-ERP-007` | `maintainability`, `version-3` | — |
-| 2 | `P2-B`, `P2-C`, `P2-D`, `P2-E`, `P2-H` | `V2-DEMO-001`, `V2-REL-001`, `V2-REL-002`, `GM-SUP-09` | `maintainability`, `pr-152` | — |
+| 2 | `P2-B`, `P2-C`, `P2-D`, `P2-E`, `P2-H` | `V2-DEMO-001`, `V2-REL-002` | `maintainability`, `pr-152` | — |
 | L | `PL-G` | `V2-LNG-010` | `pr-152` | — |
 | 5 | `P5-H` | — | `pr-152` | — |
-| 6 | `P6-A`, `P6-B`, `P6-C` | `V2-DR-001`, `V2-DR-004`, `V2-DR-003`, `V2-DR-002`, `GM-BAK-04`, `GM-BAK-08` | `pr-152` | — |
+| 6 | `P6-A`, `P6-B`, `P6-C` | `GM-BAK-08` | `pr-152` | — |
 | 7 | `P7-B`, `P7-C`, `P7-E`, `P7-F`, `P7-G`, `P7-H`, `P7-I` | `V2-UX-001`, `V2-QA-014`, `GM-SUP-05` | `pr-152` | — |
 | S | `S-G` | `V2-STU-007`, `MACHINE-STUDIO-PARITY` | `pr-152` | — |
 | M | — | `V2-ARC-002`, `V2-QA-010` | `maintainability` | — |
 | N | — | `V3-NC-001`, `V3-NC-002`, `V3-NC-003`, `V3-NC-004` | `version-3` | — |
-| evidence | — | `GM-AUD-02` | `pr-152` | — |
 <!-- acceptance-record:open-work:end -->
 
 ## Gate B criteria
@@ -275,18 +280,18 @@ delivered.
 <!-- acceptance-record:gate-b:begin -->
 | # | Criterion | State | Track | Entries not yet delivered |
 |---|---|---|---|---|
-| 1 | No repository-owned critical or high finding is open; every conditional and external risk has an owner, detection method, compensating control, remediation path and review date. | open | `pr-152` | `V2-ERP-007`, `V2-REL-001`, `V2-REL-002`, `V2-DR-001`, `V2-DR-003`, `V2-DR-002`, `GM-BAK-04`, `GM-BAK-08`, `P7-C`, `V2-STU-007`, `GM-AUD-02` |
+| 1 | No repository-owned critical or high finding is open; every conditional and external risk has an owner, detection method, compensating control, remediation path and review date. | open | `pr-152` | `V2-ERP-007`, `V2-REL-002`, `GM-BAK-08`, `P7-C`, `V2-STU-007` |
 | 2 | Concurrent capacity samples and explicitly labelled estimates are published from workflow hardware; an estimate is never a production guarantee. | delivered | `pr-152` | — |
 | 3 | Unrelated writes do not serialize on a definition row, commits lock no installation-wide head, fan-out and queue claims scale through batched workers, hot ledgers drain at twice expiry, and monitoring runs no unbudgeted exact count. | delivered | `pr-152` | — |
-| 4 | Point-in-time recovery is proven: coordinates on every engine, replay before and after a chosen transaction, the ordering rule enforced, and the drill run inside the deployed image. | open | `pr-152` | `P6-A`, `P6-B`, `P6-C`, `V2-DR-001`, `V2-DR-004`, `V2-DR-003`, `V2-DR-002`, `GM-BAK-04`, `GM-BAK-08` |
+| 4 | Point-in-time recovery is proven: coordinates on every engine, replay before and after a chosen transaction, the ordering rule enforced, and the drill run inside the deployed image. | open | `pr-152` | `P6-A`, `P6-B`, `P6-C`, `GM-BAK-08` |
 | 5 | Operational diagnostics answer where the system is struggling, within the established cardinality discipline. | delivered | `pr-152` | — |
-| 6 | The exact built images, Composer package and archive pass the complete qualification contract and a signed manifest contains every published digest. | open | `pr-152` | `P2-H`, `V2-REL-001`, `V2-REL-002`, `P7-B`, `P7-G` |
+| 6 | The exact built images, Composer package and archive pass the complete qualification contract and a signed manifest contains every published digest. | open | `pr-152` | `P2-H`, `V2-REL-002`, `P7-B`, `P7-G` |
 | 7 | Automated interface and language evidence is complete; the maintainer's merge is the sole human acceptance, with no manual checklist. | open | `pr-152` | `PL-G`, `V2-LNG-010`, `P7-E`, `V2-UX-001`, `V2-QA-014` |
 | 8 | The vertical-neutral proof portfolio installs, runs and uninstalls on all three engines with no core edit. | open | `pr-152` | `P7-F` |
 | 9 | An independent review at the release candidate finds no repository-owned critical or high contradiction. | open | `pr-152` | `P7-I` |
 | 10 | The published envelope states exact units, topology, hardware, versions, dataset, variance and limitations, never 'millions per day'. | open | `pr-152` | — |
 | 11 | All nine languages ship and each is qualified in its own right, with zero horizontal overflow and zero inaccessible critical control. | open | `pr-152` | `PL-G`, `V2-LNG-010` |
-| 12 | Studio contextual Content authoring ships and passes STUDIO-PROD-015 through PHP, with zero production Node.js or npm. | open (`agent/machine`) | `pr-152` | `S-G`, `V2-STU-007`, `MACHINE-STUDIO-PARITY` |
+| 12 | Studio contextual Content authoring ships and passes STUDIO-PROD-015 through PHP, with zero production Node.js or npm. | open | `pr-152` | `S-G`, `V2-STU-007`, `MACHINE-STUDIO-PARITY` |
 <!-- acceptance-record:gate-b:end -->
 
 ## Decisions
@@ -323,15 +328,15 @@ further numbered decisions.
 Generated from [`findings.json`](findings.json) by `composer acceptance:summary`.
 
 <!-- acceptance-record:ledger-snapshot:begin -->
-**24 open findings** in [`findings.json`](findings.json). The ledger holds open work only.
+**16 open findings** in [`findings.json`](findings.json). The ledger holds open work only.
 
 | State | Count |
 |---|---|
-| `open` | 9 |
+| `open` | 6 |
 | `reproduced` | 1 |
 | `decision_required` | 0 |
 | `accepted_for_implementation` | 1 |
-| `in_progress` | 12 |
+| `in_progress` | 7 |
 | `verified` | 0 |
 | `conditional` | 1 |
 | `external` | 0 |
@@ -341,27 +346,27 @@ Generated from [`findings.json`](findings.json) by `composer acceptance:summary`
 |---|---|
 | 0 | 2 |
 | 1 | 0 |
-| 2 | 4 |
+| 2 | 2 |
 | 3 | 0 |
 | 4 | 0 |
 | E | 0 |
 | L | 1 |
 | 5 | 0 |
-| 6 | 6 |
+| 6 | 1 |
 | 7 | 3 |
 | S | 1 |
 | M | 2 |
 | N | 4 |
-| evidence | 1 |
+| evidence | 0 |
 
 | Gate | Findings |
 |---|---|
 | A | 0 |
-| B | 9 |
-| none | 15 |
+| B | 4 |
+| none | 12 |
 
-By severity: 1 critical, 7 high, 11 medium, 5 low.
-By origin: 5 review, 5 gap-matrix, 14 new.
+By severity: 1 critical, 2 high, 9 medium, 4 low.
+By origin: 2 review, 2 gap-matrix, 12 new.
 <!-- acceptance-record:ledger-snapshot:end -->
 
 The 56 findings that were closed when this roadmap was consolidated have left the ledger. Their substance —

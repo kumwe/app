@@ -1,4 +1,52 @@
 import { n as computePreviewDraftDigest, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
+// assets/administrator/components/studio-field-controls.ts
+var MULTILINE = "kumwe.app/multiline";
+/** PHP selects the target's signed declarations. Studio narrows these controls again at session start. */
+function studioFieldControls(configuration) {
+	if (!configuration.session.hostCapabilities.capabilities.some(({ id, version }) => id === MULTILINE && version === "1.0.0")) return [];
+	const controls = /* @__PURE__ */ new Set();
+	for (const document of configuration.contributions?.payloads ?? []) if (document.kind === "field-adapter" && document.requiredCapability === MULTILINE && document.fieldKinds.length === 1 && document.fieldKinds[0] === "studio.field/string") controls.add(document.control);
+	return [...controls].map((control) => ({
+		control,
+		mount: mountMultiline
+	}));
+}
+/** Preserve the exact Entry string. Mounting or focusing an untouched field must never write a default. */
+var mountMultiline = ({ holder, value, usage, readOnly, onChange }) => {
+	const label = holder.previousElementSibling?.textContent?.trim();
+	if (usage !== "studio.entry/value" || typeof value !== "string" || !label) throw new TypeError("A multiline Content control requires a labelled string field.");
+	const input = holder.ownerDocument.createElement("textarea");
+	input.setAttribute("aria-label", label);
+	input.rows = 4;
+	input.style.inlineSize = "100%";
+	input.style.boxSizing = "border-box";
+	input.style.resize = "vertical";
+	input.readOnly = readOnly === true;
+	input.value = value;
+	let previous = {
+		valid: input.validity.valid,
+		value: input.value
+	};
+	const changed = () => {
+		if (input.readOnly || input.value === previous.value && input.validity.valid === previous.valid) return;
+		previous = {
+			valid: input.validity.valid,
+			value: input.value
+		};
+		onChange?.(previous);
+	};
+	input.addEventListener("input", changed);
+	holder.append(input);
+	return {
+		readOnly: input.readOnly,
+		focus: () => input.focus(),
+		value: () => input.value,
+		destroy: () => {
+			input.removeEventListener("input", changed);
+			input.remove();
+		}
+	};
+};
 // assets/administrator/components/studio-launch.ts
 var MOUNT_SELECTOR = "[data-kumwe-studio][data-studio-module-url]";
 /** The elements Studio attaches to the mount: the create-source chooser, then the contextual shell. */
@@ -345,7 +393,10 @@ async function setupStudioLaunch() {
 			if (targets.length !== 1 || targets[0] !== mount) throw new TypeError("The Content deployment must target this mount.");
 			const { routing, authentication } = configuration.transport;
 			if (routing.kind === "operation-map" && authentication.kind === "same-origin-session") client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
-			const registry = new imported.StudioAuthoringControlRegistry({ strictContentSecurityPolicy: true });
+			const registry = new imported.StudioAuthoringControlRegistry({
+				strictContentSecurityPolicy: true,
+				extensionControls: studioFieldControls(configuration)
+			});
 			const messages = client === void 0 ? void 0 : await shellMessages(client).catch((error) => {
 				console.error("Studio message catalogue unavailable; built-in labels remain.", error);
 			});

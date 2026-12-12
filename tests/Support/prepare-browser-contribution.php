@@ -11,7 +11,6 @@ use Kumwe\Transaction\Contract\TransactionManager;
 use Kumwe\BusinessDefinition\Domain\CanonicalDefinitionJson;
 use Kumwe\App\BusinessRecord\Application\BusinessRecordService;
 use Kumwe\App\BusinessRecord\Application\Command\CreateRecordCommand;
-use Kumwe\App\Content\Application\ContentModelService;
 use Kumwe\App\Content\Application\ContentService;
 use Kumwe\App\BusinessRecord\Application\Command\ExecuteRecordActionCommand;
 use Kumwe\App\BusinessRecord\Application\PostingPeriodService;
@@ -25,15 +24,18 @@ use Kumwe\App\Identity\Application\Administration\AccessControlRepository;
 use Kumwe\App\Identity\Application\Administration\AccessControlService;
 use Kumwe\App\Identity\Application\Administration\AdministratorIdentityGateway;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
+use Kumwe\App\Kernel\Container;
 use Kumwe\App\Tests\Support\BrowserProjectManifest;
-use Kumwe\App\Tests\Support\ManifestSevenExtensionFixture;
-use Kumwe\App\Tests\Support\ManifestSixExtensionFixture;
+use Kumwe\App\Tests\Support\BrowserStudioFixture;
 use Kumwe\App\Tests\Support\NeutralBusinessFixture;
 use Ramsey\Uuid\Uuid;
 
 require dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 $container = require dirname(__DIR__, 2) . '/bootstrap/container.php';
+if (!$container instanceof Container) {
+    throw new RuntimeException('The browser application could not be bootstrapped.');
+}
 $adminEmail = getenv('KUMWE_BROWSER_ADMIN_EMAIL');
 $adminPassword = getenv('KUMWE_BROWSER_ADMIN_PASSWORD');
 $limitedEmail = getenv('KUMWE_BROWSER_LIMITED_EMAIL');
@@ -199,56 +201,7 @@ try {
     $manager->activate('kumwe/asset-inspection-example', $context);
     $trust->synchronizeRuntimeMaterialization();
 
-    foreach (['contract-manifest-six', 'contract-manifest-seven'] as $packageName) {
-        $identifier = 'kumwe/' . $packageName;
-        $fixtureArchive = $packageName === 'contract-manifest-six'
-            ? ManifestSixExtensionFixture::package($identifier, '1.0.0')
-            : ManifestSevenExtensionFixture::package($identifier);
-        try {
-            $fixtureKey = sodium_crypto_sign_keypair();
-            $fixtureKeyId = 'browser.' . $packageName . '.v1';
-            $trust->add(
-                $context,
-                $fixtureKeyId,
-                base64_encode(sodium_crypto_sign_publickey($fixtureKey)),
-                'kumwe',
-                $packageName,
-                new DateTimeImmutable('+1 year'),
-            );
-            $manager->install(
-                $fixtureArchive,
-                $context,
-                $fixtureKeyId,
-                ManifestSixExtensionFixture::signature($fixtureArchive, sodium_crypto_sign_secretkey($fixtureKey)),
-            );
-            $manager->activate($identifier, $context);
-            $trust->synchronizeRuntimeMaterialization();
-        } finally {
-            unlink($fixtureArchive);
-        }
-    }
-
-    // Only Playwright's source-checkout server receives this test database's type UUID.
-    $models = $container->get(ContentModelService::class);
-    if (!$models instanceof ContentModelService) {
-        throw new RuntimeException('The browser content model service is unavailable.');
-    }
-    $product = $models->createContentType(
-        $context,
-        'studio-product',
-        'Studio product',
-        ContentService::CORE_WORKFLOW_ID,
-        [
-            'type' => 'object',
-            'additionalProperties' => false,
-            'properties' => ['summary' => ['type' => 'string']],
-        ],
-    );
-    $mapping = json_encode([[
-        'site' => $context->site()->identifier(),
-        'contentTypeId' => $product->id,
-        'targetId' => 'kumwe.contract-manifest-seven/product-content',
-    ]], JSON_THROW_ON_ERROR);
+    $mapping = BrowserStudioFixture::install($container, $context);
     $mappingFile = dirname(__DIR__, 2) . '/storage/tmp/browser-studio-targets.json';
     if (file_put_contents($mappingFile, $mapping, LOCK_EX) !== strlen($mapping)) {
         throw new RuntimeException('The browser Studio target mapping could not be prepared.');

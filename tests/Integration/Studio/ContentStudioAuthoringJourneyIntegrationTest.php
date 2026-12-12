@@ -1937,7 +1937,9 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $identifier = 'integration/studio-target-' . $marker;
         $namespace = str_replace('/', '.', $identifier);
         $targetId = $namespace . '/product-content';
-        $environment = ManifestSevenExtensionFixture::mappedEnvironment($typeId, $targetId);
+        $adapter = $namespace . '/summary-adapter';
+        $control = $namespace . '/summary-control';
+        $environment = ManifestSevenExtensionFixture::mappedEnvironment($typeId, $targetId, ['summary' => $adapter]);
         $keyId = 'integration.studio-target.' . $marker;
         $keyPair = sodium_crypto_sign_keypair();
         $archive = ManifestSevenExtensionFixture::package($identifier);
@@ -1965,9 +1967,18 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $hosts = self::service($active, StudioProducerHostFactory::class);
             $type = $models->contentType($context, $typeId, 1);
             $page = $models->contentType($context, ContentService::CORE_PAGE_TYPE_ID);
-            [$core, $coreDispatch] = self::mounted($active, $context, $targets->create($context, $page));
+            [$core, $coreDispatch, , , $coreConfiguration] = self::mounted(
+                $active,
+                $context,
+                $targets->create($context, $page),
+            );
             self::assertSame(ContentStudioAuthoringTarget::TARGET_ID, $core->target->id);
             self::assertSame(ContentStudioAuthoringDocuments::RESOURCE_TYPE, $core->resourceContext->resource->type);
+            self::assertNotContains($adapter, array_column($coreConfiguration->contributions->payloads, 'id'));
+            self::assertNotContains(
+                'kumwe.app/multiline',
+                array_column($coreConfiguration->session->hostCapabilities->capabilities, 'id'),
+            );
             $unmapped = $coreDispatch('authoring/list-types', 'query', (object) [
                 'targetId' => $core->target->id,
                 'resourceContext' => $core->resourceContext,
@@ -1991,6 +2002,15 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame(['save-item'], $created->capabilities->saveOutcomes);
             self::assertEquals($core->target->coreLayout, $created->target->coreLayout);
             self::assertSame(self::DEFAULT_ORDER, self::contentIds($created->state->blueprint));
+            self::assertContains($adapter, array_column($deployment->contributions->payloads, 'id'));
+            self::assertContains(
+                'kumwe.app/multiline',
+                array_column($deployment->session->hostCapabilities->capabilities, 'id'),
+            );
+            $fields = array_column($created->state->model->fields, null, 'id');
+            self::assertSame($control, $fields['summary']->authoring->control);
+            self::assertSame('studio.control/single-line-text', $fields['teaser']->authoring->control);
+            self::assertObjectNotHasProperty('summary', $created->state->entry->values);
             $query = (object) [
                 'targetId' => $targetId,
                 'resourceContext' => $created->resourceContext,
@@ -2042,6 +2062,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $draft = self::itemDraft($created);
             $draft->entry->values->title = 'Signed target item';
             $draft->entry->values->slug = 'signed-target-' . $marker;
+            $summary = "First line\nSecond line";
+            $draft->entry->values->summary = $summary;
             $saved = self::saved($dispatch, $created->sessionId, $created->state->coordinates, $draft);
             self::assertSame($targetId, $saved->session->target->id);
             $entryId = ContentStudioProjector::contentEntryId($saved->session->state->coordinates->entry->id);
@@ -2052,6 +2074,9 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame($targetId, $edit->target->id);
             self::assertSame($namespace . '/product', $edit->resourceContext->resource->type);
             self::assertSame('Signed target item', $edit->state->entry->values->title);
+            self::assertSame($summary, $edit->state->entry->values->summary);
+            $fields = array_column($edit->state->model->fields, null, 'id');
+            self::assertSame($control, $fields['summary']->authoring->control);
             self::assertSame(['save-item'], $edit->capabilities->saveOutcomes);
             $intent = (object) [
                 'contractVersion' => '0.1-draft',
@@ -2102,12 +2127,14 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             // Neither an accepted plan nor an earlier successful result outlives its signed owner.
             $change = self::itemDraft($edit);
             $change->entry->values->title = 'Do not commit after withdrawal';
+            $change->entry->values->summary = 'Withdrawn edit';
             $plan = self::plannedSave($editDispatch, $edit, $change);
             $manager->disable($identifier, $owner);
             $trust->synchronizeRuntimeMaterialization();
             $replayed = $retryStart();
             self::assertSame('forbidden', $replayed->refusalCategory, $replayed->body);
             self::assertStringNotContainsString('Signed target item', $replayed->body);
+            self::assertStringNotContainsString($control, $replayed->body);
             $request = (object) [
                 'contractVersion' => '0.1-draft',
                 'kind' => 'authoring-save-item-request',
@@ -2138,6 +2165,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertNull($editor->forMount($context, $target, 'test-csrf'));
             $record = self::service($withdrawn, ContentService::class)->get($context, $entryId);
             self::assertSame('Signed target item', $record->entry->title());
+            self::assertSame($summary, $record->entry->data()['summary']);
 
             // Keep the original browser session across a fresh boot of the exact same signed release.
             $manager->activate($identifier, $owner);
@@ -2160,6 +2188,20 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             [$reopened] = self::mounted($restored, $context, self::editTarget($restored, $context, $entryId));
             self::assertSame($targetId, $reopened->target->id);
             self::assertSame('Signed target item', $reopened->state->entry->values->title);
+            self::assertSame($summary, $reopened->state->entry->values->summary);
+            $fields = array_column($reopened->state->model->fields, null, 'id');
+            self::assertSame($control, $fields['summary']->authoring->control);
+
+            // Removing just the mapping keeps the target and its original data, without granting the adapter.
+            $plain = TestKernelFactory::create(ManifestSevenExtensionFixture::mappedEnvironment($typeId, $targetId));
+            $context = self::administratorContext($plain, $context->sessionId());
+            $target = self::editTarget($plain, $context, $entryId);
+            [$ordinary, , , , $configuration] = self::mounted($plain, $context, $target);
+            self::assertSame($targetId, $ordinary->target->id);
+            self::assertNotContains($adapter, array_column($configuration->contributions->payloads, 'id'));
+            $fields = array_column($ordinary->state->model->fields, null, 'id');
+            self::assertSame('studio.control/single-line-text', $fields['summary']->authoring->control);
+            self::assertSame($summary, $ordinary->state->entry->values->summary);
         } finally {
             try {
                 if ($installed) {

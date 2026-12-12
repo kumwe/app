@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Studio\Application\Authoring;
 
+use Kumwe\Extension\Spi\Contribution\CanonicalCompositionDocument;
 use LogicException;
 use stdClass;
 
@@ -17,6 +18,9 @@ use stdClass;
  */
 final readonly class ContentStudioTargetBinding
 {
+    /** Host-compiled plain text editor, available only to the configured fields of this target. */
+    public const string MULTILINE = 'kumwe.app/multiline';
+
     /**
      * Capture the already verified declaration and the active owner's generation.
      *
@@ -25,6 +29,7 @@ final readonly class ContentStudioTargetBinding
      * @param  string  $resourceType  The single extension-owned resource type.
      * @param  string  $generation    Digest of the runtime generation, active release and exact declaration.
      * @param  string  $canonical     Canonical declaration bytes from the signed package.
+     * @param  array<string, CanonicalCompositionDocument>  $fieldAdapters  Approved adapter by Content data key.
      *
      * @since  2.0.0
      */
@@ -34,6 +39,7 @@ final readonly class ContentStudioTargetBinding
         public string $resourceType,
         public string $generation,
         public string $canonical,
+        public array $fieldAdapters = [],
     ) {
     }
 

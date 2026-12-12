@@ -39,7 +39,7 @@
       "blocked_on": "—"
     },
     "Gate B": {
-      "blocked_on": "Final runtime, Studio, recovery, diagnostics and release qualification evidence; Beta 1 is a prerelease, not a stable Gate B declaration"
+      "blocked_on": "Release candidate qualification remains open, including Studio, recovery and cross-browser results."
     }
   },
   "phases": [
@@ -136,14 +136,14 @@
       "id": "7",
       "name": "Qualification",
       "gate": "B",
-      "blocked_on": "Final Phases 5, 6, PL-G and release-artifact evidence in #152",
+      "blocked_on": "Candidate checks for recovery, security, language, interface and deployment.",
       "delivered_packages": []
     },
     {
       "id": "S",
       "name": "Studio contextual Content authoring",
       "gate": "A, with a B integration",
-      "blocked_on": "A Producer release re-pinning Studio past `0.1.0-beta.3`; none exists (pin kept 2026-09-24)",
+      "blocked_on": "Qualify the complete extension lifecycle with Studio beta.13, Producer 0.8.0 and Extension SDK 0.4.1 in the installed App.",
       "delivered_packages": [
         "S-A",
         "S-B",
@@ -469,7 +469,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Included in #152 by the 2026-09-28 product-owner amendment: implement and qualify this release requirement for Beta 1, keeping publication conditional on the maintainer merge and the exact artifact evidence.",
+      "outstanding": "The beta.7 release qualified and published identical artifacts in run 48955082474. The remaining toolchain pinning work is tracked by V2-REL-002.",
       "gate_b_criteria": [
         6
       ],
@@ -509,23 +509,32 @@
       "kind": "finding",
       "phase": "2",
       "requirement": "Release and distribution artifacts are proven by one exact-SHA build-once chain.",
-      "reference": "docs/roadmap/findings.json#V2-REL-001",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
-        ".github/workflows/release.yml"
+        ".github/workflows/release.yml",
+        "tools/verify-release-authority.sh",
+        "tools/release-artifacts.mjs",
+        "tools/promote-release-images.sh"
       ],
       "tests": [
+        "tools/release-artifacts.test.mjs",
         "tests/Architecture/ProductionArtifactsTest.php"
       ],
       "workflows": [
-        ".github/workflows/release.yml#release"
+        ".github/workflows/ci.yml#quality",
+        ".github/workflows/release.yml#release",
+        ".github/workflows/release.yml#acceptance",
+        ".github/workflows/release.yml#publish"
       ],
-      "artifacts": [],
+      "artifacts": [
+        ".github/workflows/release.yml#release-candidate-${{ github.run_id }}-${{ github.run_attempt }}"
+      ],
       "decision": "D2, ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Included in #152 by the 2026-09-28 product-owner amendment: implement and qualify this release requirement for Beta 1, keeping publication conditional on the maintainer merge and the exact artifact evidence.",
+      "outstanding": null,
       "gate_b_criteria": [
         1,
         6
@@ -556,7 +565,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Included in #152 by the 2026-09-28 product-owner amendment: implement and qualify this release requirement for Beta 1, keeping publication conditional on the maintainer merge and the exact artifact evidence.",
+      "outstanding": "CI still installs recovery clients and Minisign at runtime, and nightly installs WebKit system dependencies. Bound and pin the remaining cold-cache provisioning paths.",
       "gate_b_criteria": [
         1,
         6
@@ -569,24 +578,31 @@
       "id": "GM-SUP-09",
       "kind": "finding",
       "phase": "2",
-      "requirement": "The per-commit source SBOM is evaluated against a licence policy and published as a build attestation.",
-      "reference": "docs/roadmap/findings.json#GM-SUP-09",
+      "requirement": "The source inventory is evaluated against the licence policy and attested on qualifying master builds.",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
-        ".github/workflows/security.yml"
+        ".github/workflows/security.yml",
+        "tools/source-sbom.mjs",
+        "resources/release/license-policy.json"
       ],
-      "tests": [],
+      "tests": [
+        "tools/source-sbom.test.mjs",
+        "tests/Architecture/ProductionArtifactsTest.php"
+      ],
       "workflows": [
-        ".github/workflows/security.yml#source-and-image"
+        ".github/workflows/security.yml#source-and-image",
+        ".github/workflows/ci.yml#quality",
+        ".github/workflows/release.yml#release"
       ],
       "artifacts": [
         ".github/workflows/security.yml#security-evidence-${{ github.sha }}"
       ],
       "decision": "ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Needs an agreed licence policy before an SBOM gate means anything, then publication as a build attestation; its home is the Point 5 build-once chain.",
+      "outstanding": null,
       "gate_b_criteria": [],
       "packages": [
         "P2-H"
@@ -624,7 +640,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "All nine catalogues, per-locale journeys and signed-in right-to-left baselines are on the PR head; the Hebrew time-format assertion accepts the locale's one-digit hour. The Firefox and WebKit nightly on 38961da3 (Kumwe nightly run 36723428470) passed 270 of 272 journeys first time, every Firefox journey and all 20 critical journeys included; the Chromium browser lane on ada12fdb (Kumwe CI run 36714022462) passed 268 of 268 first time, and the Hebrew and Arabic right-to-left projects pass locally after the mobile Studio composition proof follows Studio beta.9's single-pane layout. Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing.",
+      "outstanding": "All nine catalogues compile and pass ICU checks. Verify the candidate across the locale matrix, including the four dedicated Hebrew and Arabic desktop and mobile Chromium baseline projects in full CI.",
       "gate_b_criteria": [
         7,
         11
@@ -665,7 +681,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "All nine catalogues are on the PR head and every locale journey passes in the Chromium lane and the Firefox/WebKit nightly. Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing. No fluent human review is required or claimed.",
+      "outstanding": "All nine catalogues compile and pass ICU checks. Verify the candidate across the locale matrix, including the four dedicated Hebrew and Arabic desktop and mobile Chromium baseline projects in full CI.",
       "gate_b_criteria": [
         7,
         11
@@ -1238,7 +1254,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Native replay, coordinate, ordering, archive-gap, interruption and deduplication drills pass the three-engine recovery workflow on candidate 038bc9fc. Complete qualification inside the exact release artifacts under the Beta 1 build-once chain.",
+      "outstanding": "Recovery run 48980466532 passed native replay and target ordering on all three engines. Verify native replay inside the deployed candidate image separately from the clean-target restores.",
       "gate_b_criteria": [
         4
       ],
@@ -1277,7 +1293,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The v3 plain-tree snapshot and retained v2 reader are on the PR head. The three-engine workflow measures real Restic storage deltas and verifies restored bytes. Reconcile the final immutable workflow evidence with release-artifact qualification.",
+      "outstanding": "The native recovery workflow measures Restic deltas and verifies restored bytes. Whole-table counts remain optional under GM-BAK-08.",
       "gate_b_criteria": [
         4
       ],
@@ -1315,7 +1331,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Spent approvals and restored HTTP login/idempotency replay have executable acceptance on the PR head. Whole-table counts remain explicitly optional beside authenticated dump bytes. Complete the final combined and release-artifact evidence.",
+      "outstanding": "Restored approval use and HTTP replay have separate automated proofs. Whole-table count parity remains optional under GM-BAK-08.",
       "gate_b_criteria": [
         4
       ],
@@ -1365,8 +1381,9 @@
       "kind": "finding",
       "phase": "6",
       "requirement": "Point-in-time recovery is a platform-supported, operator-configured capability proven by a drill before and after a chosen transaction on every engine.",
-      "reference": "docs/roadmap/findings.json#V2-DR-001",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
+        "tools/backup.sh",
         "tools/restore.sh",
         "tools/recovery-binlog.sh",
         "tools/recovery-postgres.sh"
@@ -1375,21 +1392,17 @@
         "tests/Support/recovery-native-drill.sh"
       ],
       "workflows": [
-        ".github/workflows/recovery.yml#native-recovery",
-        ".github/workflows/recovery.yml#app-http-recovery",
-        ".github/workflows/recovery.yml#recovery-images",
-        ".github/workflows/recovery.yml#recovery-required"
+        ".github/workflows/recovery.yml#native-recovery"
       ],
       "artifacts": [
-        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}",
-        ".github/workflows/recovery.yml#recovery-app-http"
+        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}"
       ],
       "decision": "D3, D4, ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The supporting recovery runtime and drills are on the PR head and passed candidate 038bc9fc. Complete the final combined and exact release-artifact evidence; no surviving unpublished agent branch is assumed.",
+      "outstanding": null,
       "gate_b_criteria": [
         1,
         4
@@ -1403,31 +1416,29 @@
       "kind": "finding",
       "phase": "6",
       "requirement": "The media-versus-database ordering rule is enforced by the restore tooling, drilled both ways and stated once with the same wording.",
-      "reference": "docs/roadmap/findings.json#V2-DR-004",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
         "tools/restore.sh",
         "tools/recovery-common.sh"
       ],
       "tests": [
+        "tests/Support/recovery-native-drill.sh",
         "tests/Support/recovery-tools-test.sh",
         "tests/Unit/Tools/RecoveryToolsTest.php"
       ],
       "workflows": [
         ".github/workflows/recovery.yml#native-recovery",
-        ".github/workflows/recovery.yml#app-http-recovery",
-        ".github/workflows/recovery.yml#recovery-images",
-        ".github/workflows/recovery.yml#recovery-required"
+        ".github/workflows/ci.yml#quality"
       ],
       "artifacts": [
-        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}",
-        ".github/workflows/recovery.yml#recovery-app-http"
+        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}"
       ],
       "decision": "ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The supporting recovery runtime and drills are on the PR head and passed candidate 038bc9fc. Complete the final combined and exact release-artifact evidence; no surviving unpublished agent branch is assumed.",
+      "outstanding": null,
       "gate_b_criteria": [
         4
       ],
@@ -1440,29 +1451,27 @@
       "kind": "finding",
       "phase": "6",
       "requirement": "The backup artifact is shaped for off-site deduplication and the stored delta is measured.",
-      "reference": "docs/roadmap/findings.json#V2-DR-003",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
-        "tools/backup.sh"
+        "tools/backup.sh",
+        "tools/backup-dedup-drill.sh"
       ],
       "tests": [
+        "tests/Support/recovery-native-drill.sh",
         "tests/Support/backup-tamper-drill.sh"
       ],
       "workflows": [
-        ".github/workflows/recovery.yml#native-recovery",
-        ".github/workflows/recovery.yml#app-http-recovery",
-        ".github/workflows/recovery.yml#recovery-images",
-        ".github/workflows/recovery.yml#recovery-required"
+        ".github/workflows/recovery.yml#native-recovery"
       ],
       "artifacts": [
-        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}",
-        ".github/workflows/recovery.yml#recovery-app-http"
+        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}"
       ],
       "decision": "D3, D4, ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The supporting recovery runtime and drills are on the PR head and passed candidate 038bc9fc. Complete the final combined and exact release-artifact evidence; no surviving unpublished agent branch is assumed.",
+      "outstanding": null,
       "gate_b_criteria": [
         1,
         4
@@ -1476,30 +1485,31 @@
       "kind": "finding",
       "phase": "6",
       "requirement": "Approval spent state and an HTTP login plus Idempotency-Key replay are proven against the restored application.",
-      "reference": "docs/roadmap/findings.json#V2-DR-002",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
         "tools/restore-http-drill.sh",
         "tests/Support/RestoreApprovalAcceptance.php"
       ],
       "tests": [
-        "tests/Support/recovery-http-roundtrip.sh"
+        "tests/Support/recovery-http-roundtrip.sh",
+        "tests/Support/BusinessRuntimeBackupAcceptance.php",
+        "tests/Support/RestoreApprovalAcceptance.php",
+        "tests/Support/RestoreSecurityAcceptance.php"
       ],
       "workflows": [
-        ".github/workflows/recovery.yml#native-recovery",
         ".github/workflows/recovery.yml#app-http-recovery",
-        ".github/workflows/recovery.yml#recovery-images",
-        ".github/workflows/recovery.yml#recovery-required"
+        ".github/workflows/deployment-acceptance.yml#production-deployment",
+        ".github/workflows/ci.yml#database"
       ],
       "artifacts": [
-        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}",
         ".github/workflows/recovery.yml#recovery-app-http"
       ],
       "decision": "ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The supporting recovery runtime and drills are on the PR head and passed candidate 038bc9fc. Complete the final combined and exact release-artifact evidence; no surviving unpublished agent branch is assumed.",
+      "outstanding": null,
       "gate_b_criteria": [
         1,
         4
@@ -1513,30 +1523,30 @@
       "kind": "finding",
       "phase": "6",
       "requirement": "Post-restore identity and security acceptance is executed by the drill, not by hand.",
-      "reference": "docs/roadmap/findings.json#GM-BAK-04",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
         "tests/Support/RestoreApprovalAcceptance.php"
       ],
       "tests": [
         "tests/Support/recovery-http-roundtrip.sh",
-        "tests/Support/RestoreApprovalAcceptance.php"
+        "tests/Support/BusinessRuntimeBackupAcceptance.php",
+        "tests/Support/RestoreApprovalAcceptance.php",
+        "tests/Support/RestoreSecurityAcceptance.php"
       ],
       "workflows": [
-        ".github/workflows/recovery.yml#native-recovery",
         ".github/workflows/recovery.yml#app-http-recovery",
-        ".github/workflows/recovery.yml#recovery-images",
-        ".github/workflows/recovery.yml#recovery-required"
+        ".github/workflows/deployment-acceptance.yml#production-deployment",
+        ".github/workflows/ci.yml#database"
       ],
       "artifacts": [
-        ".github/workflows/recovery.yml#recovery-${{ matrix.driver }}",
         ".github/workflows/recovery.yml#recovery-app-http"
       ],
       "decision": "ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The supporting recovery runtime and drills are on the PR head and passed candidate 038bc9fc. Complete the final combined and exact release-artifact evidence; no surviving unpublished agent branch is assumed.",
+      "outstanding": null,
       "gate_b_criteria": [
         1,
         4
@@ -1574,7 +1584,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The supporting recovery runtime and drills are on the PR head and passed candidate 038bc9fc. Complete the final combined and exact release-artifact evidence; no surviving unpublished agent branch is assumed.",
+      "outstanding": "Operators own scheduling, retention and off-host storage. The acceptance manifest checks authenticated bytes and selected runtime behaviour. Whole-table row counts remain optional.",
       "gate_b_criteria": [
         1,
         4
@@ -1714,7 +1724,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Independent agent review is recorded in docs/security/reviews/2026-09-28-p7c-threat-review.md. Its high-severity audit retention bypass (P7C-20260928-01 / GM-AUD-02) is remediated by database-enforced retention authority and retained continuity checkpoints; the adversarial suite passes on MariaDB and PostgreSQL locally and its MySQL 8.4 run is outstanding in the CI database lane. Finding 02 is corrected by the ADR 0023 functional recovery contract and matrix alignment (7 tests, 2,272 assertions); final combined CI and extension isolation obligations remain open.",
+      "outstanding": "The audit retention tests passed on MariaDB, PostgreSQL and MySQL in CI 48980466620. The runtime still trusts installed PHP publishers. Review the remaining isolation and deployment controls before release.",
       "gate_b_criteria": [
         1
       ],
@@ -1803,11 +1813,9 @@
       "decision": "ADR 0021",
       "state": "open",
       "track": "pr-152",
-      "branches": [
-        "agent/browser"
-      ],
+      "branches": [],
       "branch_evidence": [],
-      "outstanding": "All five archetype journeys and the German and Hebrew companion journeys pass on Chromium, Firefox and WebKit (Kumwe CI run 36714022462, Kumwe nightly run 36723428470). Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing. Native Safari and fluent human review are not claimed.",
+      "outstanding": "The five task journeys and the German and Hebrew companion cases ran in CI 36714022462 and nightly 36723428470. The subsequent corrected nightly 37127282091 passed all 274 cases on the first attempt. Verify current Chromium, Firefox and WebKit results against the release candidate.",
       "gate_b_criteria": [
         7
       ],
@@ -1870,7 +1878,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Included in #152 by the 2026-09-28 product-owner amendment: implement and qualify this release requirement for Beta 1, keeping publication conditional on the maintainer merge and the exact artifact evidence.",
+      "outstanding": "The beta.7 release qualified and published identical artifacts in run 48955082474. Confirm rollback and digest evidence for the selected release candidate.",
       "gate_b_criteria": [
         6
       ],
@@ -2239,7 +2247,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "All five archetype journeys pass with accessibility, keyboard, visual and locale evidence on Chromium, Firefox and WebKit (Kumwe CI run 36714022462, Kumwe nightly run 36723428470). Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing.",
+      "outstanding": "The five task journeys and the German and Hebrew companion cases ran in CI 36714022462 and nightly 36723428470. The subsequent corrected nightly 37127282091 passed all 274 cases on the first attempt. Verify current Chromium, Firefox and WebKit results against the release candidate.",
       "gate_b_criteria": [
         7
       ],
@@ -2274,7 +2282,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The live appearance-switch journey passes on mobile and desktop WebKit and Firefox in Kumwe nightly run 36723428470 on 38961da3, and no nightly axe or reflow check fails. Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing. Native Safari review is not claimed.",
+      "outstanding": "The repaired appearance switch passed the WebKit and Firefox breadth checks in nightly 37127282091. Verify live colour changes, contrast and focus on the candidate. The later failure in nightly 48846423910 alone does not identify a theme regression.",
       "gate_b_criteria": [
         7
       ],
@@ -2384,18 +2392,24 @@
       "requirement": "Studio is contextual Content authoring and the packaged App proves every step of STUDIO-PROD-015 with no production Node.js or npm.",
       "reference": "docs/roadmap/README.md#phase-s--studio-contextual-content-authoring-integration",
       "runtime_owner": [
-        "src/Studio/Application/Authoring/ContentStudioAuthoringService.php"
+        "src/Studio/Application/Authoring/ContentStudioAuthoringService.php",
+        "src/Studio/Infrastructure/Authoring/ExtensionContentStudioTargetBindings.php",
+        "assets/administrator/components/studio-field-controls.ts"
       ],
       "tests": [
         "tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php",
         "tests/Browser/studio-authoring.spec.ts",
         "tests/Architecture/StudioContextualAuthoringLaunchBoundaryTest.php",
-        "tests/Architecture/StudioProductionRuntimeTest.php"
+        "tests/Architecture/StudioProductionRuntimeTest.php",
+        "tests/Browser/studio-mount-isolation.spec.ts",
+        "tests/Unit/Studio/Infrastructure/Authoring/ExtensionContentStudioTargetBindingsTest.php"
       ],
       "workflows": [
         ".github/workflows/ci.yml#database",
         ".github/workflows/ci.yml#browser",
-        ".github/workflows/nightly.yml#browser"
+        ".github/workflows/nightly.yml#browser",
+        ".github/workflows/ci.yml#quality",
+        ".github/workflows/deployment-acceptance.yml#distribution-installation"
       ],
       "artifacts": [
         ".github/workflows/ci.yml#browser-evidence-${{ matrix.database.driver }}",
@@ -2406,7 +2420,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Content New and Edit mount the pinned Studio journey on the head, automated end to end on Chromium desktop and mobile and on every engine, with a refusal of any production Node.js, npm or Vite requirement. The Studio guide records what stays open: extension-owned targets (STUDIO-PROD-008), standalone dual mounting (STUDIO-PROD-015 steps 1 to 3), extension lifecycle in the contextual shell (STUDIO-PROD-009) and the 0.1.0-beta.3 limits that need a Studio release re-pinned by Producer; no such Producer release exists, so the pin stays.",
+      "outstanding": "Content New and Edit support core and signed targets. The multiline control requires an explicit binding to a disclosed string field. Prove the entire STUDIO-PROD-015 journey in one installed release, including contribution withdrawal, upgrade, migration and recovery with saved values intact.",
       "gate_b_criteria": [
         12
       ],
@@ -2483,19 +2497,25 @@
       "id": "V2-STU-007",
       "kind": "finding",
       "phase": "S",
-      "requirement": "Studio is contextual Content authoring, not a separate Blueprint-only model-version surface.",
+      "requirement": "The installed App proves the complete contextual Studio journey with core and extension contributions.",
       "reference": "docs/roadmap/findings.json#V2-STU-007",
       "runtime_owner": [
-        "src/Studio/Application/Authoring/ContentStudioAuthoringService.php"
+        "src/Studio/Application/Authoring/ContentStudioAuthoringService.php",
+        "src/Studio/Infrastructure/Authoring/ExtensionContentStudioTargetBindings.php",
+        "assets/administrator/components/studio-field-controls.ts"
       ],
       "tests": [
         "tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php",
         "tests/Browser/studio-authoring.spec.ts",
-        "tests/Architecture/StudioProductionRuntimeTest.php"
+        "tests/Architecture/StudioProductionRuntimeTest.php",
+        "tests/Browser/studio-mount-isolation.spec.ts",
+        "tests/Unit/Studio/Infrastructure/Authoring/ExtensionContentStudioTargetBindingsTest.php"
       ],
       "workflows": [
         ".github/workflows/ci.yml#database",
-        ".github/workflows/ci.yml#browser"
+        ".github/workflows/ci.yml#browser",
+        ".github/workflows/ci.yml#quality",
+        ".github/workflows/deployment-acceptance.yml#distribution-installation"
       ],
       "artifacts": [
         ".github/workflows/ci.yml#browser-evidence-${{ matrix.database.driver }}"
@@ -2505,7 +2525,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Stays open with S-G: extension-owned targets, standalone dual mounting, extension lifecycle in the contextual shell and the pinned-release limits remain.",
+      "outstanding": "Content New and Edit support core and signed targets. The multiline control requires an explicit binding to a disclosed string field. Prove the entire STUDIO-PROD-015 journey in one installed release, including contribution withdrawal, upgrade, migration and recovery with saved values intact.",
       "gate_b_criteria": [
         1,
         12
@@ -2680,7 +2700,7 @@
       "kind": "finding",
       "phase": "evidence",
       "requirement": "Append-only audit storage is enforced by the database where the server grants the privilege, and reported where it refuses.",
-      "reference": "docs/roadmap/findings.json#GM-AUD-02",
+      "reference": "CHANGELOG.md#release-and-recovery-evidence",
       "runtime_owner": [
         "src/Audit/Infrastructure/Persistence/AuditAppendOnlyGuard.php",
         "src/Audit/Infrastructure/Persistence/AuditRetentionAuthority.php",
@@ -2689,18 +2709,20 @@
       "tests": [
         "tests/Integration/Audit/AuditTamperEvidenceTest.php",
         "tests/Integration/Audit/AuditRetentionAuthorityIntegrationTest.php",
-        "tests/Unit/Audit/Infrastructure/Storage/FilesystemAuditCheckpointStoreTest.php"
+        "tests/Unit/Audit/Infrastructure/Storage/FilesystemAuditCheckpointStoreTest.php",
+        "tests/Integration/Audit/AuditEnforcementUnavailableTest.php"
       ],
       "workflows": [
-        ".github/workflows/ci.yml#database"
+        ".github/workflows/ci.yml#database",
+        ".github/workflows/ci.yml#quality"
       ],
       "artifacts": [],
       "decision": "ADR 0021",
-      "state": "open",
+      "state": "delivered",
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The P7C-20260928-01 retention bypass is remediated: only the separately assigned retention login may delete audit evidence, and verification checks retained and operator checkpoints; the MySQL 8.4 adversarial run is outstanding in the CI database lane. Conditional residual: a managed service that withholds CREATE TRIGGER leaves no database-level prevention and is reported as not_installed; tamper evidence then rests on the retained and operator checkpoints and their custody, not on database-local hashes. Gate B criterion 1 needs its owner, detection method, compensating control, remediation path and review date recorded for the release-candidate assessment.",
+      "outstanding": null,
       "gate_b_criteria": [
         1
       ],
@@ -2723,7 +2745,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Assessed at the release candidate. Every entry citing criterion 1 must be delivered first, including V2-REL-001 and V2-REL-002 on the Point 5 track and V2-STU-007 behind the pinned Studio release, and every conditional finding needs a named owner and review date; the ledger still records UNASSIGNED. Lane N's V3-NC-001 is a Version 3 seed that Lane N excludes from Gate B evidence. Commit bcfb0b50 (maintainer CI simplification, 2026-09-29) deleted tests/Architecture/RoadmapLifecycleTest.php and the preflight job without a successor; composer roadmap:check and acceptance:check run locally only, and no CI job verifies the findings ledger.",
+      "outstanding": "Review the remaining high and critical findings, including V2-REL-002 and V2-STU-007. Assign each residual risk an owner, detection and compensating controls, remediation and a review date. Operators must separate audit identities, check trigger enforcement and protect independent checkpoints.",
       "gate_b_criteria": [
         1
       ]
@@ -2824,7 +2846,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The native recovery and restored HTTP drills are on the PR head and passed candidate 038bc9fc; complete the exact release-artifact qualification and final combined evidence.",
+      "outstanding": "Recovery run 48980466532 passed native replay and target ordering on all three engines. Verify native replay inside the deployed candidate image separately from the clean-target restores.",
       "gate_b_criteria": [
         4
       ]
@@ -2883,7 +2905,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "Included in #152 by the 2026-09-28 product-owner amendment: implement and qualify this release requirement for Beta 1, keeping publication conditional on the maintainer merge and the exact artifact evidence.",
+      "outstanding": "The beta.7 release qualified and published identical artifacts in run 48955082474. Review the signed qualification for the selected release candidate and resolve the remaining verification toolchain dependency.",
       "gate_b_criteria": [
         6
       ]
@@ -2914,7 +2936,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "The five archetype task journeys (tests/Browser/user-acceptance-journeys.spec.ts) pass in the Chromium lane and the Firefox/WebKit nightly. Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing.",
+      "outstanding": "Review the browser and accessibility evidence for the candidate, including the five task journeys, translated cases and live appearance changes.",
       "gate_b_criteria": [
         7
       ]
@@ -3024,7 +3046,7 @@
       "track": "pr-152",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "All nine catalogues and their browser journeys are on the PR head; locale qualification reports no overflow and no axe violation on Chromium, Firefox or WebKit. Remaining: on desktop WebKit the keyboard-only Studio journey (tests/Browser/studio-authoring.spec.ts) exceeds its time budget because every Studio palette entry is a separate Tab stop (64 presses from the Model tab to the field identifier), and the measured-canvas keyboard parity journey (tests/Browser/studio-composition.spec.ts) passed only on retry. These scheduled cross-browser results remain diagnostic evidence; they do not create an additional routine merge gate or establish which package needs changing.",
+      "outstanding": "All nine catalogues compile and pass ICU checks. Verify the candidate across the locale matrix, including the four dedicated Hebrew and Arabic desktop and mobile Chromium baseline projects in full CI.",
       "gate_b_criteria": [
         11
       ]
@@ -3052,11 +3074,9 @@
       "decision": "D2, ADR 0021",
       "state": "open",
       "track": "pr-152",
-      "branches": [
-        "agent/machine"
-      ],
+      "branches": [],
       "branch_evidence": [],
-      "outstanding": "S-E and S-F are delivered and the machine parity requirement flips with agent/machine; S-G and V2-STU-007 stay open on the pinned-release limits and the extension-owned targets.",
+      "outstanding": "Qualify S-G and V2-STU-007 against one installed release, including migration and recovery of extension-owned content and the existing machine parity checks.",
       "gate_b_criteria": [
         12
       ]

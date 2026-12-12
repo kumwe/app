@@ -140,6 +140,11 @@ runs the browser driver from the checkout against the installed ZIP on a separat
 It uses PHP's loopback server with testing configuration. The package contains production dependencies
 and compiled assets. Production bootstrap and the three-engine deployment checks remain separate.
 
+Once that blank-site test succeeds, the external driver installs signed extensions through the ZIP's
+own PHP services. The `@packaged-signed-target` journey saves a multiline summary and a two-column
+pattern, reopens the mapped item, then verifies both in the authenticated preview and on the published
+page. The application runs without the checkout's dependencies or test files.
+
 The journey is automated in `tests/Browser/studio-authoring.spec.ts` on Chromium desktop and mobile, with its
 interface locale as a parameter, and in `tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php`
 on every engine. The same spec proves keyboard-only operation, an accessible name and reading order for every
@@ -195,7 +200,8 @@ replaces the checks on save, preview and publication.
   still save, a type save that could no longer lock the block is refused, and an upgrade keeping the block's exact
   coordinates restores it. The signed App fixture contributes a reusable grid pattern. Every nested block
   must match an admitted dependency and its lock. The browser journey checks the expanded grid on save,
-  reopen, preview and publication. Content models still lack extension field kinds. Applying a versioned
+  reopen, preview and publication. A signed adapter can select the App's multiline control for a plain
+  string. Content models still lack extension field kinds. Applying a versioned
   composition migration also requires a supported predecessor and successor with an executable migration.
 
 The model-version composition route,
@@ -333,6 +339,13 @@ excludes mapped types. A client-supplied target ID or a resource of another owne
 selection. A change to the extension runtime generation invalidates open extension sessions, including
 pending saves and retries of earlier requests. Even if the same signed package is reactivated, reopen
 the item to start a new session. Stored entries and revisions remain intact.
+
+For a multiline editor, map the field's data key to a signed adapter in
+[`KUMWE_STUDIO_CONTENT_TARGETS`](configuration.md). PHP resolves the target and adapter from the same
+active package and grants the compiled control only for Content editing. The control applies to
+disclosed, unformatted strings at the top level. Focus alone leaves the item clean. Saving preserves
+line breaks. Removing the mapping restores the ordinary string editor after reopening the item.
+The portable document contains no executable extension code.
 
 ## Implementation sequence and outstanding work
 

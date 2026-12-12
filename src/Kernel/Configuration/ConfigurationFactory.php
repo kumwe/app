@@ -153,9 +153,10 @@ final class ConfigurationFactory
      * A misspelled or ambiguous binding must stop boot. Otherwise a type intended for a restricted
      * extension editor could silently open the core editor. Live availability is checked at use time.
      *
-     * @param   string  $encoded  JSON array of site, contentTypeId and targetId objects.
+     * @param   string  $encoded  JSON array of site, contentTypeId, targetId and optional fieldAdapters.
      *
-     * @return  array<array-key, array<string, string>>  Qualified targets by normalized site and type UUID.
+     * @return  array<array-key, array<string, string|array{targetId:string,fieldAdapters:array<string,string>}>>
+     *          Qualified targets by normalized site and type UUID.
      *
      * @throws  InvalidArgumentException  When the setting cannot name unambiguous extension targets.
      *
@@ -173,17 +174,18 @@ final class ConfigurationFactory
         }
 
         $targets = [];
+        $members = 0;
         $uuid = new UuidValidator();
         foreach ($rows as $row) {
             if (
                 !$row instanceof \stdClass
-                || count(get_object_vars($row)) !== 3
+                || count(get_object_vars($row)) !== (property_exists($row, 'fieldAdapters') ? 4 : 3)
                 || !is_string($row->site ?? null)
                 || !is_string($row->contentTypeId ?? null)
                 || !is_string($row->targetId ?? null)
             ) {
                 throw new InvalidArgumentException(
-                    'Each KUMWE_STUDIO_CONTENT_TARGETS entry needs exactly site, contentTypeId and targetId strings.',
+                    'KUMWE_STUDIO_CONTENT_TARGETS expects site, contentTypeId, targetId and optional fieldAdapters.',
                 );
             }
             try {
@@ -195,9 +197,10 @@ final class ConfigurationFactory
             if (strlen($type) !== 36 || !$uuid->validate($type) || $type === Uuid::NIL || $type === Uuid::MAX) {
                 throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS requires a Content type UUID.');
             }
-            $namespace = explode('/', $row->targetId, 2)[0];
+            $targetId = $row->targetId;
+            $namespace = explode('/', $targetId, 2)[0];
             if (
-                !ContractGrammar::isQualifiedName($row->targetId)
+                !ContractGrammar::isQualifiedName($targetId)
                 || !str_contains($namespace, '.')
                 || $namespace === 'kumwe.app'
                 || str_starts_with($namespace, 'core.')
@@ -210,12 +213,34 @@ final class ConfigurationFactory
             if (isset($targets[$site][$type])) {
                 throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS repeats a site and Content type.');
             }
-            $targets[$site][$type] = $row->targetId;
+            $fields = property_exists($row, 'fieldAdapters') ? $row->fieldAdapters : new \stdClass();
+            if (!$fields instanceof \stdClass) {
+                throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS fieldAdapters must be an object.');
+            }
+            $adapters = [];
+            foreach (get_object_vars($fields) as $field => $id) {
+                if (
+                    !is_string($field) || preg_match('/^[a-z][a-z0-9_]{0,62}$/D', $field) !== 1
+                    || !ContractGrammar::isSafeJsonMemberName($field)
+                    || !is_string($id) || !ContractGrammar::isQualifiedName($id)
+                    || !str_starts_with($id, $namespace . '/')
+                ) {
+                    throw new InvalidArgumentException(
+                        'KUMWE_STUDIO_CONTENT_TARGETS requires field names and adapter IDs owned by the target.',
+                    );
+                }
+                $adapters[$field] = $id;
+            }
+            $members += count(get_object_vars($row)) + count($adapters);
+            ksort($adapters, SORT_STRING);
+            $targets[$site][$type] = $adapters === [] ? $targetId : [
+                'targetId' => $targetId,
+                'fieldAdapters' => $adapters,
+            ];
         }
 
-        // json_decode keeps the last duplicate key. The three admitted string grammars exclude
-        // quotes, so any extra member delimiter in this flat list identifies an overwritten key.
-        if (preg_match_all('/"\s*:/', $encoded) !== 3 * count($rows)) {
+        // The admitted grammars exclude quotes. Extra delimiters indicate a key json_decode overwrote.
+        if (preg_match_all('/"\s*:/', $encoded) !== $members) {
             throw new InvalidArgumentException('KUMWE_STUDIO_CONTENT_TARGETS contains duplicate object members.');
         }
 

@@ -8,6 +8,9 @@ use Kumwe\App\Extension\Contribution\ExtensionContributionRegistrySet;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextRefused;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioTargetBinding;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioTargetBindings;
+use Kumwe\Extension\Spi\Contribution\CanonicalCompositionDocument;
+use Kumwe\Extension\Spi\Contribution\CompositionHostBinding;
+use Kumwe\Producer\Canonical\CanonicalJson;
 
 /**
  * Resolve a deployment's exact site and Content type against the currently trusted SDK publication.
@@ -23,7 +26,9 @@ final readonly class ExtensionContentStudioTargetBindings implements ContentStud
      * Keep the registry, never a cached declaration or trust decision.
      *
      * @param  ExtensionContributionRegistrySet          $registries         Active extension contributions.
-     * @param  array<array-key, array<string, string>>  $targets            Target IDs by site and Content type UUID.
+     * @param  array<array<string, string|array{
+     *           targetId: string, fieldAdapters: array<string, string>
+     *         }>>  $targets  Target IDs and optional adapters by site and Content type UUID.
      * @param  int                                      $runtimeGeneration  Publication loaded by the execution gate.
      *
      * @since  2.0.0
@@ -52,11 +57,12 @@ final readonly class ExtensionContentStudioTargetBindings implements ContentStud
      */
     public function forModel(string $siteId, string $contentTypeId): ?ContentStudioTargetBinding
     {
-        $identifier = $this->targets[$siteId][strtolower($contentTypeId)] ?? null;
-        if ($identifier === null) {
+        $mapping = $this->targets[$siteId][strtolower($contentTypeId)] ?? null;
+        if ($mapping === null) {
             return null;
         }
 
+        $identifier = is_string($mapping) ? $mapping : $mapping['targetId'];
         $active = $this->registries->studioAuthoringTargets()->find($identifier);
         if ($active === null) {
             throw new ContentStudioAuthoringContextRefused('The Studio Content authoring context was refused.');
@@ -85,13 +91,46 @@ final readonly class ExtensionContentStudioTargetBindings implements ContentStud
             throw new ContentStudioAuthoringContextRefused('The Studio Content authoring context was refused.');
         }
 
-        // Reactivation can publish identical signed bytes. An old context must still require reopening.
+        // A portable owner label cannot establish package ownership. Resolve both declarations
+        // under the active target's registry owner. Never bypass an additional actor gate.
+        $selection = is_string($mapping) ? [] : $mapping['fieldAdapters'];
+        $adapters = [];
+        foreach ($selection as $field => $id) {
+            $key = 'field-adapter ' . $id;
+            $adapter = $this->registries->canonicalCompositionDocuments()->definition($active->owner, $key);
+            $binding = $this->registries->compositionHostBindings()->definition($active->owner, $key);
+            if (
+                !$adapter instanceof CanonicalCompositionDocument
+                || !$binding instanceof CompositionHostBinding
+                || $binding->capability !== null || $binding->renderer !== null
+            ) {
+                throw new ContentStudioAuthoringContextRefused('The Studio field adapter is unavailable.');
+            }
+            $document = $adapter->document();
+            if (
+                !is_string($document->control) || !str_starts_with($document->control, $namespace)
+                || ($document->requiredCapability ?? null) !== ContentStudioTargetBinding::MULTILINE
+                || $document->fieldKinds !== ['studio.field/string']
+                || CanonicalJson::stringify($document->owner) !== CanonicalJson::stringify($target->owner)
+            ) {
+                throw new ContentStudioAuthoringContextRefused('The Studio field adapter is incompatible.');
+            }
+            $adapters[$field] = $adapter;
+        }
+
+        // Reactivation or a changed field selection must invalidate previously opened contexts.
+        $generation = $this->runtimeGeneration . "\0" . $active->generation;
+        if ($selection !== []) {
+            $generation .= "\0" . CanonicalJson::stringify((object) $selection);
+        }
+
         return new ContentStudioTargetBinding(
             $identifier,
             $target->surface,
             $target->resourceTypes[0],
-            hash('sha256', $this->runtimeGeneration . "\0" . $active->generation),
+            hash('sha256', $generation),
             $active->definition->canonical,
+            $adapters,
         );
     }
 }

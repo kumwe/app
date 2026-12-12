@@ -131,7 +131,7 @@ export default defineConfig({
         command: process.env.KUMWE_BROWSER_APP_ROOT
           ? 'php bin/kumwe extension:runtime:watch --once && php -S 127.0.0.1:8080 -t public'
           : 'sh tools/development-server.sh',
-        // The signed test extension is installed only by prepare-browser-contribution.php in the checkout.
+        // The signed ZIP journey inherits its own mapping from the workflow. Never mix in a checkout's UUID.
         env: !process.env.KUMWE_BROWSER_APP_ROOT && existsSync(studioTargets)
           ? { KUMWE_STUDIO_CONTENT_TARGETS: readFileSync(studioTargets, 'utf8') }
           : undefined,

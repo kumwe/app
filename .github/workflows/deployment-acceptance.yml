@@ -324,6 +324,11 @@ jobs:
           export KUMWE_BROWSER_ADMIN_PASSWORD="$(<"$password_file")"
           npx playwright test --project=desktop-chromium --grep @packaged-studio --retries=0
 
+          # Install the signed target only after the untouched blank-site journey has passed.
+          KUMWE_STUDIO_CONTENT_TARGETS="$(php tests/Support/prepare-packaged-studio.php)"
+          export KUMWE_STUDIO_CONTENT_TARGETS
+          npx playwright test --project=desktop-chromium --grep @packaged-signed-target --retries=0
+
       - name: Record completed exact-byte qualification
         if: inputs.release-artifact != ''
         run: node tools/release-artifacts.mjs receipt distribution

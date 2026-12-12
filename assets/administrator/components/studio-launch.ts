@@ -36,6 +36,7 @@ import type {
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
 import { insertStudioBlock } from './studio-insertion';
+import { studioFieldControls } from './studio-field-controls';
 
 const MOUNT_SELECTOR = '[data-kumwe-studio][data-studio-module-url]';
 
@@ -507,7 +508,10 @@ export async function setupStudioLaunch(): Promise<void> {
       if (routing.kind === 'operation-map' && authentication.kind === 'same-origin-session') {
         client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
       }
-      const registry = new imported.StudioAuthoringControlRegistry({ strictContentSecurityPolicy: true });
+      const registry = new imported.StudioAuthoringControlRegistry({
+        strictContentSecurityPolicy: true,
+        extensionControls: studioFieldControls(configuration),
+      });
       const messages = client === undefined ? undefined : await shellMessages(client).catch((error: unknown) => {
         console.error('Studio message catalogue unavailable; built-in labels remain.', error);
         return undefined;

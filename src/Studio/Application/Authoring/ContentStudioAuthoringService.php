@@ -1019,7 +1019,12 @@ final readonly class ContentStudioAuthoringService
         try {
             $composition = $this->compositions->find($context, $definition->id, $definition->version)
                 ?? $this->compositions->provision($context, $definition->id, $definition->version, self::RENDERERS);
-            $model = $this->projector->contentModel($context, $definition, $composition->binding);
+            $model = $this->projector->contentModel(
+                $context,
+                $definition,
+                $composition->binding,
+                $session->binding->fieldAdapters ?? [],
+            );
             $overrides = $record === null ? null : $this->bindings->overrides($context->site(), $record->entry->id());
             $entry = $record === null
                 ? $this->draftEntry($session, ContentStudioAuthoringDocuments::modelReference($definition))
@@ -1587,7 +1592,7 @@ final readonly class ContentStudioAuthoringService
             'saveOutcomes' => $session->binding === null ? self::saveOutcomes() : ['save-item'],
         ];
         $document->presentation = (object) ['current' => $presentation, 'returnContext' => $returnContext];
-        $document->contributionGeneration = $this->contributionGeneration();
+        $document->contributionGeneration = $this->catalog->contributionGeneration($session->binding);
         $document->extensions = (object) [
             'kumwe.app/return' => (object) ['path' => $session->target->returnPath],
         ];
@@ -2680,18 +2685,6 @@ final readonly class ContentStudioAuthoringService
     private function blockLocks(): array
     {
         return $this->catalog->blockLocks();
-    }
-
-    /**
-     * The contribution generation every snapshot of this deployment carries.
-     *
-     * @return  string  Revision derived from the admitted block locks.
-     *
-     * @since   2.0.0
-     */
-    private function contributionGeneration(): string
-    {
-        return $this->catalog->contributionGeneration();
     }
 
     /**

@@ -106,7 +106,9 @@ final readonly class ApplicationConfiguration
      *          fails readiness instead of warning.
      * @param   ?string                        $databaseDataPath              Directory on the database data volume
      *          the 30% free-space reserve guardrail measures, or null when it is not visible to the application.
-     * @param   array<array-key, array<string, string>>  $studioContentTargets  Extension authoring target IDs
+     * @param   array<array<string, string|array{
+     *            targetId: string, fieldAdapters: array<string, string>
+     *          }>>  $studioContentTargets  Extension authoring target IDs and any explicit field adapters,
      *          keyed by site and Content type UUID. An empty map keeps all Content types on the core editor.
      *
      * @throws  InvalidArgumentException  When a setting is malformed, a secret is too short or
