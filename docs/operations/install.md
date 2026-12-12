@@ -1,11 +1,10 @@
 # Install Kumwe in production
 
-Kumwe ships as versioned Docker images, a Composer project, and a self-contained release ZIP. All methods use PHP 8.5, the same CLI and migrations, and the same administrator. MariaDB LTS is the default database; MySQL 8.4 and PostgreSQL 17 are alternatives.
+Kumwe ships as versioned Docker images, a Composer project, and a release ZIP with Composer dependencies. All methods use PHP 8.5, the same CLI and migrations, and the same administrator. MariaDB LTS is the default database; MySQL 8.4 and PostgreSQL 17 are alternatives.
 
-Every release method already contains Kumwe's compiled browser assets, including Studio. Production installation
-and startup require PHP, not Node.js or npm: do not run `npm install`, `npm build`, Vite, or a JavaScript server
-on the production host. Node/npm commands elsewhere in this repository belong only to contributor and release
-build environments.
+Each release ships compiled browser assets. No production server needs Node.js or npm. Browsers fetch the pinned
+Studio editor and public enhancement module from jsDelivr by default. If external requests are blocked,
+[configure a mirror](../configuration.md#studio-browser-assets) before enabling authoring.
 
 Choose an immutable released version, verify it as described in [Release verification](release-verification.md), and keep site configuration outside source control.
 
@@ -15,12 +14,16 @@ This is the recommended reproducible deployment.
 
 ### 1. Prepare the release and secrets
 
-Obtain `compose.production.yaml` from the matching signed release. Create four independent secrets outside the project:
+Obtain `compose.production.yaml` from the matching signed release. On a **fresh installation only**, create four
+independent secrets and an empty previous-key file outside the project. On an upgrade or restore, preserve
+all existing secret files, including the retired signing keys used to verify earlier generations.
 
 ```bash
+umask 077
 install -d -m 0700 /srv/kumwe/secrets
 openssl rand -base64 48 > /srv/kumwe/secrets/app-secret
 openssl rand -base64 48 > /srv/kumwe/secrets/runtime-signing-key
+printf '{}\n' > /srv/kumwe/secrets/runtime-previous-keys.json
 openssl rand -base64 32 | tr -d '\n' > /srv/kumwe/secrets/database-password
 openssl rand -base64 32 | tr -d '\n' > /srv/kumwe/secrets/redis-password
 chmod 0600 /srv/kumwe/secrets/*
@@ -39,10 +42,11 @@ export KUMWE_TRUSTED_HOSTS=cms.example.org
 export KUMWE_TRUSTED_PROXIES=10.20.0.10
 export KUMWE_APP_SECRET_FILE=/srv/kumwe/secrets/app-secret
 export KUMWE_RUNTIME_SIGNING_KEY_FILE=/srv/kumwe/secrets/runtime-signing-key
+export KUMWE_RUNTIME_PREVIOUS_KEYS_FILE=/srv/kumwe/secrets/runtime-previous-keys.json
 export KUMWE_DEPLOYMENT_ID=production-primary
 export KUMWE_REPLICA_ID=cms-primary
 export KUMWE_SITE_CONTENT_PROFILE=documentation
-export KUMWE_BUSINESS_DEMO=true
+export KUMWE_BUSINESS_PROFILE=vdm
 export KUMWE_DB_PASSWORD_FILE=/srv/kumwe/secrets/database-password
 export KUMWE_REDIS_PASSWORD_FILE=/srv/kumwe/secrets/redis-password
 ```
@@ -54,8 +58,11 @@ clean production database with no example pages or business records, set both va
 
 ```bash
 export KUMWE_SITE_CONTENT_PROFILE=blank
-export KUMWE_BUSINESS_DEMO=false
+export KUMWE_BUSINESS_PROFILE=none
 ```
+
+The named business profile takes precedence. Deployments using the legacy `KUMWE_BUSINESS_DEMO=false`
+can keep it by leaving `KUMWE_BUSINESS_PROFILE` unset.
 
 `placeholder` remains available as the compact legacy site-content choice. Profile selection is not a credential
 bootstrap: no option creates a user, password, token, or secret. Create every production identity explicitly, as in
@@ -76,22 +83,22 @@ but may not rewrite or remove an applied fixture.
 ```bash
 docker compose -f compose.production.yaml config --quiet
 docker compose -f compose.production.yaml pull
-docker compose -f compose.production.yaml up -d
+docker compose -f compose.production.yaml up -d --wait
 docker compose -f compose.production.yaml ps
 curl --fail --silent http://127.0.0.1:8080/health/ready
 ```
 
 The one-shot `migrate` service applies the portable Doctrine schema and reconciles the frozen initial-data profiles
 before `app` starts. The shared Compose environment passes both selectors to that service and every application
-process. To run schedules and queued jobs continuously, enable both daemons and check their status.
+process. Enable the scheduler and the default and export workers for background processing.
 
 ```bash
 docker compose -f compose.production.yaml --profile automation up -d --wait
-docker compose -f compose.production.yaml --profile automation ps worker scheduler
+docker compose -f compose.production.yaml --profile automation ps worker scheduler exports
 ```
 
-The production deployment test checks both a one-shot job and an unattended scheduled job. It verifies
-that the latter completes in a single attempt and retains the same job ID and completion time after restart.
+The production deployment test verifies unattended report exports before and after restart. It also checks
+that a scheduled job completes in one attempt and retains its ID and completion time across restart.
 
 ### 3. Create the owner
 

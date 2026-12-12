@@ -514,6 +514,33 @@ response_cookie() {
     ' "$file"
 }
 
+# This service shares the production export volume with App. Poll the public status contract
+# without using a one-shot worker, then verify the private download through App.
+exercise_export() {
+    local request status state checksum download deadline
+    request="$(app_token "$cli_token_file" business-report export \
+        --report=kumwe.asset-inspection-example.inspection-summary --parameters-file="$parameters")"
+    artifact="$(jq -er '.id' <<< "$request")"
+    deadline=$((SECONDS + 90))
+    while true; do
+        status="$(app_token "$cli_token_file" business-report status --artifact="$artifact")"
+        state="$(jq -er '.status' <<< "$status")"
+        case "$state" in
+            completed) break ;;
+            queued|running) ;;
+            *) fail "unexpected export status: $(jq -c '{status, failure_code, row_count, version}' <<< "$status")" ;;
+        esac
+        (( SECONDS < deadline )) || fail "unattended export $artifact stalled in $state"
+        sleep 1
+    done
+    jq -e '.failure_code == null and .row_count == 1' <<< "$status" >/dev/null
+    checksum="$(jq -er '.checksum | select(test("^[0-9a-f]{64}$"))' <<< "$status")"
+    download="/tmp/asset-inspection-report-$artifact.csv"
+    app_token "$cli_token_file" business-report download --artifact="$artifact" --output-file="$download" >/dev/null
+    [[ "$(app sha256sum "$download" | awk '{print $1}')" == "$checksum" ]] \
+        || fail 'downloaded report export checksum differs from its metadata'
+}
+
 exercise_mcp_report() {
     local token
     token="$(<"$mcp_token_file")"
@@ -556,7 +583,7 @@ exercise_mcp_report() {
 
 if [[ "$mode" == package ]]; then
     [[ ! -e "$state_file" ]] || fail "state output '$state_file' already exists"
-    compose --profile automation stop worker scheduler
+    compose --profile automation stop worker scheduler exports
     drain_existing_integrations
     container_root=/var/www/kumwe/extensions/.asset-inspection-acceptance
     package_one="$container_root/asset-inspection-one.zip"
@@ -600,7 +627,7 @@ if [[ "$mode" == package ]]; then
         rmdir -- "$6"
     ' sh "$package_one" "$package_two" "$signature_file" "$secret_key" "$public_key" "$container_root"
     app php bin/kumwe extension:runtime:materialize >/dev/null
-    compose --profile automation up --detach --wait --force-recreate app web worker scheduler
+    compose --profile automation up --detach --wait --force-recreate app web worker scheduler exports
 
     # Install ordered-junction targets before inspection creates its finding and measurement foreign keys.
     for definition in \
@@ -651,7 +678,7 @@ if [[ "$mode" == grant ]]; then
     exit 0
 fi
 
-compose --profile automation stop worker scheduler
+compose --profile automation stop worker scheduler exports
 common_record_capabilities='business.record.browse,business.record.read,business.record.create,business.record.update,business.record.action,business.record.relate,business.record.report,business.record.export,automation.manage,kumwe.asset-inspection-example.manage,kumwe.asset-inspection-example.view'
 issue_token "$cli_token_file" kumwe-cli management asset-inspection-cli "$common_record_capabilities"
 issue_token "$api_token_file" kumwe-http api asset-inspection-api "$common_record_capabilities"
@@ -792,22 +819,9 @@ report="$(app_token "$cli_token_file" business-report run \
     --report=kumwe.asset-inspection-example.inspection-summary --parameters-file="$parameters")"
 jq -e '.row_count == 1 and .rows[0].reference == "INSPECT-ACCEPT-001" and .rows[0].risk_score == 79' \
     <<< "$report" >/dev/null
-export_request="$(app_token "$cli_token_file" business-report export \
-    --report=kumwe.asset-inspection-example.inspection-summary --parameters-file="$parameters")"
-artifact="$(jq -er '.id' <<< "$export_request")"
-app php bin/kumwe queue:work --queue=exports --once \
-    | grep --fixed-strings --quiet 'drained after 1 job(s)'
-export_status="$(app_token "$cli_token_file" business-report status --artifact="$artifact")"
-if ! jq -e '.status == "completed" and .failure_code == null and .row_count == 1' \
-    <<< "$export_status" >/dev/null; then
-    export_summary="$(jq -c '{status, failure_code, row_count, version}' <<< "$export_status")"
-    fail "report export did not complete: $export_summary"
-fi
-export_checksum="$(jq -er '.checksum | select(test("^[0-9a-f]{64}$"))' <<< "$export_status")"
-download=/tmp/asset-inspection-report.csv
-app_token "$cli_token_file" business-report download --artifact="$artifact" --output-file="$download" >/dev/null
-[[ "$(app sha256sum "$download" | awk '{print $1}')" == "$export_checksum" ]] \
-    || fail 'downloaded report export checksum differs from its metadata'
+compose --profile automation up --detach --wait --no-deps exports
+exercise_export
+initial_artifact="$artifact"
 
 exercise_mcp_report
 admin_headers="$work_root/administrator-login.headers"
@@ -845,26 +859,28 @@ fi
 grep --fixed-strings --quiet 'not an ERP module' "$admin_page" \
     || fail 'contributed administrator page omitted its neutral-example notice'
 
-compose --profile automation up --detach --wait --force-recreate app web worker scheduler
+compose --profile automation up --detach --wait --force-recreate app web worker scheduler exports
 curl --fail --silent --show-error --retry 20 --retry-connrefused "$base_url/health/ready" >/dev/null
 assert_projection_evidence
 app sh -euc 'umask 077; printf '\''{"minimum_score":0}'\'' > "$1"' sh "$parameters"
 post_restart_report="$(app_token "$cli_token_file" business-report run \
     --report=kumwe.asset-inspection-example.inspection-summary --parameters-file="$parameters")"
 jq -e '.row_count == 1 and .rows[0].reference == "INSPECT-ACCEPT-001"' <<< "$post_restart_report" >/dev/null
+exercise_export
+[[ "$artifact" != "$initial_artifact" ]] || fail 'export after restart reused the first artifact'
 
 app_token "$KUMWE_ACCEPTANCE_CLI_TOKEN_FILE" extension:disable kumwe/asset-inspection-example >/dev/null
 refresh_management_token
 app php bin/kumwe extension:runtime:materialize >/dev/null
-compose --profile automation up --detach --wait --force-recreate app web worker scheduler
+compose --profile automation up --detach --wait --force-recreate app web worker scheduler exports
 app php bin/kumwe schedule:run >/dev/null
 acceptance_php lifecycle disabled >/dev/null
 app_token "$KUMWE_ACCEPTANCE_CLI_TOKEN_FILE" extension:activate kumwe/asset-inspection-example >/dev/null
 app php bin/kumwe extension:runtime:materialize >/dev/null
-compose --profile automation up --detach --wait --force-recreate app web worker scheduler
+compose --profile automation up --detach --wait --force-recreate app web worker scheduler exports
 app php bin/kumwe schedule:run >/dev/null
 refresh_management_token 'kumwe.asset-inspection-example.manage,kumwe.asset-inspection-example.view'
-compose --profile automation stop worker scheduler
+compose --profile automation stop worker scheduler exports
 drain_integrations
 assert_projection_evidence
 

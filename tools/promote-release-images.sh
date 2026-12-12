@@ -35,15 +35,15 @@ for image in application web; do
     unset registry_token
 done
 
-# Check both images before mutating either. A tag copy must preserve its subject digest exactly.
-for image in application web; do
-    reference="$(jq -er --arg name "$image" '.images[$name].reference' dist/kumwe-release-manifest.json)"
-    digest="$(jq -er --arg name "$image" '.images[$name].digest' dist/kumwe-release-manifest.json)"
-    tags=("$version" "$commit")
-    if [[ "$version" =~ ^2\.[0-9]+\.[0-9]+$ ]]; then
-        tags+=("${version%.*}" 2 latest)
-    fi
-    for tag in "${tags[@]}"; do
+# Verify both immutable aliases on the pair before moving any rolling channel.
+tags=("$version" "$commit")
+if [[ "$version" =~ ^2\.[0-9]+\.[0-9]+$ ]]; then
+    tags+=("${version%.*}" 2 latest)
+fi
+for tag in "${tags[@]}"; do
+    for image in application web; do
+        reference="$(jq -er --arg name "$image" '.images[$name].reference' dist/kumwe-release-manifest.json)"
+        digest="$(jq -er --arg name "$image" '.images[$name].digest' dist/kumwe-release-manifest.json)"
         docker buildx imagetools create --prefer-index=false --tag "$reference:$tag" "$reference@$digest"
         actual="$(docker buildx imagetools inspect "$reference:$tag" --format '{{json .Manifest.Digest}}' | jq -er .)"
         test "$actual" = "$digest"

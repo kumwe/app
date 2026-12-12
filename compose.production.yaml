@@ -17,6 +17,7 @@ x-kumwe-environment: &kumwe-environment
   # `placeholder` (one welcome page), and `blank` (no content). A fork may drop its
   # own profile beside the shipped ones and name it here.
   KUMWE_SITE_CONTENT_PROFILE: ${KUMWE_SITE_CONTENT_PROFILE:-documentation}
+  KUMWE_STUDIO_BROWSER_BASE_URL: ${KUMWE_STUDIO_BROWSER_BASE_URL:-https://cdn.jsdelivr.net/npm}
   KUMWE_STUDIO_CONTENT_TARGETS: '${KUMWE_STUDIO_CONTENT_TARGETS-[]}'
   # KUMWE_BUSINESS_DEMO installs the released VDM business demonstration by default:
   # twelve definitions, eighty records across six client companies, workflows, and
@@ -26,6 +27,7 @@ x-kumwe-environment: &kumwe-environment
   # sign-ins are provisioned by the installer or tools/production-demo.sh (default on,
   # opt out with KUMWE_DEMO_ACCESS=false); passwords are generated at provisioning
   # time and written once to a credentials file outside the repository.
+  KUMWE_BUSINESS_PROFILE: '${KUMWE_BUSINESS_PROFILE:-}'
   KUMWE_BUSINESS_DEMO: '${KUMWE_BUSINESS_DEMO:-true}'
   KUMWE_RELEASE: ${KUMWE_RELEASE:?Set KUMWE_RELEASE to the deployed 2.x release}
   KUMWE_DEPLOYMENT_ID: ${KUMWE_DEPLOYMENT_ID:?Set a stable deployment identifier}
@@ -152,7 +154,7 @@ services:
       retries: 3
       start_period: 20s
 
-  worker:
+  worker: &queue-worker
     <<: *kumwe-runtime
     environment:
       <<: *kumwe-environment
@@ -168,6 +170,13 @@ services:
       timeout: 8s
       retries: 3
       start_period: 20s
+
+  exports:
+    <<: *queue-worker
+    environment:
+      <<: *kumwe-environment
+      KUMWE_PROCESS_ID: exports-worker
+    command: [php, bin/kumwe, queue:work, --queue=exports]
 
   scheduler:
     <<: *kumwe-runtime

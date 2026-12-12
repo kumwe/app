@@ -544,8 +544,19 @@ jobs:
           pull_with_retry "$REDIS_IMAGE"
           docker image inspect "$DATABASE_IMAGE" "$REDIS_IMAGE" >/dev/null
 
-      - name: Validate Compose model
-        run: docker compose --file compose.production.yaml config --quiet
+      - name: Verify deployment selectors on every PHP service
+        shell: bash
+        run: |
+          set -euo pipefail
+          KUMWE_BUSINESS_PROFILE=none KUMWE_BUSINESS_DEMO=true KUMWE_STUDIO_BROWSER_BASE_URL=/vendor/npm \
+            docker compose --file compose.production.yaml --profile automation config --format json \
+            | jq -e '
+              .services as $services
+              | all("app", "migrate", "worker", "scheduler", "exports";
+                  $services[.].environment
+                  | .KUMWE_BUSINESS_PROFILE == "none"
+                    and .KUMWE_BUSINESS_DEMO == "true"
+                    and .KUMWE_STUDIO_BROWSER_BASE_URL == "/vendor/npm")'
 
       - name: Deploy database, Redis and migrations
         shell: bash
@@ -578,7 +589,7 @@ jobs:
       - name: Start the complete production topology
         run: >-
           docker compose --file compose.production.yaml --profile automation
-          up --detach --wait app web worker scheduler
+          up --detach --wait app web worker scheduler exports
 
       - name: Exercise HTTP, CLI and process health
         shell: bash
@@ -595,6 +606,7 @@ jobs:
           test "$(docker inspect --format '{{.State.Health.Status}}' kumwe-app-1)" = healthy
           test "$(docker inspect --format '{{.State.Health.Status}}' kumwe-web-1)" = healthy
           test "$(docker inspect --format '{{.State.Status}}' kumwe-worker-1)" = running
+          test "$(docker inspect --format '{{.State.Status}}' kumwe-exports-1)" = running
           test "$(docker inspect --format '{{.State.Status}}' kumwe-scheduler-1)" = running
 
       - name: Exercise the deployed reverse-proxy trust boundary
@@ -803,9 +815,9 @@ jobs:
             --header "Kumwe-Site: default" \
             "http://127.0.0.1:18080/api/v1/content/$api_content_id" >/dev/null
           docker compose --file compose.production.yaml --profile automation \
-            restart app web worker scheduler
+            restart app web worker scheduler exports
           docker compose --file compose.production.yaml --profile automation \
-            up --detach --wait app web worker scheduler
+            up --detach --wait app web worker scheduler exports
           curl --fail --silent --show-error --retry 20 --retry-connrefused \
             "http://127.0.0.1:18080/$page_slug" >/dev/null
           curl --fail --silent --show-error --retry 20 --retry-connrefused \
@@ -903,7 +915,7 @@ jobs:
             test "$(stat -c %a "$media_fixture")" = 600
           '
           docker compose --file compose.production.yaml --profile automation \
-            stop web app worker scheduler
+            stop web app worker scheduler exports
           docker compose --file compose.production.yaml run \
             --rm \
             --no-deps \
