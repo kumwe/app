@@ -979,6 +979,24 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
 });
 
+/** A structured title edit must not rewrite the signed Studio field's saved line breaks. */
+async function changeSignedItemTitle(page: Page, summary: string): Promise<void> {
+  const form = page.locator('[data-studio-authoring-fallback-form]');
+  const toggle = page.locator('[data-studio-surface-toggle]');
+  const title = 'Studio product with a new title';
+  await toggle.click();
+  await expect(form.locator('textarea[name="field__summary"]')).toHaveValue(summary);
+  const version = Number(await form.locator('input[name="version"]').inputValue());
+  await form.locator('[data-title-input]').fill(title);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('input[name="version"]')).toHaveValue(String(version + 1));
+  await expect(form.locator('textarea[name="field__summary"]')).toHaveValue(summary);
+  await toggle.click();
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await mode(shellOf(page), 'content');
+  await expect(shellOf(page).getByRole('textbox', { name: 'Title', exact: true })).toHaveValue(title);
+}
+
 /** A signed extension owns one explicit type from its first launch through the accepted item's edit page. */
 test('a signed Studio target only offers its mapped type and saves its item under the same owner', {
   tag: '@packaged-signed-target',
@@ -1056,6 +1074,8 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   await mode(shell, 'content');
   await expect(slugField).toHaveValue(slug);
   await expect(shell.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('Studio product item');
+  await expect(summary).toHaveValue(value);
+  await changeSignedItemTitle(page, value);
   await expect(summary).toHaveValue(value);
   await expectAccessible(page);
 

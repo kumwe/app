@@ -94,6 +94,7 @@ final readonly class AdministratorUpdateContentHandler implements RequestHandler
         $mapper = $this->mapper ?? new ContentFormDataMapper();
         $data = AdministratorRequest::contentData($form);
         $contentType = $form['content_type'] ?? '';
+        $version = AdministratorRequest::positiveInteger($form, 'version');
         if ($mapper->containsGeneratedFields($body) && $this->models !== null) {
             $record = $this->content->get($context, $id);
             $definition = $this->models->contentType(
@@ -101,9 +102,9 @@ final readonly class AdministratorUpdateContentHandler implements RequestHandler
                 $record->contentTypeId,
                 $record->contentTypeVersion,
             );
-            $data = $mapper->map($definition, $body);
+            $stored = $record->entry->version() === $version ? $record->entry->data() : [];
+            $data = $mapper->map($definition, $body, $stored);
         }
-        $version = AdministratorRequest::positiveInteger($form, 'version');
         try {
             $this->content->update(
                 $context,
