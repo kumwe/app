@@ -101,42 +101,39 @@ Open the canonical `/administrator` URL, sign in, and follow [Administrator](../
 
 ## Composer project
 
-Provision the [native computation runtime](native-runtime.md) before running Composer on the host.
-The published Docker images already include it.
-
-Composer can deploy the complete CMS as a project package. The post-create hook starts an interactive installer when run in a terminal. Once `kumwe/app` is registered on Packagist, use:
-
-```bash
-composer create-project kumwe/app:^2.0 /srv/kumwe \
-  --no-dev \
-  --prefer-dist
-```
-
-Until Packagist registration is complete, resolve the signed GitHub release through its VCS repository:
+Choose an exact [published Kumwe App version](https://packagist.org/packages/kumwe/app) and provision
+the [native computation runtime](native-runtime.md) pinned by **that version** before running Composer.
+The published Docker images already include it. For a beta or release candidate, include the full
+prerelease suffix. Run the following in a protected terminal as the deployment account:
 
 ```bash
-composer create-project \
-  --repository='{"type":"vcs","url":"https://github.com/kumwe/app.git"}' \
-  kumwe/app:^2.0 /srv/kumwe \
-  --no-dev \
-  --prefer-dist
+read -r -p 'Exact Kumwe App version from Packagist: ' version
+composer create-project --no-dev --prefer-dist kumwe/app /srv/kumwe "${version#v}"
 ```
 
-The installer asks for the canonical HTTPS URL, initial site-content and business-demo profiles,
-MariaDB/MySQL/PostgreSQL connection, table prefix, Redis connection, and first administrator. It writes an
-owner-readable `.env`, runs `database:migrate`, and creates the owner through the public CLI. It generates application
-secrets locally and never derives a known credential from the selected profile.
+The post-create hook asks for the canonical HTTPS URL, initial site-content and business-demo profiles,
+MariaDB/MySQL/PostgreSQL connection, table prefix and Redis connection. It generates independent secrets
+locally and writes `.env` with mode `0600`. Confirm the migration and administrator prompts to run
+`database:migrate` and `user:create-admin` immediately. Sign in at `/administrator` and verify
+`/health/live` and `/health/ready` before routing traffic.
 
-For non-interactive automation, Composer installs files without guessing credentials. Run the installer in a protected terminal before serving the site:
+With `--no-interaction`, Composer installs the project without creating `.env`. Supply production
+settings externally and run the two CLI commands, or finish setup in a protected terminal:
 
 ```bash
 cd /srv/kumwe
 php bin/kumwe-install
 ```
 
+Running the installer again preserves an existing `.env`. If you deferred migration or administrator
+creation, finish those steps through the CLI. The [Composer installation workflow](../../.github/workflows/composer-install.yml)
+checks the source archive on packaging changes and verifies the exact public Packagist project after
+publication. It starts the configured app in a fresh process and signs in with the administrator created
+by the terminal prompts. A manual run takes the published version without the leading `v`.
+
 Requirements for a native installation:
 
-- Linux x86_64 with glibc and the admitted `ext-kumwe_engine` 1.0.3 native runtime;
+- Linux x86_64 with glibc and the exact `ext-kumwe_engine` version required by the selected project's `composer.json`;
 - PHP 8.5 with all extensions required by `composer.json` and the PDO driver for the selected database (`pdo_mysql` for MariaDB/MySQL or `pdo_pgsql` for PostgreSQL);
 - Composer 2 for installation and locked upgrades;
 - a supported database and Redis 8 endpoint;

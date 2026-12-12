@@ -755,46 +755,15 @@ jobs:
           echo "KUMWE_ACCEPTANCE_ASSET_MANIFEST=$asset_manifest" >> "$GITHUB_ENV"
           unset refreshed_cli_token
 
-      - name: Exercise Redis and durable automation
+      - name: Exercise Redis, one-shot commands and unattended automation
+        timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail
           redis_response="$(docker compose --file compose.production.yaml exec -T redis sh -euc \
             'redis-cli --no-auth-warning -a "$(cat /run/secrets/redis_password)" ping')"
           [[ "$redis_response" == PONG ]]
-          docker compose --file compose.production.yaml --profile automation stop worker scheduler
-          automation_output="$(docker compose --file compose.production.yaml exec -T \
-            --env "KUMWE_ACCEPTANCE_CLI_TOKEN=$KUMWE_ACCEPTANCE_CLI_TOKEN" \
-            app /usr/local/bin/kumwe-entrypoint sh -euc '
-              umask 077
-              token_file="$(mktemp)"
-              trap '\''rm -f "$token_file"'\'' EXIT
-              printf %s "$KUMWE_ACCEPTANCE_CLI_TOKEN" > "$token_file"
-              php bin/kumwe automation create \
-                --site=default \
-                --token-file="$token_file" \
-                --name=deployment-acceptance \
-                --cron="0 0 1 1 *" \
-                --timezone=UTC \
-                --job=system.sessions.purge \
-                --payload="{}" \
-                --queue=deployment-acceptance \
-                --first-run="$(date -u +%Y-%m-%dT%H:%M:00Z)"
-              php bin/kumwe schedule:run >&2
-              php bin/kumwe queue:work --queue=deployment-acceptance --once >&2
-              php bin/kumwe automation jobs --site=default --token-file="$token_file"
-            ')"
-          # Other maintenance schedules may become due during this run. Verify our own occurrence.
-          jq --slurp --exit-status '
-            .[0].id as $schedule
-            | ($schedule | type == "string" and length > 0)
-              and ([.[1].items[] | select(.schedule_id == $schedule)]
-                | length == 1 and .[0].queue == "deployment-acceptance"
-                  and .[0].job_type == "system.sessions.purge" and .[0].status == "completed")
-          ' <<< "$automation_output"
-          unset automation_output
-          docker compose --file compose.production.yaml --profile automation \
-            up --detach --wait worker scheduler
+          bash tools/automation-deployment-acceptance.sh exercise
 
       - name: Restart services and verify persistence
         shell: bash
@@ -840,6 +809,9 @@ jobs:
             --header "Kumwe-Site: default" \
             "http://127.0.0.1:18080/api/v1/content/$api_content_id" >/dev/null
           unset persistence_api_token
+
+      - name: Verify the same completed automation job survived restart
+        run: bash tools/automation-deployment-acceptance.sh verify
 
       - name: Install database recovery client
         uses: ./.github/actions/database-client

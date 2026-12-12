@@ -1,14 +1,14 @@
 {
   "schema": "kumwe-app-native-source/v1",
   "binding": {
-    "version": "1.0.3",
-    "commit": "f7094b2ff313f3861962c726844a1107f27b5873",
-    "url": "https://github.com/kumwe/kumwe-engine/releases/download/v1.0.3/kumwe-engine-php-source.tar.gz",
-    "sha256": "406a2b9aeadcc5773863fda4c8ba20803ac1f0c389460a99ef0884e303ca9332"
+    "version": "1.0.4",
+    "commit": "9bc8acf35effc60d3479aa0b9e6678c9d03edb22",
+    "url": "https://github.com/kumwe/kumwe-engine/releases/download/v1.0.4/kumwe-engine-php-source.tar.gz",
+    "sha256": "da899dd0bbf2a2fb38a9d78b0f17244bbe99d4f361c48c9e058460c3070f0e07"
   },
   "engine": {
-    "version": "1.0.3",
-    "commit": "814edeb8376c24a4226668e936b0c64141ee88fe",
-    "sha256": "bb447ae8bae41e26d927627cef244c4837e7bc4a4d28ac30e8b06d2150c31a4d"
+    "version": "1.0.4",
+    "commit": "9b20f80a2ed10eb55e6cea4209d2a672cb1af213",
+    "sha256": "76b305790ac31fcd0b58b283fd23c975157324a589dbea646414276229e627be"
   }
 }

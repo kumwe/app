@@ -1,0 +1,108 @@
+name: Composer installation
+
+on:
+  pull_request:
+    paths:
+      - 'bin/kumwe-install*'
+      - 'composer.json'
+      - 'composer.lock'
+      - '.gitattributes'
+      - '.github/workflows/composer-install.yml'
+      - '.github/workflows/release.yml'
+      - '.github/actions/native-runtime/**'
+      - 'resources/native-runtime/**'
+      - 'tools/test-composer-install.sh'
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        required: true
+      ref:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published version without the v prefix
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  interactive:
+    name: Interactive installation / ${{ matrix.source }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        source: ${{ fromJSON(github.event_name == 'pull_request' && '["candidate","packagist"]' || '["packagist"]') }}
+    services:
+      database:
+        image: mariadb:lts
+        env:
+          MARIADB_DATABASE: kumwe_project
+          MARIADB_USER: kumwe
+          MARIADB_PASSWORD: kumwe_project
+          MARIADB_ALLOW_EMPTY_ROOT_PASSWORD: 'yes'
+        ports:
+          - '19333:3306'
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:8-alpine
+        ports:
+          - '19639:6379'
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Select the project and matching native runtime
+        env:
+          SOURCE_KIND: ${{ matrix.source }}
+          VERSION: ${{ inputs.version }}
+          RELEASE_COMMIT: ${{ inputs.ref }}
+          BASE_COMMIT: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          # Keep this revision's test driver even when checking the previous public release.
+          install -m 0700 tools/test-composer-install.sh "$RUNNER_TEMP/test-composer-install.sh"
+          if [[ "$SOURCE_KIND" == candidate ]]; then
+            VERSION=2.0.0-beta.0
+          else
+            if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+              tag="$(git tag --merged "$BASE_COMMIT" --sort=-creatordate --list 'v2.*.*' | sed -n '1p')"
+              VERSION="${tag#v}"
+            fi
+            [[ "$VERSION" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]]
+            commit="$(git rev-parse "refs/tags/v$VERSION^{commit}")"
+            [[ -z "$RELEASE_COMMIT" || "$commit" == "$RELEASE_COMMIT" ]]
+            git merge-base --is-ancestor "$commit" refs/remotes/origin/master
+            git switch --detach "$commit"
+          fi
+          echo "INSTALL_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Install PHP and Composer
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.5'
+          extensions: apcu, ctype, fileinfo, filter, intl, json, mbstring, openssl, pcntl, pdo, pdo_mysql, pdo_pgsql, redis, sodium, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Provision the project's native engine
+        uses: ./.github/actions/native-runtime
+
+      - name: Install from a clean Composer home, migrate and sign in
+        env:
+          SOURCE_KIND: ${{ matrix.source }}
+        run: bash "$RUNNER_TEMP/test-composer-install.sh" "$SOURCE_KIND" "$INSTALL_VERSION"

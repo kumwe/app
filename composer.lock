@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "43ec48f963a59d0e695cd6a8e1996ea4",
+    "content-hash": "dfe5600a97129da6f2fa77383cac460b",
     "packages": [
         {
             "name": "brick/math",
@@ -825,20 +825,20 @@
         },
         {
             "name": "kumwe/computation",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/computation.git",
-                "reference": "76ad7a507dbf36fdc8613e9b96a1be6ba9700c18"
+                "reference": "e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/computation/zipball/76ad7a507dbf36fdc8613e9b96a1be6ba9700c18",
-                "reference": "76ad7a507dbf36fdc8613e9b96a1be6ba9700c18",
+                "url": "https://api.github.com/repos/kumwe/computation/zipball/e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f",
+                "reference": "e483e06f6dbeacd72c17d1601c0ec2b2fc0ff98f",
                 "shasum": ""
             },
             "require": {
-                "ext-kumwe_engine": "1.0.3",
+                "ext-kumwe_engine": "1.0.4",
                 "kumwe/canonical-json": "0.1.1",
                 "php": "^8.5",
                 "php-64bit": "^8.5",
@@ -866,7 +866,8 @@
                 "issues": "https://github.com/kumwe/computation/issues",
                 "source": "https://github.com/kumwe/computation"
             },
-            "time": "2026-09-10T20:31:58+00:00"
+            "time": "2026-12-12T15:32:40+00:00",
+            "published-time": "2026-12-12T15:34:38+00:00"
         },
         {
             "name": "kumwe/content-model",
@@ -7098,7 +7099,7 @@
         "ext-filter": "*",
         "ext-intl": "*",
         "ext-json": "*",
-        "ext-kumwe_engine": "1.0.3",
+        "ext-kumwe_engine": "1.0.4",
         "ext-mbstring": "*",
         "ext-openssl": "*",
         "ext-pdo": "*",

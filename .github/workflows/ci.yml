@@ -26,6 +26,7 @@ jobs:
     outputs:
       runtime: ${{ steps.paths.outputs.runtime }}
       packaging: ${{ steps.paths.outputs.packaging }}
+      production: ${{ steps.paths.outputs.production }}
       full: ${{ steps.paths.outputs.full }}
       browser-databases: ${{ steps.paths.outputs.browser-databases }}
     steps:
@@ -43,10 +44,12 @@ jobs:
           case "$GITHUB_EVENT_NAME" in schedule|workflow_dispatch) full=true ;; esac
           runtime="$full"
           packaging="$full"
+          production="$full"
           if [[ "$full" != true ]]; then
             if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
               runtime=true
               packaging=true
+              production=true
             else
               git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || git fetch --no-tags --depth=1 origin "$BASE_SHA"
               while IFS= read -r -d '' path; do
@@ -56,7 +59,11 @@ jobs:
                   *) runtime=true ;;
                 esac
                 case "$path" in
-                  composer.json|composer.lock|docker/*|bin/kumwe-install|tools/*artifact*|tools/*release*|tools/install-native-engine.sh|resources/native-runtime/*|resources/release/*|.github/workflows/*) packaging=true ;;
+                  compose.production.yaml|docker/*|tools/automation-deployment-acceptance.sh|tools/install-native-engine.sh|resources/native-runtime/*|.github/release-channel.json|.github/workflows/deployment-acceptance.yml)
+                    packaging=true
+                    production=true
+                    ;;
+                  composer.json|composer.lock|bin/kumwe-install*|tools/*artifact*|tools/*release*|resources/release/*|.github/workflows/*) packaging=true ;;
                   resources/studio-contract/*|assets/*studio*|src/*Studio*|tests/Browser/studio-*|tests/Browser/support/studio-*) packaging=true ;;
                 esac
               done < <(git diff --name-only -z "$BASE_SHA" HEAD)
@@ -64,6 +71,7 @@ jobs:
           fi
           echo "runtime=$runtime" >> "$GITHUB_OUTPUT"
           echo "packaging=$packaging" >> "$GITHUB_OUTPUT"
+          echo "production=$production" >> "$GITHUB_OUTPUT"
           echo "full=$full" >> "$GITHUB_OUTPUT"
           browser_databases="$(cat <<'JSON'
           [
@@ -905,7 +913,8 @@ jobs:
       attestations: read
     uses: ./.github/workflows/deployment-acceptance.yml
     with:
-      distribution-only: true
+      # Exercise infrastructure changes on production Compose before tagging a release.
+      distribution-only: ${{ needs.changes.outputs.production != 'true' }}
 
   deployment:
     name: Complete deployment acceptance

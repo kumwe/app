@@ -434,3 +434,13 @@ jobs:
             dist/kumwe-*.cdx.json dist/kumwe-*.zip dist/composer-repository.json dist/kumwe-documentation-index.json dist/kumwe-license-*.json \
             dist/kumwe-release-manifest.json dist/kumwe-release-qualification.json \
             --generate-notes --title "Kumwe App $KUMWE_RELEASE_VERSION" --verify-tag "${channel[@]}"
+
+  public-install:
+    name: Verify the published Packagist project
+    needs: [release, publish]
+    permissions:
+      contents: read
+    uses: ./.github/workflows/composer-install.yml
+    with:
+      version: ${{ needs.release.outputs.version }}
+      ref: ${{ needs.release.outputs.commit }}

@@ -54,7 +54,7 @@ record the re-verified digests.
 ### The remaining catalogue
 
 The Version 2 catalogue has thirty targets ([audit of 2026-09-07](audits/2026-09-07/requirements.md)); thirty-one
-are adopted above (the Engine and its binding are provisioned as `ext-kumwe_engine 1.0.3`). Every remaining
+are adopted above (the Engine and its binding are provisioned as `ext-kumwe_engine 1.0.4`). Every remaining
 PHP package is published on Packagist with Version 2 manifests and a release record, and each record
 pre-allocates the ledger and change-set identifiers the App must use (the capability index refuses a ledger
 record whose id differs from the installed record's `migration_id`, or whose `change_set` differs from the

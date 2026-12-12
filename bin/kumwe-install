@@ -3,9 +3,8 @@
 /**
  * Interactive project bootstrap used by `composer create-project kumwe/app`.
  *
- * The script writes an initial `.env` and stops there: it deliberately delegates schema migration and
- * owner creation to Kumwe's public CLI so that a scripted installation and an interactive one follow
- * exactly the same path. It is a no-op when `.env` already exists.
+ * Write an initial `.env` and offer to migrate the schema and create the first administrator
+ * through Kumwe's public CLI. Leave an existing configuration intact.
  *
  * @since  2.0.0
  */
@@ -157,7 +156,20 @@ foreach ($values as $name => $value) {
     putenv($name . '=' . $value);
 }
 
-if (file_put_contents($environmentFile, $contents, LOCK_EX) === false || !chmod($environmentFile, 0600)) {
+// Protect the very first byte, even with an operator's permissive umask. Exclusive creation
+// also prevents a concurrent setup or a dangling symlink from redirecting the write.
+$previousMask = umask(0077);
+try {
+    $stream = fopen($environmentFile, 'xb');
+} finally {
+    umask($previousMask);
+}
+if ($stream === false) {
+    fail('Could not create a new protected .env configuration file.');
+}
+$written = fwrite($stream, $contents);
+if (!fclose($stream) || $written !== strlen($contents)) {
+    unlink($environmentFile);
     fail('Could not write the protected .env configuration file.');
 }
 

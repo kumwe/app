@@ -8,18 +8,23 @@ import { test } from "node:test";
 import { authority, digest, lanes, qualify, receipt, verify } from "./release-artifacts.mjs";
 
 const commit = "a".repeat(40);
-const version = "2.0.0-beta.1";
+const { base, channel } = JSON.parse(readFileSync(".github/release-channel.json"));
+const version = JSON.parse(readFileSync("package.json")).version;
+const nextVersion = `${base}-${channel}.2`;
 const merged = { number: 152, state: "closed", draft: false, merged_at: "2026-01-01T00:00:00Z",
   base: { ref: "master", repo: { full_name: "kumwe/app" } }, merge_commit_sha: commit };
 const passed = { id: 1, run_attempt: 1, head_sha: commit, head_branch: "master", event: "push",
   status: "completed", conclusion: "success", path: ".github/workflows/ci.yml" };
 
-test("Beta1 identity agrees across installer, Docker, npm and release declaration", () => {
+test("the installer, Docker and npm agree with the selected prerelease channel", () => {
   execFileSync(process.execPath, ["tools/release-artifacts.mjs", "identity", version]);
-  execFileSync(process.execPath, ["tools/release-artifacts.mjs", "identity", "2.0.0-beta.2"]);
+  execFileSync(process.execPath, ["tools/release-artifacts.mjs", "identity", nextVersion]);
+  const other = channel === "rc" ? "beta" : "rc";
+  assert.throws(() => execFileSync(process.execPath,
+    ["tools/release-artifacts.mjs", "identity", `${base}-${other}.1`], { stdio: "pipe" }));
 });
 
-test("continuous release stamps the next beta without changing dependencies or introduction history", () => {
+test("continuous release stamps a successor without changing dependencies or introduction history", () => {
   const root = mkdtempSync(join(tmpdir(), "kumwe-stamp-test-"));
   try {
     for (const path of [".github/release-channel.json", "composer.json", "package.json", "package-lock.json",
@@ -34,15 +39,15 @@ test("continuous release stamps the next beta without changing dependencies or i
     writeFileSync(lockPath, JSON.stringify(lock, null, 2));
     const configPath = join(root, "src/Kernel/Configuration/ConfigurationFactory.php");
     writeFileSync(configPath, `${readFileSync(configPath)}\n// @since 2.0.0-beta.1\n`);
-    execFileSync(process.execPath, [resolve("tools/release-artifacts.mjs"), "stamp", "2.0.0-beta.2"], { cwd: root });
+    execFileSync(process.execPath, [resolve("tools/release-artifacts.mjs"), "stamp", nextVersion], { cwd: root });
     const stamped = JSON.parse(readFileSync(lockPath));
-    assert.equal(stamped.version, "2.0.0-beta.2");
-    assert.equal(stamped.packages[""].version, "2.0.0-beta.2");
+    assert.equal(stamped.version, nextVersion);
+    assert.equal(stamped.packages[""].version, nextVersion);
     assert.equal(stamped.packages["node_modules/test-unchanged-version"].version, version);
     assert.match(readFileSync(configPath, "utf8"), /@since 2\.0\.0-beta\.1/);
     const record = JSON.parse(readFileSync(join(root, "dist/release-version-stamp.json")));
     assert.equal(record.sourceVersion, version);
-    assert.equal(record.version, "2.0.0-beta.2");
+    assert.equal(record.version, nextVersion);
     assert.equal(record.transformations.length, 6);
     for (const entry of record.transformations) {
       assert.equal(entry.artifactSha256, digest(readFileSync(join(root, entry.path))));
@@ -128,7 +133,7 @@ test("changed image manifest and incomplete, failed or previous-attempt receipts
   },
 ));
 
-test("promotion preserves digests, refuses occupied aliases and never adds stable aliases to Beta1", () => fixture(
+test("prerelease promotion preserves digests, refuses occupied aliases and leaves stable aliases alone", () => fixture(
   (root, manifest) => {
     const script = resolve("tools/promote-release-images.sh");
     const bin = join(root, "bin");
