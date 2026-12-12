@@ -178,6 +178,15 @@ services:
       KUMWE_PROCESS_ID: exports-worker
     command: [php, bin/kumwe, queue:work, --queue=exports]
 
+  # Opt in only when the deployment is ready to process durable integration effects.
+  integration:
+    <<: *queue-worker
+    environment:
+      <<: *kumwe-environment
+      KUMWE_PROCESS_ID: integration-worker
+    profiles: [integration]
+    command: [php, bin/kumwe, integration:work]
+
   scheduler:
     <<: *kumwe-runtime
     environment:

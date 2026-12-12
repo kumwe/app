@@ -11,7 +11,15 @@ use Doctrine\DBAL\Platforms\AbstractMySQLPlatform;
 use Doctrine\DBAL\Platforms\SQLitePlatform;
 use Doctrine\DBAL\Exception as DbalException;
 use Doctrine\DBAL\Types\Types;
+use Kumwe\App\Application\Retention\RetentionBudget;
+use Kumwe\App\Application\Retention\RetentionDrain;
+use Kumwe\App\Application\Retention\RetentionStore;
+use Kumwe\Access\AuthorizationGateway;
+use Kumwe\App\Infrastructure\Automation\DoctrineQueueRuntimeOperations;
 use Kumwe\App\Kernel\Container;
+use Kumwe\Automation\QueueRuntimePolicy;
+use Kumwe\Automation\QueueRuntimePolicyCatalog;
+use Kumwe\Automation\FailureClassification;
 use Kumwe\Integration\EventContractRegistry;
 use Kumwe\Integration\InboxDisposition;
 use Kumwe\Integration\ConsumerIdempotency;
@@ -59,6 +67,135 @@ final class OutboxInboxClaimContentionIntegrationTest extends TestCase
      * @since  2.0.0
      */
     private const FANOUT_CONSUMER = 'acme.contention-fanout';
+
+    public function testACompactedReceiptRecoversOnlyFromItsOwnRetainedSource(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $database = $this->connection($container);
+        $tables = $this->tables($container);
+        $clock = new MovableContentionClock(new DateTimeImmutable('-2 days', new DateTimeZone('UTC')));
+        $outbox = $this->outbox($container, $clock);
+        $inbox = $this->inbox($container, $clock);
+        $encoder = new DeterministicCanonicalEncoder();
+        $event = $this->event(1, 'replay-' . Uuid::uuid7()->toString());
+        $consumerId = 'acme.replay-' . bin2hex(random_bytes(6));
+        $original = new EventConsumerDefinition($consumerId, self::EVENT_TYPE, [1], '1.0.0', aggregateOrdered: false);
+        $revised = new EventConsumerDefinition($consumerId, self::EVENT_TYPE, [1], '2.0.0', aggregateOrdered: false);
+        $unavailable = new EventConsumerDefinition(
+            $consumerId . '-late',
+            self::EVENT_TYPE,
+            [2],
+            '1.0.0',
+            $consumerId,
+            aggregateOrdered: false,
+        );
+        $compatible = new EventConsumerDefinition(
+            $unavailable->identifier(),
+            self::EVENT_TYPE,
+            [1, 2],
+            '1.0.0',
+            $consumerId,
+            aggregateOrdered: false,
+        );
+        $drain = $container->get(RetentionDrain::class);
+        self::assertInstanceOf(RetentionDrain::class, $drain);
+        try {
+            // This consumer's older source has expired. Its tombstone must never block a later receipt.
+            $expired = $this->event(1, 'expired-' . Uuid::uuid7()->toString());
+            $inbox->materialize([$original], $expired);
+            $first = $inbox->claimBatch([$original], $encoder, 'expired', '7', 30);
+            self::assertCount(1, $first);
+            $inbox->fail($first[0], FailureClassification::PERMANENT, new RuntimeException('expired'), null);
+            $clock->advance(1);
+            $outbox->append($event);
+            $inbox->materialize([$original, $unavailable], $event);
+            $claims = $inbox->claimBatch([$original, $unavailable], $encoder, 'first', '7', 30, 2);
+            self::assertCount(1, $claims);
+            $inbox->fail($claims[0], FailureClassification::PERMANENT, new RuntimeException('poison'), null);
+            $clock->advance(2 * 86_400);
+            $authorization = $container->get(AuthorizationGateway::class);
+            self::assertInstanceOf(AuthorizationGateway::class, $authorization);
+            $policies = self::createStub(QueueRuntimePolicyCatalog::class);
+            $policies->method('policy')->willReturn(new QueueRuntimePolicy($consumerId, 30, 3, 1, 1, 7));
+            $queues = new DoctrineQueueRuntimeOperations(
+                $database,
+                $tables,
+                $this->transactions($container),
+                $clock,
+                $authorization,
+                $policies,
+            );
+            self::assertSame(1, $queues->purge(TestKernelFactory::administratorContext($container), $consumerId));
+            self::assertNotNull($inbox->recent($unavailable->identifier())[0]['evidence_compacted_at']);
+            $drain->drain(
+                RetentionStore::InboxReceipts,
+                new RetentionBudget(30, 100, 1_000, 250),
+                TestKernelFactory::workerContext($container),
+            );
+            foreach ([$original, $unavailable] as $definition) {
+                self::assertNotNull($inbox->recent($definition->identifier())[0]['evidence_compacted_at']);
+            }
+
+            self::assertSame([], $inbox->claimBatch([$original, $unavailable], $encoder, 'old', '7', 30, 2));
+            self::assertNotNull($inbox->recent($unavailable->identifier())[0]['evidence_compacted_at']);
+            $clock->advance(61);
+            $inbox->materialize([$revised, $compatible], $event);
+            $recovered = $inbox->claimBatch([$revised, $compatible], $encoder, 'replacement', '8', 30, 2);
+            self::assertCount(2, $recovered);
+            foreach ($recovered as $lease) {
+                self::assertSame($event->eventId(), $lease->event->eventId());
+                self::assertSame($event->payload(), $lease->event->payload());
+                self::assertSame(1, $lease->attempts);
+                $inbox->complete($lease);
+            }
+            $inbox->materialize([$revised, $compatible], $event);
+            self::assertSame([], $inbox->claimBatch([$revised, $compatible], $encoder, 'replay', '8', 30, 2));
+            $byId = array_column($inbox->recent($consumerId), null, 'event_id');
+            self::assertSame('1.0.0', $byId[$expired->eventId()]['handler_version']);
+            self::assertSame('poison', $byId[$expired->eventId()]['status']);
+            self::assertSame('completed', $byId[$event->eventId()]['status']);
+        } finally {
+            foreach (['integration_inbox', 'integration_delivery_turns', 'integration_delivery_health'] as $table) {
+                foreach ([$original, $unavailable] as $definition) {
+                    $database->delete($tables->raw($table), ['consumer_id' => $definition->identifier()]);
+                }
+            }
+            $database->delete($tables->raw('business_projection_event_staging'), ['event_id' => $event->eventId()]);
+            $database->delete($tables->raw('integration_outbox'), ['event_id' => $event->eventId()]);
+        }
+    }
+
+    public function testSettlementRestartsTheReplayWindowForSuccessFailureAndFinalLeaseExpiry(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $clock = new MovableContentionClock(new DateTimeImmutable('2026-08-14T10:00:00+00:00'));
+        $outbox = $this->outbox($container, $clock);
+        $this->clearOutbox($this->connection($container));
+        $event = $this->event(1);
+        $outbox->append($event, 1);
+        $clock->advance(10 * 86_400);
+        $dispatch = $outbox->claim('first', '7', 30);
+        self::assertNotNull($dispatch);
+        $outbox->complete($dispatch);
+
+        $clock->advance(90 * 86_400 - 1);
+        self::assertSame(0, $outbox->purgeExpired($clock->now()));
+        $outbox->replay($event->eventId(), 'operator');
+        $failed = $outbox->claim('second', '7', 30);
+        self::assertNotNull($failed);
+        $outbox->fail($failed, FailureClassification::PERMANENT, new RuntimeException('dead'), null);
+        $clock->advance(90 * 86_400 - 1);
+        self::assertSame(0, $outbox->purgeExpired($clock->now()));
+
+        $outbox->replay($event->eventId(), 'operator');
+        self::assertNotNull($outbox->claim('third', '7', 30));
+        $clock->advance(31);
+        self::assertNull($outbox->claim('cleanup', '7', 30));
+        $clock->advance(90 * 86_400 - 1);
+        self::assertSame(0, $outbox->purgeExpired($clock->now()));
+        $clock->advance(1);
+        self::assertSame(1, $outbox->purgeExpired($clock->now()));
+    }
 
     public function testASecondDispatcherSkipsTheEventTheFirstIsHoldingInsteadOfBlockingOnIt(): void
     {

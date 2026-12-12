@@ -92,6 +92,11 @@ load_secret() {
         return 0
     fi
 
+    if [ -n "$(printenv "$variable_name" 2>/dev/null || true)" ]; then
+        echo "Set only one of ${variable_name} and ${file_variable_name}." >&2
+        exit 78
+    fi
+
     if [ ! -r "$secret_file" ]; then
         echo "Secret file for ${variable_name} is not readable." >&2
         exit 78
@@ -113,6 +118,10 @@ load_secret EXTENSION_RUNTIME_SIGNING_KEY
 load_secret EXTENSION_RUNTIME_PREVIOUS_KEYS
 load_secret DB_PASSWORD
 load_secret REDIS_PASSWORD
+load_secret KUMWE_METRICS_TOKEN
+load_secret RECORD_ENCRYPTION_KEY
+load_secret RECORD_ENCRYPTION_PREVIOUS_KEYS
+load_secret RECORD_ENCRYPTION_LEGACY_SECRET
 
 if [ -z "${KUMWE_INSTANCE_ID:-}" ]; then
     KUMWE_INSTANCE_ID="$(cat /etc/hostname)"
@@ -125,7 +134,7 @@ materialize_runtime() {
             ;;
         php)
             case "${2:-}:${3:-}" in
-                bin/kumwe:queue:work|bin/kumwe:schedule:run)
+                bin/kumwe:queue:work|bin/kumwe:schedule:run|bin/kumwe:integration:work)
                     ;;
                 *)
                     return 0
@@ -147,10 +156,11 @@ materialize_runtime() {
 materialize_runtime "$@"
 
 if [ "${1:-}" = 'php-fpm' ]; then
+    # exec (including gosu) keeps this PID. With Compose init enabled PID 1 belongs to the init process.
     if [ "$(id -u)" -eq 0 ]; then
-        gosu www-data:www-data php bin/kumwe extension:runtime:watch --interval=10 --reload-pid=1 &
+        gosu www-data:www-data php bin/kumwe extension:runtime:watch --interval=10 --reload-pid="$$" &
     else
-        php bin/kumwe extension:runtime:watch --interval=10 --reload-pid=1 &
+        php bin/kumwe extension:runtime:watch --interval=10 --reload-pid="$$" &
     fi
 fi
 

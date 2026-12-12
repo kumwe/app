@@ -596,10 +596,7 @@ groups:
             snapshot nine days old when a restore was finally needed.
 
       - alert: KumweBackupFailing
-        expr: >-
-          max(kumwe_recovery_last_failure_timestamp_seconds{operation="backup"})
-          >
-          max(kumwe_recovery_last_success_timestamp_seconds{operation="backup"})
+        expr: max(kumwe_recovery_last_attempt_failed{operation="backup"}) > 0
         for: 5m
         labels:
           severity: ticket
@@ -615,10 +612,7 @@ groups:
             ever left the host.
 
       - alert: KumweRestoreFailed
-        expr: >-
-          max by (operation) (kumwe_recovery_last_failure_timestamp_seconds{operation=~"restore|restore_verify"})
-          >
-          max by (operation) (kumwe_recovery_last_success_timestamp_seconds{operation=~"restore|restore_verify"})
+        expr: max by (operation) (kumwe_recovery_last_attempt_failed{operation=~"restore|restore_verify"}) > 0
         for: 1m
         labels:
           severity: page

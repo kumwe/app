@@ -275,14 +275,48 @@ KUMWE_BACKUP_DIR="$root/retention" KUMWE_BACKUP_KEEP=1 bash "$repository/tools/b
     || fail 'retention did not retain the newest signed snapshot'
 for hook in QUIESCE RESUME OFFSITE; do
     printf '#!/usr/bin/env bash\nprintf "%%s\\n" %s >> "$KUMWE_RECOVERY_ROOT/cycle-events"\n' "$hook" > "$root/$hook"
-    [[ "$hook" != OFFSITE ]] || printf 'exit 17\n' >> "$root/$hook"
     chmod 0700 "$root/$hook"
 done
-if KUMWE_BACKUP_DIR="$root/cycle" KUMWE_BACKUP_KEEP=1 KUMWE_BACKUP_QUIESCE_HOOK="$root/QUIESCE" \
-    KUMWE_BACKUP_RESUME_HOOK="$root/RESUME" KUMWE_BACKUP_OFFSITE_HOOK="$root/OFFSITE" \
-    bash "$repository/tools/backup-cycle.sh" > "$root/cycle.log" 2>&1; then fail 'failed offsite cycle succeeded'; fi
-[[ "$(<"$root/cycle-events")" == $'QUIESCE\nOFFSITE\nRESUME' ]] || fail 'failed cycle did not resume writers'
-[[ "$(find "$root/cycle" -maxdepth 1 -type d -name 'kumwe-*' | wc -l)" == 1 ]] || fail 'failed cycle pruned its backup'
+cat >> "$root/OFFSITE" <<'HOOK'
+set -euo pipefail
+case "$1" in
+    */kumwe-*) ;;
+    *) exit 1 ;;
+esac
+case "$COPY_RESULT" in
+    refused) exit 17 ;;
+    stalled) sleep 30 ;;
+    verified)
+        cp -a -- "$1" "$KUMWE_RECOVERY_ROOT/offsite"
+        bash "$VERIFY_COPY" "$KUMWE_RECOVERY_ROOT/offsite"
+        ;;
+esac
+HOOK
+mkdir "$root/cycle-status"
+cycle_status="$root/cycle-status/backup.json"
+printf '%s\n' '{"schema":"kumwe-operation-status/v1","operation":"backup","last_success_at":12345}' > "$cycle_status"
+run_cycle() {
+    # Completed snapshots use second-resolution names.
+    while [[ -e "$root/cycle/kumwe-$KUMWE_RELEASE-$(date -u +%Y%m%dT%H%M%SZ)" ]]; do sleep 0.1; done
+    : > "$root/cycle-events"
+    KUMWE_BACKUP_DIR="$root/cycle" KUMWE_BACKUP_KEEP=1 KUMWE_BACKUP_QUIESCE_HOOK="$root/QUIESCE" \
+        KUMWE_BACKUP_RESUME_HOOK="$root/RESUME" KUMWE_BACKUP_OFFSITE_HOOK="$root/OFFSITE" \
+        KUMWE_OPERATIONS_STATUS_DIR="$root/cycle-status" KUMWE_BACKUP_OFFSITE_TIMEOUT_SECONDS="$2" \
+        COPY_RESULT="$1" VERIFY_COPY="$repository/tools/restore-verify.sh" \
+        bash "$repository/tools/backup-cycle.sh" > "$root/cycle-$1.log" 2>&1
+}
+for result in refused stalled; do
+    if run_cycle "$result" 1; then fail 'failed offsite cycle succeeded'; else status=$?; fi
+    [[ "$result:$status" == refused:17 || "$result:$status" == stalled:124 ]] || fail 'unexpected offsite failure'
+    [[ "$(<"$root/cycle-events")" == $'QUIESCE\nOFFSITE\nRESUME' ]] || fail 'failed cycle did not resume writers'
+    jq -e '.last_outcome == "failure" and .last_failure_at > 12345 and .last_success_at == 12345' \
+        "$cycle_status" >/dev/null || fail 'local snapshot masked a failed offsite copy'
+done
+[[ "$(find "$root/cycle" -maxdepth 1 -type d -name 'kumwe-*' | wc -l)" == 2 ]] || fail 'failed cycle pruned a backup'
+run_cycle verified 120 || { cat "$root/cycle-verified.log" >&2; fail 'verified offsite cycle failed'; }
+jq -e '.last_outcome == "success" and .last_success_at >= .last_failure_at' "$cycle_status" >/dev/null \
+    || fail 'verified offsite cycle did not restore freshness'
+[[ "$(find "$root/cycle" -maxdepth 1 -type d -name 'kumwe-*' | wc -l)" == 1 ]] || fail 'verified cycle skipped pruning'
 # Measure a real reference repository delta for logical snapshots with one changed small media file.
 if [[ "${KUMWE_RECOVERY_MEASURE_RESTIC:-no}" == yes ]]; then
     command -v restic >/dev/null || fail 'Restic was requested but is unavailable'

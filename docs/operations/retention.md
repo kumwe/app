@@ -47,6 +47,26 @@ backlog and oldest-age keep rising until an operator acts. Replication budget: a
 transaction of at most the batch ceiling, so a replica applies it as one event group no larger than the
 batch; lag is observed through `kumwe_database_replica_lag_seconds` where the engine reports it.
 
+## Projection recovery
+
+Full rebuilds replay every event for the exact types and schema versions declared by the projection.
+Journal retention records each pruned type and version in `business_projection_pruned_sources`
+in the same transaction as the deletion. The marker contains no event payload. Both explicit rebuilds
+and automatic rebuilds after a builder change check this evidence at startup and again before activation.
+A missing source leaves the existing generation intact. Live catch-up with its original definition
+continues from its protected checkpoint. Unaffected event types and schema versions can still rebuild.
+
+Before upgrading, drain workers and take a verified backup. The upgrade checks the journal against
+its monotonic head once. If events have already been removed without a record of their types, the
+upgrade marks history as incomplete for every full rebuild. The current checkpoints remain in place.
+
+If a rebuild refuses incomplete history, keep the previous compatible builder available. Recover a
+complete history from verified backups in an isolated installation and reconcile subsequent events
+before cutover. A snapshot taken after pruning can restore the saved generation, but cannot by itself
+supply the missing events. Do not delete markers, reset the journal head or discard the old generation
+to force activation. For installations that must support from-zero replay indefinitely, suspend the
+journal drain before the first purge and budget storage for the growing journal.
+
 ## Audit pruning
 
 Audit is pruned only by `audit.retention.enforce`, only whole anchored ranges, and now only after the

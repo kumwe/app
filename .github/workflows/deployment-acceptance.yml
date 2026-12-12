@@ -31,7 +31,6 @@ permissions:
   attestations: read
 
 env:
-  KUMWE_RELEASE_VERSION: ${{ inputs.release-version || '2.0.0-rc.1' }}
   KUMWE_RELEASE_COMMIT: ${{ inputs.ref || github.sha }}
 
 jobs:
@@ -65,7 +64,6 @@ jobs:
       APP_BASE_URL: https://127.0.0.1:18081
       APP_TRUSTED_HOSTS: 127.0.0.1,localhost
       EXTENSIONS_ALLOW_UNSIGNED_LOCAL: 'false'
-      KUMWE_RELEASE: ${{ inputs.release-version || '2.0.0-rc.1' }}
       DB_DRIVER: mariadb
       DB_HOST: 127.0.0.1
       DB_PORT: '3306'
@@ -97,7 +95,12 @@ jobs:
             test -n "$RELEASE_ARTIFACT"
             test -n "$RELEASE_VERSION"
             [[ "$RELEASE_MANIFEST" =~ ^[a-f0-9]{64}$ ]]
+          else
+            RELEASE_VERSION="$(jq -er '.version' package.json)"
           fi
+          node tools/release-artifacts.mjs identity "$RELEASE_VERSION"
+          echo "KUMWE_RELEASE_VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
+          echo "KUMWE_RELEASE=$RELEASE_VERSION" >> "$GITHUB_ENV"
 
       - name: Fetch and verify exact release candidate
         if: inputs.release-artifact != ''
@@ -387,7 +390,12 @@ jobs:
             test -n "$RELEASE_ARTIFACT"
             test -n "$RELEASE_VERSION"
             [[ "$RELEASE_MANIFEST" =~ ^[a-f0-9]{64}$ ]]
+          else
+            RELEASE_VERSION="$(jq -er '.version' package.json)"
           fi
+          node tools/release-artifacts.mjs identity "$RELEASE_VERSION"
+          echo "KUMWE_RELEASE_VERSION=$RELEASE_VERSION" >> "$GITHUB_ENV"
+          echo "KUMWE_RELEASE=$RELEASE_VERSION" >> "$GITHUB_ENV"
 
       - name: Fetch and verify exact release candidate
         if: inputs.release-artifact != ''
@@ -549,14 +557,46 @@ jobs:
         run: |
           set -euo pipefail
           KUMWE_BUSINESS_PROFILE=none KUMWE_BUSINESS_DEMO=true KUMWE_STUDIO_BROWSER_BASE_URL=/vendor/npm \
-            docker compose --file compose.production.yaml --profile automation config --format json \
+            docker compose --file compose.production.yaml --profile automation --profile integration config --format json \
             | jq -e '
               .services as $services
-              | all("app", "migrate", "worker", "scheduler", "exports";
+              | all("app", "migrate", "worker", "scheduler", "exports", "integration";
                   $services[.].environment
                   | .KUMWE_BUSINESS_PROFILE == "none"
                     and .KUMWE_BUSINESS_DEMO == "true"
                     and .KUMWE_STUDIO_BROWSER_BASE_URL == "/vendor/npm")'
+
+      - name: Check optional secret mounts before starting the deployment
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          directory="$(mktemp -d)"
+          trap 'rm -rf -- "$directory"' EXIT
+          export KUMWE_METRICS_TOKEN_FILE="$directory/metrics"
+          export RECORD_ENCRYPTION_KEY_ID=acceptance-v1
+          export RECORD_ENCRYPTION_KEY_FILE="$directory/record"
+          export RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE="$directory/retired"
+          openssl rand -base64 48 > "$KUMWE_METRICS_TOKEN_FILE"
+          openssl rand -base64 48 > "$RECORD_ENCRYPTION_KEY_FILE"
+          printf '{}\n' > "$RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE"
+          compose=(docker compose -f compose.production.yaml -f deploy/compose.metrics.yaml
+                   -f deploy/compose.record-keys.yaml --profile automation --profile integration)
+          "${compose[@]}" config --quiet
+          "${compose[@]}" run --rm -T --no-deps app sh -euc '
+            test "$(id -u)" != 0
+            test -n "$APP_SECRET"
+            test "$KUMWE_METRICS_ENABLED" = true
+            test "${#KUMWE_METRICS_TOKEN}" -ge 32
+            test "${#RECORD_ENCRYPTION_KEY}" -ge 32
+            test "$RECORD_ENCRYPTION_KEY_ID" = acceptance-v1
+            test "$RECORD_ENCRYPTION_PREVIOUS_KEYS" = "{}"
+          '
+          "${compose[@]}" run --rm -T --no-deps integration sh -euc '
+            test -z "${KUMWE_METRICS_TOKEN:-}"
+            test ! -e /run/secrets/metrics_token
+            test "${#RECORD_ENCRYPTION_KEY}" -ge 32
+          '
 
       - name: Deploy database, Redis and migrations
         shell: bash
@@ -608,6 +648,25 @@ jobs:
           test "$(docker inspect --format '{{.State.Status}}' kumwe-worker-1)" = running
           test "$(docker inspect --format '{{.State.Status}}' kumwe-exports-1)" = running
           test "$(docker inspect --format '{{.State.Status}}' kumwe-scheduler-1)" = running
+          # Check signal permission as the same unprivileged user as the watcher, inside its PID namespace.
+          docker compose --file compose.production.yaml exec -T app /usr/local/bin/kumwe-entrypoint php -r '
+            foreach (glob("/proc/[0-9]*/cmdline") as $file) {
+                $args = explode("\0", (string) @file_get_contents($file));
+                if (!in_array("extension:runtime:watch", $args, true)) {
+                    continue;
+                }
+                foreach ($args as $arg) {
+                    if (preg_match("/^--reload-pid=([1-9][0-9]*)$/D", $arg, $match)) {
+                        $pid = (int) $match[1];
+                        if (trim(file_get_contents("/proc/$pid/comm")) === "php-fpm" && posix_kill($pid, 0)) {
+                            exit(0);
+                        }
+                    }
+                }
+            }
+            fwrite(STDERR, "Watcher cannot signal the PHP-FPM master.\n");
+            exit(1);
+          '
 
       - name: Exercise the deployed reverse-proxy trust boundary
         shell: bash
@@ -1151,6 +1210,7 @@ jobs:
       REDIS_HOST: 127.0.0.1
       REDIS_PORT: '6379'
       REDIS_DATABASE: '0'
+      KUMWE_RELEASE_VERSION: ${{ inputs.release-version }}
       REDIS_NAMESPACE: kumwe.release.resilience
       KUMWE_SITE_CONTENT_PROFILE: blank
       KUMWE_BUSINESS_DEMO: 'false'

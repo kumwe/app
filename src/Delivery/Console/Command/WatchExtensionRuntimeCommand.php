@@ -100,19 +100,22 @@ final readonly class WatchExtensionRuntimeCommand implements Command
             $once = in_array('--once', $arguments, true);
             $interval = $this->integerOption($arguments, '--interval=', 10);
             $reloadPid = $this->integerOption($arguments, '--reload-pid=', 0, true);
+            $servingGeneration = null;
             do {
                 try {
                     $this->installs->reconcile();
                     if ($this->installs->hasPending()) {
                         throw new \RuntimeException('An interrupted extension install still requires reconciliation.');
                     }
-                    $before = $this->runtime->inspectLocal()->generation;
+                    // A failed signal leaves the new files on disk while FPM still serves the old generation.
+                    $servingGeneration ??= $this->runtime->inspectLocal()->generation;
                     $state = $this->runtime->reconcileAndMaterialize(false, false);
-                    if ($reloadPid > 0 && $before > 0 && $before !== $state->generation) {
+                    if ($reloadPid > 0 && $servingGeneration > 0 && $servingGeneration !== $state->generation) {
                         if (!function_exists('posix_kill') || !posix_kill($reloadPid, SIGUSR2)) {
                             throw new \RuntimeException('PHP-FPM could not be reloaded after runtime convergence.');
                         }
                     }
+                    $servingGeneration = $state->generation;
                     if (!$this->runtime->isCurrent($state)) {
                         throw new \RuntimeException(
                             'Runtime materialization did not converge with database authority.',

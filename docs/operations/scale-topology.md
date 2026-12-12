@@ -27,10 +27,11 @@ Roadmap packages `P5-G`, `P5-H` and `P5-I`. Companion pages: [Retention](retenti
 - **Connection budget.** Each PHP process holds one connection. Size
   `N × pm.max_children + Σ worker processes + 10` below `max_connections`, and alert when
   `kumwe_database_connections_in_use / kumwe_database_connections_max` passes 0.70 (normal) or 0.85
-  (peak), the contract's utilisation limits. There is no application-side pool to exhaust; backpressure is
-  the FPM listen queue plus the durable queues: saturated contributed queues defer outbox dispatch
-  (`IntegrationDeliveryBackpressure`), claims skip locked rows instead of waiting, and every lock wait is
-  bounded by the engine's lock timeout and reported as `kumwe_transaction_failures_total{class}`.
+  (peak), the contract's utilisation limits. Watch both the FPM listen queue and durable queue age.
+  Contributed queues share a fixed set of permits across jobs and receipts. Saturation can leave pending
+  receipts even after outbox publication succeeds. Monitor delivery status and age independently. Claim
+  queries use `SKIP LOCKED` where supported. Engine lock timeouts bound remaining waits and transaction
+  failures are reported through `kumwe_transaction_failures_total{class}`.
 - **Readiness tied to generation and schema.** `/health/ready` answers from the signed local runtime
   marker for the loaded extension generation; `app:health` additionally checks the migration plan is
   complete and compatible, no non-transactional migration is unresolved, the loaded runtime generation is
@@ -38,8 +39,9 @@ Roadmap packages `P5-G`, `P5-H` and `P5-I`. Companion pages: [Retention](retenti
   30% reserve.
 - **Graceful drain and generation leases.** `queue:work` and `integration:work` finish the job in hand on
   `SIGTERM`/`SIGINT`/`SIGHUP`/`SIGQUIT`, bound handlers with a runtime deadline, and check the loaded
-  runtime generation before every claim, exiting when it is stale so the supervisor restarts them on the
-  current generation. Claims carry the runtime generation and a fencing token; a stale holder cannot
+  runtime generation before claiming. The integration worker checks for shutdown between outbox,
+  receipt and process dispatches. Its `--max-items` limit counts nonempty passes across these streams.
+  Supervisors restart stale workers on the current generation. Claims carry the runtime generation and a fencing token; a stale holder cannot
   settle. Record writers take the shared definition-generation fence, which a schema transition waits for
   and which new writers cannot pass once a transition holds it (`SchemaTransitionWriterFenceIntegrationTest`).
 - **Fairness.** Contributed queues grant durable round-robin turns per site and organization before

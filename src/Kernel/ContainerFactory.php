@@ -699,6 +699,7 @@ use Kumwe\App\Application\Retention\RetentionDrain;
 use Kumwe\App\Application\Retention\RetentionObserver;
 use Kumwe\App\Application\Retention\RetentionReadiness;
 use Kumwe\App\Audit\Infrastructure\Storage\FilesystemAuditArchiveVerifier;
+use Kumwe\App\Infrastructure\Persistence\Migration\ProjectionHistoryMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\RetentionCatalogueMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\AsyncTraceContextMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\ExportSiteByteBudgetMigration;
@@ -2855,6 +2856,7 @@ final class ContainerFactory
                     new StudioFieldBlockRevisionMigration(self::service($container, TableNames::class)),
                     new StudioItemCompositionMigration(self::service($container, TableNames::class)),
                     new StudioLayoutBlockRevisionMigration(self::service($container, TableNames::class)),
+                    new ProjectionHistoryMigration(self::service($container, TableNames::class)),
                 ],
                 self::acceptedHistoricalChecksums(),
             ), true);

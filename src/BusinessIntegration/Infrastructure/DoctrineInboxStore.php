@@ -261,7 +261,11 @@ final readonly class DoctrineInboxStore implements InboxStore
                 $this->permits()->synchronize($policy, $this->clock->now());
             }
         }
-        $eligible = '(' . implode(' OR ', $predicates) . ')';
+        // Both retention paths keep a deduplication marker. Only the retained outbox can supply
+        // the original envelope once that marker has been compacted. Ignore expired markers before
+        // ranking turns, otherwise an unrecoverable receipt could starve later work for its tenant.
+        $eligible = '(' . implode(' OR ', $predicates) . ') AND (i.evidence_compacted_at IS NULL OR EXISTS ('
+            . 'SELECT 1 FROM ' . $this->tables->quoted('integration_outbox') . ' o WHERE o.event_id = i.event_id))';
         return $this->transactions->transactional(function () use (
             $catalog,
             $encoder,
@@ -342,9 +346,20 @@ final readonly class DoctrineInboxStore implements InboxStore
                 }
                 $definition = $catalog[$this->requiredString($row, 'consumer_id')]
                     [$this->requiredString($row, 'event_type')];
+                $envelope = $row['envelope'];
+                if ($row['evidence_compacted_at'] !== null) {
+                    $envelope = $this->database->fetchOne(sprintf(
+                        'SELECT envelope FROM %s WHERE event_id = ?',
+                        $this->tables->quoted('integration_outbox'),
+                    ), [$row['event_id']], [Types::GUID]);
+                    if ($envelope === false) {
+                        // The source expired after candidate selection. Leave the tombstone intact.
+                        continue;
+                    }
+                }
                 try {
-                    $document = is_string($row['envelope'])
-                        ? json_decode($row['envelope'], true, 64, JSON_THROW_ON_ERROR) : $row['envelope'];
+                    $document = is_string($envelope)
+                        ? json_decode($envelope, true, 64, JSON_THROW_ON_ERROR) : $envelope;
                     if (!is_array($document) || array_is_list($document)) {
                         throw new InvalidArgumentException('An inbox envelope must be an object.');
                     }
@@ -355,6 +370,10 @@ final readonly class DoctrineInboxStore implements InboxStore
                         $event->eventId() !== $row['event_id'] || $event->siteIdentifier() !== $row['site_identifier']
                         || $event->organizationId() !== $row['organization_id']
                         || $event->eventType() !== $row['event_type']
+                        || $event->schemaVersion() !== $this->integer($row, 'schema_version')
+                        || $event->aggregateType() !== $row['aggregate_type']
+                        || $event->aggregateId() !== $row['aggregate_id']
+                        || $event->aggregateVersion() !== $this->integer($row, 'aggregate_version')
                     ) {
                         throw new InvalidArgumentException('An inbox envelope disagrees with its durable scope.');
                     }
@@ -663,7 +682,10 @@ final readonly class DoctrineInboxStore implements InboxStore
                 !$consumer->acceptsVersion($event->schemaVersion())
                 || !$event->sensitivity()->allowedBy($consumer->sensitivityCeiling())
             ) {
-                $this->storeUnavailable($consumer, $event, $now, $row !== false);
+                // An unchanged compatibility probe must not reset settlement time or undo compaction.
+                if ($row === false || $row['status'] !== 'unavailable' || $handlerUpgraded) {
+                    $this->storeUnavailable($consumer, $event, $now, $row !== false);
+                }
                 return new InboxClaimResult(InboxDisposition::UNAVAILABLE);
             }
 

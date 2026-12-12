@@ -766,10 +766,8 @@ tests:
         exp_alerts: []
   - interval: "1m"
     input_series:
-      - series: "kumwe_recovery_last_failure_timestamp_seconds{instance=\"app-1:9000\",job=\"kumwe\",operation=\"backup\"}"
-        values: "0x9 600x40"
-      - series: "kumwe_recovery_last_success_timestamp_seconds{instance=\"app-1:9000\",job=\"kumwe\",operation=\"backup\"}"
-        values: "0x9 0x30 2400x10"
+      - series: "kumwe_recovery_last_attempt_failed{instance=\"app-1:9000\",job=\"kumwe\",operation=\"backup\"}"
+        values: "0x9 1x30 0x10"
     alert_rule_test:
       - eval_time: "5m"
         alertname: "KumweBackupFailing"
@@ -790,10 +788,8 @@ tests:
         exp_alerts: []
   - interval: "1m"
     input_series:
-      - series: "kumwe_recovery_last_failure_timestamp_seconds{instance=\"app-1:9000\",job=\"kumwe\",operation=\"restore_verify\"}"
-        values: "0x9 600x40"
-      - series: "kumwe_recovery_last_success_timestamp_seconds{instance=\"app-1:9000\",job=\"kumwe\",operation=\"restore_verify\"}"
-        values: "300x9 300x30 2400x10"
+      - series: "kumwe_recovery_last_attempt_failed{instance=\"app-1:9000\",job=\"kumwe\",operation=\"restore_verify\"}"
+        values: "0x9 1x30 0x10"
     alert_rule_test:
       - eval_time: "5m"
         alertname: "KumweRestoreFailed"

@@ -133,24 +133,24 @@ final readonly class IntegrationWorkCommand implements Command
             do {
                 $this->runtime->assertLoadedGenerationCurrent($this->loadedRuntime);
                 $didWork = false;
-                if ($stream !== 'process') {
+                if (!$draining && $stream !== 'process') {
                     $deadline->run(function () use ($workerId, $generation, $lease, &$didWork): void {
                         $didWork = $this->outbox->dispatchOne($workerId, $generation, $lease);
                     });
                 }
-                if ($stream !== 'process') {
+                if (!$draining && $stream !== 'process') {
                     $didWork = $this->receipts->dispatchOne($workerId, $generation, $lease) || $didWork;
                 }
-                if ($stream !== 'outbox') {
+                if (!$draining && $stream !== 'outbox') {
                     $deadline->run(function () use ($workerId, $generation, $lease, &$didWork): void {
                         $didWork = $this->processes->dispatchOne($workerId, $generation, $lease) || $didWork;
                     });
                 }
                 $handled += $didWork ? 1 : 0;
                 $elapsed = (int) ((hrtime(true) - $started) / 1_000_000_000);
-                $draining = $draining
-                    || ($maximum > 0 && $handled >= $maximum)
-                    || ($maximumRuntime > 0 && $elapsed >= $maximumRuntime);
+                if (($maximum > 0 && $handled >= $maximum) || ($maximumRuntime > 0 && $elapsed >= $maximumRuntime)) {
+                    $draining = true;
+                }
                 if (!$didWork && !$once && !$draining) {
                     usleep($sleep * 1_000);
                 }

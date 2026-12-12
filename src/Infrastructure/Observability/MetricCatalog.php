@@ -472,6 +472,12 @@ final readonly class MetricCatalog
                 ['operation' => self::RECOVERY_OPERATIONS],
             ),
             new MetricDefinition(
+                'kumwe_recovery_last_attempt_failed',
+                MetricType::Gauge,
+                'Whether the latest recorded recovery operation failed, including attempts within the same second.',
+                ['operation' => self::RECOVERY_OPERATIONS],
+            ),
+            new MetricDefinition(
                 'kumwe_storage_free_bytes',
                 MetricType::Gauge,
                 'Bytes available to the application on the filesystem holding each storage volume.',

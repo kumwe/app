@@ -1,0 +1,23 @@
+# All readers and writers must agree on active and historical record keys.
+x-record-keys: &record-keys
+  environment:
+    RECORD_ENCRYPTION_KEY_ID: ${RECORD_ENCRYPTION_KEY_ID:?Choose a stable record key identifier}
+    RECORD_ENCRYPTION_KEY_FILE: /run/secrets/record_key
+    RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE: /run/secrets/record_previous_keys
+  secrets:
+    - record_key
+    - record_previous_keys
+
+services:
+  app: *record-keys
+  migrate: *record-keys
+  worker: *record-keys
+  scheduler: *record-keys
+  exports: *record-keys
+  integration: *record-keys
+
+secrets:
+  record_key:
+    file: ${RECORD_ENCRYPTION_KEY_FILE:?Set RECORD_ENCRYPTION_KEY_FILE to the active secret file}
+  record_previous_keys:
+    file: ${RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE:?Set RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE to the retired keys file}

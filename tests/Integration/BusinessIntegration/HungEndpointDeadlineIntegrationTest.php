@@ -11,6 +11,7 @@ use Doctrine\DBAL\DriverManager;
 use Kumwe\Automation\RetryPolicy;
 use Kumwe\Integration\EventContractRegistry;
 use Kumwe\App\BusinessIntegration\Application\IntegrationEventFanout;
+use Kumwe\App\BusinessIntegration\Application\IntegrationReceiptWorker;
 use Kumwe\App\BusinessIntegration\Application\OutboxDispatcher;
 use Kumwe\App\BusinessIntegration\Application\ProcessWorkDispatcher;
 use Kumwe\App\BusinessIntegration\Application\TrustedRuntimeGenerationGuard;
@@ -67,6 +68,65 @@ final class HungEndpointDeadlineIntegrationTest extends TestCase
 
     public function testAHungPublishBecomesARecordedFailedAttemptInsteadOfAPinnedWorker(): void
     {
+        $transport = new HungOutboundEndpoint(self::ENDPOINT_HANG_SECONDS);
+        [$command, $connection, $tables, $event] = $this->worker(
+            $transport,
+            self::createStub(IntegrationReceiptWorker::class),
+        );
+
+        $startedAt = hrtime(true);
+        $status = $command->execute(
+            ['--once', '--stream=outbox', '--lease-seconds=10'],
+            new DiscardedOutput(),
+        );
+        $elapsed = (hrtime(true) - $startedAt) / 1_000_000_000;
+
+        self::assertTrue($transport->entered, 'The drill must actually reach the hung publish.');
+        self::assertLessThan(
+            self::ENDPOINT_HANG_SECONDS / 2,
+            $elapsed,
+            'The worker returned only because the endpoint stopped hanging, which proves nothing.',
+        );
+        self::assertSame(0, $status, 'A cut effect is an ordinary failed attempt, not a worker crash.');
+
+        $row = $connection->fetchAssociative(sprintf(
+            'SELECT status, attempts, error_message, lease_owner FROM %s WHERE event_id = ?',
+            $tables->quoted('integration_outbox'),
+        ), [$event->eventId()]);
+        self::assertIsArray($row);
+        self::assertSame('pending', $row['status'], 'A cut effect must be left retryable, not buried.');
+        self::assertSame(1, (int) $row['attempts']);
+        self::assertNull($row['lease_owner'], 'The cut attempt must release the fence it held.');
+        self::assertIsString($row['error_message']);
+        self::assertStringContainsString('dispatch deadline', $row['error_message']);
+    }
+
+    public function testDrainDuringPublishSettlesTheClaimAndSkipsTheNextStream(): void
+    {
+        $transport = self::createStub(IntegrationEventFanout::class);
+        $transport->method('identifier')->willReturn('drill.drain');
+        $transport->method('sensitivityCeiling')->willReturn(EventSensitivity::SECRET);
+        $transport->method('publish')->willReturnCallback(static function (): void {
+            $handler = pcntl_signal_get_handler(SIGTERM);
+            if (!is_callable($handler)) {
+                throw new RuntimeException('The integration worker did not install its drain handler.');
+            }
+            $handler(SIGTERM);
+        });
+        $receipts = $this->createMock(IntegrationReceiptWorker::class);
+        $receipts->expects(self::never())->method('dispatchOne');
+        [$command, $connection, $tables, $event] = $this->worker($transport, $receipts);
+
+        self::assertSame(0, $command->execute(['--once', '--stream=outbox'], new DiscardedOutput()));
+        self::assertSame('dispatched', $connection->fetchOne(sprintf(
+            'SELECT status FROM %s WHERE event_id = ?',
+            $tables->quoted('integration_outbox'),
+        ), [$event->eventId()]));
+    }
+
+    /** @return array{IntegrationWorkCommand, Connection, TableNames, IntegrationEvent} */
+    private function worker(IntegrationEventFanout $transport, IntegrationReceiptWorker $receipts): array
+    {
         $container = TestKernelFactory::create(Environment::fromGlobals());
         $connection = $this->outboxDatabase();
         $tables = new TableNames($connection, 'kumwe_');
@@ -97,42 +157,17 @@ final class HungEndpointDeadlineIntegrationTest extends TestCase
             new DeterministicCanonicalEncoder(),
             new DoctrineProjectionEventSequencer($connection, $tables, new DoctrineTransactionManager($connection)),
         );
-        $transport = new HungOutboundEndpoint(self::ENDPOINT_HANG_SECONDS);
         $command = new IntegrationWorkCommand(
             new OutboxDispatcher($outbox, $contracts, $transport, $retries, $guard, new NullLogger()),
             $processes,
             $compiler,
             $loaded,
-            self::createStub(\Kumwe\App\BusinessIntegration\Application\IntegrationReceiptWorker::class),
+            $receipts,
         );
         $event = $this->event();
         $outbox->append($event, 5);
 
-        $startedAt = hrtime(true);
-        $status = $command->execute(
-            ['--once', '--stream=outbox', '--lease-seconds=10'],
-            new DiscardedOutput(),
-        );
-        $elapsed = (hrtime(true) - $startedAt) / 1_000_000_000;
-
-        self::assertTrue($transport->entered, 'The drill must actually reach the hung publish.');
-        self::assertLessThan(
-            self::ENDPOINT_HANG_SECONDS / 2,
-            $elapsed,
-            'The worker returned only because the endpoint stopped hanging, which proves nothing.',
-        );
-        self::assertSame(0, $status, 'A cut effect is an ordinary failed attempt, not a worker crash.');
-
-        $row = $connection->fetchAssociative(sprintf(
-            'SELECT status, attempts, error_message, lease_owner FROM %s WHERE event_id = ?',
-            $tables->quoted('integration_outbox'),
-        ), [$event->eventId()]);
-        self::assertIsArray($row);
-        self::assertSame('pending', $row['status'], 'A cut effect must be left retryable, not buried.');
-        self::assertSame(1, (int) $row['attempts']);
-        self::assertNull($row['lease_owner'], 'The cut attempt must release the fence it held.');
-        self::assertIsString($row['error_message']);
-        self::assertStringContainsString('dispatch deadline', $row['error_message']);
+        return [$command, $connection, $tables, $event];
     }
 
     private function schema(): EventSchemaDefinition

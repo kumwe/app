@@ -336,14 +336,15 @@ Ticket. An enterprise-profile installation lacks a declared retention setting.
 - **Check:** the backup timer (`systemctl status kumwe-backup.timer`) and the `runtime=backup` lines of the last cycle;
   the quiesce hook and the database credentials are the usual failures. A value of zero means backups were never
   recorded: confirm `KUMWE_OPERATIONS_STATUS_DIR` points the tools at the application's `storage/operations`.
-- **Act:** fix the failing step and run `tools/backup-cycle.sh` (or `tools/backup.sh` under quiesce) now.
+- **Act:** fix the failing step and run `tools/backup-cycle.sh` now. Use `tools/backup.sh` under quiesce
+  only for a local-only schedule.
 - **Clears when:** a backup records success.
 - **Drill:** `backup-stale` runs a real `tools/backup.sh`, then one the database refuses (a stale credential), lets
   three hours and twenty minutes pass on the drill clock, then runs `tools/backup.sh` again.
 
 ### KumweBackupFailing
 
-Ticket. The latest backup attempt failed after the last success (the stale page inhibits this one).
+Ticket. The latest backup attempt failed (the stale page inhibits this one).
 
 - **Check:** the failing cycle's `runtime=backup` lines, which carry one `correlation_id` across backup,
   verification and offsite copy.

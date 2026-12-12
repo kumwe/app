@@ -4,7 +4,7 @@ This guide describes the supplied container topology. See [Install](install.md) 
 
 ## Topology
 
-`web` is the only service with a host port and defaults to `127.0.0.1:8080`. Publish it through a TLS reverse proxy or private load balancer. `app`, `worker`, `exports`, `scheduler` and `migrate` use the same immutable PHP image and configuration. `database` and Redis exist only on the internal backend network.
+`web` is the only service with a host port and defaults to `127.0.0.1:8080`. Publish it through a TLS reverse proxy or private load balancer. `app`, `worker`, `exports`, `integration`, `scheduler` and `migrate` use the same immutable PHP image and configuration. `database` and Redis exist only on the internal backend network.
 
 The release images include compiled administrator assets. See [Studio browser assets](../configuration.md#studio-browser-assets)
 for the default browser download origin and mirror setup. PHP handles authoritative Studio requests.
@@ -12,11 +12,40 @@ for the default browser download origin and mirror setup. PHP handles authoritat
 The migration task must complete before the application starts. Writable application state is limited to tmpfs plus media and extension volumes. Runtime containers are non-root, read-only, capability-dropped, and configured with `no-new-privileges`.
 
 The shipped Compose file uses one `KUMWE_DB_USER` and one `KUMWE_DB_PASSWORD_FILE` for `migrate`, `app`,
-`worker`, `exports` and `scheduler`. It therefore does **not** implement the recommended split between a DDL-capable
+`worker`, `exports`, `integration` and `scheduler`. It therefore does **not** implement the recommended split between a DDL-capable
 migration account and a DML-only runtime account. Treat it as a secure container baseline, not as proof of
 database privilege separation. Production deployments that rely on that mitigation must supply an overlay or
 platform configuration with separate credentials, run `migrate` with the migration account, and inject only the
 least-privilege runtime account into the long-lived services.
+
+## Optional services and secrets
+
+Enable the [integration worker](../automation.md#run-automation) separately. To enable private metrics or
+dedicated record keys, obtain the matching files under `deploy/` in the signed documentation archive.
+Use only the overlays you need. On a fresh site, create independent files outside the release directory
+in the protected secrets directory from [Install](install.md). Never regenerate existing keys on upgrade.
+
+```bash
+umask 077
+export KUMWE_METRICS_TOKEN_FILE=/srv/kumwe/secrets/metrics-token
+export RECORD_ENCRYPTION_KEY_ID=record-encryption-v1
+export RECORD_ENCRYPTION_KEY_FILE=/srv/kumwe/secrets/record-key
+export RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE=/srv/kumwe/secrets/record-previous-keys.json
+(
+  set -eC
+  openssl rand -base64 48 > "$KUMWE_METRICS_TOKEN_FILE"
+  openssl rand -base64 48 > "$RECORD_ENCRYPTION_KEY_FILE"
+  printf '{}\n' > "$RECORD_ENCRYPTION_PREVIOUS_KEYS_FILE"
+)
+docker compose -f compose.production.yaml -f deploy/compose.metrics.yaml -f deploy/compose.record-keys.yaml \
+  --profile automation --profile integration config --quiet
+```
+
+Pass the same file options to every subsequent Compose command, including migration, maintenance and
+upgrades. Keep the metrics endpoint private. Check that unauthenticated requests receive 401 and
+authenticated requests receive 200 as described in [Monitoring](monitoring.md#metrics). The key ID is a
+direct value. Keep all retired secrets required by revisions. Read [key rotation](../business-security.md#record-encryption-key-lifecycle)
+before changing keys, including the legacy-secret requirement when rotating the application secret.
 
 ## Select and pin images
 

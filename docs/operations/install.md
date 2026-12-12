@@ -207,7 +207,8 @@ The watcher verifies the runtime and refreshes a signed local marker. The startu
 `/health/ready` returning 503 once that marker is over 30 seconds old. Check readiness through the proxy
 at startup and again after the first 30 seconds. The production PHP-FPM image starts its own watcher.
 
-Supervise `queue:work` and `schedule:run --loop` separately. Give every long-running service a distinct,
+Supervise `queue:work --queue=default`, `queue:work --queue=exports` and `schedule:run --loop` separately.
+Add `integration:work` for durable integrations. Give every long-running service a distinct,
 stable `KUMWE_PROCESS_ID`. Keep the deployment identity stable and use a distinct replica ID for each
 concurrent replica.
 

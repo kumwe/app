@@ -148,7 +148,7 @@ final readonly class DoctrineOutboxStore implements OutboxStore
                 'exception_type' => null,
                 'error_message' => null,
                 'dispatched_at' => null,
-                'retained_until' => $now->add(new DateInterval(sprintf('P%dD', $this->retentionDays))),
+                'retained_until' => $this->retainedUntil($now),
                 'replay_count' => 0,
                 'replayed_at' => null,
                 'replayed_by' => null,
@@ -317,16 +317,16 @@ final readonly class DoctrineOutboxStore implements OutboxStore
         $this->assertOne($this->database->executeStatement(sprintf(
             "UPDATE %s SET status = 'dispatched', lease_owner = NULL, lease_token = NULL, "
             . 'lease_acquired_at = NULL, lease_expires_at = NULL, runtime_generation = NULL, '
-            . 'dispatched_at = ?, updated_at = ? WHERE event_id = ? '
+            . 'dispatched_at = ?, retained_until = ?, updated_at = ? WHERE event_id = ? '
             . "AND status = 'reserved' AND lease_owner = ? AND lease_token = ? "
             . 'AND runtime_generation = ? AND lease_expires_at > ?',
             $this->tables->quoted('integration_outbox'),
         ), [
-            $now, $now, $lease->event->eventId(), $lease->workerId, $lease->leaseToken,
-            $lease->runtimeGeneration, $now,
+            $now, $this->retainedUntil($now), $now, $lease->event->eventId(), $lease->workerId,
+            $lease->leaseToken, $lease->runtimeGeneration, $now,
         ], [
-            Types::DATETIME_IMMUTABLE, Types::DATETIME_IMMUTABLE, Types::GUID, Types::STRING,
-            Types::GUID, Types::STRING, Types::DATETIME_IMMUTABLE,
+            Types::DATETIME_IMMUTABLE, Types::DATETIME_IMMUTABLE, Types::DATETIME_IMMUTABLE, Types::GUID,
+            Types::STRING, Types::GUID, Types::STRING, Types::DATETIME_IMMUTABLE,
         ]));
         $this->metrics->increment(MetricCatalog::DISPATCH_SETTLEMENTS, ['outcome' => 'completed']);
         $this->metrics->observe(
@@ -409,18 +409,18 @@ final readonly class DoctrineOutboxStore implements OutboxStore
         $this->assertOne($this->database->executeStatement(sprintf(
             'UPDATE %s SET status = ?, available_at = ?, lease_owner = NULL, lease_token = NULL, '
             . 'lease_acquired_at = NULL, lease_expires_at = NULL, runtime_generation = NULL, '
-            . 'failure_classification = ?, exception_type = ?, error_message = ?, updated_at = ? '
+            . 'failure_classification = ?, exception_type = ?, error_message = ?, retained_until = ?, updated_at = ? '
             . "WHERE event_id = ? AND status = 'reserved' AND lease_owner = ? AND lease_token = ? "
             . 'AND runtime_generation = ? AND lease_expires_at > ?',
             $this->tables->quoted('integration_outbox'),
         ), [
             $status, $available, $classification->value, $failure::class,
-            substr($failure->getMessage(), 0, 4_000), $now, $lease->event->eventId(),
+            substr($failure->getMessage(), 0, 4_000), $this->retainedUntil($now), $now, $lease->event->eventId(),
             $lease->workerId, $lease->leaseToken, $lease->runtimeGeneration, $now,
         ], [
             Types::STRING, Types::DATETIME_IMMUTABLE, Types::STRING, Types::STRING, Types::STRING,
-            Types::DATETIME_IMMUTABLE, Types::GUID, Types::STRING, Types::GUID, Types::STRING,
-            Types::DATETIME_IMMUTABLE,
+            Types::DATETIME_IMMUTABLE, Types::DATETIME_IMMUTABLE, Types::GUID, Types::STRING,
+            Types::GUID, Types::STRING, Types::DATETIME_IMMUTABLE,
         ]));
         $this->metrics->increment(MetricCatalog::DISPATCH_SETTLEMENTS, ['outcome' => $retry ? 'retried' : 'dead']);
         $this->correlation?->leave('outbox');
@@ -552,13 +552,14 @@ final readonly class DoctrineOutboxStore implements OutboxStore
         $this->database->executeStatement(sprintf(
             "UPDATE %s SET status = 'dead', lease_owner = NULL, lease_token = NULL, lease_acquired_at = NULL, "
             . 'lease_expires_at = NULL, runtime_generation = NULL, failure_classification = ?, '
-            . 'exception_type = ?, error_message = ?, updated_at = ? WHERE event_id IN (?) AND %s',
+            . 'exception_type = ?, error_message = ?, retained_until = ?, updated_at = ? WHERE event_id IN (?) AND %s',
             $this->tables->quoted('integration_outbox'),
             $condition,
         ), [
             FailureClassification::TRANSIENT->value,
             self::class . '\\ExpiredOutboxLease',
             'The final outbox lease expired before dispatch completed.',
+            $this->retainedUntil($now),
             $now,
             $exhausted,
             $now,
@@ -567,9 +568,16 @@ final readonly class DoctrineOutboxStore implements OutboxStore
             Types::STRING,
             Types::STRING,
             Types::DATETIME_IMMUTABLE,
+            Types::DATETIME_IMMUTABLE,
             ArrayParameterType::STRING,
             Types::DATETIME_IMMUTABLE,
         ]);
+    }
+
+    /** Only settled rows can expire. Recompute their deadline after each dispatch or quarantine. */
+    private function retainedUntil(DateTimeImmutable $now): DateTimeImmutable
+    {
+        return $now->add(new DateInterval(sprintf('P%dD', $this->retentionDays)));
     }
 
     /**

@@ -138,8 +138,9 @@ touch stored records.
 | `RECORD_ENCRYPTION_PREVIOUS_KEYS` | JSON object of retired identifier to retired secret. |
 | `RECORD_ENCRYPTION_LEGACY_SECRET` | The *previous* `APP_SECRET`, so `application-secret-v1` survives an application-secret rotation. |
 
-Every one of these, and `APP_SECRET` itself, has a `_FILE` companion (`RECORD_ENCRYPTION_KEY_FILE`,
-`APP_SECRET_FILE`, and so on) naming an absolute path to a readable regular file that is not a symbolic link.
+Set `RECORD_ENCRYPTION_KEY_ID` directly. Each secret above and `APP_SECRET` has a `_FILE` companion
+naming an absolute path to a readable regular file that is not a symbolic link. See the
+[production Compose overlays](operations/deploy.md#optional-services-and-secrets).
 Supplying both spellings of one setting is refused at boot rather than resolved by precedence. File-based
 provisioning is resolved inside `ConfigurationFactory`, so a bare-metal, systemd, or Nomad deployment gets exactly
 what the container entrypoint provides, with no shell wrapper of its own.

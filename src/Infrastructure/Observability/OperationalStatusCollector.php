@@ -68,6 +68,12 @@ final readonly class OperationalStatusCollector implements MetricCollector
         $samples = [];
         foreach (MetricCatalog::RECOVERY_OPERATIONS as $operation) {
             $status = $this->status($operation);
+            $samples[] = new MetricSample(
+                'kumwe_recovery_last_attempt_failed',
+                'kumwe_recovery_last_attempt_failed',
+                ['operation' => $operation],
+                ($status['last_outcome'] ?? null) === 'failure' ? 1.0 : 0.0,
+            );
             foreach (['success', 'failure'] as $outcome) {
                 $name = sprintf('kumwe_recovery_last_%s_timestamp_seconds', $outcome);
                 $value = $status['last_' . $outcome . '_at'] ?? null;
