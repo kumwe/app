@@ -712,29 +712,31 @@ jobs:
                 --site=default \
                 --email=administrator@kumwe.test \
                 --name=deployment-cli-management \
+                --expires-at="+15 minutes" \
                 --capabilities=administrator.access,automation.manage,business.schema.approve,business.schema.execute,business.schema.plan,business.schema.read,content.read,content.create,content.update,content.submit,content.review,content.publish,extensions.manage,users.manage \
                 --audience=kumwe-cli \
                 --purpose=management \
                 --password-file="$password_file"
             ')"
-          unset administrator_password
           management_token="$(sed -n '2p' <<< "$management_token_output")"
           [[ "$management_token" =~ ^[A-Za-z0-9_-]{32,}$ ]]
           echo "::add-mask::$management_token"
           full_token_output="$(docker compose --file compose.production.yaml exec -T \
-            --env KUMWE_ACCEPTANCE_MANAGEMENT_TOKEN="$management_token" \
+            --env KUMWE_ACCEPTANCE_ADMIN_PASSWORD="$administrator_password" \
             app /usr/local/bin/kumwe-entrypoint sh -euc '
               umask 077
-              token_file=/tmp/kumwe-acceptance-management-token
-              trap '\''rm -f "$token_file"'\'' EXIT
-              printf %s "$KUMWE_ACCEPTANCE_MANAGEMENT_TOKEN" > "$token_file"
+              password_file="$(mktemp)"
+              trap '\''rm -f "$password_file"'\'' EXIT
+              printf %s "$KUMWE_ACCEPTANCE_ADMIN_PASSWORD" > "$password_file"
               /usr/local/bin/kumwe-entrypoint php bin/kumwe token:create \
                 --site=default \
                 --email=administrator@kumwe.test \
                 --name=deployment-acceptance \
+                --expires-at="+15 minutes" \
                 --capabilities=automation.manage,content.read,content.create,content.update,content.submit,content.review,content.publish,users.manage \
-                --token-file="$token_file"
+                --password-file="$password_file"
             ')"
+          unset administrator_password
           full_token="$(sed -n '2p' <<< "$full_token_output")"
           [[ "$full_token" =~ ^[A-Za-z0-9_-]{32,}$ ]]
           echo "::add-mask::$full_token"

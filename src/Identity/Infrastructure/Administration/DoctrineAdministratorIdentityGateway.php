@@ -24,6 +24,7 @@ use Kumwe\App\Identity\Application\Administration\TokenDelegationPreauthorizer;
 use Kumwe\App\Identity\Application\Administration\TokenRotationPreauthorizer;
 use Kumwe\App\Identity\Application\Administration\AccessTokenQuotaPolicy;
 use Kumwe\App\Identity\Application\Authentication\AuthenticatedPrincipal;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use Kumwe\App\Identity\Application\Authentication\AccessTokenContext;
 use Kumwe\App\Identity\Application\Security\PasswordHasher;
 use Kumwe\App\Identity\Domain\EmailAddress;
@@ -602,6 +603,8 @@ final readonly class DoctrineAdministratorIdentityGateway implements Administrat
         if ($name === '' || mb_strlen($name) > 191) {
             throw new InvalidArgumentException('A token name and at least one capability are required.');
         }
+        $resource = AuthorizationResource::item('site', $context->site()->identifier());
+        IdentityWriteDelegation::assertAllowed($context, $resource, $this->clock->now());
         $delegation = $this->tokenDelegation->authorize($context, $email, $capabilities);
         $userId = $delegation->subjectId;
         $tokenContext = AccessTokenContext::fromStrings($audience, $purpose);
@@ -628,6 +631,7 @@ final readonly class DoctrineAdministratorIdentityGateway implements Administrat
 
         $now = $this->clock->now();
         $expiresAt ??= $now->modify(self::DEFAULT_TOKEN_LIFETIME);
+        $expiresAt = $expiresAt->setTimezone($now->getTimezone());
         if ($expiresAt <= $now || $expiresAt > $now->modify(self::MAXIMUM_TOKEN_LIFETIME)) {
             throw new InvalidArgumentException('API tokens must expire in the future and within 90 days.');
         }
@@ -635,7 +639,13 @@ final readonly class DoctrineAdministratorIdentityGateway implements Administrat
             throw new InvalidArgumentException('The rotated-from token ID must be a canonical UUID.');
         }
 
-        $token = $this->base64Url(random_bytes(48));
+        $token = IdentityWriteDelegation::markCredential(
+            $this->base64Url(random_bytes(48)),
+            $context,
+            $uniqueCapabilities,
+            $now,
+            $expiresAt,
+        );
         $tokenId = Uuid::uuid7()->toString();
         $this->transactions->transactional(function () use (
             $tokenId,
@@ -666,6 +676,11 @@ final readonly class DoctrineAdministratorIdentityGateway implements Administrat
             if (!is_int($epoch) && (!is_string($epoch) || preg_match('/^[0-9]+$/D', $epoch) !== 1)) {
                 throw new RuntimeException('The user security epoch could not be locked.');
             }
+            IdentityWriteDelegation::assertAllowed(
+                $context,
+                AuthorizationResource::item('site', $context->site()->identifier()),
+                $this->clock->now(),
+            );
             $lockedDelegation = $this->tokenDelegation->authorize($context, $email, $uniqueCapabilities, true);
             if (
                 $lockedDelegation->subjectId !== $userId
@@ -865,6 +880,11 @@ final readonly class DoctrineAdministratorIdentityGateway implements Administrat
         ?DateTimeImmutable $expiresAt,
     ): array {
         $actorId = $context->actorId();
+        IdentityWriteDelegation::assertAllowed(
+            $context,
+            AuthorizationResource::item('api_token', $tokenId),
+            $this->clock->now(),
+        );
         $this->tokenRotation->authorize($context, $tokenId);
 
         return $this->transactions->transactional(function () use (

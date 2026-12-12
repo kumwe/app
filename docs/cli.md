@@ -396,31 +396,47 @@ Presentation options omitted from an update retain their current database values
 
 ## Users, groups, and grants
 
+Ordinary `users.manage` tokens retain their reads. For identity changes, including `token:create` with
+`--token-file`, first obtain a [short write delegation](machine-contract/README.md#identity-write-delegation).
+The following example uses a fresh operator password on the default site and includes `content.update`
+so the operator can grant that capability. Capture the one-time token in the protected file used below.
+
 ```bash
-php bin/kumwe access users --site=corporate --token-file=/run/secrets/kumwe-identity-token
-php bin/kumwe access roles --site=corporate --token-file=/run/secrets/kumwe-identity-token
-php bin/kumwe access tokens --site=corporate --token-file=/run/secrets/kumwe-identity-token
+php bin/kumwe token:create \
+  --email=owner@example.com --name=identity-maintenance \
+  --capabilities=users.manage,content.update --expires-at="+15 minutes" \
+  --audience=kumwe-cli --purpose=management \
+  --password-file=/run/secrets/kumwe-owner-password
+```
+
+Use `kumwe-http` with purpose `api` for REST, or `kumwe-mcp` with purpose `mcp` for MCP. An existing bearer
+cannot issue or rotate another write delegation. A longer lifetime preserves ordinary token behavior.
+
+```bash
+php bin/kumwe access users --site=default --token-file=/run/secrets/kumwe-identity-token
+php bin/kumwe access roles --site=default --token-file=/run/secrets/kumwe-identity-token
+php bin/kumwe access tokens --site=default --token-file=/run/secrets/kumwe-identity-token
 php bin/kumwe access create-user \
   --token-file=/run/secrets/kumwe-identity-token \
-  --site=corporate \
+  --site=default \
   --email=editor@example.com --display-name='Site editor' \
   --password-file=/run/secrets/editor-initial-password --status=active
 php bin/kumwe access create-role \
-  --site=corporate --token-file=/run/secrets/kumwe-identity-token --code=editors --name=Editors
+  --site=default --token-file=/run/secrets/kumwe-identity-token --code=editors --name=Editors
 php bin/kumwe access assign-role \
-  --site=corporate --token-file=/run/secrets/kumwe-identity-token --user=USER_ID --role=ROLE_ID
+  --site=default --token-file=/run/secrets/kumwe-identity-token --user=USER_ID --role=ROLE_ID
 php bin/kumwe access grant \
-  --site=corporate --token-file=/run/secrets/kumwe-identity-token --role=ROLE_ID \
+  --site=default --token-file=/run/secrets/kumwe-identity-token --role=ROLE_ID \
   --capability=content.update --scope-type=global
 ```
 
 Additional actions are `update-user`, `revoke-role`, and `revoke-grant`. User updates require the current `--version`. Password files must be absolute, non-symlinked, readable only by their owner, and removed after use.
-Revoke API or MCP credentials immediately with `access revoke-token --site=corporate --token-file=... --token=TOKEN_ID`.
+Revoke API or MCP credentials immediately with `access revoke-token --site=default --token-file=... --token=TOKEN_ID`.
 
 ### Credential rotation and recovery
 
-`access reset-password`, `access revoke-step-up` and `access terminate-sessions` remain in the retained `cli-v1`
-contract, but they are refused to every console token with the access screen's own step-up refusal
+`access reset-password`, `access revoke-step-up` and `access terminate-sessions` remain in the CLI grammar.
+They are refused to every console token with the access screen's own step-up refusal
 (`The step-up credential is invalid, expired, or already used.`, exit status 1). The screen performs each of them
 only behind a payload-bound human step-up proof for the exact change, and a bearer credential cannot carry one, so
 a stolen `users.manage` token cannot reset a peer's password, strip their second factor or sign them out. Use the
@@ -511,9 +527,9 @@ an identical retry returns the stored result with `"replayed": true`, and a reus
 Success is `{"ok":true,"data":...,"meta":{"action":...,"surface":"cli","replayed":...}}`. Failures print
 `{"ok":false,"error":{"code":"studio_authoring.*","message":...,"details":{"category","diagnostics","revision"}}}`
 and exit 65 (invalid or validation), 66 (not found), 69 (unavailable), 73 (conflict or reused key), 75 (in
-progress or rate limited), 77 (forbidden) or 1. The live console dispatches this command under the generation-two
-contract `src/Delivery/Console/Contract/cli-v2.json` (mirrored in `docs/machine-contract/cli-v2.json`);
-generation one is retained unchanged.
+progress or rate limited), 77 (forbidden) or 1. The live console dispatches this command under the generation-three
+contract `src/Delivery/Console/Contract/cli-v3.json` (mirrored in `docs/machine-contract/cli-v3.json`).
+Generations one and two are retained unchanged.
 
 ## Studio compositions
 

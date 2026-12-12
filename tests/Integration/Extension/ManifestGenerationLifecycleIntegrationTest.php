@@ -53,7 +53,7 @@ use Kumwe\App\Application\Authorization\ExecutionContextAttribute;
  * Drives the signed SDK compatibility package of every promised manifest generation through the host.
  *
  * The SDK vendors one committed package per generation, from the schema-1 plugin through the schema-5
- * composition paraphrases; the schema-6 canonical Studio package has its own dedicated lifecycle test.
+ * composition paraphrases. Schema 6 and 7 are exercised in the Studio integration suites.
  * Each package is re-owned, signed, installed and activated against the real database, and the loaded
  * runtime's contribution registries are compared against the exact surface that generation promises —
  * so a change to what a generation gives a package fails here rather than in an author's build.
@@ -63,7 +63,7 @@ use Kumwe\App\Application\Authorization\ExecutionContextAttribute;
 final class ManifestGenerationLifecycleIntegrationTest extends TestCase
 {
     /**
-     * Install, activate and inventory every promised generation, then withdraw each cleanly.
+     * Exercise install, activation, withdrawal, signed upgrade, reactivation and removal for schemas 1–5.
      *
      * @return  void
      *
@@ -91,6 +91,10 @@ final class ManifestGenerationLifecycleIntegrationTest extends TestCase
         ];
         $archives = [];
         $installed = [];
+        $baseline = $container->get(ActiveExtensionSet::class);
+        self::assertInstanceOf(ActiveExtensionSet::class, $baseline);
+        $initialCount = $baseline->count();
+        $definitionId = Uuid::uuid7()->toString();
 
         try {
             $trust->add(
@@ -101,34 +105,63 @@ final class ManifestGenerationLifecycleIntegrationTest extends TestCase
                 '*',
                 new DateTimeImmutable('+1 year'),
             );
-            foreach ($generations as $schema => $word) {
-                $identifier = sprintf('integration/gen%d-%s', $schema, $marker);
-                $archives[] = $archive = self::fixturePackage($schema, $word, $identifier);
-                $manager->install($archive, $context, $keyId, self::signature($archive, $secretKey));
-                $installed[] = $identifier;
-                $manager->activate($identifier, $context);
-            }
-            $trust->synchronizeRuntimeMaterialization();
+            foreach (['1.0.0', '1.0.1'] as $version) {
+                foreach ($generations as $schema => $word) {
+                    $identifier = sprintf('integration/gen%d-%s', $schema, $marker);
+                    $archives[] = $archive = self::fixturePackage($schema, $word, $identifier, $version, $definitionId);
+                    $result = $manager->install($archive, $context, $keyId, self::signature($archive, $secretKey));
+                    $installed[$schema] = $identifier;
+                    self::assertSame($version, $result['installed_version']);
+                    self::assertSame('disabled', $result['status']);
+                    self::assertSame('active', $manager->activate($identifier, $context)['status']);
+                }
+                $trust->synchronizeRuntimeMaterialization();
+                $runtime = TestKernelFactory::create($environment);
+                $active = $runtime->get(ActiveExtensionSet::class);
+                self::assertInstanceOf(ActiveExtensionSet::class, $active);
+                self::assertSame($initialCount + count($generations), $active->count());
+                $registries = $runtime->get(ExtensionContributionRegistrySet::class);
+                self::assertInstanceOf(ExtensionContributionRegistrySet::class, $registries);
+                $worker = $runtime->get(JobHandlerRegistry::class);
+                self::assertInstanceOf(JobHandlerRegistry::class, $worker);
+                foreach ($installed as $schema => $identifier) {
+                    $dotted = str_replace('/', '.', $identifier);
+                    $owner = ContributionOwner::extension($identifier);
+                    match ($schema) {
+                        1 => self::assertSame([], $registries->inventory($owner)['capabilities']),
+                        2 => self::assertGeneration2($registries, $owner, $dotted),
+                        3 => self::assertGeneration3($registries, $owner, $dotted),
+                        4 => self::assertGeneration4($registries, $worker, $owner, $dotted),
+                        5 => self::assertGeneration5($registries, $owner),
+                    };
+                }
+                self::assertExtensionsScreenRenders($runtime, array_values($installed));
 
-            $runtime = TestKernelFactory::create($environment);
-            $registries = $runtime->get(ExtensionContributionRegistrySet::class);
-            self::assertInstanceOf(ExtensionContributionRegistrySet::class, $registries);
-            $worker = $runtime->get(JobHandlerRegistry::class);
-            self::assertInstanceOf(JobHandlerRegistry::class, $worker);
-            foreach ($generations as $schema => $word) {
-                $identifier = sprintf('integration/gen%d-%s', $schema, $marker);
-                $dotted = str_replace('/', '.', $identifier);
-                $owner = ContributionOwner::extension($identifier);
-                match ($schema) {
-                    1 => self::assertSame([], $registries->inventory($owner)['capabilities']),
-                    2 => self::assertGeneration2($registries, $owner, $dotted),
-                    3 => self::assertGeneration3($registries, $owner, $dotted),
-                    4 => self::assertGeneration4($registries, $worker, $owner, $dotted),
-                    5 => self::assertGeneration5($registries, $owner),
-                };
+                foreach ($installed as $identifier) {
+                    self::assertSame('disabled', $manager->disable($identifier, $context)['status']);
+                }
+                $trust->synchronizeRuntimeMaterialization();
+                $withdrawn = TestKernelFactory::create($environment);
+                $inactive = $withdrawn->get(ActiveExtensionSet::class);
+                self::assertInstanceOf(ActiveExtensionSet::class, $inactive);
+                self::assertSame($initialCount, $inactive->count());
+                $empty = $inactive->contributionInventory('integration/absent-' . $marker);
+                foreach ($installed as $identifier) {
+                    self::assertSame($empty, $inactive->contributionInventory($identifier), $identifier);
+                }
+                $idleWorker = $withdrawn->get(JobHandlerRegistry::class);
+                self::assertInstanceOf(JobHandlerRegistry::class, $idleWorker);
+                self::assertNull($idleWorker->find(str_replace('/', '.', $installed[4]) . '.summarize'));
             }
-            self::assertExtensionsScreenRenders($runtime, $installed);
+
+            $removed = $installed;
+            foreach ($installed as $schema => $identifier) {
+                $manager->uninstall($identifier, $context);
+                unset($installed[$schema]);
+            }
+            self::assertSame([], array_intersect($removed, array_column($manager->installed($context), 'identifier')));
         } finally {
+            // Only a failed assertion or a failed lifecycle transition leaves entries here.
             foreach (array_reverse($installed) as $identifier) {
                 try {
                     $manager->disable($identifier, $context);
@@ -256,9 +289,11 @@ final class ManifestGenerationLifecycleIntegrationTest extends TestCase
     /**
      * Build one unique signed package from a vendored SDK generation fixture.
      *
-     * @param   int     $schema      Manifest schema the fixture proves.
-     * @param   string  $word        Fixture namespace word for the generation.
-     * @param   string  $identifier  Per-test extension identifier.
+     * @param   int     $schema        Manifest schema the fixture proves.
+     * @param   string  $word          Fixture namespace word for the generation.
+     * @param   string  $identifier    Per-test extension identifier.
+     * @param   string  $version       Release version for this pass.
+     * @param   string  $definitionId  Stable schema-4 definition identity shared across both releases.
      *
      * @return  string  Absolute archive path.
      *
@@ -266,11 +301,13 @@ final class ManifestGenerationLifecycleIntegrationTest extends TestCase
      *
      * @since   2.0.0
      */
-    private static function fixturePackage(int $schema, string $word, string $identifier): string
-    {
-        // The schema-4 fixture pins one business-definition identity; a run-unique identity keeps a
-        // reused database from seeing a second owner claim a catalog row it already recorded.
-        $definitionId = Uuid::uuid7()->toString();
+    private static function fixturePackage(
+        int $schema,
+        string $word,
+        string $identifier,
+        string $version,
+        string $definitionId,
+    ): string {
         $archive = tempnam(sys_get_temp_dir(), 'kumwe-generation-extension-');
         if (!is_string($archive)) {
             throw new RuntimeException('The generation fixture archive cannot be allocated.');
@@ -282,7 +319,7 @@ final class ManifestGenerationLifecycleIntegrationTest extends TestCase
         $root = dirname(__DIR__, 3)
             . '/vendor/kumwe/extension-sdk/resources/fixtures/generations/manifest-' . $schema;
         $dotted = str_replace('/', '.', $identifier);
-        $phpNamespace = 'IntegrationGeneration\\G' . substr(hash('sha256', $identifier), 0, 12);
+        $phpNamespace = 'IntegrationGeneration\\G' . substr(hash('sha256', $identifier . '@' . $version), 0, 12);
         $jsonNamespace = str_replace('\\', '\\\\', $phpNamespace);
         $fixtureNamespace = 'KumweContract\\Manifest' . ucfirst($word);
         $iterator = new RecursiveIteratorIterator(
@@ -319,7 +356,10 @@ final class ManifestGenerationLifecycleIntegrationTest extends TestCase
                     $contents,
                 );
                 if ($relative === 'kumwe.json') {
-                    $contents = str_replace('"php": "^8.5.0"', '"php": "^8.3.0"', $contents);
+                    // Change only the release version. Preserve the SDK's PHP floor and nested handler versions.
+                    $manifest = json_decode($contents, false, 512, JSON_THROW_ON_ERROR);
+                    $manifest->version = $version;
+                    $contents = json_encode($manifest, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
                 }
                 if (!$zip->addFromString($relative, $contents)) {
                     throw new RuntimeException('A generation fixture file cannot be packaged.');

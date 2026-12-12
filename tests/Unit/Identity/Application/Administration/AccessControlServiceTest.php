@@ -42,6 +42,36 @@ final class AccessControlServiceTest extends TestCase
     private const USER = '018f22e2-7c8b-7ab0-8f3a-88e8026bb302';
     private const ROLE = '018f22e2-7c8b-7ab0-8f3a-88e8026bb303';
 
+    public function testOrdinaryBearerCannotWriteIdentitiesEvenWithGlobalManagementAuthority(): void
+    {
+        $context = AuthorizationContext::human(['users.manage'], self::ACTOR);
+        $service = $this->service($this->createStub(AccessControlRepository::class));
+        $status = UserStatus::Active;
+        $email = 'test@example.test';
+        $changes = [
+            fn () => $service->createUser($context, $email, 'Name', 'initial passphrase'),
+            fn () => $service->updateUser($context, self::USER, $email, 'Name', $status, 1),
+            fn () => $service->createRole($context, 'reader', 'Reader'),
+            fn () => $service->assignRole($context, self::USER, self::ROLE),
+            fn () => $service->revokeRole($context, self::USER, self::ROLE),
+            fn () => $service->grant($context, self::ROLE, 'users.manage'),
+            fn () => $service->revokeGrant($context, self::ROLE),
+            fn () => $service->synchronizeGlobalRoleGrants($context, self::ROLE, [], str_repeat('a', 64)),
+            fn () => $service->revokeToken($context, self::USER),
+            fn () => $service->revokeSubjectTokens($context, self::USER, 'incident'),
+            fn () => $service->emergencyRevokeAllSubjectTokens($context, self::USER, 'incident'),
+        ];
+
+        foreach ($changes as $change) {
+            try {
+                $change();
+                self::fail('A management read token authorized an identity write.');
+            } catch (AuthorizationDenied $denied) {
+                self::assertSame('identity_write_delegation_required', $denied->reason);
+            }
+        }
+    }
+
     public function testCreatesNormalizedUserWithHashedPasswordAndAuditEvent(): void
     {
         $repository = $this->createMock(AccessControlRepository::class);
@@ -322,7 +352,7 @@ final class AccessControlServiceTest extends TestCase
                     'scope_type' => 'content',
                     'scope_identifier' => '018f22e2-7c8b-7ab0-8f3a-88e8026bb309',
                 ],
-            ], self::ACTOR)->context(
+            ], self::ACTOR, $this->delegation())->context(
                 \Kumwe\Context\Value\SiteContext::default(),
                 \Kumwe\Context\Value\AuthenticationStrength::BearerToken,
                 'delegation-ceiling-test',
@@ -341,7 +371,7 @@ final class AccessControlServiceTest extends TestCase
             'capability' => 'users.manage',
             'scope_type' => 'site',
             'scope_identifier' => 'default',
-        ]], self::ACTOR)->context(
+        ]], self::ACTOR, $this->delegation())->context(
             \Kumwe\Context\Value\SiteContext::default(),
             \Kumwe\Context\Value\AuthenticationStrength::BearerToken,
             'site-identity-escalation-test',
@@ -399,7 +429,7 @@ final class AccessControlServiceTest extends TestCase
 
         $this->expectException(AuthorizationDenied::class);
         $this->service($repository)->grant(
-            AuthorizationContext::human(['users.manage'], self::ACTOR),
+            $this->context(),
             self::ROLE,
             'extensions.manage',
         );
@@ -417,7 +447,7 @@ final class AccessControlServiceTest extends TestCase
 
         $this->expectException(AuthorizationDenied::class);
         $this->service($repository)->assignRole(
-            AuthorizationContext::human(['users.manage'], self::ACTOR),
+            $this->context(),
             self::USER,
             self::ROLE,
         );
@@ -547,7 +577,15 @@ final class AccessControlServiceTest extends TestCase
             });
 
         self::assertSame(2, $this->service($repository)->revokeSubjectTokens(
-            AuthorizationContext::siteScoped('users.manage'),
+            AuthorizationContext::principalFromGrantRows([[
+                'capability' => 'users.manage',
+                'scope_type' => 'site',
+                'scope_identifier' => 'default',
+            ]], self::ACTOR, $this->delegation())->context(
+                SiteContext::default(),
+                AuthenticationStrength::BearerToken,
+                'site-revocation-test',
+            ),
             self::USER,
             'site compromise',
         ));
@@ -873,7 +911,22 @@ final class AccessControlServiceTest extends TestCase
     /** @param list<string> $capabilities */
     private function context(array $capabilities = ['users.manage']): ExecutionContext
     {
-        return AuthorizationContext::human($capabilities, self::ACTOR);
+        $grants = array_map(static fn (string $capability): array => [
+            'capability' => $capability,
+            'scope_type' => 'global',
+            'scope_identifier' => null,
+        ], $capabilities);
+
+        return AuthorizationContext::principalFromGrantRows($grants, self::ACTOR, $this->delegation())->context(
+            SiteContext::default(),
+            AuthenticationStrength::BearerToken,
+            'identity-mutation-test',
+        );
+    }
+
+    private function delegation(): \Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation
+    {
+        return AuthorizationContext::identityWriteDelegation(new DateTimeImmutable('2026-08-04T10:00:00Z'));
     }
 
     /**

@@ -106,7 +106,7 @@ final readonly class CapabilityIndexBuilder
         $schemas = $this->schemaDirectory();
         $lock = ComposerLock::read($this->root . '/composer.lock');
         $registry = LegacyPackageRegistry::read($this->root . '/' . self::LEGACY_REGISTRY, $schemas);
-        $records = GovernanceRecords::load($this->root, $schemas, $lock);
+        $records = GovernanceRecords::load($this->root, $schemas, $lock, forIndex: true);
 
         $packages = [];
         $ownership = [];
@@ -365,7 +365,8 @@ final readonly class CapabilityIndexBuilder
         return $this->entry($locked, $manifests, [
             'manifest_status' => 'v2-manifested',
             'legacy' => null,
-            'release_gate_eligible' => true,
+            'release_gate_eligible' => ltrim(self::string($ledger['record']['version']), 'v')
+                === ltrim($locked['version'], 'v'),
             'responsibility' => $capabilities['responsibility'],
             'non_responsibilities' => $capabilities['non_responsibilities'],
             'capabilities' => $entries,

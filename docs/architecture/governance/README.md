@@ -69,8 +69,8 @@ which inventory a decision was taken against. `php tools/generate-capability-ind
 | `composer kumwe:capability-index` | Regenerates `build/capability-index/` and the markdown |
 | `composer kumwe:capability-index-check` | Regenerates in memory; compares with the committed markdown byte for byte |
 
-Run the first after any lockfile, re-pin or vendor manifest change and commit the markdown. The second is
-in `composer qa` and CI and exits `1` on drift. Both fail closed on: a locked package without a vendor
+Run the first after a change to locked packages and commit the markdown. Run the second explicitly
+to detect drift. These optional diagnostics reject a locked package without a vendor
 directory; a `v2-manifested` package whose manifests or handoff do not validate; a `legacy-unmanifested`
 package not registered at the exact locked version; two packages exporting the same FQCN ("duplicate FQCN
 owner"), the same capability `id` or the same service or alias key; a service map with a provider but no
@@ -81,8 +81,10 @@ named as the `package` of a migration ledger record. Every failure line starts w
 ### Package status
 
 A package is `v2-manifested` when the three manifests and its package release record all exist and validate
-against the schemas in section 3. Its `release_gate_eligible` is `true`; it may be the `package` of a
-migration ledger record. Anything else is `legacy-unmanifested`.
+against the schemas in section 3. The index describes the installed version. A later version of
+the same extraction must still match its installed manifests, migration ID and change set. Its
+`release_gate_eligible` is `false` when the original receipt covers only an earlier version.
+Strict release verification continues to require an exact match. Preserve the original receipt.
 
 ### Legacy-unmanifested entries and `legacy-packages.json`
 

@@ -150,7 +150,7 @@ test("changed image manifest and incomplete, failed or previous-attempt receipts
 
 for (const release of [`${base}-rc.1`, base]) {
   test(`promotion of ${release} preserves digests and publishes only the selected aliases`, () => fixture(
-  (root, manifest) => {
+    (root, manifest) => {
       const version = release;
       manifest.release = version;
       const script = resolve("tools/promote-release-images.sh");

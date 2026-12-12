@@ -172,6 +172,7 @@
     "test:unit": "phpunit --testsuite unit --colors=always",
     "qa": [
       "@architecture:policy",
+      "@extension:contract",
       "@extension:independence",
       "@machine:parity",
       "@studio:dependencies",

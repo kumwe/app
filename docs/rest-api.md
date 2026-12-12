@@ -149,7 +149,10 @@ Creating or moving an item validates its parent, rejects cycles and reserved sys
 
 ## Users, groups, grants, and tokens
 
-All identity administration routes require `users.manage`.
+All identity administration routes require `users.manage`. Writes additionally require a fresh
+[identity write delegation](machine-contract/README.md#identity-write-delegation) issued for `kumwe-http`
+and purpose `api` with an original lifetime of at most 15 minutes. An ordinary management token can still
+read identity data. A bearer cannot mint or rotate another write delegation.
 
 | Method | Path | Purpose |
 |---|---|---|
@@ -161,6 +164,10 @@ All identity administration routes require `users.manage`.
 | `DELETE` | `/api/v1/grants/{grantId}` | Revoke a grant |
 | `GET`, `POST` | `/api/v1/tokens` | List token metadata or issue a capability-scoped token |
 | `DELETE` | `/api/v1/tokens/{tokenId}` | Revoke a token immediately |
+| `POST` | `/api/v1/tokens/{tokenId}/rotate` | Replace a token within its original expiry |
+| `DELETE` | `/api/v1/users/{id}/tokens` | Revoke the subject's tokens for this site |
+| `DELETE` | `/api/v1/users/{id}/tokens/emergency` | Revoke the subject's tokens across all sites |
+| `GET` | `/api/v1/security-events` | Read the security timeline |
 
 The token creation response contains the plaintext token once. Lists never contain token material. Do not log or
 retry the creation response through an intermediary that records bodies.
@@ -169,9 +176,7 @@ Resetting another account's password, retiring its second factors and ending its
 REST. The administrator access screen demands a payload-bound human step-up proof for each, and no API token can
 carry one; `AccessControlService` refuses them to any human context without a consumed proof. Use the access screen,
 or the host-level `bin/kumwe user:recover-credentials` break-glass, and revoke a peer's tokens with
-`DELETE /api/v1/users/{id}/tokens`. The access screen also steps up before the operations listed above; that the
-v1 REST contract does not is recorded as an assurance gap in the
-[parity inventory](machine-contract/README.md#browser-to-machine-parity-inventory).
+`DELETE /api/v1/users/{id}/tokens`. The access screen also requires a payload-bound step-up before identity changes.
 
 ## Plan previews
 

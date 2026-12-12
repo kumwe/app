@@ -224,6 +224,10 @@ jobs:
         with:
           node-version: 24
 
+      - name: Audit the locked browser dependency graph
+        if: needs.changes.outputs.images == 'true'
+        run: npm audit --audit-level=high
+
       - name: Evaluate complete locked-source licence inventory
         if: needs.changes.outputs.images == 'true'
         run: |

@@ -308,6 +308,31 @@
             }
         },
         {
+            "id": "extension-contract",
+            "title": "Validate the installed Extension SDK resource pin",
+            "purpose": "Check the contract resources shipped by the locked SDK against the resource digests used by the host.",
+            "owner": "platform-architecture",
+            "runner": "composer",
+            "composer_script": "extension:contract",
+            "command": "composer extension:contract",
+            "artifact": "tools/verify-extension-contract.php",
+            "in_qa": true,
+            "cadence": [
+                "local",
+                "ci",
+                "release"
+            ],
+            "maximum_interval": "per-change",
+            "engines": [],
+            "workflows": {
+                "ci": {
+                    "file": ".github/workflows/ci.yml",
+                    "job": "quality",
+                    "contains": "composer extension:contract"
+                }
+            }
+        },
+        {
             "id": "author-package-independence",
             "title": "Author packages and examples never import the private App host",
             "purpose": "Reject Kumwe\\App\\ namespaces in the SDK classification and generation ledgers, retained generation source, generated scaffold source, and installable examples; historical fixtures are regenerated and re-signed against canonical libraries instead of preserved through aliases or remapping.",

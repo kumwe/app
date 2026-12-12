@@ -153,6 +153,7 @@ jobs:
           composer install --no-interaction --prefer-dist --dry-run
           composer install --no-interaction --prefer-dist
           composer audit --locked --abandoned=fail
+          npm audit --audit-level=high
           php bin/kumwe database:migrate
           php tools/quality-contract.php --run --cadence=release 2>&1 | tee "$RUNNER_TEMP/release-source.log"
           node --test tools/release-artifacts.test.mjs tools/source-sbom.test.mjs tools/release-docs.test.mjs \

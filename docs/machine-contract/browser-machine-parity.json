@@ -2,7 +2,7 @@
     "$schema": "./browser-machine-parity.schema.json",
     "schema": "kumwe-browser-machine-parity/v1",
     "authority": "docs/machine-contract/README.md",
-    "note": "Every administrator and portal browser route, the application operations it performs, and how an agent performs the same work. An equivalent operation names the application service method the browser handler calls and the REST operation ids, CLI command actions and MCP tools that call it with the same authorization, revisions, idempotency, audit and refusals; a surface that withholds it carries a reason from surface_exemption_reasons. A browser-only operation carries a reason from browser_only_reasons. composition marks an equivalence reached by composing the listed operations. tools/verify-browser-machine-parity.php (composer machine:parity) fails on an unrecorded route, a stale entry, an unknown machine operation or service, or any gap. An equivalent operation whose machine surfaces authorize with less assurance than the browser carries an assurance_gap naming both sides and its decision status; the architecture suite pins that list, so it cannot grow silently.",
+    "note": "Every administrator and portal browser route, the application operations it performs, and how an agent performs the same work. An equivalent operation names the application service method the browser handler calls and the REST operation ids, CLI command actions and MCP tools that call it with the same authorization, revisions, idempotency, audit and refusals; a surface that withholds it carries a reason from surface_exemption_reasons. A browser-only operation carries a reason from browser_only_reasons. composition marks an equivalence reached by composing the listed operations. tools/verify-browser-machine-parity.php (composer machine:parity) fails on an unrecorded route, a stale entry, an unknown machine operation or service, or any gap. The assurance_policy field names the enforced machine delegation rule for a browser step-up operation. An unresolved difference carries assurance_gap and fails the architecture suite.",
     "machine_contracts": {
         "rest": "The current generation named by api/openapi/generations.json",
         "cli": "src/Delivery/Console/Contract/cli-v3.json",
@@ -112,11 +112,7 @@
                             "note": "Creating an account sets its initial password, a secret the model-tool surface never accepts."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -132,11 +128,7 @@
                     "mcp": [
                         "kumwe_user_update"
                     ],
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -152,11 +144,7 @@
                     "mcp": [
                         "kumwe_role_create"
                     ],
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -176,11 +164,7 @@
                             "note": "Assigning a role widens an account's authority."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -200,11 +184,7 @@
                             "note": "MCP stopped publishing this change in 2d1a88b4 because the browser gates it on a payload-bound step-up proof."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -224,11 +204,7 @@
                             "note": "Granting a capability widens a role's authority."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -248,11 +224,7 @@
                             "note": "MCP stopped publishing this change in 2d1a88b4 because the browser gates it on a payload-bound step-up proof."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -276,11 +248,7 @@
                             "note": "MCP stopped publishing this change in 2d1a88b4 because the browser gates it on a payload-bound step-up proof."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    }
+                    "assurance_policy": "identity-write-delegation-v1"
                 },
                 {
                     "operation": "token.create",
@@ -299,11 +267,7 @@
                             "note": "Issuing a token returns a new credential, which the model-tool surface never returns."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -319,11 +283,7 @@
                     "mcp": [
                         "kumwe_token_revoke"
                     ],
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -343,11 +303,7 @@
                             "note": "Rotation returns the replacement credential, which the model-tool surface never returns."
                         }
                     },
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
@@ -363,11 +319,7 @@
                     "mcp": [
                         "kumwe_token_emergency_revoke_subject"
                     ],
-                    "assurance_gap": {
-                        "browser": "payload-bound interactive human step-up proof",
-                        "machine": "the site-bound bearer token alone, as the released v1 REST, CLI and MCP contracts define it",
-                        "status": "pending-maintainer-decision"
-                    },
+                    "assurance_policy": "identity-write-delegation-v1",
                     "note": "The browser access screen demands a fresh payload-bound step-up proof for this change (AdministratorAccessControlHandler::stepUpPurpose)."
                 },
                 {
