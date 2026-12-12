@@ -352,6 +352,8 @@ final class QueuePermitReplicaContentionIntegrationTest extends TestCase
                 'lease_token' => Types::GUID, 'lease_expires_at' => Types::DATETIME_IMMUTABLE,
                 'worker_scope' => Types::STRING, 'execution_scope' => Types::STRING,
                 'available_at' => Types::DATETIME_IMMUTABLE],
+            // Receipt claims consult the retained source when compacted evidence is eligible again.
+            'integration_outbox' => ['event_id' => Types::GUID, 'envelope' => Types::JSON],
             'integration_inbox' => ['consumer_id' => Types::STRING, 'event_id' => Types::GUID,
                 'queue' => Types::STRING, 'status' => Types::STRING, 'lease_token' => Types::GUID,
                 'lease_expires_at' => Types::DATETIME_IMMUTABLE, 'site_identifier' => Types::STRING,
@@ -417,7 +419,7 @@ final class QueuePermitReplicaContentionIntegrationTest extends TestCase
         foreach (
             ['job_queue_permits', 'job_queue_turns', 'integration_delivery_turns', 'integration_delivery_health',
             'job_queue_runtime',
-            'integration_inbox', 'jobs', 'resource_site_ownership', 'sites'] as $name
+            'integration_inbox', 'integration_outbox', 'jobs', 'resource_site_ownership', 'sites'] as $name
         ) {
             $primary->executeStatement('DROP TABLE ' . $tables->quoted($name));
         }
