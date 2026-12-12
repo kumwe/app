@@ -7674,11 +7674,11 @@ final class ContainerFactory
     private static function studioContextualAuthoringQualification(): StudioContextualAuthoringQualification
     {
         return new StudioContextualAuthoringQualification(
-            '0.1.0-beta.13',
-            'b6573772431f2fdf59c5eebdd52b527a3a6ab50f870a0b4df4a1e38ae1dca6a9',
-            'e78e59fca155c4b8f9b2b732b7bf97ebe746e1d4a67f4a07f69bbd20218fc46d',
-            '13bd0574d82adedc959503318e476ca987aa1639759492c90bd99fc8d00f89ee',
-            'sha256-pheqfem2XiUfpPYcp1gEhT4FTg0HMMWbLvPOdk7bQ1g=',
+            '0.1.0-beta.14',
+            '636bf3ab8ebff37e2ad1bd75f2a818c06c39b314de251035851cb039ff727e04',
+            '68ef039ad7d0481e3314f491aa96d52bf15e37b1755d68038d5385a8291a108f',
+            '581cee242aef559c15c3d9923d84cf3aced941db6b70d27d7b05537a6f82af27',
+            'sha256-uRuFXPCTmWuOJvl3fkdQbWZWqUB/HFK1ZMN/XAKV8Fk=',
         );
     }
 

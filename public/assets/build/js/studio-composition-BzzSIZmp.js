@@ -1,5 +1,5 @@
 import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-wAhBlOpF.js";
-import { t as __vitePreload } from "./administrator-DbQ8gYZi.js";
+import { t as __vitePreload } from "./administrator-D9CKfYBe.js";
 import { a as CORE_LAYOUT_THEME_CONTROLS, c as isCoreLayoutBlockType, d as STUDIO_WIRE_PROTOCOL_VERSION, f as cloneContractValue, i as CORE_LAYOUT_BLOCK_TYPES, l as STUDIO_CONTRACT_VERSION, n as computePreviewDraftDigest, o as buildCoreLayoutFamily, p as canonicalStringify, r as planColumnsInsertion, s as coreLayoutInitialProperties, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
@@ -15412,7 +15412,7 @@ var StudioRichTextEditorFactory = class {
 	async create(r) {
 		let a = resolveRichTextProfile(r.profile ?? (r.containerType === void 0 ? `studio.rich-text/portable` : resolveContainerRichTextProfile(r.containerType))), o = parseRichTextDocument(r.value, a), c = r.readOnly === !0 || r.binding !== void 0 && r.binding.source.kind !== `static-value`, l = {}, u = Promise.resolve(), d = async () => {
 			if (l.surface === void 0) return o;
-			return o = parseRichTextDocument(await l.surface.read(), a), o;
+			return o = parseRichTextDocument(await l.surface.read(), a);
 		};
 		return l.surface = await this.#e.mount({
 			holder: r.holder,
@@ -24907,7 +24907,7 @@ async function setupStudioComposition() {
 	if (shell === null) return;
 	try {
 		const boot = JSON.parse(encoded.textContent ?? "");
-		if (boot.release !== "0.1.0-beta.13") throw new Error("Studio release binding mismatch.");
+		if (boot.release !== "0.1.0-beta.14") throw new Error("Studio release binding mismatch.");
 		const opened = await openHostSession(boot);
 		const advertised = new Set(opened.hostCapabilities);
 		const adapter = createStudioHttpHostAdapter(boot.endpoints.ports, {
