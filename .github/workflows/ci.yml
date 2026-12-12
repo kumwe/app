@@ -57,6 +57,7 @@ jobs:
                 esac
                 case "$path" in
                   composer.json|composer.lock|docker/*|bin/kumwe-install|tools/*artifact*|tools/*release*|tools/install-native-engine.sh|resources/native-runtime/*|resources/release/*|.github/workflows/*) packaging=true ;;
+                  resources/studio-contract/*|assets/*studio*|src/*Studio*|tests/Browser/studio-*|tests/Browser/support/studio-*) packaging=true ;;
                 esac
               done < <(git diff --name-only -z "$BASE_SHA" HEAD)
             fi
@@ -878,6 +879,18 @@ jobs:
           path: build/deployed-artifact/report.json
           if-no-files-found: error
           retention-days: 14
+
+  distribution:
+    name: Installed App authoring
+    needs: changes
+    if: needs.changes.outputs.packaging == 'true' && needs.changes.outputs.full != 'true'
+    permissions:
+      contents: read
+      packages: read
+      attestations: read
+    uses: ./.github/workflows/deployment-acceptance.yml
+    with:
+      distribution-only: true
 
   deployment:
     name: Complete deployment acceptance

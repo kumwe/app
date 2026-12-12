@@ -773,6 +773,7 @@ use Kumwe\App\Infrastructure\Persistence\Migration\StudioContentAuthoringStartMi
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioAuthoringIdentityMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioFieldBlockRevisionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioItemCompositionMigration;
+use Kumwe\App\Infrastructure\Persistence\Migration\StudioLayoutBlockRevisionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioArtifactRecoveryMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioHostSessionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioPreviewGrantMigration;
@@ -2838,6 +2839,7 @@ final class ContainerFactory
                     new CoreListingSortIndexMigration(self::service($container, TableNames::class)),
                     new StudioFieldBlockRevisionMigration(self::service($container, TableNames::class)),
                     new StudioItemCompositionMigration(self::service($container, TableNames::class)),
+                    new StudioLayoutBlockRevisionMigration(self::service($container, TableNames::class)),
                 ],
                 self::acceptedHistoricalChecksums(),
             ), true);
@@ -7658,11 +7660,11 @@ final class ContainerFactory
     private static function studioContextualAuthoringQualification(): StudioContextualAuthoringQualification
     {
         return new StudioContextualAuthoringQualification(
-            '0.1.0-beta.9',
-            '3ccd07a3369c8edff7825583ea75c9e4e5bbf3cf786fd969bda83b7c920b7451',
-            'bd83d8d0aeb1889c823da9ed2118a37712889433fbbd0e737c1daf1136385000',
-            'e0bafece63dbc0fc300040e7682b203bff4a97402f07d8e5d6b8b344f9a7b711',
-            'sha256-q4Y2M9hYUwHHUJDb5BpjmiLsl1biZElXOWrruzdYZTs=',
+            '0.1.0-beta.11',
+            'd98b044c739bd972adcc2d57b6f3818f81a35bf8807326dd4b4a996307746c30',
+            '2c8a3fecc95795e11d1a26e872c4db0e12b164f79feb09ab1b80505190fbf1b7',
+            '5ed71e9d0d871c53a0e50e47d1c473865252e2472efc3e4d719ca8455596fb9b',
+            'sha256-S8cLXVDzlAqNSS6zAIyxqMZif/f+z3R1sIJmZByWuOA=',
         );
     }
 

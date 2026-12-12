@@ -1,7 +1,8 @@
 import { defineKumweStudio, type KumweStudioElement, type StudioDocumentChangeDetail, type StudioInsertRequestDetail, type StudioMessageOverrides, type StudioPreviewBinding } from '@kumwe/studio';
-import { coreLayoutInitialProperties, isCoreLayoutBlockType, openStudioSession, type StudioHostSessionHandle } from '@kumwe/studio-core';
+import { openStudioSession, type StudioHostSessionHandle } from '@kumwe/studio-core';
 import { PreviewClient, PreviewHost, computePreviewDraftDigest, type PreviewMeasurement, type PreviewMessageEvent, type PreviewMessageListener, type PreviewMessageSource, type PreviewMessageTarget } from '@kumwe/studio-preview';
-import { STUDIO_WIRE_PROTOCOL_VERSION, isHostPortFailure, type BlueprintDocument, type ContentModelDocument, type HostCapabilities, type HostRequestContext, type InsertNodeCommand, type PreviewMarkerRect, type PreviewRenderedPayload, type QualifiedName, type StableId, type StudioConfiguration, type StudioWireProtocolVersion } from '@kumwe/studio-protocol';
+import { STUDIO_WIRE_PROTOCOL_VERSION, isHostPortFailure, type BlueprintDocument, type ContentModelDocument, type HostCapabilities, type HostRequestContext, type PreviewMarkerRect, type PreviewRenderedPayload, type QualifiedName, type StableId, type StudioConfiguration, type StudioWireProtocolVersion } from '@kumwe/studio-protocol';
+import { insertStudioBlock } from './studio-insertion';
 import { activateHostContributions, activateStudioContributions, coreStudioTheme } from './studio-contributions';
 import { createStudioHttpHostAdapter, type StudioPreviewSessionMetadata } from './studio-host-adapter';
 
@@ -135,11 +136,18 @@ export async function setupStudioComposition(): Promise<void> {
       }
     });
     shell.addEventListener('studio-insert-request', (event) => {
-      if (conflicted || lifecycleChanging || handle.session.sessionState === 'read-only') return;
-      const detail = (event as CustomEvent<StudioInsertRequestDetail>).detail;
-      const command = insertCommand(shell, handle, detail, opened.sessionGeneration);
-      shell.execute(command);
-      shell.selectNode(command.payload.node.id);
+      if (event.defaultPrevented) return;
+      if (conflicted || lifecycleChanging || handle.session.sessionState === 'read-only') {
+        event.preventDefault();
+        return;
+      }
+      try {
+        const detail = (event as CustomEvent<StudioInsertRequestDetail>).detail;
+        insertStudioBlock(shell, detail, opened.sessionGeneration, handle.revision);
+      } catch {
+        event.preventDefault();
+        status.textContent = surfaceMessages.changeRefused;
+      }
     });
     if (opened.preview !== undefined && adapter.preview !== undefined) {
       const frame = root.querySelector<HTMLIFrameElement>('[data-studio-preview]');
@@ -380,59 +388,6 @@ async function loadMessages(
   };
   const result = await localization.messages(boot.locale.resolved, ['studio.shell' as QualifiedName], context);
   return Object.fromEntries(Object.entries(result.value).map(([key, defaultMessage]) => [key, { defaultMessage }])) as StudioMessageOverrides;
-}
-
-function insertCommand(
-  shell: KumweStudioElement,
-  handle: StudioHostSessionHandle,
-  detail: StudioInsertRequestDetail,
-  sessionGeneration: string,
-): InsertNodeCommand {
-  const properties = isCoreLayoutBlockType(detail.definition.type)
-    ? coreLayoutInitialProperties(detail.definition.type)
-    : {};
-  const slots = Object.fromEntries(detail.definition.slots.map(({ id }) => [id, []]));
-  let position = shell.document?.roots.length ?? 0;
-  if (detail.parentId !== null && detail.slot !== undefined) {
-    position = findNode(shell.document?.roots ?? [], detail.parentId)?.slots[detail.slot]?.length ?? 0;
-  }
-  return {
-    artifactId: handle.session.document.id,
-    baseStateVersion: shell.stateVersion,
-    contractVersion: '0.1-draft',
-    expectedRevision: handle.revision,
-    id: `commands/insert-${crypto.randomUUID()}`,
-    kind: 'command',
-    payload: {
-      destination: {
-        ...(detail.parentId === null ? {} : { parentNodeId: detail.parentId }),
-        position,
-        ...(detail.slot === undefined ? {} : { slot: detail.slot }),
-      },
-      node: {
-        authoring: { mode: isCoreLayoutBlockType(detail.definition.type) ? 'structural' : 'content' },
-        bindings: {},
-        id: `nodes/${crypto.randomUUID()}`,
-        properties,
-        slots,
-        type: detail.definition.type,
-        version: detail.definition.version,
-      },
-    },
-    sessionGeneration,
-    type: 'studio.command/insert-node',
-  };
-}
-
-function findNode(nodes: readonly BlueprintDocument['roots'][number][], id: string): BlueprintDocument['roots'][number] | undefined {
-  for (const node of nodes) {
-    if (node.id === id) return node;
-    for (const children of Object.values(node.slots)) {
-      const found = findNode(children, id);
-      if (found !== undefined) return found;
-    }
-  }
-  return undefined;
 }
 
 function previewBinding(

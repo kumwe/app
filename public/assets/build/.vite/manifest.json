@@ -3,39 +3,39 @@
     "file": "js/appearance-iEBP8yYc.js",
     "name": "appearance"
   },
-  "_preview-identity-OzEKDE3f.js": {
-    "file": "js/preview-identity-OzEKDE3f.js",
-    "name": "preview-identity"
-  },
   "_reveal-validation-wAhBlOpF.js": {
     "file": "js/reveal-validation-wAhBlOpF.js",
     "name": "reveal-validation"
   },
+  "_studio-insertion-DBKTa8Yi.js": {
+    "file": "js/studio-insertion-DBKTa8Yi.js",
+    "name": "studio-insertion"
+  },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-CJGUT-47.js",
+    "file": "js/studio-composition-SHXqYVT-.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
     "imports": [
       "_reveal-validation-wAhBlOpF.js",
       "assets/administrator/main.ts",
-      "_preview-identity-OzEKDE3f.js"
+      "_studio-insertion-DBKTa8Yi.js"
     ],
     "dynamicImports": [
       "node_modules/@editorjs/editorjs/dist/editorjs.mjs"
     ]
   },
   "assets/administrator/components/studio-launch.ts": {
-    "file": "js/studio-launch-flk5iRQg.js",
+    "file": "js/studio-launch-_4Rhmo-S.js",
     "name": "studio-launch",
     "src": "assets/administrator/components/studio-launch.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_preview-identity-OzEKDE3f.js"
+      "_studio-insertion-DBKTa8Yi.js"
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-DU8Map5z.js",
+    "file": "js/administrator-Btv2MLgq.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,

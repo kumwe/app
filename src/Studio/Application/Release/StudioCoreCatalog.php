@@ -5,7 +5,11 @@ declare(strict_types=1);
 namespace Kumwe\App\Studio\Application\Release;
 
 use JsonException;
+use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
+use Kumwe\App\Studio\Application\Rendering\StudioLayoutBlockRenderer;
+use Kumwe\Producer\Canonical\CanonicalJson;
 use Kumwe\Producer\Render\BlockCoordinate;
+use Kumwe\Producer\Schema\StudioContractResources;
 use RuntimeException;
 use stdClass;
 
@@ -35,14 +39,18 @@ final readonly class StudioCoreCatalog
     /**
      * Hold the validated coordinates.
      *
-     * @param  string          $release   Exact coordinated Studio release the coordinates belong to.
-     * @param  list<stdClass>  $blocks    `{type, version, revision}` locks in type order.
-     * @param  list<stdClass>  $patterns  `{id, version, revision}` references in identifier order.
+     * @param  string                   $release            Exact coordinated Studio release.
+     * @param  stdClass                 $coreLayout         Hosted target options supplied to Studio's layout factory.
+     * @param  array<string, stdClass>  $layoutDefinitions  Materialized layout definitions keyed by exact type.
+     * @param  list<stdClass>           $blocks             `{type, version, revision}` locks in type order.
+     * @param  list<stdClass>           $patterns           `{id, version, revision}` references in identifier order.
      *
      * @since  2.0.0
      */
     private function __construct(
         public string $release,
+        public stdClass $coreLayout,
+        public array $layoutDefinitions,
         public array $blocks,
         public array $patterns,
     ) {
@@ -63,7 +71,7 @@ final readonly class StudioCoreCatalog
     public static function fromJson(string $json, string $release): self
     {
         try {
-            $decoded = json_decode($json, false, 8, JSON_THROW_ON_ERROR);
+            $decoded = json_decode($json, false, 32, JSON_THROW_ON_ERROR);
         } catch (JsonException $error) {
             throw new RuntimeException('The Studio core catalog record is not valid JSON.', 0, $error);
         }
@@ -71,6 +79,9 @@ final readonly class StudioCoreCatalog
             !$decoded instanceof stdClass
             || ($decoded->kind ?? null) !== self::KIND
             || ($decoded->release ?? null) !== $release
+            || !($decoded->coreLayout ?? null) instanceof stdClass
+            || !is_array($decoded->layoutDefinitions ?? null)
+            || !array_is_list($decoded->layoutDefinitions)
             || !is_array($decoded->blocks ?? null)
             || !array_is_list($decoded->blocks)
             || $decoded->blocks === []
@@ -80,10 +91,29 @@ final readonly class StudioCoreCatalog
             throw new RuntimeException('The Studio core catalog record does not describe the pinned release.');
         }
 
+        $blocks = self::coordinates($decoded->blocks, 'type');
+
         return new self(
             $release,
-            self::coordinates($decoded->blocks, 'type'),
+            $decoded->coreLayout,
+            self::layouts($decoded->coreLayout, $decoded->layoutDefinitions, $blocks),
+            $blocks,
             self::coordinates($decoded->patterns, 'id'),
+        );
+    }
+
+    /**
+     * Load core contributions against the contract release bundled with Producer, including recovery registries.
+     *
+     * @return  self  Validated deployment catalog.
+     *
+     * @since   2.0.0
+     */
+    public static function bundled(): self
+    {
+        return self::fromFile(
+            dirname(__DIR__, 4) . '/resources/studio-contract/core-catalog.json',
+            StudioContractResources::releaseRecord()->release(),
         );
     }
 
@@ -169,6 +199,85 @@ final readonly class StudioCoreCatalog
         }
 
         return false;
+    }
+
+    /**
+     * Check Studio's materialized family against the App renderers, session locks and target options.
+     *
+     * The release gate compares all bytes with the package factory's output. Never compute its revision
+     * here. A mixed or stale record must also fail closed when the App loads its core contributions.
+     *
+     * @param   stdClass        $options      Core layout options declared to the hosted session.
+     * @param   list<mixed>     $definitions  Package-generated layout definitions.
+     * @param   list<stdClass>  $blocks       Validated block locks.
+     *
+     * @return  array<string, stdClass>  Exact registered definitions keyed by layout type.
+     *
+     * @throws  RuntimeException  When the record cannot describe one renderable layout family.
+     *
+     * @since   2.0.0
+     */
+    private static function layouts(stdClass $options, array $definitions, array $blocks): array
+    {
+        $fields = StudioContentFieldBlockRenderer::BLOCK_TYPES;
+        sort($fields, SORT_STRING);
+        $types = StudioLayoutBlockRenderer::BLOCK_TYPES;
+        $accepted = array_merge($fields, $types);
+        sort($accepted, SORT_STRING);
+        $requirements = [
+            (object) ['surface' => 'web', 'capability' => 'core.renderer/layout', 'versions' => '^1.0.0'],
+            (object) ['surface' => 'preview', 'capability' => 'core.renderer/layout', 'versions' => '^1.0.0'],
+        ];
+        $renderers = CanonicalJson::stringify($requirements);
+        if (
+            ($options->acceptedChildTypes ?? null) !== $fields
+            || CanonicalJson::stringify($options->rendererRequirements ?? null) !== $renderers
+            || count($definitions) !== count($types)
+        ) {
+            throw new RuntimeException('The Studio core layout does not describe the App renderers.');
+        }
+
+        $locks = [];
+        foreach ($blocks as $block) {
+            if (is_string($block->type)) {
+                $locks[$block->type] = $block;
+            }
+        }
+        $layouts = [];
+        $family = null;
+        foreach ($definitions as $definition) {
+            $type = $definition instanceof stdClass ? $definition->type ?? null : null;
+            if (
+                !$definition instanceof stdClass || !is_string($type)
+                || !in_array($type, $types, true) || isset($layouts[$type])
+            ) {
+                throw new RuntimeException('The Studio core layout type is missing, unknown or repeated.');
+            }
+            $revision = $definition->revision ?? null;
+            $slots = $definition->slots ?? null;
+            $slot = is_array($slots) && count($slots) === 1 ? $slots[0] ?? null : null;
+            $accepts = $slot instanceof stdClass ? $slot->accepts ?? null : null;
+            $local = substr($type, strlen('studio.core/'));
+            if (
+                ($definition->kind ?? null) !== 'block-definition'
+                || !isset($locks[$type])
+                || ($definition->version ?? null) !== $locks[$type]->version
+                || !is_string($revision)
+                || $revision !== $locks[$type]->revision
+                || preg_match('/^layout-' . $local . '-h([0-9a-f]{16})$/D', $revision, $match) !== 1
+                || ($family !== null && $family !== $match[1])
+                || !$slot instanceof stdClass
+                || ($slot->id ?? null) !== ($local === 'section' ? 'content' : 'items')
+                || !$accepts instanceof stdClass || ($accepts->types ?? null) !== $accepted
+                || CanonicalJson::stringify($definition->rendererRequirements ?? null) !== $renderers
+            ) {
+                throw new RuntimeException('The Studio core layout definition disagrees with its target or lock.');
+            }
+            $family = $match[1];
+            $layouts[$type] = $definition;
+        }
+
+        return $layouts;
     }
 
     /**

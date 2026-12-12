@@ -14,7 +14,21 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
-### Studio item layout
+### Contextual Studio authoring after App beta.7
+
+- Adopt the eight Studio beta.11 packages with Producer 0.7.0 and Extension SDK 0.3.7. Generate
+  hosted layout definitions from Studio and upgrade recognised legacy locks while retaining authored
+  nodes, entry values, item pins and Blueprint identities.
+- Bind host requests to the validated Content mount, declared operations and same-origin routes.
+  Keep an independent local Studio project isolated from hosted saves and refusals.
+- Honor the insertion point and create columns with their child stacks in one undo step. Offer extension
+  patterns only when all required blocks and nested children resolve to their admitted coordinates.
+- Update all nine interface catalogues for insertion and navigation. Exercise typed Inspector edits,
+  item-only block insertion, sibling isolation, and keyboard and mobile controls.
+- Run blank-site authoring, preview and publication against the installed ZIP. Check the deployment
+  scheduler's own completed job even when other maintenance tasks are due.
+
+### Studio item layout (beta.7 baseline)
 
 These changes rest on three working assumptions that await the maintainer;
 [ADR 0025](docs/roadmap/decisions/0025-item-layout-overrides.md) (proposed) records them with their reversal.

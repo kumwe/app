@@ -1,6 +1,582 @@
 {
   "kind": "studio-core-catalog",
-  "release": "0.1.0-beta.9",
+  "release": "0.1.0-beta.11",
+  "coreLayout": {
+    "acceptedChildTypes": [
+      "core/field-boolean",
+      "core/field-date",
+      "core/field-date-time",
+      "core/field-decimal",
+      "core/field-integer",
+      "core/field-media",
+      "core/field-resource",
+      "core/field-rich-text",
+      "core/field-text"
+    ],
+    "rendererRequirements": [
+      {
+        "surface": "web",
+        "capability": "core.renderer/layout",
+        "versions": "^1.0.0"
+      },
+      {
+        "surface": "preview",
+        "capability": "core.renderer/layout",
+        "versions": "^1.0.0"
+      }
+    ]
+  },
+  "layoutDefinitions": [
+    {
+      "accessibility": {
+        "accessibleName": "derived",
+        "category": "landmark",
+        "keyboard": {
+          "defaultMessage": "Use the outline commands to insert, move, and reorder layout children.",
+          "key": "studio.blocks/layout-keyboard"
+        },
+        "outputChecks": [
+          "studio.check/reading-order",
+          "studio.check/reflow"
+        ],
+        "reducedMotion": "not-applicable"
+      },
+      "category": "studio.category/layout",
+      "contractVersion": "0.1-draft",
+      "editingModes": [
+        "blueprint",
+        "content"
+      ],
+      "icon": {
+        "kind": "symbol",
+        "value": "section"
+      },
+      "kind": "block-definition",
+      "label": {
+        "defaultMessage": "Section",
+        "key": "studio.blocks/section"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "ports": [],
+      "propertyControls": [
+        {
+          "control": "studio.control/layout-alignment",
+          "property": "alignment"
+        },
+        {
+          "control": "studio.control/layout-spacing",
+          "property": "spacing"
+        },
+        {
+          "control": "studio.control/layout-visibility",
+          "property": "visibility"
+        }
+      ],
+      "propertySchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alignment": {
+            "enum": [
+              "center",
+              "end",
+              "start",
+              "stretch"
+            ]
+          },
+          "spacing": {
+            "enum": [
+              "comfortable",
+              "compact",
+              "none",
+              "spacious"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "hidden",
+              "visible"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "rendererRequirements": [
+        {
+          "surface": "web",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        },
+        {
+          "surface": "preview",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        }
+      ],
+      "revision": "layout-section-h3214719410e0f7ed",
+      "slots": [
+        {
+          "accepts": {
+            "types": [
+              "core/field-boolean",
+              "core/field-date",
+              "core/field-date-time",
+              "core/field-decimal",
+              "core/field-integer",
+              "core/field-media",
+              "core/field-resource",
+              "core/field-rich-text",
+              "core/field-text",
+              "studio.core/columns",
+              "studio.core/grid",
+              "studio.core/section",
+              "studio.core/stack"
+            ]
+          },
+          "id": "content",
+          "label": {
+            "defaultMessage": "Content",
+            "key": "studio.blocks/section-content"
+          },
+          "maximum": 100,
+          "minimum": 0,
+          "ordered": true
+        }
+      ],
+      "themeControls": [
+        "layout-alignment",
+        "layout-spacing",
+        "layout-visibility"
+      ],
+      "type": "studio.core/section",
+      "version": "1.0.0"
+    },
+    {
+      "accessibility": {
+        "accessibleName": "not-applicable",
+        "category": "structural",
+        "keyboard": {
+          "defaultMessage": "Use the outline commands to insert, move, and reorder layout children.",
+          "key": "studio.blocks/layout-keyboard"
+        },
+        "outputChecks": [
+          "studio.check/reading-order",
+          "studio.check/reflow"
+        ],
+        "reducedMotion": "not-applicable"
+      },
+      "category": "studio.category/layout",
+      "contractVersion": "0.1-draft",
+      "editingModes": [
+        "blueprint",
+        "content"
+      ],
+      "icon": {
+        "kind": "symbol",
+        "value": "stack"
+      },
+      "kind": "block-definition",
+      "label": {
+        "defaultMessage": "Stack",
+        "key": "studio.blocks/stack"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "ports": [],
+      "propertyControls": [
+        {
+          "control": "studio.control/layout-alignment",
+          "property": "alignment"
+        },
+        {
+          "control": "studio.control/layout-spacing",
+          "property": "spacing"
+        },
+        {
+          "control": "studio.control/layout-visibility",
+          "property": "visibility"
+        },
+        {
+          "control": "studio.control/layout-direction",
+          "property": "direction"
+        }
+      ],
+      "propertySchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alignment": {
+            "enum": [
+              "center",
+              "end",
+              "start",
+              "stretch"
+            ]
+          },
+          "spacing": {
+            "enum": [
+              "comfortable",
+              "compact",
+              "none",
+              "spacious"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "hidden",
+              "visible"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "block",
+              "inline"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "rendererRequirements": [
+        {
+          "surface": "web",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        },
+        {
+          "surface": "preview",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        }
+      ],
+      "revision": "layout-stack-h3214719410e0f7ed",
+      "slots": [
+        {
+          "accepts": {
+            "types": [
+              "core/field-boolean",
+              "core/field-date",
+              "core/field-date-time",
+              "core/field-decimal",
+              "core/field-integer",
+              "core/field-media",
+              "core/field-resource",
+              "core/field-rich-text",
+              "core/field-text",
+              "studio.core/columns",
+              "studio.core/grid",
+              "studio.core/section",
+              "studio.core/stack"
+            ]
+          },
+          "id": "items",
+          "label": {
+            "defaultMessage": "Items",
+            "key": "studio.blocks/layout-items"
+          },
+          "maximum": 100,
+          "minimum": 0,
+          "ordered": true
+        }
+      ],
+      "themeControls": [
+        "layout-alignment",
+        "layout-spacing",
+        "layout-visibility",
+        "layout-direction"
+      ],
+      "type": "studio.core/stack",
+      "version": "1.0.0"
+    },
+    {
+      "accessibility": {
+        "accessibleName": "not-applicable",
+        "category": "structural",
+        "keyboard": {
+          "defaultMessage": "Use the outline commands to insert, move, and reorder layout children.",
+          "key": "studio.blocks/layout-keyboard"
+        },
+        "outputChecks": [
+          "studio.check/reading-order",
+          "studio.check/reflow"
+        ],
+        "reducedMotion": "not-applicable"
+      },
+      "category": "studio.category/layout",
+      "contractVersion": "0.1-draft",
+      "editingModes": [
+        "blueprint",
+        "content"
+      ],
+      "icon": {
+        "kind": "symbol",
+        "value": "grid"
+      },
+      "kind": "block-definition",
+      "label": {
+        "defaultMessage": "Grid",
+        "key": "studio.blocks/grid"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "ports": [],
+      "propertyControls": [
+        {
+          "control": "studio.control/layout-alignment",
+          "property": "alignment"
+        },
+        {
+          "control": "studio.control/layout-spacing",
+          "property": "spacing"
+        },
+        {
+          "control": "studio.control/layout-visibility",
+          "property": "visibility"
+        },
+        {
+          "control": "studio.control/layout-collapse",
+          "property": "collapse"
+        }
+      ],
+      "propertySchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alignment": {
+            "enum": [
+              "center",
+              "end",
+              "start",
+              "stretch"
+            ]
+          },
+          "spacing": {
+            "enum": [
+              "comfortable",
+              "compact",
+              "none",
+              "spacious"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "hidden",
+              "visible"
+            ]
+          },
+          "collapse": {
+            "enum": [
+              "preserve",
+              "stack",
+              "wrap"
+            ]
+          },
+          "columns": {
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "rendererRequirements": [
+        {
+          "surface": "web",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        },
+        {
+          "surface": "preview",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        }
+      ],
+      "revision": "layout-grid-h3214719410e0f7ed",
+      "slots": [
+        {
+          "accepts": {
+            "types": [
+              "core/field-boolean",
+              "core/field-date",
+              "core/field-date-time",
+              "core/field-decimal",
+              "core/field-integer",
+              "core/field-media",
+              "core/field-resource",
+              "core/field-rich-text",
+              "core/field-text",
+              "studio.core/columns",
+              "studio.core/grid",
+              "studio.core/section",
+              "studio.core/stack"
+            ]
+          },
+          "id": "items",
+          "label": {
+            "defaultMessage": "Items",
+            "key": "studio.blocks/layout-items"
+          },
+          "maximum": 100,
+          "minimum": 0,
+          "ordered": true
+        }
+      ],
+      "themeControls": [
+        "layout-alignment",
+        "layout-spacing",
+        "layout-visibility",
+        "layout-collapse"
+      ],
+      "type": "studio.core/grid",
+      "version": "1.0.0"
+    },
+    {
+      "accessibility": {
+        "accessibleName": "not-applicable",
+        "category": "structural",
+        "keyboard": {
+          "defaultMessage": "Use the outline commands to insert, move, and reorder layout children.",
+          "key": "studio.blocks/layout-keyboard"
+        },
+        "outputChecks": [
+          "studio.check/reading-order",
+          "studio.check/reflow"
+        ],
+        "reducedMotion": "not-applicable"
+      },
+      "category": "studio.category/layout",
+      "contractVersion": "0.1-draft",
+      "editingModes": [
+        "blueprint",
+        "content"
+      ],
+      "icon": {
+        "kind": "symbol",
+        "value": "columns"
+      },
+      "kind": "block-definition",
+      "label": {
+        "defaultMessage": "Columns",
+        "key": "studio.blocks/columns"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "ports": [],
+      "propertyControls": [
+        {
+          "control": "studio.control/layout-alignment",
+          "property": "alignment"
+        },
+        {
+          "control": "studio.control/layout-spacing",
+          "property": "spacing"
+        },
+        {
+          "control": "studio.control/layout-visibility",
+          "property": "visibility"
+        },
+        {
+          "control": "studio.control/layout-collapse",
+          "property": "collapse"
+        }
+      ],
+      "propertySchema": {
+        "additionalProperties": false,
+        "properties": {
+          "alignment": {
+            "enum": [
+              "center",
+              "end",
+              "start",
+              "stretch"
+            ]
+          },
+          "spacing": {
+            "enum": [
+              "comfortable",
+              "compact",
+              "none",
+              "spacious"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "hidden",
+              "visible"
+            ]
+          },
+          "collapse": {
+            "enum": [
+              "preserve",
+              "stack",
+              "wrap"
+            ]
+          },
+          "columns": {
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "rendererRequirements": [
+        {
+          "surface": "web",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        },
+        {
+          "surface": "preview",
+          "capability": "core.renderer/layout",
+          "versions": "^1.0.0"
+        }
+      ],
+      "revision": "layout-columns-h3214719410e0f7ed",
+      "slots": [
+        {
+          "accepts": {
+            "types": [
+              "core/field-boolean",
+              "core/field-date",
+              "core/field-date-time",
+              "core/field-decimal",
+              "core/field-integer",
+              "core/field-media",
+              "core/field-resource",
+              "core/field-rich-text",
+              "core/field-text",
+              "studio.core/columns",
+              "studio.core/grid",
+              "studio.core/section",
+              "studio.core/stack"
+            ]
+          },
+          "id": "items",
+          "label": {
+            "defaultMessage": "Items",
+            "key": "studio.blocks/layout-items"
+          },
+          "maximum": 100,
+          "minimum": 0,
+          "ordered": true
+        }
+      ],
+      "themeControls": [
+        "layout-alignment",
+        "layout-spacing",
+        "layout-visibility",
+        "layout-collapse"
+      ],
+      "type": "studio.core/columns",
+      "version": "1.0.0"
+    }
+  ],
   "blocks": [
     {
       "type": "studio.core/accordion",
@@ -60,7 +636,7 @@
     {
       "type": "studio.core/columns",
       "version": "1.0.0",
-      "revision": "layout-columns-r1"
+      "revision": "layout-columns-h3214719410e0f7ed"
     },
     {
       "type": "studio.core/content-collection",
@@ -125,7 +701,7 @@
     {
       "type": "studio.core/grid",
       "version": "1.0.0",
-      "revision": "layout-grid-r1"
+      "revision": "layout-grid-h3214719410e0f7ed"
     },
     {
       "type": "studio.core/heading",
@@ -195,7 +771,7 @@
     {
       "type": "studio.core/section",
       "version": "1.0.0",
-      "revision": "layout-section-r1"
+      "revision": "layout-section-h3214719410e0f7ed"
     },
     {
       "type": "studio.core/spinner",
@@ -205,7 +781,7 @@
     {
       "type": "studio.core/stack",
       "version": "1.0.0",
-      "revision": "layout-stack-r1"
+      "revision": "layout-stack-h3214719410e0f7ed"
     },
     {
       "type": "studio.core/tab",
@@ -230,34 +806,9 @@
   ],
   "patterns": [
     {
-      "id": "studio.pattern/article",
-      "version": "1.0.0",
-      "revision": "production-pattern-article-r1"
-    },
-    {
-      "id": "studio.pattern/collection-index",
-      "version": "1.0.0",
-      "revision": "production-pattern-collection-index-r1"
-    },
-    {
-      "id": "studio.pattern/document-header",
-      "version": "1.0.0",
-      "revision": "production-pattern-document-header-r1"
-    },
-    {
       "id": "studio.pattern/faq",
       "version": "1.0.0",
       "revision": "production-pattern-faq-r1"
-    },
-    {
-      "id": "studio.pattern/feature-grid",
-      "version": "1.0.0",
-      "revision": "production-pattern-feature-grid-r1"
-    },
-    {
-      "id": "studio.pattern/hero",
-      "version": "1.0.0",
-      "revision": "production-pattern-hero-r1"
     },
     {
       "id": "studio.pattern/media-gallery",
@@ -268,11 +819,6 @@
       "id": "studio.pattern/pricing",
       "version": "1.0.0",
       "revision": "production-pattern-pricing-r1"
-    },
-    {
-      "id": "studio.pattern/product",
-      "version": "1.0.0",
-      "revision": "production-pattern-product-r1"
     },
     {
       "id": "studio.pattern/tabbed-content",

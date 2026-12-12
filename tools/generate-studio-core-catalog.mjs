@@ -19,8 +19,10 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import {
+  createCoreLayoutBlockDefinitions,
   createCoreProductionBlockDefinitions,
   createCoreProductionPatterns,
+  isCoreLayoutBlockType,
 } from "@kumwe/studio-core";
 
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
@@ -33,10 +35,36 @@ if (release.kind !== "studio-release" || typeof release.release !== "string") {
   throw new Error("The canonical Studio release record is malformed.");
 }
 
+// App renders Content fields inside these slots. The Studio package owns the
+// derived revisions, including the order of the host renderer requirements.
+const coreLayout = {
+  acceptedChildTypes: [
+    "core/field-boolean",
+    "core/field-date",
+    "core/field-date-time",
+    "core/field-decimal",
+    "core/field-integer",
+    "core/field-media",
+    "core/field-resource",
+    "core/field-rich-text",
+    "core/field-text",
+  ],
+  rendererRequirements: ["web", "preview"].map((surface) => ({
+    surface,
+    capability: "core.renderer/layout",
+    versions: "^1.0.0",
+  })),
+};
+const layoutDefinitions = createCoreLayoutBlockDefinitions(coreLayout);
 const catalog = {
   kind: "studio-core-catalog",
   release: release.release,
-  blocks: createCoreProductionBlockDefinitions()
+  coreLayout,
+  layoutDefinitions,
+  blocks: [
+    ...createCoreProductionBlockDefinitions().filter(({ type }) => !isCoreLayoutBlockType(type)),
+    ...layoutDefinitions,
+  ]
     .map((definition) => ({
       type: definition.type,
       version: definition.version,
@@ -44,6 +72,8 @@ const catalog = {
     }))
     .sort((left, right) => left.type.localeCompare(right.type)),
   patterns: createCoreProductionPatterns()
+    // These locks identify Studio's standalone layouts, whose slots differ.
+    .filter(({ blockDependencies }) => !blockDependencies.some(({ type }) => isCoreLayoutBlockType(type)))
     .map((pattern) => ({
       id: pattern.id,
       version: pattern.version,

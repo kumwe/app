@@ -1,35 +1,5 @@
-import { i as coreLayoutInitialProperties, o as isCoreLayoutBlockType, t as computePreviewDraftDigest } from "./preview-identity-OzEKDE3f.js";
+import { n as computePreviewDraftDigest, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
 // assets/administrator/components/studio-launch.ts
-/**
-* Start module for the contextual Studio mount on the Content editor.
-*
-* The pinned Studio browser module never scans the document on its own: importing it has no side
-* effect, and `mountStudio()` opens the exact target with its Producer-emitted deployment. It imports
-* the module from the exact URL PHP resolved (the page carries a `modulepreload` with the manifest
-* integrity for the same URL, so the module map already holds the integrity-checked bytes), mounts
-* only the Content target, and owns what the shell deliberately leaves to the host: swapping between the
-* page builder and the structured form, dirty-state confirmation, navigation when the shell
-* asks to return, the interface-locale message catalogue, and the authenticated preview surface.
-*
-* The page builder is the default surface. An editor who switched to the structured form is
-* remembered across navigations, and `?surface=form` or `?surface=studio` names the surface
-* explicitly. A page that opens on the form defers the mount until the editor asks for the page
-* builder: a mount nobody looks at costs the module download and would leave a second copy of
-* every content field in the document.
-*
-* `mountStudio()` resolves only once a session is open. On a create target that offers more
-* than a blank start, Studio first attaches its create-source chooser to the mount and awaits the
-* editor's choice, so the surface is brought in front as soon as Studio attaches its first element
-* rather than when the mount promise settles; a hidden chooser could never be answered.
-*
-* Every host port call below goes to the exact endpoint the PHP-emitted deployment names for that
-* operation, with the same-origin credentials and CSRF header it prescribes. Nothing here derives a
-* route from a base path, and no response is ever turned into local success: a refusal is shown as
-* the host's own message.
-*
-* The status element reports the launch through `data-studio-launch-state`: `pending` as rendered,
-* then `deferred` or `loading`, then `ready` or `failed`; Studio's own `error` and `saved` follow.
-*/
 var MOUNT_SELECTOR = "[data-kumwe-studio][data-studio-module-url]";
 /** The elements Studio attaches to the mount: the create-source chooser, then the contextual shell. */
 var STUDIO_ELEMENT_SELECTOR = "kumwe-studio-hosted-start, kumwe-studio-contextual";
@@ -70,26 +40,11 @@ function returnPathOf(detail) {
 	const path = extension.path;
 	return typeof path === "string" && path.startsWith("/administrator/") ? path : void 0;
 }
-/** Read the inert deployment block PHP associated with the mount; the shell has already proven it. */
-function readDeployment(mount) {
-	const id = mount.dataset.kumweStudio ?? "";
-	const block = id === "" ? null : document.getElementById(id);
-	if (!(block instanceof HTMLScriptElement) || block.type !== "application/json") return void 0;
-	try {
-		const parsed = JSON.parse(block.textContent ?? "");
-		if (typeof parsed !== "object" || parsed === null) return void 0;
-		const candidate = parsed;
-		if (typeof candidate.session?.sessionGeneration !== "string" || typeof candidate.session.protocolVersion !== "string" || typeof candidate.session.locale?.resolved !== "string" || typeof candidate.session.resourceContext?.key !== "string" || typeof candidate.transport?.routing?.endpoints !== "object" || typeof candidate.transport.authentication?.csrf?.headerName !== "string" || typeof candidate.transport.authentication.csrf.token !== "string") return;
-		return candidate;
-	} catch {
-		return;
-	}
-}
-function previewChannelOf(deployment) {
-	const extension = deployment.session.extensions?.[PREVIEW_EXTENSION];
+function previewChannelOf(session) {
+	const extension = session.extensions?.[PREVIEW_EXTENSION];
 	if (typeof extension !== "object" || extension === null) return void 0;
 	const candidate = extension;
-	if (typeof candidate.channelId !== "string" || typeof candidate.documentPath !== "string" || typeof candidate.origin !== "string" || typeof candidate.sourceId !== "string" || new URL(candidate.origin).origin !== window.location.origin || !candidate.documentPath.startsWith("/administrator/")) return;
+	if (typeof candidate.channelId !== "string" || typeof candidate.documentPath !== "string" || typeof candidate.origin !== "string" || typeof candidate.sourceId !== "string" || !URL.canParse(candidate.origin) || new URL(candidate.origin).origin !== window.location.origin || !candidate.documentPath.startsWith("/administrator/")) return;
 	return candidate;
 }
 function hostErrorMessage(body) {
@@ -99,15 +54,25 @@ function hostErrorMessage(body) {
 }
 /** One exact host port call over the endpoint the deployment routes for that operation. */
 var HostPortClient = class {
-	deployment;
+	session;
+	endpoints;
+	csrf;
 	previewSequence = 0;
-	constructor(deployment) {
-		this.deployment = deployment;
+	constructor(session, endpoints, csrf) {
+		this.session = session;
+		this.endpoints = endpoints;
+		this.csrf = csrf;
+	}
+	/** A channel or permission alone never supplies a missing operation. */
+	supports(route) {
+		const operation = `studio.operation/${route.replace("/", ".")}`;
+		const portId = `studio.port/${route.split("/")[0]}`;
+		return this.endpoints[route] !== void 0 && this.session.hostCapabilities.ports.some((port) => port.id === portId && port.operations.includes(operation));
 	}
 	async call(route, args, preview) {
-		const endpoint = this.deployment.transport.routing.endpoints[route];
+		const endpoint = this.endpoints[route];
 		if (endpoint === void 0) throw new Error(`The deployment routes no ${route} operation.`);
-		const { csrf } = this.deployment.transport.authentication;
+		const { csrf } = this;
 		const headers = {
 			"content-type": "application/json",
 			[csrf.headerName]: csrf.token
@@ -122,17 +87,19 @@ var HostPortClient = class {
 			body: JSON.stringify({
 				arguments: args,
 				context: {
-					locale: this.deployment.session.locale.resolved,
+					locale: this.session.locale.resolved,
 					operationId: `studio.operation/${route.replace("/", ".")}`,
-					protocolVersion: this.deployment.session.protocolVersion,
+					protocolVersion: this.session.protocolVersion,
 					requestId: `studio-request/${crypto.randomUUID()}`,
-					resourceContextKey: this.deployment.session.resourceContext.key,
-					sessionGeneration: this.deployment.session.sessionGeneration
+					resourceContextKey: this.session.resourceContext.key,
+					sessionGeneration: this.session.sessionGeneration
 				}
 			}),
 			credentials: "same-origin",
 			headers,
-			method: "POST"
+			method: "POST",
+			mode: "same-origin",
+			redirect: "error"
 		});
 		let body;
 		try {
@@ -148,12 +115,13 @@ var HostPortClient = class {
 /**
 * Fetch the interface-locale Studio catalogue the localization port serves.
 *
-* The request starts with the launch, alongside the module import, so the catalogue is at hand the moment
-* Studio creates the start chooser, shell and save confirmation with the same localized labels.
+* Only the validated Content target may request this catalogue. Studio uses its built-in labels
+* when the host omits localization.
 */
 async function shellMessages(client) {
+	if (!client.supports("localization/messages")) return void 0;
 	const result = await client.call("localization/messages", {
-		locale: client.deployment.session.locale.resolved,
+		locale: client.session.locale.resolved,
 		namespaces: MESSAGE_NAMESPACES
 	});
 	if (typeof result.value !== "object" || result.value === null) return void 0;
@@ -174,7 +142,10 @@ function setupPreview(region, shell, client, channel) {
 	const button = region.querySelector("[data-studio-preview-action]");
 	const frame = region.querySelector("[data-studio-contextual-preview]");
 	const status = region.querySelector("[data-studio-preview-status]");
-	if (button === null || frame === null || status === null || channel === void 0) return { markStale: () => void 0 };
+	if (button === null || frame === null || status === null || channel === void 0 || !client.supports("preview/render")) {
+		region.querySelector("[data-studio-preview-region]")?.setAttribute("hidden", "");
+		return { markStale: () => void 0 };
+	}
 	const messages = {
 		failed: status.dataset.messageFailed ?? "The preview could not be rendered.",
 		ready: status.dataset.messageReady ?? "The preview shows the last saved composition of this item.",
@@ -214,8 +185,8 @@ function setupPreview(region, shell, client, channel) {
 			const url = new URL(channel.documentPath, channel.origin);
 			url.search = new URLSearchParams({
 				channel: channel.channelId,
-				context: client.deployment.session.resourceContext.key,
-				generation: client.deployment.session.sessionGeneration,
+				context: client.session.resourceContext.key,
+				generation: client.session.sessionGeneration,
 				render: requestId,
 				sequence: String(documentSequence),
 				source: channel.sourceId
@@ -272,60 +243,6 @@ function loadPreviewDocument(frame, url, requestId, markerCount) {
 		frame.src = url.toString();
 	});
 }
-/**
-* Answer the canvas's insert request with a host-allocated node, exactly as the Blueprint surface does.
-*
-* Studio leaves node identity to the host: the palette, the keyboard command palette and a drop all
-* dispatch the same request, and the host executes one canonical `insert-node` command through the
-* shell's own command session, so the contextual session's history, dirty state and validation stay
-* authoritative in the browser until an explicit save sends them to PHP.
-*/
-function insertRequested(shell, detail, sessionGeneration) {
-	const canvas = shell.blueprintElement;
-	const document = canvas?.document;
-	if (canvas === void 0 || document === void 0) return;
-	const properties = isCoreLayoutBlockType(detail.definition.type) ? coreLayoutInitialProperties(detail.definition.type) : {};
-	const slots = Object.fromEntries(detail.definition.slots.map(({ id }) => [id, []]));
-	let position = document.roots.length;
-	if (detail.parentId !== null && detail.slot !== void 0) position = findNode(document.roots, detail.parentId)?.slots[detail.slot]?.length ?? 0;
-	const nodeId = `nodes/${crypto.randomUUID()}`;
-	canvas.execute({
-		artifactId: document.id,
-		baseStateVersion: canvas.stateVersion,
-		contractVersion: "0.1-draft",
-		expectedRevision: document.revision,
-		id: `commands/insert-${crypto.randomUUID()}`,
-		kind: "command",
-		payload: {
-			destination: {
-				...detail.parentId === null ? {} : { parentNodeId: detail.parentId },
-				position,
-				...detail.slot === void 0 ? {} : { slot: detail.slot }
-			},
-			node: {
-				authoring: { mode: isCoreLayoutBlockType(detail.definition.type) ? "structural" : "content" },
-				bindings: {},
-				id: nodeId,
-				properties,
-				slots,
-				type: detail.definition.type,
-				version: detail.definition.version
-			}
-		},
-		sessionGeneration,
-		type: "studio.command/insert-node"
-	});
-	canvas.selectNode(nodeId);
-}
-function findNode(nodes, id) {
-	for (const node of nodes) {
-		if (node.id === id) return node;
-		for (const children of Object.values(node.slots)) {
-			const found = findNode(children, id);
-			if (found !== void 0) return found;
-		}
-	}
-}
 /** The element holding keyboard focus, followed into open shadow roots, or null when focus is on the document. */
 function focusedElement() {
 	let element = document.activeElement;
@@ -356,8 +273,7 @@ async function setupStudioLaunch() {
 	if (mount === null || region === null || formShell === null || status === null || toggle === null) return;
 	const moduleUrl = mount.dataset.studioModuleUrl ?? "";
 	let currentReturnPath = mount.dataset.studioReturnPath ?? "/administrator/content";
-	const deployment = readDeployment(mount);
-	const client = deployment === void 0 ? void 0 : new HostPortClient(deployment);
+	let client;
 	let shell;
 	let preview = { markStale: () => void 0 };
 	let leaving = false;
@@ -414,9 +330,6 @@ async function setupStudioLaunch() {
 		launched = true;
 		status.textContent = labels.loading;
 		status.dataset.studioLaunchState = "loading";
-		const localized = client === void 0 ? Promise.resolve(void 0) : shellMessages(client).catch((error) => {
-			console.error("Studio message catalogue unavailable; built-in labels remain.", error);
-		});
 		try {
 			const imported = await import(
 				/* @vite-ignore */
@@ -426,9 +339,15 @@ async function setupStudioLaunch() {
 			const configurationElement = document.getElementById(mount.dataset.kumweStudio ?? "");
 			if (!(configurationElement instanceof HTMLScriptElement) || !region.contains(configurationElement)) throw new TypeError("The Content target has no associated deployment configuration.");
 			const configuration = imported.parseStudioDeploymentConfiguration(configurationElement);
-			if (configuration.transport?.kind !== "http") throw new TypeError("The Content target requires a hosted deployment.");
+			if (configuration.transport?.kind !== "http" || configuration.session === void 0) throw new TypeError("The Content target requires a hosted deployment.");
+			const targets = region.querySelectorAll(configuration.mount);
+			if (targets.length !== 1 || targets[0] !== mount) throw new TypeError("The Content deployment must target this mount.");
+			const { routing, authentication } = configuration.transport;
+			if (routing.kind === "operation-map" && authentication.kind === "same-origin-session") client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
 			const registry = new imported.StudioAuthoringControlRegistry({ strictContentSecurityPolicy: true });
-			const messages = await localized;
+			const messages = client === void 0 ? void 0 : await shellMessages(client).catch((error) => {
+				console.error("Studio message catalogue unavailable; built-in labels remain.", error);
+			});
 			attached.observe(mount, { childList: true });
 			const handle = await imported.mountStudio(mount, configuration, {
 				root: region,
@@ -439,8 +358,9 @@ async function setupStudioLaunch() {
 			});
 			attached.disconnect();
 			shell = handle.element;
+			if (window.matchMedia("(max-width: 50rem)").matches && shell.currentPresentation === "maximized" && shell.snapshot?.capabilities.presentationStates.includes("inline")) shell.setPresentation("inline");
 			if (focusInMount && focusedElement() === null) focusRegionHeading(region);
-			if (client !== void 0 && deployment !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(deployment));
+			if (client !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(client.session));
 			reveal();
 		} catch (error) {
 			fail(error);
@@ -469,10 +389,17 @@ async function setupStudioLaunch() {
 		preview.markStale();
 	});
 	mount.addEventListener("studio-insert-request", (event) => {
-		if (shell === void 0 || deployment === void 0) return;
+		if (event.defaultPrevented) return;
+		const canvas = shell?.blueprintElement;
+		if (canvas === void 0 || client === void 0) {
+			event.preventDefault();
+			return;
+		}
 		try {
-			insertRequested(shell, event.detail, deployment.session.sessionGeneration);
+			const detail = event.detail;
+			insertStudioBlock(canvas, detail, client.session.sessionGeneration);
 		} catch (error) {
+			event.preventDefault();
 			console.error("Studio refused the requested block insertion.", error);
 		}
 	});

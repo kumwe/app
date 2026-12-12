@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import { gotoAfterRuntimeConvergence } from './support/runtime-convergence';
-import { openStudioAdvanced, openStudioPanel } from './support/studio-navigation';
+import { blockPaletteButton, openStudioAdvanced, openStudioPanel } from './support/studio-navigation';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL
   ?? 'browser-administrator@kumwe.test';
@@ -107,6 +107,7 @@ async function visiblePreviewCanvasPoint(
   shell: Locator,
   region: Locator,
   verticalAnchor: PreviewPointAnchor = 'center',
+  intent: 'press' | 'drop' = 'press',
 ): Promise<{ x: number; y: number }> {
   const [regionBox, stageBox] = await Promise.all([
     region.boundingBox(),
@@ -148,7 +149,20 @@ async function visiblePreviewCanvasPoint(
       ? bottom - edgeInset
       : top + visibleHeight / 2;
 
-  return { x: left + visibleWidth / 2, y };
+  // Studio captures the pointer on the source. It ranks drop destinations by geometry,
+  // including collection boundaries covered by an insertion affordance or child block.
+  if (intent === 'drop') return { x: left + visibleWidth / 2, y };
+
+  // Empty containers put a live Add button over their centre. Keep the requested drop edge, but
+  // start clicks and drags only where the measured region itself receives the pointer.
+  const x = await region.evaluate((element, band) => {
+    const root = element.getRootNode() as ShadowRoot;
+    return [0.5, 0.25, 0.75]
+      .map((fraction) => band.left + band.width * fraction)
+      .find((candidate) => root.elementFromPoint(candidate, band.y) === element);
+  }, { left, width: visibleWidth, y });
+  if (x === undefined) throw new Error('No visible point hits the requested preview region.');
+  return { x, y };
 }
 
 async function signIn(page: Page): Promise<void> {
@@ -305,20 +319,6 @@ async function previewFrame(page: Page): Promise<FrameLocator> {
   const frame = iframe.contentFrame();
   await expect(frame.locator('[data-kis-surface="core.administrator.content-editor"]')).toHaveCount(1);
   return frame;
-}
-
-async function blockPaletteButton(shell: Locator, blockType: string): Promise<Locator> {
-  await openStudioPanel(shell, 'blocks');
-  const index = await shell.evaluate((element, type) => {
-    const studio = element as HTMLElement & {
-      configuration?: { blockDefinitions: Array<{ type: string }> };
-    };
-    return studio.configuration?.blockDefinitions.findIndex((definition) => definition.type === type) ?? -1;
-  }, blockType);
-  expect(index, `Block ${blockType} must be present in the admitted authoring catalogue.`)
-    .toBeGreaterThanOrEqual(0);
-  return shell.getByRole('complementary', { name: 'Block palette' })
-    .locator('ul.palette').first().getByRole('button').nth(index);
 }
 
 async function documentNodeIds(shell: Locator): Promise<string[]> {
@@ -1018,6 +1018,43 @@ test('published lifecycle control sends the symmetric canonical unpublish envelo
   }
 });
 
+test('the composition editor saves a columns preset before an existing child and undoes it as one change', async ({
+  page,
+}) => {
+  const shell = await openDraftComposition(page);
+  const section = await persistCompositionChange(page, () => insertRoot(shell, 'Section'));
+  await openStudioPanel(shell, 'outline');
+  await shell.locator(`button.outline-entry[data-node-id="${section}"]`).click();
+  const grid = await persistCompositionChange(page, () => insertRoot(shell, 'Grid'));
+  expect(await childNodeIds(shell, section)).toEqual([grid]);
+
+  await openStudioPanel(shell, 'outline');
+  await shell.locator(`button.outline-entry[data-node-id="${grid}"]`).click();
+  await shell.locator('button.outline-add-before').click();
+  await persistCompositionChange(page, () => shell.locator('button.palette-columns[data-columns="2"]').click());
+  const children = await childNodeIds(shell, section);
+  expect(children).toEqual([expect.any(String), grid]);
+  const columns = children[0] ?? '';
+  expect(await authoredNodeState(shell, columns)).toMatchObject({
+    type: 'studio.core/columns',
+    properties: { columns: 2 },
+  });
+  const stacks = await childNodeIds(shell, columns);
+  expect(stacks).toHaveLength(2);
+  for (const stack of stacks) {
+    expect(await authoredNodeState(shell, stack)).toMatchObject({ type: 'studio.core/stack' });
+  }
+
+  await openStudioPanel(shell, 'canvas');
+  await persistCompositionChange(page, () => shell.getByRole('button', { name: 'Undo', exact: true }).click());
+  expect(await childNodeIds(shell, section)).toEqual([grid]);
+  await persistCompositionChange(page, () => shell.getByRole('button', { name: 'Redo', exact: true }).click());
+  await page.reload();
+  await expect(page.locator('[data-studio-composition-status]')).toHaveText('Studio is ready.');
+  expect(await childNodeIds(shell, section)).toEqual(children);
+  expect(await childNodeIds(shell, columns)).toEqual(stacks);
+});
+
 test('measured canvas select, reorder and reparent have keyboard parity', async ({ page }) => {
   const shell = await openDraftComposition(page);
   await clearCompositionRoots(page, shell);
@@ -1032,9 +1069,9 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
   });
 
   const firstSectionId = await insertRoot(shell, 'Section');
-  await shell.evaluate((element) => {
-    (element as HTMLElement & { selectNode(nodeId: string | undefined): void }).selectNode(undefined);
-  });
+  await openStudioPanel(shell, 'outline');
+  await shell.locator(`button.outline-entry[data-node-id="${firstSectionId}"]`).click();
+  await shell.locator('button.outline-add-after').click();
   const secondSectionId = await insertRoot(shell, 'Section');
   const firstSection = shell.locator(`button.outline-entry[data-node-id="${firstSectionId}"]`);
   const secondSection = shell.locator(`button.outline-entry[data-node-id="${secondSectionId}"]`);
@@ -1071,6 +1108,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
     shell,
     firstSectionRegion,
     'start',
+    'drop',
   );
 
   await page.mouse.move(secondSectionDragPoint.x, secondSectionDragPoint.y);
@@ -1106,7 +1144,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
   const commandsBeforeCancellation = (await recordedCommands(page)).length;
   await revealPreviewCanvasRegions(page, shell, [source, gridRegion]);
   const cancellationSourcePoint = await visiblePreviewCanvasPoint(page, shell, source);
-  const cancellationGridPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end');
+  const cancellationGridPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end', 'drop');
   await page.mouse.move(cancellationSourcePoint.x, cancellationSourcePoint.y);
   await page.mouse.down();
   await page.mouse.move(cancellationGridPoint.x, cancellationGridPoint.y, { steps: 8 });
@@ -1114,14 +1152,14 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
   await page.keyboard.press('Escape');
   await page.mouse.up();
   await expect(shell.locator('.preview-canvas-drop-indicator')).toHaveCount(0);
-  await expect(shell.locator('.assistive')).toContainText('Reorder cancelled.');
+  await expect(shell.locator('.assistive[aria-live="polite"]')).toContainText('Reorder cancelled.');
   expect(await documentRoots(shell)).toBe(rootsBeforeCancellation);
   expect((await recordedCommands(page)).length).toBe(commandsBeforeCancellation);
   expect(await nodeParentId(shell, stackId ?? '')).toBe(firstSectionId);
 
   await revealPreviewCanvasRegions(page, shell, [source, gridRegion]);
   const sourceAfterCancellationPoint = await visiblePreviewCanvasPoint(page, shell, source);
-  const gridAfterCancellationPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end');
+  const gridAfterCancellationPoint = await visiblePreviewCanvasPoint(page, shell, gridRegion, 'end', 'drop');
   await page.mouse.move(sourceAfterCancellationPoint.x, sourceAfterCancellationPoint.y);
   await page.mouse.down();
   await page.mouse.move(gridAfterCancellationPoint.x, gridAfterCancellationPoint.y, { steps: 8 });

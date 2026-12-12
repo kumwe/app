@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for zh-Hans, carrying 2650 messages.
+ * Compiled interface message catalogue for zh-Hans, carrying 2667 messages.
  *
  * Generated from zh-Hans.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => '值属于 {entry}；不属于可复用类型的一部分。',
     'core.studio.contextual.values-heading' => 'Content 值',
     'core.studio.contextual.workspace-size' => '工作区大小',
+    'core.studio.shell.add-block-after' => '在后面添加区块',
+    'core.studio.shell.add-block-before' => '在前面添加区块',
+    'core.studio.shell.add-block-into' => '向{slot}中添加区块',
+    'core.studio.shell.add-blocks-toggle' => '添加区块',
+    'core.studio.shell.add-columns' => '{count} 列',
+    'core.studio.shell.add-destination' => '正在向{destination}中添加',
+    'core.studio.shell.add-to-page' => '添加到页面',
     'core.studio.shell.announce-binding-removed' => '已移除 {port} 绑定',
     'core.studio.shell.announce-binding-set' => '已设置 {port} 绑定',
     'core.studio.shell.announce-canvas-mode' => '画布模式：{state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => '请先输入名称，然后再应用更改。',
     'core.studio.shell.announce-override-removed' => '已移除 {viewport} 视口中 {property} 的覆盖项',
     'core.studio.shell.announce-override-set' => '已设置 {viewport} 视口中 {property} 的覆盖项',
+    'core.studio.shell.announce-panel-layer' => '正在显示{label}的{layer}',
     'core.studio.shell.announce-pattern-applied' => '已应用模式 {pattern}',
     'core.studio.shell.announce-preview-reloaded' => '预览已重新加载（{reason}）。文档未发生变化。',
     'core.studio.shell.announce-preview-torn-down' => '预览已关闭（{reason}）。文档未发生变化。',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => '正在预览 {label} 视口',
     'core.studio.shell.block-actions' => '区块操作',
     'core.studio.shell.breadcrumb-label' => '选择路径',
+    'core.studio.shell.canvas-add-into' => '向{parent}的{slot}中添加区块',
+    'core.studio.shell.canvas-add-zones' => '空容器',
     'core.studio.shell.canvas-edit-toggle' => '选择并移动已渲染的区块',
     'core.studio.shell.canvas-empty' => '选择一个区块以开始编排。',
     'core.studio.shell.canvas-label' => 'Blueprint 结构',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => '下移',
     'core.studio.shell.move-slot-collection' => '{parent}：{slot} 插槽',
     'core.studio.shell.move-up' => '上移',
+    'core.studio.shell.outline-column-of' => '{label}，第 {position} 列（共 {count} 列）',
+    'core.studio.shell.outline-edit' => '编辑',
     'core.studio.shell.outline-empty' => '文档中有内容后，大纲将列出各个区块。',
     'core.studio.shell.outline-heading' => '大纲',
-    'core.studio.shell.outline-hint' => '方向键移动焦点。Alt+方向键 移动区块。Delete 删除区块。Ctrl+D 或 Cmd+D 复制区块。',
+    'core.studio.shell.outline-hint' => '方向键移动焦点。Alt+方向键 移动区块。Delete 删除区块。Ctrl+D 或 Cmd+D 复制区块。按右方向键打开容器或查看区块详情。按左方向键、返回或 Escape 即可返回。',
+    'core.studio.shell.outline-open' => '打开',
     'core.studio.shell.outline-slot' => '插槽：{slot}',
+    'core.studio.shell.outline-whole-tree' => '显示完整树状结构',
     'core.studio.shell.palette-heading' => '区块',
     'core.studio.shell.palette-label' => '区块面板',
+    'core.studio.shell.panel-back' => '返回',
+    'core.studio.shell.panel-back-to' => '返回到{label}',
+    'core.studio.shell.panel-page' => '页面',
     'core.studio.shell.patterns-heading' => '模式',
     'core.studio.shell.preview-closed' => '预览已断开连接。编辑功能仍然可用。',
     'core.studio.shell.preview-connecting' => '预览正在连接。',

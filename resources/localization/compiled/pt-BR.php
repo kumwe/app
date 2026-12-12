@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for pt-BR, carrying 2650 messages.
+ * Compiled interface message catalogue for pt-BR, carrying 2667 messages.
  *
  * Generated from pt-BR.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'Os valores pertencem a {entry}; eles não fazem parte do tipo reutilizável.',
     'core.studio.contextual.values-heading' => 'Valores de conteúdo',
     'core.studio.contextual.workspace-size' => 'Tamanho do espaço de trabalho',
+    'core.studio.shell.add-block-after' => 'Adicionar bloco depois',
+    'core.studio.shell.add-block-before' => 'Adicionar bloco antes',
+    'core.studio.shell.add-block-into' => 'Adicionar bloco em {slot}',
+    'core.studio.shell.add-blocks-toggle' => 'Adicionar blocos',
+    'core.studio.shell.add-columns' => '{count} colunas',
+    'core.studio.shell.add-destination' => 'Adicionando a {destination}',
+    'core.studio.shell.add-to-page' => 'Adicionar à página',
     'core.studio.shell.announce-binding-removed' => 'Vinculação de {port} removida',
     'core.studio.shell.announce-binding-set' => 'Vinculação de {port} definida',
     'core.studio.shell.announce-canvas-mode' => 'Modo de tela: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'Insira um nome antes de aplicar a alteração.',
     'core.studio.shell.announce-override-removed' => 'Substituição de {property} removida para o viewport {viewport}',
     'core.studio.shell.announce-override-set' => 'Substituição de {property} definida para o viewport {viewport}',
+    'core.studio.shell.announce-panel-layer' => 'Exibindo {layer} para {label}',
     'core.studio.shell.announce-pattern-applied' => 'Padrão {pattern} aplicado',
     'core.studio.shell.announce-preview-reloaded' => 'A prévia foi recarregada ({reason}). O documento permanece inalterado.',
     'core.studio.shell.announce-preview-torn-down' => 'A prévia foi fechada ({reason}). O documento permanece inalterado.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'Visualizando o viewport {label}',
     'core.studio.shell.block-actions' => 'Ações do bloco',
     'core.studio.shell.breadcrumb-label' => 'Caminho de seleção',
+    'core.studio.shell.canvas-add-into' => 'Adicionar bloco em {slot} de {parent}',
+    'core.studio.shell.canvas-add-zones' => 'Contêineres vazios',
     'core.studio.shell.canvas-edit-toggle' => 'Selecionar e mover blocos renderizados',
     'core.studio.shell.canvas-empty' => 'Escolha um bloco para começar a compor.',
     'core.studio.shell.canvas-label' => 'Estrutura do Blueprint',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'Mover para baixo',
     'core.studio.shell.move-slot-collection' => '{parent}: slot {slot}',
     'core.studio.shell.move-up' => 'Mover para cima',
+    'core.studio.shell.outline-column-of' => '{label}, coluna {position} de {count}',
+    'core.studio.shell.outline-edit' => 'Editar',
     'core.studio.shell.outline-empty' => 'O esquema lista os blocos assim que o documento tiver conteúdo.',
     'core.studio.shell.outline-heading' => 'Esquema',
-    'core.studio.shell.outline-hint' => 'As teclas de seta movem o foco. Alt+Seta move o bloco. Delete o remove. Ctrl+D ou Cmd+D o duplica.',
+    'core.studio.shell.outline-hint' => 'As teclas de seta movem o foco. Alt+Seta move o bloco. Delete o remove. Ctrl+D ou Cmd+D o duplica. A seta para a direita abre um contêiner ou os detalhes de um bloco. Para voltar, pressione a seta para a esquerda, Voltar ou Escape.',
+    'core.studio.shell.outline-open' => 'Abrir',
     'core.studio.shell.outline-slot' => 'Slot: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'Mostrar toda a árvore',
     'core.studio.shell.palette-heading' => 'Blocos',
     'core.studio.shell.palette-label' => 'Paleta de blocos',
+    'core.studio.shell.panel-back' => 'Voltar',
+    'core.studio.shell.panel-back-to' => 'Voltar para {label}',
+    'core.studio.shell.panel-page' => 'Página',
     'core.studio.shell.patterns-heading' => 'Padrões',
     'core.studio.shell.preview-closed' => 'A prévia está desconectada. A edição permanece disponível.',
     'core.studio.shell.preview-connecting' => 'A prévia está conectando.',

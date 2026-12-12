@@ -53,12 +53,12 @@ until then, which is why every version below is exact.
 
 ## Current App pin
 
-App pins the eight-package Studio `0.1.0-beta.9` family with `kumwe/producer` `0.6.0` and
-`kumwe/extension-sdk` `0.3.6`. The exact Studio bytes are recorded in
+App pins the eight-package Studio `0.1.0-beta.11` family with `kumwe/producer` `0.7.0` and
+`kumwe/extension-sdk` `0.3.7`. The exact Studio bytes are recorded in
 [`resources/studio-contract/PIN.json`](../../resources/studio-contract/PIN.json); the package locks and
 `ContainerFactory::studioContextualAuthoringQualification()` bind the coordinated implementation.
 The [App host record](../studio-composition-authoring.md#current-app-truth) describes the implemented
-contextual journey and its remaining preview, extension and packaged-acceptance boundaries.
+contextual journey and its packaged browser check and remaining preview and extension boundaries.
 
 ## Historical pin and release assessment — 2026-09-24 to 2026-09-28
 

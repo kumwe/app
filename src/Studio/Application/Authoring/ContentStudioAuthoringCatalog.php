@@ -7,6 +7,7 @@ namespace Kumwe\App\Studio\Application\Authoring;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionCatalog;
 use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
+use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
 use Kumwe\Localization\Application\Translator;
 use Kumwe\Producer\Canonical\CanonicalJson;
 use LogicException;
@@ -168,13 +169,16 @@ final readonly class ContentStudioAuthoringCatalog
     /**
      * The exact contribution dependencies the Content authoring target declares.
      *
-     * @return  list<stdClass>  Schema-valid `contributionDependency` members, all required.
+     * @return  list<stdClass>  Schema-valid contribution dependencies, all required.
+     *
+     * @throws  LogicException  When a child type named by the layout options cannot be resolved.
      *
      * @since   2.0.0
      */
     public function contributionDependencies(): array
     {
         $dependencies = [];
+        $blockTypes = [];
         foreach ($this->contributionPayloads() as $payload) {
             $kind = $payload->kind;
             $id = $kind === 'block-definition' ? $payload->type : $payload->id;
@@ -182,12 +186,19 @@ final readonly class ContentStudioAuthoringCatalog
             if (!is_string($kind) || !is_string($id) || !is_string($version)) {
                 continue;
             }
+            if ($kind === 'block-definition') {
+                $blockTypes[] = $id;
+            }
             $dependencies[] = (object) [
                 'kind' => $kind,
                 'id' => $id,
                 'versions' => $version,
                 'required' => true,
             ];
+        }
+
+        if (array_diff(StudioContentFieldBlockRenderer::BLOCK_TYPES, $blockTypes) !== []) {
+            throw new LogicException('A Studio layout child is unavailable as a required block definition.');
         }
 
         return $dependencies;
@@ -204,6 +215,7 @@ final readonly class ContentStudioAuthoringCatalog
     {
         return 'contributions-' . substr(hash('sha256', CanonicalJson::stringify((object) [
             'blocks' => $this->blockLocks(),
+            'coreLayout' => $this->core->coreLayout,
             'payloads' => $this->contributionPayloads(),
             'release' => $this->core->release,
         ])), 0, 24);
@@ -218,7 +230,10 @@ final readonly class ContentStudioAuthoringCatalog
      */
     public function declaration(): stdClass
     {
-        return ContentStudioAuthoringDocuments::declaration($this->contributionDependencies());
+        return ContentStudioAuthoringDocuments::declaration(
+            $this->contributionDependencies(),
+            $this->core->coreLayout,
+        );
     }
 
     /**

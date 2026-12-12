@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for af, carrying 2650 messages.
+ * Compiled interface message catalogue for af, carrying 2667 messages.
  *
  * Generated from af.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'Waardes behoort aan {entry}; hulle is nie deel van die herbruikbare tipe nie.',
     'core.studio.contextual.values-heading' => 'Inhoudwaardes',
     'core.studio.contextual.workspace-size' => 'Werkspasiegrootte',
+    'core.studio.shell.add-block-after' => 'Voeg blok ná hierdie blok in',
+    'core.studio.shell.add-block-before' => 'Voeg blok voor hierdie blok in',
+    'core.studio.shell.add-block-into' => 'Voeg blok in {slot} by',
+    'core.studio.shell.add-blocks-toggle' => 'Voeg blokke by',
+    'core.studio.shell.add-columns' => '{count} kolomme',
+    'core.studio.shell.add-destination' => 'Voeg by {destination}',
+    'core.studio.shell.add-to-page' => 'Voeg by bladsy',
     'core.studio.shell.announce-binding-removed' => 'Die {port}-binding is verwyder',
     'core.studio.shell.announce-binding-set' => 'Die {port}-binding is gestel',
     'core.studio.shell.announce-canvas-mode' => 'Kanvasmodus: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'Voer ’n naam in voordat jy die verandering toepas.',
     'core.studio.shell.announce-override-removed' => 'Die {property}-oorskrywing vir die {viewport}-kykvenster verwyder',
     'core.studio.shell.announce-override-set' => 'Die {property}-oorskrywing vir die {viewport}-kykvenster gestel',
+    'core.studio.shell.announce-panel-layer' => '{layer} vir {label} word gewys',
     'core.studio.shell.announce-pattern-applied' => 'Die {pattern}-patroon toegepas',
     'core.studio.shell.announce-preview-reloaded' => 'Die voorskou het herlaai ({reason}). Die dokument is ongewysig.',
     'core.studio.shell.announce-preview-torn-down' => 'Die voorskou het gesluit ({reason}). Die dokument is ongewysig.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'Voorskou van die {label}-kykvenster',
     'core.studio.shell.block-actions' => 'Blokaksies',
     'core.studio.shell.breadcrumb-label' => 'Keusepad',
+    'core.studio.shell.canvas-add-into' => 'Voeg blok in {slot} van {parent} by',
+    'core.studio.shell.canvas-add-zones' => 'Leë houers',
     'core.studio.shell.canvas-edit-toggle' => 'Kies en skuif vertoonde blokke',
     'core.studio.shell.canvas-empty' => 'Kies ’n blok om te begin saamstel.',
     'core.studio.shell.canvas-label' => 'Blueprint-struktuur',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'Skuif af',
     'core.studio.shell.move-slot-collection' => '{parent}: {slot}-gleuf',
     'core.studio.shell.move-up' => 'Skuif op',
+    'core.studio.shell.outline-column-of' => '{label}, kolom {position} van {count}',
+    'core.studio.shell.outline-edit' => 'Wysig',
     'core.studio.shell.outline-empty' => 'Die uiteensetting lys blokke sodra die dokument inhoud het.',
     'core.studio.shell.outline-heading' => 'Uiteensetting',
-    'core.studio.shell.outline-hint' => 'Pyltjiesleutels skuif fokus. Alt+Arrow skuif die blok. Delete verwyder dit. Ctrl+D of Cmd+D dupliseer dit.',
+    'core.studio.shell.outline-hint' => 'Pyltjiesleutels skuif fokus. Alt+Arrow skuif die blok. Delete verwyder dit. Ctrl+D of Cmd+D dupliseer dit. Die regspyltjie maak ’n houer of ’n blok se besonderhede oop. Gebruik die linkspyltjie, Terug of Escape om terug te gaan.',
+    'core.studio.shell.outline-open' => 'Maak oop',
     'core.studio.shell.outline-slot' => 'Gleuf: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'Wys die hele boomstruktuur',
     'core.studio.shell.palette-heading' => 'Blokke',
     'core.studio.shell.palette-label' => 'Blokpalet',
+    'core.studio.shell.panel-back' => 'Terug',
+    'core.studio.shell.panel-back-to' => 'Terug na {label}',
+    'core.studio.shell.panel-page' => 'Bladsy',
     'core.studio.shell.patterns-heading' => 'Patrone',
     'core.studio.shell.preview-closed' => 'Voorskou is ontkoppel. Wysiging bly beskikbaar.',
     'core.studio.shell.preview-connecting' => 'Voorskou is besig om te koppel.',

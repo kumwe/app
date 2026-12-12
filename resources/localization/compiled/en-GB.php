@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for en-GB, carrying 2650 messages.
+ * Compiled interface message catalogue for en-GB, carrying 2667 messages.
  *
  * Generated from en-GB.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'Values belong to {entry}; they are not part of the reusable type.',
     'core.studio.contextual.values-heading' => 'Content values',
     'core.studio.contextual.workspace-size' => 'Workspace size',
+    'core.studio.shell.add-block-after' => 'Add block after',
+    'core.studio.shell.add-block-before' => 'Add block before',
+    'core.studio.shell.add-block-into' => 'Add block into {slot}',
+    'core.studio.shell.add-blocks-toggle' => 'Add blocks',
+    'core.studio.shell.add-columns' => '{count} columns',
+    'core.studio.shell.add-destination' => 'Adding to {destination}',
+    'core.studio.shell.add-to-page' => 'Add to page',
     'core.studio.shell.announce-binding-removed' => 'Removed the {port} binding',
     'core.studio.shell.announce-binding-set' => 'Set the {port} binding',
     'core.studio.shell.announce-canvas-mode' => 'Canvas mode: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'Enter a name before applying the change.',
     'core.studio.shell.announce-override-removed' => 'Removed the {property} override for the {viewport} viewport',
     'core.studio.shell.announce-override-set' => 'Set the {property} override for the {viewport} viewport',
+    'core.studio.shell.announce-panel-layer' => 'Showing {layer} for {label}',
     'core.studio.shell.announce-pattern-applied' => 'Applied the {pattern} pattern',
     'core.studio.shell.announce-preview-reloaded' => 'The preview reloaded ({reason}). The document is unchanged.',
     'core.studio.shell.announce-preview-torn-down' => 'The preview closed ({reason}). The document is unchanged.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'Previewing the {label} viewport',
     'core.studio.shell.block-actions' => 'Block actions',
     'core.studio.shell.breadcrumb-label' => 'Selection path',
+    'core.studio.shell.canvas-add-into' => 'Add block into {slot} of {parent}',
+    'core.studio.shell.canvas-add-zones' => 'Empty containers',
     'core.studio.shell.canvas-edit-toggle' => 'Select and move rendered blocks',
     'core.studio.shell.canvas-empty' => 'Choose a block to begin composing.',
     'core.studio.shell.canvas-label' => 'Blueprint structure',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'Move down',
     'core.studio.shell.move-slot-collection' => '{parent}: {slot} slot',
     'core.studio.shell.move-up' => 'Move up',
+    'core.studio.shell.outline-column-of' => '{label}, column {position} of {count}',
+    'core.studio.shell.outline-edit' => 'Edit',
     'core.studio.shell.outline-empty' => 'The outline lists blocks once the document has content.',
     'core.studio.shell.outline-heading' => 'Outline',
-    'core.studio.shell.outline-hint' => 'Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it.',
+    'core.studio.shell.outline-hint' => 'Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container, or a block\'s details. Arrow Left, Back or Escape returns.',
+    'core.studio.shell.outline-open' => 'Open',
     'core.studio.shell.outline-slot' => 'Slot: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'Show whole tree',
     'core.studio.shell.palette-heading' => 'Blocks',
     'core.studio.shell.palette-label' => 'Block palette',
+    'core.studio.shell.panel-back' => 'Back',
+    'core.studio.shell.panel-back-to' => 'Back to {label}',
+    'core.studio.shell.panel-page' => 'Page',
     'core.studio.shell.patterns-heading' => 'Patterns',
     'core.studio.shell.preview-closed' => 'Preview is disconnected. Editing remains available.',
     'core.studio.shell.preview-connecting' => 'Preview is connecting.',

@@ -39,6 +39,7 @@ use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Application\Projection\RecordAuthorizedStudioContentFieldDisclosure;
 use Kumwe\App\Studio\Domain\Artifact\StoredStudioArtifact;
+use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
 use Kumwe\Extension\Spi\Contribution\CanonicalCompositionDocument;
@@ -525,6 +526,10 @@ final class StudioPublishedContentRendererTest extends TestCase
         $guard->assertPublishable(SiteContext::default(), $valid);
         self::addToAssertionCount(1);
 
+        $stale = self::copy($valid);
+        $stale->dependencyLock->blocks[0]->revision = 'layout-grid-r1';
+        $this->assertPublicationDiagnostic($guard, $stale, 'studio.artifact/block-renderer-unavailable');
+
         $invalidProperty = self::copy($valid);
         $invalidProperty->roots[0]->properties->columns = 0;
         $this->assertPublicationDiagnostic(
@@ -572,12 +577,18 @@ final class StudioPublishedContentRendererTest extends TestCase
      */
     public function testPublicationEnforcesSignedExtensionBlockSemanticsAndWithdrawal(): void
     {
-        [$registries, $owner] = self::manifestSixRegistries();
+        [$registries, $owner] = self::manifestSixRegistries(withCore: true);
         $theme = $this->theme();
         $guard = $this->guard($theme, registries: $registries);
         $valid = $this->extensionGridBlueprint($theme);
         $guard->assertPublishable(SiteContext::default(), $valid);
         self::addToAssertionCount(1);
+
+        // A renderer-backed extension root is still outside the host layout's exact slot list.
+        $nested = $this->coreGridBlueprint($theme, 1);
+        $nested->dependencyLock->blocks[] = $valid->dependencyLock->blocks[0];
+        $nested->roots[0]->slots->items[] = $valid->roots[0];
+        $this->assertPublicationDiagnostic($guard, $nested, 'studio.artifact/blueprint-incompatible');
 
         $missingRequiredProperties = self::copy($valid);
         $missingRequiredProperties->roots[0]->properties = new stdClass();
@@ -881,7 +892,7 @@ final class StudioPublishedContentRendererTest extends TestCase
         array_unshift($document->dependencyLock->blocks, (object) [
             'type' => 'studio.core/grid',
             'version' => '1.0.0',
-            'revision' => 'layout-grid-r1',
+            'revision' => StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/grid']->revision,
         ]);
         $document->roots = [(object) [
             'id' => 'layout-grid',
@@ -931,6 +942,7 @@ final class StudioPublishedContentRendererTest extends TestCase
      *
      * @param   (callable(stdClass): void)|null  $mutate    Optional schema-valid definition mutation.
      * @param   BlockRenderer|null               $renderer  Optional preview renderer replacing the default.
+     * @param   bool                             $withCore  Whether to exercise nesting in a live App layout.
      *
      * @return  array{ExtensionContributionRegistrySet, ContributionOwner}  Mutable live registries and their
      *          extension owner for withdrawal proof.
@@ -940,6 +952,7 @@ final class StudioPublishedContentRendererTest extends TestCase
     private static function manifestSixRegistries(
         ?callable $mutate = null,
         ?object $renderer = null,
+        bool $withCore = false,
     ): array {
         $path = dirname(__DIR__, 5)
             . '/vendor/kumwe/extension-sdk/resources/fixtures/generations/manifest-6/kumwe.json';
@@ -960,7 +973,7 @@ final class StudioPublishedContentRendererTest extends TestCase
         $registries = new ExtensionContributionRegistrySet(
             new DeterministicCanonicalEncoder(),
             new SdkFieldConfigurationAdmission(),
-            withCore: false,
+            withCore: $withCore,
         );
         $document = new CanonicalCompositionDocument(
             CanonicalCompositionKind::BlockDefinition,

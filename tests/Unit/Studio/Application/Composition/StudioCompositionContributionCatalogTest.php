@@ -14,6 +14,7 @@ use Kumwe\App\Extension\Runtime\TrustEnforcingStudioPreviewBlockRenderer;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionCatalog;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionProjection;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionLockMismatch;
+use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
 use Kumwe\Extension\Spi\Contribution\CanonicalCompositionDocument;
@@ -26,6 +27,7 @@ use Kumwe\Extension\Spi\Contribution\CompositionHostBinding;
 use Kumwe\Contribution\ContributionOwner;
 use Kumwe\Producer\Canonical\CanonicalJson;
 use Kumwe\Producer\Schema\StudioContractResources;
+use Kumwe\App\Tests\Support\ManifestSixExtensionFixture;
 use Kumwe\App\Tests\Support\TrustFencedStudioPreviewRenderers;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -114,7 +116,7 @@ final class StudioCompositionContributionCatalogTest extends TestCase
         $exactSection = (object) [
             'type' => 'studio.core/section',
             'version' => '1.0.0',
-            'revision' => 'layout-section-r1',
+            'revision' => StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/section']->revision,
         ];
 
         $exact = $catalog->project([], ['core.renderer/field', 'core.renderer/layout'], [$exactSection]);
@@ -143,7 +145,7 @@ final class StudioCompositionContributionCatalogTest extends TestCase
         $catalog->project([], ['core.renderer/field', 'core.renderer/layout'], [(object) [
             'type' => 'studio.core/section',
             'version' => '1.0.0',
-            'revision' => 'layout-section-r0',
+            'revision' => 'layout-section-r1',
         ]]);
     }
 
@@ -168,7 +170,7 @@ final class StudioCompositionContributionCatalogTest extends TestCase
         $catalog->project([], ['core.renderer/field', 'core.renderer/layout'], [(object) [
             'type' => 'studio.core/section',
             'version' => '0.9.0',
-            'revision' => 'layout-section-r1',
+            'revision' => StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/section']->revision,
         ]]);
     }
 
@@ -244,10 +246,33 @@ final class StudioCompositionContributionCatalogTest extends TestCase
         );
         $registries->canonicalCompositionDocuments()->register($owner, $canonical);
         $registries->compositionHostBindings()->register($owner, $binding);
+        // A pattern without its own capability cannot grant access to the protected grid.
+        $pattern = ManifestSixExtensionFixture::gridPattern('acme.shop');
+        $stale = ManifestSixExtensionFixture::gridPattern('acme.shop');
+        $stale->id = 'acme.shop/stale-grid';
+        $stale->blockDependencies[0]->revision = 'grid-block-r0';
+        $incomplete = ManifestSixExtensionFixture::gridPattern('acme.shop');
+        $incomplete->id = 'acme.shop/undeclared-child';
+        $child = clone $incomplete->roots[0];
+        $child->id = 'price-child';
+        $child->type = 'acme.shop/price';
+        $child->slots = new stdClass();
+        $incomplete->roots[0]->slots->items[] = $child;
+        foreach ([$pattern, $stale, $incomplete] as $candidate) {
+            $registries->canonicalCompositionDocuments()->register($owner, new CanonicalCompositionDocument(
+                CanonicalCompositionKind::Pattern,
+                CanonicalJson::stringify($candidate),
+            ));
+            $registries->compositionHostBindings()->register($owner, new CompositionHostBinding(
+                CanonicalCompositionKind::Pattern,
+                $candidate->id,
+            ));
+        }
         $withoutRuntime = self::catalog($registries);
         $unsupported = $withoutRuntime->project([], ['core.renderer/field', 'core.renderer/layout']);
         self::assertNotContains('acme.shop/grid', self::blockTypes($unsupported));
         self::assertArrayNotHasKey('acme.shop/grid', $unsupported->blockRenderers);
+        self::assertNotContains($pattern->id, self::documentIds($unsupported, 'pattern'));
 
         $runtimeDefinition = new StudioPreviewRendererContribution($owner, '1.0.0', $canonical, $binding);
         $preview = new class implements StudioPreviewBlockRenderer {
@@ -284,6 +309,8 @@ final class StudioCompositionContributionCatalogTest extends TestCase
             'core.renderer/layout',
         ]);
         self::assertNotContains('acme.shop/grid', self::blockTypes($restricted));
+        self::assertNotContains($pattern->id, self::documentIds($restricted, 'pattern'));
+        self::assertArrayNotHasKey('pattern ' . $pattern->id, $restricted->owners);
         self::assertArrayNotHasKey('block-definition acme.shop/grid', $restricted->owners);
         self::assertSame('acme.shop/preview-grid', $restricted->blockRenderers['acme.shop/grid']);
         $extensionLock = array_values(array_filter(
@@ -298,6 +325,12 @@ final class StudioCompositionContributionCatalogTest extends TestCase
             $restricted->blockLocks,
         );
         self::assertContains('acme.shop/grid', self::blockTypes($privileged));
+        self::assertContains($pattern->id, self::documentIds($privileged, 'pattern'));
+        self::assertSame('acme/shop', $privileged->owners['pattern ' . $pattern->id]);
+        self::assertNotContains($stale->id, self::documentIds($privileged, 'pattern'));
+        self::assertNotContains($incomplete->id, self::documentIds($privileged, 'pattern'));
+        $fresh = $catalog->project(['acme.shop.catalog.edit' => true], ['core.renderer/field', 'core.renderer/layout']);
+        self::assertSame(self::documentIds($privileged, 'pattern'), self::documentIds($fresh, 'pattern'));
         self::assertSame('acme/shop', $privileged->owners['block-definition acme.shop/grid']);
         self::assertEquals($restricted->blockLocks, $privileged->blockLocks);
         self::assertSame($restricted->blockRenderers, $privileged->blockRenderers);

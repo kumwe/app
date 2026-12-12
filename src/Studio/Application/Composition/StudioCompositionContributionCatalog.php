@@ -39,9 +39,9 @@ final readonly class StudioCompositionContributionCatalog
     }
 
     /**
-     * Return all six active kinds, omitting only blocks the host cannot render or find in an
-     * existing Blueprint's immutable dependency lock. Actor capabilities affect only presented
-     * authoring documents; they never narrow the deployment-derived lock or renderer metadata.
+     * Return all six active kinds. Offer a pattern only when the author can use each block it
+     * expands into at the declared coordinate. Actor capabilities affect only presented authoring
+     * documents and never narrow the deployment-derived lock or renderer metadata.
      *
      * @param   array<string, true>  $capabilities  Current actor's capability lookup.
      * @param   list<string>         $renderers     Exact renderer capabilities implemented by this host.
@@ -85,6 +85,7 @@ final readonly class StudioCompositionContributionCatalog
         $owners = [];
         $blockLocks = [];
         $blockRenderers = [];
+        $authoringLocks = [];
         foreach ($this->registries->canonicalCompositionDocuments()->entries() as $entry) {
             $definition = $entry['definition'];
             if (!$definition instanceof CanonicalCompositionDocument) {
@@ -100,6 +101,7 @@ final readonly class StudioCompositionContributionCatalog
             ) {
                 continue;
             }
+            $permitted = $binding->capability === null || isset($capabilities[$binding->capability]);
             if ($definition->kind === CanonicalCompositionKind::BlockDefinition) {
                 $document = $definition->document();
                 $lock = self::blockLock($document);
@@ -149,22 +151,25 @@ final readonly class StudioCompositionContributionCatalog
                 }
                 $blockLocks[$lock['type']] = (object) $lock;
                 $blockRenderers[$lock['type']] = $rendererCapability;
+                if ($permitted) {
+                    $authoringLocks[$lock['type']] = ['version' => $lock['version'], 'revision' => $lock['revision']];
+                }
             }
-            if (
-                $binding->capability !== null
-                && !isset($capabilities[$binding->capability])
-            ) {
-                continue;
-            }
-            if (
-                $definition->kind === CanonicalCompositionKind::Pattern
-                && $lockMap !== null
-                && !self::patternIsLocked($definition->document(), $lockMap)
-            ) {
+            if (!$permitted) {
                 continue;
             }
             $documents[$definition->identifier()] = $definition->document();
             $owners[$definition->identifier()] = $entry['owner']->identifier();
+        }
+        // Resolve after all owners have contributed. An unavailable dependency must withdraw just
+        // its pattern, even on a blank start with no stored lock, or Studio refuses the whole mount.
+        foreach ($documents as $identifier => $document) {
+            if (
+                $document->kind === CanonicalCompositionKind::Pattern->value
+                && !self::patternIsLocked($document, $authoringLocks)
+            ) {
+                unset($documents[$identifier], $owners[$identifier]);
+            }
         }
         ksort($documents, SORT_STRING);
         ksort($owners, SORT_STRING);
@@ -233,31 +238,6 @@ final readonly class StudioCompositionContributionCatalog
     }
 
     /**
-     * Decide whether one pattern dependency exactly matches an immutable block lock.
-     *
-     * @param   stdClass                                                 $candidate  Canonical block dependency.
-     * @param   array<string, array{version: string, revision: string}>  $locks      Exact lock lookup.
-     *
-     * @return  bool  True only for an exact type, version, and revision match.
-     *
-     * @since   2.0.0
-     */
-    private static function isLocked(stdClass $candidate, array $locks): bool
-    {
-        $type = $candidate->type ?? null;
-        $version = $candidate->version ?? null;
-        $revision = $candidate->revision ?? null;
-        if (!is_string($type) || !is_string($version) || !is_string($revision)) {
-            return false;
-        }
-        $locked = $locks[$type] ?? null;
-
-        return $locked !== null
-            && $locked['version'] === $version
-            && $locked['revision'] === $revision;
-    }
-
-    /**
      * Decide whether every block required by one pattern is exactly locked.
      *
      * @param   stdClass                                                 $document  Canonical pattern document.
@@ -273,9 +253,53 @@ final readonly class StudioCompositionContributionCatalog
         if (!is_array($dependencies)) {
             return false;
         }
+        $versions = [];
         foreach ($dependencies as $dependency) {
-            if (!$dependency instanceof stdClass || !self::isLocked($dependency, $locks)) {
+            $coordinate = $dependency instanceof stdClass ? self::blockLock($dependency) : null;
+            if ($coordinate === null) {
                 return false;
+            }
+            $type = $coordinate['type'];
+            $lock = $locks[$type] ?? null;
+            if (
+                $lock === null
+                || $lock['version'] !== $coordinate['version']
+                || $lock['revision'] !== $coordinate['revision']
+            ) {
+                return false;
+            }
+            $versions[$type] = $coordinate['version'];
+        }
+
+        return is_array($document->roots) && self::nodesAreDeclared($document->roots, $versions);
+    }
+
+    /**
+     * A pattern may only expand to blocks named in its own dependency list, including nested slots.
+     *
+     * @param   array<mixed>          $nodes     Schema-validated pattern roots or slot children.
+     * @param   array<string,string>  $versions  Exact admitted block versions by type.
+     *
+     * @return  bool  Whether every inserted node has its declared block version.
+     *
+     * @since   2.0.0
+     */
+    private static function nodesAreDeclared(array $nodes, array $versions): bool
+    {
+        foreach ($nodes as $node) {
+            if (
+                !$node instanceof stdClass
+                || !is_string($node->type)
+                || !isset($versions[$node->type])
+                || $versions[$node->type] !== $node->version
+                || !$node->slots instanceof stdClass
+            ) {
+                return false;
+            }
+            foreach (get_object_vars($node->slots) as $children) {
+                if (!is_array($children) || !self::nodesAreDeclared($children, $versions)) {
+                    return false;
+                }
             }
         }
 

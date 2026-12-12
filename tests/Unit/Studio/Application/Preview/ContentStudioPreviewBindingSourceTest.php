@@ -706,7 +706,11 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
             'status' => 'draft',
             'model' => $model,
             'dependencyLock' => (object) ['blocks' => [
-                (object) ['type' => 'studio.core/section', 'version' => '1.0.0', 'revision' => 'layout-section-r1'],
+                (object) [
+                    'type' => 'studio.core/section',
+                    'version' => '1.0.0',
+                    'revision' => StudioCoreCatalog::bundled()->layoutDefinitions['studio.core/section']->revision,
+                ],
                 (object) ['type' => 'core/field-text', 'version' => '1.0.0', 'revision' => 'core-block-r2'],
             ]],
             'roots' => $roots,

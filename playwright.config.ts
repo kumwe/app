@@ -108,6 +108,8 @@ export default defineConfig({
   reporter: process.env.CI
     ? [
         ['line'],
+        // Surface failed calls at their source lines even when a full trace archive is large.
+        ...(process.env.GITHUB_ACTIONS ? [['github'] as ['github']] : []),
         ['html', { outputFolder: 'test-results/playwright-report', open: 'never' }],
         ['json', { outputFile: 'test-results/browser-results.json' }],
       ]
@@ -123,7 +125,12 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/screenshots/{projectName}/{arg}{ext}',
   webServer: process.env.KUMWE_BROWSER_START_SERVER === '1'
     ? {
-        command: 'sh tools/development-server.sh',
+        // The installed package deliberately omits development tools. PHP's directory-index fallback
+        // handles the Content routes there and serves the package's own compiled assets directly.
+        command: process.env.KUMWE_BROWSER_APP_ROOT
+          ? 'php bin/kumwe extension:runtime:watch --once && php -S 127.0.0.1:8080 -t public'
+          : 'sh tools/development-server.sh',
+        cwd: process.env.KUMWE_BROWSER_APP_ROOT,
         url: `${process.env.KUMWE_BROWSER_BASE_URL ?? 'http://127.0.0.1:8080'}/health/ready`,
         reuseExistingServer: false,
         timeout: 30_000,

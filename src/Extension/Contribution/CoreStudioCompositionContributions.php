@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Extension\Contribution;
 
+use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\Extension\Spi\Contribution\CompositionHostBinding;
 use Kumwe\Extension\Spi\Contribution\CanonicalCompositionKind;
 use Kumwe\Extension\Spi\Contribution\CanonicalCompositionDocument;
@@ -17,19 +18,6 @@ use stdClass;
  */
 final class CoreStudioCompositionContributions
 {
-    /**
-     * Canonical core structural block types keyed by identifier and mapped to their local names.
-     *
-     * @var    array<string, string>
-     * @since  2.0.0
-     */
-    private const array LAYOUT_BLOCKS = [
-        'studio.core/section' => 'section',
-        'studio.core/stack' => 'stack',
-        'studio.core/grid' => 'grid',
-        'studio.core/columns' => 'columns',
-    ];
-
     /**
      * Canonical core Content-field block types keyed by identifier and mapped to their local names.
      *
@@ -59,8 +47,9 @@ final class CoreStudioCompositionContributions
      */
     public static function register(CoreContributionRegistrar $registrar): void
     {
-        foreach (self::LAYOUT_BLOCKS as $type => $local) {
-            self::document($registrar, CanonicalCompositionKind::BlockDefinition, self::layoutBlock($type, $local));
+        $catalog = StudioCoreCatalog::bundled();
+        foreach ($catalog->layoutDefinitions as $type => $definition) {
+            self::document($registrar, CanonicalCompositionKind::BlockDefinition, $definition);
             $registrar->compositionHostBinding(new CompositionHostBinding(
                 CanonicalCompositionKind::BlockDefinition,
                 $type,
@@ -75,7 +64,8 @@ final class CoreStudioCompositionContributions
                 'core.renderer/field',
             ));
         }
-        foreach (self::otherDocuments() as [$kind, $document]) {
+        $section = $catalog->layoutDefinitions['studio.core/section'];
+        foreach (self::otherDocuments($section) as [$kind, $document]) {
             $canonical = self::document($registrar, $kind, $document);
             $registrar->compositionHostBinding(new CompositionHostBinding(
                 $kind,
@@ -197,106 +187,25 @@ final class CoreStudioCompositionContributions
     }
 
     /**
-     * Reproduce the coordinated Studio core layout declaration without bypassing the owned registry.
-     *
-     * @param   string  $type   Exact canonical block type.
-     * @param   string  $local  Local layout family name.
-     *
-     * @return  stdClass  Canonical alpha.11 layout block document.
-     *
-     * @since   2.0.0
-     */
-    private static function layoutBlock(string $type, string $local): stdClass
-    {
-        $properties = [
-            'alignment' => (object) ['enum' => ['center', 'end', 'start', 'stretch']],
-            'spacing' => (object) ['enum' => ['comfortable', 'compact', 'none', 'spacious']],
-            'visibility' => (object) ['enum' => ['hidden', 'visible']],
-        ];
-        $controls = ['layout-alignment', 'layout-spacing', 'layout-visibility'];
-        if ($local === 'stack') {
-            $properties['direction'] = (object) ['enum' => ['block', 'inline']];
-            $controls[] = 'layout-direction';
-        }
-        if (in_array($local, ['grid', 'columns'], true)) {
-            $properties['collapse'] = (object) ['enum' => ['preserve', 'stack', 'wrap']];
-            $properties['columns'] = (object) ['maximum' => 12, 'minimum' => 1, 'type' => 'integer'];
-            $controls[] = 'layout-collapse';
-        }
-        $accepted = array_merge(array_keys(self::LAYOUT_BLOCKS), array_keys(self::FIELD_BLOCKS));
-        sort($accepted, SORT_STRING);
-
-        return (object) [
-            'accessibility' => (object) [
-                'accessibleName' => $local === 'section' ? 'derived' : 'not-applicable',
-                'category' => $local === 'section' ? 'landmark' : 'structural',
-                'keyboard' => self::message(
-                    'layout-keyboard',
-                    'Use the outline commands to insert, move, and reorder layout children.',
-                ),
-                'outputChecks' => ['studio.check/reading-order', 'studio.check/reflow'],
-                'reducedMotion' => 'not-applicable',
-            ],
-            'category' => 'studio.category/layout',
-            'contractVersion' => '0.1-draft',
-            'editingModes' => ['blueprint', 'content'],
-            'icon' => (object) ['kind' => 'symbol', 'value' => $local],
-            'kind' => 'block-definition',
-            'label' => (object) [
-                'key' => 'studio.blocks/' . $local,
-                'defaultMessage' => ucfirst($local),
-            ],
-            'owner' => (object) ['id' => 'studio.core/blocks', 'version' => '1.0.0'],
-            'ports' => [],
-            'propertyControls' => array_map(static fn (string $control): stdClass => (object) [
-                'control' => 'studio.control/' . $control,
-                'property' => substr($control, strlen('layout-')),
-            ], $controls),
-            'propertySchema' => (object) [
-                'additionalProperties' => false,
-                'properties' => (object) $properties,
-                'type' => 'object',
-            ],
-            'rendererRequirements' => [
-                (object) ['surface' => 'web', 'capability' => 'core.renderer/layout', 'versions' => '^1.0.0'],
-                (object) ['surface' => 'preview', 'capability' => 'core.renderer/layout', 'versions' => '^1.0.0'],
-            ],
-            'revision' => 'layout-' . $local . '-r1',
-            'slots' => [(object) [
-                'accepts' => (object) ['types' => $accepted],
-                'id' => $local === 'section' ? 'content' : 'items',
-                'label' => (object) [
-                    'key' => $local === 'section' ? 'studio.blocks/section-content' : 'studio.blocks/layout-items',
-                    'defaultMessage' => $local === 'section' ? 'Content' : 'Items',
-                ],
-                'maximum' => 100,
-                'minimum' => 0,
-                'ordered' => true,
-            ]],
-            'themeControls' => $controls,
-            'type' => $type,
-            'version' => '1.0.0',
-        ];
-    }
-
-    /**
      * Build the five remaining canonical contribution kinds.
+     *
+     * @param   stdClass  $section  Exact Studio layout definition required by the empty section pattern.
      *
      * @return  list<array{CanonicalCompositionKind, stdClass}>
      *
      * @since   2.0.0
      */
-    private static function otherDocuments(): array
+    private static function otherDocuments(stdClass $section): array
     {
         $owner = (object) ['id' => 'studio.core/blocks', 'version' => '1.0.0'];
 
         return [
             [CanonicalCompositionKind::Pattern, (object) [
                 'contractVersion' => '0.1-draft', 'kind' => 'pattern',
-                'id' => 'core/pattern-empty-section', 'version' => '1.0.0', 'revision' => 'pattern-r1',
+                'id' => 'core/pattern-empty-section', 'version' => '1.0.0', 'revision' => 'pattern-r2',
                 'owner' => $owner, 'label' => self::message('pattern', 'Empty section'),
                 'blockDependencies' => [(object) [
-                    'type' => 'studio.core/section', 'version' => '1.0.0', 'revision' => 'layout-section-r1',
+                    'type' => $section->type, 'version' => $section->version, 'revision' => $section->revision,
                 ]],
                 'roots' => [(object) [
                     'id' => 'pattern-section', 'type' => 'studio.core/section', 'version' => '1.0.0',

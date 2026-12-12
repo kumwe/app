@@ -29,9 +29,13 @@
  * then `deferred` or `loading`, then `ready` or `failed`; Studio's own `error` and `saved` follow.
  */
 
-import { coreLayoutInitialProperties, isCoreLayoutBlockType } from '@kumwe/studio-core';
+import type { KumweStudioContextualElement, StudioInsertRequestDetail } from '@kumwe/studio';
 import { computePreviewDraftDigest } from '@kumwe/studio-preview';
-import type { BlockDefinition, BlueprintDocument, InsertNodeCommand } from '@kumwe/studio-protocol';
+import type {
+  StudioConfiguration, StudioDeploymentOperationEndpoints,
+  StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
+} from '@kumwe/studio-protocol';
+import { insertStudioBlock } from './studio-insertion';
 
 const MOUNT_SELECTOR = '[data-kumwe-studio][data-studio-module-url]';
 
@@ -71,51 +75,11 @@ interface HostErrorDetail {
   readonly error?: { readonly message?: { readonly defaultMessage?: string } };
 }
 
-/** The members of the PHP-emitted deployment this host reads back; the shell validates the whole document. */
-interface StudioDeployment {
-  readonly session: {
-    readonly sessionGeneration: string;
-    readonly protocolVersion: string;
-    readonly locale: { readonly resolved: string };
-    readonly resourceContext: { readonly key: string };
-    readonly extensions?: Record<string, unknown>;
-  };
-  readonly transport: {
-    readonly routing: { readonly endpoints: Record<string, string> };
-    readonly authentication: { readonly csrf: { readonly headerName: string; readonly token: string } };
-  };
-}
-
 interface PreviewChannel {
   readonly channelId: string;
   readonly documentPath: string;
   readonly origin: string;
   readonly sourceId: string;
-}
-
-/** The Blueprint canvas inside the contextual shell; the host allocates identities for inserted blocks. */
-interface BlueprintCanvas extends HTMLElement {
-  readonly document?: BlueprintDocument;
-  readonly stateVersion: number;
-  execute(command: InsertNodeCommand): BlueprintDocument;
-  selectNode(nodeId: string | undefined): void;
-}
-
-interface InsertRequestDetail {
-  readonly definition: BlockDefinition;
-  readonly parentId: string | null;
-  readonly slot?: string;
-}
-
-/** The contextual shell members this host relies on; the element's own type owns the rest. */
-interface ContextualShell extends HTMLElement {
-  readonly blueprintElement?: BlueprintCanvas;
-  readonly dirty?: boolean;
-  readonly snapshot?: {
-    readonly state: {
-      readonly blueprint: BlueprintDocument;
-    };
-  };
 }
 
 interface HostResult {
@@ -170,34 +134,8 @@ function returnPathOf(detail: SaveCompleteDetail | undefined): string | undefine
   return typeof path === 'string' && path.startsWith('/administrator/') ? path : undefined;
 }
 
-/** Read the inert deployment block PHP associated with the mount; the shell has already proven it. */
-function readDeployment(mount: HTMLElement): StudioDeployment | undefined {
-  const id = mount.dataset.kumweStudio ?? '';
-  const block = id === '' ? null : document.getElementById(id);
-  if (!(block instanceof HTMLScriptElement) || block.type !== 'application/json') return undefined;
-  try {
-    const parsed: unknown = JSON.parse(block.textContent ?? '');
-    if (typeof parsed !== 'object' || parsed === null) return undefined;
-    const candidate = parsed as Partial<StudioDeployment>;
-    if (
-      typeof candidate.session?.sessionGeneration !== 'string'
-      || typeof candidate.session.protocolVersion !== 'string'
-      || typeof candidate.session.locale?.resolved !== 'string'
-      || typeof candidate.session.resourceContext?.key !== 'string'
-      || typeof candidate.transport?.routing?.endpoints !== 'object'
-      || typeof candidate.transport.authentication?.csrf?.headerName !== 'string'
-      || typeof candidate.transport.authentication.csrf.token !== 'string'
-    ) {
-      return undefined;
-    }
-    return candidate as StudioDeployment;
-  } catch {
-    return undefined;
-  }
-}
-
-function previewChannelOf(deployment: StudioDeployment): PreviewChannel | undefined {
-  const extension = deployment.session.extensions?.[PREVIEW_EXTENSION];
+function previewChannelOf(session: StudioConfiguration): PreviewChannel | undefined {
+  const extension = session.extensions?.[PREVIEW_EXTENSION];
   if (typeof extension !== 'object' || extension === null) return undefined;
   const candidate = extension as Partial<PreviewChannel>;
   if (
@@ -205,6 +143,7 @@ function previewChannelOf(deployment: StudioDeployment): PreviewChannel | undefi
     || typeof candidate.documentPath !== 'string'
     || typeof candidate.origin !== 'string'
     || typeof candidate.sourceId !== 'string'
+    || !URL.canParse(candidate.origin)
     || new URL(candidate.origin).origin !== window.location.origin
     || !candidate.documentPath.startsWith('/administrator/')
   ) {
@@ -223,12 +162,28 @@ function hostErrorMessage(body: unknown): string | undefined {
 class HostPortClient {
   private previewSequence = 0;
 
-  constructor(readonly deployment: StudioDeployment) {}
+  constructor(
+    readonly session: StudioConfiguration,
+    private readonly endpoints: StudioDeploymentOperationEndpoints,
+    private readonly csrf: StudioDeploymentSameOriginSessionAuthentication['csrf'],
+  ) {}
 
-  async call(route: string, args: Record<string, unknown>, preview?: PreviewChannel): Promise<HostResult> {
-    const endpoint = this.deployment.transport.routing.endpoints[route];
+  /** A channel or permission alone never supplies a missing operation. */
+  supports(route: StudioDeploymentOperationRoute): boolean {
+    const operation = `studio.operation/${route.replace('/', '.')}` as const;
+    const portId = `studio.port/${route.split('/')[0]}`;
+    return this.endpoints[route] !== undefined
+      && this.session.hostCapabilities.ports.some((port) => port.id === portId && port.operations.includes(operation));
+  }
+
+  async call(
+    route: StudioDeploymentOperationRoute,
+    args: Record<string, unknown>,
+    preview?: PreviewChannel,
+  ): Promise<HostResult> {
+    const endpoint = this.endpoints[route];
     if (endpoint === undefined) throw new Error(`The deployment routes no ${route} operation.`);
-    const { csrf } = this.deployment.transport.authentication;
+    const { csrf } = this;
     const headers: Record<string, string> = { 'content-type': 'application/json', [csrf.headerName]: csrf.token };
     if (preview !== undefined) {
       headers['X-Kumwe-Studio-Preview-Channel'] = preview.channelId;
@@ -240,17 +195,19 @@ class HostPortClient {
       body: JSON.stringify({
         arguments: args,
         context: {
-          locale: this.deployment.session.locale.resolved,
+          locale: this.session.locale.resolved,
           operationId: `studio.operation/${route.replace('/', '.')}`,
-          protocolVersion: this.deployment.session.protocolVersion,
+          protocolVersion: this.session.protocolVersion,
           requestId: `studio-request/${crypto.randomUUID()}`,
-          resourceContextKey: this.deployment.session.resourceContext.key,
-          sessionGeneration: this.deployment.session.sessionGeneration,
+          resourceContextKey: this.session.resourceContext.key,
+          sessionGeneration: this.session.sessionGeneration,
         },
       }),
       credentials: 'same-origin',
       headers,
       method: 'POST',
+      mode: 'same-origin',
+      redirect: 'error',
     });
     let body: unknown;
     try {
@@ -274,12 +231,13 @@ type ShellMessages = Record<string, { defaultMessage: string }>;
 /**
  * Fetch the interface-locale Studio catalogue the localization port serves.
  *
- * The request starts with the launch, alongside the module import, so the catalogue is at hand the moment
- * Studio creates the start chooser, shell and save confirmation with the same localized labels.
+ * Only the validated Content target may request this catalogue. Studio uses its built-in labels
+ * when the host omits localization.
  */
 async function shellMessages(client: HostPortClient): Promise<ShellMessages | undefined> {
+  if (!client.supports('localization/messages')) return undefined;
   const result = await client.call('localization/messages', {
-    locale: client.deployment.session.locale.resolved,
+    locale: client.session.locale.resolved,
     namespaces: MESSAGE_NAMESPACES,
   });
   if (typeof result.value !== 'object' || result.value === null) return undefined;
@@ -301,14 +259,15 @@ async function shellMessages(client: HostPortClient): Promise<ShellMessages | un
  */
 function setupPreview(
   region: HTMLElement,
-  shell: ContextualShell,
+  shell: KumweStudioContextualElement,
   client: HostPortClient,
   channel: PreviewChannel | undefined,
 ): { markStale(): void } {
   const button = region.querySelector<HTMLButtonElement>('[data-studio-preview-action]');
   const frame = region.querySelector<HTMLIFrameElement>('[data-studio-contextual-preview]');
   const status = region.querySelector<HTMLElement>('[data-studio-preview-status]');
-  if (button === null || frame === null || status === null || channel === undefined) {
+  if (button === null || frame === null || status === null || channel === undefined || !client.supports('preview/render')) {
+    region.querySelector('[data-studio-preview-region]')?.setAttribute('hidden', '');
     return { markStale: () => undefined };
   }
   const messages = {
@@ -354,8 +313,8 @@ function setupPreview(
       const url = new URL(channel.documentPath, channel.origin);
       url.search = new URLSearchParams({
         channel: channel.channelId,
-        context: client.deployment.session.resourceContext.key,
-        generation: client.deployment.session.sessionGeneration,
+        context: client.session.resourceContext.key,
+        generation: client.session.sessionGeneration,
         render: requestId,
         sequence: String(documentSequence),
         source: channel.sourceId,
@@ -426,70 +385,6 @@ function loadPreviewDocument(frame: HTMLIFrameElement, url: URL, requestId: stri
   });
 }
 
-/**
- * Answer the canvas's insert request with a host-allocated node, exactly as the Blueprint surface does.
- *
- * Studio leaves node identity to the host: the palette, the keyboard command palette and a drop all
- * dispatch the same request, and the host executes one canonical `insert-node` command through the
- * shell's own command session, so the contextual session's history, dirty state and validation stay
- * authoritative in the browser until an explicit save sends them to PHP.
- */
-function insertRequested(shell: ContextualShell, detail: InsertRequestDetail, sessionGeneration: string): void {
-  const canvas = shell.blueprintElement;
-  const document = canvas?.document;
-  if (canvas === undefined || document === undefined) return;
-  const properties = isCoreLayoutBlockType(detail.definition.type)
-    ? coreLayoutInitialProperties(detail.definition.type)
-    : {};
-  const slots = Object.fromEntries(detail.definition.slots.map(({ id }) => [id, []]));
-  let position = document.roots.length;
-  if (detail.parentId !== null && detail.slot !== undefined) {
-    position = findNode(document.roots, detail.parentId)?.slots[detail.slot]?.length ?? 0;
-  }
-  const nodeId = `nodes/${crypto.randomUUID()}`;
-  canvas.execute({
-    artifactId: document.id,
-    baseStateVersion: canvas.stateVersion,
-    contractVersion: '0.1-draft',
-    expectedRevision: document.revision,
-    id: `commands/insert-${crypto.randomUUID()}`,
-    kind: 'command',
-    payload: {
-      destination: {
-        ...(detail.parentId === null ? {} : { parentNodeId: detail.parentId }),
-        position,
-        ...(detail.slot === undefined ? {} : { slot: detail.slot }),
-      },
-      node: {
-        authoring: { mode: isCoreLayoutBlockType(detail.definition.type) ? 'structural' : 'content' },
-        bindings: {},
-        id: nodeId,
-        properties,
-        slots,
-        type: detail.definition.type,
-        version: detail.definition.version,
-      },
-    },
-    sessionGeneration,
-    type: 'studio.command/insert-node',
-  });
-  canvas.selectNode(nodeId);
-}
-
-function findNode(
-  nodes: readonly BlueprintDocument['roots'][number][],
-  id: string,
-): BlueprintDocument['roots'][number] | undefined {
-  for (const node of nodes) {
-    if (node.id === id) return node;
-    for (const children of Object.values(node.slots)) {
-      const found = findNode(children, id);
-      if (found !== undefined) return found;
-    }
-  }
-  return undefined;
-}
-
 /** The element holding keyboard focus, followed into open shadow roots, or null when focus is on the document. */
 function focusedElement(): Element | null {
   let element: Element | null = document.activeElement;
@@ -524,9 +419,8 @@ export async function setupStudioLaunch(): Promise<void> {
   const moduleUrl = mount.dataset.studioModuleUrl ?? '';
   const returnPath = mount.dataset.studioReturnPath ?? '/administrator/content';
   let currentReturnPath = returnPath;
-  const deployment = readDeployment(mount);
-  const client = deployment === undefined ? undefined : new HostPortClient(deployment);
-  let shell: ContextualShell | undefined;
+  let client: HostPortClient | undefined;
+  let shell: KumweStudioContextualElement | undefined;
   let preview: { markStale(): void } = { markStale: () => undefined };
   let leaving = false;
 
@@ -591,14 +485,6 @@ export async function setupStudioLaunch(): Promise<void> {
     launched = true;
     status.textContent = labels.loading;
     status.dataset.studioLaunchState = 'loading';
-    // The shell's labels follow the interface locale PHP resolved; the catalogue is served by the same
-    // authenticated host session, so a refused request leaves the shell's own defaults in place.
-    const localized = client === undefined
-      ? Promise.resolve(undefined)
-      : shellMessages(client).catch((error: unknown) => {
-        console.error('Studio message catalogue unavailable; built-in labels remain.', error);
-        return undefined;
-      });
     try {
       const imported: unknown = await import(/* @vite-ignore */ moduleUrl);
       if (!isStudioBrowserModule(imported)) {
@@ -609,11 +495,23 @@ export async function setupStudioLaunch(): Promise<void> {
         throw new TypeError('The Content target has no associated deployment configuration.');
       }
       const configuration = imported.parseStudioDeploymentConfiguration(configurationElement);
-      if (configuration.transport?.kind !== 'http') {
+      if (configuration.transport?.kind !== 'http' || configuration.session === undefined) {
         throw new TypeError('The Content target requires a hosted deployment.');
       }
+      // Studio checks this again at mount. Prove ownership before even an optional host request.
+      const targets = region.querySelectorAll(configuration.mount);
+      if (targets.length !== 1 || targets[0] !== mount) {
+        throw new TypeError('The Content deployment must target this mount.');
+      }
+      const { routing, authentication } = configuration.transport;
+      if (routing.kind === 'operation-map' && authentication.kind === 'same-origin-session') {
+        client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
+      }
       const registry = new imported.StudioAuthoringControlRegistry({ strictContentSecurityPolicy: true });
-      const messages = await localized;
+      const messages = client === undefined ? undefined : await shellMessages(client).catch((error: unknown) => {
+        console.error('Studio message catalogue unavailable; built-in labels remain.', error);
+        return undefined;
+      });
       attached.observe(mount, { childList: true });
       // The public mount API checks that configuration.mount resolves to this exact element. A document-wide
       // discovery pass would also claim neighboring local/hosted instances and couple their failures and handles.
@@ -622,10 +520,17 @@ export async function setupStudioLaunch(): Promise<void> {
         hosted: () => ({ authoringControlRegistry: registry, messages }),
       });
       attached.disconnect();
-      shell = handle.element as ContextualShell;
+      shell = handle.element as KumweStudioContextualElement;
+      // At Studio's narrow-header breakpoint the wrapped controls and mode tabs can leave less
+      // room than the workspace minimum in a maximized shell. Inline lets the page grow around
+      // the panels. Choose it once, keeping the authorized start and later user choices intact.
+      if (window.matchMedia('(max-width: 50rem)').matches && shell.currentPresentation === 'maximized'
+        && shell.snapshot?.capabilities.presentationStates.includes('inline')) {
+        shell.setPresentation('inline');
+      }
       if (focusInMount && focusedElement() === null) focusRegionHeading(region);
-      if (client !== undefined && deployment !== undefined) {
-        preview = setupPreview(region, shell, client, previewChannelOf(deployment));
+      if (client !== undefined) {
+        preview = setupPreview(region, shell, client, previewChannelOf(client.session));
       }
       reveal();
     } catch (error) {
@@ -660,10 +565,18 @@ export async function setupStudioLaunch(): Promise<void> {
   });
 
   mount.addEventListener('studio-insert-request', (event) => {
-    if (shell === undefined || deployment === undefined) return;
+    if (event.defaultPrevented) return;
+    const canvas = shell?.blueprintElement;
+    if (canvas === undefined || client === undefined) {
+      event.preventDefault();
+      return;
+    }
     try {
-      insertRequested(shell, (event as CustomEvent<InsertRequestDetail>).detail, deployment.session.sessionGeneration);
+      const detail = (event as CustomEvent<StudioInsertRequestDetail>).detail;
+      insertStudioBlock(canvas, detail, client.session.sessionGeneration);
     } catch (error) {
+      // A failed host insert must not fall through to the shell's default action.
+      event.preventDefault();
       console.error('Studio refused the requested block insertion.', error);
     }
   });

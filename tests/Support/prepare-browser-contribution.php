@@ -25,6 +25,7 @@ use Kumwe\App\Identity\Application\Administration\AccessControlService;
 use Kumwe\App\Identity\Application\Administration\AdministratorIdentityGateway;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
 use Kumwe\App\Tests\Support\BrowserProjectManifest;
+use Kumwe\App\Tests\Support\ManifestSixExtensionFixture;
 use Kumwe\App\Tests\Support\NeutralBusinessFixture;
 use Ramsey\Uuid\Uuid;
 
@@ -197,38 +198,7 @@ try {
     $manager->activate('kumwe/asset-inspection-example', $context);
     $trust->synchronizeRuntimeMaterialization();
 
-    $manifestSixArchive = tempnam(sys_get_temp_dir(), 'kumwe-browser-manifest-six-');
-    if (!is_string($manifestSixArchive)) {
-        throw new RuntimeException('The browser manifest-six fixture package cannot be allocated.');
-    }
-    $manifestSixRoot = dirname(__DIR__, 2)
-        . '/vendor/kumwe/extension-sdk/resources/fixtures/generations/manifest-6';
-    $zip = new ZipArchive();
-    if ($zip->open($manifestSixArchive, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-        throw new RuntimeException('The browser manifest-six fixture package cannot be opened.');
-    }
-    $iterator = new RecursiveIteratorIterator(
-        new RecursiveDirectoryIterator($manifestSixRoot, FilesystemIterator::SKIP_DOTS),
-    );
-    try {
-        foreach ($iterator as $file) {
-            if (!$file instanceof SplFileInfo || !$file->isFile()) {
-                continue;
-            }
-            $contents = file_get_contents($file->getPathname());
-            $relative = substr($file->getPathname(), strlen($manifestSixRoot) + 1);
-            if (!is_string($contents) || !$zip->addFromString($relative, $contents)) {
-                throw new RuntimeException('The browser manifest-six fixture package cannot include a file.');
-            }
-        }
-    } finally {
-        $zip->close();
-    }
-    $manifestSixBytes = file_get_contents($manifestSixArchive);
-    if (!is_string($manifestSixBytes)) {
-        throw new RuntimeException('The browser manifest-six fixture package cannot be signed.');
-    }
-    $manifestSixChecksum = PackageChecksum::calculate($manifestSixBytes);
+    $manifestSixArchive = ManifestSixExtensionFixture::package('kumwe/contract-manifest-six', '1.0.0');
     $manifestSixKeyPair = sodium_crypto_sign_keypair();
     $manifestSixPublicKey = sodium_crypto_sign_publickey($manifestSixKeyPair);
     $manifestSixSecretKey = sodium_crypto_sign_secretkey($manifestSixKeyPair);
@@ -245,10 +215,7 @@ try {
         $manifestSixArchive,
         $context,
         $manifestSixKeyId,
-        base64_encode(sodium_crypto_sign_detached(
-            PackageSignatureMessage::forChecksum($manifestSixChecksum),
-            $manifestSixSecretKey,
-        )),
+        ManifestSixExtensionFixture::signature($manifestSixArchive, $manifestSixSecretKey),
     );
     $manager->activate('kumwe/contract-manifest-six', $context);
     $trust->synchronizeRuntimeMaterialization();

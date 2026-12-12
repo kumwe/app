@@ -211,7 +211,11 @@ The migration checksums its own file, so `composer docs:api` and `composer docs:
 (`tools/verify-docblocks.php` 43-47 and 305, `tools/format-docblocks.php` 33-37 and 120). Its documentation
 blocks are reviewed by hand.
 
-### 6. The Content editor opens Studio maximized (A3)
+### 6. The Content editor starts with maximized presentation (A3)
+
+**Responsive refinement in App #168.** At Studio's narrow header breakpoint (up to 50rem), the launcher
+selects the authorized inline presentation once after mount. This keeps the footer below the editing
+panels when the header wraps. PHP still records a maximized start and the author can switch presentations.
 
 The deployment's `launch.initialPresentation` is `maximized` for every Content editor intent
 (`HostedContentStudioAuthoringConfigurationProvider.php` 311-312). The authoring service already admits that

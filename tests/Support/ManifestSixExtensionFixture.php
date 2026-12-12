@@ -7,16 +7,18 @@ namespace Kumwe\App\Tests\Support;
 use FilesystemIterator;
 use Kumwe\Extension\Package\PackageChecksum;
 use Kumwe\Extension\Package\PackageSignatureMessage;
+use Kumwe\Producer\Canonical\CanonicalJson;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use RuntimeException;
 use SplFileInfo;
+use stdClass;
 use ZipArchive;
 
 /**
  * Packages the extension SDK's manifest-six compatibility fixture under a caller-owned identity.
  *
- * The committed fixture contributes a signed Studio grid block and its preview renderer. Integration tests
+ * The archived fixture adds a reusable pattern for the SDK grid and its preview renderer. Integration tests
  * install it under a unique identifier and PHP namespace so parallel and repeated runs never collide, sign
  * the archive with a per-test key, and drive its real install, activation, upgrade and disable lifecycle.
  *
@@ -24,6 +26,43 @@ use ZipArchive;
  */
 final class ManifestSixExtensionFixture
 {
+    /**
+     * Compose the fixture's own exact grid block without depending on any other enabled owner.
+     *
+     * @param   string  $dotted  Owner namespace of the signed fixture.
+     *
+     * @return  stdClass  Schema-six pattern document before canonical encoding.
+     *
+     * @since   2.0.0
+     */
+    public static function gridPattern(string $dotted): stdClass
+    {
+        $id = $dotted . '/three-column-grid';
+        $type = $dotted . '/grid';
+
+        return (object) [
+            'contractVersion' => '0.1-draft',
+            'kind' => 'pattern',
+            'id' => $id,
+            'version' => '1.0.0',
+            'revision' => 'grid-pattern-r1',
+            'owner' => (object) ['id' => $dotted . '/blocks', 'version' => '1.0.0'],
+            'label' => (object) ['key' => $id, 'defaultMessage' => 'Three-column grid'],
+            'blockDependencies' => [(object) [
+                'type' => $type, 'version' => '1.0.0', 'revision' => 'grid-block-r1',
+            ]],
+            'roots' => [(object) [
+                'id' => 'pattern-grid',
+                'type' => $type,
+                'version' => '1.0.0',
+                'properties' => (object) ['columns' => 3, 'collapse' => 'stack'],
+                'bindings' => new stdClass(),
+                'slots' => (object) ['items' => []],
+                'authoring' => (object) ['mode' => 'structural'],
+            ]],
+        ];
+    }
+
     /**
      * Build one uniquely owned package from the committed manifest-six fixture.
      *
@@ -175,6 +214,15 @@ final class ManifestSixExtensionFixture
         $manifest['version'] = $version;
         $requirements['php'] = '^8.3.0';
         $manifest['requires'] = $requirements;
+        // Keep the SDK's compatibility fixture intact. Only the App test archive declares and
+        // binds this additional pattern, before the extension manager verifies its signature.
+        $pattern = self::gridPattern($dotted);
+        $manifest['contributions']['composition']['documents'][] = [
+            'kind' => 'pattern', 'canonical' => CanonicalJson::stringify($pattern),
+        ];
+        $manifest['contributions']['composition']['host_bindings'][] = [
+            'kind' => 'pattern', 'id' => $pattern->id,
+        ];
 
         return json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR) . "\n";
     }

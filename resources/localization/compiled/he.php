@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for he, carrying 2650 messages.
+ * Compiled interface message catalogue for he, carrying 2667 messages.
  *
  * Generated from he.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -2479,6 +2479,13 @@ return [
     'core.studio.contextual.value-coordinate' => 'הערכים שייכים ל-{entry}; הם אינם חלק מהסוג לשימוש חוזר.',
     'core.studio.contextual.values-heading' => 'ערכי תוכן',
     'core.studio.contextual.workspace-size' => 'גודל סביבת העבודה',
+    'core.studio.shell.add-block-after' => 'הוספת בלוק אחרי הבלוק הזה',
+    'core.studio.shell.add-block-before' => 'הוספת בלוק לפני הבלוק הזה',
+    'core.studio.shell.add-block-into' => 'הוספת בלוק לתוך {slot}',
+    'core.studio.shell.add-blocks-toggle' => 'הוספת בלוקים',
+    'core.studio.shell.add-columns' => '{count} עמודות',
+    'core.studio.shell.add-destination' => 'הוספה אל {destination}',
+    'core.studio.shell.add-to-page' => 'הוספה לעמוד',
     'core.studio.shell.announce-binding-removed' => 'הוסר הקישור {port}',
     'core.studio.shell.announce-binding-set' => 'הוגדר הקישור {port}',
     'core.studio.shell.announce-canvas-mode' => 'מצב קנבס: {state}',
@@ -2499,6 +2506,7 @@ return [
     'core.studio.shell.announce-name-required' => 'הזינו שם לפני החלת השינוי.',
     'core.studio.shell.announce-override-removed' => 'דריסת {property} עבור אזור התצוגה {viewport} הוסרה',
     'core.studio.shell.announce-override-set' => 'דריסת {property} עבור אזור התצוגה {viewport} הוגדרה',
+    'core.studio.shell.announce-panel-layer' => 'הצגת {layer} עבור {label}',
     'core.studio.shell.announce-pattern-applied' => 'התבנית {pattern} הוחלה',
     'core.studio.shell.announce-preview-reloaded' => 'התצוגה המקדימה נטענה מחדש ({reason}). המסמך לא השתנה.',
     'core.studio.shell.announce-preview-torn-down' => 'התצוגה המקדימה נסגרה ({reason}). המסמך לא השתנה.',
@@ -2517,6 +2525,8 @@ return [
     'core.studio.shell.announce-viewport-changed' => 'מציג תצוגה מקדימה של אזור התצוגה {label}',
     'core.studio.shell.block-actions' => 'פעולות בלוק',
     'core.studio.shell.breadcrumb-label' => 'נתיב הבחירה',
+    'core.studio.shell.canvas-add-into' => 'הוספת בלוק לתוך {slot} של {parent}',
+    'core.studio.shell.canvas-add-zones' => 'מכלים ריקים',
     'core.studio.shell.canvas-edit-toggle' => 'בחירה והזזה של בלוקים מוצגים',
     'core.studio.shell.canvas-empty' => 'בחרו בלוק כדי להתחיל להרכיב.',
     'core.studio.shell.canvas-label' => 'מבנה השרטוט',
@@ -2617,12 +2627,19 @@ return [
     'core.studio.shell.move-down' => 'הזזה למטה',
     'core.studio.shell.move-slot-collection' => '{parent}: חריץ {slot}',
     'core.studio.shell.move-up' => 'הזזה למעלה',
+    'core.studio.shell.outline-column-of' => '{label}, עמודה {position} מתוך {count}',
+    'core.studio.shell.outline-edit' => 'עריכה',
     'core.studio.shell.outline-empty' => 'המתאר מציג רשימת בלוקים לאחר שיהיה תוכן במסמך.',
     'core.studio.shell.outline-heading' => 'מתאר',
-    'core.studio.shell.outline-hint' => 'מקשי החצים מזיזים את המיקוד. Alt+חץ מזיז את הבלוק. Delete מסיר אותו. Ctrl+D או Cmd+D משכפל אותו.',
+    'core.studio.shell.outline-hint' => 'מקשי החצים מזיזים את המיקוד. Alt+חץ מזיז את הבלוק. Delete מסיר אותו. Ctrl+D או Cmd+D משכפל אותו. חץ ימינה פותח מכל או את פרטי הבלוק. כדי לחזור יש ללחוץ על חץ שמאלה, על חזרה או על Escape.',
+    'core.studio.shell.outline-open' => 'פתיחה',
     'core.studio.shell.outline-slot' => 'חריץ: {slot}',
+    'core.studio.shell.outline-whole-tree' => 'הצגת העץ כולו',
     'core.studio.shell.palette-heading' => 'בלוקים',
     'core.studio.shell.palette-label' => 'לוח בלוקים',
+    'core.studio.shell.panel-back' => 'חזרה',
+    'core.studio.shell.panel-back-to' => 'חזרה אל {label}',
+    'core.studio.shell.panel-page' => 'עמוד',
     'core.studio.shell.patterns-heading' => 'תבניות',
     'core.studio.shell.preview-closed' => 'התצוגה המקדימה מנותקת. העריכה נשארת זמינה.',
     'core.studio.shell.preview-connecting' => 'התצוגה המקדימה מתחברת.',

@@ -3,6 +3,10 @@ name: Kumwe deployment acceptance
 on:
   workflow_call:
     inputs:
+      distribution-only:
+        description: Exercise installed packages on a change without starting the production matrix
+        type: boolean
+        default: false
       ref:
         description: Git reference to deploy
         required: false
@@ -280,6 +284,46 @@ jobs:
           curl --fail --silent --show-error --retry 20 --retry-connrefused \
             http://127.0.0.1:18082/administrator/login >/dev/null
 
+      - name: Install the external browser driver in the checkout
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Exercise Studio in a blank installation of the same ZIP
+        shell: bash
+        env:
+          # Production bootstrap above remains unchanged. Use loopback HTTP for the isolated browser session.
+          APP_ENV: testing
+          APP_BASE_URL: http://127.0.0.1:8080
+          APP_PUBLIC_SITE: default
+          KUMWE_SITE_CONTENT_PROFILE: blank
+          KUMWE_BUSINESS_DEMO: 'false'
+          DB_NAME: kumwe_distribution_studio
+          REDIS_DATABASE: '1'
+          REDIS_NAMESPACE: kumwe.distribution.studio
+          KUMWE_BROWSER_ADMIN_EMAIL: studio-administrator@kumwe.test
+          KUMWE_BROWSER_APP_ROOT: ${{ runner.temp }}/kumwe-zip
+          KUMWE_BROWSER_START_SERVER: '1'
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts
+          npx playwright install chromium
+          docker exec '${{ job.services.database.id }}' mariadb --user=root \
+            --execute="CREATE DATABASE kumwe_distribution_studio CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+              GRANT ALL ON kumwe_distribution_studio.* TO 'kumwe'@'%'"
+          password_file="$(mktemp)"
+          trap 'rm -f "$password_file"' EXIT
+          openssl rand -base64 32 | tr -d '\n' > "$password_file"
+          (
+            cd "$KUMWE_BROWSER_APP_ROOT"
+            test ! -d node_modules
+            test ! -d tests
+            php bin/kumwe database:migrate
+            php bin/kumwe user:create-admin --email="$KUMWE_BROWSER_ADMIN_EMAIL" \
+              --name=Administrator --password-file="$password_file"
+          )
+          export KUMWE_BROWSER_ADMIN_PASSWORD="$(<"$password_file")"
+          npx playwright test --project=desktop-chromium --grep @packaged-studio --retries=0
+
       - name: Record completed exact-byte qualification
         if: inputs.release-artifact != ''
         run: node tools/release-artifacts.mjs receipt distribution
@@ -293,6 +337,7 @@ jobs:
           retention-days: 30
 
   production-deployment:
+    if: inputs.release-artifact != '' || !inputs.distribution-only
     name: Production / ${{ matrix.database.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -724,16 +769,25 @@ jobs:
                 --site=default \
                 --token-file="$token_file" \
                 --name=deployment-acceptance \
-                --cron="* * * * *" \
+                --cron="0 0 1 1 *" \
                 --timezone=UTC \
                 --job=system.sessions.purge \
                 --payload="{}" \
-                --queue=default \
-                --first-run=2000-01-01T00:00:00Z
-              php bin/kumwe schedule:run
-              php bin/kumwe queue:work --once
+                --queue=deployment-acceptance \
+                --first-run="$(date -u +%Y-%m-%dT%H:%M:00Z)"
+              php bin/kumwe schedule:run >&2
+              php bin/kumwe queue:work --queue=deployment-acceptance --once >&2
+              php bin/kumwe automation jobs --site=default --token-file="$token_file"
             ')"
-          grep --fixed-strings --quiet 'Dispatched 1 due schedule(s).' <<< "$automation_output"
+          # Other maintenance schedules may become due during this run. Verify our own occurrence.
+          jq --slurp --exit-status '
+            .[0].id as $schedule
+            | ($schedule | type == "string" and length > 0)
+              and ([.[1].items[] | select(.schedule_id == $schedule)]
+                | length == 1 and .[0].queue == "deployment-acceptance"
+                  and .[0].job_type == "system.sessions.purge" and .[0].status == "completed")
+          ' <<< "$automation_output"
+          unset automation_output
           docker compose --file compose.production.yaml --profile automation \
             up --detach --wait worker scheduler
 

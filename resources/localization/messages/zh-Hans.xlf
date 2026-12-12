@@ -21991,11 +21991,11 @@
     </unit>
     <unit id="core.studio.shell.outline-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/outline-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-hint.</note>
       </notes>
       <segment>
-        <source>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it.</source>
-        <target>方向键移动焦点。Alt+方向键 移动区块。Delete 删除区块。Ctrl+D 或 Cmd+D 复制区块。</target>
+        <source>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container, or a block&apos;s details. Arrow Left, Back or Escape returns.</source>
+        <target>方向键移动焦点。Alt+方向键 移动区块。Delete 删除区块。Ctrl+D 或 Cmd+D 复制区块。按右方向键打开容器或查看区块详情。按左方向键、返回或 Escape 即可返回。</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.outline-slot">
@@ -22473,6 +22473,159 @@
       <segment>
         <source>Workspace panels</source>
         <target>工作区面板</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-block-after">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-block-after.</note>
+      </notes>
+      <segment>
+        <source>Add block after</source>
+        <target>在后面添加区块</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-block-before">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-block-before.</note>
+      </notes>
+      <segment>
+        <source>Add block before</source>
+        <target>在前面添加区块</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-block-into">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-block-into.</note>
+      </notes>
+      <segment>
+        <source>Add block into {slot}</source>
+        <target>向{slot}中添加区块</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-blocks-toggle">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-blocks-toggle.</note>
+      </notes>
+      <segment>
+        <source>Add blocks</source>
+        <target>添加区块</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-columns">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-columns.</note>
+      </notes>
+      <segment>
+        <source>{count} columns</source>
+        <target>{count} 列</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-destination">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-destination.</note>
+      </notes>
+      <segment>
+        <source>Adding to {destination}</source>
+        <target>正在向{destination}中添加</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.add-to-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/add-to-page.</note>
+      </notes>
+      <segment>
+        <source>Add to page</source>
+        <target>添加到页面</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.announce-panel-layer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/announce-panel-layer.</note>
+      </notes>
+      <segment>
+        <source>Showing {layer} for {label}</source>
+        <target>正在显示{label}的{layer}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-add-into">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/canvas-add-into.</note>
+      </notes>
+      <segment>
+        <source>Add block into {slot} of {parent}</source>
+        <target>向{parent}的{slot}中添加区块</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-add-zones">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/canvas-add-zones.</note>
+      </notes>
+      <segment>
+        <source>Empty containers</source>
+        <target>空容器</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-column-of">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-column-of.</note>
+      </notes>
+      <segment>
+        <source>{label}, column {position} of {count}</source>
+        <target>{label}，第 {position} 列（共 {count} 列）</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-edit">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-edit.</note>
+      </notes>
+      <segment>
+        <source>Edit</source>
+        <target>编辑</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-open">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-open.</note>
+      </notes>
+      <segment>
+        <source>Open</source>
+        <target>打开</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-whole-tree">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-whole-tree.</note>
+      </notes>
+      <segment>
+        <source>Show whole tree</source>
+        <target>显示完整树状结构</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.panel-back">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/panel-back.</note>
+      </notes>
+      <segment>
+        <source>Back</source>
+        <target>返回</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.panel-back-to">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/panel-back-to.</note>
+      </notes>
+      <segment>
+        <source>Back to {label}</source>
+        <target>返回到{label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.panel-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/panel-page.</note>
+      </notes>
+      <segment>
+        <source>Page</source>
+        <target>页面</target>
       </segment>
     </unit>
   </file>
