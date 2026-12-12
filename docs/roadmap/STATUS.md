@@ -1,21 +1,14 @@
 # Version 2 beta and release-candidate status
 
-## Current position — 2026-10-03
+## Current position
 
-Pull request [#152](https://github.com/kumwe/app/pull/152) merged on 2026-09-30 as
-[`4fb53353`](https://github.com/kumwe/app/commit/4fb533531c0c28bf4cbb902d9fa7214cdcf6986f).
-Its runtime work is on `master`. The beta tag exists, but
-[release run 36766403378](https://github.com/kumwe/app/actions/runs/36766403378) failed before publishing
-qualified distributions. The latest published application release is `v2.0.0-alpha.23`; a tag alone does
-not make Beta 1 available. A successful signed beta release is the immediate delivery objective. Gate B
-and a stable Version 2 release have not been declared complete.
+On 12 December 2026, [v2.0.0-beta.7](https://github.com/kumwe/app/releases/tag/v2.0.0-beta.7)
+was published from [`b415c33b`](https://github.com/kumwe/app/commit/b415c33b1e046ffac02a796179f12c38b49913f1).
+All nine [release jobs](https://github.com/kumwe/app/actions/runs/48955082474) succeeded, including
+distribution installation, production deployment and resilience checks on MariaDB, MySQL and PostgreSQL.
+The earlier beta failures are recorded below for diagnosis. RC selection and stable release remain open.
 
-The current maintainer direction in [`AGENTS.md`](../../AGENTS.md) governs delivery. Historical ledger
-counts below are retained for context; they are not a fresh audit of `master` or additional merge gates.
-No 24-hour or 72-hour endurance run, documentation inventory, or separate acceptance-record commit is
-required. Capacity evidence comes from bounded concurrent samples with their limitations stated.
-
-### What is implemented
+### What shipped in beta.7
 
 | Objective from the ERP runtime blueprint | Current implementation and practical boundary |
 |---|---|
@@ -24,11 +17,34 @@ required. Capacity evidence comes from bounded concurrent samples with their lim
 | Transactional business runtime | Approved relational schema plans, exact values, optimistic concurrency, idempotency, revision/audit, relations and atomic header/line documents; [runtime](../business-runtime.md). |
 | Security and portal | Query and field policy, scoped identities, approvals, step-up and opt-in portal surfaces; [security](../business-security.md) and [portal](../portal.md). |
 | Generated delivery | Administrator, portal, REST/OpenAPI, CLI and MCP adapters use shared application services; [generated surfaces](../architecture/generated-business-surfaces.md). |
-| Integration and SDK | Durable events, inbox/outbox, jobs, schedules, processes, reports, exports, scaffolding and neutral proof extensions; [integration guide](../business-integrations.md). Current Extension SDK is `0.3.6`. |
-| Production qualification | Recovery, security, diagnostics and sampled capacity are implemented. The repair evidence below establishes specific source checks; qualified and published beta bytes remain pending. |
-| Contextual Studio | Content create/edit, save/reopen, reusable types, values, layout, localization, keyboard authoring, accepted-revision preview and public PHP rendering use Studio beta.9 with Producer `0.6.0`. The Content editor opens Studio maximized; an item of a type without a layout opens with a default composition from its model, and its title and text, integer and yes-or-no values are editable in the inspector; the browser journey proves an inspector title edit through Save item, while integer and yes-or-no inspector edits are derived from the pinned shell and untested ([ADR 0024](decisions/0024-default-composition-from-the-content-model.md), proposed); an author can move blocks on one item, or insert catalogue blocks there, and keep that layout with Save item without changing the reusable type, stored as an audited, pinned Blueprint revision that the editor, preview and public page use; the browser journey proves a move, and the integration journey proves an inserted block, while inserting through the beta.9 shell is derived from the pinned shell and untested in a browser ([ADR 0025](decisions/0025-item-layout-overrides.md), proposed); on beta.9 the page canvas still shows host field blocks as unsupported placeholders until the next re-pin. [The host guide](../studio-composition-authoring.md) records the remaining product boundaries. |
+| Integration and SDK | Durable events, inbox/outbox, jobs, schedules, processes, reports, exports, scaffolding and neutral proof extensions use Extension SDK `0.3.6`. See the [integration guide](../business-integrations.md). |
+| Production qualification | The [master CI](https://github.com/kumwe/app/actions/runs/48952049999), [security](https://github.com/kumwe/app/actions/runs/48952049974) and [fresh installation](https://github.com/kumwe/app/actions/runs/48952049975) runs passed. The published beta has its own release checks above. |
+| Contextual Studio | Studio `0.1.0-beta.9` and Producer `0.6.0` support Content type and item editing, default layouts, audited item overrides, localization, accepted-revision preview and PHP public rendering. The editor still uses placeholders for host fields on its local canvas. See [default composition](decisions/0024-default-composition-from-the-content-model.md) and [item overrides](decisions/0025-item-layout-overrides.md). |
 
-### Latest merged-master evidence
+[Recovery](https://github.com/kumwe/app/actions/runs/48949077745),
+[observability](https://github.com/kumwe/app/actions/runs/48949077687) and
+[capacity sampling](https://github.com/kumwe/app/actions/runs/48949077688) also passed on the maintenance
+branch. These results apply to their own workflow subjects. Capacity samples describe bounded workloads.
+
+### From beta to RC
+
+1. Align the Studio layout definitions and renderer requirements across the released Studio, Producer,
+   SDK and App packages. Preserve saved compositions and enforce the host's field and slot policies.
+2. Exercise typed edits, keyboard navigation, block insertion and item isolation in a browser. Run the
+   create, save, reopen, preview and publish journey against an installed package alongside an independent
+   local Studio mount. Check the public PHP result.
+3. Reconcile the [authoring guide](../studio-composition-authoring.md) with each change. Keep saved-revision
+   preview distinct from live unsaved preview. Extension-owned targets, field adapters, patterns and block
+   migrations require explicit scope and contract decisions before the RC.
+4. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly
+   schema/bootstrap work separately to improve feedback time.
+
+The [maintainer direction](../../AGENTS.md) governs delivery. The following records preserve historical
+evidence and do not add release requirements. Demo redesign and a native Version 3 client remain separate.
+
+## Earlier release investigations
+
+### October master evidence
 
 These runs all concern source commit `4fb53353`; they establish different facts.
 
@@ -129,24 +145,6 @@ Composer archive and refuses a leaking archive at build time, locks claim candid
 every engine, prints a failed worker's error log in the drain output, and writes the verified
 attestation envelope to a file instead of the job log. The next tag cut after it merges re-runs every
 lane; if MySQL or MariaDB still loses a worker, the job log now carries the worker's stderr.
-
-### Focus before an RC
-
-1. Complete the remaining repair checks, merge the fix, then build, qualify and publish the signed beta
-   from accepted source. Verify the actual image and distribution digests through the existing release
-   pipeline; no extra approval dossier is needed.
-2. Drive Content create, author, save, reopen, preview and publish from the packaged PHP application,
-   including a successful hosted round trip beside an independent local Studio mount.
-3. Freeze RC scope explicitly around the remaining Studio capabilities below, and review the exact
-   candidate for authorization, integrity and recovery defects before selecting the RC.
-4. Profile the costly repeated schema/bootstrap work to shorten measured CI feedback. Keep this a focused
-   engineering follow-up; it adds no release gate or endurance requirement.
-
-Studio still lacks live-draft hosted preview, extension-owned authoring targets, and complete extension
-field-adapter/pattern/migration integration. The host guide identifies the owning SDK/Studio contracts
-and App follow-through. Accepted-revision preview works; it is not live-draft preview. Decide the scope
-of these remaining capabilities explicitly when setting the RC feature freeze instead of treating an
-old ledger count as product readiness. Demo redesign and the Version 3 native client remain separate.
 
 ## Historical programme evidence
 
