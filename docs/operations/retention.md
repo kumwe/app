@@ -18,7 +18,7 @@ batch overruns the lock budget, and stops when a batch comes back short (backlog
 budget is spent, or the optional `maximum_batches` cap is hit. Payload keys (`batch_size`,
 `maximum_batches`, `time_budget_seconds`) may only narrow the declared budget; widening is refused before
 anything is deleted. Measured drain rates on the development host are in
-[`capacity-estimate.md`](capacity-estimate.md#retention-drain-measurements).
+[Retention drain measurements](scale-metrics.md#retention-drain-measurements).
 
 ## Store declarations
 
@@ -27,7 +27,7 @@ anything is deleted. Measured drain rates on the development host are in
 | `business_idempotency` | Replay a typed record command | until `expires_at` (replay window, default 30 d retention) | no | indexed `expires_at` | `business.record.idempotency.purge` | 200–1,000 | enabled schedule |
 | `delivery_idempotency` | Replay a keyed HTTP/MCP mutation | until `expires_at` (24 h) | no | indexed `expires_at` + unowned | `system.idempotency.purge` | 200–10,000 | enabled schedule |
 | `revisions` | Authoritative record history | kept for good | yes | none — never drained | — | — | — |
-| `outbox_source_events` | Committed event source, replay | 90 d after dispatch | no | indexed `retained_until`, journaled only | `system.retention.drain` | 200–10,000 | enabled schedule with `store` |
+| `outbox_source_events` | Committed event source, replay | 90 d after dispatch or terminal failure | no | indexed `retained_until`, journaled only | `system.retention.drain` | 200–10,000 | enabled schedule with `store` |
 | `sequenced_journal` | Ordered projection source | 90 d, below every live checkpoint, outbox row gone | yes | `recorded_at`, checkpoint floor | `system.retention.drain` | 200–5,000 | same |
 | `inbox_receipts` | Per-consumer receipts and tombstones | evidence compacted after 1 d; tombstone removed after 90 d once the outbox row is gone | no | terminal status + `updated_at` | `system.retention.drain` | 200–5,000 | same |
 | `job_history` | Settled core-queue jobs and dead letters | 7 d | no | terminal status + `completed_at`/`updated_at` | `system.retention.drain` | 200–5,000 | same |
