@@ -16,5 +16,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh api repos/kumwe/app/actions/jobs/150595656609/logs > "$RUNNER_TEMP/journeys.log"
+          gh api --allow-escape-sequences repos/kumwe/app/actions/jobs/150595656609/logs > "$RUNNER_TEMP/journeys.log"
           sed -n '/### Browser journeys/,/Upload browser and screenshot evidence/p' "$RUNNER_TEMP/journeys.log" | cut -c1-600 | sed 's/^/Report /' | tail -2400
