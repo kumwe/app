@@ -23,15 +23,17 @@ final readonly class StudioHostedDeploymentConfiguration implements StudioContex
     /**
      * Hold one emitted mount.
      *
-     * @param   string   $mountId            `id` of the target element the page renders.
-     * @param   string   $configurationId    `id` of the inert configuration block the page renders.
-     * @param   string   $configurationJson  Producer-proven, HTML-inert canonical JSON of the deployment document,
+     * @param string $mountId `id` of the target element the page renders.
+     * @param string $configurationId `id` of the inert configuration block the page renders.
+     * @param string $configurationJson Producer-proven, HTML-inert canonical JSON of the deployment document,
      *          placed verbatim inside the `application/json` block the page renders.
-     * @param   string   $moduleUrl          Absolute or site-absolute URL of the pinned browser module.
-     * @param   string   $moduleIntegrity    Subresource-integrity value of that module.
-     * @param   ?string  $scriptOrigin       Exact origin the response's `script-src` must additionally admit, or
+     * @param string $moduleUrl Absolute or site-absolute URL of the pinned browser module.
+     * @param string $moduleIntegrity Subresource-integrity value of that module.
+     * @param ?string $scriptOrigin Exact origin the response's `script-src` must additionally admit, or
      *          null when the module is same-origin.
-     * @param   string   $returnPath         Site-absolute administrator path the editor returns to.
+     * @param string $returnPath Site-absolute administrator path the editor returns to.
+     * @param   list<array{type: string, version: string, revision: string, reason: string}>  $blockIssues
+     *          Read-only advisory metadata for the authorized editor, outside the Producer document.
      *
      * @throws  InvalidArgumentException  When an identifier, the document or the return path is not usable.
      *
@@ -45,6 +47,7 @@ final readonly class StudioHostedDeploymentConfiguration implements StudioContex
         public string $moduleIntegrity,
         public ?string $scriptOrigin,
         public string $returnPath,
+        public array $blockIssues = [],
     ) {
         if (
             preg_match('/^[A-Za-z][A-Za-z0-9_-]{0,199}$/D', $mountId) !== 1

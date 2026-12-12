@@ -12770,6 +12770,69 @@
         <target>Studio-bladsybouer</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.studio_block_review">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Some layout blocks need attention</source>
+        <target>Sommige uitlegblokke verg aandag</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_guidance">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Use the structured form to edit fields. Ask an administrator to check these blocks before changing the layout.</source>
+        <target>Gebruik die gestruktureerde vorm om velde te wysig. Vra ’n administrateur om hierdie blokke na te gaan voordat jy die uitleg verander.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_unavailable">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Block unavailable</source>
+        <target>Blok nie beskikbaar nie</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_version">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Different version installed</source>
+        <target>Ander weergawe geïnstalleer</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_revision">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Different revision installed</source>
+        <target>Ander hersiening geïnstalleer</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_renderer">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Renderer unavailable</source>
+        <target>Weergewer nie beskikbaar nie</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_integrity">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Block integrity check failed</source>
+        <target>Die integriteitskontrole van die blok het misluk</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.structured_editor_fallback">
       <notes>
         <note category="context">Fallback heading on templates/administrator/content-form.twig while contextual Studio is unavailable.</note>

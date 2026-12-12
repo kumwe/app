@@ -12770,6 +12770,69 @@
         <target>Studio 页面构建器</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.studio_block_review">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Some layout blocks need attention</source>
+        <target>部分布局块需要检查</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_guidance">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Use the structured form to edit fields. Ask an administrator to check these blocks before changing the layout.</source>
+        <target>请使用结构化表单编辑字段。更改布局前，请让管理员检查以下布局块。</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_unavailable">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Block unavailable</source>
+        <target>布局块不可用</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_version">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Different version installed</source>
+        <target>已安装其他版本</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_revision">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Different revision installed</source>
+        <target>已安装其他修订版</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_renderer">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Renderer unavailable</source>
+        <target>渲染器不可用</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_integrity">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Block integrity check failed</source>
+        <target>布局块完整性检查失败</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.structured_editor_fallback">
       <notes>
         <note category="context">Fallback heading on templates/administrator/content-form.twig while contextual Studio is unavailable.</note>

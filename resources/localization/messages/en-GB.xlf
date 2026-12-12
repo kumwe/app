@@ -11309,6 +11309,62 @@
         <source>Studio page builder</source>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.studio_block_review">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Some layout blocks need attention</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_guidance">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Use the structured form to edit fields. Ask an administrator to check these blocks before changing the layout.</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_unavailable">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Block unavailable</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_version">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Different version installed</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_revision">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Different revision installed</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_renderer">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Renderer unavailable</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_block_integrity">
+      <notes>
+        <note category="context">Saved layout dependency notice in the administrator Content editor.</note>
+      </notes>
+      <segment>
+        <source>Block integrity check failed</source>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.structured_editor_fallback">
       <notes>
         <note category="context">Fallback heading on templates/administrator/content-form.twig while contextual Studio is unavailable.</note>

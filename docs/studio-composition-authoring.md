@@ -153,7 +153,16 @@ results; the inventory is not an additional release gate. Acceptance follows
 [ADR 0021](roadmap/decisions/0021-automated-acceptance-and-sampled-capacity.md): the maintainer's merge after every
 automated check is green is the acceptance, and no separate human qualification run exists.
 
-What remains open, and why:
+### When a saved layout depends on an unavailable block
+
+The Content editor checks the authorized layout before mounting Studio. If a stored block is missing,
+its version, revision or integrity differs, or its renderer is unavailable, the editor lists its saved
+identity and the reason. The notice stays visible beside the structured form even when Studio cannot
+open. Use the form to work on fields. Restore the matching trusted block and renderer before editing
+the layout, then reopen the item. The check never changes a saved layout, authorizes a renderer or
+replaces the checks on save, preview and publication.
+
+### Remaining work
 
 - **Extension target scope.** The [supported profile](#extension-reuse) binds a managed Content type to
   a signed declaration. Other resource stores, custom save operations and new field kinds need their own

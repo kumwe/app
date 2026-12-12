@@ -887,6 +887,15 @@ button[disabled], button[aria-disabled="true"] { cursor: not-allowed; opacity: .
   }
 }
 
+.studio-block-issues {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.studio-block-issues code {
+  user-select: all;
+}
+
 .studio-authoring-toolbar {
   display: flex;
   flex-wrap: wrap;

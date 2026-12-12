@@ -12,7 +12,7 @@
     "name": "studio-insertion"
   },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-SHXqYVT-.js",
+    "file": "js/studio-composition-BX5TB5Ls.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
@@ -35,7 +35,7 @@
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-Btv2MLgq.js",
+    "file": "js/administrator-DZpcXW--.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,
@@ -48,7 +48,7 @@
       "assets/administrator/components/studio-launch.ts"
     ],
     "css": [
-      "css/administrator-DP9U7x7M.css"
+      "css/administrator-B_raqdot.css"
     ]
   },
   "assets/portal/main.ts": {

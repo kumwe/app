@@ -1,0 +1,20 @@
+{% if issues is not empty %}
+  <section class="notice warning studio-block-issues" aria-labelledby="studio-block-issues-title">
+    <div>
+      <h3 id="studio-block-issues-title">{{ t('core.administrator.content_form.studio_block_review') }}</h3>
+      <p>{{ t('core.administrator.content_form.studio_block_guidance') }}</p>
+      <ul>
+        {% for issue in issues %}
+          <li>
+            <bdi dir="ltr"><code>{{ issue.type }}@{{ issue.version }}#{{ issue.revision }}</code></bdi>
+            {% if issue.reason == 'version' %}{{ t('core.administrator.content_form.studio_block_version') }}
+            {% elseif issue.reason == 'revision' %}{{ t('core.administrator.content_form.studio_block_revision') }}
+            {% elseif issue.reason == 'renderer' %}{{ t('core.administrator.content_form.studio_block_renderer') }}
+            {% elseif issue.reason == 'integrity' %}{{ t('core.administrator.content_form.studio_block_integrity') }}
+            {% else %}{{ t('core.administrator.content_form.studio_block_unavailable') }}{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+{% endif %}

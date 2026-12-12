@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for en-US, carrying 2667 messages.
+ * Compiled interface message catalogue for en-US, carrying 2674 messages.
  *
  * Generated from en-US.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1287,13 +1287,20 @@ return [
     'core.administrator.content_form.studio_block_date' => 'Date',
     'core.administrator.content_form.studio_block_date_and_time' => 'Date and time',
     'core.administrator.content_form.studio_block_decimal' => 'Decimal',
+    'core.administrator.content_form.studio_block_guidance' => 'Use the structured form to edit fields. Ask an administrator to check these blocks before changing the layout.',
     'core.administrator.content_form.studio_block_integer' => 'Integer',
+    'core.administrator.content_form.studio_block_integrity' => 'Block integrity check failed',
     'core.administrator.content_form.studio_block_keyboard' => 'Select the block, then use the inspector to choose its field binding.',
     'core.administrator.content_form.studio_block_media' => 'Media',
+    'core.administrator.content_form.studio_block_renderer' => 'Renderer unavailable',
     'core.administrator.content_form.studio_block_resource' => 'Resource',
+    'core.administrator.content_form.studio_block_review' => 'Some layout blocks need attention',
+    'core.administrator.content_form.studio_block_revision' => 'Different revision installed',
     'core.administrator.content_form.studio_block_rich_text' => 'Rich text',
     'core.administrator.content_form.studio_block_text' => 'Text',
+    'core.administrator.content_form.studio_block_unavailable' => 'Block unavailable',
     'core.administrator.content_form.studio_block_value' => 'Value',
+    'core.administrator.content_form.studio_block_version' => 'Different version installed',
     'core.administrator.content_form.studio_block_yes_or_no' => 'Yes or no',
     'core.administrator.content_form.studio_breaking_schema_change' => 'The new version removes or narrows fields; stored items may need migration.',
     'core.administrator.content_form.studio_changes_saved' => 'Studio saved this item.',

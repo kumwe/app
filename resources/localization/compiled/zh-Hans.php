@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for zh-Hans, carrying 2667 messages.
+ * Compiled interface message catalogue for zh-Hans, carrying 2674 messages.
  *
  * Generated from zh-Hans.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1287,13 +1287,20 @@ return [
     'core.administrator.content_form.studio_block_date' => '日期',
     'core.administrator.content_form.studio_block_date_and_time' => '日期和时间',
     'core.administrator.content_form.studio_block_decimal' => '小数',
+    'core.administrator.content_form.studio_block_guidance' => '请使用结构化表单编辑字段。更改布局前，请让管理员检查以下布局块。',
     'core.administrator.content_form.studio_block_integer' => '整数',
+    'core.administrator.content_form.studio_block_integrity' => '布局块完整性检查失败',
     'core.administrator.content_form.studio_block_keyboard' => '选择该块，然后使用检查器选择其字段绑定。',
     'core.administrator.content_form.studio_block_media' => '媒体',
+    'core.administrator.content_form.studio_block_renderer' => '渲染器不可用',
     'core.administrator.content_form.studio_block_resource' => '资源',
+    'core.administrator.content_form.studio_block_review' => '部分布局块需要检查',
+    'core.administrator.content_form.studio_block_revision' => '已安装其他修订版',
     'core.administrator.content_form.studio_block_rich_text' => '富文本',
     'core.administrator.content_form.studio_block_text' => '文本',
+    'core.administrator.content_form.studio_block_unavailable' => '布局块不可用',
     'core.administrator.content_form.studio_block_value' => '值',
+    'core.administrator.content_form.studio_block_version' => '已安装其他版本',
     'core.administrator.content_form.studio_block_yes_or_no' => '是或否',
     'core.administrator.content_form.studio_breaking_schema_change' => '新版本会移除或收窄字段；已存储的项可能需要迁移。',
     'core.administrator.content_form.studio_changes_saved' => 'Studio 已保存此项内容。',

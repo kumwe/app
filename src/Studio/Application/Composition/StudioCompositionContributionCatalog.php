@@ -85,6 +85,7 @@ final readonly class StudioCompositionContributionCatalog
         $owners = [];
         $blockLocks = [];
         $blockRenderers = [];
+        $blockDefinitions = [];
         $authoringLocks = [];
         foreach ($this->registries->canonicalCompositionDocuments()->entries() as $entry) {
             $definition = $entry['definition'];
@@ -105,7 +106,13 @@ final readonly class StudioCompositionContributionCatalog
             if ($definition->kind === CanonicalCompositionKind::BlockDefinition) {
                 $document = $definition->document();
                 $lock = self::blockLock($document);
-                if ($lock === null || $binding->renderer === null) {
+                if ($lock === null) {
+                    continue;
+                }
+                // Preserve the owner-bound coordinate even when its renderer has been withdrawn.
+                // This metadata never grants a lock or adds a document to the authoring palette.
+                $blockDefinitions[$lock['type']] = (object) $lock;
+                if ($binding->renderer === null) {
                     continue;
                 }
                 $coordinate = new BlockCoordinate(
@@ -149,7 +156,7 @@ final readonly class StudioCompositionContributionCatalog
                         throw new StudioCompositionLockMismatch($lock['type']);
                     }
                 }
-                $blockLocks[$lock['type']] = (object) $lock;
+                $blockLocks[$lock['type']] = $blockDefinitions[$lock['type']];
                 $blockRenderers[$lock['type']] = $rendererCapability;
                 if ($permitted) {
                     $authoringLocks[$lock['type']] = ['version' => $lock['version'], 'revision' => $lock['revision']];
@@ -175,12 +182,14 @@ final readonly class StudioCompositionContributionCatalog
         ksort($owners, SORT_STRING);
         ksort($blockLocks, SORT_STRING);
         ksort($blockRenderers, SORT_STRING);
+        ksort($blockDefinitions, SORT_STRING);
 
         return new StudioCompositionContributionProjection(
             array_values($documents),
             $owners,
             array_values($blockLocks),
             $blockRenderers,
+            $blockDefinitions,
         );
     }
 

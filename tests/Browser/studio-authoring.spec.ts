@@ -203,6 +203,7 @@ async function openEditor(page: Page, path: string): Promise<void> {
   const outcome = await awaitStudioLaunchSettled(page);
   page.off('console', collect);
   expect(outcome, `The pinned Studio browser module must mount: ${errors.join(' | ')}`).toBe('ready');
+  await expect(page.locator('.studio-block-issues'), 'The installed fixtures have matching block dependencies.').toHaveCount(0);
 }
 
 /** The mounted contextual shell. */
