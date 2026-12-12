@@ -1,7 +1,7 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/studio-composition-BYFR2DYN.js","js/reveal-validation-DUOMRzvA.js","js/preview-identity-Bvgz1vbs.js","js/studio-launch-Cj0r3DfV.js"])))=>i.map(i=>d[i]);
-import { a as n, c as A, d as b, i as r, n as setupCopyValues, o as t, p as i$1, r as __decorate, s as i, t as setupValidationReveal } from "./reveal-validation-DUOMRzvA.js";
-import { t as setupAppearance } from "./appearance-AWH5eFRF.js";
-//#region assets/administrator/components/command-palette.ts
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["js/studio-composition-CJGUT-47.js","js/reveal-validation-wAhBlOpF.js","js/preview-identity-OzEKDE3f.js","js/studio-launch-flk5iRQg.js"])))=>i.map(i=>d[i]);
+import { a as n, c as A, d as b, i as r, n as setupCopyValues, o as t, p as i$1, r as __decorate, s as i, t as setupValidationReveal } from "./reveal-validation-wAhBlOpF.js";
+import { t as setupAppearance } from "./appearance-iEBP8yYc.js";
+// assets/administrator/components/command-palette.ts
 var KumweCommandPalette = class KumweCommandPalette extends i {
 	#_source_accessor_storage = "administrator-command-data";
 	get source() {
@@ -110,8 +110,7 @@ __decorate([n({ type: String })], KumweCommandPalette.prototype, "source", null)
 __decorate([r()], KumweCommandPalette.prototype, "open", null);
 __decorate([r()], KumweCommandPalette.prototype, "query", null);
 KumweCommandPalette = __decorate([t("kumwe-command-palette")], KumweCommandPalette);
-//#endregion
-//#region assets/administrator/components/field-builder.ts
+// assets/administrator/components/field-builder.ts
 var KumweFieldBuilder = class KumweFieldBuilder extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -164,8 +163,7 @@ var KumweFieldBuilder = class KumweFieldBuilder extends i {
 	}
 };
 KumweFieldBuilder = __decorate([t("kumwe-field-builder")], KumweFieldBuilder);
-//#endregion
-//#region assets/administrator/components/workflow-builder.ts
+// assets/administrator/components/workflow-builder.ts
 var KumweWorkflowBuilder = class KumweWorkflowBuilder extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -226,8 +224,7 @@ var KumweWorkflowBuilder = class KumweWorkflowBuilder extends i {
 	}
 };
 KumweWorkflowBuilder = __decorate([t("kumwe-workflow-builder")], KumweWorkflowBuilder);
-//#endregion
-//#region assets/administrator/components/menu-tree.ts
+// assets/administrator/components/menu-tree.ts
 var KumweMenuTree = class KumweMenuTree extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -284,8 +281,7 @@ var KumweMenuTree = class KumweMenuTree extends i {
 	}
 };
 KumweMenuTree = __decorate([t("kumwe-menu-tree")], KumweMenuTree);
-//#endregion
-//#region assets/administrator/components/schema-form.ts
+// assets/administrator/components/schema-form.ts
 var KumweSchemaForm = class KumweSchemaForm extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -310,8 +306,7 @@ var KumweSchemaForm = class KumweSchemaForm extends i {
 	}
 };
 KumweSchemaForm = __decorate([t("kumwe-schema-form")], KumweSchemaForm);
-//#endregion
-//#region assets/administrator/components/media-picker.ts
+// assets/administrator/components/media-picker.ts
 var KumweMediaPicker = class KumweMediaPicker extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -360,8 +355,7 @@ var KumweMediaPicker = class KumweMediaPicker extends i {
 	}
 };
 KumweMediaPicker = __decorate([t("kumwe-media-picker")], KumweMediaPicker);
-//#endregion
-//#region assets/administrator/components/job-fields.ts
+// assets/administrator/components/job-fields.ts
 var KumweJobFields = class KumweJobFields extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -394,8 +388,7 @@ var KumweJobFields = class KumweJobFields extends i {
 	}
 };
 KumweJobFields = __decorate([t("kumwe-job-fields")], KumweJobFields);
-//#endregion
-//#region assets/administrator/components/rich-text.ts
+// assets/administrator/components/rich-text.ts
 var _KumweRichText;
 /**
 * The wording the toolbar renders, read from `data-message-*` attributes the Twig field template resolves
@@ -567,8 +560,7 @@ var KumweRichText = class KumweRichText extends i {
 	}
 };
 KumweRichText = _KumweRichText = __decorate([t("kumwe-rich-text")], KumweRichText);
-//#endregion
-//#region assets/administrator/components/presentation-schemes.ts
+// assets/administrator/components/presentation-schemes.ts
 var KumwePresentationSchemes = class KumwePresentationSchemes extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -668,8 +660,7 @@ var KumwePresentationSchemes = class KumwePresentationSchemes extends i {
 	}
 };
 KumwePresentationSchemes = __decorate([t("kumwe-presentation-schemes")], KumwePresentationSchemes);
-//#endregion
-//#region assets/administrator/components/business-definition-editor.ts
+// assets/administrator/components/business-definition-editor.ts
 var KumweDefinitionEditor = class extends i {
 	createRenderRoot() {
 		return this;
@@ -730,8 +721,7 @@ var KumweDefinitionEditor = class extends i {
 	}
 };
 customElements.define("kumwe-definition-editor", KumweDefinitionEditor);
-//#endregion
-//#region assets/administrator/components/business-surface.ts
+// assets/administrator/components/business-surface.ts
 var KumweBusinessSurface = class KumweBusinessSurface extends i {
 	static styles = i$1`:host { display: contents; }`;
 	createRenderRoot() {
@@ -872,8 +862,7 @@ var KumweBusinessConfirmation = class KumweBusinessConfirmation extends i {
 	}
 };
 KumweBusinessConfirmation = __decorate([t("kumwe-business-confirmation")], KumweBusinessConfirmation);
-//#endregion
-//#region assets/administrator/components/dirty-form.ts
+// assets/administrator/components/dirty-form.ts
 var KumweDirtyForm = class KumweDirtyForm extends i {
 	form = null;
 	status = null;
@@ -917,8 +906,7 @@ var KumweDirtyForm = class KumweDirtyForm extends i {
 	}
 };
 KumweDirtyForm = __decorate([t("kumwe-dirty-form")], KumweDirtyForm);
-//#endregion
-//#region assets/administrator/components/repeatable-group.ts
+// assets/administrator/components/repeatable-group.ts
 var INDEX_TOKEN = "INDEX";
 var nextIndex = (rows) => {
 	let highest = -1;
@@ -968,8 +956,7 @@ var setup = (group) => {
 	enforceLimit();
 };
 for (const group of document.querySelectorAll("[data-repeatable]")) setup(group);
-//#endregion
-//#region assets/administrator/components/policy-step-flow.ts
+// assets/administrator/components/policy-step-flow.ts
 /**
 * Progressively enhance the server-rendered resource-policy authoring stages.
 *
@@ -1113,8 +1100,7 @@ function setupPolicyStepFlows() {
 		new PolicyStepFlowController(root).connect();
 	});
 }
-//#endregion
-//#region \0vite/preload-helper.js
+// \0vite/preload-helper.js
 var scriptRel = "modulepreload";
 var assetsURL = function(dep) {
 	return "/assets/build/" + dep;
@@ -1208,8 +1194,7 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 		return baseModule().catch(handlePreloadError);
 	});
 };
-//#endregion
-//#region assets/administrator/main.ts
+// assets/administrator/main.ts
 document.documentElement.classList.add("js");
 setupAppearance();
 var focusableSelector = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])";
@@ -1308,12 +1293,11 @@ setupValidationReveal();
 setupNavigationTargets();
 setupPolicyStepFlows();
 if (document.querySelector("[data-studio-composition]") !== null) __vitePreload(async () => {
-	const { setupStudioComposition } = await import("./studio-composition-BYFR2DYN.js");
+	const { setupStudioComposition } = await import("./studio-composition-CJGUT-47.js");
 	return { setupStudioComposition };
 }, __vite__mapDeps([0,1,2])).then(({ setupStudioComposition }) => setupStudioComposition());
 if (document.querySelector("[data-kumwe-studio][data-studio-module-url]") !== null) __vitePreload(async () => {
-	const { setupStudioLaunch } = await import("./studio-launch-Cj0r3DfV.js");
+	const { setupStudioLaunch } = await import("./studio-launch-flk5iRQg.js");
 	return { setupStudioLaunch };
 }, __vite__mapDeps([3,2])).then(({ setupStudioLaunch }) => setupStudioLaunch());
-//#endregion
 export { __vitePreload as t };

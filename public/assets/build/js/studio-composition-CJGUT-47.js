@@ -1,7 +1,7 @@
-import { c as A$10, d as b$13, f as w$13, l as D$11, p as i$18, s as i$19, u as E$13 } from "./reveal-validation-DUOMRzvA.js";
-import { t as __vitePreload } from "./administrator-B5FQp3wc.js";
-import { a as createCoreLayoutBlockDefinitions, c as STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE, d as canonicalStringify, i as coreLayoutInitialProperties, l as STUDIO_WIRE_PROTOCOL_VERSION, n as CORE_LAYOUT_BLOCK_TYPES, o as isCoreLayoutBlockType, r as CORE_LAYOUT_THEME_CONTROLS, s as STUDIO_CONTRACT_VERSION, t as computePreviewDraftDigest, u as cloneContractValue } from "./preview-identity-Bvgz1vbs.js";
-//#region node_modules/@kumwe/studio-core/dist/binding-projection.js
+import { c as A$10, d as b$13, f as w$13, l as D$11, p as i$18, s as i$19, u as E$13 } from "./reveal-validation-wAhBlOpF.js";
+import { t as __vitePreload } from "./administrator-DU8Map5z.js";
+import { a as createCoreLayoutBlockDefinitions, d as canonicalStringify, i as coreLayoutInitialProperties, l as STUDIO_WIRE_PROTOCOL_VERSION, n as CORE_LAYOUT_BLOCK_TYPES, o as isCoreLayoutBlockType, r as CORE_LAYOUT_THEME_CONTROLS, s as STUDIO_CONTRACT_VERSION, t as computePreviewDraftDigest, u as cloneContractValue } from "./preview-identity-OzEKDE3f.js";
+// node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(t, i, a) {
 	let o = cloneContractValue(t), s = cloneContractValue(i), l = cloneContractValue(a), u = [], d = cloneContractValue(o.model), f = n$8(o, s, u), p = /* @__PURE__ */ new Map();
 	for (let e of l) p.set(g$13(e.type, e.version), e);
@@ -213,8 +213,7 @@ function _$14(e, t) {
 function v$14(e, t) {
 	return e < t ? -1 : +(e > t);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-protocol/dist/guards.js
+// node_modules/@kumwe/studio-protocol/dist/guards.js
 var n$7 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
 var r$11 = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u;
 var i$16 = /^[a-f0-9]{64}$/u;
@@ -245,7 +244,7 @@ function isHostPortError(t) {
 		`diagnostics`,
 		`retryAfterMilliseconds`,
 		`revision`
-	]) && t.contractVersion === STUDIO_CONTRACT_VERSION && t.kind === `host-error` && typeof t.category == `string` && o$10.has(t.category) && w$12(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$8(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$8(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$10(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$6(t.diagnostics, S$13, 1e3));
+	]) && t.contractVersion === "0.1-draft" && t.kind === `host-error` && typeof t.category == `string` && o$10.has(t.category) && w$12(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$8(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$8(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$10(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$6(t.diagnostics, S$13, 1e3));
 }
 function isPreviewMessage(t) {
 	if (!E$12(t) || !T$12(t, [
@@ -256,7 +255,7 @@ function isPreviewMessage(t) {
 		`sequence`,
 		`type`,
 		`payload`
-	]) || t.contractVersion !== STUDIO_CONTRACT_VERSION || t.kind !== `preview-message` || !N$8(t.channelId) || !P$8(t.sessionGeneration) || !D$10(t.sequence) || typeof t.type != `string` || !E$12(t.payload)) return !1;
+	]) || t.contractVersion !== "0.1-draft" || t.kind !== `preview-message` || !N$8(t.channelId) || !P$8(t.sessionGeneration) || !D$10(t.sequence) || typeof t.type != `string` || !E$12(t.payload)) return !1;
 	switch (t.type) {
 		case `studio.preview/ready`: return f$16(t.payload);
 		case `studio.preview/render`: return p$16(t.payload);
@@ -300,7 +299,7 @@ function f$16(e) {
 		`protocolVersion`,
 		`renderer`,
 		`viewports`
-	]) && e.protocolVersion === STUDIO_WIRE_PROTOCOL_VERSION && j$9(e.renderer) && F$8(e.viewports, M$8, 20);
+	]) && e.protocolVersion === "0.1.0-draft.2" && j$9(e.renderer) && F$8(e.viewports, M$8, 20);
 }
 function p$16(e) {
 	return T$12(e, [
@@ -465,8 +464,7 @@ function R$6(e) {
 function z$5(e) {
 	return e === `__proto__` || e === `prototype` || e === `constructor`;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-protocol/dist/host-failure.js
+// node_modules/@kumwe/studio-protocol/dist/host-failure.js
 var HostPortFailure = class extends Error {
 	error;
 	constructor(t) {
@@ -9202,8 +9200,7 @@ var unresolved_contribution_schema_default = {
 		}
 	}
 };
-//#endregion
-//#region node_modules/@kumwe/studio-protocol/dist/schemas.js
+// node_modules/@kumwe/studio-protocol/dist/schemas.js
 var authoringHttpSchema = authoring_http_schema_default;
 var authoringHttpVectorSchema = authoring_http_vector_schema_default;
 var authoringMessageCatalogSchema = authoring_message_catalog_schema_default;
@@ -9312,8 +9309,7 @@ Object.freeze([
 	theme_schema_default,
 	unresolved_contribution_schema_default
 ]);
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/commands.js
+// node_modules/@kumwe/studio-core/dist/commands.js
 var StudioCommandError = class extends Error {
 	code;
 	constructor(e, t) {
@@ -9602,8 +9598,7 @@ function P$7(e, n, r) {
 function F$7(e, n) {
 	return new StudioCommandError(`binding-not-found`, `Binding ${n} is not present on node ${e}.`);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/entry-commands.js
+// node_modules/@kumwe/studio-core/dist/entry-commands.js
 function applyEntryCommand(n, i) {
 	if (i.artifactId !== n.id) throw new StudioCommandError(`node-not-found`, `Command targets ${i.artifactId}, not entry ${n.id}.`);
 	if (i.payload.locale !== void 0 && n.locale !== void 0 && i.payload.locale !== n.locale) throw new StudioCommandError(`locale-mismatch`, `Command targets locale ${i.payload.locale}, but the entry stores ${n.locale}.`);
@@ -9627,11 +9622,10 @@ function r$10(e, t, n) {
 		writable: !0
 	});
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/negotiation.js
+// node_modules/@kumwe/studio-core/dist/negotiation.js
 var t$7 = [`studio.port/artifact`];
 function negotiateCapabilities(n, r = {}) {
-	let i = r.supportedProtocolVersions ?? [STUDIO_WIRE_PROTOCOL_VERSION], a = r.requiredPorts ?? t$7, o = r.optionalPorts ?? [], s = [], c = n.ports.map((e) => e.id), l = new Set(c), u = i.find((e) => n.protocolVersions.includes(e));
+	let i = r.supportedProtocolVersions ?? ["0.1.0-draft.2"], a = r.requiredPorts ?? t$7, o = r.optionalPorts ?? [], s = [], c = n.ports.map((e) => e.id), l = new Set(c), u = i.find((e) => n.protocolVersions.includes(e));
 	u === void 0 && s.push({
 		code: `studio.host/no-common-protocol-version`,
 		message: {
@@ -9829,8 +9823,7 @@ function m$13(e) {
 		delete: n
 	}));
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/profile-validator.js
+// node_modules/@kumwe/studio-core/dist/profile-validator.js
 var e$8 = /* @__PURE__ */ new Set([
 	`array`,
 	`boolean`,
@@ -10268,8 +10261,7 @@ function P$6(e, t) {
 function F$6(e, t) {
 	return `${e.baseUri ?? `schema`}#${t}`;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/session-policy.js
+// node_modules/@kumwe/studio-core/dist/session-policy.js
 var STUDIO_PROTOCOL_MAXIMUM_COMMAND_POLICY_LIMITS = Object.freeze({
 	maxChildrenPerSlot: 1e4,
 	maxCommandBatch: 1e4,
@@ -10522,8 +10514,7 @@ function S$10(e) {
 function C$10(e, t, r) {
 	return new StudioCommandError(`resource-limit`, `${e} permits at most ${String(r)}, but the projected command requires ${String(t)}.`);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/history.js
+// node_modules/@kumwe/studio-core/dist/history.js
 var StudioHistory = class {
 	#maximumEntries;
 	#policy;
@@ -10568,8 +10559,7 @@ var StudioHistory = class {
 		return e === void 0 ? this.current : (this.#future.push(this.#current), this.#current = e, this.#stateVersion += 1, this.current);
 	}
 };
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/model-commands.js
+// node_modules/@kumwe/studio-core/dist/model-commands.js
 function applyModelCommand(n, r) {
 	if (r.artifactId !== n.id) throw new StudioCommandError(`node-not-found`, `Command targets ${r.artifactId}, not content model ${n.id}.`);
 	if (n.status !== `draft`) throw new StudioCommandError(`artifact-not-draft`, `Content model ${n.id} is ${n.status}; fields are added through a new draft.`);
@@ -10579,8 +10569,7 @@ function applyModelCommand(n, r) {
 	let a = cloneContractValue(n);
 	return a.fields.splice(i, 0, cloneContractValue(r.payload.field)), a;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/session.js
+// node_modules/@kumwe/studio-core/dist/session.js
 var StudioSession = class {
 	#history;
 	#mode;
@@ -10686,8 +10675,7 @@ function u$10(e, t) {
 	}
 	return !1;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/host-session.js
+// node_modules/@kumwe/studio-core/dist/host-session.js
 var p$11 = `studio.port/artifact`;
 var m$10 = `studio.port/model`;
 var h$9 = `studio.port/recovery`;
@@ -11132,7 +11120,7 @@ function adapterContractFailure(n, r) {
 	});
 }
 function isStaleGenerationFailure(e) {
-	return e.error.category === `invalid-request` && (e.error.diagnostics?.some((e) => e.code === STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE) ?? !1);
+	return e.error.category === `invalid-request` && (e.error.diagnostics?.some((e) => e.code === "studio.host/stale-session-generation") ?? !1);
 }
 function ae$1(e) {
 	return {
@@ -11150,8 +11138,7 @@ function Q$1(e) {
 function $$1(e) {
 	return typeof e == `string` && e.length >= 1 && e.length <= 200;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/schema-profile.js
+// node_modules/@kumwe/studio-core/dist/schema-profile.js
 var n$6 = 1e4;
 var r$8 = 1024;
 var i$11 = 1e4;
@@ -11714,8 +11701,7 @@ function Z$1(e) {
 	let t = Object.getPrototypeOf(e);
 	return t === Object.prototype || t === null;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/registry.js
+// node_modules/@kumwe/studio-core/dist/registry.js
 var BlockRegistry = class {
 	#definitions = /* @__PURE__ */ new Map();
 	constructor(e = []) {
@@ -11744,8 +11730,7 @@ var BlockRegistry = class {
 function r$7(e) {
 	return /^(?:sha256-[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=|sha384-[A-Za-z0-9+/]{64}|sha512-[A-Za-z0-9+/]{85}[AQgw]==)(?![\s\S])/u.test(e);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/semver.js
+// node_modules/@kumwe/studio-core/dist/semver.js
 var e$7 = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-((?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/u;
 function parseSemanticVersion(t) {
 	let n = t.length <= 100 ? e$7.exec(t) : null;
@@ -11811,8 +11796,7 @@ function a$11(e) {
 		version: n[2]
 	};
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/contributions.js
+// node_modules/@kumwe/studio-core/dist/contributions.js
 var StudioContributionError = class extends Error {
 	diagnostics;
 	constructor(e, t) {
@@ -11973,7 +11957,7 @@ var ContributionRuntime = class {
 			let e = `${n.type}@${n.version}`, r = t.get(e);
 			r === void 0 && (r = {
 				affectedNodes: [],
-				contractVersion: STUDIO_CONTRACT_VERSION,
+				contractVersion: "0.1-draft",
 				diagnostics: [{
 					code: `studio.validation/block-unavailable`,
 					message: {
@@ -12158,8 +12142,7 @@ function E$7(e, t) {
 		severity: `blocking`
 	};
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/production.js
+// node_modules/@kumwe/studio-core/dist/production.js
 var CORE_PRODUCTION_BLOCK_TYPES = Object.freeze({
 	...CORE_LAYOUT_BLOCK_TYPES,
 	accordion: `studio.core/accordion`,
@@ -13077,8 +13060,7 @@ function z$2(e) {
 function B$3(e) {
 	return e === `structural` || e === `landmark` ? `layout` : e;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/production-values.js
+// node_modules/@kumwe/studio-core/dist/production-values.js
 var e$6 = /* @__PURE__ */ new Set([
 	`bar`,
 	`doughnut`,
@@ -13314,8 +13296,7 @@ function p$8(e, t, n) {
 		return e;
 	}
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/recipes.js
+// node_modules/@kumwe/studio-core/dist/recipes.js
 var RECIPE_MARKER_PROPERTY = `studio.recipe`;
 function recipeSelectionOperations(t, n, r) {
 	let i = n.recipes.find((e) => e.id === r);
@@ -13338,8 +13319,7 @@ function recipeSelectionOperations(t, n, r) {
 		type: `studio.command/set-property`
 	}), a;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/validation.js
+// node_modules/@kumwe/studio-core/dist/validation.js
 var r$5 = compileProfileSchema(blueprintSchema, { schemas: [commonSchema] });
 var i$10 = /* @__PURE__ */ new WeakMap();
 var a$10 = 16777216;
@@ -13607,8 +13587,7 @@ function D$4(e, t, n, r) {
 function O$4(e, t) {
 	return e < t ? -1 : +(e > t);
 }
-//#endregion
-//#region node_modules/lit-html/directive.js
+// node_modules/lit-html/directive.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -13641,8 +13620,7 @@ var i$9 = class {
 		return this.render(...e);
 	}
 };
-//#endregion
-//#region node_modules/lit-html/directives/unsafe-html.js
+// node_modules/lit-html/directives/unsafe-html.js
 /**
 * @license
 * Copyright 2017 Google LLC
@@ -13667,8 +13645,7 @@ var i$9 = class {
 };
 e$4.directiveName = "unsafeHTML", e$4.resultType = 1;
 var o$5 = e$5(e$4);
-//#endregion
-//#region node_modules/@kumwe/studio-preview/dist/preview-client.js
+// node_modules/@kumwe/studio-preview/dist/preview-client.js
 var PreviewChannelError = class extends Error {
 	code;
 	retryable;
@@ -13996,8 +13973,7 @@ function normalizeOrigin(e) {
 	if (t.origin === `null`) throw TypeError(`Preview target origin must use a network origin.`);
 	return t.origin;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-preview/dist/preview-host.js
+// node_modules/@kumwe/studio-preview/dist/preview-host.js
 var PreviewHost = class {
 	#channelId;
 	#listener;
@@ -14215,7 +14191,7 @@ var PreviewHost = class {
 	#postError(e, t) {
 		this.#disposed || this.#post({
 			channelId: this.#channelId,
-			contractVersion: STUDIO_CONTRACT_VERSION,
+			contractVersion: "0.1-draft",
 			kind: `preview-message`,
 			payload: {
 				code: t.code,
@@ -14322,8 +14298,7 @@ function s$5() {
 		retryable: !0
 	};
 }
-//#endregion
-//#region node_modules/@kumwe/studio-renderer-web/dist/enhance.js
+// node_modules/@kumwe/studio-renderer-web/dist/enhance.js
 async function enhanceStudioWeb(e, d, f = {}) {
 	let p = [], m = f.signal;
 	for (let h of d.enhancements) {
@@ -14593,8 +14568,7 @@ function m$6(e) {
 function h$5(e) {
 	for (; e.length > 0;) e.pop()?.();
 }
-//#endregion
-//#region node_modules/@kumwe/studio-rich-text/dist/profiles.js
+// node_modules/@kumwe/studio-rich-text/dist/profiles.js
 var e$3 = Object.freeze([
 	`blockquote`,
 	`bulletList`,
@@ -14678,8 +14652,7 @@ function resolveContainerRichTextProfile(e) {
 		default: throw TypeError(`Unknown Studio rich-text container "${String(e)}".`);
 	}
 }
-//#endregion
-//#region node_modules/@kumwe/studio-rich-text/dist/first-party-tools.js
+// node_modules/@kumwe/studio-rich-text/dist/first-party-tools.js
 var STUDIO_EDITOR_JS_TOOL_NAMES = Object.freeze([
 	`callout`,
 	`checklist`,
@@ -15420,8 +15393,7 @@ function A$3(e) {
 function j$3(e, t) {
 	return typeof e == `string` ? e : t;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-rich-text/dist/studio-rich-text-editor.js
+// node_modules/@kumwe/studio-rich-text/dist/studio-rich-text-editor.js
 var StudioRichTextEditorFactory = class {
 	#surfaceAdapter;
 	constructor(e = new u$4()) {
@@ -15487,7 +15459,7 @@ function l$5() {
 var u$4 = class {
 	async mount(e) {
 		let t = (await __vitePreload(async () => {
-			const { default: __vite_default__ } = await import("./editorjs-BrtjeKFi.js");
+			const { default: __vite_default__ } = await import("./editorjs-eyam8ohn.js");
 			return { default: __vite_default__ };
 		}, [])).default, n = new t({
 			data: d$4(e.initialValue),
@@ -15525,8 +15497,7 @@ function d$4(e) {
 function f$5(e) {
 	return fromStudioEditorJsBlocks(e);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-rich-text/dist/strict-csp-surface.js
+// node_modules/@kumwe/studio-rich-text/dist/strict-csp-surface.js
 var StudioStrictCspRichTextSurfaceAdapter = class {
 	mount(e) {
 		return Promise.resolve(new i$6(e));
@@ -15744,8 +15715,7 @@ function p$4(e) {
 		};
 	}
 }
-//#endregion
-//#region node_modules/@kumwe/studio-rich-text/dist/index.js
+// node_modules/@kumwe/studio-rich-text/dist/index.js
 var e$2 = Object.freeze([
 	`bold`,
 	`code`,
@@ -16146,8 +16116,7 @@ function G$2(e) {
 	for (let [e, n] of Object.entries(t)) H$2(e, n, s$3[e]);
 	return t;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-renderer-web/dist/scoped-css.js
+// node_modules/@kumwe/studio-renderer-web/dist/scoped-css.js
 var e$1 = Object.freeze({
 	action: `[data-studio-part="action"]`,
 	content: `[data-studio-part="content"]`,
@@ -16200,8 +16169,7 @@ function compileStudioScopedStyleSheet(r, i) {
 function assertCspNonce(e) {
 	if (!/^[A-Za-z0-9+/_=-]{8,256}$/u.test(e)) throw TypeError(`CSP nonce must be an 8 through 256 character base64-style token.`);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-renderer-web/dist/safe-markup.js
+// node_modules/@kumwe/studio-renderer-web/dist/safe-markup.js
 var e = new Set(`a.abbr.blockquote.br.code.del.em.h2.h3.h4.h5.h6.hr.li.mark.ol.p.pre.strong.sub.sup.table.tbody.td.th.thead.tr.ul`.split(`.`));
 var t = /* @__PURE__ */ new Set([`br`, `hr`]);
 var n$1 = /* @__PURE__ */ new Set([
@@ -16251,8 +16219,7 @@ function escapeHtml(e) {
 function escapeAttribute(e) {
 	return escapeHtml(e).replaceAll(`"`, `&quot;`).replaceAll(`'`, `&#39;`);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-renderer-web/dist/renderer.js
+// node_modules/@kumwe/studio-renderer-web/dist/renderer.js
 async function renderStudioWeb(e, t = {}) {
 	let n = {
 		context: t,
@@ -17102,8 +17069,7 @@ function l$3(e, t, n) {
 	}
 	return i ?? (r.onNull === `fallback` ? r.fallback : void 0);
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/scalar-controls.js
+// node_modules/@kumwe/studio/dist/scalar-controls.js
 function isScalarControlSchema(e) {
 	if (typeof e != `object` || !e || Array.isArray(e)) return !1;
 	let t = e;
@@ -17191,8 +17157,7 @@ function i$4(e) {
 function a$3(e) {
 	return e === null || typeof e == `string` || typeof e == `boolean` || typeof e == `number` && Number.isFinite(e);
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/workspace-styles.js
+// node_modules/@kumwe/studio/dist/workspace-styles.js
 var canvasWorkspaceStyles = i$18`
   :host {
     container: studio-workspace / inline-size;
@@ -17542,8 +17507,7 @@ var en_default = {
 	locale: "en",
 	messages: /* @__PURE__ */ JSON.parse("{\"studio.contextual/add-field\":{\"defaultMessage\":\"Add field\",\"parameters\":[]},\"studio.contextual/add-typed-field\":{\"defaultMessage\":\"Add typed field\",\"parameters\":[]},\"studio.contextual/all-saved\":{\"defaultMessage\":\"All local changes saved\",\"parameters\":[]},\"studio.contextual/announce-field-added\":{\"defaultMessage\":\"Field {label} added.\",\"parameters\":[\"label\"]},\"studio.contextual/announce-mode\":{\"defaultMessage\":\"{mode} mode selected.\",\"parameters\":[\"mode\"]},\"studio.contextual/announce-presentation\":{\"defaultMessage\":\"{presentation} presentation selected.\",\"parameters\":[\"presentation\"]},\"studio.contextual/announce-save-requested\":{\"defaultMessage\":\"{outcome} requested. The host must confirm and accept it.\",\"parameters\":[\"outcome\"]},\"studio.contextual/authoring-mode\":{\"defaultMessage\":\"Authoring mode\",\"parameters\":[]},\"studio.contextual/bind-in-blueprint\":{\"defaultMessage\":\"Bind in Blueprint\",\"parameters\":[]},\"studio.contextual/binding-heading\":{\"defaultMessage\":\"Field binding\",\"parameters\":[]},\"studio.contextual/binding-help\":{\"defaultMessage\":\"Choose Blueprint mode, select a block, and bind one of these exact Model fields to a compatible block port. Studio keeps the Model definition, Blueprint binding, and Entry value separate while they remain in this resource session.\",\"parameters\":[]},\"studio.contextual/blueprint-coordinate-mismatch\":{\"defaultMessage\":\"The session coordinates do not identify the supplied exact Blueprint revision.\",\"parameters\":[]},\"studio.contextual/blueprint-model-mismatch\":{\"defaultMessage\":\"The Blueprint does not lock the supplied exact Model revision.\",\"parameters\":[]},\"studio.contextual/cardinality\":{\"defaultMessage\":\"Cardinality\",\"parameters\":[]},\"studio.contextual/cardinality-many\":{\"defaultMessage\":\"Multiple values\",\"parameters\":[]},\"studio.contextual/cardinality-one\":{\"defaultMessage\":\"One value\",\"parameters\":[]},\"studio.contextual/choose-start\":{\"defaultMessage\":\"Choose how to start\",\"parameters\":[]},\"studio.contextual/choose-value\":{\"defaultMessage\":\"Choose a value\",\"parameters\":[]},\"studio.contextual/collection-item-type\":{\"defaultMessage\":\"Collection item type (used only for a collection field)\",\"parameters\":[]},\"studio.contextual/configuration-generation-mismatch\":{\"defaultMessage\":\"The Studio configuration and contextual session generations do not match.\",\"parameters\":[]},\"studio.contextual/control-unavailable\":{\"defaultMessage\":\"This field control is unavailable.\",\"parameters\":[]},\"studio.contextual/diagnostic-count\":{\"defaultMessage\":\"{count} diagnostics\",\"parameters\":[\"count\"]},\"studio.contextual/diagnostic-count-one\":{\"defaultMessage\":\"1 diagnostic\",\"parameters\":[]},\"studio.contextual/dirty-artifacts\":{\"defaultMessage\":\"Model {model} · Blueprint {blueprint} · Content {entry}\",\"parameters\":[\"blueprint\",\"entry\",\"model\"]},\"studio.contextual/entry-coordinate-mismatch\":{\"defaultMessage\":\"The session coordinates do not identify the supplied exact Entry revision.\",\"parameters\":[]},\"studio.contextual/entry-model-mismatch\":{\"defaultMessage\":\"The Entry does not lock the supplied exact Model revision.\",\"parameters\":[]},\"studio.contextual/entry-resource-mismatch\":{\"defaultMessage\":\"The existing-item target does not identify the supplied Entry.\",\"parameters\":[]},\"studio.contextual/enum-values\":{\"defaultMessage\":\"Enum choices (one identifier per line; used only for an enum field)\",\"parameters\":[]},\"studio.contextual/field-identifier\":{\"defaultMessage\":\"Field identifier\",\"parameters\":[]},\"studio.contextual/field-kind-boolean\":{\"defaultMessage\":\"Boolean\",\"parameters\":[]},\"studio.contextual/field-kind-collection\":{\"defaultMessage\":\"Collection\",\"parameters\":[]},\"studio.contextual/field-kind-date\":{\"defaultMessage\":\"Date\",\"parameters\":[]},\"studio.contextual/field-kind-date-time\":{\"defaultMessage\":\"Date and time\",\"parameters\":[]},\"studio.contextual/field-kind-decimal\":{\"defaultMessage\":\"Decimal\",\"parameters\":[]},\"studio.contextual/field-kind-enum\":{\"defaultMessage\":\"Choice\",\"parameters\":[]},\"studio.contextual/field-kind-integer\":{\"defaultMessage\":\"Integer\",\"parameters\":[]},\"studio.contextual/field-kind-media\":{\"defaultMessage\":\"Media\",\"parameters\":[]},\"studio.contextual/field-kind-money\":{\"defaultMessage\":\"Money\",\"parameters\":[]},\"studio.contextual/field-kind-object\":{\"defaultMessage\":\"Object\",\"parameters\":[]},\"studio.contextual/field-kind-resource\":{\"defaultMessage\":\"Resource\",\"parameters\":[]},\"studio.contextual/field-kind-rich-text\":{\"defaultMessage\":\"Rich text\",\"parameters\":[]},\"studio.contextual/field-kind-string\":{\"defaultMessage\":\"Text\",\"parameters\":[]},\"studio.contextual/field-label\":{\"defaultMessage\":\"Label\",\"parameters\":[]},\"studio.contextual/field-optional\":{\"defaultMessage\":\"optional\",\"parameters\":[]},\"studio.contextual/field-required\":{\"defaultMessage\":\"required\",\"parameters\":[]},\"studio.contextual/field-summary\":{\"defaultMessage\":\"{path} · {kind} · {cardinality} · {requirement}\",\"parameters\":[\"cardinality\",\"kind\",\"path\",\"requirement\"]},\"studio.contextual/field-type\":{\"defaultMessage\":\"Field type\",\"parameters\":[]},\"studio.contextual/json-array\":{\"defaultMessage\":\"JSON array\",\"parameters\":[]},\"studio.contextual/json-value\":{\"defaultMessage\":\"Canonical JSON value\",\"parameters\":[]},\"studio.contextual/load-more-types\":{\"defaultMessage\":\"Load more types\",\"parameters\":[]},\"studio.contextual/localized\":{\"defaultMessage\":\"Localized\",\"parameters\":[]},\"studio.contextual/mode-blueprint\":{\"defaultMessage\":\"Blueprint\",\"parameters\":[]},\"studio.contextual/mode-content\":{\"defaultMessage\":\"Content\",\"parameters\":[]},\"studio.contextual/mode-model\":{\"defaultMessage\":\"Model\",\"parameters\":[]},\"studio.contextual/model-coordinate-mismatch\":{\"defaultMessage\":\"The session coordinates do not identify the supplied exact Model revision.\",\"parameters\":[]},\"studio.contextual/model-fields\":{\"defaultMessage\":\"Model fields\",\"parameters\":[]},\"studio.contextual/model-status\":{\"defaultMessage\":\"This Model is {status}. The host must open a draft successor before fields can change.\",\"parameters\":[\"status\"]},\"studio.contextual/no-authorable-fields\":{\"defaultMessage\":\"This Model exposes no authorable fields.\",\"parameters\":[]},\"studio.contextual/no-canonical-value\":{\"defaultMessage\":\"No canonical value is available for this field yet.\",\"parameters\":[]},\"studio.contextual/no-fields\":{\"defaultMessage\":\"No fields have been defined.\",\"parameters\":[]},\"studio.contextual/presentation-fullscreen\":{\"defaultMessage\":\"Fullscreen\",\"parameters\":[]},\"studio.contextual/presentation-inline\":{\"defaultMessage\":\"Inline\",\"parameters\":[]},\"studio.contextual/presentation-maximized\":{\"defaultMessage\":\"Maximized\",\"parameters\":[]},\"studio.contextual/presentation-minimized\":{\"defaultMessage\":\"Minimized\",\"parameters\":[]},\"studio.contextual/presentation-not-authorized\":{\"defaultMessage\":\"The current presentation is not authorized by this contextual session.\",\"parameters\":[]},\"studio.contextual/required\":{\"defaultMessage\":\"Required\",\"parameters\":[]},\"studio.contextual/return\":{\"defaultMessage\":\"Return to {destination}\",\"parameters\":[\"destination\"]},\"studio.contextual/return-destination\":{\"defaultMessage\":\"the host\",\"parameters\":[]},\"studio.contextual/save-as-new-type\":{\"defaultMessage\":\"Save as new type\",\"parameters\":[]},\"studio.contextual/save-confirmation-cancel\":{\"defaultMessage\":\"Cancel\",\"parameters\":[]},\"studio.contextual/save-confirmation-confirm\":{\"defaultMessage\":\"Confirm and save\",\"parameters\":[]},\"studio.contextual/save-confirmation-explanation\":{\"defaultMessage\":\"The configured server requires confirmation of these consequences before saving.\",\"parameters\":[]},\"studio.contextual/save-confirmation-heading\":{\"defaultMessage\":\"Confirm save\",\"parameters\":[]},\"studio.contextual/save-item\":{\"defaultMessage\":\"Save item\",\"parameters\":[]},\"studio.contextual/save-new-type-version\":{\"defaultMessage\":\"Save new type version\",\"parameters\":[]},\"studio.contextual/save-outcome\":{\"defaultMessage\":\"Save outcome\",\"parameters\":[]},\"studio.contextual/save-plan-help\":{\"defaultMessage\":\"The authoritative host will plan and show affected artifacts and consequences before confirmation.\",\"parameters\":[]},\"studio.contextual/search\":{\"defaultMessage\":\"Search\",\"parameters\":[]},\"studio.contextual/session-generation-missing\":{\"defaultMessage\":\"The contextual session has no authoritative generation.\",\"parameters\":[]},\"studio.contextual/start\":{\"defaultMessage\":\"Start Studio\",\"parameters\":[]},\"studio.contextual/start-blank\":{\"defaultMessage\":\"Blank start\",\"parameters\":[]},\"studio.contextual/start-blank-help\":{\"defaultMessage\":\"Create a new layout and content structure for this resource.\",\"parameters\":[]},\"studio.contextual/start-existing\":{\"defaultMessage\":\"Existing item\",\"parameters\":[]},\"studio.contextual/start-from-type\":{\"defaultMessage\":\"Reusable type · {type}\",\"parameters\":[\"type\"]},\"studio.contextual/start-source\":{\"defaultMessage\":\"Starting point\",\"parameters\":[]},\"studio.contextual/starting\":{\"defaultMessage\":\"Starting…\",\"parameters\":[]},\"studio.contextual/state-changed\":{\"defaultMessage\":\"changed\",\"parameters\":[]},\"studio.contextual/state-unchanged\":{\"defaultMessage\":\"unchanged\",\"parameters\":[]},\"studio.contextual/type-blueprint-mismatch\":{\"defaultMessage\":\"The reusable type does not identify the supplied exact Blueprint revision.\",\"parameters\":[]},\"studio.contextual/type-coordinate-mismatch\":{\"defaultMessage\":\"The session coordinates do not identify the supplied exact reusable type version.\",\"parameters\":[]},\"studio.contextual/type-model-mismatch\":{\"defaultMessage\":\"The reusable type does not identify the supplied exact Model revision.\",\"parameters\":[]},\"studio.contextual/type-search\":{\"defaultMessage\":\"Find a reusable type\",\"parameters\":[]},\"studio.contextual/types-empty\":{\"defaultMessage\":\"No authorized reusable types match this search.\",\"parameters\":[]},\"studio.contextual/types-loading\":{\"defaultMessage\":\"Loading authorized reusable types…\",\"parameters\":[]},\"studio.contextual/unavailable\":{\"defaultMessage\":\"Load one authorized content resource to open Studio.\",\"parameters\":[]},\"studio.contextual/unsaved\":{\"defaultMessage\":\"Unsaved changes\",\"parameters\":[]},\"studio.contextual/value-coordinate\":{\"defaultMessage\":\"Values belong to {entry}; they are not part of the reusable type.\",\"parameters\":[\"entry\"]},\"studio.contextual/values-heading\":{\"defaultMessage\":\"Content values\",\"parameters\":[]},\"studio.contextual/workspace-size\":{\"defaultMessage\":\"Workspace size\",\"parameters\":[]},\"studio.shell/announce-binding-removed\":{\"defaultMessage\":\"Removed the {port} binding\",\"parameters\":[\"port\"]},\"studio.shell/announce-binding-set\":{\"defaultMessage\":\"Set the {port} binding\",\"parameters\":[\"port\"]},\"studio.shell/announce-canvas-mode\":{\"defaultMessage\":\"Canvas mode: {state}\",\"parameters\":[\"state\"]},\"studio.shell/announce-command-failed\":{\"defaultMessage\":\"Command failed: {message}\",\"parameters\":[\"message\"]},\"studio.shell/announce-conflict\":{\"defaultMessage\":\"The change was rejected: {message} The document is unchanged; refresh the session or undo before retrying.\",\"parameters\":[\"message\"]},\"studio.shell/announce-deleted\":{\"defaultMessage\":\"Deleted {label} block\",\"parameters\":[\"label\"]},\"studio.shell/announce-drag-cancelled\":{\"defaultMessage\":\"Reorder cancelled. {label} kept its position.\",\"parameters\":[\"label\"]},\"studio.shell/announce-dropped\":{\"defaultMessage\":\"Moved {label} to position {position} of {count}\",\"parameters\":[\"count\",\"label\",\"position\"]},\"studio.shell/announce-duplicated\":{\"defaultMessage\":\"Duplicated {label}\",\"parameters\":[\"label\"]},\"studio.shell/announce-edit-cancelled\":{\"defaultMessage\":\"Edit cancelled. {property} kept its value.\",\"parameters\":[\"property\"]},\"studio.shell/announce-field-bound\":{\"defaultMessage\":\"Bound {port} to the {field} model field\",\"parameters\":[\"field\",\"port\"]},\"studio.shell/announce-inheritance-reset\":{\"defaultMessage\":\"Reset every responsive override for {property}; all viewports now inherit the base value\",\"parameters\":[\"property\"]},\"studio.shell/announce-inserted\":{\"defaultMessage\":\"Inserted {label}\",\"parameters\":[\"label\"]},\"studio.shell/announce-invalid-value\":{\"defaultMessage\":\"The {label} value is not valid JSON. Nothing was changed.\",\"parameters\":[\"label\"]},\"studio.shell/announce-moved-down\":{\"defaultMessage\":\"Moved {label} down\",\"parameters\":[\"label\"]},\"studio.shell/announce-moved-to\":{\"defaultMessage\":\"Moved {label} to {destination}\",\"parameters\":[\"destination\",\"label\"]},\"studio.shell/announce-moved-up\":{\"defaultMessage\":\"Moved {label} up\",\"parameters\":[\"label\"]},\"studio.shell/announce-name-required\":{\"defaultMessage\":\"Enter a name before applying the change.\",\"parameters\":[]},\"studio.shell/announce-override-removed\":{\"defaultMessage\":\"Removed the {property} override for the {viewport} viewport\",\"parameters\":[\"property\",\"viewport\"]},\"studio.shell/announce-override-set\":{\"defaultMessage\":\"Set the {property} override for the {viewport} viewport\",\"parameters\":[\"property\",\"viewport\"]},\"studio.shell/announce-pattern-applied\":{\"defaultMessage\":\"Applied the {pattern} pattern\",\"parameters\":[\"pattern\"]},\"studio.shell/announce-preview-reloaded\":{\"defaultMessage\":\"The preview reloaded ({reason}). The document is unchanged.\",\"parameters\":[\"reason\"]},\"studio.shell/announce-preview-torn-down\":{\"defaultMessage\":\"The preview closed ({reason}). The document is unchanged.\",\"parameters\":[\"reason\"]},\"studio.shell/announce-property-set\":{\"defaultMessage\":\"Set {property}\",\"parameters\":[\"property\"]},\"studio.shell/announce-property-unset\":{\"defaultMessage\":\"Unset {property}\",\"parameters\":[\"property\"]},\"studio.shell/announce-recipe-applied\":{\"defaultMessage\":\"Applied the {recipe} recipe\",\"parameters\":[\"recipe\"]},\"studio.shell/announce-redid\":{\"defaultMessage\":\"Redid change\",\"parameters\":[]},\"studio.shell/announce-restored\":{\"defaultMessage\":\"Restored {label} block\",\"parameters\":[\"label\"]},\"studio.shell/announce-selection-cleared\":{\"defaultMessage\":\"Selection cleared\",\"parameters\":[]},\"studio.shell/announce-size-role-invalid\":{\"defaultMessage\":\"The {axis} role must be a lower-case identifier such as half or full-width. Nothing was changed.\",\"parameters\":[\"axis\"]},\"studio.shell/announce-size-role-removed\":{\"defaultMessage\":\"Removed the {axis} role\",\"parameters\":[\"axis\"]},\"studio.shell/announce-size-role-removed-viewport\":{\"defaultMessage\":\"Removed the {axis} role for the {viewport} viewport\",\"parameters\":[\"axis\",\"viewport\"]},\"studio.shell/announce-size-role-set\":{\"defaultMessage\":\"Set the {axis} role to {role}\",\"parameters\":[\"axis\",\"role\"]},\"studio.shell/announce-size-role-set-viewport\":{\"defaultMessage\":\"Set the {axis} role to {role} for the {viewport} viewport\",\"parameters\":[\"axis\",\"role\",\"viewport\"]},\"studio.shell/announce-undid\":{\"defaultMessage\":\"Undid change\",\"parameters\":[]},\"studio.shell/announce-viewport-changed\":{\"defaultMessage\":\"Previewing the {label} viewport\",\"parameters\":[\"label\"]},\"studio.shell/block-actions\":{\"defaultMessage\":\"Block actions\",\"parameters\":[]},\"studio.shell/breadcrumb-label\":{\"defaultMessage\":\"Selection path\",\"parameters\":[]},\"studio.shell/canvas-edit-toggle\":{\"defaultMessage\":\"Select and move rendered blocks\",\"parameters\":[]},\"studio.shell/canvas-empty\":{\"defaultMessage\":\"Choose a block to begin composing.\",\"parameters\":[]},\"studio.shell/canvas-label\":{\"defaultMessage\":\"Blueprint structure\",\"parameters\":[]},\"studio.shell/canvas-mode-editing\":{\"defaultMessage\":\"selecting and moving blocks\",\"parameters\":[]},\"studio.shell/canvas-mode-interacting\":{\"defaultMessage\":\"interacting with the rendered preview\",\"parameters\":[]},\"studio.shell/canvas-pane\":{\"defaultMessage\":\"Canvas\",\"parameters\":[]},\"studio.shell/command-apply-pattern\":{\"defaultMessage\":\"Apply pattern {pattern}\",\"parameters\":[\"pattern\"]},\"studio.shell/command-clear-selection\":{\"defaultMessage\":\"Clear selection\",\"parameters\":[]},\"studio.shell/command-insert\":{\"defaultMessage\":\"Insert {label}\",\"parameters\":[\"label\"]},\"studio.shell/command-move-to\":{\"defaultMessage\":\"Move to {destination}\",\"parameters\":[\"destination\"]},\"studio.shell/command-palette-empty\":{\"defaultMessage\":\"No commands match the filter.\",\"parameters\":[]},\"studio.shell/command-palette-hint\":{\"defaultMessage\":\"Type to filter commands. Arrow Down moves into the results, Arrow Up returns to the filter, Enter runs a command, Escape closes.\",\"parameters\":[]},\"studio.shell/command-palette-input-label\":{\"defaultMessage\":\"Filter commands\",\"parameters\":[]},\"studio.shell/command-palette-label\":{\"defaultMessage\":\"Command palette\",\"parameters\":[]},\"studio.shell/command-palette-results-label\":{\"defaultMessage\":\"Matching commands\",\"parameters\":[]},\"studio.shell/command-palette-toggle\":{\"defaultMessage\":\"Commands\",\"parameters\":[]},\"studio.shell/delete\":{\"defaultMessage\":\"Delete\",\"parameters\":[]},\"studio.shell/diagnostics-empty\":{\"defaultMessage\":\"No issues\",\"parameters\":[]},\"studio.shell/diagnostics-heading\":{\"defaultMessage\":\"Diagnostics\",\"parameters\":[]},\"studio.shell/document-roots\":{\"defaultMessage\":\"document roots\",\"parameters\":[]},\"studio.shell/drag-drop-position\":{\"defaultMessage\":\"Moving {label} to position {position} of {count}\",\"parameters\":[\"count\",\"label\",\"position\"]},\"studio.shell/duplicate\":{\"defaultMessage\":\"Duplicate\",\"parameters\":[]},\"studio.shell/history-label\":{\"defaultMessage\":\"History\",\"parameters\":[]},\"studio.shell/inspector-add-override\":{\"defaultMessage\":\"Add override\",\"parameters\":[]},\"studio.shell/inspector-add-override-name-label\":{\"defaultMessage\":\"Override property name\",\"parameters\":[]},\"studio.shell/inspector-add-override-value-label\":{\"defaultMessage\":\"Override value as JSON\",\"parameters\":[]},\"studio.shell/inspector-add-property\":{\"defaultMessage\":\"Add property\",\"parameters\":[]},\"studio.shell/inspector-add-property-name-label\":{\"defaultMessage\":\"New property name\",\"parameters\":[]},\"studio.shell/inspector-add-property-value-label\":{\"defaultMessage\":\"New property value as JSON\",\"parameters\":[]},\"studio.shell/inspector-advanced\":{\"defaultMessage\":\"Advanced properties and bindings\",\"parameters\":[]},\"studio.shell/inspector-binding-accepts\":{\"defaultMessage\":\"Accepts {cardinality} {value-type} value\",\"parameters\":[\"cardinality\",\"value-type\"]},\"studio.shell/inspector-binding-control-label\":{\"defaultMessage\":\"Declared {control} control for {field}\",\"parameters\":[\"control\",\"field\"]},\"studio.shell/inspector-binding-control-preview\":{\"defaultMessage\":\"Control preview\",\"parameters\":[]},\"studio.shell/inspector-binding-control-unavailable\":{\"defaultMessage\":\"The declared {control} control requires a host field-adapter contribution.\",\"parameters\":[\"control\"]},\"studio.shell/inspector-binding-control-undeclared\":{\"defaultMessage\":\"This field declares no authoring control.\",\"parameters\":[]},\"studio.shell/inspector-binding-field-placeholder\":{\"defaultMessage\":\"Choose a model field\",\"parameters\":[]},\"studio.shell/inspector-binding-invalid\":{\"defaultMessage\":\"This binding no longer resolves and requires migration.\",\"parameters\":[]},\"studio.shell/inspector-binding-model\":{\"defaultMessage\":\"Fields from locked model {model}\",\"parameters\":[\"model\"]},\"studio.shell/inspector-binding-model-mismatch\":{\"defaultMessage\":\"The projected model does not match the Blueprint lock. Binding choices are disabled; see diagnostics.\",\"parameters\":[]},\"studio.shell/inspector-binding-model-unavailable\":{\"defaultMessage\":\"The session advertises model reads, but no active model projection is loaded. Binding choices are disabled.\",\"parameters\":[]},\"studio.shell/inspector-binding-no-compatible-fields\":{\"defaultMessage\":\"No compatible model fields\",\"parameters\":[]},\"studio.shell/inspector-binding-non-field-source\":{\"defaultMessage\":\"This port uses a non-field source. Choosing a model field replaces that source explicitly.\",\"parameters\":[]},\"studio.shell/inspector-binding-port-label\":{\"defaultMessage\":\"Binding port name\",\"parameters\":[]},\"studio.shell/inspector-binding-required\":{\"defaultMessage\":\" (required)\",\"parameters\":[]},\"studio.shell/inspector-binding-value-label\":{\"defaultMessage\":\"Binding value as JSON\",\"parameters\":[]},\"studio.shell/inspector-bindings-empty\":{\"defaultMessage\":\"No bindings\",\"parameters\":[]},\"studio.shell/inspector-bindings-heading\":{\"defaultMessage\":\"Bindings\",\"parameters\":[]},\"studio.shell/inspector-design-heading\":{\"defaultMessage\":\"Design\",\"parameters\":[]},\"studio.shell/inspector-design-placeholder\":{\"defaultMessage\":\"Choose a token\",\"parameters\":[]},\"studio.shell/inspector-design-unset\":{\"defaultMessage\":\"Remove\",\"parameters\":[]},\"studio.shell/inspector-empty\":{\"defaultMessage\":\"Select a block to inspect its contract.\",\"parameters\":[]},\"studio.shell/inspector-heading\":{\"defaultMessage\":\"Inspector\",\"parameters\":[]},\"studio.shell/inspector-hint\":{\"defaultMessage\":\"Inputs hold JSON values. Enter applies the edit, Escape reverts it.\",\"parameters\":[]},\"studio.shell/inspector-identifier\":{\"defaultMessage\":\"Identifier\",\"parameters\":[]},\"studio.shell/inspector-layout-axis-block\":{\"defaultMessage\":\"Block size\",\"parameters\":[]},\"studio.shell/inspector-layout-axis-inline\":{\"defaultMessage\":\"Inline size\",\"parameters\":[]},\"studio.shell/inspector-layout-base-none\":{\"defaultMessage\":\"Base: none\",\"parameters\":[]},\"studio.shell/inspector-layout-base-role\":{\"defaultMessage\":\"Base: {role}\",\"parameters\":[\"role\"]},\"studio.shell/inspector-layout-fallback-hint\":{\"defaultMessage\":\"No theme size-role vocabulary is available. Enter a lower-case role identifier; Enter applies it, Escape cancels.\",\"parameters\":[]},\"studio.shell/inspector-layout-heading\":{\"defaultMessage\":\"Layout\",\"parameters\":[]},\"studio.shell/inspector-layout-no-roles\":{\"defaultMessage\":\"The active theme declares no size roles, so none can be assigned.\",\"parameters\":[]},\"studio.shell/inspector-layout-role-label-base\":{\"defaultMessage\":\"{axis} role (base)\",\"parameters\":[\"axis\"]},\"studio.shell/inspector-layout-role-label-viewport\":{\"defaultMessage\":\"{axis} role override for the {viewport} viewport\",\"parameters\":[\"axis\",\"viewport\"]},\"studio.shell/inspector-layout-role-placeholder\":{\"defaultMessage\":\"Choose a role\",\"parameters\":[]},\"studio.shell/inspector-layout-unset\":{\"defaultMessage\":\"Remove\",\"parameters\":[]},\"studio.shell/inspector-layout-unset-label-base\":{\"defaultMessage\":\"Remove the {axis} base role\",\"parameters\":[\"axis\"]},\"studio.shell/inspector-layout-unset-label-viewport\":{\"defaultMessage\":\"Remove the {axis} role override for the {viewport} viewport\",\"parameters\":[\"axis\",\"viewport\"]},\"studio.shell/inspector-override-value-label\":{\"defaultMessage\":\"Override of {property} for the {viewport} viewport as JSON\",\"parameters\":[\"property\",\"viewport\"]},\"studio.shell/inspector-overrides-empty\":{\"defaultMessage\":\"No overrides for the {viewport} viewport\",\"parameters\":[\"viewport\"]},\"studio.shell/inspector-overrides-heading\":{\"defaultMessage\":\"Overrides for the {viewport} viewport\",\"parameters\":[\"viewport\"]},\"studio.shell/inspector-properties\":{\"defaultMessage\":\"Properties\",\"parameters\":[]},\"studio.shell/inspector-properties-empty\":{\"defaultMessage\":\"No properties\",\"parameters\":[]},\"studio.shell/inspector-property-value-label\":{\"defaultMessage\":\"Value of {property} as JSON\",\"parameters\":[\"property\"]},\"studio.shell/inspector-provenance-base\":{\"defaultMessage\":\"Base value\",\"parameters\":[]},\"studio.shell/inspector-provenance-inherited\":{\"defaultMessage\":\"Inherited from base: {value}\",\"parameters\":[\"value\"]},\"studio.shell/inspector-provenance-inherited-none\":{\"defaultMessage\":\"Inherited from base: none\",\"parameters\":[]},\"studio.shell/inspector-provenance-overridden\":{\"defaultMessage\":\"Overridden for the {viewport} viewport: {value}\",\"parameters\":[\"value\",\"viewport\"]},\"studio.shell/inspector-read-only\":{\"defaultMessage\":\"Editing is disabled because this session is read-only.\",\"parameters\":[]},\"studio.shell/inspector-recipe-label\":{\"defaultMessage\":\"Recipe\",\"parameters\":[]},\"studio.shell/inspector-recipe-placeholder\":{\"defaultMessage\":\"Choose a recipe\",\"parameters\":[]},\"studio.shell/inspector-recipes-heading\":{\"defaultMessage\":\"Recipes\",\"parameters\":[]},\"studio.shell/inspector-remove-binding\":{\"defaultMessage\":\"Remove\",\"parameters\":[]},\"studio.shell/inspector-remove-binding-label\":{\"defaultMessage\":\"Remove the {port} binding\",\"parameters\":[\"port\"]},\"studio.shell/inspector-remove-override\":{\"defaultMessage\":\"Remove\",\"parameters\":[]},\"studio.shell/inspector-remove-override-label\":{\"defaultMessage\":\"Remove the {property} override for the {viewport} viewport\",\"parameters\":[\"property\",\"viewport\"]},\"studio.shell/inspector-reset-inheritance\":{\"defaultMessage\":\"Reset all viewport overrides\",\"parameters\":[]},\"studio.shell/inspector-set-binding\":{\"defaultMessage\":\"Set binding\",\"parameters\":[]},\"studio.shell/inspector-type\":{\"defaultMessage\":\"Type\",\"parameters\":[]},\"studio.shell/inspector-unset\":{\"defaultMessage\":\"Unset\",\"parameters\":[]},\"studio.shell/inspector-unset-label\":{\"defaultMessage\":\"Unset {property}\",\"parameters\":[\"property\"]},\"studio.shell/library-search\":{\"defaultMessage\":\"Search blocks and patterns\",\"parameters\":[]},\"studio.shell/local-canvas-description\":{\"defaultMessage\":\"Local rendering · not an authoritative host preview.\",\"parameters\":[]},\"studio.shell/local-canvas-label\":{\"defaultMessage\":\"Page canvas\",\"parameters\":[]},\"studio.shell/local-canvas-unavailable\":{\"defaultMessage\":\"The local canvas could not render this draft. The document and structural controls remain available.\",\"parameters\":[]},\"studio.shell/move-destination-label\":{\"defaultMessage\":\"Move block to another position or slot\",\"parameters\":[]},\"studio.shell/move-destination-option\":{\"defaultMessage\":\"{collection}, position {position} of {count}\",\"parameters\":[\"collection\",\"count\",\"position\"]},\"studio.shell/move-destination-placeholder\":{\"defaultMessage\":\"Choose a destination\",\"parameters\":[]},\"studio.shell/move-down\":{\"defaultMessage\":\"Move down\",\"parameters\":[]},\"studio.shell/move-slot-collection\":{\"defaultMessage\":\"{parent}: {slot} slot\",\"parameters\":[\"parent\",\"slot\"]},\"studio.shell/move-up\":{\"defaultMessage\":\"Move up\",\"parameters\":[]},\"studio.shell/outline-empty\":{\"defaultMessage\":\"The outline lists blocks once the document has content.\",\"parameters\":[]},\"studio.shell/outline-heading\":{\"defaultMessage\":\"Outline\",\"parameters\":[]},\"studio.shell/outline-hint\":{\"defaultMessage\":\"Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it.\",\"parameters\":[]},\"studio.shell/outline-slot\":{\"defaultMessage\":\"Slot: {slot}\",\"parameters\":[\"slot\"]},\"studio.shell/palette-heading\":{\"defaultMessage\":\"Blocks\",\"parameters\":[]},\"studio.shell/palette-label\":{\"defaultMessage\":\"Block palette\",\"parameters\":[]},\"studio.shell/patterns-heading\":{\"defaultMessage\":\"Patterns\",\"parameters\":[]},\"studio.shell/preview-closed\":{\"defaultMessage\":\"Preview is disconnected. Editing remains available.\",\"parameters\":[]},\"studio.shell/preview-connecting\":{\"defaultMessage\":\"Preview is connecting.\",\"parameters\":[]},\"studio.shell/preview-current\":{\"defaultMessage\":\"Preview is current.\",\"parameters\":[]},\"studio.shell/preview-heading\":{\"defaultMessage\":\"Preview\",\"parameters\":[]},\"studio.shell/preview-label\":{\"defaultMessage\":\"Rendered preview\",\"parameters\":[]},\"studio.shell/preview-rendering\":{\"defaultMessage\":\"Preview is updating.\",\"parameters\":[]},\"studio.shell/preview-stale\":{\"defaultMessage\":\"Preview is stale. Editing remains available.\",\"parameters\":[]},\"studio.shell/preview-unavailable\":{\"defaultMessage\":\"Preview is unavailable for this session. Editing remains available.\",\"parameters\":[]},\"studio.shell/redo\":{\"defaultMessage\":\"Redo\",\"parameters\":[]},\"studio.shell/restore-last-deleted\":{\"defaultMessage\":\"Restore last deleted block\",\"parameters\":[]},\"studio.shell/save-state-saved\":{\"defaultMessage\":\"Saved\",\"parameters\":[]},\"studio.shell/save-state-unsaved\":{\"defaultMessage\":\"Unsaved changes\",\"parameters\":[]},\"studio.shell/severity-blocking\":{\"defaultMessage\":\"Blocking\",\"parameters\":[]},\"studio.shell/severity-error\":{\"defaultMessage\":\"Error\",\"parameters\":[]},\"studio.shell/severity-information\":{\"defaultMessage\":\"Information\",\"parameters\":[]},\"studio.shell/severity-warning\":{\"defaultMessage\":\"Warning\",\"parameters\":[]},\"studio.shell/status-label\":{\"defaultMessage\":\"Status\",\"parameters\":[]},\"studio.shell/undo\":{\"defaultMessage\":\"Undo\",\"parameters\":[]},\"studio.shell/unresolved-block\":{\"defaultMessage\":\"(unresolved)\",\"parameters\":[]},\"studio.shell/viewport-label\":{\"defaultMessage\":\"Preview width\",\"parameters\":[]},\"studio.shell/visual-drop-target\":{\"defaultMessage\":\"Moving {label} to {destination}\",\"parameters\":[\"destination\",\"label\"]},\"studio.shell/visual-insert-target\":{\"defaultMessage\":\"Inserting {label} at {destination}\",\"parameters\":[\"destination\",\"label\"]},\"studio.shell/workspace-panels\":{\"defaultMessage\":\"Workspace panels\",\"parameters\":[]},\"studio.standalone/change-local\":{\"defaultMessage\":\"{artifact} changed in this browser session only.\",\"parameters\":[\"artifact\"]},\"studio.standalone/current-in-memory-draft\":{\"defaultMessage\":\"Current in-memory draft\",\"parameters\":[]},\"studio.standalone/download-project\":{\"defaultMessage\":\"Download project JSON\",\"parameters\":[]},\"studio.standalone/download-save-intent\":{\"defaultMessage\":\"Download save-intent JSON\",\"parameters\":[]},\"studio.standalone/heading\":{\"defaultMessage\":\"Local Studio workspace\",\"parameters\":[]},\"studio.standalone/import-failed\":{\"defaultMessage\":\"Project import failed: {message}\",\"parameters\":[\"message\"]},\"studio.standalone/import-project\":{\"defaultMessage\":\"Import project JSON\",\"parameters\":[]},\"studio.standalone/imported\":{\"defaultMessage\":\"Project imported into this browser session.\",\"parameters\":[]},\"studio.standalone/json-actions\":{\"defaultMessage\":\"Local project import and download actions\",\"parameters\":[]},\"studio.standalone/no-in-memory-edits\":{\"defaultMessage\":\"No in-memory edits\",\"parameters\":[]},\"studio.standalone/no-persistence\":{\"defaultMessage\":\"Nothing is sent to or saved by a server. Changes live only in this page and are lost when it closes or reloads unless you download project JSON.\",\"parameters\":[]},\"studio.standalone/project-downloaded\":{\"defaultMessage\":\"The complete Studio project JSON was downloaded.\",\"parameters\":[]},\"studio.standalone/save-button-announcement\":{\"defaultMessage\":\"{outcome} intent downloaded. No save occurred.\",\"parameters\":[\"outcome\"]},\"studio.standalone/save-button-help\":{\"defaultMessage\":\"Downloads the selected host save-intent JSON. Nothing is sent or saved.\",\"parameters\":[]},\"studio.standalone/save-intent-downloaded\":{\"defaultMessage\":\"The {outcome} host save-intent JSON was downloaded. No save occurred.\",\"parameters\":[\"outcome\"]},\"studio.standalone/save-intent-outcome\":{\"defaultMessage\":\"Save-intent outcome\",\"parameters\":[]}}")
 };
-//#endregion
-//#region node_modules/@kumwe/studio/dist/messages.js
+// node_modules/@kumwe/studio/dist/messages.js
 var studioMessages = en_default.messages;
 function messageText(t, r, i) {
 	let a = (r?.[t] ?? studioMessages[t]).defaultMessage;
@@ -17554,8 +17518,7 @@ function messageText(t, r, i) {
 	}
 	return a;
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/outline.js
+// node_modules/@kumwe/studio/dist/outline.js
 function findOutlineLocation(e, t) {
 	return i$3(e, t, void 0, void 0);
 }
@@ -17612,8 +17575,7 @@ function i$3(e, t, n, r) {
 		}
 	}
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/preview-surface.js
+// node_modules/@kumwe/studio/dist/preview-surface.js
 var StudioPreviewSurface = class {
 	#binding;
 	#callbacks;
@@ -17814,8 +17776,7 @@ var StudioPreviewSurface = class {
 		e !== this.#state && (this.#state = e, this.#callbacks.onState(e));
 	}
 };
-//#endregion
-//#region node_modules/@kumwe/studio-media/dist/media-library.js
+// node_modules/@kumwe/studio-media/dist/media-library.js
 var MEDIA_PROVIDER_FAILURE = Object.freeze({
 	defaultMessage: `The media library could not be loaded.`,
 	key: `studio.media/provider-failed`
@@ -17884,8 +17845,7 @@ var MediaLibrary = class {
 		for (let e of this.#listeners) e(this.state);
 	}
 };
-//#endregion
-//#region node_modules/@kumwe/studio-media/dist/upload-controller.js
+// node_modules/@kumwe/studio-media/dist/upload-controller.js
 var MEDIA_UPLOAD_FAILURE = Object.freeze({
 	defaultMessage: `The upload could not be completed.`,
 	key: `studio.media/upload-failed`
@@ -18083,8 +18043,7 @@ function a$2(e) {
 		...typeof a == `number` ? { chunkBytes: a } : {}
 	};
 }
-//#endregion
-//#region node_modules/@kumwe/studio-media/dist/validate-media-reference.js
+// node_modules/@kumwe/studio-media/dist/validate-media-reference.js
 function validateMediaReference(e) {
 	let t = [], n = e.cropIntent;
 	return n?.mode === `rectangle` && (n.x + n.width > 1 || n.y + n.height > 1) && t.push({
@@ -18097,8 +18056,7 @@ function validateMediaReference(e) {
 		severity: `error`
 	}), t;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-media/dist/media-field.js
+// node_modules/@kumwe/studio-media/dist/media-field.js
 var StudioMediaFieldController = class {
 	#library;
 	#listeners = /* @__PURE__ */ new Set();
@@ -18299,8 +18257,7 @@ function i$2(e) {
 	if (!Number.isFinite(e)) throw TypeError(`Focal coordinates must be finite numbers.`);
 	return Math.max(0, Math.min(1, e));
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/media-authoring-control.js
+// node_modules/@kumwe/studio/dist/media-authoring-control.js
 function mountStudioMediaReferenceControl(e, t) {
 	return new i$1(e, t);
 }
@@ -18711,8 +18668,7 @@ function T$1(e, t, n = !1) {
 function E$1(e) {
 	return `${e.filename} (${e.mediaKind})`;
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/authoring-controls.js
+// node_modules/@kumwe/studio/dist/authoring-controls.js
 var STUDIO_AUTHORING_CONTROL_IDS = Object.freeze({
 	chart: `studio.control/chart`,
 	drawing: `studio.control/drawing`,
@@ -19441,8 +19397,7 @@ function A(e, t, n) {
 function j(e) {
 	return typeof e == `object` && !!e && !Array.isArray(e);
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/resource-authoring-control.js
+// node_modules/@kumwe/studio/dist/resource-authoring-control.js
 function mountStudioResourceBindingControl(e) {
 	return new n(e);
 }
@@ -19642,8 +19597,7 @@ function m(e) {
 		`constructor`
 	].includes(e) && /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/u.test(e);
 }
-//#endregion
-//#region node_modules/@kumwe/studio/dist/kumwe-studio.js
+// node_modules/@kumwe/studio/dist/kumwe-studio.js
 var KumweStudioElement = class extends i$19 {
 	static properties = {
 		announcement: {
@@ -23718,13 +23672,11 @@ var X = {
 	outline: `studio.shell/outline-heading`,
 	inspector: `studio.shell/inspector-heading`
 };
-//#endregion
-//#region node_modules/@kumwe/studio/dist/index.js
+// node_modules/@kumwe/studio/dist/index.js
 function defineKumweStudio(t = `kumwe-studio`) {
 	customElements.get(t) === void 0 && customElements.define(t, KumweStudioElement);
 }
-//#endregion
-//#region assets/administrator/components/studio-contributions.ts
+// assets/administrator/components/studio-contributions.ts
 function activateStudioContributions() {
 	return { runtime: new ContributionRuntime({ generation: "composition-runtime-r0" }) };
 }
@@ -23872,8 +23824,7 @@ function layoutRecipes() {
 		}
 	}];
 }
-//#endregion
-//#region assets/administrator/components/studio-host-adapter.ts
+// assets/administrator/components/studio-host-adapter.ts
 function createStudioHttpHostAdapter(baseUrl, options) {
 	const base = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 	let serial = 0;
@@ -24028,8 +23979,7 @@ function categoryForStatus(status) {
 	if (status >= 500) return "internal";
 	return "invalid-request";
 }
-//#endregion
-//#region assets/administrator/components/studio-composition.ts
+// assets/administrator/components/studio-composition.ts
 async function setupStudioComposition() {
 	const root = document.querySelector("[data-studio-composition]");
 	const encoded = document.querySelector("#studio-composition-boot");
@@ -24237,7 +24187,7 @@ async function openHostSession(boot) {
 	});
 	if (!response.ok) throw new Error("Studio session opening was refused.");
 	const value = await response.json();
-	if (value.protocolVersion !== STUDIO_WIRE_PROTOCOL_VERSION) throw new Error("Studio protocol version mismatch.");
+	if (value.protocolVersion !== "0.1.0-draft.2") throw new Error("Studio protocol version mismatch.");
 	return value;
 }
 function studioConfiguration(boot, opened) {
@@ -24823,5 +24773,4 @@ var LocalMessageSource = class {
 		queueMicrotask(() => this.listeners.forEach((listener) => listener(event)));
 	}
 };
-//#endregion
 export { setupStudioComposition };

@@ -1,5 +1,5 @@
-import { n as setupCopyValues, t as setupValidationReveal } from "./reveal-validation-DUOMRzvA.js";
-//#region assets/site/main.ts
+import { n as setupCopyValues, t as setupValidationReveal } from "./reveal-validation-wAhBlOpF.js";
+// assets/site/main.ts
 var toggle = document.querySelector("[data-site-navigation-toggle]");
 var navigation = document.querySelector("[data-site-navigation]");
 if (toggle && navigation) {
@@ -27,4 +27,3 @@ if (documentNav && documentSections.length > 0 && "IntersectionObserver" in wind
 }
 setupCopyValues();
 setupValidationReveal();
-//#endregion

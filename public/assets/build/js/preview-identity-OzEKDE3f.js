@@ -1,4 +1,4 @@
-//#region node_modules/@kumwe/studio-core/dist/canonical.js
+// node_modules/@kumwe/studio-core/dist/canonical.js
 function canonicalStringify(e, t = {}) {
 	let r = t.maximumDepth ?? 64;
 	if (!Number.isInteger(r) || r < 1) throw RangeError(`Canonical serialization depth must be a positive integer.`);
@@ -42,18 +42,15 @@ function n(e, t, i) {
 function r(e, t) {
 	return e < t ? -1 : +(e > t);
 }
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/clone.js
+// node_modules/@kumwe/studio-core/dist/clone.js
 function cloneContractValue(e) {
 	return JSON.parse(JSON.stringify(e));
 }
-//#endregion
-//#region node_modules/@kumwe/studio-protocol/dist/types.js
+// node_modules/@kumwe/studio-protocol/dist/types.js
 var STUDIO_CONTRACT_VERSION = `0.1-draft`;
 var STUDIO_WIRE_PROTOCOL_VERSION = `0.1.0-draft.2`;
 var STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE = `studio.host/stale-session-generation`;
-//#endregion
-//#region node_modules/@kumwe/studio-core/dist/layout.js
+// node_modules/@kumwe/studio-core/dist/layout.js
 var CORE_LAYOUT_BLOCK_TYPES = Object.freeze({
 	columns: `studio.core/columns`,
 	grid: `studio.core/grid`,
@@ -211,8 +208,7 @@ function g(e) {
 	if (t.sort((e, t) => e < t ? -1 : +(e > t)), t.length === 0) throw RangeError(`A core layout slot requires at least one accepted block type.`);
 	return t;
 }
-//#endregion
-//#region node_modules/@kumwe/studio-preview/dist/preview-identity.js
+// node_modules/@kumwe/studio-preview/dist/preview-identity.js
 function canonicalPreviewDraftBytes(t, n = {}) {
 	return canonicalUtf8Bytes(t, n);
 }
@@ -220,5 +216,4 @@ async function computePreviewDraftDigest(e, t = {}) {
 	let n = t.subtle ?? globalThis.crypto.subtle, i = t.maximumDepth === void 0 ? {} : { maximumDepth: t.maximumDepth }, a = Uint8Array.from(canonicalPreviewDraftBytes(e, i)), o = await n.digest(`SHA-256`, a);
 	return [...new Uint8Array(o)].map((e) => e.toString(16).padStart(2, `0`)).join(``);
 }
-//#endregion
 export { createCoreLayoutBlockDefinitions as a, STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as c, canonicalStringify as d, coreLayoutInitialProperties as i, STUDIO_WIRE_PROTOCOL_VERSION as l, CORE_LAYOUT_BLOCK_TYPES as n, isCoreLayoutBlockType as o, CORE_LAYOUT_THEME_CONTROLS as r, STUDIO_CONTRACT_VERSION as s, computePreviewDraftDigest as t, cloneContractValue as u };
