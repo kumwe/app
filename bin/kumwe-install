@@ -115,6 +115,7 @@ if (
     fail('Database table prefix must be canonical lowercase, end in one underscore, and use at most 28 bytes.');
 }
 
+$deploymentId = 'installation-' . bin2hex(random_bytes(8));
 $values = [
     'APP_ENV' => 'production',
     'APP_DEBUG' => 'false',
@@ -130,7 +131,7 @@ $values = [
     'EXTENSION_RUNTIME_SIGNING_KEY_ID' => 'runtime-v1',
     'EXTENSION_RUNTIME_SIGNING_KEY' => base64_encode(random_bytes(48)),
     'EXTENSION_RUNTIME_PREVIOUS_KEYS' => '',
-    'KUMWE_DEPLOYMENT_ID' => 'installation-' . bin2hex(random_bytes(8)),
+    'KUMWE_DEPLOYMENT_ID' => $deploymentId,
     'KUMWE_REPLICA_ID' => 'primary-replica',
     'KUMWE_PROCESS_ID' => 'application-runtime',
     'KUMWE_INSTANCE_ID' => 'primary-instance',
@@ -147,6 +148,7 @@ $values = [
     'REDIS_HOST' => $redisHost,
     'REDIS_PORT' => $redisPort,
     'REDIS_PASSWORD' => $redisPassword,
+    'REDIS_NAMESPACE' => 'kumwe.' . $deploymentId,
 ];
 
 $contents = '';

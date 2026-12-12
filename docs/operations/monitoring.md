@@ -3,8 +3,14 @@
 ## Health contract
 
 - `GET /health/live` reports HTTP-process liveness and does not query dependencies.
-- `GET /health/ready` checks the configured database, required migration, and Redis connection.
-- `php bin/kumwe app:health` exposes the same readiness decision to containers and operators.
+- `GET /health/ready` verifies the local runtime marker against the loaded generation. A missing or invalid
+  marker returns 503, as does a marker older than 30 seconds. A 200 can briefly outlast a dependency outage.
+- `php bin/kumwe app:health` checks the database, migration ledger, configured Redis connection,
+  runtime authority and other configured readiness checks directly. A nonzero exit indicates failure.
+
+On [native installations](install.md#native-services), supervise `extension:runtime:watch` on every web
+replica. If liveness stays green while readiness fails shortly after startup, check that the watcher
+is running and can update the web replica's local runtime cache. See the [runbook](runbooks.md).
 
 Use readiness to admit traffic. Do not restart a healthy PHP process solely because a dependency is briefly unavailable; alert and investigate that dependency separately. Monitor Redis independently so authentication latency, memory pressure, eviction, and connection errors are visible before or alongside a readiness failure.
 
@@ -222,8 +228,8 @@ not grow with table size — ≈2.7 ms for all twenty-four gauges against a loca
 duration as `kumwe_metrics_scrape_duration_seconds`; alert on that if you want to know when that
 assumption stops holding.
 
-Redis being unreachable never becomes an application failure: every recorder call swallows its own
-failure, and the readiness probe already reports Redis separately.
+The metrics recorder tolerates Redis failures. Monitor Redis separately and use `php bin/kumwe app:health`
+to check connectivity from the application.
 
 ### Alerting rules
 
