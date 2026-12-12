@@ -1,0 +1,20 @@
+name: Inspect prior browser failure
+on:
+  pull_request:
+    branches: [master]
+    paths: [.github/workflows/browser-diagnostic.yml]
+permissions:
+  actions: read
+jobs:
+  summary:
+    if: github.event.pull_request.number == 168
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read the previous Playwright failure summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/kumwe/app/actions/jobs/150595656609/logs > "$RUNNER_TEMP/journeys.log"
+          sed -n '/### Browser journeys/,/Upload browser and screenshot evidence/p' "$RUNNER_TEMP/journeys.log" | cut -c1-600 | sed 's/^/Report /' | tail -2400
