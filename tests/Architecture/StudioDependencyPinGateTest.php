@@ -92,10 +92,32 @@ final class StudioDependencyPinGateTest extends TestCase
      */
     public function testExactOfficialSyntheticRecordsPass(): void
     {
-        $result = $this->executeFixture($this->fixture());
+        $fixture = $this->fixture();
+        $result = $this->executeFixture($fixture);
+        $runtime = $fixture['composer']['require'];
+        self::assertIsArray($runtime);
+        $names = preg_grep('~^kumwe/~', array_keys($runtime));
+        self::assertIsArray($names);
 
         self::assertSame(0, $result['status'], $result['output']);
-        self::assertStringContainsString('3 Composer pin(s), 8 Studio pin(s)', $result['output']);
+        self::assertStringContainsString(count($names) . ' Composer pin(s), 8 Studio pin(s)', $result['output']);
+    }
+
+    /**
+     * Apply the same source identity rules to an extracted package outside the Studio integration.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testAForeignReportingSourceFails(): void
+    {
+        $fixture = $this->fixture();
+        $this->setComposerLockValue($fixture, 'kumwe/reporting', ['source', 'url'], 'https://example.org/report.git');
+        $result = $this->executeFixture($fixture);
+
+        self::assertSame(1, $result['status']);
+        self::assertStringContainsString('kumwe/reporting source URL must be', $result['output']);
     }
 
     /**

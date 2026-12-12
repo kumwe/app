@@ -442,7 +442,7 @@ final readonly class StudioHostSessionAuthority
         bool $canUnpublish,
     ): string {
         $capabilities = self::capabilities($kind);
-        $themeRevision = $this->theme?->reference($context->site())->revision ?? 'unbound-test-theme';
+        $themeRevision = $this->theme?->sessionRevision($context->site()) ?? 'unbound-test-theme';
 
         return 'session-' . hash('sha256', implode("\n", [
             'kumwe-studio-host-authority-v2',

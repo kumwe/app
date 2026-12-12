@@ -256,7 +256,8 @@ php bin/kumwe access grant \
   --token-file=/run/secrets/operator-token
 ```
 
-The operator token must itself carry `users.manage` and `extensions.manage`. The gateway accepts only an active,
+Use a human-issued [CLI write delegation](cli.md#users-groups-and-grants) with `users.manage` and
+`extensions.manage`, expiring within 15 minutes of issuance. The gateway accepts only an active,
 human-delegatable capability owned by the active extension; core/system ceilings and inactive or foreign
 capabilities remain denied. A role grant advances the affected administrator security epoch, so reauthenticate and
 replace credentials issued under the old epoch before continuing. Never seed a grant directly into the database.

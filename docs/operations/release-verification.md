@@ -4,7 +4,8 @@
 
 Kumwe App 2.0 uses the `rc` channel. Start with a [published release](https://github.com/kumwe/app/releases)
 and its signed manifest. The [RC1 workflow](https://github.com/kumwe/app/actions/runs/49010213772)
-qualified `v2.0.0-rc.1`. Changes after that commit require a later release.
+qualified `v2.0.0-rc.1`. [RC2](https://github.com/kumwe/app/actions/runs/49036384882) has a separate
+tag at `73d2e9c`. Confirm publication and check the [upgrade notes](upgrade.md) for your source version.
 
 The continuous workflow selects the next `<base>-rc.<n>` for an untagged commit after successful
 `master` push CI. The builder stamps that version into its distribution inputs and records
@@ -47,7 +48,10 @@ order is now:
    must not rebuild. Deploy digest-pinned images on MariaDB, MySQL and PostgreSQL, retaining the
    existing HTTP/CLI/MCP, extension lifecycle, restart and backup/restore drills. Install the preserved
    ZIP and the preserved Composer source ZIP; compare both installed lockfiles with the source lock.
-   Verify image signatures, SBOM attestations and provenance against the exact workflow and commit.
+   Replay the production lock in a fresh vendor directory with Composer networking disabled.
+   Compare the extracted Kumwe package files from both distributions with that installation and check
+   the SDK pin. This covers App's own dependency set. The SDK's wider extraction graph has separate
+   qualification. Verify image signatures, SBOM attestations and provenance against the exact workflow and commit.
 4. Emit receipts only after each lane succeeds: distribution, three production deployments and three resilience lanes.
    Every receipt binds the same manifest digest, commit, version, workflow run and attempt. Missing,
    duplicate, failed, substituted or previous-attempt receipts refuse promotion.

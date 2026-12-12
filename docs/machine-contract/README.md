@@ -164,6 +164,10 @@ equivalents, or a reasoned exemption.
 
 ## Identity write delegation
 
+The policy identifier `identity-write-delegation-v1` versions the authorization decision shared by REST 1.1.0,
+CLI generation 3 and MCP generation 2. It keeps `users.manage` as the required capability and uses the
+existing opaque token, expiry input and authorization refusals. Clients must treat the full token as opaque.
+
 For RC2, replace any ordinary bearer used for user, role, grant or token changes before running the job.
 An existing token retains its authorized reads and unrelated capabilities. A client with `users.manage`
 and an ordinary credential receives an authorization refusal on identity writes.

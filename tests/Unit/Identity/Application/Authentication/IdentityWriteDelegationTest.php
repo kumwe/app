@@ -27,7 +27,7 @@ final class IdentityWriteDelegationTest extends TestCase
         $secret = str_repeat('a', 64);
         $now = new DateTimeImmutable('2026-08-04T10:00:00Z');
         $expiry = $now->modify('+15 minutes');
-        $long = $expiry->modify('+1 second');
+        $long = $expiry->modify('+1 microsecond');
         $token = IdentityWriteDelegation::markCredential($secret, $issuer, ['users.manage'], $now, $expiry);
 
         self::assertNotNull(IdentityWriteDelegation::fromVerifiedCredential($token, $now, $expiry));
@@ -57,8 +57,9 @@ final class IdentityWriteDelegationTest extends TestCase
         $context = $writer->context(SiteContext::default(), AuthenticationStrength::BearerToken, 'short-token');
         $resource = AuthorizationResource::collection('user');
         IdentityWriteDelegation::assertAllowed($context, $resource, $now);
-        IdentityWriteDelegation::assertAllowed($context, $resource, $now->modify('+899 seconds'));
-        foreach ([$now->modify('-1 second'), $now->modify('+900 seconds')] as $outside) {
+        $expiry = $now->modify('+15 minutes');
+        IdentityWriteDelegation::assertAllowed($context, $resource, $expiry->modify('-1 microsecond'));
+        foreach ([$now->modify('-1 microsecond'), $expiry] as $outside) {
             try {
                 IdentityWriteDelegation::assertAllowed($context, $resource, $outside);
                 self::fail('A delegation outside its validity window authorized an identity write.');

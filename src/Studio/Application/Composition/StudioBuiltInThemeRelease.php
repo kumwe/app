@@ -15,14 +15,27 @@ use RuntimeException;
 final readonly class StudioBuiltInThemeRelease
 {
     /**
+     * Exact renderer tree shared by RC1 and RC2, the supported v1 lock sources.
+     *
+     * @var    string
+     * @since  2.0.0
+     */
+    private const string RC_RENDERER = 'd74cff74f2a403327098d3578c7e37e6e82f95de6a7e4a4d6f58af0260ee9272';
+
+    /**
      * Capture a digest already derived from trusted deployment bytes.
      *
-     * @param  string  $revision  Lowercase SHA-256 digest of release, templates, and site assets.
+     * @param  string        $revision            Digest of the built-in renderer, templates and assets.
+     * @param  string        $applicationRelease  Exact binary release for live host-session invalidation.
+     * @param  list<string>  $legacyRevisions     Verified RC1 and RC2 coordinates for the same bytes.
      *
      * @since  2.0.0
      */
-    public function __construct(public string $revision)
-    {
+    public function __construct(
+        public string $revision,
+        public string $applicationRelease = '',
+        public array $legacyRevisions = [],
+    ) {
         if (preg_match('/^[a-f0-9]{64}$/D', $revision) !== 1) {
             throw new RuntimeException('The built-in public theme revision is invalid.');
         }
@@ -33,8 +46,9 @@ final readonly class StudioBuiltInThemeRelease
      *
      * The site entry follows its closed file, CSS, asset, static-import, and dynamic-import graph.
      * Administrator and portal assets do not invalidate a public-theme lock. A manifest-less deployment
-     * binds the fallback stylesheet instead. The application release remains in the preimage to cover
-     * trusted renderer code outside the template and asset trees.
+     * binds the fallback stylesheet instead. The renderer digest covers code outside those trees.
+     * RC1 and RC2 used the binary release as a proxy for renderer identity. Recompute those exact
+     * coordinates only for the reviewed renderer, using the live template and asset digests.
      *
      * @param   string                   $root      Absolute App repository/deployment root.
      * @param   string                   $release   Immutable configured application release.
@@ -52,17 +66,35 @@ final readonly class StudioBuiltInThemeRelease
         string $release,
         RuntimeArtifactDigester $digester,
     ): self {
-        $coordinates = [
-            'contract' => 'kumwe.app/built-in-site-theme-v1',
-            'release' => $release,
+        $renderer = hash('sha256', implode('', [
+            $digester->digest($root . '/src/Studio/Application/Rendering'),
+            $digester->digest($root . '/src/Studio/Presentation/Preview'),
+            self::fileDigest($root . '/src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php'),
+            self::fileDigest($root . '/src/Studio/Application/Projection/ContentStudioProjector.php'),
+            self::fileDigest($root . '/src/Studio/Application/Preview/StudioPreviewBindingResolver.php'),
+            self::fileDigest($root . '/resources/studio-contract/studio-release.json'),
+        ]));
+        $payload = [
             'templates' => $digester->digest($root . '/templates/site'),
             'assets' => self::assetDigests($root),
         ];
+        $legacy = [];
+        if (hash_equals(self::RC_RENDERER, $renderer)) {
+            foreach (['2.0.0-rc.1', '2.0.0-rc.2'] as $previous) {
+                $legacy[] = hash('sha256', json_encode([
+                    'contract' => 'kumwe.app/built-in-site-theme-v1',
+                    'release' => $previous,
+                    ...$payload,
+                ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
+            }
+        }
+        $revision = hash('sha256', json_encode([
+            'contract' => 'kumwe.app/built-in-site-theme-v2',
+            'renderer' => $renderer,
+            ...$payload,
+        ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
 
-        return new self(hash('sha256', (string) json_encode(
-            $coordinates,
-            JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES,
-        )));
+        return new self($revision, $release, $legacy);
     }
 
     /**

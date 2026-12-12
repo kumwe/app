@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Tests\Architecture;
 
 use BrowserMachineParityVerifier;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
@@ -217,7 +218,7 @@ final class BrowserMachineParityGateTest extends TestCase
             self::assertIsArray($route);
             foreach ($route['operations'] as $operation) {
                 if (isset($operation['assurance_policy'])) {
-                    self::assertSame('identity-write-delegation-v1', $operation['assurance_policy']);
+                    self::assertSame(IdentityWriteDelegation::POLICY, $operation['assurance_policy']);
                     $delegated[] = $route['name'] . ' ' . $operation['operation'];
                 }
             }

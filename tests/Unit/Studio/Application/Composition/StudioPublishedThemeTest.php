@@ -69,6 +69,23 @@ final class StudioPublishedThemeTest extends TestCase
             $path = $this->root . '/' . $directory;
             self::assertTrue(is_dir($path) || mkdir($path, 0o700, true));
         }
+        $project = dirname(__DIR__, 5);
+        $sources = [
+            'src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php',
+            'src/Studio/Application/Projection/ContentStudioProjector.php',
+            'src/Studio/Application/Preview/StudioPreviewBindingResolver.php',
+            'resources/studio-contract/studio-release.json',
+        ];
+        foreach (['src/Studio/Application/Rendering', 'src/Studio/Presentation/Preview'] as $tree) {
+            foreach (glob($project . '/' . $tree . '/*.php') ?: [] as $source) {
+                $sources[] = $tree . '/' . basename($source);
+            }
+        }
+        foreach ($sources as $source) {
+            $directory = dirname($this->root . '/' . $source);
+            self::assertTrue(is_dir($directory) || mkdir($directory, 0o700, true));
+            self::assertTrue(copy($project . '/' . $source, $this->root . '/' . $source));
+        }
         file_put_contents($this->root . '/templates/site/page.twig', '<main>{{ body_html }}</main>');
         file_put_contents($this->root . '/public/assets/build/css/site.css', 'body{color:#123456}');
         file_put_contents($this->root . '/public/assets/build/js/site.js', 'export {};');
@@ -191,6 +208,63 @@ final class StudioPublishedThemeTest extends TestCase
                 $message,
             );
         }
+    }
+
+    /**
+     * Keep qualified RC locks across binary-only upgrades while renewing live session authority.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testQualifiedPublicThemeLocksSurviveOnlyAnUnchangedRendererAndPresentation(): void
+    {
+        $settings = $this->createStub(SiteSettings::class);
+        $presentation = SitePresentation::defaults();
+        $settings->method('current')->willReturnCallback(static function () use (&$presentation): array {
+            return ['presentation' => $presentation];
+        });
+        $extensions = new ActiveExtensionSet(new ExtensionContributionRegistrySet(
+            new DeterministicCanonicalEncoder(),
+            new SdkFieldConfigurationAdmission(),
+            withCore: false,
+        ));
+        $theme = static fn (StudioBuiltInThemeRelease $release): StudioPublishedTheme =>
+            new StudioPublishedTheme($settings, $extensions, $release);
+        $site = SiteContext::default();
+        $deploy = fn (string $version): StudioPublishedTheme => $theme(
+            StudioBuiltInThemeRelease::fromDeployment($this->root, $version, new RuntimeArtifactDigester()),
+        );
+        // v1 release digests for this deployment fixture under RC1, RC2 and an unqualified beta.
+        $prior = [
+            '9b0217a7fef7bf2257743a3d76d15848c0ab1950897d5da853c1b85281327e29',
+            'b766b53177a5c6382325c7b03f583a02721a85caf6d583b4e1c45b0cb915b344',
+            'ba54a71a1656c607294466e7f74413d108a13429743467c618c646a4591640b4',
+        ];
+        [$first, $second, $beta] = array_map(
+            static fn (string $hash): \stdClass => $theme(new StudioBuiltInThemeRelease($hash))
+                ->reference($site)->document(),
+            $prior,
+        );
+        $candidate = $deploy('2.0.0-rc.3');
+        $live = $candidate->reference($site);
+        self::assertTrue($live->matches($first));
+        self::assertTrue($live->matches($second));
+        self::assertFalse($live->matches($beta));
+        foreach (['2.0.0-rc.4', '2.0.0'] as $version) {
+            $next = $deploy($version);
+            self::assertTrue($next->reference($site)->matches($live->document()));
+            self::assertNotSame($candidate->sessionRevision($site), $next->sessionRevision($site));
+        }
+
+        $presentation['active_scheme'] = 'ocean';
+        self::assertFalse($candidate->reference($site)->matches($first));
+        $presentation = SitePresentation::defaults();
+        file_put_contents($this->root . '/src/Studio/Application/Rendering/StudioLayoutBlockRenderer.php', 'changed');
+        $changed = $deploy('2.0.0-rc.3')->reference($site);
+        self::assertFalse($changed->matches($first));
+        self::assertFalse($changed->matches($second));
+        self::assertFalse($changed->matches($live->document()));
     }
 
     /**

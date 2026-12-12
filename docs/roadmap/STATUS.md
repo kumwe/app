@@ -8,7 +8,11 @@ All ten [release jobs](https://github.com/kumwe/app/actions/runs/49010213772) pa
 Composer and ZIP qualification, production deployment and resilience on the three supported engines,
 publication and installation from Packagist. [PR #173](https://github.com/kumwe/app/pull/173)
 subsequently corrected portal denials, startup during dependency outages and fresh Redis isolation.
-These changes require a later build.
+The [automatic tag](https://github.com/kumwe/app/actions/runs/49036364824) for that commit is
+[`v2.0.0-rc.2`](https://github.com/kumwe/app/tree/v2.0.0-rc.2). See its
+[release run](https://github.com/kumwe/app/actions/runs/49036384882) for qualification and publication.
+On an existing RC1 site, verify saved Studio Blueprints before cutover. A change of App release
+can invalidate the built-in theme lock even when the health endpoint reports ready.
 
 The rc channel numbers candidates automatically after successful master push CI. Check
 [published releases](https://github.com/kumwe/app/releases) for available versions and

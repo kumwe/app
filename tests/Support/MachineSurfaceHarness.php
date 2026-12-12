@@ -120,7 +120,8 @@ final class MachineSurfaceHarness
      * Issue one site-bound token for the integration administrator on one machine surface.
      *
      * @param   string        $surface       `rest`, `cli` or `mcp`.
-     * @param   list<string>  $capabilities  Delegated capabilities.
+     * @param   list<string>        $capabilities  Delegated capabilities.
+     * @param   ?DateTimeImmutable  $expiresAt     Explicit expiry, or null for the normal lifetime.
      *
      * @return  string  Plaintext token.
      *
@@ -128,8 +129,11 @@ final class MachineSurfaceHarness
      *
      * @since   2.0.0
      */
-    public function token(string $surface, array $capabilities): string
-    {
+    public function token(
+        string $surface,
+        array $capabilities,
+        ?DateTimeImmutable $expiresAt = null,
+    ): string {
         [$audience, $purpose] = self::CREDENTIALS[$surface]
             ?? throw new RuntimeException(sprintf('Unknown machine surface "%s".', $surface));
         $identities = $this->container->get(AdministratorIdentityGateway::class);
@@ -141,7 +145,7 @@ final class MachineSurfaceHarness
             TestKernelFactory::ADMINISTRATOR_EMAIL,
             $this->prefix . '-' . $surface . '-' . bin2hex(random_bytes(6)),
             $capabilities,
-            null,
+            $expiresAt,
             $audience,
             $purpose,
         );

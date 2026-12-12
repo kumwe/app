@@ -418,7 +418,7 @@ final readonly class AuthenticatedPrincipal implements Principal
         );
 
         if ($this->identityWriteDelegation !== null) {
-            $grants[] = 'identity-write:' . $this->identityWriteDelegation->expiresAt;
+            $grants[] = 'identity-write:' . $this->identityWriteDelegation->expiresAt->format('U.u');
         }
 
         return hash('sha256', implode("\n", [

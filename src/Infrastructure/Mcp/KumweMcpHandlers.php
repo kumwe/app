@@ -26,6 +26,7 @@ use Kumwe\App\Extension\Application\ExtensionExecutionGate;
 use Kumwe\App\Identity\Application\Administration\AccessControlService;
 use Kumwe\App\Identity\Application\Authentication\AuthenticatedPrincipal;
 use Kumwe\App\Identity\Application\Authentication\AccessTokenVerifier;
+use Kumwe\App\Identity\Application\Authentication\IdentityWriteDelegation;
 use Kumwe\App\Identity\Application\Authentication\ScopedAccessTokenVerifier;
 use Kumwe\App\Identity\Application\Authorization\InsufficientCapability;
 use Kumwe\Access\Capability;
@@ -5150,11 +5151,11 @@ final readonly class KumweMcpHandlers
      */
     private function preauthorize(string $operationId, string $action, AuthorizationResource $resource): void
     {
-        $this->authorization->assertAllowed(
-            $this->context($operationId),
-            Capability::fromString($action),
-            $resource,
-        );
+        $context = $this->context($operationId);
+        $this->authorization->assertAllowed($context, Capability::fromString($action), $resource);
+        if ($action === 'users.manage') {
+            IdentityWriteDelegation::assertAllowed($context, $resource, $this->clock->now());
+        }
     }
 
     /**

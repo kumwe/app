@@ -169,9 +169,15 @@ offsite, credentials, quiesce/resume hooks and native archive configuration.
 
 ## Create a consistent backup
 
-Stop writes, media changes, worker, and scheduler so the database and filesystem describe the same point in time. Run the tool from a restricted host or job with Bash, `flock`, `jq`, `sha256sum`, GNU tar, and the selected database client.
+Stop writes and media changes. Drain the scheduler, all queue workers including exports, and any
+integration runners as described in the [upgrade procedure](upgrade.md#procedure). Use a restricted host
+with Bash, `flock`, `jq`, `sha256sum`, GNU tar, Minisign and the selected database client. Load the
+deployed `KUMWE_RELEASE` from the trusted service environment, including any prerelease suffix.
 
 ```bash
+set -euo pipefail
+: "${KUMWE_RELEASE:?Load the source deployment release before capture}"
+export KUMWE_RELEASE
 export KUMWE_BACKUP_DIR=/backup
 export KUMWE_MEDIA_DIR=/media
 export KUMWE_PRIVATE_DIR=/var/www/kumwe/storage/private
@@ -184,28 +190,27 @@ export KUMWE_DB_NAME=kumwe
 export KUMWE_DB_USER=kumwe
 export KUMWE_DB_TABLE_PREFIX=kumwe_
 export KUMWE_DB_PASSWORD_FILE=/run/secrets/database-password
-export KUMWE_RELEASE=2.0.0
+export KUMWE_BACKUP_SIGNING_SECRET_KEY_FILE=/srv/kumwe/secrets/backup-signing.key
 export KUMWE_BACKUP_CONSISTENCY=quiesced
-tools/backup.sh
+backup_path="$(tools/backup.sh)"
+printf '%s\n' "$backup_path"
 ```
 
 For PostgreSQL set `KUMWE_DB_DRIVER=pgsql` and port `5432`; for MySQL set `mysql` and port `3306`. The script confirms the required migration, rejects unsafe files and paths, stages every artifact, and publishes the completed directory atomically.
 
-To authenticate backups:
-
-```bash
-export KUMWE_BACKUP_SIGNING_SECRET_KEY_FILE=/srv/kumwe/secrets/backup-signing.key
-tools/backup.sh
-```
-
-Copy the completed directory to encrypted, access-controlled, off-host storage before reopening writes.
+Verify the signed snapshot locally, copy it to encrypted, access-controlled off-host storage and verify
+that copy before reopening writes.
 
 ## Verify a backup
 
+For a transferred snapshot, set `backup_path` to the absolute path of the copy and load the expected
+source release from the deployment record independently of the backup. Keep the private signing key
+on the capture host. Verification and restore require only the trusted public key.
+
 ```bash
 export KUMWE_BACKUP_SIGNING_PUBLIC_KEY_FILE=/srv/kumwe/backup-signing.pub
-export KUMWE_EXPECTED_RELEASE=2.0.0
-tools/restore-verify.sh /srv/kumwe/backups/kumwe-2.0.0-20260804T120000Z
+export KUMWE_EXPECTED_RELEASE="${KUMWE_RELEASE:?Load the source deployment release}"
+tools/restore-verify.sh "${backup_path:?Select the backup directory}"
 ```
 
 Verification checks the exact payload list and checksums, optional signature, supported manifest and database
@@ -330,7 +335,7 @@ export KUMWE_RESTORE_MEDIA_DIR=/srv/kumwe/restored/media
 export KUMWE_RESTORE_PRIVATE_DIR=/srv/kumwe/restored/private
 export KUMWE_RESTORE_EXTENSIONS_DIR=/srv/kumwe/restored/extensions
 export KUMWE_RESTORE_EXTENSION_ASSETS_DIR=/srv/kumwe/restored/extension-assets
-tools/restore.sh /srv/kumwe/backups/BACKUP
+tools/restore.sh "${backup_path:?Select the verified backup directory}"
 ```
 
 `restore.sh` authenticates and verifies the backup, requires an empty database and absent filesystem targets,

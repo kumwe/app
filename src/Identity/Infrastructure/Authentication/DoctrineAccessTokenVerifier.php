@@ -211,24 +211,29 @@ final readonly class DoctrineAccessTokenVerifier implements ScopedAccessTokenVer
     /** @param array<string, mixed> $row */
     private function identityWriteDelegation(string $token, array $row): ?IdentityWriteDelegation
     {
-        $created = $row['created_at'] ?? null;
-        $expires = $row['expires_at'] ?? null;
-        if (!is_string($created) || !is_string($expires)) {
-            return null;
-        }
-
-        $utc = new DateTimeZone('UTC');
-        $issuedAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $created, $utc);
-        $expiresAt = DateTimeImmutable::createFromFormat('!Y-m-d H:i:s', $expires, $utc);
-        if (
-            $issuedAt === false || $expiresAt === false
-            || $issuedAt->format('Y-m-d H:i:s') !== $created
-            || $expiresAt->format('Y-m-d H:i:s') !== $expires
-        ) {
+        $issuedAt = self::tokenInstant($row['created_at'] ?? null);
+        $expiresAt = self::tokenInstant($row['expires_at'] ?? null);
+        if ($issuedAt === null || $expiresAt === null) {
             return null;
         }
 
         return IdentityWriteDelegation::fromVerifiedCredential($token, $issuedAt, $expiresAt);
+    }
+
+    /**
+     * DBAL stores UTC microseconds. PostgreSQL trims fractional zeros and older rows carry whole seconds.
+     * Reject out-of-range dates and free-form input before they can establish a delegation window.
+     */
+    private static function tokenInstant(mixed $value): ?DateTimeImmutable
+    {
+        if (!is_string($value) || preg_match('/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d{1,6})?$/D', $value) !== 1) {
+            return null;
+        }
+
+        $format = str_contains($value, '.') ? '!Y-m-d H:i:s.u' : '!Y-m-d H:i:s';
+        $instant = DateTimeImmutable::createFromFormat($format, $value, new DateTimeZone('UTC'));
+
+        return $instant !== false && DateTimeImmutable::getLastErrors() === false ? $instant : null;
     }
 
     /**
