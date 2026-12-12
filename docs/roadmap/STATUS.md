@@ -2,13 +2,15 @@
 
 ## Current position
 
-On 12 December 2026, [v2.0.0-beta.7](https://github.com/kumwe/app/releases/tag/v2.0.0-beta.7)
-was published from [`b415c33b`](https://github.com/kumwe/app/commit/b415c33b1e046ffac02a796179f12c38b49913f1).
-All nine [release jobs](https://github.com/kumwe/app/actions/runs/48955082474) succeeded, including
-distribution installation, production deployment and resilience checks on MariaDB, MySQL and PostgreSQL.
-The earlier beta failures are recorded below for diagnosis. RC selection and stable release remain open.
+On 12 December 2026, [v2.0.0-beta.8](https://github.com/kumwe/app/releases/tag/v2.0.0-beta.8)
+was published from [e6499095](https://github.com/kumwe/app/commit/e649909557bfd975fdb558dc5687b64719a5ba90).
+All nine [release jobs](https://github.com/kumwe/app/actions/runs/48983712590) passed, including
+Composer and ZIP installation, production deployment and resilience checks on MariaDB, MySQL and
+PostgreSQL. RC selection and stable release remain open.
 
 ### What shipped in beta.7
+
+The [beta.7 release](https://github.com/kumwe/app/actions/runs/48955082474) established the following baseline.
 
 | Objective from the ERP runtime blueprint | Current implementation and practical boundary |
 |---|---|
@@ -26,13 +28,13 @@ The earlier beta failures are recorded below for diagnosis. RC selection and sta
 [capacity sampling](https://github.com/kumwe/app/actions/runs/48949077688) also passed on the maintenance
 branch. These results apply to their own workflow subjects. Capacity samples describe bounded workloads.
 
-### Changes tagged for beta.8
+### What changed in beta.8
 
 The [master CI run](https://github.com/kumwe/app/actions/runs/48980466620) passed at
 [`e6499095`](https://github.com/kumwe/app/commit/e649909557bfd975fdb558dc5687b64719a5ba90).
 [Continuous release](https://github.com/kumwe/app/actions/runs/48983691126) tagged that commit
 `v2.0.0-beta.8`. The [release workflow](https://github.com/kumwe/app/actions/runs/48983712590)
-tracks qualification and publication separately. Only successful pushes to master trigger tagging.
+qualified and published the tagged build. Only successful master push CI runs trigger tagging.
 
 [App #168](https://github.com/kumwe/app/pull/168) aligns the eight Studio packages at `0.1.0-beta.11` with
 [Producer 0.7.0](https://github.com/kumwe/producer/pull/17) and

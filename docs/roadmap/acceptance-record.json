@@ -2593,7 +2593,7 @@
       "id": "V2-QA-010",
       "kind": "finding",
       "phase": "M",
-      "requirement": "The legacy test-documentation baseline reaches zero entries while the gate keeps refusing new debt.",
+      "requirement": "Align the legacy test documentation checker with the current coding standard.",
       "reference": "docs/roadmap/findings.json#V2-QA-010",
       "runtime_owner": [
         "tools/verify-docblocks.php",
@@ -2607,7 +2607,7 @@
       "track": "maintainability",
       "branches": [],
       "branch_evidence": [],
-      "outstanding": "composer docs:tests still refuses new debt when run, and the scale and security work retired the baseline entries of the tests it documented. The rest of the burn-down remains Lane M work. Commit bcfb0b50 (maintainer CI simplification, 2026-09-29) deleted tests/Unit/DocumentationBaseline/DocumentationBaselineGateTest.php without a successor, and the quality job no longer runs composer docs:tests; the 2026-09-29 AGENTS.md direction retires per-test documentation work, so no CI job enforces this gate.",
+      "outstanding": "The optional composer docs:tests command still reads a historical baseline of 3,116 entries. Reconcile or retire it under section 7 of the coding standard.",
       "gate_b_criteria": [],
       "packages": []
     },

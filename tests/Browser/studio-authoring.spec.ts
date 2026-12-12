@@ -1,10 +1,11 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
-import { expect, test, type FrameLocator, type Locator, type Page, type Request } from '@playwright/test';
+import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import {
   awaitStudioLaunchSettled,
   focusStop,
+  readAcceptedPreview,
   STUDIO_SURFACE_PREFERENCE_KEY,
   tabStops,
   tabUntil,
@@ -640,7 +641,7 @@ test('a layout change with an extension block saves an immutable successor type 
 });
 
 /** Inspect the saved revision in the authenticated PHP preview. */
-async function previewAcceptedItem(page: Page): Promise<FrameLocator> {
+async function previewAcceptedItem(page: Page) {
   // The accepted-revision preview is a closed disclosure below the shell (App ADR 0024).
   await page.locator('[data-studio-preview-region] > summary').click();
   const preview = page.getByRole('button', { name: text('core.administrator.content_form.preview_this_item') });
@@ -648,11 +649,7 @@ async function previewAcceptedItem(page: Page): Promise<FrameLocator> {
   await preview.click();
   const status = page.locator('[data-studio-preview-status]');
   await expect(status).toHaveAttribute('data-studio-preview-state', 'ready', { timeout: 20_000 });
-  const frame = page.locator('[data-studio-contextual-preview]');
-  await expect(frame).toBeVisible();
-  const document = page.frameLocator('[data-studio-contextual-preview]');
-  await expect(document.locator('[data-kis-surface="core.administrator.content-editor"]')).toBeAttached();
-  return document;
+  return readAcceptedPreview(page);
 }
 
 /** Publish through the Content workflow and load the resulting public page. */
@@ -709,20 +706,17 @@ test('the accepted item previews through the authenticated channel and renders p
   expect(await rootTypes(shell)).toEqual([...TYPE_ROOTS, 'core/field-integer']);
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
 
-  const document = await previewAcceptedItem(page);
+  const preview = await previewAcceptedItem(page);
   // Every root and section child renders. Zero and false must survive as values, not empty output.
-  await expect(document.locator('[data-studio-preview-marker]')).toHaveCount(TYPE_ROOTS.length + 1 + DEFAULT_ORDER.length);
-  await expect(document.locator('.studio-preview-field-integer')).toHaveText(['0', '0']);
-  await expect(document.locator('.studio-preview-field-boolean')).toHaveText('false');
+  expect(preview.markers).toBe(TYPE_ROOTS.length + 1 + DEFAULT_ORDER.length);
+  expect(preview.integers).toEqual(['0', '0']);
+  expect(preview.booleans).toEqual(['false']);
   // The default summary block and the inserted block both render the accepted summary.
-  const previewed = document.locator('.studio-preview-field-text', { hasText: 'Accepted by the first editor.' });
-  await expect(previewed).toHaveCount(2);
-  await expect(previewed.first()).toBeVisible();
-  await expect(previewed.nth(1)).toBeVisible();
-  await expect(document.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 2 columns' }))
-    .toBeVisible();
-  await expect(document.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 3 columns' }))
-    .toBeVisible();
+  expect(preview.text.filter((value) => value === 'Accepted by the first editor.')).toHaveLength(2);
+  expect(preview.grids).toEqual(expect.arrayContaining([
+    expect.stringContaining('Contributed grid: 2 columns'),
+    expect.stringContaining('Contributed grid: 3 columns'),
+  ]));
   const previewCalls = requests.filter((request) => request.url().includes('/administrator/studio/ports/preview/render'));
   expect(previewCalls.length).toBeGreaterThan(0);
   expect(previewCalls[0]?.headers()['x-kumwe-studio-preview-channel'] ?? '').toMatch(/^channels\/preview-/u);
@@ -1066,8 +1060,8 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   await expectAccessible(page);
 
   const preview = await previewAcceptedItem(page);
-  await expect(preview.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
-  await expect(preview.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
+  expect(preview.text).toContain(value);
+  expect(preview.grids).toEqual([expect.stringContaining('Contributed grid: 2 columns')]);
   await publishAcceptedItem(page, slug);
   await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
   await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');

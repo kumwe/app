@@ -323,7 +323,7 @@
         },
         {
             "id": "V2-QA-010",
-            "title": "The enforced test documentation baseline still carries legacy documentation debt",
+            "title": "Reconcile the legacy test documentation checker with the current coding standard",
             "severity": "medium",
             "state": "in_progress",
             "phase": "M",
@@ -333,18 +333,18 @@
                 {
                     "file": "docs/coding-standard.md",
                     "symbol": "section 7, Tests",
-                    "note": "States plainly that test classes and test methods carry documentation blocks under the same rules as src/, and that a test block says what behaviour is pinned - the part a future reader needs."
+                    "note": "Section 7 calls for descriptive test names and comments for non-obvious setup or invariants. Per-method documentation is optional."
                 },
                 {
                     "file": "docs/quality/test-docblock-baseline.json",
                     "symbol": "entry_count and entries",
-                    "note": "The enforced, shrinking record owns the current count and exact member-level debt. It began with 3,829 findings across missing documentation, summaries, @since, @param, @return and @var declarations; new violations, stale entries, malformed ownership and expired entries fail the gate, so the recorded set can only shrink."
+                    "note": "The historical baseline records 3,116 entries. It is still read by the standalone composer docs:tests command."
                 }
             ],
-            "acceptance_test": "The recorded entry_count reaches zero, the entries list is empty, and the enforced gate continues to refuse any new violation. The gate itself is delivered and truthful; the remaining burn-down is maintainability work taken in its own changes rather than inside a delivery wave.",
+            "acceptance_test": "Align the optional checker and its baseline with section 7, or retire the obsolete command and baseline together. Verify that the coding standard, Composer commands and CI describe the same checks.",
             "owner": "UNASSIGNED",
             "closure_sha": null,
-            "progress": "Delivered: the gate exists and is enforced. composer docs:tests runs in composer qa and in the CI quality job, and tools/verify-docblocks.php holds tests/ to every documentation rule it checks -- not undocumented methods alone, but classes, summaries, @since, @param, @return and @var -- against entries keyed by file, code and class-qualified member. Line width is held separately by phpcs.xml. A violation the record does not carry fails, an entry that no longer matches fails, and the record is refused outright if an entry lacks an owner, a finding, a justification or a well-formed expiry, if two entries share a key, or if entry_count disagrees with the entries. Outstanding: burn down the exact entries retained in docs/quality/test-docblock-baseline.json. This debt is assigned to non-gating lane M because its executable ratchet already prevents regression."
+            "progress": "The CI simplification in 0b122ab1 removed the test documentation check from composer qa and the CI quality job. The legacy checker is now optional. Its entries do not measure release readiness."
         },
         {
             "id": "V2-DEMO-001",

@@ -5,6 +5,7 @@ import type { KumweStudioStandaloneElement } from '@kumwe/studio';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
 import { message } from './support/interface-catalogue';
 import { signInAdministrator } from './support/locale-qualification';
+import { readAcceptedPreview } from './support/studio-authoring';
 import { insertBoundField, openStudioPanel } from './support/studio-navigation';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -320,9 +321,9 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
   expect(preview.request().headers()['x-kumwe-studio-preview-channel']).toMatch(/^channels\/preview-/u);
   await expect(page.locator('[data-studio-preview-status]'))
     .toHaveAttribute('data-studio-preview-state', 'ready', { timeout: 20_000 });
-  const frame = page.frameLocator('[data-studio-contextual-preview]');
-  await expect(frame.locator('[data-studio-preview-marker]')).toHaveCount(1);
-  await expect(frame.locator('.studio-preview-field-text')).toHaveText(values.Summary);
+  const frame = await readAcceptedPreview(page);
+  expect(frame.markers).toBe(1);
+  expect(frame.text).toEqual([values.Summary]);
 
   const editPath = new URL(page.url()).pathname;
   await page.goto(`${editPath}?surface=form`);
