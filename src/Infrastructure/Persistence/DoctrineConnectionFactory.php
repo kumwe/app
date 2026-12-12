@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Infrastructure\Persistence;
 
+use Doctrine\DBAL\Configuration;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\DriverManager;
-use Doctrine\DBAL\Platforms\MariaDBPlatform;
 use Kumwe\App\Infrastructure\Persistence\Type\DoctrineTemporalTypes;
 use Kumwe\App\Kernel\Configuration\DatabaseConfiguration;
 use Pdo\Mysql;
@@ -47,17 +47,15 @@ final readonly class DoctrineConnectionFactory
     /**
      * Build a connection with precise temporal types, a UTC session and the configured transport policy.
      *
-     * The connection comes back already open rather than lazy, because the time-zone statement is issued
-     * here: an unreachable server or rejected credentials therefore fail while the container is being
-     * built instead of inside whichever query happened to run first. On PostgreSQL the configured SSL
+     * DBAL opens the socket on first use. InitializeDatabaseSession configures each new session before
+     * its first query, including when a connection is reopened. On PostgreSQL the configured SSL
      * mode is passed through as `sslmode`, and one-shot query execution is explicit because DBAL does not
      * reuse prepared objects. On MySQL and MariaDB every mode but `disable` sets the driver's
      * server-certificate check, which is asked for only under `verify-ca` and `verify-full`.
      *
-     * @return  Connection  An open connection whose session time zone is UTC.
+     * @return  Connection  A lazy connection whose session time zone is UTC.
      *
-     * @throws  \Doctrine\DBAL\Exception  When the parameters do not resolve to a usable driver, the
-     *          server cannot be reached, or it rejects the time-zone statement.
+     * @throws  \Doctrine\DBAL\Exception  When the parameters do not resolve to a usable driver.
      *
      * @since   2.0.0
      */
@@ -91,17 +89,9 @@ final readonly class DoctrineConnectionFactory
             ];
         }
 
-        $connection = DriverManager::getConnection($parameters);
-        $connection->executeStatement(
-            $this->configuration->driver === 'pgsql'
-                ? "SET TIME ZONE 'UTC'"
-                : "SET time_zone = '+00:00'",
-        );
+        $configuration = new Configuration();
+        $configuration->setMiddlewares([new InitializeDatabaseSession()]);
 
-        if ($connection->getDatabasePlatform() instanceof MariaDBPlatform) {
-            $connection->executeStatement('SET SESSION innodb_snapshot_isolation = OFF');
-        }
-
-        return $connection;
+        return DriverManager::getConnection($parameters, $configuration);
     }
 }

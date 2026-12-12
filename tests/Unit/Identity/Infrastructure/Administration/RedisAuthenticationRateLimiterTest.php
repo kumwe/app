@@ -226,6 +226,26 @@ final class RedisAuthenticationRateLimiterTest extends TestCase
         }
     }
 
+    public function testAnInitialConnectionFailureRefusesSignInWithoutRepeatingTheHandshake(): void
+    {
+        $attempts = 0;
+        $runtime = new RedisRuntime(static function () use (&$attempts): Redis {
+            ++$attempts;
+            throw new RuntimeException('Connection refused');
+        });
+        $limiter = new RedisAuthenticationRateLimiter($runtime);
+
+        self::assertSame(0, $attempts);
+        self::assertFalse($runtime->ready());
+        try {
+            $limiter->assertAllowed(self::SUBJECT, self::SOURCE);
+            self::fail('An attempt that cannot be counted must be refused.');
+        } catch (RuntimeException $failure) {
+            self::assertSame('Redis is unreachable.', $failure->getMessage());
+        }
+        self::assertSame(1, $attempts);
+    }
+
     /**
      * An unreachable server is reported as an outage, distinct from throttling, and admits nothing.
      *

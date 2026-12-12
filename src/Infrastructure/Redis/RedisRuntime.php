@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Infrastructure\Redis;
 
+use Closure;
 use JsonException;
 use Redis;
 use RedisException;
@@ -30,7 +31,7 @@ use RuntimeException;
  *
  * @since  2.0.0
  */
-final readonly class RedisRuntime
+final class RedisRuntime
 {
     /**
      * Message every unreachable-server failure is reported with, whichever operation hit it.
@@ -40,16 +41,42 @@ final readonly class RedisRuntime
      */
     private const string UNREACHABLE = 'Redis is unreachable.';
 
+    /** @var Redis|(Closure(): Redis)|RuntimeException */
+    private Redis|Closure|RuntimeException $connection;
+
     /**
-     * Bind the runtime to an already connected client.
+     * Bind a connected client or defer the shared connection until an operation actually needs it.
      *
-     * @param  Redis  $redis  Connected client from `RedisConnectionFactory`, with the deployment key
-     *         prefix already installed.
+     * @param  Redis|(Closure(): Redis)  $redis  Client or resolver for the configured deployment.
      *
      * @since  2.0.0
      */
-    public function __construct(private Redis $redis)
+    public function __construct(Redis|Closure $redis)
     {
+        $this->connection = $redis;
+    }
+
+    /**
+     * Connect once per runtime. Remember a failed handshake too, so each cache access and metric
+     * emitted in a single request cannot incur another full connection timeout during an outage.
+     * A fresh request or restarted worker gets its own connection attempt.
+     */
+    private function client(): Redis
+    {
+        $connection = $this->connection;
+        if ($connection instanceof Closure) {
+            try {
+                $connection = $connection();
+            } catch (RuntimeException $failure) {
+                $connection = $failure;
+            }
+            $this->connection = $connection;
+        }
+        if ($connection instanceof RuntimeException) {
+            throw new RuntimeException(self::UNREACHABLE, 0, $connection);
+        }
+
+        return $connection;
     }
 
     /**
@@ -69,8 +96,8 @@ final readonly class RedisRuntime
     public function ready(): bool
     {
         try {
-            $response = $this->redis->ping();
-        } catch (RedisException) {
+            $response = $this->client()->ping();
+        } catch (RuntimeException) {
             return false;
         }
 
@@ -101,11 +128,11 @@ final readonly class RedisRuntime
     public function incrementLimit(string $key, int $seconds): int
     {
         try {
-            $count = $this->redis->incr('limit:' . hash('sha256', $key));
+            $count = $this->client()->incr('limit:' . hash('sha256', $key));
             if (!is_int($count)) {
                 throw new RuntimeException('Redis could not update a rate limit.');
             }
-            if ($count === 1 && !$this->redis->expire('limit:' . hash('sha256', $key), $seconds)) {
+            if ($count === 1 && !$this->client()->expire('limit:' . hash('sha256', $key), $seconds)) {
                 throw new RuntimeException('Redis could not set the rate-limit expiry.');
             }
         } catch (RedisException $failure) {
@@ -134,7 +161,7 @@ final readonly class RedisRuntime
     public function resetLimit(string $key): void
     {
         try {
-            $this->redis->del('limit:' . hash('sha256', $key));
+            $this->client()->del('limit:' . hash('sha256', $key));
         } catch (RedisException $failure) {
             throw new RuntimeException(self::UNREACHABLE, 0, $failure);
         }
@@ -161,7 +188,7 @@ final readonly class RedisRuntime
     public function cachedJson(string $key): ?array
     {
         try {
-            $value = $this->redis->get('cache:' . $key);
+            $value = $this->client()->get('cache:' . $key);
         } catch (RedisException $failure) {
             throw new RuntimeException(self::UNREACHABLE, 0, $failure);
         }
@@ -201,7 +228,7 @@ final readonly class RedisRuntime
         $encoded = json_encode($value, JSON_THROW_ON_ERROR);
 
         try {
-            $stored = $this->redis->setex('cache:' . $key, $seconds, $encoded);
+            $stored = $this->client()->setex('cache:' . $key, $seconds, $encoded);
         } catch (RedisException $failure) {
             throw new RuntimeException(self::UNREACHABLE, 0, $failure);
         }
@@ -229,7 +256,7 @@ final readonly class RedisRuntime
     public function forgetCache(string $key): void
     {
         try {
-            $this->redis->del('cache:' . $key);
+            $this->client()->del('cache:' . $key);
         } catch (RedisException $failure) {
             throw new RuntimeException(self::UNREACHABLE, 0, $failure);
         }
@@ -261,7 +288,7 @@ final readonly class RedisRuntime
             . "redis.call('set', KEYS[1], ARGV[1], 'EX', ARGV[2]); return 1";
 
         try {
-            $result = $this->redis->eval(
+            $result = $this->client()->eval(
                 $script,
                 ['lock:' . $key, $token, (string) $seconds],
                 1,
@@ -305,7 +332,7 @@ final readonly class RedisRuntime
             . "return redis.call('expire', KEYS[1], ARGV[2]) else return 0 end";
 
         try {
-            return $this->redis->eval(
+            return $this->client()->eval(
                 $script,
                 ['lock:' . $key, $token, (string) $seconds],
                 1,
@@ -339,7 +366,7 @@ final readonly class RedisRuntime
             . "return redis.call('del', KEYS[1]) else return 0 end";
 
         try {
-            return $this->redis->eval(
+            return $this->client()->eval(
                 $script,
                 ['lock:' . $key, $token],
                 1,
@@ -372,7 +399,7 @@ final readonly class RedisRuntime
         if ($increments === []) {
             return;
         }
-        $pipeline = $this->redis->multi(Redis::PIPELINE);
+        $pipeline = $this->client()->multi(Redis::PIPELINE);
         foreach ($increments as $field => $value) {
             $pipeline->hIncrByFloat('metrics', $field, $value);
         }
@@ -392,7 +419,7 @@ final readonly class RedisRuntime
      */
     public function metrics(): array
     {
-        $fields = $this->redis->hGetAll('metrics');
+        $fields = $this->client()->hGetAll('metrics');
         if ($fields === false) {
             throw new RuntimeException('Redis could not read metrics.');
         }
@@ -418,6 +445,6 @@ final readonly class RedisRuntime
      */
     public function forgetMetrics(): void
     {
-        $this->redis->del('metrics');
+        $this->client()->del('metrics');
     }
 }

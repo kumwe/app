@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Functional\Http;
 
+use Doctrine\DBAL\Connection;
 use Kumwe\App\Kernel\Container;
 use Kumwe\App\Extension\Runtime\RuntimeMaterializationState;
 use Kumwe\App\Http\Handler\ApiIndexHandler;
@@ -53,6 +54,27 @@ final class KernelTest extends TestCase
             $container->get(AdministratorTwigEnvironment::class),
             $container->get(RecoveryAdministratorTwigEnvironment::class),
         );
+    }
+
+    public function testLivenessCanBootWithDatabaseAndRedisOffline(): void
+    {
+        $values = $this->productionValues();
+        $values['DB_HOST'] = '127.0.0.1';
+        $values['DB_PORT'] = '1';
+        $values['REDIS_HOST'] = '127.0.0.1';
+        $values['REDIS_PORT'] = '1';
+        $container = (new ContainerFactory())->createRecovery(new Environment($values));
+        $application = $container->get(Application::class);
+
+        $request = (new ServerRequestFactory())->createServerRequest('GET', 'https://kumwe.test/health/live');
+        $response = $application->handle($request->withHeader('Host', 'kumwe.test'));
+
+        self::assertSame(200, $response->getStatusCode());
+        self::assertJsonStringEqualsJsonString(
+            '{"status":"alive","product":"Kumwe App"}',
+            (string) $response->getBody(),
+        );
+        self::assertFalse($container->get(Connection::class)->isConnected());
     }
 
     public function testPublicHealthAndProtectedBoundaries(): void

@@ -50,6 +50,24 @@ use Stringable;
 #[CoversClass(DoctrineAdministratorIdentityGateway::class)]
 final class RedisOutageIntegrationTest extends TestCase
 {
+    public function testHealthReportsAnOutageThatPredatesConsoleBootstrap(): void
+    {
+        TestKernelFactory::create(Environment::fromGlobals());
+        // Run the actual dispatcher. Constructing only the health command misses eager connections
+        // made while the console resolves its other commands. Keep the parent installation online.
+        $process = proc_open(
+            ['env', 'REDIS_HOST=127.0.0.1', 'REDIS_PORT=' . $this->freePort(), PHP_BINARY, 'bin/kumwe', 'app:health'],
+            [1 => ['pipe', 'w'], 2 => ['redirect', 1]],
+            $pipes,
+            dirname(__DIR__, 3),
+        );
+        self::assertIsResource($process);
+        $output = stream_get_contents($pipes[1]);
+        fclose($pipes[1]);
+        self::assertSame(1, proc_close($process));
+        self::assertSame('Kumwe is not ready.' . PHP_EOL, $output);
+    }
+
     public function testTheSignInBudgetFailsClosedAndThePageCacheDegradesWhileRedisIsGone(): void
     {
         $container = TestKernelFactory::create(Environment::fromGlobals());

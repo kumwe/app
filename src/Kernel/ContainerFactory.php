@@ -1549,8 +1549,9 @@ final class ContainerFactory
         $redisConfiguration = $configuration->redis;
         $container->share(Redis::class, static fn (): Redis =>
             (new RedisConnectionFactory($redisConfiguration))->create(), true);
+        // Recovery probes and cache fallbacks must be able to run even when Redis is down at boot.
         $container->share(RedisRuntime::class, static fn (Container $container): RedisRuntime =>
-            new RedisRuntime(self::service($container, Redis::class)), true);
+            new RedisRuntime(static fn (): Redis => self::service($container, Redis::class)), true);
         $container->share(AuthenticationRateLimiter::class, static fn (
             Container $container,
         ): AuthenticationRateLimiter => new MeteredAuthenticationRateLimiter(
