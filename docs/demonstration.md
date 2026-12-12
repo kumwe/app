@@ -1,7 +1,7 @@
 # Runnable production demonstration
 
-The demonstration builds the same immutable PHP-FPM and nginx image targets used by production acceptance, starts
-the complete MariaDB, Redis, migration, application, web, worker, and scheduler topology, and creates an isolated
+The demonstration builds the same immutable PHP-FPM and nginx image targets used by production acceptance. It starts
+MariaDB, Redis, migrations, the application, web server, default and export workers, and scheduler. It creates an isolated
 administrator. It explicitly selects the complete Kumwe documentation site and Vast Development Method (VDM)
 business example. It uses a dedicated Compose project and does not reuse development containers or data.
 

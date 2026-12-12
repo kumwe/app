@@ -168,7 +168,7 @@ The policy identifier `identity-write-delegation-v1` versions the authorization 
 CLI generation 3 and MCP generation 2. It keeps `users.manage` as the required capability and uses the
 existing opaque token, expiry input and authorization refusals. Clients must treat the full token as opaque.
 
-For RC2, replace any ordinary bearer used for user, role, grant or token changes before running the job.
+When upgrading from RC1 or RC2, replace ordinary tokens used for user, role, grant or token changes.
 An existing token retains its authorized reads and unrelated capabilities. A client with `users.manage`
 and an ordinary credential receives an authorization refusal on identity writes.
 
@@ -197,7 +197,7 @@ tree:
 | `app` | `runtime` in `docker/php/Dockerfile` | PHP-FPM, domain and application services, persistence, extension runtime, and every dynamic delivery handler. | `src/`, `config/`, `templates/`, `resources/`, and the installed dependencies in this repository. |
 | `web` | `web` in `docker/php/Dockerfile` | Nginx public edge: serves the built public assets and forwards dynamic requests to `app` over FastCGI. | `public/` plus `docker/nginx/default.conf`, copied from the same build. |
 
-They are not separate Kumwe applications and do not have separate product codebases. `worker`, `scheduler`, and
+The two services share a codebase. The `worker`, `exports`, `scheduler`, optional `integration`, and
 `migrate` reuse the `app` runtime image with different commands. The split keeps the public edge small while PHP,
 database credentials, private storage, and trusted extension execution remain on the backend network.
 
