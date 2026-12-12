@@ -239,7 +239,7 @@ for (const journey of summary.passedOnlyAfterRetry) {
 const stripAnsi = (value) => value.replaceAll(/\[[0-9;]*m/gu, '');
 for (const journey of failed) {
   lines.push('', `#### Failed: ${journey.project} › ${journey.title}`);
-  for (const error of journey.errors.slice(0, 2)) {
+  for (const error of [...new Set(journey.errors)].slice(0, 2)) {
     lines.push('```', ...stripAnsi(error).split('\n').slice(0, 40), '```');
   }
 }

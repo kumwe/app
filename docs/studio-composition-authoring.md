@@ -63,8 +63,9 @@ closed capability projection and return context, and answers every operation thr
 - a successor type version keeps its reusable type's Blueprint identity with a new revision, and a stored
   reusable Blueprint locks exactly the blocks it composes, each of which must have a live renderer;
 - inline, minimized, maximized and fullscreen presentation of the same session, and a deterministic return to
-  the accepted item's edit context. The Content editor opens Studio maximized; every save result reports that
-  recorded start presentation, and Studio keeps any newer local presentation;
+  the accepted item's edit context. PHP records a maximized start. At widths up to 50rem the launcher
+  selects inline once, when authorized, so the wrapping toolbar and status leave room for the editing panels.
+  Studio preserves subsequent presentation choices across saves.
 - a default composition for a Content type version with no authored layout
   ([ADR 0024](roadmap/decisions/0024-default-composition-from-the-content-model.md), proposed). It is one section
   holding a Content-field block bound to the title and to each top-level scalar field (text, integer, decimal,

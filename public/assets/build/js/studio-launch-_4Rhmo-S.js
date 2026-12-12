@@ -358,6 +358,7 @@ async function setupStudioLaunch() {
 			});
 			attached.disconnect();
 			shell = handle.element;
+			if (window.matchMedia("(max-width: 50rem)").matches && shell.currentPresentation === "maximized" && shell.snapshot?.capabilities.presentationStates.includes("inline")) shell.setPresentation("inline");
 			if (focusInMount && focusedElement() === null) focusRegionHeading(region);
 			if (client !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(client.session));
 			reveal();

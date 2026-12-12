@@ -1,5 +1,5 @@
 import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-wAhBlOpF.js";
-import { t as __vitePreload } from "./administrator-tcOWBPPK.js";
+import { t as __vitePreload } from "./administrator-Btv2MLgq.js";
 import { a as CORE_LAYOUT_THEME_CONTROLS, c as isCoreLayoutBlockType, d as STUDIO_WIRE_PROTOCOL_VERSION, f as cloneContractValue, i as CORE_LAYOUT_BLOCK_TYPES, l as STUDIO_CONTRACT_VERSION, n as computePreviewDraftDigest, o as buildCoreLayoutFamily, p as canonicalStringify, r as planColumnsInsertion, s as coreLayoutInitialProperties, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {

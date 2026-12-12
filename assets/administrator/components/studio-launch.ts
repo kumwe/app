@@ -29,10 +29,10 @@
  * then `deferred` or `loading`, then `ready` or `failed`; Studio's own `error` and `saved` follow.
  */
 
-import type { KumweStudioElement, StudioInsertRequestDetail } from '@kumwe/studio';
+import type { KumweStudioContextualElement, StudioInsertRequestDetail } from '@kumwe/studio';
 import { computePreviewDraftDigest } from '@kumwe/studio-preview';
 import type {
-  BlueprintDocument, StudioConfiguration, StudioDeploymentOperationEndpoints,
+  StudioConfiguration, StudioDeploymentOperationEndpoints,
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
 import { insertStudioBlock } from './studio-insertion';
@@ -80,17 +80,6 @@ interface PreviewChannel {
   readonly documentPath: string;
   readonly origin: string;
   readonly sourceId: string;
-}
-
-/** The contextual shell members this host relies on; the element's own type owns the rest. */
-interface ContextualShell extends HTMLElement {
-  readonly blueprintElement?: KumweStudioElement;
-  readonly dirty?: boolean;
-  readonly snapshot?: {
-    readonly state: {
-      readonly blueprint: BlueprintDocument;
-    };
-  };
 }
 
 interface HostResult {
@@ -270,7 +259,7 @@ async function shellMessages(client: HostPortClient): Promise<ShellMessages | un
  */
 function setupPreview(
   region: HTMLElement,
-  shell: ContextualShell,
+  shell: KumweStudioContextualElement,
   client: HostPortClient,
   channel: PreviewChannel | undefined,
 ): { markStale(): void } {
@@ -431,7 +420,7 @@ export async function setupStudioLaunch(): Promise<void> {
   const returnPath = mount.dataset.studioReturnPath ?? '/administrator/content';
   let currentReturnPath = returnPath;
   let client: HostPortClient | undefined;
-  let shell: ContextualShell | undefined;
+  let shell: KumweStudioContextualElement | undefined;
   let preview: { markStale(): void } = { markStale: () => undefined };
   let leaving = false;
 
@@ -531,7 +520,14 @@ export async function setupStudioLaunch(): Promise<void> {
         hosted: () => ({ authoringControlRegistry: registry, messages }),
       });
       attached.disconnect();
-      shell = handle.element as ContextualShell;
+      shell = handle.element as KumweStudioContextualElement;
+      // At Studio's narrow-header breakpoint the wrapped controls and mode tabs can leave less
+      // room than the workspace minimum in a maximized shell. Inline lets the page grow around
+      // the panels. Choose it once, keeping the authorized start and later user choices intact.
+      if (window.matchMedia('(max-width: 50rem)').matches && shell.currentPresentation === 'maximized'
+        && shell.snapshot?.capabilities.presentationStates.includes('inline')) {
+        shell.setPresentation('inline');
+      }
       if (focusInMount && focusedElement() === null) focusRegionHeading(region);
       if (client !== undefined) {
         preview = setupPreview(region, shell, client, previewChannelOf(client.session));
