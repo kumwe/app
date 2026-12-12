@@ -830,6 +830,7 @@ test('a signed field composition publishes marker-free public output and unpubli
     await changeCompositionLifecycle(page, 'published');
     const published = await publicPage.goto(`/?studio-journey=published-${Date.now()}`);
     expect(published?.status()).toBe(200);
+    expect(published?.headers()['cache-control']).toContain('must-revalidate');
     expect(new URL(publicPage.url()).pathname).toBe('/');
     await expect(publicPage.locator('[data-kis-surface="core.public.home"]')).toBeVisible();
     await expect(publicPage.locator('.studio-preview-field-text', { hasText: expectedHeading }).last())
@@ -840,21 +841,15 @@ test('a signed field composition publishes marker-free public output and unpubli
       .toHaveCount(0);
 
     await setManifestSixActive(extensionPage, false);
-    // Firefox deliberately refuses to commit an HTTP 500 navigation and reports
-    // NS_ERROR_NET_ERROR_RESPONSE instead of returning Playwright's Response wrapper. Probe the
-    // same public representation through the browser context's request client so the assertion
-    // remains on the server's exact status and bytes rather than on engine-specific error UI.
+    // Inspect the HTTP response directly because Firefox can replace a failed navigation with its own error page.
     const refused = await context.request.get(`/?studio-journey=withdrawn-${Date.now()}`, {
       failOnStatusCode: false,
     });
     try {
-      expect(refused.status()).toBe(500);
-      const refusedMarkup = await refused.text();
-      expect(refusedMarkup).not.toContain(expectedHeading);
-      expect(refusedMarkup).not.toContain(extensionOutput);
-      expect(refusedMarkup).not.toMatch(
-        /data-studio-preview-marker|studio-preview-field-text|studio-preview-extension-grid|managed-hero/u,
-      );
+      expect(refused.status()).toBe(503);
+      expect(refused.headers()['cache-control']).toContain('no-store');
+      expect(refused.headers()['retry-after']).toBe('60');
+      expect(await refused.body()).toHaveLength(0);
     } finally {
       await refused.dispose();
     }
