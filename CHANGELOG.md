@@ -14,6 +14,15 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
+### Studio canvas and Content workflow
+
+- Adopt Studio beta.13 through Producer 0.8.0 and Extension SDK 0.4.1. Show current field values
+  on the canvas and preserve built-in starter patterns when exporting and importing a local project.
+- After saving in Studio, open the accepted item's structured form and workflow with fresh values
+  and revision checks. Keep unsaved work when the author cancels navigation.
+- Allow a same-repository PR to request the nightly Firefox and WebKit browser checks by including
+  `- [x] Run nightly browser checks` in its description. Upload the result summary separately from traces.
+
 ### Content authoring feedback
 
 - Identify saved blocks with unavailable definitions, incompatible locks or missing renderers before
@@ -250,7 +259,7 @@ with their reversal. Studio stays pinned at `0.1.0-beta.9`, with no Producer or 
   empty table can read as an idle installation; an unavailable or over-budget answer names a fixed reason.
   PostgreSQL row-lock waiters are attributed to the tables they hold. Tests drive every engine branch and
   refusal, prove REST, console and MCP refuse a caller holding every other capability alike, and observe a
-  real lock wait on the database engines (`cea61fa9`, `4f591132`).
+  real lock wait on the database engines (`af9c426f`, `76616bc7`).
 
 - Require protected archive evidence and immutable retention claims before pruning audit events.
   Verify archived ranges against their original anchors, including concurrent changes during export.

@@ -377,6 +377,16 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'blank');
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', 'maximized');
 
+  // A type save deliberately excluded the entry draft. Cancelling the switch must keep every value.
+  const discard = page.waitForEvent('dialog');
+  const switching = page.locator('[data-studio-surface-toggle]').click();
+  const warning = await discard;
+  await warning.dismiss();
+  await switching;
+  expect(warning.type()).toBe('confirm');
+  await expect(shell).toBeVisible();
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
+
   await mode(shell, 'content');
   await expect(shell.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('Studio journey item');
   await expect(shell.getByRole('textbox', { name: 'Slug', exact: true })).toHaveValue(journey.slug);
@@ -427,6 +437,8 @@ test('the existing item reopens with its exact revisions, saves, and refuses a s
 
   await shell.getByRole('textbox', { name: 'Summary', exact: true }).fill('Accepted by the first editor.');
   await shell.getByRole('textbox', { name: 'Summary', exact: true }).press('Tab');
+  const version = page.locator('[data-studio-authoring-fallback-form] input[name="version"]');
+  const originalVersion = Number(await version.inputValue());
   await save(page, 'save-item');
 
   await competing.getByRole('textbox', { name: 'Summary', exact: true }).fill('Typed against a stale revision.');
@@ -436,8 +448,17 @@ test('the existing item reopens with its exact revisions, saves, and refuses a s
   await expect(competing.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
   await other.close();
 
+  // The Workflow shortcut opens the accepted revision, including its new optimistic-concurrency guard.
+  await page.locator('[data-studio-form-sections] a[href="#content-workflow"]').click();
+  await expect(page).toHaveURL((url) => url.pathname === editPath && url.hash === '#content-workflow');
+  await expect(page.locator('#content-workflow')).toBeVisible();
+  await expect(version).toHaveValue(String(originalVersion + 1));
+  await expect(page.locator('#content-workflow input[name="version"]').first()).toHaveValue(String(originalVersion + 1));
+
   // Reopening shows the accepted revision, never the refused one.
-  await openEditor(page, editPath ?? '');
+  await page.locator('[data-studio-surface-toggle]').click();
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await expect(page).toHaveURL((url) => url.searchParams.get('surface') === 'studio');
   await mode(shellOf(page), 'content');
   await expect(shellOf(page).getByRole('textbox', { name: 'Summary', exact: true }))
     .toHaveValue('Accepted by the first editor.');
@@ -498,6 +519,15 @@ test('an existing item whose type has no layout opens with its blocks in the Out
   const footer = await shell.locator('.contextual-status').boundingBox();
   if (workspace === null || footer === null) throw new Error('Studio must expose its workspace and status.');
   expect(workspace.y + workspace.height, 'The status area must not cover authoring controls.').toBeLessThanOrEqual(footer.y + 1);
+  // Read the rendered page, independently of the Outline labels and Inspector's form controls.
+  const fieldOnPage = (field: string) => shell.locator(
+    `.canvas-page [data-studio-node="default/field/${field}"] [data-studio-part="value"]`,
+  );
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  await expect(fieldOnPage('title')).toBeVisible();
+  await expect(fieldOnPage('title')).toHaveText('Studio journey item');
+  await expect(fieldOnPage('tickets')).toHaveText('7');
+  await expect(fieldOnPage('verified')).toHaveText('true');
   await openStudioPanel(shell, 'outline', journeyLocale);
   // Node identities are locale-independent; the summary keeps the field identity authored on the blank canvas.
   for (const node of ['default/section', ...DEFAULT_ORDER]) {
@@ -525,6 +555,10 @@ test('an existing item whose type has no layout opens with its blocks in the Out
   await expect(verified).toBeChecked();
   await verified.uncheck();
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  await expect(fieldOnPage('title')).toHaveText('Studio journey item edited');
+  await expect(fieldOnPage('tickets')).toHaveText('42');
+  await expect(fieldOnPage('verified')).toHaveText('false');
   await save(page, 'save-item');
   await openEditor(page, editPath ?? '');
   await mode(shellOf(page), 'content');
@@ -677,7 +711,8 @@ test('the accepted item previews through the authenticated channel and renders p
   await expectPhpOnlyTopology(page, requests);
 
   // Publication is the Content workflow's own server-rendered action.
-  await page.goto(localized(`${editPath ?? ''}?surface=form`));
+  await page.locator('[data-studio-form-sections] a[href="#content-workflow"]').click();
+  await expect(page.locator('#content-workflow')).toBeVisible();
   for (const state of ['Review', 'Published']) {
     await page.getByRole('button', { name: text('core.administrator.content_form.move_to', { to: state }) }).click();
     await expect(page.locator('.workflow-state h2')).toHaveText(state);
@@ -761,9 +796,16 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   await created.getByRole('textbox', { name: 'Slug', exact: true }).fill(`studio-sibling-${Date.now().toString(36)}`);
   await created.getByRole('textbox', { name: 'Slug', exact: true }).press('Tab');
   await save(page, 'save-item');
-  await created.locator('.contextual-return-button').click();
+
+  // The structured editor must update the accepted sibling, never submit another create request.
+  await page.locator('[data-studio-surface-toggle]').click();
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
-  await openEditor(page, new URL(page.url()).pathname);
+  expect(await awaitStudioLaunchSettled(page)).toBe('deferred');
+  const form = page.locator('[data-studio-authoring-fallback-form]');
+  await expect(form).toHaveAttribute('action', new URL(page.url()).pathname.replace(/\/edit$/u, ''));
+  await expect(form.locator('[data-title-input]')).toHaveValue('Studio sibling item');
+  await page.locator('[data-studio-surface-toggle]').click();
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
   const sibling = shellOf(page);
   expect(await rootTypes(sibling)).toEqual(TYPE_ROOTS);
   expect(await slotChildIds(sibling, 0, 'content')).toEqual(DEFAULT_ORDER);

@@ -38,8 +38,9 @@ Studio available from authorized core and extension content create/edit targets,
 type/Model/Blueprint/Entry hydration and explicit item/type-version/new-type save outcomes. App does not add Studio
 as a top-level navigation workspace; a full-screen route remains an expanded state of the originating content
 context. Content New/Edit now mounts that contextual journey for the core Content target, automated end to end in
-`tests/Browser/studio-authoring.spec.ts` and `tests/Browser/studio-authoring-right-to-left.spec.ts`; extension-owned
-targets, complete dual-mount acceptance and the pinned-release limitations recorded in
+`tests/Browser/studio-authoring.spec.ts` and `tests/Browser/studio-authoring-right-to-left.spec.ts`. Signed targets can
+own item editing for mapped Content types. See `tests/Browser/studio-mount-isolation.spec.ts` for the
+dual-mount journey. The limitations in
 [`docs/studio-composition-authoring.md`](../studio-composition-authoring.md) remain open, so the component evidence
 below must not be read as an accepted `STUDIO-PROD-015` claim. Acceptance follows
 [ADR 0021](decisions/0021-automated-acceptance-and-sampled-capacity.md): the maintainer's merge after green
@@ -53,8 +54,8 @@ until then, which is why every version below is exact.
 
 ## Current App pin
 
-App pins the eight-package Studio `0.1.0-beta.11` family with `kumwe/producer` `0.7.0` and
-`kumwe/extension-sdk` `0.3.7`. The exact Studio bytes are recorded in
+App pins the eight-package Studio `0.1.0-beta.13` family with `kumwe/producer` `0.8.0` and
+`kumwe/extension-sdk` `0.4.1`. The exact Studio bytes are recorded in
 [`resources/studio-contract/PIN.json`](../../resources/studio-contract/PIN.json); the package locks and
 `ContainerFactory::studioContextualAuthoringQualification()` bind the coordinated implementation.
 The [App host record](../studio-composition-authoring.md#current-app-truth) describes the implemented

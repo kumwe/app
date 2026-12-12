@@ -272,7 +272,8 @@ async function setupStudioLaunch() {
 	const toggle = region?.querySelector("[data-studio-surface-toggle]") ?? null;
 	if (mount === null || region === null || formShell === null || status === null || toggle === null) return;
 	const moduleUrl = mount.dataset.studioModuleUrl ?? "";
-	let currentReturnPath = mount.dataset.studioReturnPath ?? "/administrator/content";
+	const returnPath = mount.dataset.studioReturnPath ?? "/administrator/content";
+	let savedReturnPath;
 	let client;
 	let shell;
 	let preview = { markStale: () => void 0 };
@@ -366,24 +367,56 @@ async function setupStudioLaunch() {
 			fail(error);
 		}
 	};
-	toggle.addEventListener("click", () => {
-		const next = surface === "studio" ? "form" : "studio";
+	const leaveStudio = (destination) => {
+		if (shell?.dirty === true && !window.confirm(status.dataset.messageDiscard ?? "Discard unsaved changes and return?")) return false;
+		leaving = true;
+		window.location.assign(destination);
+		return true;
+	};
+	const switchSurface = (next) => {
+		const url = new URL(window.location.href);
+		if (url.searchParams.has("surface")) {
+			url.searchParams.set("surface", next);
+			window.history.replaceState(window.history.state, "", url);
+		}
 		rememberSurface(next);
 		show(next);
-		if (next === "studio") launch();
-	});
-	mount.addEventListener("studio-contextual-return-request", (event) => {
-		if (event.detail?.returnContext === void 0) return;
-		if (shell?.dirty === true && !window.confirm(status.dataset.messageDiscard ?? "Discard unsaved changes and return?")) {
-			event.preventDefault();
+	};
+	const openForm = (section = "") => {
+		if (savedReturnPath === void 0) {
+			switchSurface("form");
 			return;
 		}
-		leaving = true;
-		window.location.assign(currentReturnPath);
+		const destination = new URL(savedReturnPath, window.location.origin);
+		destination.searchParams.set("surface", "form");
+		const locale = new URL(window.location.href).searchParams.get("locale");
+		if (locale !== null) destination.searchParams.set("locale", locale);
+		destination.hash = section;
+		leaveStudio(destination.href);
+	};
+	toggle.addEventListener("click", () => {
+		if (surface === "studio") {
+			openForm();
+			return;
+		}
+		switchSurface("studio");
+		launch();
+	});
+	const sections = region.closest("[data-kis-surface]")?.querySelectorAll("[data-studio-form-sections] a[href^=\"#\"]");
+	for (const link of sections ?? []) link.addEventListener("click", (event) => {
+		if (surface !== "studio" || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		if (savedReturnPath !== void 0) event.preventDefault();
+		openForm(link.hash);
+	});
+	mount.addEventListener("studio-contextual-return-request", (event) => {
+		if (event.detail?.returnContext !== void 0 && !leaveStudio(savedReturnPath ?? returnPath)) event.preventDefault();
 	});
 	mount.addEventListener("studio-contextual-save-complete", (event) => {
 		const next = returnPathOf(event.detail);
-		if (next !== void 0) currentReturnPath = next;
+		if (next !== void 0) {
+			savedReturnPath = next;
+			if (surface === "form") switchSurface("studio");
+		}
 		status.textContent = status.dataset.messageSaved ?? "Saved.";
 		status.dataset.studioLaunchState = "saved";
 		preview.markStale();
@@ -409,8 +442,8 @@ async function setupStudioLaunch() {
 		status.dataset.studioLaunchState = "error";
 	});
 	window.addEventListener("beforeunload", (event) => {
-		if (leaving || shell?.dirty !== true) return;
-		event.preventDefault();
+		if (!leaving && shell?.dirty === true) event.preventDefault();
+		leaving = false;
 	});
 	if (surface === "form") {
 		status.textContent = labels.deferred;

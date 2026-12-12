@@ -26,7 +26,13 @@ The earlier beta failures are recorded below for diagnosis. RC selection and sta
 [capacity sampling](https://github.com/kumwe/app/actions/runs/48949077688) also passed on the maintenance
 branch. These results apply to their own workflow subjects. Capacity samples describe bounded workloads.
 
-### Changes after beta.7
+### Changes tagged for beta.8
+
+The [master CI run](https://github.com/kumwe/app/actions/runs/48980466620) passed at
+[`e6499095`](https://github.com/kumwe/app/commit/e649909557bfd975fdb558dc5687b64719a5ba90).
+[Continuous release](https://github.com/kumwe/app/actions/runs/48983691126) tagged that commit
+`v2.0.0-beta.8`. The [release workflow](https://github.com/kumwe/app/actions/runs/48983712590)
+tracks qualification and publication separately. Only successful pushes to master trigger tagging.
 
 [App #168](https://github.com/kumwe/app/pull/168) aligns the eight Studio packages at `0.1.0-beta.11` with
 [Producer 0.7.0](https://github.com/kumwe/producer/pull/17) and
@@ -49,20 +55,26 @@ Studio mounts. The [dependency notice](../studio-composition-authoring.md#when-a
 shows authors the saved block coordinates and a way to continue editing fields. It does not migrate
 the layout. Narrow screens open inline so the footer stays clear of editing controls.
 
-Studio's [beta.12 publication](https://github.com/kumwe/studio/actions/runs/48962838888) stopped at npm
-authentication before any package was published. [Studio #89](https://github.com/kumwe/studio/pull/89)
-addresses mobile panel layout and admission of extension field controls. App remains locked to the
-published beta.11 family until a newer coordinated release is available and verified.
+### Studio integration after the beta.8 tag
+
+After the interrupted beta.12 publication, [Studio beta.13](https://github.com/kumwe/studio/releases/tag/studio-v0.1.0-beta.13)
+shipped the eight coordinated packages. App consumes them with [Producer 0.8.0](https://github.com/kumwe/producer/releases/tag/v0.8.0)
+and [Extension SDK 0.4.1](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.1).
+Existing block coordinates are unchanged. The local canvas projects bound values during editing.
+The installed application journey checks this independently of PHP preview. The portable project
+journey downloads a built-in starter and reopens the same document in a separate mount.
+
+After a Studio save the structured form and workflow links reopen the accepted item with its
+current fields and optimistic version. The browser suite checks creation, reopening, a concurrent
+save refusal and cancellation with unsaved values.
 
 ### Remaining work before RC selection
 
-1. Qualify a published Studio release that draws the host's field values on the local canvas. Repeat the
-   package, migration and browser checks against the exact release family before adoption.
-2. Complete the integrated extension journey with a declared field control, a versioned block migration
+1. Complete the integrated extension journey with a declared field control, a versioned block migration
    and its recovery path. The current signed pattern and target tests do not prove these operations.
-3. Keep accepted-revision preview explicit. Decide whether an authorised, unsaved draft preview belongs
+2. Keep accepted-revision preview explicit. Decide whether an authorised, unsaved draft preview belongs
    in the RC and define the corresponding host contract before enabling it.
-4. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly
+3. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly
    schema/bootstrap work separately to improve feedback time.
 
 The [maintainer direction](../../AGENTS.md) governs delivery. The following records preserve historical

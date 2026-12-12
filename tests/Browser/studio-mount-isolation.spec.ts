@@ -122,10 +122,12 @@ async function exerciseLocalStudio(page: Page, requests: string[]): Promise<stri
   const blank = await local.evaluate((element) => (element as KumweStudioStandaloneElement).exportProjectJson());
   expect(JSON.parse(blank).state.blueprint.roots).toEqual([]);
   await openStudioPanel(local, 'blocks');
-  await local.getByRole('complementary', { name: 'Block palette' })
-    .getByRole('button', { name: 'Section', exact: true }).click();
+  // A portable project must keep the exact source of a built-in starter when imported on another mount.
+  await local.locator('button[data-pattern-id="studio.pattern/hero"]').click();
   const project = await local.evaluate((element) => (element as KumweStudioStandaloneElement).exportProjectJson());
-  expect(JSON.parse(project).state.blueprint.roots).toMatchObject([{ type: 'studio.core/section' }]);
+  expect(JSON.parse(project).state.blueprint.roots[0].extensions['studio.pattern/source']).toMatchObject({
+    id: 'studio.pattern/hero', version: expect.any(String), revision: expect.any(String),
+  });
   const downloadPromise = page.waitForEvent('download');
   await local.evaluate((element) => (element as KumweStudioStandaloneElement).downloadProject());
   const download = await downloadPromise;
@@ -152,9 +154,8 @@ async function exerciseLocalStudio(page: Page, requests: string[]): Promise<stri
   await restored.evaluate((element, json) => (element as KumweStudioStandaloneElement).importProjectJson(json), project);
   expect(await restored.evaluate((element) => (element as KumweStudioStandaloneElement).exportProjectJson()))
     .toBe(project);
-  // The built-in pattern catalogue is available. Further block edits stay private to the first project.
+  // Further block edits stay private to the first project.
   await openStudioPanel(local, 'blocks');
-  await expect(local.locator('button[data-pattern-id="studio.pattern/hero"]')).toBeEnabled();
   await local.getByRole('complementary', { name: 'Block palette' })
     .getByRole('button', { name: 'Section', exact: true }).click();
   const updated = await local.evaluate((element) => (element as KumweStudioStandaloneElement).exportProjectJson());
@@ -273,6 +274,14 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
     await shell.getByRole('textbox', { name, exact: true }).fill(value);
   }
   await shell.getByRole('textbox', { name: 'Summary', exact: true }).press('Tab');
+
+  // The browser projects a bound field locally before the first save, even without a PHP preview port.
+  await shell.getByRole('tab', { name: label('mode-blueprint') }).click();
+  await openStudioPanel(shell, 'canvas');
+  const projected = shell.locator('.canvas-page [data-studio-part="value"]');
+  await expect(projected).toBeVisible();
+  await expect(projected).toHaveText(values.Summary);
+  await shell.getByRole('tab', { name: label('mode-content') }).click();
 
   for (const outcome of ['save-as-new-type', 'save-item']) {
     const accepted = page.waitForResponse((response) => response.url().endsWith(`${portPath}authoring/${outcome}`));
