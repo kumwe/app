@@ -1840,7 +1840,14 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertNull(self::catalogPattern($withdrawn, $patternId));
             $context = self::administratorContext($withdrawn);
             $target = self::editTarget($withdrawn, $context, $entryId);
-            [$held, $heldDispatch] = self::started($withdrawn, $context, $target, 'existing');
+            [$held, $heldDispatch, $mount] = self::started($withdrawn, $context, $target, 'existing');
+            self::assertSame([[
+                'type' => $grid,
+                'version' => '1.0.0',
+                'revision' => 'grid-block-r1',
+                'reason' => 'unavailable',
+            ]], $mount->blockIssues);
+            self::assertStringNotContainsString($grid, $mount->configurationJson);
             self::assertSame([$grid], self::rootTypes($held->state->blueprint));
             self::assertSame(3, $held->state->blueprint->roots[0]->properties->columns);
             self::assertSame([$grid], self::lockTypes($held->state->blueprint));
@@ -1885,7 +1892,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertInstanceOf(stdClass::class, self::catalogPattern($restored, $patternId));
             $context = self::administratorContext($restored);
             $target = self::editTarget($restored, $context, $entryId);
-            [$reopened] = self::started($restored, $context, $target, 'existing');
+            [$reopened, , $mount] = self::started($restored, $context, $target, 'existing');
+            self::assertSame([], $mount->blockIssues);
             self::assertSame([$grid], self::rootTypes($reopened->state->blueprint));
             self::assertSame(3, $reopened->state->blueprint->roots[0]->properties->columns);
             self::assertSame('Edited while the grid was withdrawn', $reopened->state->entry->values->title);
@@ -3667,8 +3675,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
      * @param   ContentStudioAuthoringTarget  $target     Exact create or edit target.
      * @param   string                        $kind       `blank` or `existing`.
      *
-     * @return  array{0: stdClass, 1: callable(string, string, stdClass, bool): stdClass}  Started snapshot and
-     *          the session's dispatcher.
+     * @return  array{stdClass, callable(string, string, stdClass, bool): stdClass, StudioHostedDeploymentConfiguration}
+     *          Started snapshot, session dispatcher and original server mount.
      *
      * @since   2.0.0
      */
@@ -3703,7 +3711,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             'presentation' => 'inline',
         ], true);
 
-        return [$snapshot, $dispatch];
+        return [$snapshot, $dispatch, $configuration];
     }
 
     /**

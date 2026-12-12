@@ -14,13 +14,19 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
+### Content authoring feedback
+
+- Identify saved blocks with unavailable definitions, incompatible locks or missing renderers before
+  opening Studio. Show the exact saved coordinates and a recovery hint in the structured editor.
+- Keep the editing panels clear of the status footer on small screens by opening inline.
+- Restore browser validation of administrator handles and workflow keys containing hyphens.
+
 ### Extension-owned Content authoring
 
 - Adopt Extension SDK 0.4.0. Resolve signed schema-7 targets through the live extension registry.
   Sites may map individual Content types to an item-only editor with the existing PHP policy,
   optimistic concurrency, preview and publication boundaries. New mappings are opt-in.
 - Refuse cross-target starts and invalidate existing sessions on owner withdrawal or generation changes.
-
 - Remove the self-applicable `core/blueprint-v1` declaration. The two explicit PHP upgrades for stored
   field and layout locks remain in place.
 

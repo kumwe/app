@@ -83,6 +83,22 @@ final readonly class ContentStudioAuthoringCatalog
      */
     public function blockLocks(): array
     {
+        return array_values($this->sessionLocks($this->projection()->blockLocks));
+    }
+
+    /**
+     * Build the exact lookup used both for the hosted session and the saved lock comparison.
+     *
+     * @param   list<stdClass>  $renderable  Renderable locks in this projection.
+     *
+     * @return  array<string, stdClass>  Session locks by block type.
+     *
+     * @throws  LogicException  When an App block reuses a first-party type at another coordinate.
+     *
+     * @since   2.0.0
+     */
+    private function sessionLocks(array $renderable): array
+    {
         $locks = [];
         foreach ($this->core->blockCoordinates() as $coordinate) {
             $locks[$coordinate->type] = (object) [
@@ -91,7 +107,7 @@ final readonly class ContentStudioAuthoringCatalog
                 'revision' => $coordinate->revision,
             ];
         }
-        foreach ($this->projection()->blockLocks as $lock) {
+        foreach ($renderable as $lock) {
             $type = $lock->type;
             if (!is_string($type)) {
                 continue;
@@ -110,7 +126,7 @@ final readonly class ContentStudioAuthoringCatalog
         }
         ksort($locks, SORT_STRING);
 
-        return array_values($locks);
+        return $locks;
     }
 
     /**
@@ -127,6 +143,66 @@ final readonly class ContentStudioAuthoringCatalog
     public function renderableBlockLocks(): array
     {
         return $this->projection()->blockLocks;
+    }
+
+    /**
+     * Explain saved locks the live deployment cannot reproduce, without offering a replacement.
+     *
+     * Check the whole dependency lock, including unused members that Studio also requires at start.
+     * Only coordinates already present in the selected Blueprint reach the editor. An empty report
+     * confers no admission: every operation still verifies its own dependencies and authority.
+     *
+     * @param   stdClass  $blueprint  Exact saved type or item layout for this authorized session.
+     *
+     * @return  list<array{type: string, version: string, revision: string, reason: string}>  Saved lock issues.
+     *
+     * @throws  LogicException  When the saved lock structure is corrupt.
+     *
+     * @since   2.0.0
+     */
+    public function blockIssues(stdClass $blueprint): array
+    {
+        $dependencyLock = $blueprint->dependencyLock ?? null;
+        $blocks = $dependencyLock instanceof stdClass ? $dependencyLock->blocks ?? null : null;
+        if (!is_array($blocks) || !array_is_list($blocks)) {
+            throw new LogicException('The saved Blueprint block locks are unavailable.');
+        }
+        $projection = $this->projection();
+        $session = $this->sessionLocks($projection->blockLocks);
+        $issues = [];
+        foreach ($blocks as $lock) {
+            if (
+                !$lock instanceof stdClass
+                || !is_string($lock->type ?? null)
+                || !is_string($lock->version ?? null)
+                || !is_string($lock->revision ?? null)
+                || (property_exists($lock, 'integrity') && !is_string($lock->integrity))
+            ) {
+                throw new LogicException('The saved Blueprint contains an invalid block lock.');
+            }
+            $type = $lock->type;
+            $version = $lock->version;
+            $revision = $lock->revision;
+            $known = $session[$type] ?? $projection->blockDefinitions[$type] ?? null;
+            $reason = match (true) {
+                $known === null => 'unavailable',
+                $version !== $known->version => 'version',
+                $revision !== $known->revision => 'revision',
+                !isset($projection->blockRenderers[$type]) => 'renderer',
+                ($lock->integrity ?? null) !== ($session[$type]->integrity ?? null) => 'integrity',
+                default => null,
+            };
+            if ($reason !== null) {
+                $issues[] = [
+                    'type' => $type,
+                    'version' => $version,
+                    'revision' => $revision,
+                    'reason' => $reason,
+                ];
+            }
+        }
+
+        return $issues;
     }
 
     /**

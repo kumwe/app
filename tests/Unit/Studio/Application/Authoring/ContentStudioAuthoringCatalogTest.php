@@ -99,6 +99,68 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
     }
 
     /**
+     * Only unavailable saved coordinates reach the page, in lock order, without altering the document.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testSavedBlockIssuesFollowTheHostedLockAndRendererDecisions(): void
+    {
+        $registries = new ExtensionContributionRegistrySet(
+            new DeterministicCanonicalEncoder(),
+            new SdkFieldConfigurationAdmission(),
+        );
+        $catalog = self::catalog($registries);
+        $locks = array_column($catalog->blockLocks(), null, 'type');
+        $unknown = (object) ['type' => 'acme.shop/grid', 'version' => '1.0.0', 'revision' => 'grid-r1'];
+        $old = clone $locks['core/field-text'];
+        $old->version = '0.9.0';
+        $stale = clone $locks['core/field-integer'];
+        $stale->revision = 'field-r0';
+        $integrity = clone $locks['core/field-boolean'];
+        $integrity->integrity = 'sha256-' . base64_encode(hash('sha256', 'old', true));
+        $unsupported = $locks['studio.core/accordion'];
+        $saved = (object) ['dependencyLock' => (object) ['blocks' => [
+            $unknown,
+            $old,
+            $stale,
+            $locks['core/field-date'],
+            $integrity,
+            $unsupported,
+        ]]];
+        $before = CanonicalJson::stringify($saved);
+        self::assertSame([
+            [...(array) $unknown, 'reason' => 'unavailable'],
+            [...(array) $old, 'reason' => 'version'],
+            [...(array) $stale, 'reason' => 'revision'],
+            [...(array) $locks['core/field-boolean'], 'reason' => 'integrity'],
+            [...(array) $unsupported, 'reason' => 'renderer'],
+        ], $catalog->blockIssues($saved));
+        self::assertSame($before, CanonicalJson::stringify($saved));
+    }
+
+    /**
+     * A malformed persisted coordinate cannot be treated as a successful preflight.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testMalformedStoredLockRefusesTheMount(): void
+    {
+        $catalog = self::catalog(new ExtensionContributionRegistrySet(
+            new DeterministicCanonicalEncoder(),
+            new SdkFieldConfigurationAdmission(),
+        ));
+        $lock = clone $catalog->blockLocks()[0];
+        $lock->integrity = null;
+
+        $this->expectException(LogicException::class);
+        $catalog->blockIssues((object) ['dependencyLock' => (object) ['blocks' => [$lock]]]);
+    }
+
+    /**
      * A session cannot declare a slot child without a live required block definition.
      *
      * @return  void
@@ -145,6 +207,9 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
         $trusted = $catalog->contributionGeneration();
         $trustedLocks = self::types($catalog->renderableBlockLocks());
         self::assertContains('acme.shop/grid', $trustedLocks);
+        $grid = array_column($catalog->blockLocks(), null, 'type')['acme.shop/grid'];
+        $saved = (object) ['dependencyLock' => (object) ['blocks' => [$grid]]];
+        self::assertSame([], $catalog->blockIssues($saved));
 
         [$generation, $locks] = $catalog->consistently(
             static function () use ($catalog, &$current): array {
@@ -159,6 +224,10 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
         self::assertSame($trustedLocks, $locks);
         self::assertNotSame($trusted, $catalog->contributionGeneration(), 'The next operation must see it.');
         self::assertNotContains('acme.shop/grid', self::types($catalog->renderableBlockLocks()));
+        self::assertSame([[
+            ...(array) $grid,
+            'reason' => 'renderer',
+        ]], $catalog->blockIssues($saved));
     }
 
     /**

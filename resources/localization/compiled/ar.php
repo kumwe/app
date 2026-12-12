@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for ar, carrying 2667 messages.
+ * Compiled interface message catalogue for ar, carrying 2674 messages.
  *
  * Generated from ar.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1287,13 +1287,20 @@ return [
     'core.administrator.content_form.studio_block_date' => 'التاريخ',
     'core.administrator.content_form.studio_block_date_and_time' => 'التاريخ والوقت',
     'core.administrator.content_form.studio_block_decimal' => 'عدد عشري',
+    'core.administrator.content_form.studio_block_guidance' => 'استخدم النموذج المنظّم لتعديل الحقول. اطلب من المسؤول فحص هذه الكتل قبل تغيير التخطيط.',
     'core.administrator.content_form.studio_block_integer' => 'عدد صحيح',
+    'core.administrator.content_form.studio_block_integrity' => 'فشل التحقق من سلامة الكتلة',
     'core.administrator.content_form.studio_block_keyboard' => 'حدّد الكتلة، ثم استخدم الفاحص لاختيار ربط الحقل الخاص بها.',
     'core.administrator.content_form.studio_block_media' => 'الوسائط',
+    'core.administrator.content_form.studio_block_renderer' => 'أداة العرض غير متاحة',
     'core.administrator.content_form.studio_block_resource' => 'مورد',
+    'core.administrator.content_form.studio_block_review' => 'بعض كتل التخطيط تحتاج إلى مراجعة',
+    'core.administrator.content_form.studio_block_revision' => 'المراجعة المثبّتة مختلفة',
     'core.administrator.content_form.studio_block_rich_text' => 'نص منسّق',
     'core.administrator.content_form.studio_block_text' => 'نص',
+    'core.administrator.content_form.studio_block_unavailable' => 'الكتلة غير متاحة',
     'core.administrator.content_form.studio_block_value' => 'القيمة',
+    'core.administrator.content_form.studio_block_version' => 'الإصدار المثبّت مختلف',
     'core.administrator.content_form.studio_block_yes_or_no' => 'نعم أو لا',
     'core.administrator.content_form.studio_breaking_schema_change' => 'يزيل الإصدار الجديد حقولًا أو يضيّقها؛ وقد تحتاج العناصر المخزنة إلى ترحيل.',
     'core.administrator.content_form.studio_changes_saved' => 'حفظ Studio هذا العنصر.',

@@ -365,6 +365,7 @@ use Kumwe\App\Content\Infrastructure\Persistence\DoctrineContentRepository;
 use Kumwe\App\Content\Infrastructure\Persistence\DoctrineTranslationGroupRepository;
 use Kumwe\App\Content\Presentation\TranslationGroupPresenter;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringCatalog;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringPreflight;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringLaunchResolver;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextAuthority;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextPurger;
@@ -2282,6 +2283,11 @@ final class ContainerFactory
                     self::service($container, StudioBrowserAssetLocator::class),
                     self::service($container, StudioPreviewTransportGuard::class),
                     self::service($container, LoggerInterface::class),
+                    new ContentStudioAuthoringPreflight(
+                        self::service($container, StudioContentCompositionService::class),
+                        self::service($container, ContentProjectionBindingRepository::class),
+                        self::service($container, StudioItemCompositionPolicy::class),
+                    ),
                 ),
             true,
         );
