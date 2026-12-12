@@ -43,6 +43,16 @@ Production Compose runs the default queue on `worker`, the exports queue on `exp
 docker compose -f compose.production.yaml --profile automation up -d --wait worker scheduler exports
 ```
 
+For durable events, consumer receipts and process managers, start the separate integration service.
+
+```bash
+docker compose -f compose.production.yaml --profile integration up -d --wait integration
+```
+
+This service materializes the trusted runtime before starting `php bin/kumwe integration:work`. It runs
+on the internal backend network. If adapters call external endpoints, provision controlled egress to
+those destinations. Include this service when draining and replacing old workers during upgrades.
+
 Use `queue:work --once` and `schedule:run` without `--loop` for deployment smoke tests. A built-in recurring schedule purges expired administrator sessions every 15 minutes.
 
 The development server (`tools/development-server.sh`, used by development Compose and the browser test

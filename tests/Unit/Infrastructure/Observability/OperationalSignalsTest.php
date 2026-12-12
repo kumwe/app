@@ -63,7 +63,7 @@ final class OperationalSignalsTest extends TestCase
             'operation' => 'backup',
             'last_outcome' => 'failure',
             'last_success_at' => 1_790_000_000,
-            'last_failure_at' => 1_790_003_600,
+            'last_failure_at' => 1_790_000_000,
         ], JSON_THROW_ON_ERROR));
         file_put_contents($directory . '/restore_verify.json', '{not json');
         file_put_contents($directory . '/restore.json', json_encode([
@@ -75,11 +75,23 @@ final class OperationalSignalsTest extends TestCase
         $values = self::values((new OperationalStatusCollector($directory, [], self::clock()))->collect());
 
         self::assertSame(1_790_000_000.0, $values['kumwe_recovery_last_success_timestamp_seconds{backup}']);
-        self::assertSame(1_790_003_600.0, $values['kumwe_recovery_last_failure_timestamp_seconds{backup}']);
+        self::assertSame(1_790_000_000.0, $values['kumwe_recovery_last_failure_timestamp_seconds{backup}']);
+        self::assertSame(1.0, $values['kumwe_recovery_last_attempt_failed{backup}']);
         self::assertSame(0.0, $values['kumwe_recovery_last_success_timestamp_seconds{restore_verify}']);
         self::assertSame(0.0, $values['kumwe_recovery_last_success_timestamp_seconds{restore}'], 'Foreign document.');
         self::assertSame(0.0, $values['kumwe_recovery_last_failure_timestamp_seconds{restore}']);
-        self::assertCount(6, $values);
+        self::assertSame(0.0, $values['kumwe_recovery_last_attempt_failed{restore}']);
+        self::assertCount(9, $values);
+
+        file_put_contents($directory . '/backup.json', json_encode([
+            'schema' => 'kumwe-operation-status/v1',
+            'operation' => 'backup',
+            'last_outcome' => 'success',
+            'last_success_at' => 1_790_000_000,
+            'last_failure_at' => 1_790_000_000,
+        ], JSON_THROW_ON_ERROR));
+        $recovered = self::values((new OperationalStatusCollector($directory, [], self::clock()))->collect());
+        self::assertSame(0.0, $recovered['kumwe_recovery_last_attempt_failed{backup}']);
     }
 
     /**

@@ -275,8 +275,8 @@ final readonly class RetentionCatalogue
                 $ledger,
                 self::DRAIN_JOB_TYPE,
                 ['schedule:' . self::DRAIN_JOB_TYPE . ':sequenced_journal'],
-                'Included in every full snapshot together with the journal head; a projection rebuild replays only '
-                . 'the retained window, so older history comes from a restored snapshot.',
+                'Full snapshots include the journal head and pruned source markers. A full rebuild needs '
+                . 'complete history for all declared sources. Recover that history before rebuilding.',
                 $hold,
                 $failure,
                 'Rows are removed only below every live projection checkpoint and only after their outbox row is '

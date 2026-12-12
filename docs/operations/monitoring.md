@@ -175,9 +175,10 @@ Operational gauges, read on each scrape from the replica itself:
 
 - `kumwe_recovery_last_success_timestamp_seconds{operation}` and
   `kumwe_recovery_last_failure_timestamp_seconds{operation}` for `backup`, `restore_verify` and `restore` — Unix
-  time of the latest recorded outcome, `0` when none was ever recorded. The recovery tools write them (see
-  [Recovery outcomes](#recovery-outcomes-on-the-metrics-endpoint)); this is the backup-age and restore-failure
-  source.
+  time of each recorded outcome, or `0` if absent. Success time drives the backup age alert.
+- `kumwe_recovery_last_attempt_failed{operation}` — `1` when the most recent completed attempt failed,
+  otherwise `0`. The failure alerts use this [recorded outcome](#recovery-outcomes-on-the-metrics-endpoint)
+  even when success and failure occurred in the same second.
 - `kumwe_storage_free_bytes{volume}` and `kumwe_storage_capacity_bytes{volume}` for the `storage`, `media` and
   `private` volumes under the installation's `storage/` directory — the nearly-full and disk-forecast source.
 - `kumwe_extension_runtime_trusted` — `1` when the replica serves a verified, signed extension runtime.
@@ -334,6 +335,11 @@ file is written atomically, holds only timestamps, the outcome, the release and 
 and is refused if it is a symbolic link or larger than 64 KiB. Without it the gauges read `0` and
 `KumweBackupStale` pages fifteen minutes after the rules are loaded: a backup that is not recorded is
 indistinguishable from one that did not happen.
+
+In a scheduled cycle only the parent writes `backup.json`. Local snapshot creation still emits diagnostic
+logs. Failed offsite verification leaves the previous success time intact. A standalone `backup.sh` reports
+a local snapshot when given a status directory. For ad hoc local copies, unset `KUMWE_OPERATIONS_STATUS_DIR`
+or use a separate directory so a manual snapshot cannot clear an offsite alert.
 
 ### Alert drills
 

@@ -42,26 +42,20 @@ A backup restores only to the same driver recorded in its manifest. Engine conve
 The default mode is a full, write-quiesced snapshot. The optional native replay mode adds a physical
 PostgreSQL base or binlog coordinate; application payload checkpoints remain write-quiesced.
 
-**Recovery point.** The recovery point is the instant the snapshot was taken, so the recovery point
-objective *is the backup interval*. Continuous archiving is configured on the database server, consumed by the native replay adapters below.
-There is no application-side write log. With the reference schedule below — hourly
-backups — the shipped posture is:
+**Recovery point.** Recoverable data ends at the last verified, coherent snapshot. The reference
+hourly schedule targets a **60-minute RPO**. A slow or failed offsite transfer can leave the newest
+recoverable snapshot older than an hour. Monitor the age of that snapshot and investigate missed cycles.
+Database log archives improve database granularity only with a coherent filesystem checkpoint.
 
-| Objective | Declared value | What meets it |
-|---|---|---|
-| RPO | **60 minutes**, equal to the backup interval | `tools/backup.sh` on the reference hourly schedule; every write after the last completed snapshot is lost |
-| RTO | **60 minutes** for a database up to 20 GB on comparable hardware | `tools/restore-verify.sh` + `tools/restore.sh` + key provisioning + `extension:runtime:materialize` + acceptance |
-| Backup write outage | **the duration of one snapshot**, measured and recorded per drill | the quiesce `tools/backup.sh` requires; it refuses to run without `KUMWE_BACKUP_CONSISTENCY=quiesced` |
+**Recovery time.** The **60-minute RTO** for up to 20 GB is a planning target. Validate it on the
+deployed hardware by timing the incident response through offsite retrieval, key provisioning,
+verification, restore, runtime materialization, business acceptance and cutover. The CI measurement
+covers restore through file and application acceptance. It cannot establish the full RTO.
 
-Those are the numbers the shipped tooling can be held to. Measure your own: the drill records
-`backup_quiesce_seconds` and `restore_seconds` into the schema recovery evidence it writes (see
-*Recovery acceptance*), so the declared RTO can be replaced with a figure from your own data volume and
-hardware instead of an estimate. An installation whose measured restore exceeds the declared RTO has
-found a real gap and should say so in its own runbook rather than restate this table.
-
-The write outage lasts until the database and all payload trees have been captured. The shipped hourly
-snapshot schedule does not by itself provide continuous filesystem recovery. Native log archives improve
-database recovery granularity; a coherent filesystem checkpoint is still required.
+**Write outage.** The reference cycle logs `backup_quiesce_seconds` from the start of the quiesce
+hook until successful resume. That interval includes snapshot capture, verification and the offsite
+hook. A failed resume requires operator intervention and leaves the outage open. The standalone
+backup command requires an already quiesced application and measures no such interval.
 
 ## Platform-supported, operator-configured PITR
 
@@ -233,7 +227,7 @@ site boots. It fails later, at the first use of each affected feature.
 | Secret | Configured as | What it protects |
 |---|---|---|
 | Application secret | `APP_SECRET` / `APP_SECRET_FILE` | Administrator and portal session binding, API-token digests, step-up TOTP secrets, recovery-code digests, step-up throttling, mutation-plan tokens, record fingerprint and cursor keys, and — unless dedicated record material is configured — the `application-secret-v1` record-encryption key |
-| Record-encryption keyring | `RECORD_ENCRYPTION_KEY`, `RECORD_ENCRYPTION_KEY_ID`, `RECORD_ENCRYPTION_PREVIOUS_KEYS`, `RECORD_ENCRYPTION_LEGACY_SECRET` (each also `_FILE`) | Every `core.secret` business-record field. The keyring must carry the **active key and every retired key still named by a stored envelope**, including revision snapshots, which are never re-sealed |
+| Record-encryption keyring | `RECORD_ENCRYPTION_KEY_ID` (direct value only), plus `RECORD_ENCRYPTION_KEY`, `RECORD_ENCRYPTION_PREVIOUS_KEYS` and `RECORD_ENCRYPTION_LEGACY_SECRET` (these three also accept `_FILE`) | Every `core.secret` business-record field. The keyring must carry the **active key and every retired key still named by a stored envelope**, including revision snapshots, which are never re-sealed |
 | Extension runtime signing key | `EXTENSION_RUNTIME_SIGNING_KEY_ID`, `EXTENSION_RUNTIME_SIGNING_KEY_FILE`, `EXTENSION_RUNTIME_PREVIOUS_KEYS_FILE` | The signed extension runtime map. Without it `extension:runtime:materialize` cannot produce a trusted generation, and the worker, scheduler and integration runner refuse to run |
 | Backup signing keypair | `KUMWE_BACKUP_SIGNING_SECRET_KEY_FILE` (create), `KUMWE_BACKUP_SIGNING_PUBLIC_KEY_FILE` (verify) | Authenticity of the backup itself. The public key must be available *before* the restore, not after |
 
@@ -429,11 +423,17 @@ installation:
 
 Record the successful clean-target drill as schema recovery evidence with its source-schema checksum, backup
 manifest checksum, release, driver, client/server identity, verifier, and drill reference. Destructive or locking
-schema approval rejects absent, stale, mismatched, or untested evidence. The drill writes that evidence itself when
-the harness supplies `KUMWE_DRILL_REFERENCE` and `KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM`, and records the measured
-`backup_quiesce_seconds` and `restore_seconds` in its details, so the recovery objectives above can be replaced by
-figures from your own hardware. Without those variables the drill still passes and simply records nothing, because a
-measurement that was not taken is worse than an absent one.
+schema approval rejects absent, stale, mismatched, or untested evidence. Set `KUMWE_DRILL_REFERENCE`
+to record evidence. This requires `KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM` and `KUMWE_DRILL_BACKUP_CREATED_AT`
+from the verified backup, `KUMWE_DRILL_CLIENT_VERSION` from the restore client's `--version` output and
+`KUMWE_DRILL_RESTORE_STARTED_AT` from immediately before restore (Unix seconds prefixed with `@`).
+Without a drill reference the checks run without writing evidence.
+
+The recorded `restore_seconds` includes restored-file checks and application acceptance. Optional
+`KUMWE_DRILL_BACKUP_SECONDS` and `KUMWE_DRILL_RESTORE_SECONDS` report the commands alone as
+`backup_capture_seconds` and `restore_tool_seconds`. Supply `KUMWE_DRILL_BACKUP_QUIESCE_SECONDS` from
+a completed cycle for `backup_quiesce_seconds`. Missing durations are recorded as null, including the
+write outage in CI where the fixture is already quiesced.
 
 Cut over only after application and business fixtures pass. Never restore over the active database or active
 media/private-data/extension directories.
@@ -560,12 +560,16 @@ The executable cycle is `tools/backup-cycle.sh`. Install the reference service a
 - `KUMWE_BACKUP_RESUME_HOOK`: absolute executable path; safely resume writers, including after failed quiesce.
 - `KUMWE_BACKUP_OFFSITE_HOOK`: absolute executable path; takes one backup directory argument, copies it
   offsite and verifies the stored copy, returning nonzero on any failure.
+- `KUMWE_BACKUP_OFFSITE_TIMEOUT_SECONDS` sets a positive whole-second limit for copy and verification.
+  GNU `timeout` sends TERM after that limit (default 3,600 seconds), then KILL after 30 seconds if needed.
+  Size it for the available write-outage budget and test the hook under failure.
 - `KUMWE_BACKUP_KEEP`: positive local snapshot count, for example `48`.
 - Signing/verification keys and all backup variables above.
 
 The cycle takes a lock, quiesces, creates and verifies the signed snapshot, runs the offsite hook, resumes
-writers, then prunes. Failure resumes writers and never reaches retention. Hooks are executable paths,
-not evaluated shell strings. The timer is hourly with no random delay; missed timers run once at startup.
+writers, then prunes. A failed or timed-out copy triggers writer resumption and skips pruning. Only the
+parent cycle records backup freshness in the [status directory](monitoring.md#recovery-outcomes-on-the-metrics-endpoint).
+The timer is hourly with no random delay. Missed timers run once at startup.
 Monitor cycle failures, duration and archive lag: an hourly timer cannot guarantee a 60-minute RPO when
 jobs fail, overrun or the host is down.
 

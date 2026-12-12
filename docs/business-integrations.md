@@ -5,7 +5,7 @@ automation, projections, and reports. They extend schema 3; they do not change t
 schema 1, 2, or 3 packages. A schema-4 package is trusted in-process code, but every executable contribution still
 has to match its signed, owner-scoped declaration before it can enter a runtime generation.
 
-The current Version 2 extension SDK — `kumwe/extension-sdk`, pinned exactly at 0.4.0 — carries manifest schemas 1
+The current Version 2 extension SDK — `kumwe/extension-sdk`, pinned exactly at 0.4.2 — carries manifest schemas 1
 through 7 and contribution SPI revisions 1 through 5. Schema 5/SPI 3 adds declarative composition.
 Schema 6/SPI 4 carries canonical Studio documents. Schema 7/SPI 5 adds owner-qualified
 [Content authoring targets](studio-composition-authoring.md#extension-reuse) alongside the frozen generations. This guide focuses on the durable-integration contract introduced by schema 4/SPI 2.
@@ -57,7 +57,7 @@ The following are versioned extension-facing contracts in Kumwe 2.x:
 - manifest schemas 1 through 7 and contribution SPI revisions 1 through 5,
 - `ExtensionServiceProvider`, optional `BootableExtension`, `ExtensionBindingProvider`,
   `ExtensionBindingRegistrar`, and `ExtensionContainer`;
-- immutable definition and event DTOs in `BusinessIntegration\Domain` and `BusinessReporting\Domain`;
+- immutable definition and event DTOs in `Kumwe\Integration` and `Kumwe\Reporting\Domain`;
 - `DomainEventHandler`, `IntegrationEventHandler`, `IntegrationEventTransport`, `JobHandler`, and
   `ProjectionBuilder`/`ProjectionWriter`;
 - explicitly allowlisted application services documented in [Extensions](extensions.md), generated REST/OpenAPI,
@@ -105,11 +105,15 @@ generation; long-running processes stop when stale and are restarted by their su
 events, jobs, schedules, reports, UI, REST, CLI, and MCP inventory together while retaining owned data. Reactivation
 reconciles the package into a new generation.
 
-Run a bounded drain in deployment and recovery probes with `php bin/kumwe integration:work --once`. Use
-`--stream=outbox`, `--stream=process`, or `--stream=all` to select durable work; `--max-items`, `--max-runtime`,
-`--lease-seconds`, and `--sleep-ms` bound a supervised loop. Scheduled jobs are materialized from the current
-trusted generation when the scheduler reads its store. Execute them with the ordinary
-`php bin/kumwe queue:work --queue=OWNER.QUEUE --once`; an integration worker does not replace the queue worker.
+Run one pass with `php bin/kumwe integration:work --once`. Each `--stream=outbox` pass can publish one event
+and process one independent receipt. A `--stream=process` pass can handle one process item. The default
+`--stream=all` combines both. `--max-items` counts nonempty passes, so a pass may handle up to three items.
+`--max-runtime` bounds the loop between passes, `--lease-seconds` sets the requested lease and `--sleep-ms`
+controls idle polling. On SIGTERM, SIGINT, SIGHUP or SIGQUIT the worker finishes the current dispatch and
+checks for shutdown before starting each subsequent stream.
+
+The scheduler reads the current trusted generation when materializing jobs. Execute those jobs with
+`php bin/kumwe queue:work --queue=OWNER.QUEUE --once` in a separate worker.
 
 ## Event contract and compatibility
 
@@ -133,7 +137,9 @@ The integration event is appended to the database outbox inside the same transac
 successful commit therefore contains both, and a rollback contains neither. Dispatch later claims the oldest due
 row under an expiring lease and exact runtime generation. Settlement checks the worker, lease token, unexpired
 lease, and generation. Transient failures receive bounded backoff; permanent failures and exhausted attempt budgets
-become operator-visible terminal rows. Retention and explicit replay preserve the original event ID and envelope.
+become operator-visible terminal rows. Explicit replay preserves the original event ID and envelope.
+The default 90-day outbox retention window starts at dispatch or terminal failure, including settlement after a
+replay. Rows already settled before this change keep their recorded expiry until settled again.
 
 Event schema compatibility is additive:
 
@@ -164,12 +170,13 @@ Consumers declare one of two behaviors:
 
 | Case | Durable result | Operator/author action |
 |---|---|---|
-| Same consumer and event ID arrives again | `duplicate`; handler is not run again | None; this is normal at-least-once delivery |
+| Completed consumer and event ID arrives again | `duplicate` | No action required |
 | Aggregate version is below/equal checkpoint | `duplicate` | Confirm producer identity if it was unexpected |
 | Aggregate version is above the next checkpoint | `reordered`/pending; no handler call | Let the missing version arrive or investigate a producer gap |
-| Unsupported event version, sensitivity, or absent active handler | `unavailable`; envelope retained | Deploy/activate a compatible consumer, then replay within retention |
+| Unsupported event version or sensitivity | `unavailable` | Activate a compatible declaration. Workers recheck compatibility after 60 seconds or when the signed handler changes. |
+| No active target for this event type | No new receipt for that target | Activate the target and replay the retained outbox event |
 | Permanent failure or exhausted attempts | `poison`; the same signed handler revision cannot claim it again | Correct the deterministic cause and activate a different signed handler revision; its first claim resets the bounded attempt budget |
-| Handler revision upgrades | Existing completed receipt remains complete; only a poison receipt is reopened | Use a new consumer ID for intentionally new effects; replay is not a migration |
+| Handler revision upgrades | Completed receipts stay complete. Poison and unavailable receipts can be reconsidered. | Use a new consumer ID for intentionally new effects; replay is not a migration |
 
 Do not clear inbox rows or advance checkpoints manually. Reusing a consumer ID with new meaning would turn old
 receipts into false success, so semantic changes require a new namespaced ID. A poison receipt becomes claimable
@@ -177,11 +184,16 @@ with attempts reset only when the active trusted contribution has a different si
 receipts never reopen. Handler revisions may fix the same effect contract, but must preserve its idempotency key and
 accepted schema meaning.
 
-A consumer or outbound adapter on a declared queue receives the queue lease by default, and an explicit wider
-lease is rejected before a receipt can be claimed. Its durable attempt budget is the smaller of its own signed
-limit and the queue limit. A capacity-full or order-blocked receipt is normal backpressure: the enclosing outbox
-lease is deferred for a bounded interval with its claim increment reversed, so sustained saturation cannot spend
-the event's terminal retry budget.
+The runtime publishes projections and materializes an independent receipt for each active matching consumer or
+webhook. Successful outbox dispatch confirms that fan-out succeeded. Monitor inbox age, pending work, failures
+and completions separately. A busy queue or a missing aggregate predecessor leaves pending work eligible for
+another check after one second without spending a delivery attempt.
+
+The core drain can compact settled receipts after one day. A queue purge can also compact them after the
+declared retention window. To retry a compacted receipt, the worker loads the retained outbox envelope and
+validates its contract, event identity, site, organization and aggregate against the receipt. If the source is
+gone, the compacted marker is ineligible for further delivery. The core drain removes old terminal markers
+only after their retention window and removal of the matching outbox source.
 
 ## Jobs, schedules, and process managers
 
@@ -193,9 +205,9 @@ Validate again in the handler because queued bytes are a persistence boundary.
 The active signed queue declaration is executable policy for contributed jobs, event consumers, and outbound
 adapters. Enqueue and scheduler dispatch persist an attempt budget no wider than the producer request, contributed
 job limit, or queue limit; inbox receipts similarly use the smaller consumer/adapter and queue limit.
-`queue:work` and delivery dispatch default to the declared lease and reject an override above it. Every declared
-queue claim locks the same durable per-queue row before counting all unexpired job reservations and inbox leases,
-so `maximum_in_flight` is one cross-process, cross-delivery ceiling rather than one limit per worker or subsystem.
+`queue:work` defaults to the declared lease. It and direct receipt claims reject a wider lease. Batch receipt
+dispatch narrows the requested lease to each queue's limit. Jobs and receipts acquire permits from the same
+durable set of rows per declared queue, so `maximum_in_flight` applies across workers and delivery types.
 Undeclared core queues retain the established defaults and are not forced into an extension policy.
 
 Inspect active queue limits, live reservations, terminal rows, and retention backlog, then purge one bounded batch
@@ -271,7 +283,12 @@ denied, an allowed row is visible, and the restricted field stays omitted in rea
 ## Policy-safe reports and projections
 
 A `ProjectionDefinition` names exact source event versions and sensitivity, typed fields, stable key fields,
-handler revision, and a bounded rebuild batch. Projection data is derived and disposable. A rebuild reads an
+handler revision, and a bounded rebuild batch. A from-zero rebuild requires a complete journal for the declared
+event types and schema versions. After [retention](operations/retention.md#projection-recovery) prunes a
+required source, manual and automatic rebuilds refuse to publish and preserve the prior generation. Recover
+from a verified snapshot with complete history before retrying.
+
+A rebuild reads an
 authoritative, sequence-ordered source, writes a replacement generation, and publishes it only after the complete
 replay succeeds. Do not read clocks, random values, networks, or mutable unrelated tables in a builder; the same
 input sequence must produce the same rows and checksum.
@@ -317,9 +334,10 @@ snapshot, authority approval fingerprint, the requesting credential's exact effe
 creation/expiry, and version. Generation reloads the actor and restricts that live principal to the captured rows
 before rechecking authority and policy. A grant added after the request is therefore unavailable to the export; a
 captured grant that was removed, a changed security epoch, or a changed record-policy snapshot fails closed.
-Artifact content and metadata are private, append-only, checksummed, audited, and immutable after readiness. Status
-and download require the original authorized owner/context and reject expiry or checksum mismatch. Do not email or
-publish an artifact path.
+Artifact content and metadata are private, append-only, checksummed, audited, and immutable after readiness.
+Status and download check the requesting owner and context, current authority and policy, expiry and report
+definition checksum. Download also opens the stored bytes and verifies the artifact checksum. Do not email
+or publish an artifact path.
 
 Run a supervised worker for the built-in export queue in every deployment that enables report exports:
 
@@ -384,9 +402,9 @@ transaction — not a conversion presented as storage.
 
 ### Reports and exports carry the provenance inline
 
-A report cell and an export column carry a scalar, so declare the column `ReportValueType::ConvertedMoney` and let
-the report return a `ConvertedMoneyValue`. The row builder writes it out as the self-describing line
-`ConvertedMoneyValue::toPortableString()` produces:
+The caller must supply an already converted `ConvertedMoneyValue`. Declaring a column as
+`ReportValueType::ConvertedMoney` validates the value and does not invoke a rate provider. The row builder
+serializes it with `ConvertedMoneyValue::toPortableString()`.
 
 ```text
 EUR 1234.56 converted from ZAR 25000.00 at 0.04938240 as at 2026-08-14T00:00:00.000000+00:00 by acme.rates.ecb rounded half_up from 1234.5600000000
@@ -439,9 +457,9 @@ export carries a `converted` marker and places the figure under `value`, so the 
 `QuantityValue` exports appears nowhere at its top level. `RecordValueGuard` refuses the object as a record value
 and `RecordValueCodec` refuses its export for a `core.quantity` field, so conversion cannot leak into storage.
 
-For reports and exports declare the column `ReportValueType::ConvertedQuantity` and let the report return a
-`ConvertedQuantityValue`; the row builder writes it out as the self-describing line
-`ConvertedQuantityValue::toPortableString()` produces:
+Reports and exports likewise require an already converted `ConvertedQuantityValue`. The
+`ReportValueType::ConvertedQuantity` column validates that value without requesting a conversion. The row
+builder serializes it with `ConvertedQuantityValue::toPortableString()`.
 
 ```text
 11.340 kg converted from 25.0000 lb at 0.45359237 as at 2026-08-14T00:00:00.000000+00:00 by acme.units.trade rounded half_up from 11.339809250000

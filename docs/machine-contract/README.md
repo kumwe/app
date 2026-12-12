@@ -9,7 +9,7 @@ transport.
 
 | Contract | Audience and purpose | Authority | Version 2 position |
 |---|---|---|---|
-| **Extension SDK** | Trusted PHP extensions installed into the Kumwe runtime. It lets an extension declare and register capabilities that extend core. | Manifest schemas 1–5, contribution SPI revisions 1–3, classified PHP public types, compatibility fixtures, lifecycle rules, and the `kumwe/extension-sdk` package's conformance toolchain. | Gate A contract. Existing generations remain byte- and signature-compatible; incompatible change requires a new additive generation and a migration path. |
+| **Extension SDK** | Trusted PHP extensions installed into the Kumwe runtime. It lets an extension declare and register capabilities that extend core. | Manifest schemas 1–7, contribution SPI revisions 1–5, classified PHP public types, compatibility fixtures, lifecycle rules, and the `kumwe/extension-sdk` package's conformance toolchain. | Gate A contract. Existing generations remain byte- and signature-compatible; incompatible change requires a new additive generation and a migration path. |
 | **Client integration SDK** | External applications, including future Flutter clients, that communicate across a process boundary. It helps a client consume supported wire contracts; it does not load extension PHP or resolve core services. | Authoritative server contracts live here. The Dart proposal and client-side conformance work live in `kumwe/dart-sdk`. | Version 3 lane N. It is not the extension SDK, a Gate A deliverable, or Gate A evidence. ADR 0009 governs adoption. |
 | **REST API** | HTTP integrations and external application clients. | Retained OpenAPI generation and the closed problem-details registry, produced from the live route/application declarations in this repository. | Public Version 2 wire contract. Existing operation, schema, problem type, and semantic digest bytes are protected by executable compatibility checks. |
 | **CLI** | Operators, installers, automation processes, workers, and schedulers invoking the installed release. | The retained CLI generation closes command/action names, input grammar, secret transport, portable exits, output metadata, exit meanings, and action risk. The dispatcher enforces input and declared exits; the exact retained artifact and live registration parity protect the complete metadata surface. | Public Version 2 operational contract. It is an adapter over application services, not the extension bridge or the Dart SDK. |
@@ -146,7 +146,7 @@ work. Each operation is classified:
 - **`gap`** is always a violation.
 
 Every operation of the Studio host dispatch route (`administrator.studio.host`) is classified individually. The
-current record has 109 browser routes and 223 operations: 146 equivalent, 77 browser-only and none recorded as a
+current record has 110 browser routes and 224 operations, with 147 equivalent, 77 browser-only and none recorded as a
 gap. Password reset, second-factor revocation and session termination of another account are `human-step-up`: no
 machine surface publishes them, and `AccessControlService` refuses them to any human context without a consumed
 step-up proof.

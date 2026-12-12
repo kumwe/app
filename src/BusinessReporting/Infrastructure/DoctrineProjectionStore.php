@@ -142,6 +142,7 @@ final class DoctrineProjectionStore implements ProjectionEventSource, Projection
     public function begin(ProjectionDefinition $definition): void
     {
         $this->assertIdle();
+        $this->assertReplayable($definition);
         $generationId = Uuid::uuid7()->toString();
         $now = $this->clock->now();
         $sourceChecksum = hash('sha256', $definition->checksum());
@@ -285,6 +286,8 @@ final class DoctrineProjectionStore implements ProjectionEventSource, Projection
         $generationId = $this->requireGeneration();
         $checksum = $this->transactions->transactional(function () use ($definition, $generationId): string {
             $head = $this->lockJournalHead();
+            // Retention can commit while the replacement is consuming pages.
+            $this->assertReplayable($definition);
             [$predicate, $parameters, $types] = $this->sourcePredicate($definition);
             $pending = $this->database->fetchOne(sprintf(
                 'SELECT event_id FROM %s WHERE %s LIMIT 1',
@@ -700,6 +703,25 @@ final class DoctrineProjectionStore implements ProjectionEventSource, Projection
         }
 
         return $this->positiveInteger($value, 'projection source journal head');
+    }
+
+    /**
+     * A full rebuild needs history from sequence one. Live catch-up only needs events after the
+     * protected checkpoint, so pruning old sources must never prevent that incremental path.
+     */
+    private function assertReplayable(ProjectionDefinition $definition): void
+    {
+        [$predicate, $parameters, $types] = $this->sourcePredicate($definition);
+        $pruned = $this->database->fetchOne(sprintf(
+            'SELECT 1 FROM %s WHERE schema_version = 0 OR (%s) LIMIT 1',
+            $this->tables->quoted('business_projection_pruned_sources'),
+            $predicate,
+        ), $parameters, $types);
+        if ($pruned !== false) {
+            throw new RuntimeException(
+                'Projection history is incomplete. Recover a complete journal before rebuilding.',
+            );
+        }
     }
 
     /**

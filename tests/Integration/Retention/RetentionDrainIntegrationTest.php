@@ -200,7 +200,14 @@ final class RetentionDrainIntegrationTest extends TestCase
                 $tables->quoted('business_projection_source_events'),
             ), [$kept, $gone]);
             self::assertSame([$kept], $left);
+            self::assertSame(1, (int) $database->fetchOne(sprintf(
+                'SELECT COUNT(*) FROM %s WHERE event_type = ? AND schema_version = 1',
+                $tables->quoted('business_projection_pruned_sources'),
+            ), ['acme.retention.journal']));
         } finally {
+            $database->delete($tables->raw('business_projection_pruned_sources'), [
+                'event_type' => 'acme.retention.journal',
+            ]);
             $database->delete($tables->raw('integration_outbox'), ['event_id' => $kept]);
             $database->executeStatement(sprintf(
                 'DELETE FROM %s WHERE event_id IN (?, ?)',

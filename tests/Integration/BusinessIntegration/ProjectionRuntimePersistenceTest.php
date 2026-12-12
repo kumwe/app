@@ -24,6 +24,7 @@ use Kumwe\App\Extension\Runtime\RuntimeMaterializationState;
 use Kumwe\App\Infrastructure\Persistence\DoctrineTransactionManager;
 use Kumwe\App\Infrastructure\Persistence\Migration\BusinessIntegrationSdkMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\BusinessRecordScaleMigration;
+use Kumwe\App\Infrastructure\Persistence\Migration\ProjectionHistoryMigration;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
 use Kumwe\Integration\EventSensitivity;
 use Kumwe\Integration\IntegrationEvent;
@@ -41,6 +42,7 @@ use Ramsey\Uuid\Uuid;
 use RuntimeException;
 use Kumwe\App\Tests\Support\DeterministicCanonicalEncoder;
 
+#[CoversClass(ProjectionHistoryMigration::class)]
 #[CoversClass(DoctrineProjectionStore::class)]
 #[CoversClass(DoctrineProjectionRuntime::class)]
 #[CoversClass(JournalProjectionEvent::class)]
@@ -88,6 +90,7 @@ final class ProjectionRuntimePersistenceTest extends TestCase
         $migration->up($this->database);
         $migration->up($this->database);
         (new BusinessRecordScaleMigration($this->tables))->up($this->database);
+        (new ProjectionHistoryMigration($this->tables))->up($this->database);
         $this->outbox = new DoctrineOutboxStore(
             $this->database,
             $this->tables,
@@ -155,6 +158,89 @@ final class ProjectionRuntimePersistenceTest extends TestCase
             $this->tables->quoted('business_projection_event_head'),
         )));
         self::assertSame('second', $this->activeValue());
+    }
+
+    public function testPrunedSourcesRefuseManualAndAutomaticReplacementButKeepLiveCatchUp(): void
+    {
+        $first = $this->event(1, 'first');
+        $this->append($first);
+        $active = $this->runtime(new ProjectionRuntimeBuilder());
+        $active->apply($first);
+        $id = $this->definition->identifier();
+        $markers = $this->tables->raw('business_projection_pruned_sources');
+        $this->database->insert($markers, ['event_type' => $first->eventType(), 'schema_version' => 2]);
+        self::assertSame(1, $active->rebuild($id)->eventCount, 'Other schema versions do not block a full replay.');
+        $before = $active->inventory()[0]['active_generation'];
+        self::assertIsArray($before);
+
+        $this->database->delete($this->tables->raw('business_projection_source_events'), [
+            'event_id' => $first->eventId(),
+        ]);
+        $this->database->insert($markers, ['event_type' => $first->eventType(), 'schema_version' => 1]);
+        $next = $this->event(2, 'second');
+        $this->append($next);
+        $this->definition = ProjectionDefinition::fromArray([
+            ...$this->definition->toArray(),
+            'handler_version' => '2.0.0',
+        ]);
+        $upgraded = $this->runtime(new ProjectionRuntimeBuilder());
+        foreach ([fn () => $active->rebuild($id), fn () => $upgraded->apply($next)] as $replace) {
+            try {
+                $replace();
+                self::fail('A replacement without all its source events must be refused.');
+            } catch (RuntimeException $failure) {
+                self::assertStringContainsString('Projection history is incomplete', $failure->getMessage());
+            }
+            self::assertSame($before, $active->inventory()[0]['active_generation']);
+            self::assertSame('first', $this->activeValue());
+        }
+
+        $active->apply($next);
+        self::assertSame('second', $this->activeValue());
+        self::assertSame($before['generation_id'], $active->inventory()[0]['active_generation']['generation_id']);
+    }
+
+    public function testActivationRechecksHistoryWhenRetentionCommitsDuringRebuild(): void
+    {
+        $store = new DoctrineProjectionStore(
+            $this->database,
+            $this->tables,
+            $this->transactions,
+            $this->clock,
+            new DeterministicCanonicalEncoder(),
+            new DoctrineProjectionEventSequencer($this->database, $this->tables, $this->transactions),
+        );
+        $store->begin($this->definition);
+        $this->database->insert($this->tables->raw('business_projection_pruned_sources'), [
+            'event_type' => 'business.record.changed', 'schema_version' => 1,
+        ]);
+        try {
+            $store->commit();
+            self::fail('A projection must check for pruning again when switching generations.');
+        } catch (RuntimeException $failure) {
+            self::assertStringContainsString('Projection history is incomplete', $failure->getMessage());
+        } finally {
+            $store->rollback();
+        }
+        self::assertNull($store->activeStatus($this->definition->identifier()));
+    }
+
+    public function testMigrationDetectsAnUnattributedGapEvenWhenTheFirstAndLastEventsSurvive(): void
+    {
+        $runtime = $this->runtime(new ProjectionRuntimeBuilder());
+        foreach ([1, 2, 3] as $sequence) {
+            $event = $this->event($sequence, 'row-' . $sequence);
+            $this->append($event);
+            $runtime->apply($event);
+        }
+        $this->database->delete($this->tables->raw('business_projection_source_events'), ['source_sequence' => 2]);
+        $migration = new ProjectionHistoryMigration($this->tables);
+        $migration->up($this->database);
+        $migration->up($this->database);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('Projection history is incomplete');
+        $runtime->rebuild($this->definition->identifier());
     }
 
     public function testFailedReplacementPreservesThePreviouslyActiveGeneration(): void

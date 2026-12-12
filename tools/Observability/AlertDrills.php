@@ -631,8 +631,7 @@ final class AlertDrills
                 foreach (['restore', 'restore_verify'] as $operation) {
                     $labels = ['operation' => $operation] + $host->target();
                     self::check(
-                        ($timeline->latest('kumwe_recovery_last_failure_timestamp_seconds', $labels) ?? 0.0)
-                        <= ($timeline->latest('kumwe_recovery_last_success_timestamp_seconds', $labels) ?? 0.0),
+                        $timeline->latest('kumwe_recovery_last_attempt_failed', $labels) === 0.0,
                         sprintf('an earlier %s failure is still the latest outcome in storage/operations', $operation),
                     );
                 }

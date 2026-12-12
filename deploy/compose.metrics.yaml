@@ -1,0 +1,12 @@
+# Optional private scraping for the web replica. Keep this token out of the worker containers.
+services:
+  app:
+    environment:
+      KUMWE_METRICS_ENABLED: 'true'
+      KUMWE_METRICS_TOKEN_FILE: /run/secrets/metrics_token
+    secrets:
+      - metrics_token
+
+secrets:
+  metrics_token:
+    file: ${KUMWE_METRICS_TOKEN_FILE:?Set KUMWE_METRICS_TOKEN_FILE to an absolute token file}

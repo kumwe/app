@@ -267,6 +267,19 @@ final readonly class DoctrineRetentionDrain implements RetentionDrain
                 return 0;
             }
 
+            // One statement per batch. The marker and deletion commit together, so a rebuild which
+            // misses even one pruned event must also see the marker before activating its generation.
+            $suffix = $this->database->getDatabasePlatform() instanceof AbstractMySQLPlatform
+                ? ' ON DUPLICATE KEY UPDATE schema_version = j.schema_version'
+                : ' ON CONFLICT (event_type, schema_version) DO NOTHING';
+            $this->database->executeStatement(sprintf(
+                'INSERT INTO %s (event_type, schema_version) SELECT DISTINCT j.event_type, j.schema_version '
+                . 'FROM %s j WHERE j.source_sequence IN (?) ORDER BY j.event_type, j.schema_version%s',
+                $this->tables->quoted('business_projection_pruned_sources'),
+                $this->tables->quoted('business_projection_source_events'),
+                $suffix,
+            ), [$sequences], [ArrayParameterType::INTEGER]);
+
             return (int) $this->database->executeStatement(sprintf(
                 'DELETE FROM %s WHERE source_sequence IN (?)',
                 $this->tables->quoted('business_projection_source_events'),

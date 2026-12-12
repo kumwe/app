@@ -349,9 +349,9 @@ php bin/kumwe business-schema-evidence record --site=corporate --token-file=/run
   --password-file=/run/secrets/kumwe-operator-password
 ```
 
-Unlike the browser and REST, the retained v1 `purge-plan` and high-impact `approve` actions do not re-prove the
-password. The [parity inventory](machine-contract/README.md#browser-to-machine-parity-inventory) records this as an
-assurance gap awaiting a maintainer decision.
+CLI generation 3 requires the operator's current password for `purge-plan` and high-impact `approve`.
+Supply it through an owner-only `--password-file`. The [shared service](machine-contract/README.md#browser-to-machine-parity-inventory)
+checks it for CLI, REST and browser requests.
 
 ## Navigation
 

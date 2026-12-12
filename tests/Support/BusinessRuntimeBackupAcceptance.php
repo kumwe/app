@@ -166,18 +166,16 @@ final class BusinessRuntimeBackupAcceptance
     /**
      * Record the drill as schema recovery evidence, with the recovery time this run actually took.
      *
-     * The destructive-plan gate reads evidence rather than prose, so a drill that measures its own
-     * recovery and never writes it down leaves the gate to be satisfied by hand. Timings come from
-     * the drill harness through `KUMWE_DRILL_*`; when it supplies none, the drill still passes and
-     * simply records nothing, because inventing a measurement would be worse than having none.
+     * The harness starts the clock immediately before restore. Capture the finish here, after
+     * the restored application has passed acceptance. The reference opts into evidence recording
+     * and requires the manifest, timestamps and identity of the actual restore client.
      *
      * @param   Container         $container  Booted kernel bound to the restored database.
      * @param   ExecutionContext  $context    Owner context able to record recovery evidence.
      *
      * @return  ?string  Evidence identity, or null when the harness supplied no drill reference.
      *
-     * @throws  RuntimeException  When the schema service is unavailable or a supplied measurement is
-     *          not a non-negative whole number of seconds.
+     * @throws  RuntimeException  When the schema service is unavailable or evidence is incomplete or invalid.
      *
      * @since   2.0.0
      */
@@ -186,9 +184,26 @@ final class BusinessRuntimeBackupAcceptance
         ExecutionContext $context,
     ): ?string {
         $reference = getenv('KUMWE_DRILL_REFERENCE');
-        $backupManifestChecksum = getenv('KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM');
-        if (!is_string($reference) || $reference === '' || !is_string($backupManifestChecksum)) {
+        if (!is_string($reference) || $reference === '') {
             return null;
+        }
+        $now = new DateTimeImmutable('now');
+        $backupManifestChecksum = getenv('KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM');
+        $clientVersion = getenv('KUMWE_DRILL_CLIENT_VERSION');
+        $backupCreatedAt = self::drillInstant('KUMWE_DRILL_BACKUP_CREATED_AT');
+        $restoreStartedAt = self::drillInstant('KUMWE_DRILL_RESTORE_STARTED_AT');
+        if (
+            !is_string($backupManifestChecksum) || $backupManifestChecksum === ''
+            || !is_string($clientVersion) || trim($clientVersion) === ''
+            || $backupCreatedAt === null || $restoreStartedAt === null
+            || $backupCreatedAt > $restoreStartedAt || $restoreStartedAt > $now
+        ) {
+            throw new RuntimeException('Recovery evidence requires a manifest, client version and ordered timestamps.');
+        }
+        $restoreSeconds = $now->getTimestamp() - $restoreStartedAt->getTimestamp();
+        $toolSeconds = self::drillSeconds('KUMWE_DRILL_RESTORE_SECONDS');
+        if ($toolSeconds !== null && $toolSeconds > $restoreSeconds) {
+            throw new RuntimeException('The restore tool duration exceeds the full drill duration.');
         }
         $schemas = $container->get(BusinessSchemaService::class);
         $environment = $container->get(BusinessSchemaEnvironment::class);
@@ -199,8 +214,6 @@ final class BusinessRuntimeBackupAcceptance
         if ($installation === null) {
             throw new RuntimeException('The restored drill has no installed source schema.');
         }
-        $backupCreatedAt = self::drillInstant('KUMWE_DRILL_BACKUP_CREATED_AT');
-        $now = new DateTimeImmutable('now');
         $evidence = new SchemaRecoveryEvidence(
             Uuid::uuid7()->toString(),
             $context->site()->identifier(),
@@ -210,18 +223,20 @@ final class BusinessRuntimeBackupAcceptance
             $installation->schemaChecksum,
             $backupManifestChecksum,
             true,
-            $backupCreatedAt ?? $now,
+            $backupCreatedAt,
             $now,
             $context->actorId(),
             $reference,
             [
-                'backup_quiesce_seconds' => self::drillSeconds('KUMWE_DRILL_BACKUP_SECONDS'),
+                'backup_capture_seconds' => self::drillSeconds('KUMWE_DRILL_BACKUP_SECONDS'),
+                'backup_quiesce_seconds' => self::drillSeconds('KUMWE_DRILL_BACKUP_QUIESCE_SECONDS'),
                 'blueprint_checksum_verified' => true,
                 'clean_target_restore' => true,
-                'client_version' => $environment->databaseServerVersion(),
+                'client_version' => $clientVersion,
                 'record_revision_audit_checksums_verified' => true,
                 'recovery_point_is_backup_instant' => true,
-                'restore_seconds' => self::drillSeconds('KUMWE_DRILL_RESTORE_SECONDS'),
+                'restore_seconds' => $restoreSeconds,
+                'restore_tool_seconds' => $toolSeconds,
                 'restore_target_reference' => $reference,
                 'secret_plaintext_recovered' => true,
                 'typed_command_verified' => true,
@@ -237,17 +252,17 @@ final class BusinessRuntimeBackupAcceptance
      *
      * @param   string  $variable  Environment variable naming the measurement.
      *
-     * @return  int  Measured seconds; zero when the harness reported none.
+     * @return  ?int  Measured seconds, or null when the harness reported none.
      *
      * @throws  RuntimeException  When the value is present but is not a non-negative integer.
      *
      * @since   2.0.0
      */
-    private static function drillSeconds(string $variable): int
+    private static function drillSeconds(string $variable): ?int
     {
         $value = getenv($variable);
         if (!is_string($value) || $value === '') {
-            return 0;
+            return null;
         }
         if (preg_match('/^[0-9]{1,7}$/D', $value) !== 1) {
             throw new RuntimeException('A drill measurement must be a non-negative whole number of seconds.');

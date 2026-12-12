@@ -824,20 +824,16 @@ jobs:
           export KUMWE_RESTORE_EXTENSION_ASSETS_DIR="$restore_root/extension-assets"
           export KUMWE_RESTORE_MEDIA_DIR="$restore_root/media"
           export KUMWE_RESTORE_PRIVATE_DIR="$restore_root/private"
+          case "$DB_DRIVER" in
+            pgsql) restore_client=pg_restore ;;
+            mysql|mariadb) restore_client="$DB_DRIVER" ;;
+            *) exit 1 ;;
+          esac
+          client_version="$("$restore_client" --version)"
           restore_started="$(date +%s)"
           echo 'Backup acceptance: restore into the clean target.' >&2
           bash tools/restore.sh "$backup_path"
           restore_seconds="$(( $(date +%s) - restore_started ))"
-          # The measured recovery time is written into the restored installation's own schema
-          # recovery evidence, which is what the destructive-plan gate reads.
-          echo 'Backup acceptance: verify restored application behavior.' >&2
-          DB_NAME=kumwe_restore_test \
-          KUMWE_DRILL_REFERENCE="ci-${DB_DRIVER}-${GITHUB_RUN_ID}" \
-          KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM="$(sha256sum "$backup_path/manifest.json" | cut -d' ' -f1)" \
-          KUMWE_DRILL_BACKUP_CREATED_AT="$(jq -r '.created_at' "$backup_path/manifest.json")" \
-          KUMWE_DRILL_BACKUP_SECONDS="$backup_seconds" \
-          KUMWE_DRILL_RESTORE_SECONDS="$restore_seconds" \
-            php tests/Support/business-runtime-backup-acceptance.php verify "$runtime_manifest"
           echo 'Backup acceptance: compare restored payloads and permissions.' >&2
           cmp "$source_media/probe.txt" "$restore_root/media/probe.txt"
           cmp \
@@ -848,6 +844,18 @@ jobs:
           test "$(stat --format='%a' "$restore_root/private/report-exports/objects")" = 700
           cmp "$source_extensions/probe.txt" "$restore_root/extensions/probe.txt"
           cmp "$source_extension_assets/probe.css" "$restore_root/extension-assets/probe.css"
+
+          # Stop the recovery clock in the restored application after its last acceptance check.
+          echo 'Backup acceptance: verify restored application behavior.' >&2
+          DB_NAME=kumwe_restore_test \
+          KUMWE_DRILL_REFERENCE="ci-${DB_DRIVER}-${GITHUB_RUN_ID}" \
+          KUMWE_DRILL_BACKUP_MANIFEST_CHECKSUM="$(sha256sum "$backup_path/manifest.json" | cut -d' ' -f1)" \
+          KUMWE_DRILL_BACKUP_CREATED_AT="$(jq -r '.created_at' "$backup_path/manifest.json")" \
+          KUMWE_DRILL_CLIENT_VERSION="$client_version" \
+          KUMWE_DRILL_RESTORE_STARTED_AT="@$restore_started" \
+          KUMWE_DRILL_BACKUP_SECONDS="$backup_seconds" \
+          KUMWE_DRILL_RESTORE_SECONDS="$restore_seconds" \
+            php tests/Support/business-runtime-backup-acceptance.php verify "$runtime_manifest"
 
           # Everything above proves a good backup restores. This proves the bad ones do not: the
           # drill damages copies of the backup that was just taken and requires each one to be
