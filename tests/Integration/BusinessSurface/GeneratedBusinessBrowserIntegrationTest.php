@@ -15,6 +15,7 @@ use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordVersionConflict
 use Kumwe\App\BusinessRecord\Application\Query\ReadRecordQuery;
 use Kumwe\Record\Query\RecordQuerySpecification;
 use Kumwe\BusinessDefinition\Domain\DefinitionOwner;
+use Kumwe\BusinessDefinition\Domain\PortalOperation;
 use Kumwe\App\BusinessSurface\Application\BusinessBulkMutation;
 use Kumwe\App\BusinessSurface\Application\BusinessOperationStatusService;
 use Kumwe\App\BusinessSurface\Application\BusinessSurface;
@@ -251,6 +252,79 @@ final class GeneratedBusinessBrowserIntegrationTest extends TestCase
             self::assertSame('no-store', $problem->getHeaderLine('Cache-Control'));
             self::assertSame('urn:kumwe:problem:authorization-denied', $problemBody['type'] ?? null);
             self::assertStringNotContainsString($handle, (string) $problem->getBody());
+        }
+    }
+
+    /**
+     * Missing and malformed identities must be opaque even on a readable portal surface.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testUnavailablePortalRecordsUseTheSameDenialAsHiddenDefinitions(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $administrator = TestKernelFactory::administratorContext($container);
+        $principal = $administrator->principal();
+        self::assertInstanceOf(AuthenticatedPrincipal::class, $principal);
+        $suffix = bin2hex(random_bytes(5));
+        $document = NeutralBusinessFixture::document('portal' . $suffix, Uuid::uuid7()->toString());
+        $document['portal_exposure'] = true;
+        $document['portal_operations'] = [PortalOperation::Read->value, PortalOperation::Browse->value];
+        $definition = NeutralBusinessFixture::install($container, $administrator, $document);
+        $record = Uuid::uuid7()->toString();
+        $records = $container->get(BusinessRecordService::class);
+        self::assertInstanceOf(BusinessRecordService::class, $records);
+        $records->create(new CreateRecordCommand(
+            $administrator,
+            $definition->handle,
+            NeutralBusinessFixture::recordValues('Visible record ' . $suffix),
+            NeutralBusinessFixture::idempotencyKey('portal-read-' . $suffix),
+            recordId: $record,
+        ));
+        $sessionId = Uuid::uuid7()->toString();
+        $portal = $principal->context(
+            $administrator->site(),
+            AuthenticationStrength::Password,
+            'portal-read-' . $suffix,
+            surface: AuthenticatedSurface::Portal,
+            sessionId: $sessionId,
+        );
+        $session = new PortalSession(
+            $sessionId,
+            new PortalSessionIdentity(
+                $principal,
+                new PortalContext($portal->site(), null),
+                $principal->securityEpoch(),
+            ),
+            str_repeat('portal-record-csrf-', 2),
+            new DateTimeImmutable(),
+            null,
+            new DateTimeImmutable('+1 hour'),
+        );
+        $handler = $container->get(PortalBusinessSurfaceHandler::class);
+        self::assertInstanceOf(PortalBusinessSurfaceHandler::class, $handler);
+        $request = (new ServerRequestFactory())
+            ->createServerRequest('GET', 'https://kumwe.test/portal/business/' . $definition->handle)
+            ->withAttribute('definition', $definition->handle)
+            ->withAttribute(ExecutionContextAttribute::NAME, $portal)
+            ->withAttribute(PortalSession::REQUEST_ATTRIBUTE, $session);
+        $visible = $handler->handle($request->withAttribute('record', $record));
+        self::assertSame(200, $visible->getStatusCode());
+        self::assertStringContainsString('Visible record ' . $suffix, (string) $visible->getBody());
+
+        foreach (['text/html' => 'text/html', 'application/json' => 'application/problem+json'] as $accept => $type) {
+            $read = $request->withHeader('Accept', $accept);
+            $hidden = $handler->handle($read->withAttribute('definition', 'site.default.missing_' . $suffix));
+            foreach ([Uuid::uuid7()->toString(), 'invalid-uuid'] as $id) {
+                $denial = $handler->handle($read->withAttribute('record', $id));
+                self::assertSame(403, $denial->getStatusCode());
+                self::assertSame('no-store', $denial->getHeaderLine('Cache-Control'));
+                self::assertStringContainsString($type, $denial->getHeaderLine('Content-Type'));
+                self::assertSame((string) $hidden->getBody(), (string) $denial->getBody());
+                self::assertStringNotContainsString($id, (string) $denial->getBody());
+            }
         }
     }
 
