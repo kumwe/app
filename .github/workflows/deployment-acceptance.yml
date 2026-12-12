@@ -327,7 +327,11 @@ jobs:
           # Install the signed target only after the untouched blank-site journey has passed.
           KUMWE_STUDIO_CONTENT_TARGETS="$(php tests/Support/prepare-packaged-studio.php)"
           export KUMWE_STUDIO_CONTENT_TARGETS
-          npx playwright test --project=desktop-chromium --grep @packaged-signed-target --retries=0
+          # Run the full serial authoring spec against this same ZIP, including the signed lifecycle.
+          npx playwright test 'studio-authoring\.spec\.ts$' --project=desktop-chromium --retries=0
+          npx playwright test 'studio-authoring-right-to-left\.spec\.ts$' --retries=0 \
+            --project=desktop-chromium-he --project=desktop-chromium-ar \
+            --project=mobile-chromium-he --project=mobile-chromium-ar
 
       - name: Record completed exact-byte qualification
         if: inputs.release-artifact != ''

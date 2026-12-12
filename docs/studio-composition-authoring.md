@@ -141,12 +141,15 @@ It uses PHP's loopback server with testing configuration. The package contains p
 and compiled assets. Production bootstrap and the three-engine deployment checks remain separate.
 
 Once that blank-site test succeeds, the external driver installs signed extensions through the ZIP's
-own PHP services. The `@packaged-signed-target` journey saves a multiline summary and a two-column
+own PHP services. The external driver runs the full authoring spec on this installation, including
+keyboard operation, revision conflicts, type reuse and a successor type version. The
+`@packaged-signed-target` journey saves a multiline summary and a two-column
 pattern, reopens the mapped item, then verifies both in the authenticated preview and on the published
 page. On this isolated installation it then disables the owner, rejects a signed incompatible package,
 reactivates the original and upgrades the grid. It checks the public response during each interruption
 and compares the stored layout before and after confirmation, including its historical bytes.
-The application runs without the checkout's dependencies or test files.
+The installed ZIP also runs the keyboard and accessibility checks in Hebrew and Arabic on desktop and
+mobile. The application runs without the checkout's dependencies or test files.
 
 The journey is automated in `tests/Browser/studio-authoring.spec.ts` on Chromium desktop and mobile, with its
 interface locale as a parameter, and in `tests/Integration/Studio/ContentStudioAuthoringJourneyIntegrationTest.php`
