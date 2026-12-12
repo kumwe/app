@@ -236,6 +236,7 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         $bindings = new ExtensionContentStudioTargetBindings(
             $registries,
             [SiteContext::DEFAULT => [$definition->id => 'kumwe.contract-manifest-seven/product-content']],
+            1,
         );
         [$provider, $contexts, $sessions, $catalog] = $this->provider($definition, $bindings, $registries);
         $context = self::context(['content.create', 'content.read', 'studio.mode.hybrid']);

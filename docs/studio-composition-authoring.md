@@ -323,8 +323,9 @@ type and edit of an existing entry. Authors can use Model, Blueprint and Content
 states. Only **Save item** is admitted. Publishing and review still use the ordinary Content workflow.
 The host rejects attempts to create or version a type through this session. The general blank chooser
 excludes mapped types. A client-supplied target ID or a resource of another owner cannot override that
-selection. When an owner is withdrawn, remapped or replaced, its open contexts stop working. Reopen
-the item after the intended signed release is active. Stored entries and revisions remain intact.
+selection. A change to the extension runtime generation invalidates open extension sessions, including
+pending saves and retries of earlier requests. Even if the same signed package is reactivated, reopen
+the item to start a new session. Stored entries and revisions remain intact.
 
 ## Implementation sequence and outstanding work
 

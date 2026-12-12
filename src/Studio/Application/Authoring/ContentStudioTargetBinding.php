@@ -23,7 +23,7 @@ final readonly class ContentStudioTargetBinding
      * @param  string  $id            Qualified authoring target identifier.
      * @param  string  $surface       Qualified extension surface.
      * @param  string  $resourceType  The single extension-owned resource type.
-     * @param  string  $generation    Digest of the active release and exact declaration.
+     * @param  string  $generation    Digest of the runtime generation, active release and exact declaration.
      * @param  string  $canonical     Canonical declaration bytes from the signed package.
      *
      * @since  2.0.0

@@ -22,14 +22,16 @@ final readonly class ExtensionContentStudioTargetBindings implements ContentStud
     /**
      * Keep the registry, never a cached declaration or trust decision.
      *
-     * @param  ExtensionContributionRegistrySet          $registries  Active extension contributions.
-     * @param  array<array-key, array<string, string>>  $targets     Target IDs by site and Content type UUID.
+     * @param  ExtensionContributionRegistrySet          $registries         Active extension contributions.
+     * @param  array<array-key, array<string, string>>  $targets            Target IDs by site and Content type UUID.
+     * @param  int                                      $runtimeGeneration  Publication loaded by the execution gate.
      *
      * @since  2.0.0
      */
     public function __construct(
         private ExtensionContributionRegistrySet $registries,
         private array $targets,
+        private int $runtimeGeneration,
     ) {
     }
 
@@ -83,11 +85,12 @@ final readonly class ExtensionContentStudioTargetBindings implements ContentStud
             throw new ContentStudioAuthoringContextRefused('The Studio Content authoring context was refused.');
         }
 
+        // Reactivation can publish identical signed bytes. An old context must still require reopening.
         return new ContentStudioTargetBinding(
             $identifier,
             $target->surface,
             $target->resourceTypes[0],
-            $active->generation,
+            hash('sha256', $this->runtimeGeneration . "\0" . $active->generation),
             $active->definition->canonical,
         );
     }

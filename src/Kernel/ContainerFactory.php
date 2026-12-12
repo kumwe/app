@@ -2362,6 +2362,7 @@ final class ContainerFactory
             new ExtensionContentStudioTargetBindings(
                 self::service($container, ExtensionContributionRegistrySet::class),
                 $configuration->studioContentTargets,
+                self::service($container, RuntimeMaterializationState::class)->generation,
             ),
         ), true);
         $container->share(StudioHostSessionAuthority::class, static fn (
@@ -2371,6 +2372,7 @@ final class ContainerFactory
             self::service($container, StudioHostSessionRepository::class),
             self::service($container, StudioResourceContextKeyFactory::class),
             self::service($container, StudioPublishedTheme::class),
+            self::service($container, ContentStudioAuthoringContextAuthority::class),
         ), true);
         $container->share(DoctrineStudioHostStorage::class, static fn (
             Container $container,

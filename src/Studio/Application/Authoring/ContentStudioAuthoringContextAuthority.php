@@ -242,7 +242,7 @@ final readonly class ContentStudioAuthoringContextAuthority
      *
      * @since   2.0.0
      */
-    private function assertHeld(ExecutionContext $context, string $contextKey): void
+    public function assertHeld(ExecutionContext $context, string $contextKey): void
     {
         if (!self::validContextKey($contextKey)) {
             self::refuse();

@@ -26,7 +26,7 @@ final class ExtensionContentStudioTargetBindingsTest extends TestCase
     public function testOnlyTheMappedSiteAndTypeSelectTheLiveDeclaration(): void
     {
         $registries = self::targetRegistries();
-        $bindings = new ExtensionContentStudioTargetBindings($registries, self::MAPPING);
+        $bindings = new ExtensionContentStudioTargetBindings($registries, self::MAPPING, 1);
         self::assertNull($bindings->forModel('other', self::TYPE));
         self::assertNull($bindings->forModel('default', 'd475d618-76db-40c8-b497-90cc97e05b33'));
         self::assertNull($bindings->forModel('default', self::TARGET));
@@ -38,7 +38,10 @@ final class ExtensionContentStudioTargetBindingsTest extends TestCase
         self::assertSame(self::TARGET, $bound->id);
         self::assertSame('kumwe.contract-manifest-seven/product-editor', $bound->surface);
         self::assertSame('kumwe.contract-manifest-seven/product', $bound->resourceType);
-        self::assertSame($active->generation, $bound->generation);
+        $republished = new ExtensionContentStudioTargetBindings($registries, self::MAPPING, 3);
+        $restored = $republished->forModel('default', self::TYPE);
+        self::assertNotNull($restored);
+        self::assertNotSame($bound->generation, $restored->generation);
         self::assertEquals($bound, $bindings->forModel('default', strtoupper(self::TYPE)));
         self::assertSame($active->definition->canonical, $bound->canonical);
     }
@@ -46,7 +49,7 @@ final class ExtensionContentStudioTargetBindingsTest extends TestCase
     public function testWithdrawnTargetCannotReopenUnderCoreAuthority(): void
     {
         $registries = self::targetRegistries(self::scriptedGate(true, true, true, false));
-        $bindings = new ExtensionContentStudioTargetBindings($registries, self::MAPPING);
+        $bindings = new ExtensionContentStudioTargetBindings($registries, self::MAPPING, 1);
         self::assertNotNull($bindings->forModel('default', self::TYPE));
 
         $this->expectException(ContentStudioAuthoringContextRefused::class);
@@ -58,6 +61,7 @@ final class ExtensionContentStudioTargetBindingsTest extends TestCase
         $bindings = new ExtensionContentStudioTargetBindings(
             self::targetRegistries(),
             ['default' => [self::TYPE => 'kumwe.contract-manifest-seven/missing']],
+            1,
         );
 
         $this->expectException(ContentStudioAuthoringContextRefused::class);
@@ -108,7 +112,7 @@ final class ExtensionContentStudioTargetBindingsTest extends TestCase
         ));
         [$registries] = self::loadTarget($entry, $trust);
         self::assertNotNull($registries->studioAuthoringTargets()->find(self::TARGET));
-        $bindings = new ExtensionContentStudioTargetBindings($registries, self::MAPPING);
+        $bindings = new ExtensionContentStudioTargetBindings($registries, self::MAPPING, 1);
 
         $this->expectException(ContentStudioAuthoringContextRefused::class);
         $bindings->forModel('default', self::TYPE);

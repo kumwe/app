@@ -26,7 +26,8 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 - Adopt Extension SDK 0.4.0. Resolve signed schema-7 targets through the live extension registry.
   Sites may map individual Content types to an item-only editor with the existing PHP policy,
   optimistic concurrency, preview and publication boundaries. New mappings are opt-in.
-- Refuse cross-target starts and invalidate existing sessions on owner withdrawal or generation changes.
+- Refuse cross-target starts. Invalidate pending saves and retries when the extension runtime changes,
+  including when an administrator disables and re-enables the same signed release.
 - Remove the self-applicable `core/blueprint-v1` declaration. The two explicit PHP upgrades for stored
   field and layout locks remain in place.
 

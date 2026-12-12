@@ -2077,13 +2077,38 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame('validation-failed', $reply->refusalCategory, $reply->body);
             self::assertStringContainsString('studio.authoring/outcome-unavailable', $reply->body);
 
-            // An accepted plan does not outlive its signed owner.
+            // Establish a successful, keyed start whose response includes the item's saved values.
+            $retryStart = static fn (): Response => self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/start',
+                'request',
+                (object) [
+                    'targetId' => $targetId,
+                    'resourceContext' => $edit->resourceContext,
+                    'source' => $edit->start,
+                    'presentation' => 'inline',
+                ],
+                true,
+                idempotencyKey: 'studio-idempotency/' . $marker,
+            );
+            $started = $retryStart();
+            self::assertNull($started->refusalCategory, $started->body);
+            self::assertStringContainsString('Signed target item', $started->body);
+            self::assertSame($started->body, $retryStart()->body);
+
+            // Neither an accepted plan nor an earlier successful result outlives its signed owner.
             $change = self::itemDraft($edit);
             $change->entry->values->title = 'Do not commit after withdrawal';
             $plan = self::plannedSave($editDispatch, $edit, $change);
             $manager->disable($identifier, $owner);
             $trust->synchronizeRuntimeMaterialization();
-            $response = self::respond($hosts, $context, $key, $generation, 'authoring/save-item', 'request', (object) [
+            $replayed = $retryStart();
+            self::assertSame('forbidden', $replayed->refusalCategory, $replayed->body);
+            self::assertStringNotContainsString('Signed target item', $replayed->body);
+            $request = (object) [
                 'contractVersion' => '0.1-draft',
                 'kind' => 'authoring-save-item-request',
                 'plan' => (object) [
@@ -2093,15 +2118,45 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
                 ],
                 'acceptedConsequences' => self::codes($plan),
                 'draft' => $change,
-            ], true);
+            ];
+            $response = self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/save-item',
+                'request',
+                $request,
+                true,
+            );
             self::assertSame('forbidden', $response->refusalCategory, $response->body);
             $withdrawn = TestKernelFactory::create($environment);
-            $context = self::administratorContext($withdrawn);
             $editor = self::service($withdrawn, StudioContextualAuthoringConfigurationProvider::class);
             $target = self::editTarget($withdrawn, $context, $entryId);
             self::assertNull($editor->forMount($context, $target, 'test-csrf'));
             $record = self::service($withdrawn, ContentService::class)->get($context, $entryId);
             self::assertSame('Signed target item', $record->entry->title());
+
+            // Keep the original browser session across a fresh boot of the exact same signed release.
+            $manager->activate($identifier, $owner);
+            $trust->synchronizeRuntimeMaterialization();
+            $restored = TestKernelFactory::create($environment);
+            $hosts = self::service($restored, StudioProducerHostFactory::class);
+            $response = self::respond(
+                $hosts,
+                $context,
+                $key,
+                $generation,
+                'authoring/save-item',
+                'request',
+                $request,
+                true,
+            );
+            self::assertSame('forbidden', $response->refusalCategory, $response->body);
+            self::assertStringContainsString('studio.authoring/context-refused', $response->body);
+            [$reopened] = self::mounted($restored, $context, self::editTarget($restored, $context, $entryId));
+            self::assertSame($targetId, $reopened->target->id);
+            self::assertSame('Signed target item', $reopened->state->entry->values->title);
         } finally {
             try {
                 if ($installed) {
