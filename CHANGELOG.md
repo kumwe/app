@@ -14,6 +14,19 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
+### Release candidate 1
+
+- Select the rc channel and reject cross-channel tags before publishing images. Keep the stable aliases
+  unchanged until the stable channel is explicitly selected.
+- Update all eight Studio packages to beta.14 with Producer 0.9.0 and Extension SDK 0.4.2.
+  Upgrade Computation to 0.3.4 with the verified 1.0.4 native runtime.
+- Preserve multiline strings during structured edits. Offer signed, lossless block upgrades on mapped
+  items only after confirmation. Retain earlier revisions and revalidate public pages on withdrawal.
+  Keep new items editable when an extension upgrades a block the default layout never used.
+- Exercise the complete authoring spec on a fresh ZIP installation, including restoration after a
+  refused upgrade. Check interactive Composer provisioning and verify the published tag on Packagist.
+- Verify unattended scheduler and worker processing and persistence after restart on each production database.
+
 ### Studio canvas and Content workflow
 
 - Adopt Studio beta.13 through Producer 0.8.0 and Extension SDK 0.4.1. Show current field values

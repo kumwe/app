@@ -6,7 +6,10 @@ On 12 December 2026, [v2.0.0-beta.8](https://github.com/kumwe/app/releases/tag/v
 was published from [e6499095](https://github.com/kumwe/app/commit/e649909557bfd975fdb558dc5687b64719a5ba90).
 All nine [release jobs](https://github.com/kumwe/app/actions/runs/48983712590) passed, including
 Composer and ZIP installation, production deployment and resilience checks on MariaDB, MySQL and
-PostgreSQL. RC selection and stable release remain open.
+PostgreSQL. The [RC1 change](https://github.com/kumwe/app/pull/172) selects the rc channel.
+A successful master build triggers the tag. The [release workflow](../../.github/workflows/release.yml)
+then qualifies and publishes the matching archives and both images. A final install verifies Packagist.
+Check [published releases](https://github.com/kumwe/app/releases) for availability.
 
 ### What shipped in beta.7
 
@@ -60,7 +63,7 @@ the layout. Narrow screens open inline so the footer stays clear of editing cont
 ### Studio integration after the beta.8 tag
 
 After the interrupted beta.12 publication, [Studio beta.13](https://github.com/kumwe/studio/releases/tag/studio-v0.1.0-beta.13)
-shipped the eight coordinated packages. App consumes them with [Producer 0.8.0](https://github.com/kumwe/producer/releases/tag/v0.8.0)
+shipped the eight coordinated packages. [App #171](https://github.com/kumwe/app/pull/171) adopted them with [Producer 0.8.0](https://github.com/kumwe/producer/releases/tag/v0.8.0)
 and [Extension SDK 0.4.1](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.1).
 Existing block coordinates are unchanged. The local canvas projects bound values during editing.
 The installed application journey checks this independently of PHP preview. The portable project
@@ -76,14 +79,23 @@ reactivation and removal of the field mapping while preserving the saved value.
 After the blank-site check, the installed ZIP journey uses the signed control and grid pattern
 on one item and checks both in the preview and published page.
 
-### Remaining work before RC selection
+### RC1 scope and verification
 
-1. Extend the installed-package journey to cover withdrawal, versioned block migration and recovery
-   after a failed upgrade. Check the preserved item against both versions.
-2. Keep accepted-revision preview explicit. Decide whether an authorised, unsaved draft preview belongs
-   in the RC and define the corresponding host contract before enabling it.
-3. Review the chosen candidate for authorization, integrity and recovery regressions. Profile costly
-   schema/bootstrap work separately to improve feedback time.
+[Studio beta.14](https://github.com/kumwe/studio/pull/94), [Producer 0.9.0](https://github.com/kumwe/producer/pull/20)
+and [Extension SDK 0.4.2](https://github.com/kumwe/extension-sdk/pull/29) form one coordinated release.
+[Computation 0.3.4](https://github.com/kumwe/computation/pull/19) requires Engine and PHP binding 1.0.4.
+The [native runtime](../operations/native-runtime.md) is built into the images and required on Composer hosts.
+
+The [installed ZIP test](../../.github/workflows/deployment-acceptance.yml) runs the full contextual authoring
+journey after the blank-site check. It withdraws a signed block, refuses an incompatible upgrade,
+restores its original renderer and verifies an explicit lossless upgrade while retaining the prior revision.
+The structured form preserves multiline values. Server preview remains tied to accepted revisions.
+An unsaved preview would need a separate authorization and persistence contract.
+
+The [interactive Composer test](../../.github/workflows/composer-install.yml) configures a fresh installation,
+migrates its database, creates an administrator and opens the protected editor. Production deployments on
+MariaDB, MySQL and PostgreSQL check that a scheduler dispatches a real job, a worker completes it once and
+the same result survives restart. The rc channel leaves the stable Docker aliases unchanged.
 
 The [maintainer direction](../../AGENTS.md) governs delivery. The following records preserve historical
 evidence and do not add release requirements. Demo redesign and a native Version 3 client remain separate.
@@ -245,7 +257,7 @@ record, never this table. A phase with any open or pending entry cannot read as 
 | 5 — Enterprise scale | B | In progress — `P5-A`, `P5-B`, `P5-C`, `P5-D`, `P5-E`, `P5-F`, `P5-G`, `P5-I` delivered; `P5-H` open | — |
 | 6 — Continuity and introspection | B | In progress — `P6-D` delivered; `P6-A`, `P6-B`, `P6-C` open; 1 finding open | — |
 | 7 — Qualification | B | In progress — `P7-A`, `P7-D` delivered; `P7-B`, `P7-C`, `P7-E`, `P7-F`, `P7-G`, `P7-H`, `P7-I` open; 3 findings open | Candidate checks for recovery, security, language, interface and deployment. |
-| S — Studio contextual Content authoring | A, with a B integration | In progress — `S-A`, `S-B`, `S-C`, `S-D`, `S-E`, `S-F` delivered; `S-G` open; 1 finding open, 1 requirement open | Qualify the complete extension lifecycle with Studio beta.13, Producer 0.8.0 and Extension SDK 0.4.1 in the installed App. |
+| S — Studio contextual Content authoring | A, with a B integration | In progress — `S-A`, `S-B`, `S-C`, `S-D`, `S-E`, `S-F` delivered; `S-G` open; 1 finding open, 1 requirement open | Qualify the complete extension lifecycle with Studio beta.14, Producer 0.9.0 and Extension SDK 0.4.2 in the installed App. |
 | **Gate B** | | **Not assessed — criteria: 3 delivered, 0 pending integration, 9 open** | Release candidate qualification remains open, including Studio, recovery and cross-browser results. |
 | M — Maintainability | — | In progress — 2 findings open | Phase 3 seams settled. Blocks nothing. |
 | N — Native client platform contracts | — | Not started — Version 3 seed | Nothing in Version 2; blocks nothing. Decision D17, ADR 0009. |

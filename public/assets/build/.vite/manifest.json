@@ -12,7 +12,7 @@
     "name": "studio-insertion"
   },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-Bj3yjCpd.js",
+    "file": "js/studio-composition-BzzSIZmp.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
@@ -35,7 +35,7 @@
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-DbQ8gYZi.js",
+    "file": "js/administrator-D9CKfYBe.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,

@@ -61,7 +61,6 @@ function prompt(string $label, ?string $default = null): string
  */
 function secretPrompt(string $label): string
 {
-    fwrite(STDOUT, $label . ': ');
     $terminalState = terminalState();
 
     if ($terminalState === null) {
@@ -71,6 +70,7 @@ function secretPrompt(string $label): string
     setTerminalState('-echo');
 
     try {
+        fwrite(STDOUT, $label . ': ');
         $answer = fgets(STDIN);
     } finally {
         setTerminalState($terminalState);

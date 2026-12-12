@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for pt-BR, carrying 2674 messages.
+ * Compiled interface message catalogue for pt-BR, carrying 2675 messages.
  *
  * Generated from pt-BR.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'O Studio salvou este item.',
     'core.administrator.content_form.studio_dependent_entries_remain' => 'Os outros itens deste tipo mantêm a versão atual até serem migrados.',
     'core.administrator.content_form.studio_item_adopts_successor' => 'Este item adota a nova versão do tipo; seus valores são mantidos.',
+    'core.administrator.content_form.studio_item_block_upgrade' => 'Este item usa uma versão mais recente de um bloco de extensão. Salve para aplicar a atualização. O layout anterior permanece no histórico de revisões.',
     'core.administrator.content_form.studio_item_created' => 'Um novo item de conteúdo é criado no estado inicial do fluxo de trabalho.',
     'core.administrator.content_form.studio_item_layout_detached' => 'O layout próprio deste item foi criado para outra versão do seu tipo de conteúdo ou para outro tema do site, por isso não é usado. Ele é mantido.',
     'core.administrator.content_form.studio_item_layout_inherited' => 'Este item volta a usar o layout do seu tipo de conteúdo.',

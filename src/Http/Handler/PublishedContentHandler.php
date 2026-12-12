@@ -14,6 +14,8 @@ use Kumwe\App\Http\Middleware\SecurityHeadersMiddleware;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedContentRenderer;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedEnhancementRuntime;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedStylesheet;
+use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
+use Laminas\Diactoros\Response\EmptyResponse;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Laminas\Diactoros\Response\RedirectResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -118,7 +120,15 @@ final readonly class PublishedContentHandler implements RequestHandlerInterface
             $headers['X-Robots-Tag'] = 'noindex, nofollow, noarchive';
         }
         $binding = $this->pages->presentationBindingFor($record);
-        $studioResult = $this->studio?->render($record);
+        try {
+            $studioResult = $this->studio?->render($record);
+        } catch (StudioPublishedBlockRendererUnavailable) {
+            return new EmptyResponse(503, ['Cache-Control' => 'no-store', 'Retry-After' => '60']);
+        }
+
+        if ($studioResult !== null) {
+            $headers['Cache-Control'] = 'public, no-cache, must-revalidate';
+        }
         $studioBody = $studioResult?->html;
         $studioEnhancement = $studioResult === null ? null : $this->enhancements?->locationFor($studioResult);
         if ($studioEnhancement?->origin() !== null) {

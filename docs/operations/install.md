@@ -29,15 +29,17 @@ chmod 0600 /srv/kumwe/secrets/*
 Set deployment inputs in a protected service environment or operator shell:
 
 ```bash
-export KUMWE_RELEASE=2.0.0
-export KUMWE_APP_IMAGE_REF=ghcr.io/kumwe/app/app:2.0.0
-export KUMWE_WEB_IMAGE_REF=ghcr.io/kumwe/app/web:2.0.0
+read -r -p 'Signed release version including any prerelease suffix: ' version
+export KUMWE_RELEASE="${version#v}"
+[[ "$KUMWE_RELEASE" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
+export KUMWE_APP_IMAGE_REF="ghcr.io/kumwe/app/app:${KUMWE_RELEASE:?}"
+export KUMWE_WEB_IMAGE_REF="ghcr.io/kumwe/app/web:${KUMWE_RELEASE:?}"
 export KUMWE_BASE_URL=https://cms.example.org
 export KUMWE_TRUSTED_HOSTS=cms.example.org
 export KUMWE_TRUSTED_PROXIES=10.20.0.10
 export KUMWE_APP_SECRET_FILE=/srv/kumwe/secrets/app-secret
 export KUMWE_RUNTIME_SIGNING_KEY_FILE=/srv/kumwe/secrets/runtime-signing-key
-export KUMWE_DEPLOYMENT_ID=production-2-0-0
+export KUMWE_DEPLOYMENT_ID=production-primary
 export KUMWE_REPLICA_ID=cms-primary
 export KUMWE_SITE_CONTENT_PROFILE=documentation
 export KUMWE_BUSINESS_DEMO=true
@@ -81,7 +83,15 @@ curl --fail --silent http://127.0.0.1:8080/health/ready
 
 The one-shot `migrate` service applies the portable Doctrine schema and reconciles the frozen initial-data profiles
 before `app` starts. The shared Compose environment passes both selectors to that service and every application
-process. Add `--profile automation` to run the worker and scheduler.
+process. To run schedules and queued jobs continuously, enable both daemons and check their status.
+
+```bash
+docker compose -f compose.production.yaml --profile automation up -d --wait
+docker compose -f compose.production.yaml --profile automation ps worker scheduler
+```
+
+The production deployment test checks both a one-shot job and an unattended scheduled job. It verifies
+that the latter completes in a single attempt and retains the same job ID and completion time after restart.
 
 ### 3. Create the owner
 
@@ -101,42 +111,39 @@ Open the canonical `/administrator` URL, sign in, and follow [Administrator](../
 
 ## Composer project
 
-Provision the [native computation runtime](native-runtime.md) before running Composer on the host.
-The published Docker images already include it.
-
-Composer can deploy the complete CMS as a project package. The post-create hook starts an interactive installer when run in a terminal. Once `kumwe/app` is registered on Packagist, use:
-
-```bash
-composer create-project kumwe/app:^2.0 /srv/kumwe \
-  --no-dev \
-  --prefer-dist
-```
-
-Until Packagist registration is complete, resolve the signed GitHub release through its VCS repository:
+Choose an exact [published Kumwe App version](https://packagist.org/packages/kumwe/app) and provision
+the [native computation runtime](native-runtime.md) pinned by **that version** before running Composer.
+The published Docker images already include it. For a beta or release candidate, include the full
+prerelease suffix. Run the following in a protected terminal as the deployment account:
 
 ```bash
-composer create-project \
-  --repository='{"type":"vcs","url":"https://github.com/kumwe/app.git"}' \
-  kumwe/app:^2.0 /srv/kumwe \
-  --no-dev \
-  --prefer-dist
+read -r -p 'Exact Kumwe App version from Packagist: ' version
+composer create-project --no-dev --prefer-dist kumwe/app /srv/kumwe "${version#v}"
 ```
 
-The installer asks for the canonical HTTPS URL, initial site-content and business-demo profiles,
-MariaDB/MySQL/PostgreSQL connection, table prefix, Redis connection, and first administrator. It writes an
-owner-readable `.env`, runs `database:migrate`, and creates the owner through the public CLI. It generates application
-secrets locally and never derives a known credential from the selected profile.
+The post-create hook asks for the canonical HTTPS URL, initial site-content and business-demo profiles,
+MariaDB/MySQL/PostgreSQL connection, table prefix and Redis connection. It generates independent secrets
+locally and writes `.env` with mode `0600`. Confirm the migration and administrator prompts to run
+`database:migrate` and `user:create-admin` immediately. Sign in at `/administrator` and verify
+`/health/live` and `/health/ready` before routing traffic.
 
-For non-interactive automation, Composer installs files without guessing credentials. Run the installer in a protected terminal before serving the site:
+With `--no-interaction`, Composer installs the project without creating `.env`. Supply production
+settings externally and run the two CLI commands, or finish setup in a protected terminal:
 
 ```bash
 cd /srv/kumwe
 php bin/kumwe-install
 ```
 
+Running the installer again preserves an existing `.env`. If you deferred migration or administrator
+creation, finish those steps through the CLI. The [Composer installation workflow](../../.github/workflows/composer-install.yml)
+checks the source archive on packaging changes and verifies the exact public Packagist project after
+publication. It starts the configured app in a fresh process and signs in with the administrator created
+by the terminal prompts. A manual run takes the published version without the leading `v`.
+
 Requirements for a native installation:
 
-- Linux x86_64 with glibc and the admitted `ext-kumwe_engine` 1.0.3 native runtime;
+- Linux x86_64 with glibc and the exact `ext-kumwe_engine` version required by the selected project's `composer.json`;
 - PHP 8.5 with all extensions required by `composer.json` and the PDO driver for the selected database (`pdo_mysql` for MariaDB/MySQL or `pdo_pgsql` for PostgreSQL);
 - Composer 2 for installation and locked upgrades;
 - a supported database and Redis 8 endpoint;
@@ -164,9 +171,12 @@ The ZIP contains production dependencies and is intended for hosts that cannot r
 Example extraction:
 
 ```bash
-install -d -m 0750 /srv/kumwe/releases/2.0.0
-unzip -q kumwe-app-2.0.0.zip -d /srv/kumwe/releases/2.0.0
-cd /srv/kumwe/releases/2.0.0
+read -r -p 'Verified ZIP release version including any prerelease suffix: ' version
+release="${version#v}"
+[[ "$release" =~ ^2\.[0-9]+\.[0-9]+(-[a-z]+\.[0-9]+)?$ ]] || exit 1
+install -d -m 0750 "/srv/kumwe/releases/${release:?}"
+unzip -q "kumwe-app-$release.zip" -d "/srv/kumwe/releases/$release"
+cd "/srv/kumwe/releases/$release"
 php bin/kumwe-install
 ```
 

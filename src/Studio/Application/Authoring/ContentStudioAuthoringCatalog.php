@@ -5,9 +5,15 @@ declare(strict_types=1);
 namespace Kumwe\App\Studio\Application\Authoring;
 
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionCatalog;
+use Kumwe\App\Studio\Application\Composition\StudioCompositionThemeMismatch;
+use Kumwe\App\Studio\Application\Composition\StudioPublishedBlueprintMismatch;
+use Kumwe\App\Studio\Application\Composition\StudioPublishedCompositionGuard;
+use Kumwe\App\Studio\Application\Composition\StudioPublishedModelMismatch;
+use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
 use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioContentFieldBlockRenderer;
+use Kumwe\Context\Value\SiteContext;
 use Kumwe\Localization\Application\Translator;
 use Kumwe\Producer\Canonical\CanonicalJson;
 use LogicException;
@@ -40,6 +46,7 @@ final readonly class ContentStudioAuthoringCatalog
      *         contribution projection reads; the same shared instance, so one decision pins both.
      * @param  Translator                            $translator     Interface-locale text for the App's own
      *         palette labels.
+     * @param  ?StudioPublishedCompositionGuard  $guard  Required to propose an item migration.
      *
      * @since  2.0.0
      */
@@ -48,6 +55,7 @@ final readonly class ContentStudioAuthoringCatalog
         private StudioCoreCatalog $core,
         private StudioBlockRendererRuntime $runtime,
         private Translator $translator,
+        private ?StudioPublishedCompositionGuard $guard = null,
     ) {
     }
 
@@ -143,6 +151,44 @@ final readonly class ContentStudioAuthoringCatalog
     public function renderableBlockLocks(): array
     {
         return $this->projection()->blockLocks;
+    }
+
+    /**
+     * Offer a signed block upgrade only to an authorized item editor, after full publication checks.
+     *
+     * @param   SiteContext                    $site       Authorized site.
+     * @param   ContentStudioAuthoringSession  $session    Authorized target and current permissions.
+     * @param   stdClass                       $blueprint  Exact persisted layout.
+     *
+     * @return  ?stdClass  Validated draft or null to keep the stored layout and its existing diagnostics.
+     *
+     * @since   2.0.0
+     */
+    public function migrationDraft(
+        SiteContext $site,
+        ContentStudioAuthoringSession $session,
+        stdClass $blueprint,
+    ): ?stdClass {
+        if (
+            $session->binding === null || $this->guard === null
+            || !in_array(ContentStudioAuthoringService::EDIT_BLUEPRINT, $session->permissions, true)
+        ) {
+            return null;
+        }
+        $draft = ContentStudioBlockMigration::propose($blueprint, $session->binding, $this->projection());
+        if ($draft === null) {
+            return null;
+        }
+        try {
+            $this->guard->assertCompatible($site, $draft);
+        } catch (
+            StudioPublishedBlueprintMismatch | StudioPublishedModelMismatch
+            | StudioCompositionThemeMismatch | StudioPublishedBlockRendererUnavailable
+        ) {
+            return null;
+        }
+
+        return $draft;
     }
 
     /**

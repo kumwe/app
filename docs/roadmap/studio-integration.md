@@ -54,8 +54,8 @@ until then, which is why every version below is exact.
 
 ## Current App pin
 
-App pins the eight-package Studio `0.1.0-beta.13` family with `kumwe/producer` `0.8.0` and
-`kumwe/extension-sdk` `0.4.1`. The exact Studio bytes are recorded in
+App pins the eight-package Studio `0.1.0-beta.14` family with `kumwe/producer` `0.9.0` and
+`kumwe/extension-sdk` `0.4.2`. The exact Studio bytes are recorded in
 [`resources/studio-contract/PIN.json`](../../resources/studio-contract/PIN.json); the package locks and
 `ContainerFactory::studioContextualAuthoringQualification()` bind the coordinated implementation.
 The [App host record](../studio-composition-authoring.md#current-app-truth) describes the implemented

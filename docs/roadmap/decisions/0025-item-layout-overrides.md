@@ -209,8 +209,9 @@ App-wide, without a per-type switch."
 layout renders it publicly even while its type's layout is an untouched default draft."
 
 - *Implemented:* decisions 6 and 9. The `kumwe.app/item-layout-live` warning and its confirmation say so before
-  the save. Public pages are cached for up to 60 seconds (`src/Http/Handler/PublishedContentHandler.php` 116), as
-  for value changes.
+  the save. Studio HTML revalidates on every request, as its stylesheet does. If a pinned block renderer
+  is withdrawn, the public response is an uncacheable 503 until the renderer is restored or a compatible
+  replacement layout is confirmed.
 - *Reverse:* render item layouts only when the type layout is published, or stage layouts behind a workflow
   transition, which needs a Content draft-of-published mechanism that does not exist.
 

@@ -1,6 +1,6 @@
 {
   "kind": "studio-core-catalog",
-  "release": "0.1.0-beta.13",
+  "release": "0.1.0-beta.14",
   "coreLayout": {
     "acceptedChildTypes": [
       "core/field-boolean",

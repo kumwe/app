@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for ar, carrying 2674 messages.
+ * Compiled interface message catalogue for ar, carrying 2675 messages.
  *
  * Generated from ar.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1306,6 +1306,7 @@ return [
     'core.administrator.content_form.studio_changes_saved' => 'حفظ Studio هذا العنصر.',
     'core.administrator.content_form.studio_dependent_entries_remain' => 'تحتفظ العناصر الأخرى من هذا النوع بالإصدار الحالي حتى يتم ترحيلها.',
     'core.administrator.content_form.studio_item_adopts_successor' => 'يعتمد هذا العنصر إصدار النوع الجديد؛ وتُحفظ قيمه.',
+    'core.administrator.content_form.studio_item_block_upgrade' => 'يستخدم هذا العنصر إصدارًا أحدث من كتلة إضافة. احفظ لتطبيق التحديث. يظل التخطيط السابق في سجل المراجعات.',
     'core.administrator.content_form.studio_item_created' => 'يُنشأ عنصر محتوى جديد في حالة سير العمل الأولية الخاصة به.',
     'core.administrator.content_form.studio_item_layout_detached' => 'صُمّم التخطيط الخاص بهذا العنصر لإصدار آخر من نوع المحتوى الخاص به أو لسمة أخرى للموقع، لذا لا يُستخدم. ويُحتفظ به.',
     'core.administrator.content_form.studio_item_layout_inherited' => 'يستخدم هذا العنصر تخطيط نوع المحتوى الخاص به مجددًا.',

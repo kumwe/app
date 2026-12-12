@@ -27,6 +27,7 @@ final readonly class ContentFormDataMapper
      *
      * @param   ContentTypeDefinition    $definition  Content type whose schema decides what is read.
      * @param   array<array-key, mixed>  $body        Parsed request body holding the `field__` inputs.
+     * @param   array<string, mixed>     $stored      Previously authorized values on a matching revision.
      *
      * @return  array<string, mixed>  Entry data keyed by schema property, nested to match the schema.
      *
@@ -35,11 +36,23 @@ final readonly class ContentFormDataMapper
      *
      * @since   2.0.0
      */
-    public function map(ContentTypeDefinition $definition, array $body): array
+    public function map(ContentTypeDefinition $definition, array $body, array $stored = []): array
     {
         [$present, $value] = $this->mapObject($definition->schema(), $body, []);
         if (!$present) {
             return [];
+        }
+
+        // Browsers submit textarea newlines as CRLF. For unchanged top-level Content strings,
+        // retain the original bytes, including mixed line endings, from the saved revision.
+        foreach ($value as $key => $submitted) {
+            $original = $stored[$key] ?? null;
+            if (
+                is_string($submitted) && is_string($original) && $original !== $submitted
+                && str_replace(["\r\n", "\r"], "\n", $submitted) === str_replace(["\r\n", "\r"], "\n", $original)
+            ) {
+                $value[$key] = $original;
+            }
         }
 
         return $value;

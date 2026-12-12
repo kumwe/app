@@ -24,5 +24,5 @@
     "MPL-2.0": "Retain file-level notices and provide the exact corresponding upstream source distribution for bundled browser modules; App does not modify these upstream files.",
     "PHP-3.01": "Retain the PHP notice and attribution; do not imply endorsement or rename the application as PHP."
   },
-  "nativeSourceArchiveSha256": "406a2b9aeadcc5773863fda4c8ba20803ac1f0c389460a99ef0884e303ca9332"
+  "nativeSourceArchiveSha256": "da899dd0bbf2a2fb38a9d78b0f17244bbe99d4f361c48c9e058460c3070f0e07"
 }

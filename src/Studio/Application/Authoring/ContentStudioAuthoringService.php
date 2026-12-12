@@ -166,7 +166,7 @@ final readonly class ContentStudioAuthoringService
      * @var    string
      * @since  2.0.0
      */
-    private const string EDIT_BLUEPRINT = 'studio.permission/edit-blueprint';
+    public const string EDIT_BLUEPRINT = 'studio.permission/edit-blueprint';
 
     /**
      * Presentation states every contextual session may occupy.
@@ -1058,8 +1058,14 @@ final readonly class ContentStudioAuthoringService
         $blueprint = $typeBlueprint;
         $blueprintReference = $typeReference;
         $diagnostics = [];
+        $migration = null;
         if ($itemLayout !== null) {
             $blueprint = $itemLayout->document();
+            $migration = $this->catalog->migrationDraft($context->site(), $session, $blueprint);
+            if ($migration !== null) {
+                $blueprint = $migration;
+                $diagnostics[] = $this->migrationConsequence();
+            }
             $blueprintReference = (object) [
                 'id' => $itemLayout->id,
                 'version' => $itemLayout->version,
@@ -1097,6 +1103,7 @@ final readonly class ContentStudioAuthoringService
             $typeBlueprint,
             $overrides,
             $diagnostics,
+            $migration !== null,
         );
     }
 
@@ -1325,6 +1332,10 @@ final readonly class ContentStudioAuthoringService
                     }
                     $confirmation = $live;
                 }
+                if ($state->pendingMigration) {
+                    $consequences[] = $this->migrationConsequence();
+                    $confirmation = true;
+                }
                 break;
             case 'save-new-type-version':
                 $definition = $state->definition;
@@ -1389,6 +1400,22 @@ final readonly class ContentStudioAuthoringService
             'consequences' => $consequences,
             'confirmationRequired' => $confirmation,
         ]), $layout];
+    }
+
+    /**
+     * Disclose the unsaved block version change both on open and before replacing the item pointer.
+     *
+     * @return  stdClass  Canonical warning requiring explicit acceptance.
+     *
+     * @since   2.0.0
+     */
+    private function migrationConsequence(): stdClass
+    {
+        return ContentStudioAuthoringDocuments::diagnostic(
+            'kumwe.app/item-block-upgrade',
+            'warning',
+            $this->translator->translate('core.administrator.content_form.studio_item_block_upgrade'),
+        );
     }
 
     /**
@@ -1583,7 +1610,7 @@ final readonly class ContentStudioAuthoringService
             'model' => $state->model,
             'blueprint' => $state->blueprint,
             'entry' => $state->entry,
-            'dirty' => [],
+            'dirty' => $state->pendingMigration ? ['blueprint'] : [],
             'diagnostics' => $state->diagnostics,
         ];
         $document->capabilities = (object) [

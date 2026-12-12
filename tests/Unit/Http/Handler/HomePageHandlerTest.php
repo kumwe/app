@@ -150,6 +150,7 @@ final class HomePageHandlerTest extends TestCase
         );
 
         self::assertSame(200, $response->getStatusCode());
+        self::assertSame('public, no-cache, must-revalidate', $response->getHeaderLine('Cache-Control'));
         self::assertSame(
             'https://cdn.jsdelivr.net',
             $response->getHeaderLine(SecurityHeadersMiddleware::SCRIPT_ORIGIN_HEADER),

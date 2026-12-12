@@ -131,6 +131,7 @@ final readonly class ExtensionContentStudioTargetBindings implements ContentStud
             hash('sha256', $generation),
             $active->definition->canonical,
             $adapters,
+            $active->owner->identifier(),
         );
     }
 }

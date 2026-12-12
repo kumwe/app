@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import AxeBuilder from '@axe-core/playwright';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
 import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
@@ -979,6 +980,24 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
 });
 
+/** A structured title edit must not rewrite the signed Studio field's saved line breaks. */
+async function changeSignedItemTitle(page: Page, summary: string): Promise<void> {
+  const form = page.locator('[data-studio-authoring-fallback-form]');
+  const toggle = page.locator('[data-studio-surface-toggle]');
+  const title = 'Studio product with a new title';
+  await toggle.click();
+  await expect(form.locator('textarea[name="field__summary"]')).toHaveValue(summary);
+  const version = Number(await form.locator('input[name="version"]').inputValue());
+  await form.locator('[data-title-input]').fill(title);
+  await form.locator('button[type="submit"]').click();
+  await expect(form.locator('input[name="version"]')).toHaveValue(String(version + 1));
+  await expect(form.locator('textarea[name="field__summary"]')).toHaveValue(summary);
+  await toggle.click();
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await mode(shellOf(page), 'content');
+  await expect(shellOf(page).getByRole('textbox', { name: 'Title', exact: true })).toHaveValue(title);
+}
+
 /** A signed extension owns one explicit type from its first launch through the accepted item's edit page. */
 test('a signed Studio target only offers its mapped type and saves its item under the same owner', {
   tag: '@packaged-signed-target',
@@ -1057,12 +1076,101 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   await expect(slugField).toHaveValue(slug);
   await expect(shell.getByRole('textbox', { name: 'Title', exact: true })).toHaveValue('Studio product item');
   await expect(summary).toHaveValue(value);
+  await changeSignedItemTitle(page, value);
+  await expect(summary).toHaveValue(value);
   await expectAccessible(page);
 
+  const editPath = new URL(page.url()).pathname;
   const preview = await previewAcceptedItem(page);
   expect(preview.text).toContain(value);
   expect(preview.grids).toEqual([expect.stringContaining('Contributed grid: 2 columns')]);
   await publishAcceptedItem(page, slug);
   await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
   await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
+
+  // Only the isolated distribution owns its extension registry. The full browser matrix shares one
+  // database between projects and must leave the original signed declarations available for each.
+  if (process.env.KUMWE_BROWSER_APP_ROOT) {
+    await verifyPackagedUpgrade(page, editPath, slug, value, control);
+  }
 });
+
+/** Recover the old public page after a refused package, then accept a signed lossless step on the same item. */
+async function verifyPackagedUpgrade(
+  page: Page, editPath: string, slug: string, value: string, control: string,
+): Promise<void> {
+  const fixture = (...args: string[]): string => execFileSync('php', [
+    'tests/Support/prepare-packaged-studio.php', ...args,
+  ], { encoding: 'utf8' });
+  const entry = editPath.split('/')[3] ?? '';
+  const stored = fixture('layout', entry);
+  const previous = JSON.parse(stored) as { revision: string };
+  const grid = 'kumwe.contract-manifest-seven/grid';
+  expect(JSON.parse(stored)).toMatchObject({
+    dependencyLock: { blocks: expect.arrayContaining([{ type: grid, version: '1.0.0', revision: 'grid-block-r1' }]) },
+  });
+
+  const assertUnavailable = async (): Promise<void> => {
+    const response = await page.request.get('/' + slug);
+    expect(response.status()).toBe(503);
+    expect(response.headers()['cache-control']).toContain('no-store');
+    expect(await response.text()).toBe('');
+  };
+
+  fixture('withdraw');
+  await assertUnavailable();
+  await page.goto(editPath);
+  expect(await awaitStudioLaunchSettled(page)).toBe('fallback');
+  await expect(page.locator('#kumwe-studio-content-configuration')).toHaveCount(0);
+  fixture('reject');
+  await assertUnavailable();
+  expect(fixture('layout', entry)).toBe(stored);
+  fixture('recover');
+  await openEditor(page, `${editPath}?surface=studio`);
+  const shell = shellOf(page);
+  const summary = shell.locator(`[data-entry-control="${control}"]`).getByRole('textbox', { name: 'Summary', exact: true });
+  await mode(shell, 'content');
+  await expect(summary).toHaveValue(value);
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
+  const restored = await page.goto(`/${slug}`);
+  expect(restored?.status()).toBe(200);
+  expect(restored?.headers()['cache-control']).toContain('must-revalidate');
+  await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
+  await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
+
+  fixture('upgrade');
+  await assertUnavailable();
+  await openEditor(page, editPath);
+  await mode(shell, 'content');
+  await expect(summary).toHaveValue(value);
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
+  expect(fixture('layout', entry)).toBe(stored);
+  await save(page, 'save-item', [
+    'kumwe.app/item-block-upgrade', 'kumwe.app/item-layout-kept', 'kumwe.app/item-layout-live',
+  ]);
+  expect(fixture('layout', entry, previous.revision)).toBe(stored);
+  const updated = JSON.parse(fixture('layout', entry)) as { revision: string };
+  expect(updated.revision).not.toBe(previous.revision);
+  expect(updated).toMatchObject({
+    dependencyLock: { blocks: expect.arrayContaining([{ type: grid, version: '1.1.0', revision: 'grid-block-r2' }]) },
+    roots: expect.arrayContaining([expect.objectContaining({
+      type: grid, version: '1.1.0', properties: { columns: 2, collapse: 'stack' },
+    })]),
+  });
+  await openEditor(page, editPath);
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
+  const preview = await previewAcceptedItem(page);
+  expect(preview.text).toContain(value);
+  expect(preview.grids).toEqual([expect.stringContaining('Updated grid: 2 columns')]);
+  expect((await page.goto(`/${slug}`))?.status()).toBe(200);
+  await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
+  await expect(page.locator('.studio-preview-extension-grid')).toContainText('Updated grid: 2 columns');
+
+  // The type was provisioned while the original grid was installed. Its generated default never used it.
+  await openEditor(page, '/administrator/content/new?content_type=studio-product');
+  await startFrom(page, /Studio product/u);
+  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'from-type');
+  await mode(shell, 'content');
+  await expect(summary).toHaveValue('');
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
+}

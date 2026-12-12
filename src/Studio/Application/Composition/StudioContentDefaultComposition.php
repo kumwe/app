@@ -151,13 +151,13 @@ final readonly class StudioContentDefaultComposition
      * version, revision and model are unchanged and nothing is persisted. Its stored lock wins for every block
      * type it names. A draft a type save stored with an empty layout locks no block at all, so the default is
      * derived against the deployment's renderable locks as well, and the copy's lock gains exactly the
-     * renderable lock of each composed block type the stored lock does not name. Any other document is
-     * returned as stored, so an authored layout is never replaced.
+     * renderable lock of each composed block type the stored lock does not name. A generated default
+     * may also carry unused locks from its original palette. An extension upgrade must not prevent
+     * opening a new item simply because that unused version is no longer available.
      *
      * @param   stdClass        $blueprint        Stored Blueprint document of the type version.
      * @param   stdClass        $model            Content-model projection handed to the session beside it.
-     * @param   list<stdClass>  $renderableLocks  Exact `{type, version, revision}` locks the deployment renders,
-     *          used only for block types the stored lock does not name.
+     * @param   list<stdClass>  $renderableLocks  Exact `{type, version, revision}` locks the deployment renders.
      *
      * @return  stdClass  The stored document itself, or a copy carrying the derived default roots.
      *
@@ -165,21 +165,40 @@ final readonly class StudioContentDefaultComposition
      */
     public static function presented(stdClass $blueprint, stdClass $model, array $renderableLocks): stdClass
     {
-        if (($blueprint->status ?? null) !== 'draft' || ($blueprint->roots ?? null) !== []) {
+        if (($blueprint->status ?? null) !== 'draft' || !is_array($blueprint->roots ?? null)) {
             return $blueprint;
         }
         $stored = self::blockLocks($blueprint);
-        $roots = self::roots($model, [...$stored, ...$renderableLocks]);
+        $roots = $blueprint->roots;
+        $locks = $stored;
         if ($roots === []) {
+            $roots = self::roots($model, [...$stored, ...$renderableLocks]);
+            $locks = [...$stored, ...self::missingLocks($stored, $renderableLocks, $roots)];
+        }
+        if (
+            is_string($blueprint->revision ?? null) && str_starts_with($blueprint->revision, 'initial-')
+            && ($blueprint->roots === [] || self::untouched($blueprint, $model, $roots))
+        ) {
+            // The derived layout uses only the section and field types. Never replace a lock the
+            // layout uses, an explicit integrity pin or any authored revision.
+            $used = self::composedTypes($roots);
+            $live = array_column($renderableLocks, null, 'type');
+            $locks = array_values(array_filter($locks, static function (stdClass $lock) use ($used, $live): bool {
+                $type = $lock->type ?? null;
+                return !is_string($type) || isset($used[$type]) || property_exists($lock, 'integrity')
+                    || (($live[$type]->version ?? null) === ($lock->version ?? null)
+                        && ($live[$type]->revision ?? null) === ($lock->revision ?? null));
+            }));
+        }
+        if ($roots === $blueprint->roots && $locks === $stored) {
             return $blueprint;
         }
         $presented = clone $blueprint;
         $presented->roots = $roots;
-        $added = self::missingLocks($stored, $renderableLocks, $roots);
-        if ($added !== []) {
+        if ($locks !== $stored) {
             $lock = $blueprint->dependencyLock ?? null;
             $lock = $lock instanceof stdClass ? clone $lock : new stdClass();
-            $lock->blocks = [...$stored, ...$added];
+            $lock->blocks = $locks;
             $presented->dependencyLock = $lock;
         }
 
@@ -275,10 +294,35 @@ final readonly class StudioContentDefaultComposition
      */
     private static function missingLocks(array $stored, array $renderableLocks, array $roots): array
     {
+        $composed = self::composedTypes($roots);
+        $named = self::lockedVersions($stored);
+        $missing = [];
+        foreach ($renderableLocks as $lock) {
+            $type = $lock->type ?? null;
+            if (is_string($type) && isset($composed[$type]) && !isset($named[$type])) {
+                $missing[] = $lock;
+                $named[$type] = '';
+            }
+        }
+
+        return $missing;
+    }
+
+    /**
+     * Identify the section and its direct field children in the generated default.
+     *
+     * @param   array<mixed>  $roots  Derived default roots or a saved copy verified against them.
+     *
+     * @return  array<string, true>  Block types used by this default.
+     *
+     * @since   2.0.0
+     */
+    private static function composedTypes(array $roots): array
+    {
         $composed = [];
         foreach ($roots as $root) {
             $nodes = [$root];
-            $slots = $root->slots ?? null;
+            $slots = $root instanceof stdClass ? ($root->slots ?? null) : null;
             foreach ($slots instanceof stdClass ? get_object_vars($slots) : [] as $children) {
                 foreach (is_array($children) ? $children : [] as $child) {
                     $nodes[] = $child;
@@ -291,17 +335,8 @@ final readonly class StudioContentDefaultComposition
                 }
             }
         }
-        $named = self::lockedVersions($stored);
-        $missing = [];
-        foreach ($renderableLocks as $lock) {
-            $type = $lock->type ?? null;
-            if (is_string($type) && isset($composed[$type]) && !isset($named[$type])) {
-                $missing[] = $lock;
-                $named[$type] = '';
-            }
-        }
 
-        return $missing;
+        return $composed;
     }
 
     /**

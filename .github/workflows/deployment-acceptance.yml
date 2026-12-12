@@ -31,7 +31,7 @@ permissions:
   attestations: read
 
 env:
-  KUMWE_RELEASE_VERSION: ${{ inputs.release-version || '2.0.0-beta.1' }}
+  KUMWE_RELEASE_VERSION: ${{ inputs.release-version || '2.0.0-rc.1' }}
   KUMWE_RELEASE_COMMIT: ${{ inputs.ref || github.sha }}
 
 jobs:
@@ -65,7 +65,7 @@ jobs:
       APP_BASE_URL: https://127.0.0.1:18081
       APP_TRUSTED_HOSTS: 127.0.0.1,localhost
       EXTENSIONS_ALLOW_UNSIGNED_LOCAL: 'false'
-      KUMWE_RELEASE: ${{ inputs.release-version || '2.0.0-beta.1' }}
+      KUMWE_RELEASE: ${{ inputs.release-version || '2.0.0-rc.1' }}
       DB_DRIVER: mariadb
       DB_HOST: 127.0.0.1
       DB_PORT: '3306'
@@ -327,7 +327,11 @@ jobs:
           # Install the signed target only after the untouched blank-site journey has passed.
           KUMWE_STUDIO_CONTENT_TARGETS="$(php tests/Support/prepare-packaged-studio.php)"
           export KUMWE_STUDIO_CONTENT_TARGETS
-          npx playwright test --project=desktop-chromium --grep @packaged-signed-target --retries=0
+          # Run the full serial authoring spec against this same ZIP, including the signed lifecycle.
+          npx playwright test 'studio-authoring\.spec\.ts$' --project=desktop-chromium --retries=0
+          npx playwright test 'studio-authoring-right-to-left\.spec\.ts$' --retries=0 \
+            --project=desktop-chromium-he --project=desktop-chromium-ar \
+            --project=mobile-chromium-he --project=mobile-chromium-ar
 
       - name: Record completed exact-byte qualification
         if: inputs.release-artifact != ''
@@ -755,46 +759,15 @@ jobs:
           echo "KUMWE_ACCEPTANCE_ASSET_MANIFEST=$asset_manifest" >> "$GITHUB_ENV"
           unset refreshed_cli_token
 
-      - name: Exercise Redis and durable automation
+      - name: Exercise Redis, one-shot commands and unattended automation
+        timeout-minutes: 5
         shell: bash
         run: |
           set -euo pipefail
           redis_response="$(docker compose --file compose.production.yaml exec -T redis sh -euc \
             'redis-cli --no-auth-warning -a "$(cat /run/secrets/redis_password)" ping')"
           [[ "$redis_response" == PONG ]]
-          docker compose --file compose.production.yaml --profile automation stop worker scheduler
-          automation_output="$(docker compose --file compose.production.yaml exec -T \
-            --env "KUMWE_ACCEPTANCE_CLI_TOKEN=$KUMWE_ACCEPTANCE_CLI_TOKEN" \
-            app /usr/local/bin/kumwe-entrypoint sh -euc '
-              umask 077
-              token_file="$(mktemp)"
-              trap '\''rm -f "$token_file"'\'' EXIT
-              printf %s "$KUMWE_ACCEPTANCE_CLI_TOKEN" > "$token_file"
-              php bin/kumwe automation create \
-                --site=default \
-                --token-file="$token_file" \
-                --name=deployment-acceptance \
-                --cron="0 0 1 1 *" \
-                --timezone=UTC \
-                --job=system.sessions.purge \
-                --payload="{}" \
-                --queue=deployment-acceptance \
-                --first-run="$(date -u +%Y-%m-%dT%H:%M:00Z)"
-              php bin/kumwe schedule:run >&2
-              php bin/kumwe queue:work --queue=deployment-acceptance --once >&2
-              php bin/kumwe automation jobs --site=default --token-file="$token_file"
-            ')"
-          # Other maintenance schedules may become due during this run. Verify our own occurrence.
-          jq --slurp --exit-status '
-            .[0].id as $schedule
-            | ($schedule | type == "string" and length > 0)
-              and ([.[1].items[] | select(.schedule_id == $schedule)]
-                | length == 1 and .[0].queue == "deployment-acceptance"
-                  and .[0].job_type == "system.sessions.purge" and .[0].status == "completed")
-          ' <<< "$automation_output"
-          unset automation_output
-          docker compose --file compose.production.yaml --profile automation \
-            up --detach --wait worker scheduler
+          bash tools/automation-deployment-acceptance.sh exercise
 
       - name: Restart services and verify persistence
         shell: bash
@@ -840,6 +813,9 @@ jobs:
             --header "Kumwe-Site: default" \
             "http://127.0.0.1:18080/api/v1/content/$api_content_id" >/dev/null
           unset persistence_api_token
+
+      - name: Verify the same completed automation job survived restart
+        run: bash tools/automation-deployment-acceptance.sh verify
 
       - name: Install database recovery client
         uses: ./.github/actions/database-client
