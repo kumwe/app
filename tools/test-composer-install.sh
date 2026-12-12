@@ -14,6 +14,10 @@ cleanup() {
         kill "$server_pid" 2>/dev/null || true
         wait "$server_pid" 2>/dev/null || true
     fi
+    if [[ -n "${watcher_pid:-}" ]]; then
+        kill "$watcher_pid" 2>/dev/null || true
+        wait "$watcher_pid" 2>/dev/null || true
+    fi
     rm -rf -- "$scratch"
 }
 trap cleanup EXIT
@@ -116,14 +120,25 @@ test "$(stat -c %a .env)" = 600
             throw new RuntimeException("Unexpected value for " . $key);
         }
     }
+    // The PR also exercises the previous public version, whose installer predates isolated namespaces.
+    if ($argv[2] === "candidate" || version_compare($argv[1], "2.0.0-rc.1", ">")) {
+        $deployment = $config->string("KUMWE_DEPLOYMENT_ID");
+        if (!preg_match("/^installation-[a-f0-9]{16}$/D", $deployment)
+            || $config->string("REDIS_NAMESPACE") !== "kumwe." . $deployment
+        ) {
+            throw new RuntimeException("Expected a Redis namespace unique to this installation.");
+        }
+    }
     $secret = $config->string("APP_SECRET");
     $signing = $config->string("EXTENSION_RUNTIME_SIGNING_KEY");
     if ($secret === $signing || strlen($secret) < 48 || strlen($signing) < 48) {
         throw new RuntimeException("Expected independent generated secrets.");
     }
-' "$version"
+' "$version" "$source_kind"
 
-# A new process must boot from the on-disk configuration alone.
+# New processes must boot from the on-disk configuration alone.
+"${clean[@]}" php bin/kumwe extension:runtime:watch --once >../startup.log 2>&1
+"${clean[@]}" php bin/kumwe app:health >>../startup.log 2>&1
 "${clean[@]}" php -S 127.0.0.1:18087 -t public public/index.php >../server.log 2>&1 &
 server_pid=$!
 base=http://localhost:18087
@@ -133,6 +148,26 @@ request() {
 echo 'Checking liveness and readiness'
 [[ "$(request --retry 10 --retry-connrefused "$base/health/live")" == 200 ]]
 [[ "$(request "$base/health/ready")" == 200 ]]
+# Simulate a missing local marker on the disposable replica instead of sleeping through
+# its 30-second expiry. Only the supervised watcher can restore it during this check.
+marker=storage/cache/extensions.json.ready
+mv "$marker" ../startup.ready
+[[ "$(request "$base/health/ready")" == 503 ]]
+"${clean[@]}" KUMWE_PROCESS_ID=runtime-watcher php bin/kumwe extension:runtime:watch --interval=1 \
+    >../watcher.log 2>&1 &
+watcher_pid=$!
+wait_for_watcher() {
+    local deadline=$((SECONDS + 15))
+    while [[ ! -s "$marker" ]]; do
+        if ! kill -0 "$watcher_pid" 2>/dev/null || (( SECONDS >= deadline )); then
+            echo 'The runtime watcher failed to publish readiness.' >&2
+            return 1
+        fi
+        sleep 0.2
+    done
+    [[ "$(request "$base/health/ready")" == 200 ]]
+}
+wait_for_watcher
 echo 'Signing in with the new administrator and opening the protected editor'
 [[ "$(request --cookie-jar ../cookies "$base/administrator/login")" == 200 ]]
 sed -n 's/.*name="_csrf" value="\([^"]*\)".*/\1/p' ../body | tr -d '\n' >../csrf
@@ -143,4 +178,7 @@ test -s ../csrf
 grep -q $'\tkumwe_administrator\t' ../cookies
 [[ "$(request --cookie ../cookies "$base/administrator/content/new")" == 200 ]]
 grep -q 'name="_csrf"' ../body
+# A one-shot watcher would pass startup but leave the replica unready later.
+mv "$marker" ../first-watch.ready
+wait_for_watcher
 echo "Verified interactive kumwe/app $version deployment from $source_kind."

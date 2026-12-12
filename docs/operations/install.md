@@ -123,9 +123,9 @@ composer create-project --no-dev --prefer-dist kumwe/app /srv/kumwe "${version#v
 
 The post-create hook asks for the canonical HTTPS URL, initial site-content and business-demo profiles,
 MariaDB/MySQL/PostgreSQL connection, table prefix and Redis connection. It generates independent secrets
-locally and writes `.env` with mode `0600`. Confirm the migration and administrator prompts to run
-`database:migrate` and `user:create-admin` immediately. Sign in at `/administrator` and verify
-`/health/live` and `/health/ready` before routing traffic.
+locally, assigns this installation a Redis namespace and writes `.env` with mode `0600`. Confirm the
+migration and administrator prompts to run `database:migrate` and `user:create-admin` immediately.
+Then [start the native services](#native-services) before routing traffic.
 
 With `--no-interaction`, Composer installs the project without creating `.env`. Supply production
 settings externally and run the two CLI commands, or finish setup in a protected terminal:
@@ -149,11 +149,7 @@ Requirements for a native installation:
 - a supported database and Redis 8 endpoint;
 - writable `storage/` and `extensions/` for the PHP-FPM service account;
 - a web server whose only document root is `/srv/kumwe/public`;
-- separate long-running `queue:work` and `schedule:run --loop` services.
-
-Give each native long-running service a stable, distinct `KUMWE_PROCESS_ID` override (for example,
-`application-runtime`, `queue-worker`, and `scheduler`). Keep the generated deployment and replica
-identities stable for that deployment; concurrently running replicas must use distinct replica IDs.
+- a service supervisor for the runtime watcher, workers and scheduler.
 
 Composer scripts never run with a web-server identity or an unrestricted database administrator account. After installation, remove interactive shell access that is not operationally required and protect `.env` from the web server and backups according to the site's secret policy.
 
@@ -166,7 +162,7 @@ The ZIP contains production dependencies and is intended for hosts that cannot r
 3. Extract into a new versioned directory, never over a running release.
 4. Run `php bin/kumwe-install` in a protected terminal.
 5. Set the web document root to the extracted `public/` directory.
-6. Configure worker and scheduler services, then run the [deployment acceptance](deploy.md#post-deployment-acceptance).
+6. [Start the native services](#native-services) and run the [deployment acceptance](deploy.md#post-deployment-acceptance).
 
 Example extraction:
 
@@ -181,6 +177,39 @@ php bin/kumwe-install
 ```
 
 Keep `.env`, media, extension packages, sessions, logs, and other persistent state outside disposable release directories where the host permits. Use an atomic symlink or release switch for upgrades.
+
+## Native services
+
+For Composer and ZIP deployments, run the following checks from each migrated release directory
+as the PHP service account. Require both commands to succeed before admitting traffic.
+
+```bash
+php bin/kumwe extension:runtime:watch --once
+php bin/kumwe app:health
+```
+
+Supervise the following command on **each web replica**. Use the web process's release directory,
+configuration, replica identity and writable local runtime cache. Restart it on failure and switch it
+with the web process on every deployment.
+
+```bash
+KUMWE_PROCESS_ID=runtime-watcher php bin/kumwe extension:runtime:watch --interval=10
+```
+
+The watcher verifies the runtime and refreshes a signed local marker. The startup check alone leaves
+`/health/ready` returning 503 once that marker is over 30 seconds old. Check readiness through the proxy
+at startup and again after the first 30 seconds. The production PHP-FPM image starts its own watcher.
+
+Supervise `queue:work` and `schedule:run --loop` separately. Give every long-running service a distinct,
+stable `KUMWE_PROCESS_ID`. Keep the deployment identity stable and use a distinct replica ID for each
+concurrent replica.
+
+Keep one stable `REDIS_NAMESPACE` across all processes and replicas of an installation. When independent
+installations share a Redis database, give each a different namespace even if their SQL table prefixes
+differ. The interactive installer sets this for new configurations. For existing or manually provisioned
+sites, check the effective value before sharing Redis. An omitted value defaults to `kumwe.app`.
+Coordinate any change across all processes during a maintenance window. A new prefix cannot see the
+previous cache, rate limits or leases.
 
 ## Complete installation checklist
 

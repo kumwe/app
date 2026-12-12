@@ -14,6 +14,16 @@ Entries cite the commits that carried them. Version 2.0.0 is not released, so ev
 
 ## [Unreleased]
 
+### Release candidate acceptance fixes
+
+- Return the same uncacheable denial for missing and inaccessible portal records.
+- Keep the liveness endpoint available during a database or Redis outage. Defer connection setup until
+  first use and apply the session settings again on reconnect. The CLI health check reports failure
+  even when dependencies are unavailable at startup.
+- Give each new interactive installation its own Redis namespace to prevent shared cache entries across sites.
+  Preserve existing configurations. Document per-replica runtime supervision and verify that the watcher
+  restores readiness on successive passes after installation.
+
 ### Release candidate 1
 
 - Select the rc channel and reject cross-channel tags before publishing images. Keep the stable aliases

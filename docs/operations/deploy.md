@@ -107,7 +107,11 @@ curl --fail --silent http://127.0.0.1:8080/health/live
 curl --fail --silent http://127.0.0.1:8080/health/ready
 ```
 
-`/health/live` proves only that the HTTP process responds. `/health/ready` verifies database connectivity and the required migration ledger. Use readiness as the traffic gate; do not restart a healthy process merely because an external dependency is briefly unavailable.
+Use `/health/live` for HTTP liveness and `/health/ready` to gate traffic on a fresh, verified local
+runtime. Run `php bin/kumwe app:health` inside the replica for a live check of the database, migration
+ledger, Redis and runtime authority. The PHP-FPM image starts the runtime watcher automatically.
+[Native installations](install.md#native-services) need one supervised watcher per web replica.
+See the [health contract](monitoring.md#health-contract) for what each check covers.
 
 ## Post-deployment acceptance
 
