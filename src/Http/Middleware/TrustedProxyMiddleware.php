@@ -132,7 +132,9 @@ final readonly class TrustedProxyMiddleware implements MiddlewareInterface
         }
 
         if ($forwarded->host !== null) {
-            $uri = $uri->withHost($forwarded->host);
+            // The parser returns bare IPs. RFC 3986 requires brackets around an IPv6 URI host.
+            $host = $forwarded->host;
+            $uri = $uri->withHost(str_contains($host, ':') ? '[' . $host . ']' : $host);
         }
 
         if ($forwarded->authoritySupplied) {
@@ -141,28 +143,9 @@ final readonly class TrustedProxyMiddleware implements MiddlewareInterface
             $uri = $uri->withPort(null);
         }
 
-        $host = $this->hostHeader($uri->getHost(), $uri->getPort());
-
+        // PSR-7 synchronizes Host from the final URI, including any non-default port.
         return $request
             ->withUri($uri, false)
-            ->withHeader('Host', $host)
             ->withAttribute(self::ATTRIBUTE_CLIENT_ADDRESS, $forwarded->clientAddress);
-    }
-
-    /**
-     * Render a host and port as a `Host` header value.
-     *
-     * @param   string  $host  Host name or IP address; an IPv6 literal is bracketed before use.
-     * @param   ?int    $port  Port to append, or null when the scheme's default port applies.
-     *
-     * @return  string  The header value, with a port appended only when one was given.
-     *
-     * @since   2.0.0
-     */
-    private function hostHeader(string $host, ?int $port): string
-    {
-        $host = str_contains($host, ':') ? '[' . $host . ']' : $host;
-
-        return $port === null ? $host : $host . ':' . $port;
     }
 }
