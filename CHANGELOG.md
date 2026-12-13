@@ -14,6 +14,11 @@ the exact commit and packages in each candidate.
 
 ## [Unreleased]
 
+### Security
+
+- Require Laminas Diactoros 3.10.1 or later in the 3.x series to address
+  [PKSA-yzqp-9p72-qzk2](https://github.com/laminas/laminas-diactoros/security/advisories/GHSA-j3w3-jvjp-wgcf).
+
 ### Deployment, data continuity and machine access
 
 - Preserve saved RC1 and RC2 Studio Blueprints when the built-in renderer, templates, browser assets
