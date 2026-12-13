@@ -100,7 +100,8 @@ final class TrustedProxyMiddlewareTest extends TestCase
 
         self::assertSame('2001:db8::99', $captured->getAttribute(TrustedProxyMiddleware::ATTRIBUTE_CLIENT_ADDRESS));
         self::assertSame('https', $captured->getUri()->getScheme());
-        self::assertSame('2001:db8:1::10', $captured->getUri()->getHost());
+        self::assertSame('[2001:db8:1::10]', $captured->getUri()->getHost());
+        self::assertSame('https://[2001:db8:1::10]/path', (string) $captured->getUri());
         self::assertNull($captured->getUri()->getPort());
         self::assertSame('[2001:db8:1::10]', $captured->getHeaderLine('Host'));
     }
@@ -116,8 +117,39 @@ final class TrustedProxyMiddlewareTest extends TestCase
         );
 
         self::assertSame('2001:db8:ffff::5', $captured->getAttribute(TrustedProxyMiddleware::ATTRIBUTE_CLIENT_ADDRESS));
-        self::assertSame('2001:db8:2::5', $captured->getUri()->getHost());
+        self::assertSame('[2001:db8:2::5]', $captured->getUri()->getHost());
+        self::assertSame('https://[2001:db8:2::5]/path', (string) $captured->getUri());
         self::assertSame('[2001:db8:2::5]', $captured->getHeaderLine('Host'));
+    }
+
+    public function testForwardedIpv6AuthorityKeepsTheNonDefaultPortExactlyOnce(): void
+    {
+        $captured = $this->process(
+            $this->request('10.20.0.10')->withHeader(
+                'Forwarded',
+                'for=203.0.113.5;proto=https;host="[2001:db8:2::5]:8443"',
+            ),
+            ['10.20.0.10'],
+        );
+
+        self::assertSame('https://[2001:db8:2::5]:8443/path', (string) $captured->getUri());
+        self::assertSame(['[2001:db8:2::5]:8443'], $captured->getHeader('Host'));
+    }
+
+    public function testSchemeOnlyForwardingPreservesAnAlreadyBracketedIpv6Host(): void
+    {
+        $request = (new ServerRequestFactory())->createServerRequest(
+            'GET',
+            'http://[2001:db8::1]:8080/path',
+            ['REMOTE_ADDR' => '10.20.0.10'],
+        );
+        $captured = $this->process(
+            $request->withHeader('Forwarded', 'for=203.0.113.5;proto=https'),
+            ['10.20.0.10'],
+        );
+
+        self::assertSame('https://[2001:db8::1]/path', (string) $captured->getUri());
+        self::assertSame(['[2001:db8::1]'], $captured->getHeader('Host'));
     }
 
     public function testMalformedTrustedMetadataIsDiscardedAtomically(): void

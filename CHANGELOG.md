@@ -18,6 +18,7 @@ the exact commit and packages in each candidate.
 
 - Require Laminas Diactoros 3.10.1 or later in the 3.x series to address
   [PKSA-yzqp-9p72-qzk2](https://github.com/laminas/laminas-diactoros/security/advisories/GHSA-j3w3-jvjp-wgcf).
+  Preserve IPv6 brackets in public URLs and Host headers behind trusted proxies.
 
 ### Deployment, data continuity and machine access
 
