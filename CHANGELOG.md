@@ -22,8 +22,8 @@ the exact commit and packages in each candidate.
 
 ### Deployment, data continuity and machine access
 
-- Preserve saved RC1 and RC2 Studio Blueprints when the built-in renderer, templates, browser assets
-  and site presentation are unchanged. Reopen active editing sessions after upgrading.
+- Preserve saved RC1, RC2 and RC3 Studio Blueprints across binary-only upgrades and the reviewed
+  Vite 8.4.2 rebuild of the built-in theme. Keep the same site presentation and reopen Studio after upgrading.
 - Start the dedicated exports worker with the automation profile. Forward the selected business
   profile and Studio browser origin. Preserve existing key rings during upgrades.
 - Count a scheduled backup as successful after verification and configured offsite transfer.

@@ -23,11 +23,28 @@ final readonly class StudioBuiltInThemeRelease
     private const string RC_RENDERER = 'd74cff74f2a403327098d3578c7e37e6e82f95de6a7e4a4d6f58af0260ee9272';
 
     /**
+     * Prior built-in revisions accepted by one exact replacement theme, before applying site settings.
+     *
+     * Vite 8.4.2 repackaged the site entry and shared validation chunk. The renderer, templates and
+     * CSS stayed identical. Pin the complete target digest so a further change requires review.
+     *
+     * @var    array<string, list<string>>
+     * @since  2.0.0
+     */
+    private const array REVIEWED_REBUILDS = [
+        '8526494c5b2d9e4169f69b2feaa97c7001ef4e14a270c830871dbf5e06ef6e4b' => [
+            'fa55d4af1f95e9cd063910584933402452ac96aed355bc7a6fa88845dbbb396c', // RC1, v1
+            'b46f9947eebef408c23fe1e4566f565528bfb098dd1967cfd506992883f484f2', // RC2, v1
+            'e7861fdaa948ae4e01a9f655bf9a4a8224a3fb8d91daf2345b648f2d77102227', // RC3, v2
+        ],
+    ];
+
+    /**
      * Capture a digest already derived from trusted deployment bytes.
      *
      * @param  string        $revision            Digest of the built-in renderer, templates and assets.
      * @param  string        $applicationRelease  Exact binary release for live host-session invalidation.
-     * @param  list<string>  $legacyRevisions     Verified RC1 and RC2 coordinates for the same bytes.
+     * @param  list<string>  $legacyRevisions     Prior revisions verified for this deployment.
      *
      * @since  2.0.0
      */
@@ -47,8 +64,8 @@ final readonly class StudioBuiltInThemeRelease
      * The site entry follows its closed file, CSS, asset, static-import, and dynamic-import graph.
      * Administrator and portal assets do not invalidate a public-theme lock. A manifest-less deployment
      * binds the fallback stylesheet instead. The renderer digest covers code outside those trees.
-     * RC1 and RC2 used the binary release as a proxy for renderer identity. Recompute those exact
-     * coordinates only for the reviewed renderer, using the live template and asset digests.
+     * RC1 and RC2 used the binary release as a proxy for renderer identity. Outside a reviewed
+     * rebuild, reconstruct their locks only for the original renderer with identical assets and templates.
      *
      * @param   string                   $root      Absolute App repository/deployment root.
      * @param   string                   $release   Immutable configured application release.
@@ -78,8 +95,13 @@ final readonly class StudioBuiltInThemeRelease
             'templates' => $digester->digest($root . '/templates/site'),
             'assets' => self::assetDigests($root),
         ];
-        $legacy = [];
-        if (hash_equals(self::RC_RENDERER, $renderer)) {
+        $revision = hash('sha256', json_encode([
+            'contract' => 'kumwe.app/built-in-site-theme-v2',
+            'renderer' => $renderer,
+            ...$payload,
+        ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
+        $legacy = self::REVIEWED_REBUILDS[$revision] ?? [];
+        if ($legacy === [] && hash_equals(self::RC_RENDERER, $renderer)) {
             foreach (['2.0.0-rc.1', '2.0.0-rc.2'] as $previous) {
                 $legacy[] = hash('sha256', json_encode([
                     'contract' => 'kumwe.app/built-in-site-theme-v1',
@@ -88,11 +110,6 @@ final readonly class StudioBuiltInThemeRelease
                 ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
             }
         }
-        $revision = hash('sha256', json_encode([
-            'contract' => 'kumwe.app/built-in-site-theme-v2',
-            'renderer' => $renderer,
-            ...$payload,
-        ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
 
         return new self($revision, $release, $legacy);
     }
