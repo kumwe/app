@@ -2647,8 +2647,7 @@ var Ko = { exports: {} };
 		]);
 	});
 })(Ko);
-var Ei = Ko.exports;
-var xi = /* @__PURE__ */ Ke(Ei);
+var xi = /* @__PURE__ */ Ke(Ko.exports);
 var Bi = class {
 	/**
 	* Show web notification
@@ -2805,8 +2804,7 @@ var Xo = { exports: {} };
 		return t;
 	});
 })(Xo);
-var Si = Xo.exports;
-var Ii = /* @__PURE__ */ Ke(Si);
+var Ii = /* @__PURE__ */ Ke(Xo.exports);
 function yt(n, e) {
 	return n.map((t) => {
 		const o = A(e) ? e(t.tool) : e;
@@ -2826,8 +2824,7 @@ function _i(n, e) {
 	const t = {};
 	for (const o in n) {
 		if (!Object.prototype.hasOwnProperty.call(n, o)) continue;
-		const i = n[o];
-		t[o] = wt(i, Ai(e[o]) ? e[o] : e);
+		t[o] = wt(n[o], Ai(e[o]) ? e[o] : e);
 	}
 	return t;
 }
@@ -3184,8 +3181,7 @@ var Vo = { exports: {} };
 		]).default;
 	});
 })(Vo);
-var ji = Vo.exports;
-var Hi = /* @__PURE__ */ Ke(ji);
+var Hi = /* @__PURE__ */ Ke(Vo.exports);
 var U = null;
 function Et() {
 	U || (U = new Hi());
@@ -4892,8 +4888,7 @@ var sn = { exports: {} };
 		}]).default;
 	});
 })(sn);
-var bs = sn.exports;
-var vs = /* @__PURE__ */ Ke(bs);
+var vs = /* @__PURE__ */ Ke(sn.exports);
 var ks = class {
 	constructor() {
 		this.registeredShortcuts = /* @__PURE__ */ new Map();
@@ -10767,8 +10762,7 @@ var Ia = class extends E {
 	*/
 	enableInputsEmptyMark() {
 		function e(t) {
-			const o = t.target;
-			Do(o);
+			Do(t.target);
 		}
 		this.readOnlyMutableListeners.on(this.nodes.wrapper, "input", e), this.readOnlyMutableListeners.on(this.nodes.wrapper, "focusin", e), this.readOnlyMutableListeners.on(this.nodes.wrapper, "focusout", e);
 	}
