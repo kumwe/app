@@ -22,7 +22,8 @@ implement and call only the canonical `Kumwe\\Extension` contracts.
 
 ## Pre-stable reset
 
-The extraction is a deliberate reset before the first supported 2.0 alpha. Earlier development fixtures
-and classifications described App-owned types and are not executable compatibility inputs. Development
-installations made before this boundary must reinstall and rebaseline as described in
-[`docs/operations/upgrade.md`](../operations/upgrade.md).
+The SDK extraction changed contract ownership before the first 2.0 alpha. Earlier development
+fixtures describe App-owned types and cannot verify the SDK contracts. Installations from before
+the extraction require a [fresh installation](../operations/upgrade.md#pre-stable-20-development-reset).
+The [App upgrade guarantee](../operations/upgrade.md#upgrade-policy) starts with stable `2.0.0`.
+The SDK retains its own versioned extension contracts.
