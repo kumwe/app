@@ -2,6 +2,66 @@
 
 ## Current position
 
+**15 December 2026.** [App RC3](https://github.com/kumwe/app/releases/tag/v2.0.0-rc.3) at
+[`2241a963`](https://github.com/kumwe/app/commit/2241a963fd4600b8c8e3623f4119279593a28bd6)
+passed all ten [release jobs](https://github.com/kumwe/app/actions/runs/49109170321), including
+Composer and ZIP installation, deployment and resilience on MariaDB, MySQL and PostgreSQL, and
+installation from Packagist. [Scheduled CI](https://github.com/kumwe/app/actions/runs/49323285196),
+[browser checks](https://github.com/kumwe/app/actions/runs/49350550234) and
+[recovery](https://github.com/kumwe/app/actions/runs/49353604460) also passed on that commit.
+Check [published releases](https://github.com/kumwe/app/releases) for later builds.
+
+**Stable `2.0.0` will be the first guaranteed upgrade baseline.** Keep rehearsing migrations on
+populated sites while the architecture evolves. An intentional break between prereleases may
+require a fresh install, including when moving from an RC to stable. Preserving every prerelease
+is outside the v2 release criteria. See the [upgrade policy](../operations/upgrade.md#upgrade-policy)
+and [how to handle a failed rehearsal](../development.md#upgrade-rehearsals).
+
+### Work towards stable
+
+1. **Improve Studio usability upstream.** Keep the [current App integration](studio-integration.md#current-app-pin)
+   on Studio beta.14, Producer 0.9.0 and Extension SDK 0.4.2. [Studio beta.15](https://github.com/kumwe/studio/releases/tag/studio-v0.1.0-beta.15)
+   introduced the illustrated block library. Use the [Playground](https://studio.kumwe.net/) to
+   simplify how authors find, insert, move and edit blocks. Bring those changes into App once the
+   product owner is satisfied with the editing experience and selects a Studio release.
+2. **Continue maintenance in parallel.** Use the [App #176](https://github.com/kumwe/app/pull/176)
+   asset rebuild to check that saved layouts still open and render. Restore
+   [Composer dependency updates](https://github.com/kumwe/app/actions/runs/49210381733).
+   [Extension SDK #30](https://github.com/kumwe/extension-sdk/pull/30) fixed the verifier's handling
+   of expired evidence. Its [run](https://github.com/kumwe/extension-sdk/actions/runs/49517814618)
+   checked historical receipts and skipped both full package tests. Verify the current package set
+   separately and retain the archives needed to repeat that check. This SDK work can proceed
+   independently of App release qualification.
+3. **Integrate the selected editor.** Align Producer first, then the Extension SDK, then App's eight
+   Studio packages, assets and translations. Align the Playground's PHP preview with Producer.
+   Complete the [packaged authoring journey](../studio-composition-authoring.md#implementation-sequence-and-outstanding-work)
+   from creation through publication, including extension targets, controls, withdrawal and migration.
+   The full `STUDIO-PROD-015` journey remains open.
+4. **Qualify and publish stable.** Check the integrated candidate against the supported databases,
+   browser and language suites, access controls, signed extensions and recovery procedures. Publish
+   the supported configuration and limitations. Follow the [stable release procedure](../operations/release-verification.md#release-identity-and-authority)
+   to align the version, clear the RC channel and tag the maintainer-approved commit after successful
+   `master` CI. Qualify the tagged artifacts before publication.
+
+### Business applications and native clients
+
+The [Extension SDK](../extensions.md) already supports trusted PHP extensions in v2. A useful first
+commercial pilot would take the [VDM demonstration](../demonstration.md) from customer acceptance
+of a quotation through invoicing, payment and reporting. Check customer isolation, safe retries
+and recovery under a representative workload before making service commitments.
+
+The [Dart SDK](https://github.com/kumwe/dart-sdk) is in development for external API clients.
+Start by testing its [error reader](https://github.com/kumwe/dart-sdk/blob/main/lib/src/problem/problem_registry.dart)
+against the [current REST generation](../../api/openapi/generations.json). RC3's
+[problem registry](../../api/problem-details/generations/1.1.0.json) lists `problems` while the
+reader expects `entries` and separate retry classes. Align these fixtures and retry decisions now.
+Under [ADR 0009](decisions/0009-native-client-platform-and-the-authentication-link.md),
+native discovery, email-link sign-in, session renewal, guest access and web handoff belong to v3.
+Verify those contracts in App and the SDK before starting the [Flutter client](https://github.com/kumwe/client).
+Both the pilot and Flutter can proceed after stable v2.
+
+## Earlier candidates
+
 [RC1](https://github.com/kumwe/app/releases/tag/v2.0.0-rc.1) shipped from
 [94c80023](https://github.com/kumwe/app/commit/94c80023cf4f4309ed41e3b8def4517a41b10969).
 All ten [release jobs](https://github.com/kumwe/app/actions/runs/49010213772) passed, including
@@ -11,13 +71,8 @@ subsequently corrected portal denials, startup during dependency outages and fre
 The [automatic tag](https://github.com/kumwe/app/actions/runs/49036364824) for that commit is
 [`v2.0.0-rc.2`](https://github.com/kumwe/app/tree/v2.0.0-rc.2). See its
 [release run](https://github.com/kumwe/app/actions/runs/49036384882) for qualification and publication.
-On an existing RC1 site, verify saved Studio Blueprints before cutover. A change of App release
-can invalidate the built-in theme lock even when the health endpoint reports ready.
-
-The rc channel numbers candidates automatically after successful master push CI. Check
-[published releases](https://github.com/kumwe/app/releases) for available versions and
-[verify the signed artifacts](../operations/release-verification.md) before deployment.
-The maintainer selects stable separately. Existing RC tags remain immutable.
+RC3 addressed the built-in theme lock issue found when testing saved RC1 and RC2 Blueprints.
+When rehearsing a change, verify saved pages as well as the health endpoint.
 
 ### What shipped in beta.7
 
@@ -472,6 +527,9 @@ historical released-candidate evidence.
 ---
 
 ## How to update this file
+
+Update [Current position](#current-position) with the released baseline, evidence and next decisions.
+The instructions below apply only when maintaining the historical programme records.
 
 The phase board, the open-work table, the Gate B criteria and the ledger snapshot are generated. To move
 them, edit [`acceptance-record.json`](acceptance-record.json) (and [`findings.json`](findings.json) when a

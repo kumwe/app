@@ -396,6 +396,12 @@ editor view while preserving the stored revision, every block in use and all int
 
 ## Implementation sequence and outstanding work
 
+Studio usability work continues in [Studio](https://github.com/kumwe/studio) and its
+[Playground](https://studio.kumwe.net/). Keep the existing App integration working while authors
+try the revised controls. Once the product owner is satisfied with the editing experience, adopt
+the selected release in the [coordinated order](roadmap/STATUS.md#work-towards-stable).
+An upstream beta release alone does not trigger an App update.
+
 The earlier S-G1 through S-G7 milestones cover the contract, contextual launch, workspace state,
 existing-item and existing-type flows, blank creation and the three save outcomes. The test suites
 above exercise those flows. The remaining S-G8 contribution work is tracked under the extension

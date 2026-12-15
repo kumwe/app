@@ -14,6 +14,17 @@ Performance evidence uses bounded concurrent samples. Record the workload, sampl
 hardware and limitations. Neither a 24-hour run nor a 72-hour endurance run is a release prerequisite.
 Do not add one. Measured samples support an estimate, not an enterprise capacity guarantee.
 
+## Release priorities — 2026-12-15
+
+Follow the [current roadmap](docs/roadmap/STATUS.md#current-position). Keep the existing Studio
+integration working while usability work continues upstream. Advance the coordinated pins once
+the product owner selects the editor release for App.
+
+Keep [populated upgrade rehearsals](docs/development.md#upgrade-rehearsals). Investigate failures
+and document intentional prerelease breaks. Avoid adding permanent compatibility code solely to
+carry an old RC forward. [Guaranteed upgrades](docs/operations/upgrade.md#upgrade-policy) start
+from stable `2.0.0`.
+
 ## Delivery
 
 - Continue the assigned PR branch. Preserve other contributors' work and push coherent, verified changes.

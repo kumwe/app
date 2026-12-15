@@ -1,11 +1,29 @@
 # Upgrade Kumwe
 
-Kumwe releases use forward-only Doctrine migrations serialized by a database-backed lock. Upgrade only from a healthy supported release and verify PHP, database, Redis, and extension compatibility before replacing running artifacts.
+## Upgrade policy
+
+**Kumwe App guarantees upgrades from stable `2.0.0` onward.**
+Subsequent stable releases must preserve existing installations and their
+data through the documented upgrade path. Check the target release notes for required migration steps
+and compatible PHP, database, Redis and extension versions.
+
+Alpha, beta and release candidate (RC) builds are for testing. Upgrades between prereleases and
+from a prerelease to `2.0.0` are best effort. A change may require a fresh installation. A passing
+upgrade test covers the versions and data it exercised and creates no support commitment for that RC.
+
+If you want to keep a test site's work, save the original release, keys and a
+[verified backup](backup-restore.md). Rehearse on an isolated copy. If the target cannot use the
+old data, keep the original intact and install the target separately. Never bypass a migration
+checksum or force a saved layout to match a different renderer.
+
+Kumwe uses forward-only Doctrine migrations serialized by a database-backed lock. Start from a
+healthy installation. The prerelease notes below describe specific builds. The
+[upgrade procedure](#procedure) covers the steps common to supported upgrades and rehearsals.
 
 ## Pre-stable 2.0 development reset
 
 The canonical extraction of the extension manifest, package, runtime and author-facing SPI contracts into
-`kumwe/extension-sdk` is an intentional ownership reset before the first supported 2.0 alpha. It changes the
+`kumwe/extension-sdk` was an intentional ownership reset before the first 2.0 alpha. It changed the
 self-checksums of these migration-ledger entries because their source now imports the canonical SDK types:
 
 - `20260805040000_token_and_trust_lifecycles`
@@ -22,10 +40,9 @@ or dual App/SDK contract ownership.
 
 ## Configuration vocabulary
 
-A variable's accepted values may be reduced as a control is simplified, but the spellings an earlier
-`.env.example` or `compose.production.yaml` shipped keep reading. `EXTENSIONS_CONFORMANCE_ADMISSION`
-accepted `enforce`, `warn` and `off` before its model was reduced to `scan` and `off`; `enforce` and
-`warn` both select `scan`, so an installation configured from the earlier example boots unchanged.
+The current release recognises earlier spellings of `EXTENSIONS_CONFORMANCE_ADMISSION`. This setting
+previously accepted `enforce`, `warn` and `off`. Both `enforce` and `warn` now select `scan`, so an
+installation configured from the earlier example boots unchanged.
 Update the value to `scan` at the next convenient edit. A spelling that was never documented still
 stops the boot, because a typo must not silently select a default.
 
@@ -40,6 +57,8 @@ remain immutable. Signed extension themes still require their exact trusted pack
 If a public-theme mismatch occurs, keep traffic closed and compare those inputs against the working
 release. Restore the matching theme or explicitly migrate the design before retrying acceptance.
 Never edit immutable Blueprint rows or override the application release to force a match.
+
+### What the RC1 rehearsal checks
 
 In the database matrix, CI checks out the pinned `v2.0.0-rc.1` source and installs its locked dependencies.
 Each engine gets an isolated database with the complete RC1 migration ledger, encrypted business records,

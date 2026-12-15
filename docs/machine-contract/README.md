@@ -168,7 +168,8 @@ The policy identifier `identity-write-delegation-v1` versions the authorization 
 CLI generation 3 and MCP generation 2. It keeps `users.manage` as the required capability and uses the
 existing opaque token, expiry input and authorization refusals. Clients must treat the full token as opaque.
 
-When upgrading from RC1 or RC2, replace ordinary tokens used for user, role, grant or token changes.
+When [testing an upgrade](../operations/upgrade.md#upgrade-policy) from RC1 or RC2, replace ordinary
+tokens used for user, role, grant or token changes.
 An existing token retains its authorized reads and unrelated capabilities. A client with `users.manage`
 and an ordinary credential receives an authorization refusal on identity writes.
 

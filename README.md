@@ -6,8 +6,10 @@
 [![PHP][php-badge]][requirements-url]
 [![License][license-badge]][license-url]
 
-Kumwe App 2.0 is in release-candidate testing. Choose a [published release](https://github.com/kumwe/app/releases)
-and follow the instructions for that version. The default branch can include changes awaiting publication.
+Kumwe App 2.0 is in release-candidate testing. Choose a [published candidate](https://github.com/kumwe/app/releases)
+and follow the instructions for that version. Prerelease sites may need a fresh installation.
+The [upgrade guarantee](docs/operations/upgrade.md#upgrade-policy) starts with stable `2.0.0`.
+See the [v2 roadmap](docs/roadmap/STATUS.md#current-position) for the remaining work.
 
 Kumwe combines a CMS for pages, media, navigation and publishing with a business application platform
 for records, policies, approvals, reports and a client portal. The browser, REST API, CLI, MCP tools
@@ -155,8 +157,9 @@ docker compose -f compose.production.yaml --profile integration up -d integratio
 ## Studio content authoring
 
 Create or edit an item in Content to open Studio on a supported target. The canvas reflects local
-edits. Save a revision before opening server preview. App RC1 integrates Studio `0.1.0-beta.14`
-through Producer `0.9.0`. The browser loads the pinned modules from jsDelivr by default. Configure
+edits. Save a revision before opening server preview. App uses
+[matched versions](docs/roadmap/studio-integration.md#current-app-pin) of Studio, Producer and the Extension SDK.
+The browser loads the pinned modules from jsDelivr by default. Configure
 a [browser asset mirror](docs/configuration.md#studio-browser-assets) for isolated deployments.
 
 [Studio authoring in Kumwe App](docs/studio-composition-authoring.md) records the product requirements,
@@ -211,7 +214,7 @@ behavior; Core supplies authority, persistence, adapters, orchestration and deli
 versions are recorded in `composer.lock`, with their APIs and ownership in the generated
 [capability index](docs/architecture/capability-index.md).
 
-Use a tagged release and the [production installation guide](docs/operations/install.md) for deployment.
+Use the [production installation guide](docs/operations/install.md) to evaluate a tagged release on a test site.
 The default branch can contain changes newer than the release badge. [Release verification](docs/operations/release-verification.md) describes artifact and provenance checks;
 [CHANGELOG.md](CHANGELOG.md) records changes and compatibility information.
 
@@ -225,8 +228,8 @@ The default branch can contain changes newer than the release badge. [Release ve
 | Redis | Current Redis 8 image line for cache, locks, rate limits, and coordination |
 | Web | nginx and PHP-FPM release images |
 
-The machine-readable API contract is [api/openapi/kumwe-v1.json](api/openapi/kumwe-v1.json). Run
-`php bin/kumwe list` from an installed release for the CLI command index.
+Use the [OpenAPI generation index](api/openapi/generations.json) to find the current REST contract
+and its problem registry. Run `php bin/kumwe list` from an installed release for the CLI command index.
 
 ## License
 

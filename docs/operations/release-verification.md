@@ -3,9 +3,11 @@
 ## Release identity and authority
 
 Kumwe App 2.0 uses the `rc` channel. Start with a [published release](https://github.com/kumwe/app/releases)
-and its signed manifest. The [RC1 workflow](https://github.com/kumwe/app/actions/runs/49010213772)
-qualified `v2.0.0-rc.1`. [RC2](https://github.com/kumwe/app/actions/runs/49036384882) has a separate
-tag at `73d2e9c`. Confirm publication and check the [upgrade notes](upgrade.md) for your source version.
+and its signed manifest. For example, the [RC3 workflow](https://github.com/kumwe/app/actions/runs/49109170321)
+qualified and published [`v2.0.0-rc.3`](https://github.com/kumwe/app/releases/tag/v2.0.0-rc.3).
+These checks apply to the exact artifacts tested. The [upgrade policy](upgrade.md#upgrade-policy)
+sets stable `2.0.0` as the first guaranteed source version. Publishing a candidate does not commit
+Kumwe to supporting upgrades from it.
 
 The continuous workflow selects the next `<base>-rc.<n>` for an untagged commit after successful
 `master` push CI. The builder stamps that version into its distribution inputs and records
