@@ -299,11 +299,12 @@ final class StudioPublishedThemeTest extends TestCase
         $otherPalette = $candidate->reference($site);
 
         // Published locks from the default site on the three original release tags, in order.
-        foreach ([
+        $revisions = [
             'published-1b642d5ac2dba2bb23fcffb88b61952afc9802ba5da90c4848d3b3d57c0450f6',
             'published-fbaddf99e46367c82183313775ebfb0784102cf1d2012dbce5f5740f7f3d5ac2',
             'published-e3f32105c6e75b7647c4bdb9d8b0045d7ae06bb3bcfff94afbd1b89fcd4992c3',
-        ] as $revision) {
+        ];
+        foreach ($revisions as $revision) {
             $lock = (object) ['id' => 'core.theme/site', 'version' => '1.0.0', 'revision' => $revision];
             self::assertTrue($live->matches($lock));
             self::assertNotSame($revision, $live->document()->revision);
