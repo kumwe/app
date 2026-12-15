@@ -4,6 +4,8 @@ The [Kumwe Interface Standard 1.0](interface-standard/README.md) is the normativ
 administrator, portal, generated, extension, and installable-template graphical surfaces.
 
 Use this index to install, operate, administer, integrate, extend, or evolve Kumwe.
+See the [current roadmap](roadmap/STATUS.md#current-position) and
+[upgrade policy](operations/upgrade.md#upgrade-policy) before evaluating a prerelease.
 
 ## Install a site
 
@@ -45,7 +47,7 @@ Use this index to install, operate, administer, integrate, extend, or evolve Kum
 - [Extensions](extensions.md): manifests, providers, events, migrations, dependencies, signatures, lifecycle, and tests.
 - [Business integrations and extension SDK](business-integrations.md): schema-4 events, inbox/outbox, automation,
   reports, projections, compatibility, conformance, and recovery.
-- [OpenAPI contract](../api/openapi/kumwe-v1.json): machine-readable REST v1 schema.
+- [OpenAPI generation index](../api/openapi/generations.json) identifies the current REST schema and problem registry.
 
 ## Operate production
 

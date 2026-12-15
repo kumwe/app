@@ -6,6 +6,9 @@ Kumwe is currently preparing the 2.0 release line. Security support begins with
 the first published 2.x release; the historical 1.x baseline is unsupported and
 must not be deployed.
 
+The [App upgrade policy](docs/operations/upgrade.md#upgrade-policy) covers compatibility between
+installations. Please report security issues in prereleases through the same private channel below.
+
 ## Reporting a vulnerability
 
 Do not open a public issue for a suspected vulnerability. Use GitHub's private

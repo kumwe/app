@@ -1,7 +1,11 @@
 # Kumwe App consolidated roadmap
 
-This is the historical programme specification. For active beta/RC work, use
-[`STATUS.md`](STATUS.md#current-position), current source and workflow results. The
+Start with the [current v2 roadmap](STATUS.md#current-position). The next Studio integration follows
+upstream usability work and the product owner's selection of a release. Stable `2.0.0` is the first
+guaranteed [upgrade baseline](../operations/upgrade.md#upgrade-policy). References to supported
+upgrade states below apply from that baseline.
+
+This is the historical programme specification. For active work, use current source and workflow results. The
 2026-09-29 maintainer direction in [`AGENTS.md`](../../AGENTS.md) supersedes the older bookkeeping,
 fixed-coverage and expanding qualification instructions below; historical ledgers do not define new
 merge prerequisites. Pull request #152 is merged. Preserving this specification does not declare
@@ -25,6 +29,10 @@ record is not thereby a new machine-evidence candidate.
 ---
 
 ## How this document moves
+
+The original tracking rules below describe the historical programme. For current changes, update
+[Current position](STATUS.md#current-position) and the [changelog](../../CHANGELOG.md).
+The historical tables and findings reflect the revisions they assessed.
 
 > **This directory is the durable programme specification. Live forward work is indexed in
 > [`STATUS.md`](STATUS.md) and [`findings.json`](findings.json); completed work is recorded in

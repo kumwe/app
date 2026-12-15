@@ -1,5 +1,10 @@
 # Install Kumwe in production
 
+Use a stable release for production. The same deployment instructions let you evaluate an alpha,
+beta or release candidate on a separate test site. You may need a fresh installation when testing
+a newer build or moving to stable. The [upgrade guarantee](upgrade.md#upgrade-policy) starts with
+installations of stable `2.0.0`.
+
 Kumwe ships as versioned Docker images, a Composer project, and a release ZIP with Composer dependencies. All methods use PHP 8.5, the same CLI and migrations, and the same administrator. MariaDB LTS is the default database; MySQL 8.4 and PostgreSQL 17 are alternatives.
 
 Each release ships compiled browser assets. No production server needs Node.js or npm. Browsers fetch the pinned

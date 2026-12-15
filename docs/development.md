@@ -163,6 +163,23 @@ Scheduled and release qualification exercises the deployed product on each suppo
 
 Artifact tests separately install the Composer project and release ZIP into empty directories, apply configuration, migrate, start the application, and run the same acceptance probe. A release tag may publish images or archives only after these tests succeed.
 
+## Upgrade rehearsals
+
+The [database jobs](../.github/workflows/ci.yml) currently start with a populated RC1 site, run
+the candidate migrations twice and compare the retained records and Studio revisions. This is a
+regression test. The [upgrade policy](operations/upgrade.md#upgrade-policy) starts the compatibility
+guarantee at stable `2.0.0`.
+
+Investigate a failed rehearsal before changing the fixture. Fix unintended loss, corruption or
+permission changes. If an intentional prerelease change makes the old installation incompatible,
+document the affected builds and the safe migration or fresh-install option. Where necessary, move
+the rehearsal to a representative populated fixture that still tests the same behaviour. Avoid a
+permanent exception for each prerelease. Keep integrity checks and backup and restore tests in place.
+
+Once `2.0.0` ships, use its published artifacts and populated data as the first stable baseline.
+For later stable releases, exercise the supported path on all three database engines. A fresh
+installation alone cannot demonstrate an upgrade from stable.
+
 ## Recovery and release checks
 
 Before a release:

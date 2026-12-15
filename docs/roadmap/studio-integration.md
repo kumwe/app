@@ -60,6 +60,7 @@ App pins the eight-package Studio `0.1.0-beta.14` family with `kumwe/producer` `
 `ContainerFactory::studioContextualAuthoringQualification()` bind the coordinated implementation.
 The [App host record](../studio-composition-authoring.md#current-app-truth) describes the implemented
 contextual journey and its packaged browser check and remaining preview and extension boundaries.
+See the [current roadmap](STATUS.md#work-towards-stable) for when to advance this pin.
 
 ## Historical pin and release assessment — 2026-09-24 to 2026-09-28
 

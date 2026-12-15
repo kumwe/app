@@ -10,7 +10,7 @@ These runbooks cover production installation, deployment, monitoring, recovery, 
 - [Alert runbooks](runbooks.md): one section per alert — what it means, what to check, what to do, what clears it, and the drill that proves it.
 - [Retention](retention.md): per-store retention contract, drain budgets, metrics and readiness.
 - [Back up and restore](backup-restore.md): complete backup, verification, clean-target recovery, and drills.
-- [Upgrade](upgrade.md): forward-only migrations and atomic application replacement.
+- [Check upgrade support](upgrade.md#upgrade-policy) before following the [upgrade procedure](upgrade.md#procedure).
 - [Verify releases](release-verification.md): checksums, signatures, provenance, images, and SBOMs.
 - [Respond to incidents](incident-response.md): preservation, containment, recovery, and review.
 
