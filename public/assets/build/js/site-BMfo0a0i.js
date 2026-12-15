@@ -1,4 +1,4 @@
-import { n as setupCopyValues, t as setupValidationReveal } from "./reveal-validation-wAhBlOpF.js";
+import { n as setupCopyValues, t as setupValidationReveal } from "./reveal-validation-DBDc_V2_.js";
 // assets/site/main.ts
 var toggle = document.querySelector("[data-site-navigation-toggle]");
 var navigation = document.querySelector("[data-site-navigation]");

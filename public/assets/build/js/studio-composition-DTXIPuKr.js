@@ -1,6 +1,6 @@
-import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-wAhBlOpF.js";
-import { t as __vitePreload } from "./administrator-D9CKfYBe.js";
+import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-DBDc_V2_.js";
 import { a as CORE_LAYOUT_THEME_CONTROLS, c as isCoreLayoutBlockType, d as STUDIO_WIRE_PROTOCOL_VERSION, f as cloneContractValue, i as CORE_LAYOUT_BLOCK_TYPES, l as STUDIO_CONTRACT_VERSION, n as computePreviewDraftDigest, o as buildCoreLayoutFamily, p as canonicalStringify, r as planColumnsInsertion, s as coreLayoutInitialProperties, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
+import { t as __vitePreload } from "./administrator-DwDl7_gH.js";
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
 	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], d = cloneContractValue(o.model), f = t$14(o, c, u), m = /* @__PURE__ */ new Map();
@@ -4853,7 +4853,7 @@ var media_asset_schema_default = {
 		"byteSize": {
 			"type": "integer",
 			"minimum": 0,
-			"maximum": 1099511627776
+			"maximum": 0x10000000000
 		},
 		"filename": {
 			"type": "string",
@@ -5156,12 +5156,12 @@ var media_upload_grant_schema_default = {
 				"chunkBytes": {
 					"type": "integer",
 					"minimum": 1024,
-					"maximum": 1073741824
+					"maximum": 0x40000000
 				},
 				"maximumBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"resumable": { "type": "boolean" }
 			}
@@ -5220,7 +5220,7 @@ var media_upload_session_schema_default = {
 				"byteSize": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"purpose": { "$ref": "common.schema.json#/$defs/qualifiedName" },
 				"checksum": { "$ref": "common.schema.json#/$defs/integrity" }
@@ -5244,12 +5244,12 @@ var media_upload_session_schema_default = {
 				"transferredBytes": {
 					"type": "integer",
 					"minimum": 0,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"totalBytes": {
 					"type": "integer",
 					"minimum": 0,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				}
 			}
 		},
@@ -5327,12 +5327,12 @@ var media_upload_session_schema_default = {
 				"maximumBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"chunkBytes": {
 					"type": "integer",
 					"minimum": 1024,
-					"maximum": 1073741824
+					"maximum": 0x40000000
 				},
 				"resumable": { "type": "boolean" }
 			}
@@ -5382,12 +5382,12 @@ var media_vector_schema_default = {
 				"chunkBytes": {
 					"type": "integer",
 					"minimum": 1024,
-					"maximum": 1073741824
+					"maximum": 0x40000000
 				},
 				"maximumBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"resumable": { "type": "boolean" }
 			}
@@ -5411,7 +5411,7 @@ var media_vector_schema_default = {
 				"byteSize": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"purpose": { "$ref": "common.schema.json#/$defs/qualifiedName" },
 				"checksum": { "$ref": "common.schema.json#/$defs/integrity" }
@@ -5483,12 +5483,12 @@ var media_vector_schema_default = {
 				"maximumBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"chunkBytes": {
 					"type": "integer",
 					"minimum": 1024,
-					"maximum": 1073741824
+					"maximum": 0x40000000
 				},
 				"resumable": { "type": "boolean" }
 			}
@@ -7727,12 +7727,12 @@ var studio_config_schema_default = {
 				"maxPropertyBytes": {
 					"type": "integer",
 					"minimum": 0,
-					"maximum": 10485760
+					"maximum": 0xa00000
 				},
 				"maxExtensionBytes": {
 					"type": "integer",
 					"minimum": 0,
-					"maximum": 10485760
+					"maximum": 0xa00000
 				},
 				"maxCommandBatch": {
 					"type": "integer",
@@ -7747,7 +7747,7 @@ var studio_config_schema_default = {
 				"maxRichTextBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 10485760
+					"maximum": 0xa00000
 				},
 				"maxRichTextDepth": {
 					"type": "integer",
@@ -7767,7 +7767,7 @@ var studio_config_schema_default = {
 				"maxMediaUploadBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1099511627776
+					"maximum": 0x10000000000
 				},
 				"maxMediaBatch": {
 					"type": "integer",
@@ -7787,7 +7787,7 @@ var studio_config_schema_default = {
 				"maxLocaleBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 104857600
+					"maximum": 0x6400000
 				}
 			}
 		},
@@ -8222,12 +8222,12 @@ var studio_browser_assets_schema_default = {
 				"bytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1073741824
+					"maximum": 0x40000000
 				},
 				"budgetBytes": {
 					"type": "integer",
 					"minimum": 1,
-					"maximum": 1073741824
+					"maximum": 0x40000000
 				},
 				"contentHash": {
 					"type": "string",
@@ -8648,8 +8648,8 @@ var studio_chart_schema_default = {
 						"maxItems": 200,
 						"items": {
 							"type": "number",
-							"minimum": -0x38d7ea4c68000,
-							"maximum": 0x38d7ea4c68000
+							"minimum": -1e15,
+							"maximum": 1e15
 						}
 					}
 				}
@@ -10312,10 +10312,10 @@ var STUDIO_PROTOCOL_MAXIMUM_COMMAND_POLICY_LIMITS = Object.freeze({
 	maxChildrenPerSlot: 1e4,
 	maxCommandBatch: 1e4,
 	maxDepth: 128,
-	maxExtensionBytes: 10485760,
+	maxExtensionBytes: 0xa00000,
 	maxNodes: 1e5,
-	maxPropertyBytes: 10485760,
-	maxRichTextBytes: 10485760,
+	maxPropertyBytes: 0xa00000,
+	maxRichTextBytes: 0xa00000,
 	maxRichTextDepth: 128,
 	maxSlotsPerNode: 100
 });
@@ -13106,7 +13106,7 @@ function parseStudioChartSpec(t) {
 			if (typeof n.label != `string` || n.label.length > 500) throw TypeError(`Chart dataset ${t} label must be a bounded string.`);
 			if (!Array.isArray(n.values) || n.values.length > 200) throw RangeError(`Chart dataset ${t} values exceed the 200-value limit.`);
 			let a = n.values.map((e) => {
-				if (typeof e != `number` || !Number.isFinite(e) || Math.abs(e) > 0x38d7ea4c68000) throw TypeError(`Chart dataset ${t} contains an invalid finite number.`);
+				if (typeof e != `number` || !Number.isFinite(e) || Math.abs(e) > 1e15) throw TypeError(`Chart dataset ${t} contains an invalid finite number.`);
 				return e;
 			});
 			if (a.length !== r.length) throw RangeError(`Chart dataset ${t} must have one value per label.`);
@@ -15469,7 +15469,7 @@ function s$5() {
 var c$3 = class {
 	async mount(e) {
 		let t = new (await (__vitePreload(async () => {
-			const { default: __vite_default__ } = await import("./editorjs-eyam8ohn.js");
+			const { default: __vite_default__ } = await import("./editorjs-D6Cu97qt.js");
 			return { default: __vite_default__ };
 		}, []))).default({
 			data: l$3(e.initialValue),
@@ -15755,11 +15755,11 @@ var i$4 = 2e4;
 var a$3 = e$4.length;
 var o$4 = Object.freeze({
 	maximumDepth: 128,
-	maximumDocumentBytes: 10485760,
+	maximumDocumentBytes: 0xa00000,
 	maximumMarks: 4e5,
 	maximumMarksPerNode: e$4.length,
 	maximumNodes: 1e5,
-	maximumTextLength: 10485760
+	maximumTextLength: 0xa00000
 });
 var s$3 = Object.freeze({
 	maximumDepth: 32,
@@ -18341,7 +18341,7 @@ function n$2(e) {
 		`resumable`
 	].includes(e)) || Object.values(n).some((e) => !(`value` in e) || !e.enumerable)) throw TypeError(`The host returned an invalid bounded upload plan.`);
 	let r = n.maximumBytes?.value, i = n.resumable?.value, a = Object.hasOwn(n, `chunkBytes`) ? n.chunkBytes?.value : void 0;
-	if (typeof r != `number` || !Number.isInteger(r) || r < 1 || r > 1099511627776 || typeof i != `boolean` || Object.hasOwn(n, `chunkBytes`) && (typeof a != `number` || !Number.isInteger(a) || a < 1024 || a > 1073741824)) throw TypeError(`The host returned an invalid bounded upload plan.`);
+	if (typeof r != `number` || !Number.isInteger(r) || r < 1 || r > 0x10000000000 || typeof i != `boolean` || Object.hasOwn(n, `chunkBytes`) && (typeof a != `number` || !Number.isInteger(a) || a < 1024 || a > 0x40000000)) throw TypeError(`The host returned an invalid bounded upload plan.`);
 	return {
 		maximumBytes: r,
 		resumable: i,
