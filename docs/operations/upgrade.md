@@ -29,13 +29,14 @@ accepted `enforce`, `warn` and `off` before its model was reduced to `scan` and 
 Update the value to `scan` at the next convenient edit. A spelling that was never documented still
 stops the boot, because a typo must not silently select a default.
 
-## Upgrade from RC1 or RC2
+## Upgrade from RC1, RC2 or RC3
 
 Retain the migration ledger and data. The reset above applies only to unsupported pre-alpha snapshots.
 Reopen Studio after cutover because live sessions are bound to the application release. The built-in
-theme preserves the exact RC1 and RC2 Blueprint locks when the reviewed renderer, site templates,
-published assets and site presentation match. A binary-only upgrade can then retain the original
-immutable revision. Signed extension themes still require their exact trusted package coordinate.
+theme keeps saved Blueprints usable across binary-only upgrades. It also recognises the original
+RC1, RC2 and RC3 theme locks on the reviewed Vite 8.4.2 build. This requires the exact renderer,
+templates and public assets from that build and the same site presentation. The original revisions
+remain immutable. Signed extension themes still require their exact trusted package coordinate.
 If a public-theme mismatch occurs, keep traffic closed and compare those inputs against the working
 release. Restore the matching theme or explicitly migrate the design before retrying acceptance.
 Never edit immutable Blueprint rows or override the application release to force a match.

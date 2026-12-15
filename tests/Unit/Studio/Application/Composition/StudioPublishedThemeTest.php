@@ -268,6 +268,51 @@ final class StudioPublishedThemeTest extends TestCase
     }
 
     /**
+     * Reopen released Blueprints only on the reviewed site build with the original presentation.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testReviewedSiteRebuildRetainsPublishedReleaseCandidateLocks(): void
+    {
+        $settings = $this->createStub(SiteSettings::class);
+        $presentation = SitePresentation::defaults();
+        $settings->method('current')->willReturnCallback(static function () use (&$presentation): array {
+            return ['presentation' => $presentation];
+        });
+        $extensions = new ActiveExtensionSet(new ExtensionContributionRegistrySet(
+            new DeterministicCanonicalEncoder(),
+            new SdkFieldConfigurationAdmission(),
+            withCore: false,
+        ));
+        $deploy = static fn (string $root): StudioPublishedTheme => new StudioPublishedTheme(
+            $settings,
+            $extensions,
+            StudioBuiltInThemeRelease::fromDeployment($root, '2.0.0', new RuntimeArtifactDigester()),
+        );
+        $site = SiteContext::default();
+        $candidate = $deploy(dirname(__DIR__, 5));
+        $live = $candidate->reference($site);
+        $otherBuild = $deploy($this->root)->reference($site);
+        $presentation['active_scheme'] = 'ocean';
+        $otherPalette = $candidate->reference($site);
+
+        // Published locks from the default site on the three original release tags, in order.
+        foreach ([
+            'published-1b642d5ac2dba2bb23fcffb88b61952afc9802ba5da90c4848d3b3d57c0450f6',
+            'published-fbaddf99e46367c82183313775ebfb0784102cf1d2012dbce5f5740f7f3d5ac2',
+            'published-e3f32105c6e75b7647c4bdb9d8b0045d7ae06bb3bcfff94afbd1b89fcd4992c3',
+        ] as $revision) {
+            $lock = (object) ['id' => 'core.theme/site', 'version' => '1.0.0', 'revision' => $revision];
+            self::assertTrue($live->matches($lock));
+            self::assertNotSame($revision, $live->document()->revision);
+            self::assertFalse($otherBuild->matches($lock));
+            self::assertFalse($otherPalette->matches($lock));
+        }
+    }
+
+    /**
      * Signed extension release identity and validated public presentation both participate in the lock.
      *
      * @return  void
