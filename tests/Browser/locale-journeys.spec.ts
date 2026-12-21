@@ -86,8 +86,8 @@ test.describe('German content authoring', () => {
     await expect(page.getByRole('heading', { level: 1, name: message('de', 'core.administrator.content_form.create_content') }))
       .toBeVisible();
     await expectNoDocumentOverflow(page);
-    await expectUntruncatedWording(page, 'main');
-    await expectAlignedLabels(page, 'main');
+    await expectUntruncatedWording(page, '#administrator-content');
+    await expectAlignedLabels(page, '#administrator-content');
     await expectAccessible(page);
 
     const suffix = `${testInfo.project.name}-${Date.now()}`;
@@ -113,8 +113,8 @@ test.describe('German content authoring', () => {
       hasText: message('de', 'core.administrator.content_form.changes_are_saved_when_you_submit'),
     })).toBeVisible();
     await expectNoDocumentOverflow(page);
-    await expectUntruncatedWording(page, 'main');
-    await expectAlignedLabels(page, 'main');
+    await expectUntruncatedWording(page, '#administrator-content');
+    await expectAlignedLabels(page, '#administrator-content');
     await expectAccessible(page);
 
     // Find it again through the German list; its date is formatted by the German locale, not in English.

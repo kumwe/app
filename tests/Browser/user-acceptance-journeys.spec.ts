@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page, type TestInfo } from '@playwrigh
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import { expectAccessible, signInAdministrator as signInLocalizedAdministrator } from './support/locale-qualification';
 import { gotoAfterRuntimeConvergence } from './support/runtime-convergence';
+import { awaitStudioLaunchSettled } from './support/studio-authoring';
 
 /**
  * P7-E automated interface acceptance: the five archetype task journeys ADR 0021 substitutes for the named
@@ -163,13 +164,14 @@ test.describe('P7-E archetype task journeys', () => {
       await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(`Opening hours for ${title}.`);
       await page.getByRole('button', { name: 'Create draft' }).click();
       await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
-      await expectBusinessTerminology(page.locator('main'));
+      await expectBusinessTerminology(page.locator('#administrator-content'));
     });
 
     await test.step('workflow and confirmation: review then publish, and the published page is linked', async () => {
       await page.getByRole('button', { name: 'Move to Review' }).click();
       await page.getByRole('button', { name: 'Move to Published' }).click();
       await expect(page.getByRole('link', { name: 'View page' })).toHaveAttribute('href', `/${slug}`);
+      expect(await awaitStudioLaunchSettled(page)).toBe('ready');
       await expectAccessible(page);
     });
 
