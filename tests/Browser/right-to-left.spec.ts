@@ -205,7 +205,8 @@ test.describe('Right-to-left presentation', () => {
       .fill(administratorPassword);
     await page.getByRole('button', { name: message(locale, 'core.administrator.login.submit') }).click();
     await page.goto('/administrator/content-models');
-    const model = page.locator('[data-content-type-id][data-content-type-version]').first();
+    // All browser projects share the database. Keep this section out of the Article and Document layouts.
+    const model = page.locator('#content-type-guide');
     if (await model.getAttribute('open') === null) {
       await model.locator('summary').first().click();
     }
