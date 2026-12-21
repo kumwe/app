@@ -381,10 +381,10 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             (object) ['id' => 'studio.renderer/motion', 'version' => '1.0.0'],
             (object) ['id' => 'studio.renderer/typography', 'version' => '1.0.0'],
             (object) ['id' => 'studio.renderer/page-typography', 'version' => '1.0.0'],
+            (object) ['id' => 'studio.renderer/semantic-web', 'version' => '1.0.0'],
+            (object) ['id' => 'studio.renderer/site-style', 'version' => '1.0.0'],
+            (object) ['id' => 'studio.renderer/site-regions', 'version' => '1.0.0'],
         ];
-        if ($session->target->sitePage) {
-            $capabilities[] = (object) ['id' => 'studio.renderer/semantic-web', 'version' => '1.0.0'];
-        }
         if (
             ($session->binding->fieldAdapters ?? []) !== []
             && in_array('studio.permission/edit-content', $session->permissions, true)

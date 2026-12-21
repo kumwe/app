@@ -868,9 +868,11 @@
       "purpose": "Configure site identity, presentation, homepage, runtime integrations and advanced settings.",
       "route_contracts": [
         {"name": "administrator.settings", "methods": ["GET"], "path": "/administrator/settings", "source_anchor": "/administrator/settings"},
-        {"name": "administrator.settings.update", "methods": ["POST"], "path": "/administrator/settings", "source_anchor": "/administrator/settings"}
+        {"name": "administrator.settings.update", "methods": ["POST"], "path": "/administrator/settings", "source_anchor": "/administrator/settings"},
+        {"name": "administrator.studio.website", "methods": ["GET"], "path": "/administrator/studio/website", "source_anchor": "/administrator/studio/website"},
+        {"name": "administrator.studio.website.update", "methods": ["POST"], "path": "/administrator/studio/website", "source_anchor": "/administrator/studio/website"}
       ],
-      "handler_sources": ["src/Administrator/Http/Handler/AdministratorSettingsHandler.php"],
+      "handler_sources": ["src/Administrator/Http/Handler/AdministratorSettingsHandler.php", "src/Administrator/Http/Handler/AdministratorStudioWebsiteHandler.php"],
       "templates": ["templates/administrator/settings.twig", "templates/administrator/layout.twig"],
       "navigation_ids": ["core.settings"],
       "capabilities": ["settings.manage"],

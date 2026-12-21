@@ -1,6 +1,6 @@
 # REST API
 
-The versioned API is rooted at `/api/v1`. Its authoritative machine-readable contract is the current generation named by [api/openapi/generations.json](../api/openapi/generations.json), now [1.1.0](../api/openapi/generations/1.1.0/openapi.json); the retained [1.0.0 artifact](../api/openapi/kumwe-v1.json) is unchanged. Generate clients and validation fixtures from that document rather than scraping this guide.
+The versioned API is rooted at `/api/v1`. Its authoritative machine-readable contract is the current generation named by [api/openapi/generations.json](../api/openapi/generations.json), now [1.2.0](../api/openapi/generations/1.2.0/openapi.json). The retained [1.1.0](../api/openapi/generations/1.1.0/openapi.json) and [1.0.0](../api/openapi/kumwe-v1.json) artifacts remain unchanged. Generate clients and validation fixtures from that document rather than scraping this guide.
 
 ## Authentication
 
@@ -197,6 +197,22 @@ Both settings routes require `settings.manage`.
 
 The `PUT` request requires `Idempotency-Key` and identifies the homepage with `homepage_content_id`, a stable Page UUID rather than a slug. Its `presentation` object manages the global logo and footer, primary menu handle, active reusable color scheme, complete validated scheme list, button treatment and shape, and header treatment. The OpenAPI `SitePresentation`, `PresentationScheme`, and `PresentationColors` schemas are the authoritative wire contract. Infrastructure variables and secrets are deliberately absent from this resource. Presentation and search-indexing changes take effect without restarting containers.
 
+### Studio Website settings
+
+Use `GET /api/v1/settings/website` with a public-site credential carrying `settings.manage` to read the
+[shared design](machine-contract/README.md#studio-website-design). To publish it, send that envelope to
+`PUT /api/v1/settings/website` with the original revision, the complete edited `styleJson` and a fresh
+`Idempotency-Key`. For example, a first save that sets the header and leaves all other design options at
+their defaults uses the following JSON.
+
+```json
+{"revision":0,"styleJson":"{\"header\":\"Welcome\"}"}
+```
+
+The server returns the saved design and its new revision. The same key and input replay that result.
+A stale revision returns HTTP 412 and an invalid design returns HTTP 422. Updating ordinary settings leaves
+the design untouched.
+
 ## Extensions
 
 All extension routes require `extensions.manage`.
@@ -245,8 +261,7 @@ replay key: an identical retry returns the stored result with `Idempotency-Repla
 other input is `studio-authoring-idempotency-key-reused` (422). Refusals use the `studio-authoring-*` problem types
 and carry `studio_category`, `studio_diagnostics` and, for conflicts, `studio_revision`.
 
-These operations are described by REST generation 1.1.0 (`api/openapi/generations/1.1.0/openapi.json`), which the
-runtime serves as the current contract; the retained 1.0.0 artifact is unchanged.
+REST generation 1.1.0 introduced these operations and generation 1.2.0 retains them unchanged.
 
 ## Studio compositions
 

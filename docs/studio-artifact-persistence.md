@@ -41,7 +41,7 @@ or raced write returns category `conflict`, diagnostic `studio.artifact/revision
 current revision only when the requested artifact is already bound to the trusted session. A raced write
 never replaces the newer head.
 
-Two forward migrations update embedded block references in Blueprint heads and revision history. Both keep
+Three forward migrations update embedded block references in Blueprint heads and revision history. They keep
 the Blueprint identity, authored nodes and bindings, current item pins, recovery envelopes and replay results.
 
 - `20261007120000_studio_field_block_revision` moves Content-field locks from `core-block-r1` to
@@ -52,11 +52,16 @@ the Blueprint identity, authored nodes and bindings, current item pins, recovery
   as the PHP publication guard. Each row updates its lock and sorted dependency list together. A reference
   carrying integrity moves only if its digest matches the former App definition, and receives the new
   digest. Unknown digests, other versions and third-party locks stay unchanged.
+- `20261221120000_studio_mixed_layout` upgrades those four hosted layouts from the field-only family
+  (`h3214719410e0f7ed`) to the mixed family (`h5a72b2ae4096e349`). A layout now accepts Studio's production
+  content children alongside the nine Content-field types and exposes Studio's design controls.
+  The same exact version and integrity checks apply to both stored columns. Native website layout
+  locks remain unchanged.
 
-The layout upgrade covers App-authored layouts. A standalone Studio layout using the production-only
-`design` property or production-only child types needs conversion before the App can publish it. Changing
-the hosted child list or renderer requirements requires regenerating the catalog and shipping a new lock
-migration. The deployment check compares the materialized definitions with the pinned package.
+Website pages keep Studio's native layouts. A standalone layout converted to a mixed Content layout
+must use the hosted layout revisions. Changing the hosted child list, presentation option or renderer
+requirements requires regenerating the catalog and shipping
+a new lock migration. The deployment check compares the materialized definitions with the pinned package.
 
 The currently implemented generic save is intentionally update-only and draft-only. It cannot create an absent
 version, change artifact identity,

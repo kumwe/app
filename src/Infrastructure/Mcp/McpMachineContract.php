@@ -27,14 +27,13 @@ final readonly class McpMachineContract
     /**
      * Current contract generation identifier the live catalogue is generated as.
      *
-     * Generation two is generation one plus the Studio authoring tools, the browser-parity tools and their
-     * error rows; every generation-one tool, schema and error row is unchanged, and `mcp-v1.json` stays
-     * retained beside it.
+     * Generation three adds Studio Website read and update operations. Earlier tools, schemas and
+     * error rows remain unchanged and the verifier checks both earlier fixtures.
      *
      * @var    string
      * @since  2.0.0
      */
-    public const string GENERATION = 'mcp-v2';
+    public const string GENERATION = 'mcp-v3';
 
     /**
      * Earlier generations the live catalogue must keep serving byte-for-byte.
@@ -42,7 +41,7 @@ final readonly class McpMachineContract
      * @var    list<string>
      * @since  2.0.0
      */
-    public const array RETAINED_GENERATIONS = ['mcp-v1'];
+    public const array RETAINED_GENERATIONS = ['mcp-v1', 'mcp-v2'];
 
     /**
      * Canonical tool-error envelope identifier.
@@ -58,7 +57,7 @@ final readonly class McpMachineContract
      * @var    int
      * @since  2.0.0
      */
-    public const int TOOL_COUNT = 125;
+    public const int TOOL_COUNT = 127;
 
     /**
      * Number of resources retained by this generation.

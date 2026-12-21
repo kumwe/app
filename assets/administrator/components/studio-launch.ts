@@ -27,13 +27,15 @@
  * then `deferred` or `loading`, then `ready` or `failed`; Studio's own `error` and `saved` follow.
  */
 
-import type { KumweStudioContextualElement } from '@kumwe/studio';
+import '../../interface-standard/studio-fonts.css';
+import type { KumweStudioContextualElement, StudioHostedHostErrorDetail } from '@kumwe/studio';
 import type { ResolvedWebMedia } from '@kumwe/studio-renderer-web';
 import { computePreviewDraftDigest } from '@kumwe/studio-preview';
 import type {
   MediaAsset, StudioConfiguration, StudioDeploymentOperationEndpoints,
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
+import { connectWorkspace, loadWebsite, styleChooser } from './studio-workspace';
 import { studioFieldControls } from './studio-field-controls';
 
 const MOUNT_SELECTOR = '[data-kumwe-studio][data-studio-module-url]';
@@ -52,7 +54,7 @@ const DRAFT_BLUEPRINT_PREFIX = 'content-blueprint:draft/';
 
 type StudioBrowserModule = Pick<
   typeof import('@kumwe/studio'),
-  'mountStudio' | 'parseStudioDeploymentConfiguration' | 'StudioAuthoringControlRegistry'
+  'mountStudio' | 'parseStudioDeploymentConfiguration' | 'StudioAuthoringControlRegistry' | 'StudioSiteDesign'
 >;
 
 interface ReturnRequestDetail {
@@ -65,10 +67,6 @@ interface SaveCompleteDetail {
       readonly extensions?: Record<string, unknown>;
     };
   };
-}
-
-interface HostErrorDetail {
-  readonly error?: { readonly message?: { readonly defaultMessage?: string } };
 }
 
 interface PreviewChannel {
@@ -90,6 +88,7 @@ function isStudioBrowserModule(candidate: unknown): candidate is StudioBrowserMo
   return (
     typeof candidate === 'object' &&
     candidate !== null &&
+    'StudioSiteDesign' in candidate && typeof candidate.StudioSiteDesign === 'function' &&
     typeof (candidate as { mountStudio?: unknown }).mountStudio === 'function' &&
     typeof (candidate as { parseStudioDeploymentConfiguration?: unknown }).parseStudioDeploymentConfiguration
       === 'function' &&
@@ -462,7 +461,6 @@ export async function setupStudioLaunch(): Promise<void> {
   if (mount === null || region === null || formShell === null || status === null || toggle === null) return;
 
   const moduleUrl = mount.dataset.studioModuleUrl ?? '';
-  const sitePage = mount.hasAttribute('data-studio-site-page');
   const returnPath = mount.dataset.studioReturnPath ?? '/administrator/content';
   let savedReturnPath: string | undefined;
   let client: HostPortClient | undefined;
@@ -516,6 +514,7 @@ export async function setupStudioLaunch(): Promise<void> {
   const attached = new MutationObserver(() => {
     if (mount.querySelector(STUDIO_ELEMENT_SELECTOR) === null) return;
     attached.disconnect();
+    styleChooser(mount);
     reveal();
   });
 
@@ -566,39 +565,55 @@ export async function setupStudioLaunch(): Promise<void> {
         strictContentSecurityPolicy: true,
         extensionControls: studioFieldControls(configuration),
       });
-      const messages = client === undefined ? undefined : await shellMessages(client).catch((error: unknown) => {
-        console.error('Studio message catalogue unavailable; built-in labels remain.', error);
-        return undefined;
-      });
+      const [messages, website] = await Promise.all([
+        client && shellMessages(client).catch((error: unknown) => {
+          console.error('Studio message catalogue unavailable; built-in labels remain.', error);
+          return undefined;
+        }),
+        authentication.kind === 'same-origin-session'
+          ? loadWebsite(imported, authentication.csrf, leaveStudio, () => preview.markStale()).catch((error: unknown) => {
+            console.error('Website design unavailable. Item editing remains available.', error);
+            return undefined;
+          })
+          : undefined,
+      ]);
       attached.observe(mount, { childList: true });
       // The public mount API checks that configuration.mount resolves to this exact element. A document-wide
       // discovery pass would also claim neighboring local/hosted instances and couple their failures and handles.
       // Studio owns insertion, including block-specific defaults, slot destinations and grouped undo.
       const handle = await imported.mountStudio(mount, configuration, {
         root: region,
-        hosted: () => ({ authoringControlRegistry: registry, messages }),
+        hosted: () => ({ authoringControlRegistry: registry, messages, siteDesign: website?.design }),
       });
       attached.disconnect();
       shell = handle.element as KumweStudioContextualElement;
       if (client !== undefined) setupCanvasMedia(shell, client);
+      connectWorkspace(shell, website?.style);
+      mount.setAttribute('data-studio-workspace', '');
       bindPresentation(mount, shell);
       // At Studio's narrow-header breakpoint the wrapped controls and mode tabs can leave less
       // room than the workspace minimum in a maximized shell. Inline lets the page grow around
       // the panels. Choose it once, keeping the authorized start and later user choices intact.
-      if (shell.currentPresentation === 'maximized') {
+      const deepLink = window.location.hash !== '' && window.location.hash !== '#administrator-content';
+      if (surface === 'studio' && !deepLink && shell.currentPresentation === 'maximized') {
         const presentations = shell.snapshot?.capabilities.presentationStates;
         if (window.matchMedia('(max-width: 50rem)').matches) {
           if (presentations?.includes('inline')) shell.setPresentation('inline');
-          if (sitePage && !window.location.hash && window.scrollY === 0 && focusedElement() === null) {
+          if (focusedElement() === null) {
             // On a phone, the surrounding page title and actions alone can fill the first screen.
             mount.scrollIntoView({ block: 'start', behavior: 'instant' });
           }
-        } else if (sitePage && !window.location.hash && presentations?.includes('fullscreen')) {
+        } else if (presentations?.includes('fullscreen')) {
           // A page canvas needs the full viewport. A deep link to Workflow or Publication must remain reachable.
           shell.setPresentation('fullscreen');
         }
       }
-      if (focusInMount && focusedElement() === null) focusRegionHeading(region);
+      if (shell.currentPresentation === 'fullscreen') {
+        await shell.updateComplete;
+        shell.shadowRoot?.querySelector<HTMLButtonElement>('.contextual-return-button')?.focus({ preventScroll: true });
+      } else if (focusInMount && focusedElement() === null) {
+        focusRegionHeading(region);
+      }
       if (client !== undefined) {
         preview = setupPreview(region, shell, client, previewChannelOf(client.session));
       }
@@ -608,8 +623,9 @@ export async function setupStudioLaunch(): Promise<void> {
     }
   };
 
+  const hasDraft = (): boolean => shell?.dirty === true || shell?.siteDesign?.dirty === true;
   const leaveStudio = (destination: string): boolean => {
-    if (shell?.dirty === true && !window.confirm(status.dataset.messageDiscard ?? 'Discard unsaved changes and return?')) {
+    if (hasDraft() && !window.confirm(status.dataset.messageDiscard ?? 'Discard unsaved changes and return?')) {
       return false;
     }
     leaving = true;
@@ -669,8 +685,8 @@ export async function setupStudioLaunch(): Promise<void> {
   }
 
   mount.addEventListener('studio-contextual-return-request', (event) => {
-    // Return from a website page to its surrounding Content editor without re-opening fullscreen or losing a draft.
-    if (sitePage && shell?.currentPresentation === 'fullscreen'
+    // Return to the surrounding Content editor without re-opening fullscreen or losing a draft.
+    if (shell?.currentPresentation === 'fullscreen'
       && shell.snapshot?.capabilities.presentationStates.includes('maximized')) {
       event.preventDefault();
       shell.setPresentation('maximized');
@@ -696,15 +712,26 @@ export async function setupStudioLaunch(): Promise<void> {
   });
 
   mount.addEventListener('studio-host-error', (event) => {
-    const detail = (event as CustomEvent<HostErrorDetail>).detail;
-    status.textContent = detail?.error?.message?.defaultMessage ?? labels.failed;
+    const error = (event as CustomEvent<StudioHostedHostErrorDetail>).detail?.error;
+    // PHP includes delivery-safe field violations in addition to its generic refusal.
+    // Keep every other category on the host's non-disclosing message.
+    const violations = error?.category === 'validation-failed' ? error.diagnostics
+      ?.filter(({ code, severity }) => severity === 'error'
+        && (code === 'studio.authoring/invalid-values' || code === 'studio.authoring/invalid-identity'))
+      .map(({ message }) => message.defaultMessage?.replace(/^\$\.([a-z0-9_]+)/iu, (_, key: string) =>
+        shell?.snapshot?.state.model.fields.find(({ id }) => id === `data_${key}` || id === key)
+          ?.label.defaultMessage ?? key,
+      )).filter(Boolean).slice(0, 3).join(' · ') : undefined;
+    const alert = mount.querySelector<HTMLElement>('[data-studio-host-error]');
+    if (alert && violations) alert.textContent = violations;
+    status.textContent = violations || error?.message?.defaultMessage || labels.failed;
     status.dataset.studioLaunchState = 'error';
   });
 
   // Unsaved Studio work is protected the way the structured form's dirty state is: leaving the page
   // asks first, unless the editor already confirmed the shell's own return request.
   window.addEventListener('beforeunload', (event) => {
-    if (!leaving && shell?.dirty === true) event.preventDefault();
+    if (!leaving && hasDraft()) event.preventDefault();
     // A dirty structured form can still veto this navigation.
     leaving = false;
   });

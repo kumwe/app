@@ -569,6 +569,51 @@ final class StudioPublishedContentRendererTest extends TestCase
     }
 
     /**
+     * The production patterns that use layouts must render alongside a real nested Content binding.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testHostedProductionPatternsAndNestedContentFieldsShareOnePublishedLayout(): void
+    {
+        $catalog = StudioCoreCatalog::bundled();
+        $theme = $this->theme();
+        $expected = [
+            'studio.pattern/article' => 'Article title',
+            'studio.pattern/collection-index' => 'Latest content',
+            'studio.pattern/document-header' => 'Document title',
+            'studio.pattern/feature-grid' => 'Feature three',
+            'studio.pattern/hero' => 'Build something meaningful',
+            'studio.pattern/product' => 'Product',
+        ];
+        self::assertSame(array_keys($expected), array_keys($catalog->hostedPatterns));
+        foreach ($catalog->hostedPatterns as $id => $pattern) {
+            $document = $this->coreGridBlueprint($theme, 1);
+            $locks = array_column($document->dependencyLock->blocks, null, 'type');
+            foreach ($pattern->blockDependencies as $lock) {
+                $locks[$lock->type] = $lock;
+            }
+            $document->dependencyLock->blocks = array_values($locks);
+            $root = self::copy($pattern->roots[0]);
+            $root->extensions = (object) ['studio.pattern/source' => (object) [
+                'id' => $id,
+                'version' => $pattern->version,
+                'revision' => $pattern->revision,
+            ]];
+            $document->roots[0]->slots->items[] = $root;
+            $published = self::admission()->admit(SiteContext::DEFAULT, $document);
+            $result = $this->renderer($this->binding(), $published, $theme, catalog: $catalog)
+                ->render($this->record());
+            self::assertNotNull($result, $id);
+            self::assertStringContainsString('Exact &amp; safe', $result->html, $id);
+            self::assertStringContainsString('class="studio-preview-grid"', $result->html, $id);
+            self::assertStringContainsString($expected[$id], $result->html, $id);
+            self::assertStringNotContainsString('data-studio-preview-marker', $result->html, $id);
+        }
+    }
+
+    /**
      * The native and hosted layout contracts share a type and version, but never a revision.
      *
      * @return  void
@@ -795,13 +840,13 @@ final class StudioPublishedContentRendererTest extends TestCase
     }
 
     /**
-     * A requested engine enhancement withholds public output while no canonical runtime services it.
+     * A valid Studio animation travels through Producer's CSS and never requests a script.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testARequestedEngineEnhancementWithholdsPublicOutputCompletely(): void
+    public function testACompositionWithMotionUsesProducerCssOnly(): void
     {
         [$registries] = self::manifestSixRegistries(static function (stdClass $definition): void {
             $definition->propertySchema->properties->design = (object) ['type' => 'object'];
@@ -811,14 +856,13 @@ final class StudioPublishedContentRendererTest extends TestCase
         $blueprint->roots[0]->properties->design = (object) ['animation' => 'fade'];
         $artifact = self::admission()->admit(SiteContext::DEFAULT, $blueprint);
 
-        try {
-            $this->renderer($this->binding(), $artifact, $theme, $registries)->render($this->record());
-            self::fail('A requested Producer enhancement must withhold the published composition.');
-        } catch (StudioPublishedBlockRendererUnavailable $refused) {
-            self::assertSame('enhancement', $refused->type);
-            self::assertSame('unknown', $refused->version);
-            self::assertNull($refused->revision);
-        }
+        $rendered = $this->renderer($this->binding(), $artifact, $theme, $registries)->render($this->record());
+
+        self::assertNotNull($rendered);
+        self::assertSame([], $rendered->enhancements);
+        self::assertStringContainsString('data-studio-animation="fade"', $rendered->html);
+        self::assertStringContainsString('@media (prefers-reduced-motion:no-preference)', $rendered->css);
+        self::assertStringContainsString('@keyframes studio-', $rendered->css);
     }
 
     /**
@@ -1095,6 +1139,7 @@ final class StudioPublishedContentRendererTest extends TestCase
      *          coordinate.
      * @param   StudioPublishedTheme               $theme       Deterministic live public theme.
      * @param   ?ExtensionContributionRegistrySet  $registries  Live contribution registries override.
+     * @param   ?StudioCoreCatalog                 $catalog     Production definitions for mixed layouts.
      *
      * @return  CanonicalStudioPublishedContentRenderer  Renderer under test.
      *
@@ -1105,6 +1150,7 @@ final class StudioPublishedContentRendererTest extends TestCase
         ?StoredStudioArtifact $artifact,
         StudioPublishedTheme $theme,
         ?ExtensionContributionRegistrySet $registries = null,
+        ?StudioCoreCatalog $catalog = null,
     ): CanonicalStudioPublishedContentRenderer {
         $bindings = $this->createStub(ContentProjectionBindingRepository::class);
         $bindings->method('blueprint')->willReturn($binding);
@@ -1115,13 +1161,13 @@ final class StudioPublishedContentRendererTest extends TestCase
             new DeterministicCanonicalEncoder(),
             new SdkFieldConfigurationAdmission(),
         );
-        $runtime = new StudioBlockRendererRuntime($registries, new StudioContentFieldBlockRenderer());
+        $runtime = new StudioBlockRendererRuntime($registries, new StudioContentFieldBlockRenderer(), $catalog);
         $resolver = new StudioPreviewBindingResolver();
 
         return new CanonicalStudioPublishedContentRenderer(
             $bindings,
             $artifacts,
-            $this->guard($theme, $runtime, $registries, bindings: $bindings),
+            $this->guard($theme, $runtime, $registries, bindings: $bindings, catalog: $catalog),
             $this->projector(),
             $runtime,
             $resolver,

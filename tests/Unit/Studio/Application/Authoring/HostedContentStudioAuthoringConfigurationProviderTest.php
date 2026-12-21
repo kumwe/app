@@ -198,7 +198,8 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
 
         self::assertSame($catalog->contributionGeneration(), $document->contributions->generation);
         self::assertEquals($catalog->contributionPayloads(), $document->contributions->payloads);
-        self::assertCount(count($document->contributions->payloads), $catalog->contributionDependencies());
+        // All ten first-party patterns ship with the pinned browser and need only target dependencies.
+        self::assertCount(count($document->contributions->payloads) + 10, $catalog->contributionDependencies());
         self::assertEquals($catalog->declaration(), ContentStudioAuthoringDocuments::declaration(
             $catalog->contributionDependencies(),
             StudioCoreCatalog::bundled()->coreLayout,

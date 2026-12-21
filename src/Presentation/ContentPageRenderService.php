@@ -6,6 +6,9 @@ namespace Kumwe\App\Presentation;
 
 use Kumwe\App\Presentation\Application\SitePresentation;
 use Kumwe\App\Site\Application\SiteSettings;
+use Kumwe\App\Studio\Application\Website\StudioWebsite;
+use Kumwe\App\Studio\Application\Website\StudioWebsiteRenderer;
+use Kumwe\App\Studio\Application\Website\StudioWebsiteView;
 use Kumwe\Producer\Deployment\StudioBrowserAssetLocation;
 
 /**
@@ -18,13 +21,19 @@ final readonly class ContentPageRenderService
     /**
      * Bind the canonical page path to validated settings and the isolated site Twig renderer.
      *
-     * @param  SiteSettings  $settings  Site presentation document.
-     * @param  SiteRenderer  $renderer  Isolated site template/theme renderer.
+     * @param  SiteSettings            $settings         Site presentation document.
+     * @param  SiteRenderer            $renderer         Isolated site template/theme renderer.
+     * @param  ?StudioWebsite          $website          Shared Studio design for the configured site.
+     * @param  ?StudioWebsiteRenderer  $websiteRenderer  Renderer for the verified header, footer and styles.
      *
      * @since  2.0.0
      */
-    public function __construct(private SiteSettings $settings, private SiteRenderer $renderer)
-    {
+    public function __construct(
+        private SiteSettings $settings,
+        private SiteRenderer $renderer,
+        private ?StudioWebsite $website = null,
+        private ?StudioWebsiteRenderer $websiteRenderer = null,
+    ) {
     }
 
     /**
@@ -50,7 +59,7 @@ final readonly class ContentPageRenderService
      *
      * @param   ?string  $schemeOverride  Menu-bound colour scheme handle, or null for the site default.
      *
-     * @return  string  A single `body{...}` rule of validated `--site-*` declarations.
+     * @return  string  Validated palette and optional shared Studio Website stylesheet.
      *
      * @throws  \InvalidArgumentException  When the stored palette carries a property or value outside
      *          the validated grammar.
@@ -64,7 +73,21 @@ final readonly class ContentPageRenderService
             $settings['presentation'] ?? SitePresentation::defaults(),
         )->withSchemeOverride($schemeOverride)->toView();
 
-        return self::themeDeclarations($presentation['css_variables']);
+        return self::themeDeclarations($presentation['css_variables']) . ($this->design()->css ?? '');
+    }
+
+    /**
+     * Render shared blocks once per response. The HTML and the linked CSS digest use the same snapshot.
+     *
+     * @return  ?StudioWebsiteView  No changes to the installed theme before the first design is saved.
+     *
+     * @since   2.0.0
+     */
+    private function design(): ?StudioWebsiteView
+    {
+        $style = $this->website?->current()->style;
+
+        return $style === null || get_object_vars($style) === [] ? null : $this->websiteRenderer?->render($style);
     }
 
     /**
@@ -166,10 +189,11 @@ final readonly class ContentPageRenderService
         $presentation = SitePresentation::from(
             $settings['presentation'] ?? SitePresentation::defaults(),
         )->withSchemeOverride($schemeOverride)->toView();
+        $design = $this->design();
         if ($includeThemeVariables) {
             $presentation['theme_stylesheet'] = self::themeStylesheetHref(
                 $schemeOverride,
-                self::themeDeclarations($presentation['css_variables']),
+                self::themeDeclarations($presentation['css_variables']) . ($design->css ?? ''),
             );
         } else {
             $presentation['css_variables'] = [];
@@ -177,6 +201,7 @@ final readonly class ContentPageRenderService
 
         $variables = [
             'site_name' => $settings['site_name'],
+            'studio_website' => $design,
             'studio_page' => $studioStylesheetHref !== null,
             'navigation' => $navigation,
             'current_path' => $currentPath,
@@ -191,15 +216,19 @@ final readonly class ContentPageRenderService
         }
 
         $html = $this->renderer->render($template, $variables);
-        if ($studioStylesheetHref === null) {
+        $studioEnhancement ??= $design?->enhancement;
+        if ($studioStylesheetHref === null && $studioEnhancement === null) {
             return $html;
         }
         if (
-            preg_match(
-                '/^\/studio\/styles\/[a-f0-9]{64}\.css\?[A-Za-z0-9._~%=&-]{1,4096}$/D',
-                $studioStylesheetHref,
-            ) !== 1
-            || str_contains($studioStylesheetHref, '..')
+            $studioStylesheetHref !== null
+            && (
+                preg_match(
+                    '/^\/studio\/styles\/[a-f0-9]{64}\.css\?[A-Za-z0-9._~%=&-]{1,4096}$/D',
+                    $studioStylesheetHref,
+                ) !== 1
+                || str_contains($studioStylesheetHref, '..')
+            )
         ) {
             throw new \InvalidArgumentException('The published Studio stylesheet URL is invalid.');
         }
@@ -207,7 +236,7 @@ final readonly class ContentPageRenderService
         if ($offset === false) {
             throw new \InvalidArgumentException('A themed content document must contain a closing head tag.');
         }
-        $link = sprintf(
+        $link = $studioStylesheetHref === null ? '' : sprintf(
             '<link rel="stylesheet" href="%s" data-studio-composition>',
             htmlspecialchars($studioStylesheetHref, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8'),
         );
@@ -256,10 +285,12 @@ final readonly class ContentPageRenderService
         $presentation = SitePresentation::from(
             $settings['presentation'] ?? SitePresentation::defaults(),
         )->withSchemeOverride($schemeOverride)->toView();
-        $themeStylesheet = self::themeDeclarations($presentation['css_variables']);
+        $design = $this->design();
+        $themeStylesheet = self::themeDeclarations($presentation['css_variables']) . ($design->css ?? '');
         $presentation['css_variables'] = [];
         $variables = [
             'site_name' => $settings['site_name'],
+            'studio_website' => $design,
             'studio_page' => true,
             'navigation' => [],
             'current_path' => $currentPath,

@@ -3283,6 +3283,54 @@
             ]
         },
         {
+            "name": "administrator.studio.website",
+            "methods": [
+                "GET"
+            ],
+            "path": "/administrator/studio/website",
+            "handler": "Kumwe\\App\\Administrator\\Http\\Handler\\AdministratorStudioWebsiteHandler",
+            "operations": [
+                {
+                    "operation": "get",
+                    "classification": "equivalent",
+                    "service": "Kumwe\\App\\Studio\\Application\\Website\\StudioWebsite::workspace",
+                    "rest": [
+                        "getStudioWebsite"
+                    ],
+                    "cli": [
+                        "studio-website get"
+                    ],
+                    "mcp": [
+                        "kumwe_website_get"
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "administrator.studio.website.update",
+            "methods": [
+                "POST"
+            ],
+            "path": "/administrator/studio/website",
+            "handler": "Kumwe\\App\\Administrator\\Http\\Handler\\AdministratorStudioWebsiteHandler",
+            "operations": [
+                {
+                    "operation": "update",
+                    "classification": "equivalent",
+                    "service": "Kumwe\\App\\Studio\\Application\\Website\\StudioWebsite::save",
+                    "rest": [
+                        "updateStudioWebsite"
+                    ],
+                    "cli": [
+                        "studio-website update"
+                    ],
+                    "mcp": [
+                        "kumwe_website_update"
+                    ]
+                }
+            ]
+        },
+        {
             "name": "administrator.wording",
             "methods": [
                 "GET"

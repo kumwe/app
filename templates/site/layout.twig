@@ -1,3 +1,32 @@
+{% macro studio_menu(links, current_path) %}
+  <ul>{% for link in links %}
+    <li><a href="{{ link.url }}"{% if link.url == current_path %} aria-current="page"{% endif %}>{{ link.label }}</a></li>
+  {% endfor %}</ul>
+{% endmacro %}
+{% macro studio_bar(website, area, current_path) %}
+  {% set style = website.style %}
+  {% set label = style.(area)|default('') %}
+  {% if label is not empty %}<span>{{ label }}</span>{% endif %}
+  {% for module in style.modules|default([]) %}
+    {% if module.position in [area, 'both'] %}
+      {% if module.kind == 'text' %}<span data-studio-site-text>{{ module.label }}</span>
+      {% elseif module.kind == 'heading' %}<h2>{{ module.label }}</h2>
+      {% elseif module.kind == 'divider' %}<hr>
+      {% elseif module.kind in ['link', 'button'] %}<a{% if module.kind == 'button' %} data-studio-site-button{% endif %} href="{{ module.url }}">{{ module.label }}</a>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+  {% if style.menu|default([]) is not empty and style.menuPosition|default('header') in [area, 'both'] %}
+    <nav data-studio-menu="{{ style.mobileMenu|default('collapse') }}" aria-label="{{ t('core.site.layout.main_navigation') }}">
+      {{ _self.studio_menu(style.menu, current_path) }}
+      {% if style.mobileMenu|default('collapse') != 'wrap' %}
+        <details><summary>{{ t('core.site.layout.navigation_toggle') }}</summary>{{ _self.studio_menu(style.menu, current_path) }}</details>
+      {% endif %}
+    </nav>
+  {% endif %}
+  {# Only the escaped block fragment returned by Producer is markup. #}
+  {{ website.(area)|raw }}
+{% endmacro %}
 <!doctype html>
 <html lang="{{ locale_tag() }}" dir="{{ text_direction() }}">
 <head>
@@ -23,15 +52,25 @@
 >
   {% import '_navigation.twig' as navigation_tree %}
   <a class="sr-only" href="#site-content">{{ t('core.site.layout.skip_to_content') }}</a>
-  <header class="site-header"><div class="site-container site-header-inner">
+  {% set studio_header = studio_website|default(null) ? _self.studio_bar(studio_website, 'header', current_path) : '' %}
+  {% set studio_footer = studio_website|default(null) ? _self.studio_bar(studio_website, 'footer', current_path) : '' %}
+  <header class="site-header"{% if studio_header|trim is not empty %} data-studio-bar{% endif %}><div class="site-container site-header-inner">
+  {% if studio_header|trim is not empty %}
+    {{ studio_header }}
+  {% else %}
     <a class="site-brand" href="/">{% if site_logo %}<img src="{{ site_logo }}" width="42" height="42" alt="">{% endif %}<span>{{ site_name }}</span></a>
     {% if navigation is not empty %}
       <button class="site-navigation-toggle" type="button" aria-label="{{ t('core.site.layout.open_navigation') }}" aria-expanded="false" data-site-navigation-toggle>{{ t('core.site.layout.navigation_toggle') }}</button>
       <nav class="site-navigation" aria-label="{{ t('core.site.layout.main_navigation') }}" data-site-navigation>{{ navigation_tree.branch(navigation, current_path) }}</nav>
     {% endif %}
+  {% endif %}
   </div></header>
   <main class="site-main" id="site-content" tabindex="-1">{% block content %}{% endblock %}</main>
-  <footer class="site-footer"><div class="site-container"><span>{{ site_name }}</span>{% if language_alternates|length > 1 %}<span class="site-language-selector">{% for alternate in language_alternates %}<a href="{{ alternate.href }}" hreflang="{{ alternate.locale }}" lang="{{ alternate.locale }}" dir="{{ alternate.direction }}"{% if alternate.current %} aria-current="true"{% endif %}>{{ alternate.label }}</a>
-{% endfor %}</span>{% endif %}<span>{{ presentation.footer_text|default(t('core.site.layout.footer_fallback')) }}</span></div></footer>
+  <footer class="site-footer"{% if studio_footer|trim is not empty %} data-studio-bar{% endif %}><div class="site-container">
+    {% if studio_footer|trim is not empty %}{{ studio_footer }}{% else %}<span>{{ site_name }}</span>{% endif %}
+    {% if language_alternates|length > 1 %}<span class="site-language-selector">{% for alternate in language_alternates %}<a href="{{ alternate.href }}" hreflang="{{ alternate.locale }}" lang="{{ alternate.locale }}" dir="{{ alternate.direction }}"{% if alternate.current %} aria-current="true"{% endif %}>{{ alternate.label }}</a>
+{% endfor %}</span>{% endif %}
+    {% if studio_footer|trim is empty %}<span>{{ presentation.footer_text|default(t('core.site.layout.footer_fallback')) }}</span>{% endif %}
+  </div></footer>
 </body>
 </html>

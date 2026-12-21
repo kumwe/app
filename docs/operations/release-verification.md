@@ -166,7 +166,9 @@ PostgreSQL.
 
 `resources/release/license-policy.json` is the repository's finite source-distribution policy. It permits
 Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MIT, MPL-2.0, PHP-3.01 and Unicode-3.0 with their notice and source
-obligations. Missing, unknown or unreviewed compound declarations fail. This policy is an agent implementation
+obligations. The OFL-1.1 allowance is limited to the ten listed Studio font packages at their exact
+versions. The frontend check compares their upstream notices with `public/assets/fonts-LICENSES.txt`.
+Missing, unknown or unreviewed compound declarations fail. This policy is an agent implementation
 decision reviewed with the release change; maintainer merge accepts it without a separate configuration step.
 
 `tools/source-sbom.sh` verifies the admitted native source archive checksum and embedded source file inventory,

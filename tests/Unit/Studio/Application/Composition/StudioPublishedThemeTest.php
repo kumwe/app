@@ -76,6 +76,12 @@ final class StudioPublishedThemeTest extends TestCase
             'src/Studio/Application/Projection/StudioPageLinks.php',
             'src/Studio/Application/Projection/StudioPageProjection.php',
             'src/Studio/Application/Projection/StudioPageValues.php',
+            'src/Studio/Application/Website/StudioWebsiteRenderer.php',
+            'src/Studio/Application/Website/StudioWebsiteStylesheet.php',
+            'src/Studio/Application/Preview/StudioContentCollection.php',
+            'src/Studio/Application/Preview/StudioContentCollectionReader.php',
+            'src/Presentation/ContentPageRenderService.php',
+            'src/Studio/Application/Website/StudioWebsiteView.php',
             'src/Studio/Application/Preview/StudioPreviewBindingResolver.php',
             'resources/studio-contract/studio-release.json',
         ];
@@ -272,6 +278,8 @@ final class StudioPublishedThemeTest extends TestCase
             'Projection/StudioPageLinks.php',
             'Projection/StudioPageProjection.php',
             'Projection/StudioPageValues.php',
+            'Website/StudioWebsiteRenderer.php',
+            'Website/StudioWebsiteView.php',
         ];
         foreach ($renderers as $file) {
             file_put_contents($this->root . '/src/Studio/Application/' . $file, 'changed');

@@ -26,6 +26,7 @@ use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringCatalog;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextAuthority;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextBinding;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringContextRepository;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringService;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTarget;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringTargetResolver;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionCatalog;
@@ -236,12 +237,11 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
     }
 
     /**
-     * A contextual authoring session is presented the derived default of a stored empty draft, and nothing else
-     * is presented.
+     * A contextual preview must match the draft handed to the current reader or editor.
      *
-     * The draft's identity, version, revision, model and lock are kept; only its roots become the default the
-     * session was handed (App ADR 0024). A Blueprint session, a refused context, a model lock the target does
-     * not project, and a draft that already composes roots all get the stored draft back unchanged.
+     * An empty draft gains the derived default (App ADR 0024). Authored roots survive verbatim and only an
+     * editor receives the full session palette. A Blueprint session, a refused context, and a model lock
+     * the target does not project all get the stored draft back unchanged.
      *
      * @return  void
      *
@@ -360,12 +360,26 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
             $source->present($administrator, $contextual, $foreign),
             'a model lock the target does not project',
         );
+        $document->roots[0]->id = 'authored/section';
         $composed = self::lockedDraft($lock, $document->roots);
         self::assertSame(
-            $composed,
-            $source->present($administrator, $contextual, $composed),
-            'a draft that already composes roots',
+            $composed->canonical(),
+            $source->present($administrator, $contextual, $composed)->canonical(),
+            'A reader previews the exact authored layout with its persisted locks.',
         );
+        $editor = self::snapshot(
+            StudioResourceKind::ContentAuthoring,
+            $key,
+            [ContentStudioAuthoringService::EDIT_BLUEPRINT, 'studio.permission/read'],
+        );
+        $expected = $composed->document();
+        $expected->dependencyLock->blocks = $catalog->blockLocks();
+        self::assertSame(
+            (new StudioPreviewDraft('default', $expected))->digest(),
+            $source->present($administrator, $editor, $composed)->digest(),
+            'The editor preview digest includes the same authorized palette as the open layout.',
+        );
+        self::assertEquals($original->dependencyLock, $composed->document()->dependencyLock);
 
         // A type save stores an empty layout with an empty lock; it is presented under the renderable locks.
         $unlockedDocument = self::lockedDraft($lock, [])->document();
@@ -720,15 +734,19 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
     /**
      * Build one trusted preview session over a caller-supplied resource coordinate.
      *
-     * @param   StudioResourceKind  $kind        Resource family.
-     * @param   string              $resourceId  Resource coordinate.
+     * @param   StudioResourceKind  $kind         Resource family.
+     * @param   string              $resourceId   Resource coordinate.
+     * @param   list<string>        $permissions  Effective session permissions.
      *
      * @return  StudioHostSessionSnapshot  Live session snapshot.
      *
      * @since  2.0.0
      */
-    private static function snapshot(StudioResourceKind $kind, string $resourceId): StudioHostSessionSnapshot
-    {
+    private static function snapshot(
+        StudioResourceKind $kind,
+        string $resourceId,
+        array $permissions = ['studio.permission/read'],
+    ): StudioHostSessionSnapshot {
         $session = new StudioHostSession(
             'contexts/content-binding',
             AuthorizationContext::SUBJECT,
@@ -745,7 +763,7 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
 
         return new StudioHostSessionSnapshot(
             $session,
-            ['studio.permission/read'],
+            $permissions,
             $session->sessionGeneration,
             true,
             false,

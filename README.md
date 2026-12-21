@@ -156,10 +156,17 @@ docker compose -f compose.production.yaml --profile integration up -d integratio
 
 ## Studio content authoring
 
-Choose **New** or **Edit** in Content to open Studio. While signed in with edit permission, use
-**Edit Page** on the website to open the same item. All 28 pages in the documentation profile have
-editable layouts. Choose **Blueprint** for the layout or **Content** for the fields. Save the item
-and return to Content for the server preview and publication workflow. App uses
+Choose **Content → Create content**, select a type or **Blank start**, then choose **Start Studio**.
+On desktop the builder opens fullscreen. **Edit** in Content and **Edit Page** on the website open
+an existing item directly. All 28 pages in the documentation profile have editable layouts.
+
+Use **Blueprint** to add blocks and patterns, arrange columns and style the page. Switch to
+**Content** to change field values. Choose **Save item** and return to the content editor for the
+server preview and publication workflow. Site managers can also open **Website** to edit shared
+styles, menus, headers and footers. **Save website design** changes the public site immediately,
+independently of the item draft.
+
+App uses
 [matched versions](docs/roadmap/studio-integration.md#current-app-pin) of Studio, Producer and the Extension SDK.
 The browser loads the pinned modules from jsDelivr by default. Configure
 a [browser asset mirror](docs/configuration.md#studio-browser-assets) for isolated deployments.

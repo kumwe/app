@@ -43,6 +43,7 @@ use Kumwe\BusinessSchema\Domain\SchemaPlan;
 use Kumwe\BusinessSchema\Domain\SchemaPlanStep;
 use Kumwe\App\Extension\Domain\ThemeSurface;
 use Kumwe\App\Site\Application\SiteSettings;
+use Kumwe\App\Studio\Application\Website\StudioWebsiteMachine;
 use Kumwe\App\Studio\Application\Authoring\StudioMachineAuthoringGateway;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionThemeMismatch;
 use Kumwe\App\Studio\Application\Projection\StudioProjectionRejected;
@@ -129,6 +130,7 @@ final readonly class KumweMcpHandlers
      * @param ?StudioMachineCompositionGateway $blueprints Machine entry to the composition screen's Studio host
      *         the Blueprint tools edit through; null only in isolated tests that exercise no Blueprint tool.
      * @param ?OperatorDiagnosticsMcpHandlers $diagnostics Shared bounded operator reader; null only in isolated tests.
+     * @param ?StudioWebsiteMachine $website Studio Website settings, absent only in isolated tests.
      *
      * @since  2.0.0
      */
@@ -159,6 +161,7 @@ final readonly class KumweMcpHandlers
         private ?StudioContentCompositionService $compositions = null,
         private ?StudioMachineCompositionGateway $blueprints = null,
         private ?OperatorDiagnosticsMcpHandlers $diagnostics = null,
+        private ?StudioWebsiteMachine $website = null,
     ) {
     }
 
@@ -203,6 +206,7 @@ final readonly class KumweMcpHandlers
             compositions: $this->compositions,
             blueprints: $this->blueprints,
             diagnostics: $this->diagnostics,
+            website: $this->website,
         );
     }
 
@@ -283,6 +287,7 @@ final readonly class KumweMcpHandlers
             compositions: $this->compositions,
             blueprints: $this->blueprints,
             diagnostics: $this->diagnostics,
+            website: $this->website,
         );
     }
 
@@ -1530,6 +1535,48 @@ final readonly class KumweMcpHandlers
 
                 return ['deleted' => true];
             },
+        );
+    }
+
+    /**
+     * Read the versioned public Studio design as a settings manager.
+     *
+     * @return  array{revision: int, styleJson: string}  The current Website envelope.
+     *
+     * @since   2.0.0
+     */
+    public function getStudioWebsite(): array
+    {
+        $this->require('settings.manage');
+        $website = $this->website ?? throw new \LogicException('Studio website settings are unavailable.');
+        return $website->read($this->context());
+    }
+
+    /**
+     * Publish the same Website design the Studio panel saves, with operation replay protection.
+     *
+     * @param   string  $operationId  Unique identifier for this mutation and its retries.
+     * @param   int     $revision     Version the caller read, zero for the initial design.
+     * @param   string  $styleJson    Studio siteStyle serialized as a JSON object.
+     *
+     * @return  array<string, mixed>  The saved revision and canonical styleJson.
+     *
+     * @since   2.0.0
+     */
+    public function updateStudioWebsite(string $operationId, int $revision, string $styleJson): array
+    {
+        $this->require('settings.manage');
+        $website = $this->website ?? throw new \LogicException('Studio website settings are unavailable.');
+        $context = $this->context($operationId);
+        $website->authorize($context);
+        $input = ['revision' => $revision, 'styleJson' => $styleJson];
+
+        return $this->mutations->run(
+            $context,
+            'settings.website.update',
+            $operationId,
+            $input,
+            static fn (): array => $website->update($context, (object) $input),
         );
     }
 

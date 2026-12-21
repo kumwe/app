@@ -26,6 +26,38 @@ export async function awaitStudioLaunchSettled(page: Page): Promise<StudioLaunch
   throw new Error(`The Studio launch settled with the unexpected state "${state ?? 'null'}".`);
 }
 
+/** An isolation fixture can include other Studio instances beside the Content editor. */
+const CONTENT_WORKSPACE = '[data-studio-authoring-region] kumwe-studio-contextual .contextual-workspace';
+
+/** The chooser stays in Content. Once a start is selected, wide canvases take over the viewport. */
+export async function expectStudioWorkspace(page: Page): Promise<'inline' | 'fullscreen'> {
+  const narrow = await page.evaluate(() => matchMedia('(max-width: 50rem)').matches);
+  const presentation = narrow ? 'inline' : 'fullscreen';
+  await expect(page.locator(CONTENT_WORKSPACE)).toHaveAttribute('data-presentation', presentation, { timeout: 30_000 });
+  return presentation;
+}
+
+/** Return once to reach the host form, workflow or preview while keeping the Studio session open. */
+export async function revealContentControls(page: Page): Promise<void> {
+  if (await expectStudioWorkspace(page) === 'inline') return;
+  const shell = page.locator('[data-studio-fullscreen] kumwe-studio-contextual');
+  await shell.locator('.contextual-return-button').click();
+  await expect(page.locator('[data-studio-fullscreen]')).toHaveCount(0);
+  await expect(page.locator(CONTENT_WORKSPACE)).toHaveAttribute('data-presentation', 'maximized');
+}
+
+/** Each transition redirects to a fresh Edit page. Return to the workflow after each Studio launch. */
+export async function publishContentDraft(
+  page: Page,
+  moveTo: (state: string) => string = (state) => `Move to ${state}`,
+): Promise<void> {
+  for (const state of ['Review', 'Published']) {
+    await page.getByRole('button', { name: moveTo(state) }).click();
+    await expect(page.locator('.workflow-state h2')).toHaveText(state);
+    await revealContentControls(page);
+  }
+}
+
 /** The attribute a keyboard walk uses to address the focused element through open shadow roots. */
 const FOCUS_MARKER = 'data-kumwe-focus-stop';
 
@@ -178,6 +210,20 @@ export async function tabStops(page: Page, count: number, key: 'Tab' | 'Shift+Ta
   }
 
   return stops;
+}
+
+/** Follow the focus handed off by the chooser, including the first control inside fullscreen Studio. */
+export async function studioHeaderStops(page: Page, toggle: string, heading: string): Promise<FocusStop[]> {
+  if (await expectStudioWorkspace(page) === 'fullscreen') {
+    await expect(page.locator('[data-studio-fullscreen] .contextual-return-button')).toBeFocused();
+    return [await focusStop(page), ...await tabStops(page, 8)];
+  }
+  await expect(page.locator('#studio-authoring-title')).toBeFocused();
+  const first = await focusStop(page);
+  expect(first.role).toBe('heading');
+  expect(first.name).toBe(heading);
+  await tabUntil(page, (stop) => stop.role === 'button' && stop.name === toggle, 3);
+  return tabStops(page, 9);
 }
 
 /**

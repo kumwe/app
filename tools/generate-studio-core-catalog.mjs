@@ -38,6 +38,8 @@ if (release.kind !== "studio-release" || typeof release.release !== "string") {
 // App renders Content fields inside these slots. The Studio package owns the
 // derived revisions, including the order of the host renderer requirements.
 const coreLayout = {
+  includeProductionContent: true,
+  includeProductionPresentation: true,
   acceptedChildTypes: [
     "core/field-boolean",
     "core/field-date",
@@ -56,14 +58,24 @@ const coreLayout = {
   })),
 };
 const layoutDefinitions = createCoreLayoutBlockDefinitions(coreLayout);
+const productionDefinitions = createCoreProductionBlockDefinitions();
+const productionPatterns = createCoreProductionPatterns();
+
+// The pinned browser builds these same templates locally. Only their exact
+// coordinates travel over the wire. Keep the changed trees here to check
+// their renderer contracts and dependency locks against the generated family.
+const hostedPatterns = createCoreProductionPatterns(coreLayout).filter(({ blockDependencies }) =>
+  blockDependencies.some(({ type }) => isCoreLayoutBlockType(type)),
+);
+
 const catalog = {
   kind: "studio-core-catalog",
   release: release.release,
   coreLayout,
   layoutDefinitions,
-  productionDefinitions: createCoreProductionBlockDefinitions(),
+  productionDefinitions,
   blocks: [
-    ...createCoreProductionBlockDefinitions().filter(({ type }) => !isCoreLayoutBlockType(type)),
+    ...productionDefinitions.filter(({ type }) => !isCoreLayoutBlockType(type)),
     ...layoutDefinitions,
   ]
     .map((definition) => ({
@@ -72,15 +84,17 @@ const catalog = {
       revision: definition.revision,
     }))
     .sort((left, right) => left.type.localeCompare(right.type)),
-  patterns: createCoreProductionPatterns()
-    // These locks identify Studio's standalone layouts, whose slots differ.
-    .filter(({ blockDependencies }) => !blockDependencies.some(({ type }) => isCoreLayoutBlockType(type)))
+  patterns: productionPatterns
     .map((pattern) => ({
       id: pattern.id,
       version: pattern.version,
       revision: pattern.revision,
     }))
     .sort((left, right) => left.id.localeCompare(right.id)),
+  patternRootTypes: Object.fromEntries(
+    productionPatterns.map(({ id, roots }) => [id, [...new Set(roots.map(({ type }) => type))]]),
+  ),
+  hostedPatterns,
 };
 const expected = `${JSON.stringify(catalog, null, 2)}\n`;
 

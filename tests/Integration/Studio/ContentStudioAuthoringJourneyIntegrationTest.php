@@ -590,13 +590,14 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertEquals($versionPlan->successorContext, $versioned->session->presentation->returnContext);
         $successor = $models->contentType($context, $definitionId, 2);
         self::assertArrayHasKey('teaser', $successor->schema()['properties'] ?? []);
+        $composition = self::service($container, StudioContentCompositionService::class)
+            ->find($context, $definitionId, 2);
+        self::assertNotNull($composition);
         self::assertSame(
             ['core/field-text', 'studio.core/section'],
-            array_map(
-                static fn (stdClass $lock): string => $lock->type,
-                $versioned->session->state->blueprint->dependencyLock->blocks,
-            ),
+            self::lockTypes($composition->blueprint->document()),
         );
+        self::assertSame(self::catalogBlocks($container), self::lockTypes($versioned->session->state->blueprint));
 
         // The stored item follows the type to its successor version; nothing the author wrote changed.
         $adopted = $content->get($context, $entryId);
@@ -728,6 +729,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame('published', $stored->status);
         self::assertSame(['summary-section'], array_column($stored->roots, 'id'));
         self::assertEquals($composed, $stored->dependencyLock->blocks);
+        self::assertEquals($offered, $result->session->state->blueprint->dependencyLock->blocks);
     }
 
     /**
@@ -1820,7 +1822,13 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
                 'blueprint' => $blueprint,
             ];
             $typed = self::saved($dispatch, $snapshot->sessionId, $snapshot->state->coordinates, $typeDraft);
-            self::assertSame([$grid], self::lockTypes($typed->session->state->blueprint));
+            self::assertSame(self::catalogBlocks($active), self::lockTypes($typed->session->state->blueprint));
+            $definitionId = ContentStudioAuthoringDocuments::contentTypeId($typed->session->type->id);
+            self::assertIsString($definitionId);
+            $composition = self::service($active, StudioContentCompositionService::class)
+                ->find($context, $definitionId, 1);
+            self::assertNotNull($composition);
+            self::assertSame([$grid], self::lockTypes($composition->blueprint->document()));
             self::assertSame(3, $typed->session->state->blueprint->roots[0]->properties->columns);
             $item = self::clone($typed->session->state->entry);
             $item->values->title = 'Contributed grid item';

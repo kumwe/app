@@ -1,6 +1,6 @@
 {
   "kind": "kumwe-source-license-policy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "scope": "Every Composer production/development dependency, every npm production/development/optional lock entry, and the pinned native source closure. OS packages and workflow actions remain separately inventoried by Syft; this policy makes no licence claim for those components.",
   "allowed": [
     "Apache-2.0",
@@ -22,7 +22,22 @@
   "obligations": {
     "all": "Preserve upstream licence, copyright and notice files. Publish exact source distribution URLs and source references with the SBOM. No vendor modifications are permitted.",
     "MPL-2.0": "Retain file-level notices and provide the exact corresponding upstream source distribution for bundled browser modules; App does not modify these upstream files.",
-    "PHP-3.01": "Retain the PHP notice and attribution; do not imply endorsement or rename the application as PHP."
+    "PHP-3.01": "Retain the PHP notice and attribution; do not imply endorsement or rename the application as PHP.",
+    "OFL-1.1": "Ship these unmodified fonts with the application. Keep their copyright notices and full licence texts in public/assets/fonts-LICENSES.txt. Preserve reserved font names and do not sell the font files on their own."
   },
-  "nativeSourceArchiveSha256": "da899dd0bbf2a2fb38a9d78b0f17244bbe99d4f361c48c9e058460c3070f0e07"
+  "nativeSourceArchiveSha256": "da899dd0bbf2a2fb38a9d78b0f17244bbe99d4f361c48c9e058460c3070f0e07",
+  "scoped": {
+    "OFL-1.1": [
+      "npm:node_modules/@fontsource-variable/inter@5.3.2",
+      "npm:node_modules/@fontsource-variable/merriweather@5.3.1",
+      "npm:node_modules/@fontsource-variable/montserrat@5.3.1",
+      "npm:node_modules/@fontsource-variable/nunito@5.3.1",
+      "npm:node_modules/@fontsource-variable/open-sans@5.3.1",
+      "npm:node_modules/@fontsource-variable/raleway@5.3.1",
+      "npm:node_modules/@fontsource-variable/roboto@5.3.1",
+      "npm:node_modules/@fontsource-variable/urbanist@5.3.1",
+      "npm:node_modules/@fontsource/lato@5.3.1",
+      "npm:node_modules/@fontsource/poppins@5.3.1"
+    ]
+  }
 }

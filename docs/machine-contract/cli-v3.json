@@ -2,7 +2,7 @@
   "format": "kumwe-cli-machine-contract-v1",
   "generation": 3,
   "status": "retained",
-  "surface_digest": "sha256:41b53d16e893d1b263ec2a4a0de7f521062534af690d00293a3f99c500a64e85",
+  "surface_digest": "sha256:727c014b324d52f990f708dbd3c3b247a80b210ff25dde66a90002bf33ef7dff",
   "dispatcher": {
     "list_exit": 0,
     "unknown_command_exit": 64,
@@ -1034,6 +1034,22 @@
       "actions": [
         {"name":"get","risk":"read","positionals":[],"allowed_options":["site","token-file","content-type","version"],"required_options":["site","token-file","content-type","version"],"one_of_options":[],"mutually_exclusive_options":[],"conditional_requirements":[]},
         {"name":"provision","risk":"mutate","positionals":[],"allowed_options":["site","token-file","content-type","version"],"required_options":["site","token-file","content-type","version"],"one_of_options":[],"mutually_exclusive_options":[],"conditional_requirements":[]}
+      ]
+    },
+    {
+      "name": "studio-website",
+      "action_argument": true,
+      "default_action": "get",
+      "options": [
+        {"name":"site","type":"identifier","enum":[]},
+        {"name":"token-file","type":"secret-file","enum":[]},
+        {"name":"argument-file","type":"protected-json-file","enum":[]}
+      ],
+      "output": {"stdout":"json-document","stderr":"text-lines"},
+      "exit_codes": {"0":"success","1":"operation-failed"},
+      "actions": [
+        {"name":"get","risk":"read","positionals":[],"allowed_options":["site","token-file"],"required_options":["site","token-file"],"one_of_options":[],"mutually_exclusive_options":[],"conditional_requirements":[]},
+        {"name":"update","risk":"mutate","positionals":[],"allowed_options":["site","token-file","argument-file"],"required_options":["site","token-file","argument-file"],"one_of_options":[],"mutually_exclusive_options":[],"conditional_requirements":[]}
       ]
     },
     {

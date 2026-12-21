@@ -1634,7 +1634,7 @@ final readonly class ContentStudioAuthoringService
         $document->state = (object) [
             'coordinates' => $state->coordinates,
             'model' => $state->model,
-            'blueprint' => $state->blueprint,
+            'blueprint' => $this->catalog->editingBlueprint($state->blueprint, $session->permissions),
             'entry' => $state->entry,
             'dirty' => $state->pendingMigration ? ['blueprint'] : [],
             'diagnostics' => $state->diagnostics,

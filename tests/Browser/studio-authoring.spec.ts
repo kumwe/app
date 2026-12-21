@@ -5,8 +5,12 @@ import { expect, test, type Locator, type Page, type Request } from '@playwright
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import {
   awaitStudioLaunchSettled,
+  expectStudioWorkspace,
   focusStop,
+  publishContentDraft,
   readAcceptedPreview,
+  revealContentControls,
+  studioHeaderStops,
   tabStops,
   tabUntil,
   type FocusStop,
@@ -79,12 +83,16 @@ test('the Studio page builder mounts on Content New and swaps with the structure
   await page.getByRole('radio', { name: /Blank start/u }).check();
   await page.getByRole('button', { name: 'Start Studio' }).click();
   await expect(mount.locator('kumwe-studio-contextual .contextual-workspace')).toHaveAttribute('data-mode', 'blueprint');
+  const initial = await expectStudioWorkspace(page);
+  await expect(page.locator('[data-studio-form-sections]')).toHaveJSProperty('inert', initial === 'fullscreen');
   await expect(page.locator('[data-content-type-selector]')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Choose how to start' })).toBeHidden();
   await expect(page.locator('[data-studio-launch-status]')).toHaveText('The Studio page builder is ready.');
   await expectNoDocumentOverflow(page, { root: '#administrator-content', detectControlOverlaps: false });
   await expectAccessible(page);
 
+  await revealContentControls(page);
+  await expect(page.locator('[data-studio-form-sections]')).toHaveJSProperty('inert', false);
   await toggle.click();
   await expect(region).toHaveAttribute('data-studio-surface', 'form');
   await expect(mount).toBeHidden();
@@ -218,6 +226,7 @@ async function startFrom(page: Page, choice: 'blank' | RegExp): Promise<void> {
   }
   await chooser.locator('button.primary').click();
   await expect(shellOf(page)).toBeVisible();
+  await expectStudioWorkspace(page);
 }
 
 /** Switch the shell's authoring mode through its tab list. */
@@ -352,6 +361,10 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
     if (fullscreen) {
       const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
       expect(await page.locator('[data-studio-fullscreen]').boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
+      await shell.locator('.contextual-return-button').click();
+      await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', 'maximized');
+      await expect(page.locator('[data-studio-form-sections]')).toHaveJSProperty('inert', false);
+      await expect(shell.locator('li[data-field-path="summary"]')).toBeVisible();
     }
     await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
     await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'blank');
@@ -450,6 +463,7 @@ test('the existing item reopens with its exact revisions, saves, and refuses a s
   await other.close();
 
   // The Workflow shortcut opens the accepted revision, including its new optimistic-concurrency guard.
+  await revealContentControls(page);
   await page.locator('[data-studio-form-sections] a[href="#content-workflow"]').click();
   await expect(page).toHaveURL((url) => url.pathname === editPath && url.hash === '#content-workflow');
   await expect(page.locator('#content-workflow')).toBeVisible();
@@ -511,8 +525,9 @@ test('an existing item whose type has no layout opens with its blocks in the Out
   await openEditor(page, editPath ?? '');
   const shell = shellOf(page);
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'existing');
-  const narrow = await page.evaluate(() => matchMedia('(max-width: 50rem)').matches);
-  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', narrow ? 'inline' : 'maximized');
+  if (await expectStudioWorkspace(page) === 'fullscreen') {
+    await expect(shell.locator('.contextual-return-button')).toBeFocused();
+  }
 
   await expect(shell.getByRole('tab', { name: studio('mode-blueprint') })).toHaveAttribute('aria-selected', 'true');
   const workspace = await shell.locator('.workspace').boundingBox();
@@ -642,6 +657,7 @@ test('a layout change with an extension block saves an immutable successor type 
 /** Inspect the saved revision in the authenticated PHP preview. */
 async function previewAcceptedItem(page: Page) {
   // The accepted-revision preview is a closed disclosure below the shell (App ADR 0024).
+  await revealContentControls(page);
   await page.locator('[data-studio-preview-region] > summary').click();
   const preview = page.getByRole('button', { name: text('core.administrator.content_form.preview_this_item') });
   await expect(preview).toBeVisible();
@@ -656,10 +672,7 @@ async function publishAcceptedItem(page: Page, slug: string): Promise<void> {
   // Publication is the Content workflow's own server-rendered action.
   await page.locator('[data-studio-form-sections] a[href="#content-workflow"]').click();
   await expect(page.locator('#content-workflow')).toBeVisible();
-  for (const state of ['Review', 'Published']) {
-    await page.getByRole('button', { name: text('core.administrator.content_form.move_to', { to: state }) }).click();
-    await expect(page.locator('.workflow-state h2')).toHaveText(state);
-  }
+  await publishContentDraft(page, (to) => text('core.administrator.content_form.move_to', { to }));
   const response = await page.goto(`/${slug}`);
   expect(response?.status()).toBe(200);
 }
@@ -740,6 +753,7 @@ test('the accepted item previews through the authenticated channel and renders p
   await expect(editPage).toBeVisible();
   await editPage.click();
   expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await expectStudioWorkspace(page);
   await expect(shellOf(page).locator('.contextual-workspace')).toHaveAttribute('data-start', 'existing');
   await expect(shellOf(page).locator('.contextual-identity p')).toHaveText(identity);
 });
@@ -809,6 +823,7 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   await save(page, 'save-item');
 
   // The structured editor must update the accepted sibling, never submit another create request.
+  await revealContentControls(page);
   await page.locator('[data-studio-surface-toggle]').click();
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
   expect(await awaitStudioLaunchSettled(page)).toBe('deferred');
@@ -877,16 +892,8 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await expect(shell).toBeVisible();
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'blank');
 
-  // Studio replaces the chooser with the shell, and the control that held focus leaves with it: focus returns
-  // to the region's heading rather than to the top of the page. The shell header then follows the toggle in
-  // reading order: return, the four presentations, the three saves and the selected mode tab, each announced
-  // by its catalogue name.
-  await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? '')).toBe('studio-authoring-title');
-  const heading = await focusStop(page);
-  expect(heading.role).toBe('heading');
-  expect(heading.name).toBe(text('core.administrator.content_form.compose_this_item_visually'));
-  await tabUntil(page, isToggle, 3);
-  const header = await tabStops(page, 9);
+  // Replacing the chooser puts focus on Return in fullscreen and the region heading in inline mode.
+  const header = await studioHeaderStops(page, toggle, text('core.administrator.content_form.compose_this_item_visually'));
   expect(header.slice(0, 8).map(({ name }) => name)).toEqual([
     studio('return', { destination: text('core.administrator.content_form.studio_return_destination') }),
     studio('presentation-inline'),
@@ -899,7 +906,20 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   ]);
   expect(header[8]?.role).toBe('tab');
   await expect(header[8]?.locator ?? shell).toHaveAttribute('aria-selected', 'true');
-  inReadingOrder(header);
+  // In a wide workspace, the mode tabs share the header row between the title and action groups.
+  // Narrow workspaces stack them below the actions in the same order as the keyboard walk.
+  if (await shell.locator('.contextual-body').evaluate((body) => getComputedStyle(body).display === 'contents')) {
+    inReadingOrder(header.slice(0, 8));
+    const actions = await shell.locator('.contextual-actions').boundingBox();
+    const tabs = await shell.locator('.contextual-mode-tabs').boundingBox();
+    const frame = await shell.locator('.contextual-header').boundingBox();
+    if (!actions || !tabs || !frame) throw new Error('Studio must expose the header, actions and mode tabs.');
+    expect(tabs.y).toBeGreaterThanOrEqual(frame.y);
+    expect(tabs.y + tabs.height).toBeLessThanOrEqual(frame.y + frame.height);
+    expect(tabs.x + tabs.width <= actions.x || actions.x + actions.width <= tabs.x).toBe(true);
+  } else {
+    inReadingOrder(header);
+  }
 
   // Presentation by keyboard: the maximized state and back, keeping the start and the session.
   await tabUntil(page, (stop) => stop.name === studio('presentation-maximized'), 8, 'Shift+Tab');
@@ -986,11 +1006,132 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
 });
 
+/** A sparse stored layout still has the complete insertable palette on open and after saving. */
+test('a new Article mixes fields, visual patterns and media across save and preview', async ({ page }) => {
+  test.slow();
+  await signInToAdministrator(page);
+  await openEditor(page, '/administrator/content/new');
+  await startFrom(page, /\bArticle\b/u);
+  const shell = shellOf(page);
+  await mode(shell, 'blueprint');
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  await expect(shell.locator('button.outline-entry[data-node-id="default/field/title"]')).toContainText('Title');
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  const titleSlot = shell.locator('.canvas-page [data-studio-node="default/field/title"] [data-studio-part="value"]');
+  await expect(titleSlot).toHaveAttribute('data-studio-field-hint', 'Title');
+  await expect(titleSlot).toBeEmpty();
+
+  await mode(shell, 'content');
+  const title = 'Studio pattern and image';
+  const slug = `studio-mixed-${Date.now().toString(36)}`;
+  for (const [name, value] of [['Title', title], ['Slug', slug], ['Heading', 'Test heading'], ['Body', 'Test body']] as const) {
+    const field = shell.getByRole('textbox', { name, exact: true });
+    await expect(field).toBeEditable();
+    await field.fill(value);
+    await field.press('Tab');
+  }
+
+  await mode(shell, 'blueprint');
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  await shell.locator('button.outline-add-page').click();
+  await openStudioPanel(shell, 'blocks', journeyLocale);
+  await shell.locator('button[data-pattern-id="studio.pattern/hero"]').click();
+  await insertStudioRoot(shell, 'studio.core/image', journeyLocale);
+
+  const assertLayout = async (): Promise<void> => {
+    await openStudioPanel(shell, 'canvas', journeyLocale);
+    await expect.poll(() => rootTypes(shell)).toEqual(['studio.core/section', 'studio.core/section', 'studio.core/image']);
+    await expect(shell.locator('.canvas-page [data-studio-node="default/field/title"]')).toContainText(title);
+    await expect(shell.locator('.canvas-page')).toContainText('A portable Studio page.');
+    expect(await shell.evaluate((element) =>
+      (element as HTMLElement & { blueprintElement: { diagnostics: unknown[] } }).blueprintElement.diagnostics,
+    )).toEqual([]);
+  };
+  await assertLayout();
+  await save(page, 'save-item', ['kumwe.app/item-layout-kept']);
+  await assertLayout();
+  await revealContentControls(page);
+  await shell.locator('.contextual-return-button').click();
+  await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
+  await expectStudioWorkspace(page);
+  await assertLayout();
+
+  await revealContentControls(page);
+  await page.locator('[data-studio-preview-region] > summary').click();
+  await page.locator('[data-studio-preview-action]').click();
+  const preview = page.frameLocator('iframe[data-studio-contextual-preview]').locator('body');
+  await expect(preview).toContainText('A portable Studio page.');
+  await expect(preview).toContainText(title);
+});
+
+/** A type selected in Content opens the full builder, including the website's separate save boundary. */
+test('an Article draft can change Website layout without publishing the draft', async ({ page, browser }) => {
+  test.slow();
+  await signInToAdministrator(page);
+  await openEditor(page, '/administrator/content/new');
+  await startFrom(page, /\bArticle\b/u);
+  const shell = shellOf(page);
+  await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'from-type');
+
+  await mode(shell, 'content');
+  const title = shell.getByRole('textbox', { name: 'Title', exact: true });
+  const draft = 'An unpublished article about the website';
+  await title.fill(draft);
+  await title.press('Tab');
+  await mode(shell, 'blueprint');
+  await openStudioPanel(shell, 'outline', journeyLocale);
+  await shell.getByRole('button', { name: text('core.studio.shell.site-website'), exact: true }).click();
+  await shell.getByRole('button', { name: text('core.studio.shell.site-layout'), exact: true }).click();
+  const layout = shell.locator('[data-site-view="layout"]');
+  await expect(layout.locator('[data-build-region="header"]')).toBeVisible();
+  await expect(layout.locator('[data-build-region="footer"]')).toBeVisible();
+  const width = layout.locator('input[name="contentWidth"]');
+  const saveDesign = layout.getByRole('button', { name: text('core.studio.shell.site-save'), exact: true });
+  await expect(saveDesign).toBeDisabled();
+  await expectAccessible(page);
+  const requests = recordRequests(page);
+  const original = await width.inputValue();
+  const changed = original === '1137' ? '1193' : '1137';
+  const saveWidth = async (value: string): Promise<void> => {
+    await width.fill(value);
+    await width.press('Tab');
+    await expect(saveDesign).toBeEnabled();
+    const saved = page.waitForResponse((response) =>
+      response.url().endsWith('/administrator/studio/website') && response.request().method() === 'POST');
+    await saveDesign.click();
+    const response = await saved;
+    expect(response.status()).toBe(200);
+    expect(response.request().headers()['x-csrf-token']).toBeTruthy();
+    await expect(layout.getByRole('status')).toHaveText(text('core.studio.shell.site-saved'));
+  };
+
+  // The test matrix shares this installation. Restore its previous width through the same editor.
+  await saveWidth(changed);
+  try {
+    const visitor = await browser.newPage();
+    try {
+      const home = await visitor.goto(new URL('/', page.url()).href);
+      expect(home?.status()).toBe(200);
+      await expect(visitor.locator('body')).toHaveCSS('--site-width', `${changed}px`);
+      await expect(visitor.getByText(draft)).toHaveCount(0);
+    } finally {
+      await visitor.close();
+    }
+  } finally {
+    await saveWidth(original);
+  }
+  expect(requests.filter((request) => request.url().endsWith('/administrator/studio/ports/authoring/save-item'))).toHaveLength(0);
+  await mode(shell, 'content');
+  await expect(title).toHaveValue(draft);
+  await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
+});
+
 /** A structured title edit must not rewrite the signed Studio field's saved line breaks. */
 async function changeSignedItemTitle(page: Page, summary: string): Promise<void> {
   const form = page.locator('[data-studio-authoring-fallback-form]');
   const toggle = page.locator('[data-studio-surface-toggle]');
   const title = 'Studio product with a new title';
+  await revealContentControls(page);
   await toggle.click();
   await expect(form.locator('textarea[name="field__summary"]')).toHaveValue(summary);
   const version = Number(await form.locator('input[name="version"]').inputValue());
@@ -1040,6 +1181,7 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   await expect(product).toBeChecked();
   await chooser.locator('button.primary').click();
   const shell = shellOf(page);
+  await expectStudioWorkspace(page);
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'from-type');
   await mode(shell, 'content');
   for (const outcome of ['save-as-new-type', 'save-new-type-version']) {
@@ -1071,6 +1213,7 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   const layout = ['studio.core/section', 'kumwe.contract-manifest-seven/grid'];
   await expect.poll(() => rootTypes(shell)).toEqual(layout);
   await save(page, 'save-item', ['kumwe.app/item-created', 'kumwe.app/item-layout-kept']);
+  await revealContentControls(page);
   await shell.locator('.contextual-return-button').click();
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
   expect(await awaitStudioLaunchSettled(page)).toBe('ready');

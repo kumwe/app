@@ -51,6 +51,7 @@ use Kumwe\App\Delivery\Console\Command\BusinessBulkCommand;
 use Kumwe\App\Delivery\Console\Command\BusinessSchemaEvidenceCommand;
 use Kumwe\App\Delivery\Console\Command\StudioBlueprintCommand;
 use Kumwe\App\Delivery\Console\Command\StudioCompositionCommand;
+use Kumwe\App\Delivery\Console\Command\StudioWebsiteCommand;
 use Kumwe\App\Delivery\Console\Command\SecurityEventsCommand;
 use Kumwe\App\Delivery\Console\Command\StudioAuthoringCommand;
 use Kumwe\App\Delivery\Console\Command\RunExtensionConformanceCommand;
@@ -121,6 +122,7 @@ use ReflectionClass;
 #[CoversClass(BusinessSecurityCommand::class)]
 #[CoversClass(BusinessBulkCommand::class)]
 #[CoversClass(StudioCompositionCommand::class)]
+#[CoversClass(StudioWebsiteCommand::class)]
 #[CoversClass(StudioBlueprintCommand::class)]
 #[CoversClass(BusinessSchemaEvidenceCommand::class)]
 #[CoversClass(RunExtensionConformanceCommand::class)]
@@ -286,6 +288,7 @@ final class CommandDescriptionTest extends TestCase
             BusinessSecurityCommand::class,
             BusinessBulkCommand::class,
             StudioCompositionCommand::class,
+            StudioWebsiteCommand::class,
             StudioBlueprintCommand::class,
             BusinessSchemaEvidenceCommand::class,
             UninstallExtensionCommand::class,

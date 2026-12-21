@@ -20,7 +20,7 @@ final readonly class StudioBuiltInThemeRelease
      * @var    string
      * @since  2.0.0
      */
-    private const string REVIEWED_REVISION = '036fbd8b21b0f78bf5634a3b3de45c85e83886ab5a2080f2fbca3b899d5ef9c8';
+    private const string REVIEWED_REVISION = 'be35481e9bf7836e4e793bc56c6c035696ea2f93d4da292cea67dcf552694d0c';
 
     /**
      * Earlier stock builds of the hosted layouts, before applying site settings. Studio pages
@@ -31,6 +31,7 @@ final readonly class StudioBuiltInThemeRelease
      * @since  2.0.0
      */
     private const array HOSTED_REVISIONS = [
+        '036fbd8b21b0f78bf5634a3b3de45c85e83886ab5a2080f2fbca3b899d5ef9c8', // Studio beta.22
         'fa55d4af1f95e9cd063910584933402452ac96aed355bc7a6fa88845dbbb396c', // RC1, v1
         'b46f9947eebef408c23fe1e4566f565528bfb098dd1967cfd506992883f484f2', // RC2, v1
         'e7861fdaa948ae4e01a9f655bf9a4a8224a3fb8d91daf2345b648f2d77102227', // RC3, v2
@@ -82,6 +83,12 @@ final readonly class StudioBuiltInThemeRelease
     ): self {
         $renderer = hash('sha256', implode('', [
             $digester->digest($root . '/src/Studio/Application/Rendering'),
+            self::fileDigest($root . '/src/Studio/Application/Website/StudioWebsiteRenderer.php'),
+            self::fileDigest($root . '/src/Studio/Application/Website/StudioWebsiteStylesheet.php'),
+            self::fileDigest($root . '/src/Studio/Application/Preview/StudioContentCollection.php'),
+            self::fileDigest($root . '/src/Studio/Application/Preview/StudioContentCollectionReader.php'),
+            self::fileDigest($root . '/src/Presentation/ContentPageRenderService.php'),
+            self::fileDigest($root . '/src/Studio/Application/Website/StudioWebsiteView.php'),
             $digester->digest($root . '/src/Studio/Presentation/Preview'),
             self::fileDigest($root . '/src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php'),
             self::fileDigest($root . '/src/Studio/Application/Projection/ContentStudioProjector.php'),

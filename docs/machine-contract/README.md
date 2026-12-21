@@ -44,7 +44,7 @@ enforces the frozen input grammar and refuses an implementation exit absent from
 exit meaning, and risk remain compatibility-pinned metadata reviewed with the exact artifact.
 `php tools/verify-cli-machine-contract.php --write` can establish a missing documentation mirror or confirm
 byte-identical content across the three generations. The dispatcher uses generation 3, which adds protected
-inputs for schema password checks and audit checkpoints. Preserve each retained generation when introducing a successor.
+inputs for schema password checks and audit checkpoints, and the standalone `studio-website` command. Preserve each retained generation when introducing a successor.
 
 For MCP, `php tools/generate-mcp-machine-contract.php --write` only establishes a missing generation artifact or
 confirms that an existing artifact already has identical bytes. It refuses to overwrite a retained generation.
@@ -110,13 +110,34 @@ same through `StudioContentCompositionService` and `StudioMachineCompositionGate
   conflict, keyed replay and the separate `content.publish` and `content.unpublish` decisions are the browser's.
   Refusals use the Studio authoring problem types, exits and codes.
 
+## Studio Website design
+
+The Website panel stores a single design for the configured public site. Its styles, menu, modules and shared
+blocks take effect together. A site's content editors can load the public styling and open only entries they
+can read and update. Publishing a design requires `settings.manage` on that public site.
+
+REST 1.2.0, CLI 3 and MCP 3 add the following operations. Existing settings and authoring calls keep their
+original inputs and results. Clients that only update ordinary settings need no migration.
+
+| Action | REST | CLI | MCP |
+|---|---|---|---|
+| Read | `GET /api/v1/settings/website` | `studio-website get` | `kumwe_website_get` |
+| Publish | `PUT /api/v1/settings/website` | `studio-website update` | `kumwe_website_update` |
+
+All three machine adapters require `settings.manage`. Start with a read and keep its integer `revision`.
+Parse `styleJson` as the Studio `siteStyle` object, edit it, then serialize the whole design back into
+`styleJson`. The string preserves the distinction between empty objects and empty arrays. The design is
+limited to 512 KiB in UTF-8. The first save uses revision zero. A successful response carries the new
+revision and canonical design. A stale write cannot overwrite another editor's work. Reload the latest
+profile and reapply the intended change before retrying.
+
 **Machine inventory.** The runtime uses the current contracts below. Compatibility checks use the retained artifacts.
 
 | Contract | Current generation | Retained predecessors | Verify with |
 |---|---|---|---|
-| CLI | `cli-v3` with 55 commands in `src/Delivery/Console/Contract/cli-v3.json`, mirrored in `docs/machine-contract/cli-v3.json` | `cli-v1` with 44 commands and `cli-v2` with 54 | `composer cli:contract` |
-| MCP | `mcp-v2` with 125 tools in `docs/machine-contract/mcp-v2.json` | `mcp-v1` with 75 tools | `composer mcp:contract` |
-| REST | `1.1.0` with 143 operations in `api/openapi/generations/1.1.0/` | `1.0.0` in `api/openapi/kumwe-v1.json` | `composer openapi:check` |
+| CLI | `cli-v3` with 56 commands in `src/Delivery/Console/Contract/cli-v3.json`, mirrored in `docs/machine-contract/cli-v3.json` | `cli-v1` with 44 commands and `cli-v2` with 54 | `composer cli:contract` |
+| MCP | `mcp-v3` with 127 tools in `docs/machine-contract/mcp-v3.json` | `mcp-v1` with 75 tools and `mcp-v2` with 125 | `composer mcp:contract` |
+| REST | `1.2.0` with 145 operations in `api/openapi/generations/1.2.0/` | `1.0.0` in `api/openapi/kumwe-v1.json` and `1.1.0` in `api/openapi/generations/1.1.0/` | `composer openapi:check` |
 
 Keep generation-owned artifacts and ledger rows intact. Follow the [compatibility rule](#compatibility-rule)
 when adding a successor and document the migration path.

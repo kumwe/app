@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9964dd0f82426342d7d4d5c7737647d0",
+    "content-hash": "d00962437668ad378a78494ad70e7fba",
     "packages": [
         {
             "name": "brick/math",
@@ -1001,16 +1001,16 @@
         },
         {
             "name": "kumwe/extension-sdk",
-            "version": "v0.4.3",
+            "version": "v0.4.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/extension-sdk.git",
-                "reference": "57f8f783de39c8e506f9b9e205301e130342fb39"
+                "reference": "7e726b6da272fd1ed49c3f42e53d88303d8a3e2b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/57f8f783de39c8e506f9b9e205301e130342fb39",
-                "reference": "57f8f783de39c8e506f9b9e205301e130342fb39",
+                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/7e726b6da272fd1ed49c3f42e53d88303d8a3e2b",
+                "reference": "7e726b6da272fd1ed49c3f42e53d88303d8a3e2b",
                 "shasum": ""
             },
             "require": {
@@ -1030,7 +1030,7 @@
                 "kumwe/idempotency": "0.1.3",
                 "kumwe/integration": "0.2.4",
                 "kumwe/portal-contract": "0.2.2",
-                "kumwe/producer": "0.10.0",
+                "kumwe/producer": "0.11.0",
                 "kumwe/record-model": "0.1.4",
                 "kumwe/record-query": "0.1.4",
                 "kumwe/record-values": "0.1.4",
@@ -1067,8 +1067,8 @@
                 "issues": "https://github.com/kumwe/extension-sdk/issues",
                 "source": "https://github.com/kumwe/extension-sdk"
             },
-            "time": "2026-12-21T17:29:01+00:00",
-            "published-time": "2026-12-21T17:31:09+00:00"
+            "time": "2026-12-21T22:31:10+00:00",
+            "published-time": "2026-12-21T22:33:38+00:00"
         },
         {
             "name": "kumwe/idempotency",
@@ -1336,16 +1336,16 @@
         },
         {
             "name": "kumwe/producer",
-            "version": "v0.10.0",
+            "version": "v0.11.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/producer.git",
-                "reference": "61ffb69090fd37c5b5e42801bcc052058d4ccb02"
+                "reference": "9936420c58ed4a1d53e65b196d1f22a1407beff6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/producer/zipball/61ffb69090fd37c5b5e42801bcc052058d4ccb02",
-                "reference": "61ffb69090fd37c5b5e42801bcc052058d4ccb02",
+                "url": "https://api.github.com/repos/kumwe/producer/zipball/9936420c58ed4a1d53e65b196d1f22a1407beff6",
+                "reference": "9936420c58ed4a1d53e65b196d1f22a1407beff6",
                 "shasum": ""
             },
             "require": {
@@ -1373,8 +1373,8 @@
                 "issues": "https://github.com/kumwe/producer/issues",
                 "source": "https://github.com/kumwe/producer"
             },
-            "time": "2026-12-21T17:23:14+00:00",
-            "published-time": "2026-12-21T17:24:39+00:00"
+            "time": "2026-12-21T22:19:12+00:00",
+            "published-time": "2026-12-21T22:21:05+00:00"
         },
         {
             "name": "kumwe/record-model",

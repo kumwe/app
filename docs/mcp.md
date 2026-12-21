@@ -42,6 +42,8 @@ The required `--site` value selects exactly one site for the lifetime of the std
 | `kumwe_menu_item_delete` | `navigation.manage` | Delete a versioned menu item |
 | `kumwe_settings_get` | `settings.manage` | Read browser-managed site settings |
 | `kumwe_settings_update` | `settings.manage` | Update validated identity, homepage, primary menu, schemes, and interaction styles |
+| `kumwe_website_get` | `settings.manage` | Read the public Studio Website revision and design |
+| `kumwe_website_update` | `settings.manage` | Publish the complete edited design at the expected revision |
 | `kumwe_user_list`, `kumwe_role_list`, `kumwe_security_event_list`, `kumwe_token_list` | `users.manage` | Read users, roles, security events and token metadata |
 | `kumwe_user_update`, `kumwe_role_create` | `users.manage` with write delegation | Update a user or create a role |
 | `kumwe_token_revoke`, `kumwe_token_revoke_subject_site`, `kumwe_token_emergency_revoke_subject` | `users.manage` with write delegation | Revoke one token or a subject's tokens on this site or across all sites |
@@ -109,6 +111,13 @@ canonical binding fingerprints the requesting surface and the proof store accept
 attempt to consume a high-impact approval therefore fails closed. Complete high-impact execution in the browser;
 ordinary planned actions remain fully executable through MCP. See [Generated business
 surfaces](architecture/generated-business-surfaces.md).
+
+## Studio Website tools
+
+Call `kumwe_website_get` with no arguments. Pass its `revision`, the edited `styleJson` string and a unique
+`operationId` to `kumwe_website_update`. Reuse that operation ID only for identical retries. A stale
+revision returns `conflict.version`. Both tools are scoped to the configured public site and follow the
+[shared design contract](machine-contract/README.md#studio-website-design).
 
 ## Studio authoring tools
 

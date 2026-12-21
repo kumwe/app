@@ -14,6 +14,15 @@ the exact commit and packages in each candidate.
 
 ## [Unreleased]
 
+### Studio workspace in Content
+
+- Open the full Studio workspace after choosing a content type, editing an item or using **Edit Page**.
+  Return to the same draft for preview and publication.
+- Mix Studio blocks, patterns and Kumwe fields in one layout. Existing managed pages keep their own
+  Blueprints. Site managers can design shared headers, footers, menus and styles in Studio.
+- Pin Studio beta.25, Producer 0.11.0 and Extension SDK 0.4.4. Rebuild the browser assets and run
+  database migrations when updating an existing installation.
+
 ### Upgrade policy and Studio roadmap
 
 - Guarantee an upgrade path from stable `2.0.0`. Earlier builds remain best effort and may

@@ -109,12 +109,12 @@ final readonly class DoctrineSiteSettings implements SiteSettings
 
         foreach ($rows as $row) {
             $key = $row['setting_key'] ?? null;
-            $value = $this->decode($row['setting_value'] ?? null);
 
             if (!is_string($key) || !array_key_exists($key, self::keyMap())) {
                 continue;
             }
 
+            $value = $this->decode($row['setting_value'] ?? null);
             $publicKey = self::keyMap()[$key];
             $settings[$publicKey] = $publicKey === 'presentation'
                 ? SitePresentation::from($value)->toArray()
