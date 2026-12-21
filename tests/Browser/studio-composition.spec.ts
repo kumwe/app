@@ -173,12 +173,11 @@ async function signIn(page: Page): Promise<void> {
   await expect(page).toHaveURL(/\/administrator$/u);
 }
 
-async function openComposition(page: Page, modelHandle?: string): Promise<Locator> {
+// These journeys replace the saved layout. Leave Article's default fields intact for each authoring project.
+async function openComposition(page: Page, modelHandle = 'document'): Promise<Locator> {
   await signIn(page);
   await page.goto('/administrator/content-models');
-  const model = modelHandle === undefined
-    ? page.locator('[data-content-type-id][data-content-type-version]').first()
-    : page.locator(`#content-type-${modelHandle}`);
+  const model = page.locator(`#content-type-${modelHandle}`);
   if (await model.getAttribute('open') === null) {
     await model.locator('summary').first().click();
   }
