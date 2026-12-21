@@ -79,6 +79,7 @@ use Kumwe\App\Administrator\Automation\AutomationJobFormRegistry;
 use Kumwe\App\Administrator\Automation\ContributedJobFormCompiler;
 use Kumwe\App\Administrator\Navigation\AdministratorNavigationRegistry;
 use Kumwe\App\Administrator\Http\Handler\AdministratorContentEditorHandler;
+use Kumwe\App\Administrator\Http\Handler\AdministratorPageEditLinkHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorContentListHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorContentModelsHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorAccessControlHandler;
@@ -475,6 +476,7 @@ use Kumwe\App\Demo\Application\VdmBusinessOperationGuard;
 use Kumwe\App\Demo\Infrastructure\DemoAccessProvisioner;
 use Kumwe\App\Demo\Infrastructure\DemoExampleExtensionInstaller;
 use Kumwe\App\Demo\Infrastructure\DemoContentProfileInstaller;
+use Kumwe\App\Demo\Infrastructure\DemoStudioPage;
 use Kumwe\App\Demo\Infrastructure\DemoBusinessProfileExporter;
 use Kumwe\App\Demo\Infrastructure\DemoProfileExporter;
 use Kumwe\App\Demo\Infrastructure\DemoProfileInstaller;
@@ -2226,6 +2228,9 @@ final class ContainerFactory
             Container $container,
         ): ContentStudioAuthoringTargetResolver => new ContentStudioAuthoringTargetResolver(
             self::service($container, AuthorizationGateway::class),
+            self::service($container, ContentProjectionBindingRepository::class),
+            self::service($container, StudioContentCompositionService::class),
+            self::service($container, StudioItemCompositionPolicy::class),
         ), true);
         $container->share(
             ContentStudioAuthoringContextRepository::class,
@@ -2308,6 +2313,7 @@ final class ContainerFactory
             self::service($container, ContentStudioAuthoringCatalog::class),
             self::service($container, Translator::class),
             self::service($container, StudioItemCompositionPolicy::class),
+            self::service($container, MediaStorage::class),
         ), true);
         $container->share(StudioAuthoringHostPort::class, static fn (
             Container $container,
@@ -2435,7 +2441,12 @@ final class ContainerFactory
         // The one App-wide item-composition policy (App ADR 0025); every reader of item layouts shares it.
         $container->share(StudioItemCompositionPolicy::class, static fn (): StudioItemCompositionPolicy =>
             new StudioItemCompositionPolicy(), true);
-        $container->share(StudioPreviewBindingResolver::class, new StudioPreviewBindingResolver(), true);
+        $container->share(StudioPreviewBindingResolver::class, static fn (
+            Container $container,
+        ): StudioPreviewBindingResolver => new StudioPreviewBindingResolver(
+            self::service($container, MediaStorage::class),
+            self::service($container, StudioMediaAssetProjector::class),
+        ), true);
         $container->share(StudioContentFieldBlockRenderer::class, new StudioContentFieldBlockRenderer(), true);
         $container->share(StudioBlockRendererRuntime::class, static fn (
             Container $container,
@@ -2453,6 +2464,7 @@ final class ContainerFactory
             self::service($container, StudioBlockRendererRuntime::class),
             self::service($container, ExtensionContributionRegistrySet::class),
             self::service($container, ContentProjectionBindingRepository::class),
+            self::service($container, StudioCoreCatalog::class),
         ), true);
         $container->alias(StudioArtifactPublicationGuard::class, StudioPublishedCompositionGuard::class);
         $container->share(CanonicalStudioPublishedContentRenderer::class, static fn (
@@ -5092,6 +5104,16 @@ final class ContainerFactory
         ): RecordBusinessSchemaRecoveryEvidenceHandler => new RecordBusinessSchemaRecoveryEvidenceHandler(
             self::service($container, BusinessSchemaRecoveryEvidenceRecorder::class),
         ), true);
+        $container->share(AdministratorPageEditLinkHandler::class, static fn (
+            Container $container,
+        ): AdministratorPageEditLinkHandler => new AdministratorPageEditLinkHandler(
+            self::service($container, PublicPageLocator::class),
+            self::service($container, TranslationGroupPresenter::class),
+            self::service($container, ContentService::class),
+            self::service($container, ContentModelService::class),
+            self::service($container, ContentStudioAuthoringTargetResolver::class),
+            self::service($container, Translator::class),
+        ), true);
         $container->share(AdministratorContentEditorHandler::class, static fn (
             Container $container,
         ): AdministratorContentEditorHandler => new AdministratorContentEditorHandler(
@@ -5750,6 +5772,11 @@ final class ContainerFactory
             [AdministratorCsrfMiddleware::class, AdministratorMediaHandler::class],
             'administrator.media.delete',
         ), 'content.delete');
+        self::administratorRoute($application->get(
+            '/administrator/content/edit-link',
+            AdministratorPageEditLinkHandler::class,
+            'administrator.content.edit-link',
+        ), 'content.read', 'content.update');
         self::administratorRoute($application->get(
             '/administrator/content/{id}/edit',
             AdministratorContentEditorHandler::class,
@@ -6930,6 +6957,11 @@ final class ContainerFactory
             self::service($container, SiteSettings::class),
             self::service($container, DemoProfileLedger::class),
             self::service($container, TransactionManager::class),
+            new DemoStudioPage(
+                self::service($container, StudioContentCompositionService::class),
+                self::service($container, ContentProjectionBindingRepository::class),
+                self::service($container, ContentStudioAuthoringCatalog::class),
+            ),
         ), true);
         $container->share(VdmBusinessDemoInstaller::class, static fn (
             Container $container,
@@ -7679,11 +7711,11 @@ final class ContainerFactory
     private static function studioContextualAuthoringQualification(): StudioContextualAuthoringQualification
     {
         return new StudioContextualAuthoringQualification(
-            '0.1.0-beta.14',
-            '636bf3ab8ebff37e2ad1bd75f2a818c06c39b314de251035851cb039ff727e04',
-            '68ef039ad7d0481e3314f491aa96d52bf15e37b1755d68038d5385a8291a108f',
-            '581cee242aef559c15c3d9923d84cf3aced941db6b70d27d7b05537a6f82af27',
-            'sha256-uRuFXPCTmWuOJvl3fkdQbWZWqUB/HFK1ZMN/XAKV8Fk=',
+            '0.1.0-beta.22',
+            'e919d45649cf3d154cad7b2fd22fbf62bd85b39dd8904ee15aaa2740131a01b3',
+            '6df2c0d3bf6d3a79c3c3fe17c1a8019b340d853fecf26eba129cb4c3fd2a358d',
+            'cff9adf15b6a1c470d44286ad17246cbf777e9850d32bbc5526dcaefda98c7fd',
+            'sha256-E9RM+cjZC223S6JKNHdJPM58huzoRTI+nMYQnaAaPjM=',
         );
     }
 

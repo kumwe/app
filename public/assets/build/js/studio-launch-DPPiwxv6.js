@@ -1,4 +1,4 @@
-import { n as computePreviewDraftDigest, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
+import { t as computePreviewDraftDigest } from "./preview-identity-Cq_snQSX.js";
 // assets/administrator/components/studio-field-controls.ts
 var MULTILINE = "kumwe.app/multiline";
 /** PHP selects the target's signed declarations. Studio narrows these controls again at session start. */
@@ -51,8 +51,6 @@ var mountMultiline = ({ holder, value, usage, readOnly, onChange }) => {
 var MOUNT_SELECTOR = "[data-kumwe-studio][data-studio-module-url]";
 /** The elements Studio attaches to the mount: the create-source chooser, then the contextual shell. */
 var STUDIO_ELEMENT_SELECTOR = "kumwe-studio-hosted-start, kumwe-studio-contextual";
-/** Where the editor's last surface choice is remembered. */
-var SURFACE_PREFERENCE_KEY = "kumwe.studio.surface";
 /** The Studio message namespaces the contextual shell reads its labels from. */
 var MESSAGE_NAMESPACES = ["studio.shell", "studio.contextual"];
 /** The qualified `session.extensions` member PHP carries the preview channel coordinates in. */
@@ -61,26 +59,6 @@ var PREVIEW_EXTENSION = "kumwe.app/preview";
 var DRAFT_BLUEPRINT_PREFIX = "content-blueprint:draft/";
 function isStudioBrowserModule(candidate) {
 	return typeof candidate === "object" && candidate !== null && typeof candidate.mountStudio === "function" && typeof candidate.parseStudioDeploymentConfiguration === "function" && typeof candidate.StudioAuthoringControlRegistry === "function";
-}
-function isSurface(candidate) {
-	return candidate === "studio" || candidate === "form";
-}
-function requestedSurface() {
-	const requested = new URL(window.location.href).searchParams.get("surface");
-	return isSurface(requested) ? requested : null;
-}
-function rememberedSurface() {
-	try {
-		const remembered = window.localStorage.getItem(SURFACE_PREFERENCE_KEY);
-		return isSurface(remembered) ? remembered : null;
-	} catch {
-		return null;
-	}
-}
-function rememberSurface(surface) {
-	try {
-		window.localStorage.setItem(SURFACE_PREFERENCE_KEY, surface);
-	} catch {}
 }
 function returnPathOf(detail) {
 	const extension = detail?.result?.session?.extensions?.["kumwe.app/return"];
@@ -160,6 +138,62 @@ var HostPortClient = class {
 		return body;
 	}
 };
+/**
+* The hosted local canvas deliberately leaves media delivery to App. Resolve from the declared
+* media port only. Reuse lookups within this mount so typing does not refetch every visible asset.
+* An absent or refused lookup leaves Studio's ordinary unavailable-image placeholder intact.
+*/
+function setupCanvasMedia(shell, client) {
+	const context = shell.localCanvasContext;
+	if (context === void 0 || context.renderContext?.resolveMedia || !client.supports("media/get")) return;
+	const lookups = /* @__PURE__ */ new Map();
+	const unavailable = {
+		src: "",
+		altText: ""
+	};
+	const fieldText = (path) => {
+		let value = shell.snapshot?.state.entry.values;
+		for (const key of path ?? []) {
+			if (!value || typeof value !== "object" || !Object.hasOwn(value, key)) return void 0;
+			value = value[key];
+		}
+		return typeof value === "string" ? value : void 0;
+	};
+	shell.localCanvasContext = {
+		...context,
+		renderContext: {
+			...context.renderContext,
+			async resolveMedia({ assetId, assetRevision, accessibility }) {
+				if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(assetId)) return unavailable;
+				let lookup = lookups.get(assetId);
+				if (!lookup) {
+					lookup = client.call("media/get", { assetId }).then(({ value }) => typeof value === "object" && value !== null ? value : void 0).catch(() => void 0);
+					lookups.set(assetId, lookup);
+				}
+				const asset = await lookup;
+				if (asset?.kind !== "media-asset" || asset.id !== assetId || asset.state !== "ready" || assetRevision !== void 0 && assetRevision !== asset.revision) return unavailable;
+				const src = asset.extensions?.["kumwe.app/media-url"];
+				if (typeof src !== "string" || !src.startsWith(`/media/${assetId}/`) || !/^[/a-zA-Z0-9._%~-]+$/u.test(src) || new URL(src, window.location.origin).pathname !== src) return unavailable;
+				const media = {
+					src,
+					mediaType: asset.mediaType
+				};
+				if (accessibility.mode === "decorative") return {
+					...media,
+					altText: ""
+				};
+				const altText = accessibility.mode === "informative" ? accessibility.altText : fieldText(accessibility.altFieldPath);
+				if (!altText?.trim()) return unavailable;
+				const caption = accessibility.mode === "informative" ? accessibility.caption : fieldText(accessibility.captionFieldPath);
+				return {
+					...media,
+					altText,
+					caption
+				};
+			}
+		}
+	};
+}
 /**
 * Fetch the interface-locale Studio catalogue the localization port serves.
 *
@@ -311,6 +345,26 @@ function focusRegionHeading(region) {
 	heading.tabIndex = -1;
 	heading.focus();
 }
+/** Keep the administrator behind fullscreen Studio out of the tab order, preserving any pre-existing inert state. */
+function bindPresentation(mount, shell) {
+	const background = /* @__PURE__ */ new Set();
+	const sync = () => {
+		const fullscreen = shell.currentPresentation === "fullscreen";
+		mount.toggleAttribute("data-studio-fullscreen", fullscreen);
+		if (!fullscreen) {
+			for (const element of background) element.inert = false;
+			background.clear();
+			return;
+		}
+		for (let panel = mount; panel.parentElement && panel !== document.body; panel = panel.parentElement) for (const peer of panel.parentElement.children) {
+			if (peer === panel || !(peer instanceof HTMLElement) || peer.inert || peer.matches("script, link, style")) continue;
+			peer.inert = true;
+			background.add(peer);
+		}
+	};
+	shell.addEventListener("studio-contextual-presentation-change", sync);
+	sync();
+}
 async function setupStudioLaunch() {
 	const mount = document.querySelector(MOUNT_SELECTOR);
 	const region = mount?.closest("[data-studio-authoring-region]") ?? null;
@@ -320,6 +374,7 @@ async function setupStudioLaunch() {
 	const toggle = region?.querySelector("[data-studio-surface-toggle]") ?? null;
 	if (mount === null || region === null || formShell === null || status === null || toggle === null) return;
 	const moduleUrl = mount.dataset.studioModuleUrl ?? "";
+	const sitePage = mount.hasAttribute("data-studio-site-page");
 	const returnPath = mount.dataset.studioReturnPath ?? "/administrator/content";
 	let savedReturnPath;
 	let client;
@@ -334,14 +389,19 @@ async function setupStudioLaunch() {
 		loading: status.textContent ?? "",
 		ready: status.dataset.messageReady ?? "The Studio page builder is ready."
 	};
-	const requested = requestedSurface();
-	if (requested !== null) rememberSurface(requested);
-	let surface = requested ?? rememberedSurface() ?? "studio";
+	const editor = region.closest("[data-kis-surface]");
+	const typeSelector = editor?.querySelector("[data-content-type-selector]")?.closest("form");
+	const workflow = editor?.querySelector("#content-workflow");
+	const workflowLink = editor?.querySelector("[data-studio-form-sections] a[href=\"#content-workflow\"]");
+	const sections = editor?.querySelectorAll("[data-studio-form-sections] a[href^=\"#\"]");
+	let surface = new URL(window.location.href).searchParams.get("surface") === "form" || form?.hasAttribute("data-retained-input") ? "form" : "studio";
 	const show = (next) => {
 		surface = next;
 		region.dataset.studioSurface = next;
 		mount.hidden = next !== "studio";
 		formShell.hidden = next !== "form";
+		if (typeSelector) typeSelector.hidden = formShell.hidden;
+		for (const link of sections ?? []) if (link.hash === "#content-details" || link.hash === "#content-fields") link.hidden = formShell.hidden;
 		toggle.textContent = next === "studio" ? labels.showForm : labels.showStudio;
 		toggle.setAttribute("aria-pressed", next === "form" ? "true" : "false");
 	};
@@ -410,7 +470,18 @@ async function setupStudioLaunch() {
 			});
 			attached.disconnect();
 			shell = handle.element;
-			if (window.matchMedia("(max-width: 50rem)").matches && shell.currentPresentation === "maximized" && shell.snapshot?.capabilities.presentationStates.includes("inline")) shell.setPresentation("inline");
+			if (client !== void 0) setupCanvasMedia(shell, client);
+			bindPresentation(mount, shell);
+			if (shell.currentPresentation === "maximized") {
+				const presentations = shell.snapshot?.capabilities.presentationStates;
+				if (window.matchMedia("(max-width: 50rem)").matches) {
+					if (presentations?.includes("inline")) shell.setPresentation("inline");
+					if (sitePage && !window.location.hash && window.scrollY === 0 && focusedElement() === null) mount.scrollIntoView({
+						block: "start",
+						behavior: "instant"
+					});
+				} else if (sitePage && !window.location.hash && presentations?.includes("fullscreen")) shell.setPresentation("fullscreen");
+			}
 			if (focusInMount && focusedElement() === null) focusRegionHeading(region);
 			if (client !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(client.session));
 			reveal();
@@ -430,7 +501,6 @@ async function setupStudioLaunch() {
 			url.searchParams.set("surface", next);
 			window.history.replaceState(window.history.state, "", url);
 		}
-		rememberSurface(next);
 		show(next);
 	};
 	const openForm = (section = "") => {
@@ -439,7 +509,9 @@ async function setupStudioLaunch() {
 			return;
 		}
 		const destination = new URL(savedReturnPath, window.location.origin);
-		destination.searchParams.set("surface", "form");
+		if (section === "#content-workflow") {
+			if (!new URL(window.location.href).searchParams.has("surface")) destination.searchParams.set("surface", "studio");
+		} else destination.searchParams.set("surface", "form");
 		const locale = new URL(window.location.href).searchParams.get("locale");
 		if (locale !== null) destination.searchParams.set("locale", locale);
 		destination.hash = section;
@@ -453,39 +525,32 @@ async function setupStudioLaunch() {
 		switchSurface("studio");
 		launch();
 	});
-	const sections = region.closest("[data-kis-surface]")?.querySelectorAll("[data-studio-form-sections] a[href^=\"#\"]");
 	for (const link of sections ?? []) link.addEventListener("click", (event) => {
 		if (surface !== "studio" || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+		if (link.hash === "#content-workflow" && savedReturnPath === void 0) return;
 		if (savedReturnPath !== void 0) event.preventDefault();
 		openForm(link.hash);
 	});
 	mount.addEventListener("studio-contextual-return-request", (event) => {
+		if (sitePage && shell?.currentPresentation === "fullscreen" && shell.snapshot?.capabilities.presentationStates.includes("maximized")) {
+			event.preventDefault();
+			shell.setPresentation("maximized");
+			focusRegionHeading(region);
+			return;
+		}
 		if (event.detail?.returnContext !== void 0 && !leaveStudio(savedReturnPath ?? returnPath)) event.preventDefault();
 	});
 	mount.addEventListener("studio-contextual-save-complete", (event) => {
 		const next = returnPathOf(event.detail);
 		if (next !== void 0) {
 			savedReturnPath = next;
+			if (workflow) workflow.hidden = true;
+			if (workflowLink) workflowLink.hidden = !new URL(next, window.location.origin).pathname.endsWith("/edit");
 			if (surface === "form") switchSurface("studio");
 		}
 		status.textContent = status.dataset.messageSaved ?? "Saved.";
 		status.dataset.studioLaunchState = "saved";
 		preview.markStale();
-	});
-	mount.addEventListener("studio-insert-request", (event) => {
-		if (event.defaultPrevented) return;
-		const canvas = shell?.blueprintElement;
-		if (canvas === void 0 || client === void 0) {
-			event.preventDefault();
-			return;
-		}
-		try {
-			const detail = event.detail;
-			insertStudioBlock(canvas, detail, client.session.sessionGeneration);
-		} catch (error) {
-			event.preventDefault();
-			console.error("Studio refused the requested block insertion.", error);
-		}
 	});
 	mount.addEventListener("studio-host-error", (event) => {
 		const detail = event.detail;
@@ -503,6 +568,7 @@ async function setupStudioLaunch() {
 		show("form");
 		return;
 	}
+	show("studio");
 	await launch();
 }
 export { setupStudioLaunch };

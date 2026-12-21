@@ -1,7 +1,7 @@
 {
   "format": "kumwe.demo-content/v1",
   "profile": "documentation",
-  "version": 5,
+  "version": 6,
   "site": {
     "fixture_key": "site.default",
     "resource_id": "default",
@@ -115,7 +115,7 @@
           {
             "anchor": "managed-content",
             "heading": "Content that stays governed.",
-            "body": "Every page on this site is a managed record: its reusable content type coordinates exact Model and layout revisions, its workflow state decides public visibility, and its menu item gives it a canonical route. The product target makes Studio the contextual Content New/Edit surface for layout, typed fields, and values; Kumwe App's current generated form remains a transitional fallback until that integrated journey passes acceptance. You are reading the governed public result.\n\n[Explore managed content](/content)"
+            "body": "You can edit this page in Studio. Sign in with permission to edit content, then choose **Edit Page** here or open the same page from **Content** in the administrator. Adjust the layout, edit the text and save your changes. The page keeps its workflow, revision history and public address.\n\n[Explore managed content](/content)"
           },
           {
             "anchor": "business-applications",
@@ -181,7 +181,7 @@
           "label": "Administrator tour",
           "url": "/start-here/administrator"
         },
-        "body": "## Recommended first loop\n- Confirm that the readiness endpoint reports success.\n- Sign in at the [administrator](/administrator) with the owner created during installation.\n- Open Content, edit a demonstration page, and save it.\n- Use its workflow transition to keep it published.\n- Open the public path and confirm the edited content and navigation.\n- Return to the dashboard and inspect recent activity.\n\nThis loop proves the web runtime, database, session, authorization, content revision, rendering, and public routing boundaries together. Keep the change small so a failure points to one boundary.",
+        "body": "## Recommended first loop\n- Confirm that the readiness endpoint reports success.\n- Sign in at the [administrator](/administrator) with the owner created during installation.\n- Open a demonstration page and choose **Edit Page** to open it in Studio.\n- Make a small text change, choose **Save item** and check the publication status.\n- Open the public path and confirm the edited content and navigation.\n- Return to the dashboard and inspect recent activity.\n\nThis loop proves the web runtime, database, session, authorization, content revision, rendering, and public routing boundaries together. Keep the change small so a failure points to one boundary.",
         "capabilities": {
           "anchor": "baseline",
           "heading": "Know what success looks like.",
@@ -260,7 +260,7 @@
           "label": "Open dashboard",
           "url": "/administrator"
         },
-        "body": "## Main work areas\n- Dashboard summarizes content, recent activity, extensions, and system state.\n- Content is the normal New/Edit context and the target home of Studio for layout, blocks, typed fields, and values.\n- Media, Navigation, and Settings shape shared public resources, routes, and presentation.\n- Content models provide advanced reusable-type, version, workflow, migration, and recovery governance; they are not a prerequisite authoring path.\n- Business definitions and schema plans create transactional applications.\n- Business workspaces and Reports expose live records and governed projections.\n- Access and Business security manage capabilities, policies, membership, approvals, tokens, and stronger authentication.\n- Extensions and Automation manage installed contributions and durable background work; authorized extension content areas use the same generic Studio target mechanism as core Content.\n\nThe contextual Studio journey remains an unimplemented target, so the current generated Content form and model-first Blueprint canvas must stay labeled as fallbacks. A missing navigation item usually means the signed-in actor lacks its capability. Do not work around that by editing tables. Grant the narrow role or scoped permission through Access, sign in again if the security epoch changed, and verify the intended screen appears.",
+        "body": "## Main work areas\n- Dashboard summarizes content, recent activity, extensions, and system state.\n- Content opens Studio to create an item or edit its layout, blocks and field values.\n- Media, Navigation, and Settings shape shared public resources, routes, and presentation.\n- Use Content models to manage reusable field definitions, versions and workflows.\n- Business definitions and schema plans create transactional applications.\n- Business workspaces and Reports expose live records and governed projections.\n- Access and Business security manage capabilities, policies, membership, approvals, tokens, and stronger authentication.\n- Extensions and Automation manage installed contributions and durable background work.\n\nIf you are already viewing a public page, choose **Edit Page** to open that item directly in Studio. The link appears only when you have permission to edit the page.\n\nA missing navigation item usually means the signed-in actor lacks its capability. Do not work around that by editing tables. Grant the narrow role or scoped permission through Access, sign in again if the security epoch changed, and verify the intended screen appears.",
         "capabilities": {
           "anchor": "safe-tour",
           "heading": "Use a reversible tour.",
@@ -292,7 +292,7 @@
       "data": {
         "eyebrow": "Public experience",
         "heading": "Model content once and publish it through governed paths.",
-        "summary": "Studio's target contextual authoring flow unifies page layout, blocks, typed fields, values, reusable content types, workflows, media, navigation, and presentation without turning them into disconnected page-builder data.",
+        "summary": "Open a page in Studio to edit its text, media and layout. Use the page workflow to decide when visitors can see your changes.",
         "primary_action": {
           "label": "Pages and publishing",
           "url": "/content/pages"
@@ -301,11 +301,11 @@
           "label": "Media and navigation",
           "url": "/content/media-navigation"
         },
-        "body": "Use [Pages and publishing](/content/pages) for day-to-day editorial work. The product target is one contextual Studio session inside Content New/Edit: start blank or from a reusable content type, arrange layout and blocks, define or bind typed fields, enter values, and save without visiting another workspace. [Content models and workflows](/content/models) remains an advanced governance and recovery area, not a prerequisite authoring step. Use [Media, navigation, and presentation](/content/media-navigation) when public chrome and routes must change.\n\nThat contextual Studio journey is not yet implemented end to end in Kumwe App. The current generated Content form and separate model-first Blueprint canvas are incomplete transitional fallbacks and must not be demonstrated as the finished Studio product. All durable effects remain governed by PHP application services and PHP endpoints.",
+        "body": "Choose **Content** in the administrator to create an item or edit an existing one in Studio. When you are signed in with editing permission, **Edit Page** on the public site takes you straight to the page you are reading.\n\nFollow [Pages and publishing](/content/pages) to edit, review and publish a page. Visit [Content models and workflows](/content/models) to manage reusable fields and publishing rules. Use [Media, navigation, and presentation](/content/media-navigation) to change shared assets, menus and site appearance.",
         "capabilities": {
           "anchor": "content-loop",
           "heading": "A dependable editorial loop.",
-          "body": "The target loop opens Studio from Content New/Edit, composes layout, typed fields and Entry values together, saves an explicit item or reusable-type outcome, reopens the exact accepted revisions, transitions through an allowed workflow action, and verifies the public route. The current form-based loop remains usable but is not contextual Studio acceptance."
+          "body": "Try a small change to a heading in Studio. Choose **Save item**, reopen the page from Content and check the saved heading. If the page is a draft, use the available workflow actions to publish it when it is ready. Visit the public address in a signed-out browser to check what readers see."
         },
         "platform": {
           "anchor": "delivery",
@@ -343,7 +343,7 @@
           "label": "Manage content",
           "url": "/administrator/content"
         },
-        "body": "## Studio product target\n- Open Content and choose New content or Edit for the exact item. Studio belongs in that context; it is not a first-class navigation workspace.\n- Start from a blank canvas or an authorized reusable content type.\n- Arrange layout and blocks, define or bind typed fields, and enter the item values in one continuous session.\n- Choose an explicit outcome: save item, save as new type, or save new type version. Reopen the item to verify the exact accepted Model, Blueprint, type, and Entry revisions.\n- Inline, minimized, maximized, and fullscreen presentations preserve one session; fullscreen is only a continuation with a deterministic return.\n\nThis integrated journey is the target, not current release behavior. Today the generated Content form and the separate model-first Blueprint canvas are incomplete transitional fallbacks. They require pre-existing definitions and do not prove contextual Studio acceptance.\n\n## Publish safely\n- Use only a transition offered by the pinned workflow.\n- Confirm any publication window includes the current time.\n- Add the page to a menu or nominate it as the homepage when it is meant to be public.\n- Open its canonical path in a signed-out browser.\n\n## Revise or retire\nSave edits with the displayed version so concurrent changes cannot be silently overwritten. Each accepted edit records an immutable revision and an audit event. Trash or restore through the managed actions; references such as the homepage and navigation targets are protected from becoming broken pointers.",
+        "body": "## Edit a page in Studio\n- Open **Content** in the administrator and choose **Edit** for the page you want. If you are viewing the public page and have editing permission, choose **Edit Page** instead.\n- To start a page, choose **Create content** and select a content type.\n- In Studio, select a block to edit its content. Move blocks to change the layout.\n- Choose **Save item** to save this page. Reopen the page to check the saved text and layout.\n\n## Publish safely\n- Use only a transition offered by the pinned workflow.\n- Confirm any publication window includes the current time.\n- Add the page to a menu or nominate it as the homepage when it is meant to be public.\n- Open its canonical path in a signed-out browser.\n\n## Revise or retire\nSave edits with the displayed version so concurrent changes cannot be silently overwritten. Each accepted edit records an immutable revision and an audit event. Trash or restore through the managed actions; references such as the homepage and navigation targets are protected from becoming broken pointers.",
         "platform": {
           "anchor": "rich-text",
           "heading": "Use the supported rich-text vocabulary.",
@@ -375,12 +375,12 @@
       "data": {
         "eyebrow": "Editorial structure",
         "heading": "Govern reusable content types and workflows without making them an authoring prerequisite.",
-        "summary": "Studio's target Content New/Edit flow presents a reusable type as one choice while preserving immutable Model, Blueprint, policy, workflow, and Entry revisions underneath.",
+        "summary": "A content type brings together the fields, layout and publishing workflow for a group of pages. Each page keeps its own values and revision history.",
         "primary_action": {
           "label": "Create or edit content",
           "url": "/administrator/content"
         },
-        "body": "## One reusable authoring choice\nIn product language, a Kumwe content type is the reusable surface an author can choose inside Studio. It coordinates an exact Content Model revision, an exact Blueprint revision, authoring policy, and workflow while excluding every Entry's values. Authors can also begin blank and save the accepted layout, blocks, typed fields, and bindings as a new type without copying the current values.\n\n## Explicit version outcomes\nSave item changes only the current Entry. Save as new type creates a new reusable choice without Entry values. Save new type version creates immutable successors only after showing migration and dependent-entry consequences. Published Model, Blueprint, and workflow revisions are never silently rewritten, and reopening an item hydrates the exact revisions it accepted.\n\n## Advanced governance and current fallback\nA separate model administration area may remain for advanced governance, recovery, and migration; it is not the normal starting point for authors. Kumwe App has not yet implemented the unified contextual journey. Its current model-first Blueprint canvas and generated Entry form are incomplete transitional fallbacks, not an alternative product definition and not release acceptance.",
+        "body": "## What a content type provides\nA guide can give each step a heading and body. A questions and answers page can pair each question with an answer. The content model defines those fields, and the Blueprint describes how blocks display them. Studio brings the layout and the current page's values together when you open the page from **Content**.\n\n## Save a page or reuse a design\nChoose **Save item** for changes to this page alone. If you have permission to manage reusable types, you can save a layout and its field definitions as a new type without copying the page's values. Review the effects on existing items before confirming a new type version.\n\n## Manage workflows and versions\nUse **Content models** to inspect published definitions, manage workflows or plan a migration. To edit the text or layout of an existing page, open it in **Content** or choose **Edit Page** on the public site.",
         "capabilities": {
           "anchor": "page-v3",
           "heading": "This guide is Page v3 content.",
@@ -661,7 +661,7 @@
           "label": "Manage extensions",
           "url": "/administrator/extensions"
         },
-        "body": "## Build the package\nStart from the complete-component scaffold and keep its namespace, package identifier, manifest, provider, tests, and documentation aligned. Declare only supported manifest keys. Inventory every runtime asset and migration, lock dependencies, and make the build reproducible. Production packages ship compiled browser assets and must never require Node.js, npm, Vite, a development server, or server-side JavaScript.\n\n## Contribute behavior\nThe provider may register services while it has the container, but ordinary classes receive dependencies through constructors and routes call PHP application services. Business definitions, fields, actions, reports, events, jobs, schedules, policies, administrator links, portal routes, and settings use their typed contribution registries. An extension-owned content area may declare the same generic, resource-bound Studio target as core Content. It can contribute admitted block definitions, patterns, field adapters, inspectors, design vocabularies, and migrations through Studio's canonical owner-aware lifecycle; it must not fork Studio, expose Editor.js, or create a weaker one-off editor. Contextual extension authoring remains part of the unimplemented Studio acceptance target.\n\n## Manage lifecycle\nRun static and lifecycle conformance before install. Review the plan, install, activate, disable, reactivate, upgrade, uninstall, and restore from backup. Interrupted activation must leave the previous active runtime intact. Studio contributions must preserve deterministic disable, unresolved intent, upgrade, and migration behavior.\n\n## Templates\nA template package owns Twig files, declared assets, compatibility, and presentation behavior. It consumes already-presented data and must not bypass content, authorization, or settings services. Verify homepage, nested routes, missing optional fields, errors, responsive layouts, keyboard use, contrast, security headers, and caching.",
+        "body": "## Build the package\nStart from the complete-component scaffold and keep its namespace, package identifier, manifest, provider, tests, and documentation aligned. Declare only supported manifest keys. Inventory every runtime asset and migration, lock dependencies, and make the build reproducible. Production packages ship compiled browser assets and must never require Node.js, npm, Vite, a development server, or server-side JavaScript.\n\n## Contribute behavior\nThe provider may register services while it has the container, but ordinary classes receive dependencies through constructors and routes call PHP application services. Business definitions, fields, actions, reports, events, jobs, schedules, policies, administrator links, portal routes, and settings use their typed contribution registries. Use the Studio integration for extension-owned content. Declare which resource an editor may open and check the user's permissions for that resource. Extensions can contribute block definitions, patterns, field adapters, inspectors, design vocabularies and migrations through the Studio contribution registry.\n\n## Manage lifecycle\nRun static and lifecycle conformance before install. Review the plan, install, activate, disable, reactivate, upgrade, uninstall, and restore from backup. Interrupted activation must leave the previous active runtime intact. Studio contributions must preserve deterministic disable, unresolved intent, upgrade, and migration behavior.\n\n## Templates\nA template package owns Twig files, declared assets, compatibility, and presentation behavior. It consumes already-presented data and must not bypass content, authorization, or settings services. Verify homepage, nested routes, missing optional fields, errors, responsive layouts, keyboard use, contrast, security headers, and caching.",
         "capabilities": {
           "anchor": "examples",
           "heading": "Study the shipped proof components.",
@@ -777,7 +777,7 @@
         "eyebrow": "First page",
         "heading": "Take one page from draft to the public site.",
         "summary": "Sign in, create a draft in Content, submit it for review, publish it, and open the result — one loop through the governed workflow every page uses.",
-        "body": "This guide takes one page from nothing to a public URL using the currently implemented administrator fallback. You need a running installation from the [installation guide](/start-here/getting-started) and an account holding the content capabilities involved; the owner created during installation holds them all.\n\n## How the workflow behaves\n- Every edit creates an immutable revision and an audit event, so no state change loses work.\n- The editor offers only the transitions valid for the page's current state and your capabilities.\n- A published page is public only after its optional publish date and before its optional unpublish date.\n\nThe finished product will provide this work contextually in Studio from Content New/Edit, including blank or reusable-type creation, layout, typed fields, values, explicit save outcomes, and exact reopen. That target is not yet implemented end to end; the generated form described below is a transitional fallback, and the separate model-first Blueprint canvas is not a prerequisite product path.",
+        "body": "Create a page in Studio and publish it at a public address. Start with a running installation from the [installation guide](/start-here/getting-started) and an account with permission to create, submit and publish content. The owner created during installation can perform every step.\n\n## How the workflow behaves\n- Each save records a revision and an audit event.\n- The editor offers only the transitions allowed by the page's current state and your permissions.\n- A published page is public only during its publication window, if one is set.",
         "steps": [
           {
             "anchor": "sign-in",
@@ -791,13 +791,13 @@
           },
           {
             "anchor": "choose-a-layout",
-            "heading": "Use the current content-form fallback.",
-            "body": "Create a new page and select an existing content type. This documentation site installs six layouts — Document, Guide, Reference, Questions and answers, Landing page, and Article — and each renders differently on the public site; the page you are reading uses the Guide layout. The current fallback generates text, rich-text, media, and other field controls from that definition. Give the page a title and slug, then complete the fields. This is runnable current behavior, but it does not satisfy the contextual Studio target described in [Pages and publishing](/content/pages)."
+            "heading": "Create the page in Studio.",
+            "body": "Choose **Create content** and select a content type. This site includes Document, Guide, Reference, Questions and answers, Landing page and Article. The page you are reading uses Guide. For your first page, try Document. Give the page a title and URL slug, then complete the required fields in Studio. See [Pages and publishing](/content/pages) for the editing steps."
           },
           {
             "anchor": "save-the-draft",
             "heading": "Save the draft.",
-            "body": "Saving creates the page in the Draft state. Each edit records an immutable revision and an audit event, and optimistic versions stop an old browser tab from overwriting newer work, so you can revise freely. A draft is never public: the public site serves only published pages inside their publication window."
+            "body": "Choose **Save item** in Studio. Your new page starts in Draft and stays private while you work. Each save records a revision and an audit event. If someone else has saved a newer version, review their changes before submitting yours again."
           },
           {
             "anchor": "submit-for-review",
@@ -812,12 +812,12 @@
           {
             "anchor": "view-the-page",
             "heading": "View it on the public site.",
-            "body": "Use the **View page** action in the editor. It appears only when the workflow state and publication window make the page public, and it resolves the same URL the public site uses. An unlinked page answers at its slug; once you add it to a menu under **Navigation**, the menu hierarchy becomes its canonical URL, such as /about-us/contact-details. [Media and navigation](/content/media-navigation) covers menus, and [Pages and publishing](/content/pages) covers the rest of the editorial surface."
+            "body": "Use the **View page** action in the editor. It appears only when the workflow state and publication window make the page public, and it resolves the same URL the public site uses. An unlinked page uses its slug as its address. When you add it to a menu under **Navigation**, the menu hierarchy sets its public URL, such as /about-us/contact-details. While signed in with editing permission, choose **Edit Page** on the public page to return to that item in Studio. [Media and navigation](/content/media-navigation) covers menus, and [Pages and publishing](/content/pages) covers the rest of the editorial surface."
           }
         ],
         "outcome": {
           "heading": "What you now have.",
-          "body": "A page you created is live at a public URL, and its complete history — every draft revision, the review transition, the publish action, and the matching audit events — is inspectable in the administrator. You have exercised the current form-based fallback and the same PHP application services shared by the REST API, command line, and MCP tools. Open [Content](/content) for the wider publishing tour or [content models](/content/models) for advanced type and workflow governance; neither result should be presented as completed contextual Studio acceptance."
+          "body": "Your page has a public address. You can inspect its draft revisions, review and publication history in the administrator. To make another change, open it from Content or choose **Edit Page** on the public site. Both routes open the same item in Studio. Explore [Content](/content) for the wider publishing tour or [content models](/content/models) for reusable fields and workflows."
         }
       },
       "publish_at": null,
@@ -932,7 +932,7 @@
           },
           {
             "question": "How do layouts relate to content types?",
-            "body": "In Studio product language, a Kumwe content type is one reusable authoring choice that coordinates an exact Content Model revision, Blueprint revision, authoring policy, and workflow while excluding Entry values. The Blueprint carries layout and block composition; the Model carries typed fields and bindings; the current Entry supplies only its own values. The target Content New/Edit flow lets an author start blank or from that reusable type, work on all three in one session, and save the item, a new type, or a new type version explicitly. Kumwe App has not yet completed that contextual journey, so its generated form and separate model-first Blueprint canvas remain labeled fallbacks. [Content models and workflows](/content/models) covers advanced governance."
+            "body": "A content type defines the fields a page can hold and the workflow it follows. A layout arranges blocks that display those fields. For example, this page uses a list of questions and answers. In Studio you can edit an answer or rearrange blocks, then choose **Save item** to keep the change on this page. Visit [Content models and workflows](/content/models) to manage reusable definitions."
           },
           {
             "question": "What is the portal?",

@@ -156,8 +156,10 @@ docker compose -f compose.production.yaml --profile integration up -d integratio
 
 ## Studio content authoring
 
-Create or edit an item in Content to open Studio on a supported target. The canvas reflects local
-edits. Save a revision before opening server preview. App uses
+Choose **New** or **Edit** in Content to open Studio. While signed in with edit permission, use
+**Edit Page** on the website to open the same item. All 28 pages in the documentation profile have
+editable layouts. Choose **Blueprint** for the layout or **Content** for the fields. Save the item
+and return to Content for the server preview and publication workflow. App uses
 [matched versions](docs/roadmap/studio-integration.md#current-app-pin) of Studio, Producer and the Extension SDK.
 The browser loads the pinned modules from jsDelivr by default. Configure
 a [browser asset mirror](docs/configuration.md#studio-browser-assets) for isolated deployments.

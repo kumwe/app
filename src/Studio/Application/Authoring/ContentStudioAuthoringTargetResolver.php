@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace Kumwe\App\Studio\Application\Authoring;
 
 use Kumwe\Access\AuthorizationGateway;
+use Kumwe\App\Studio\Application\Composition\StudioContentCompositionService;
+use Kumwe\App\Studio\Application\Composition\StudioItemCompositionPolicy;
+use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\Access\AuthorizationResource;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Content\Application\ContentRecord;
@@ -28,12 +31,19 @@ final readonly class ContentStudioAuthoringTargetResolver
     /**
      * Bind target resolution to the same authorization gateway as Content mutations.
      *
-     * @param  AuthorizationGateway  $authorization  Canonical deny-by-default authorization boundary.
+     * @param  AuthorizationGateway                 $authorization  Canonical Content permission checks.
+     * @param  ?ContentProjectionBindingRepository  $bindings       Per-item layout references for this site.
+     * @param  ?StudioContentCompositionService     $compositions   Reader of layouts pinned to the current type.
+     * @param  StudioItemCompositionPolicy          $policy         Whether the session can use item layouts.
      *
      * @since  2.0.0
      */
-    public function __construct(private AuthorizationGateway $authorization)
-    {
+    public function __construct(
+        private AuthorizationGateway $authorization,
+        private ?ContentProjectionBindingRepository $bindings = null,
+        private ?StudioContentCompositionService $compositions = null,
+        private StudioItemCompositionPolicy $policy = new StudioItemCompositionPolicy(),
+    ) {
     }
 
     /**
@@ -121,6 +131,16 @@ final readonly class ContentStudioAuthoringTargetResolver
             );
         }
 
+        $overrides = $this->policy->allowsItemLayouts()
+            ? $this->bindings?->overrides($context->site(), $entryId)
+            : null;
+        $layout = $overrides === null ? null : $this->compositions?->itemLayout(
+            $context,
+            $definition->id,
+            $definition->version,
+            $overrides,
+        );
+
         return new ContentStudioAuthoringTarget(
             StudioAuthoringIntent::Edit,
             ContentStudioProjector::modelId($definition->id),
@@ -129,6 +149,7 @@ final readonly class ContentStudioAuthoringTargetResolver
             ContentStudioProjector::entryId($entryId),
             ContentStudioProjector::entryRevision($record->entry->version()),
             '/administrator/content/' . rawurlencode($entryId) . '/edit',
+            $layout !== null && StudioContentCompositionService::sitePage($layout->document()),
         );
     }
 }

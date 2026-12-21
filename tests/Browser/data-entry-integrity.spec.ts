@@ -1,6 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { preferStructuredContentForm } from './support/studio-authoring';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL ?? 'browser-administrator@kumwe.test';
 const administratorPassword = process.env.KUMWE_BROWSER_ADMIN_PASSWORD ?? 'browser administrator password';
@@ -201,29 +200,30 @@ test.describe('data-entry integrity', () => {
     context,
   }) => {
     test.slow();
-    await preferStructuredContentForm(context);
     await signInToAdministrator(page);
     const suffix = `${Date.now()}-${Math.floor(Math.random() * 10000)}`;
     const title = `Retention content ${suffix}`;
     const slug = `retention-content-${suffix}`;
 
-    await page.goto('/administrator/content/new');
+    await page.goto('/administrator/content/new?surface=form');
     await page.getByLabel('Title').fill(title);
     await page.getByLabel('URL slug').fill(slug);
     await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(`First body ${suffix}`);
     await page.getByRole('button', { name: 'Create draft' }).click();
     await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
     const editorPath = new URL(page.url()).pathname;
+    await page.locator('[data-studio-surface-toggle]').click();
+    const form = page.locator('[data-studio-authoring-fallback-form]');
 
     // The editor rewrites the item at length.
     const rewrittenTitle = `${title} rewritten by me`;
     const rewrittenBody = `A long rewritten body ${suffix} that must not be lost.`;
-    await page.getByLabel('Title').fill(rewrittenTitle);
+    await form.getByLabel('Title').fill(rewrittenTitle);
     await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(rewrittenBody);
 
     // Another actor saves the same item from a second tab.
     const other = await context.newPage();
-    await other.goto(editorPath);
+    await other.goto(editorPath + '?surface=form');
     await other.getByLabel('Title').fill(`${title} moved by someone else`);
     await other.getByRole('button', { name: 'Save changes' }).click();
     await expect(other).toHaveURL(new RegExp(`${editorPath}$`, 'u'));
@@ -233,9 +233,10 @@ test.describe('data-entry integrity', () => {
 
     const conflict = page.locator('[data-kis-state="conflict"]');
     await expect(conflict).toBeVisible();
+    await expect(form).toBeVisible();
     await expect(conflict.getByRole('heading', { name: 'Another actor saved a newer version' }))
       .toBeVisible();
-    await expect(page.getByLabel('Title')).toHaveValue(rewrittenTitle);
+    await expect(form.getByLabel('Title')).toHaveValue(rewrittenTitle);
     await expect(page.getByLabel('URL slug')).toHaveValue(slug);
     await expect(page.locator('textarea[name="field__body"]')).toHaveValue(rewrittenBody);
     await expectAccessible(page);
@@ -243,7 +244,7 @@ test.describe('data-entry integrity', () => {
     // Saving again applies the retained work to the version the other actor left behind.
     await page.getByRole('button', { name: 'Save changes' }).click();
     await expect(page).toHaveURL(new RegExp(`${editorPath}$`, 'u'));
-    await expect(page.getByLabel('Title')).toHaveValue(rewrittenTitle);
+    await expect(form.getByLabel('Title')).toHaveValue(rewrittenTitle);
     await expect(page.locator('textarea[name="field__body"]')).toHaveValue(rewrittenBody);
   });
 
@@ -253,9 +254,8 @@ test.describe('data-entry integrity', () => {
     // element children dropped that text, so the required textarea stayed empty, native validation
     // refused the form, and the editor looked full while Create draft did nothing. Forcing the shape
     // here rather than typing means every engine exercises the path, not only the ones that produce it.
-    await preferStructuredContentForm(page.context());
     await signInToAdministrator(page);
-    await page.goto('/administrator/content/new');
+    await page.goto('/administrator/content/new?surface=form');
     await expect(page.getByRole('textbox', { name: 'Rich text editor' }).first()).toBeVisible();
 
     const serialized = await page.evaluate(() => {

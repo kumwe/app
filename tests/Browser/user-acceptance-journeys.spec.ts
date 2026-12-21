@@ -3,7 +3,6 @@ import { expect, test, type Locator, type Page, type TestInfo } from '@playwrigh
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import { expectAccessible, signInAdministrator as signInLocalizedAdministrator } from './support/locale-qualification';
 import { gotoAfterRuntimeConvergence } from './support/runtime-convergence';
-import { preferStructuredContentForm } from './support/studio-authoring';
 
 /**
  * P7-E automated interface acceptance: the five archetype task journeys ADR 0021 substitutes for the named
@@ -135,7 +134,6 @@ test.describe('P7-E archetype task journeys', () => {
     test.setTimeout(150_000);
     const title = unique(testInfo, 'Journey notice');
     const slug = `journey-notice-${testInfo.project.name.replace(/[^a-z]/gu, '')}-${Date.now()}`;
-    await preferStructuredContentForm(page.context());
     await signInAdministrator(page);
 
     await test.step('discoverability: Content and Media are reached from the administrator navigation', async () => {
@@ -158,6 +156,7 @@ test.describe('P7-E archetype task journeys', () => {
       const create = page.getByRole('main').getByRole('link', { name: 'Create content', exact: true }).first();
       await expect(create).toBeVisible();
       await create.click();
+      await page.locator('[data-studio-surface-toggle]').click();
       await expect(page.getByText('JSON', { exact: true })).toHaveCount(0);
       await page.getByLabel('Title').fill(title);
       await page.getByLabel('URL slug').fill(slug);

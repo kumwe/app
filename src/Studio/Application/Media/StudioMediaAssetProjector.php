@@ -48,6 +48,8 @@ final readonly class StudioMediaAssetProjector
             'byteSize' => $asset->size,
             'filename' => $asset->name,
             'metadata' => $metadata,
+            // A host projection for this lookup only. The portable media reference keeps its ID and intent.
+            'extensions' => (object) ['kumwe.app/media-url' => $asset->toArray()['url']],
         ];
     }
 

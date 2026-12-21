@@ -16,8 +16,6 @@ use Kumwe\App\Studio\Application\Rendering\StudioRenderResultAdmission;
 use Kumwe\App\Studio\Domain\Projection\ContentBlueprintBinding;
 use Kumwe\Context\Value\SiteContext;
 use Kumwe\Producer\Render\CompositionRenderer;
-use Kumwe\Producer\Render\RenderContext;
-use Kumwe\Producer\Render\RenderPolicy;
 use Kumwe\Producer\Render\RenderResult;
 use Throwable;
 use stdClass;
@@ -242,18 +240,15 @@ final readonly class CanonicalStudioPublishedContentRenderer implements StudioPu
         } catch (StudioProjectionRejected) {
             throw new StudioPublishedModelMismatch();
         }
+        if (\Kumwe\App\Studio\Application\Composition\StudioContentCompositionService::sitePage($document)) {
+            $values = \Kumwe\App\Studio\Application\Projection\StudioPageProjection::values($values);
+            \Kumwe\App\Studio\Application\Projection\StudioPageLinks::present($document, $values);
+        }
         $bindingValues = new StudioPreviewBindingValues($values, new stdClass());
         try {
             $result = (new CompositionRenderer($this->blocks->registry()))->renderDocument(
                 $document,
-                new RenderContext(
-                    resolveBinding: fn (stdClass $node, string $port) => $this->resolver->resolve(
-                        $node,
-                        $port,
-                        $bindingValues,
-                    ),
-                    policy: RenderPolicy::RequireRegistered,
-                ),
+                $this->resolver->renderContext($site, $bindingValues),
             );
         } catch (Throwable) {
             throw new \Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable(

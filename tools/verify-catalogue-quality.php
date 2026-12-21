@@ -300,6 +300,58 @@ const KUMWE_IDENTICAL_REGISTER = [
         'locales' => ['pt-BR'],
         'reason' => 'Site is the Brazilian Portuguese term for a website.',
     ],
+    'Arial' => [
+        'locales' => ['af', 'ar', 'de', 'es', 'he', 'pt-BR', 'zh-Hans'],
+        'reason' => 'Arial is the installed typeface name shown in the Studio font picker.',
+    ],
+    'Georgia' => [
+        'locales' => ['af', 'ar', 'de', 'es', 'he', 'pt-BR', 'zh-Hans'],
+        'reason' => 'Georgia is the installed typeface name shown in the Studio font picker.',
+    ],
+    'Times New Roman' => [
+        'locales' => ['af', 'ar', 'de', 'es', 'he', 'pt-BR', 'zh-Hans'],
+        'reason' => 'Times New Roman is the installed typeface name shown in the Studio font picker.',
+    ],
+    'Items' => [
+        'locales' => ['af'],
+        'reason' => 'Items is the Afrikaans plural of item.',
+    ],
+    'Medium' => [
+        'locales' => ['af'],
+        'reason' => 'Medium is the Afrikaans size and font-weight adjective.',
+    ],
+    'Tablet (px)' => [
+        'locales' => ['af', 'de', 'pt-BR'],
+        'reason' => 'Tablet is the device name in all three locales and px is the CSS pixel unit.',
+    ],
+    'Animation' => [
+        'locales' => ['de'],
+        'reason' => 'Animation is the German noun for the visual effect.',
+    ],
+    'Code' => [
+        'locales' => ['de'],
+        'reason' => 'Code is the German term for the programming symbol on the block card.',
+    ],
+    'Puzzle' => [
+        'locales' => ['de'],
+        'reason' => 'Puzzle is the German noun for the jigsaw depicted by the icon.',
+    ],
+    'Navigation' => [
+        'locales' => ['de'],
+        'reason' => 'Navigation is the German term for navigating a website.',
+    ],
+    'General' => [
+        'locales' => ['es'],
+        'reason' => 'General is the Spanish adjective used for general settings.',
+    ],
+    'Normal' => [
+        'locales' => ['de', 'es', 'pt-BR'],
+        'reason' => 'Normal is the ordinary adjective for upright text in these languages.',
+    ],
+    'Regular' => [
+        'locales' => ['es', 'pt-BR'],
+        'reason' => 'Regular is the customary typeface weight name in Spanish and Portuguese.',
+    ],
     'Media · Kumwe' => [
         'locales' => ['af'],
         'reason' => 'Media is the Afrikaans word for media, followed by the product name.',

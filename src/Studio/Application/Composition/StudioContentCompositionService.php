@@ -418,6 +418,7 @@ final readonly class StudioContentCompositionService
             $initialRevision,
             $status,
             json_encode($document->roots ?? [], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
+            ...(isset($document->typography) ? [CanonicalJson::stringify($document->typography)] : []),
             json_encode($blocks, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES),
         ]));
         $document->owner = $initial->owner;
@@ -529,6 +530,23 @@ final readonly class StudioContentCompositionService
     }
 
     /**
+     * Identify a website layout by the host-owned marker on its item Blueprint.
+     *
+     * @param   stdClass  $document  Candidate Blueprint document.
+     *
+     * @return  bool  Whether to use Studio's native sections and the reversible page field projection.
+     *
+     * @since   2.0.0
+     */
+    public static function sitePage(stdClass $document): bool
+    {
+        $extensions = $document->extensions ?? null;
+        $item = $extensions instanceof stdClass ? $extensions->{self::ITEM_EXTENSION} ?? null : null;
+
+        return $item instanceof stdClass && ($item->sitePage ?? false) === true;
+    }
+
+    /**
      * Mint and validate the item layout one entry would keep, without writing anything.
      *
      * The host builds the document; only the roots come from the author. Its identity is the entry's item
@@ -547,6 +565,8 @@ final readonly class StudioContentCompositionService
      * @param   list<stdClass>    $admittedLocks       Every lock the deployment renders; each block lock must be one.
      * @param   stdClass          $base                `{id, version, revision}` of the type Blueprint handed to the
      *          session the layout was made in.
+     * @param   bool              $sitePage            Mark this revision as a native website layout.
+     * @param   ?stdClass         $typography          Optional typography settings stored with the revision.
      *
      * @return  StoredStudioArtifact  The admitted candidate item layout.
      *
@@ -570,6 +590,8 @@ final readonly class StudioContentCompositionService
         array $blockLocks,
         array $admittedLocks,
         stdClass $base,
+        bool $sitePage = false,
+        ?stdClass $typography = null,
     ): StoredStudioArtifact {
         $site = $context->site();
         $model = $this->authorizedModel($context, $contentTypeId, $contentTypeVersion);
@@ -612,6 +634,8 @@ final readonly class StudioContentCompositionService
                 $theme->revision,
                 $locks,
                 $composed,
+                ...($sitePage ? ['site-page'] : []),
+                ...($typography === null ? [] : [CanonicalJson::stringify($typography)]),
             ])),
             'owner' => (object) ['id' => 'kumwe.app/content', 'version' => '2.0.0'],
             'status' => 'published',
@@ -624,9 +648,13 @@ final readonly class StudioContentCompositionService
                 'theme' => $theme->document(),
                 'blocks' => json_decode($locks, false, 64, JSON_THROW_ON_ERROR),
             ],
+            ...($typography === null ? [] : ['typography' => $typography]),
             'roots' => json_decode($composed, false, 512, JSON_THROW_ON_ERROR),
             'extensions' => (object) [
-                self::ITEM_EXTENSION => (object) ['base' => (object) $baseReference],
+                self::ITEM_EXTENSION => (object) [
+                    'base' => (object) $baseReference,
+                    ...($sitePage ? ['sitePage' => true] : []),
+                ],
             ],
         ];
         $artifact = $this->admission->admit($site->identifier(), $document);

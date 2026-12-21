@@ -19,6 +19,15 @@
         <target>דלג לתוכן</target>
       </segment>
     </unit>
+    <unit id="core.site.layout.edit_page">
+      <notes>
+        <note category="context">Link on a published page that opens that page in Studio for an authorized editor.</note>
+      </notes>
+      <segment>
+        <source>Edit Page</source>
+        <target>עריכת הדף</target>
+      </segment>
+    </unit>
     <unit id="core.site.layout.open_navigation">
       <notes>
         <note category="context">Accessible name of the small-screen navigation button.</note>
@@ -21208,11 +21217,11 @@
     </unit>
     <unit id="core.studio.shell.canvas-empty">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/canvas-empty.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-empty.</note>
       </notes>
       <segment>
-        <source>Choose a block to begin composing.</source>
-        <target>בחרו בלוק כדי להתחיל להרכיב.</target>
+        <source>Or choose a block to start from scratch.</source>
+        <target>לחלופין, אפשר לבחור בלוק כדי להתחיל מאפס.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.canvas-label">
@@ -21541,20 +21550,20 @@
     </unit>
     <unit id="core.studio.shell.inspector-binding-no-compatible-fields">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/inspector-binding-no-compatible-fields.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-binding-no-compatible-fields.</note>
       </notes>
       <segment>
-        <source>No compatible model fields</source>
-        <target>אין שדות מודל תואמים</target>
+        <source>No matching fields available</source>
+        <target>אין שדות תואמים זמינים</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.inspector-binding-non-field-source">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/inspector-binding-non-field-source.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-binding-non-field-source.</note>
       </notes>
       <segment>
-        <source>This port uses a non-field source. Choosing a model field replaces that source explicitly.</source>
-        <target>יציאה זו משתמשת במקור שאינו שדה. בחירת שדה מודל מחליפה את המקור הזה במפורש.</target>
+        <source>Choosing a field replaces the current content source.</source>
+        <target>בחירת שדה תחליף את מקור התוכן הנוכחי.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.inspector-binding-port-label">
@@ -21703,11 +21712,11 @@
     </unit>
     <unit id="core.studio.shell.inspector-layout-fallback-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/inspector-layout-fallback-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-layout-fallback-hint.</note>
       </notes>
       <segment>
-        <source>No theme size-role vocabulary is available. Enter a lower-case role identifier; Enter applies it, Escape cancels.</source>
-        <target>אין אוצר מילים של תפקידי גודל בערכת הנושא. הזינו מזהה תפקיד באותיות קטנות; Enter מחיל אותו, Escape מבטל.</target>
+        <source>This theme lists no size options. Only enter a size name if your site defines it. Press Enter to apply or Escape to cancel.</source>
+        <target>ערכת העיצוב לא מציעה אפשרויות גודל. יש להזין שם גודל רק אם הוא מוגדר באתר. לחיצה על Enter תחיל אותו ולחיצה על Escape תבטל.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.inspector-layout-heading">
@@ -22063,11 +22072,11 @@
     </unit>
     <unit id="core.studio.shell.outline-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/outline-hint.</note>
       </notes>
       <segment>
-        <source>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container, or a block&apos;s details. Arrow Left, Back or Escape returns.</source>
-        <target>מקשי החצים מזיזים את המיקוד. Alt+חץ מזיז את הבלוק. Delete מסיר אותו. Ctrl+D או Cmd+D משכפל אותו. חץ ימינה פותח מכל או את פרטי הבלוק. כדי לחזור יש ללחוץ על חץ שמאלה, על חזרה או על Escape.</target>
+        <source>Enter edits the block. Space selects it. Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container or block details. Arrow Left, Back or Escape returns.</source>
+        <target>Enter עורך את הבלוק. מקש הרווח בוחר בו. החצים מעבירים את המיקוד. Alt וחץ מזיזים את הבלוק. Delete מוחק אותו. Ctrl+D או Cmd+D משכפלים אותו. חץ ימינה פותח מיכל או את פרטי הבלוק. חץ שמאלה, חזרה או Escape מחזירים למסך הקודם.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.outline-slot">
@@ -22698,6 +22707,2571 @@
       <segment>
         <source>Page</source>
         <target>עמוד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation.</note>
+      </notes>
+      <segment>
+        <source>Animation</source>
+        <target>הנפשה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-fade">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-fade.</note>
+      </notes>
+      <segment>
+        <source>Fade</source>
+        <target>עמעום</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-none">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-none.</note>
+      </notes>
+      <segment>
+        <source>None</source>
+        <target>ללא</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-parallax">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-parallax.</note>
+      </notes>
+      <segment>
+        <source>Parallax</source>
+        <target>פרלקסה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-scale">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-scale.</note>
+      </notes>
+      <segment>
+        <source>Scale</source>
+        <target>שינוי גודל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-slide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-slide.</note>
+      </notes>
+      <segment>
+        <source>Slide</source>
+        <target>החלקה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-edit-block">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-edit-block.</note>
+      </notes>
+      <segment>
+        <source>Edit {label}</source>
+        <target>עריכת {label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-edit-guide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-edit-guide.</note>
+      </notes>
+      <segment>
+        <source>Select a block to edit it. Drag to move it.</source>
+        <target>כדי לערוך בלוק יש לבחור בו. כדי להזיז אותו יש לגרור אותו.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-start">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-start.</note>
+      </notes>
+      <segment>
+        <source>Start with a layout</source>
+        <target>התחלה עם פריסה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-start-with">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-start-with.</note>
+      </notes>
+      <segment>
+        <source>Start with {label}</source>
+        <target>התחלה עם {label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-arrow">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-arrow.</note>
+      </notes>
+      <segment>
+        <source>Arrow</source>
+        <target>חץ</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-boxes">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-boxes.</note>
+      </notes>
+      <segment>
+        <source>Boxes</source>
+        <target>תיבות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-check">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-check.</note>
+      </notes>
+      <segment>
+        <source>Check</source>
+        <target>סימן אישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-code">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-code.</note>
+      </notes>
+      <segment>
+        <source>Code</source>
+        <target>קוד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-cube">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-cube.</note>
+      </notes>
+      <segment>
+        <source>Cube</source>
+        <target>קובייה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-globe">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-globe.</note>
+      </notes>
+      <segment>
+        <source>Globe</source>
+        <target>גלובוס</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-heart">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-heart.</note>
+      </notes>
+      <segment>
+        <source>Heart</source>
+        <target>לב</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-no-icon">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-no-icon.</note>
+      </notes>
+      <segment>
+        <source>No icon</source>
+        <target>ללא סמל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-puzzle">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-puzzle.</note>
+      </notes>
+      <segment>
+        <source>Puzzle</source>
+        <target>פאזל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-star">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-star.</note>
+      </notes>
+      <segment>
+        <source>Star</source>
+        <target>כוכב</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-basic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-basic.</note>
+      </notes>
+      <segment>
+        <source>Content</source>
+        <target>תוכן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-close">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-close.</note>
+      </notes>
+      <segment>
+        <source>Close block chooser</source>
+        <target>סגירת בורר הבלוקים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-common">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-common.</note>
+      </notes>
+      <segment>
+        <source>Essentials</source>
+        <target>כלים בסיסיים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-count">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-count.</note>
+      </notes>
+      <segment>
+        <source>{count} results</source>
+        <target>{count} תוצאות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-dock">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-dock.</note>
+      </notes>
+      <segment>
+        <source>Dock in sidebar</source>
+        <target>עגינה בסרגל הצד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-expand">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-expand.</note>
+      </notes>
+      <segment>
+        <source>Browse all blocks</source>
+        <target>עיון בכל הבלוקים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-groups">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-groups.</note>
+      </notes>
+      <segment>
+        <source>Collections</source>
+        <target>אוספים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-page.</note>
+      </notes>
+      <segment>
+        <source>the page</source>
+        <target>הדף</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-add">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-add.</note>
+      </notes>
+      <segment>
+        <source>Add column</source>
+        <target>הוספת עמודה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-cell">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-cell.</note>
+      </notes>
+      <segment>
+        <source>Column {number}</source>
+        <target>עמודה {number}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-changed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-changed.</note>
+      </notes>
+      <segment>
+        <source>Layout updated to fit {count} across.</source>
+        <target>הפריסה עודכנה להצגת {count} פריטים בשורה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-first">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-first.</note>
+      </notes>
+      <segment>
+        <source>Choose up to 12 columns. Existing blocks stay together in the first column.</source>
+        <target>אפשר לבחור עד 12 עמודות. הבלוקים הקיימים יישארו יחד בעמודה הראשונה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-full">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-full.</note>
+      </notes>
+      <segment>
+        <source>This section has too many blocks to wrap in a single edit. Group some blocks first.</source>
+        <target>יש במקטע יותר מדי בלוקים מכדי לעטוף אותם בפעולה אחת. תחילה יש לקבץ כמה בלוקים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-group">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-group.</note>
+      </notes>
+      <segment>
+        <source>Column group {number}</source>
+        <target>קבוצת עמודות {number}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-per-row">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-per-row.</note>
+      </notes>
+      <segment>
+        <source>Columns per row</source>
+        <target>עמודות בשורה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-wrap">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-wrap.</note>
+      </notes>
+      <segment>
+        <source>Up to 12 across. Fewer columns move the extra items to the next row.</source>
+        <target>עד 12 בשורה. הפחתת מספר העמודות תעביר את הפריטים העודפים לשורה הבאה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.fields-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/fields-help.</note>
+      </notes>
+      <segment>
+        <source>Link a field to show its value from Kumwe. Changes to the source will follow automatically.</source>
+        <target>אפשר לקשר שדה כדי להציג את ערכו מתוך Kumwe. שינויים במקור ישתקפו כאן באופן אוטומטי.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.grid-across">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/grid-across.</note>
+      </notes>
+      <segment>
+        <source>Items per row</source>
+        <target>פריטים בשורה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.grid-arrange">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/grid-arrange.</note>
+      </notes>
+      <segment>
+        <source>Arrange items</source>
+        <target>סידור פריטים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.heading-level">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/heading-level.</note>
+      </notes>
+      <segment>
+        <source>Heading level</source>
+        <target>רמת כותרת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-add-action">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-add-action.</note>
+      </notes>
+      <segment>
+        <source>Add action</source>
+        <target>הוספת פעולה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-add-item">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-add-item.</note>
+      </notes>
+      <segment>
+        <source>Add item</source>
+        <target>הוספת פריט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-advanced-short">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-advanced-short.</note>
+      </notes>
+      <segment>
+        <source>Advanced</source>
+        <target>מתקדם</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-binding-static">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-binding-static.</note>
+      </notes>
+      <segment>
+        <source>Linking replaces the current value.</source>
+        <target>הקישור יחליף את הערך הנוכחי.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-clear-label">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-clear-label.</note>
+      </notes>
+      <segment>
+        <source>Clear content for {port}</source>
+        <target>ניקוי התוכן של {port}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-clear-value">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-clear-value.</note>
+      </notes>
+      <segment>
+        <source>Clear content</source>
+        <target>ניקוי תוכן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-content">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-content.</note>
+      </notes>
+      <segment>
+        <source>Content</source>
+        <target>תוכן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-devices">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-devices.</note>
+      </notes>
+      <segment>
+        <source>Screen size overrides</source>
+        <target>הגדרות לפי גודל מסך</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-devices-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-devices-help.</note>
+      </notes>
+      <segment>
+        <source>Change a setting for this screen size only. Remove an override to use the default again.</source>
+        <target>שינוי הגדרה יחול על גודל מסך זה בלבד. הסרת ההגדרה המותאמת תחזיר את ברירת המחדל.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-dynamic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-dynamic.</note>
+      </notes>
+      <segment>
+        <source>Dynamic content</source>
+        <target>תוכן דינמי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-field-details">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-field-details.</note>
+      </notes>
+      <segment>
+        <source>Field details</source>
+        <target>פרטי השדה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-items">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-items.</note>
+      </notes>
+      <segment>
+        <source>Items</source>
+        <target>פריטים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-settings">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-settings.</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>הגדרות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-technical">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-technical.</note>
+      </notes>
+      <segment>
+        <source>Block details and code</source>
+        <target>פרטי הבלוק והקוד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-unlink">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-unlink.</note>
+      </notes>
+      <segment>
+        <source>Unlink field</source>
+        <target>ניתוק קישור לשדה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-unlink-label">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-unlink-label.</note>
+      </notes>
+      <segment>
+        <source>Unlink field for {port}</source>
+        <target>ניתוק קישור לשדה עבור {port}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-all">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-all.</note>
+      </notes>
+      <segment>
+        <source>All</source>
+        <target>הכול</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-button-keywords">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-button-keywords.</note>
+      </notes>
+      <segment>
+        <source>button link</source>
+        <target>קישור לחצן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-filter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-filter.</note>
+      </notes>
+      <segment>
+        <source>Filter the library</source>
+        <target>סינון הספרייה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-hide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-hide.</note>
+      </notes>
+      <segment>
+        <source>Hide blocks</source>
+        <target>הסתרת בלוקים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-hint.</note>
+      </notes>
+      <segment>
+        <source>Drag onto the page or click to add.</source>
+        <target>כדי להוסיף בלוק יש לגרור אותו לדף או ללחוץ עליו.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-hint-small">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-hint-small.</note>
+      </notes>
+      <segment>
+        <source>Choose a card to add it to the page.</source>
+        <target>כדי להוסיף כרטיס לדף יש לבחור בו.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-image-keywords">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-image-keywords.</note>
+      </notes>
+      <segment>
+        <source>photo picture</source>
+        <target>תמונה תצלום</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-layout">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-layout.</note>
+      </notes>
+      <segment>
+        <source>Layout</source>
+        <target>פריסה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-media">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-media.</note>
+      </notes>
+      <segment>
+        <source>Media</source>
+        <target>מדיה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-no-results">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-no-results.</note>
+      </notes>
+      <segment>
+        <source>No matches. Try another word or clear the search.</source>
+        <target>לא נמצאו התאמות. אפשר לנסות מילה אחרת או לנקות את החיפוש.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-reset">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-reset.</note>
+      </notes>
+      <segment>
+        <source>Show all</source>
+        <target>הצגת הכול</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-rich-text-keywords">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-rich-text-keywords.</note>
+      </notes>
+      <segment>
+        <source>paragraph body copy</source>
+        <target>פסקה גוף הטקסט מלל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.map-drag">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/map-drag.</note>
+      </notes>
+      <segment>
+        <source>Drag to move</source>
+        <target>גרירה להזזה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.map-linked">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/map-linked.</note>
+      </notes>
+      <segment>
+        <source>Uses dynamic content</source>
+        <target>משתמש בתוכן דינמי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.media-service-required">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/media-service-required.</note>
+      </notes>
+      <segment>
+        <source>To choose media, open Studio with a connected media library.</source>
+        <target>כדי לבחור מדיה יש לפתוח את Studio עם ספריית מדיה מחוברת.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.missing-content">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/missing-content.</note>
+      </notes>
+      <segment>
+        <source>{block} needs a value for “{field}”.</source>
+        <target>בבלוק {block} נדרש ערך לשדה ״{field}״.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-delay">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-delay.</note>
+      </notes>
+      <segment>
+        <source>Start delay (ms)</source>
+        <target>השהיה לפני ההתחלה (אלפיות שנייה)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-direction">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-direction.</note>
+      </notes>
+      <segment>
+        <source>Move toward</source>
+        <target>כיוון התנועה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-distance">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-distance.</note>
+      </notes>
+      <segment>
+        <source>Distance (px)</source>
+        <target>מרחק (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-duration">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-duration.</note>
+      </notes>
+      <segment>
+        <source>Duration (ms)</source>
+        <target>משך (אלפיות שנייה)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-ease">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-ease.</note>
+      </notes>
+      <segment>
+        <source>Smooth</source>
+        <target>חלק</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-easing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-easing.</note>
+      </notes>
+      <segment>
+        <source>Speed curve</source>
+        <target>עקומת מהירות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-in">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-in.</note>
+      </notes>
+      <segment>
+        <source>Start slowly</source>
+        <target>התחלה איטית</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-in-out">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-in-out.</note>
+      </notes>
+      <segment>
+        <source>Start and finish slowly</source>
+        <target>התחלה וסיום איטיים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-linear">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-linear.</note>
+      </notes>
+      <segment>
+        <source>Constant speed</source>
+        <target>מהירות קבועה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-movement">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-movement.</note>
+      </notes>
+      <segment>
+        <source>Movement</source>
+        <target>תנועה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-out">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-out.</note>
+      </notes>
+      <segment>
+        <source>Finish slowly</source>
+        <target>סיום איטי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-reduced">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-reduced.</note>
+      </notes>
+      <segment>
+        <source>Your device is set to reduce motion.</source>
+        <target>המכשיר מוגדר להפחתת תנועה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-replay">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-replay.</note>
+      </notes>
+      <segment>
+        <source>Replay animation</source>
+        <target>הפעלה חוזרת של ההנפשה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-scroll">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-scroll.</note>
+      </notes>
+      <segment>
+        <source>Parallax follows the page as you scroll. Replay previews the movement.</source>
+        <target>אפקט הפרלקסה עוקב אחר גלילת הדף. אפשר להפעיל שוב כדי לצפות בתנועה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-timing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-timing.</note>
+      </notes>
+      <segment>
+        <source>Timing</source>
+        <target>תזמון</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-updated">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-updated.</note>
+      </notes>
+      <segment>
+        <source>Animation updated.</source>
+        <target>ההנפשה עודכנה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-downward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-downward.</note>
+      </notes>
+      <segment>
+        <source>Down</source>
+        <target>למטה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-leftward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-leftward.</note>
+      </notes>
+      <segment>
+        <source>Left</source>
+        <target>שמאלה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-rightward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-rightward.</note>
+      </notes>
+      <segment>
+        <source>Right</source>
+        <target>ימינה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-upward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-upward.</note>
+      </notes>
+      <segment>
+        <source>Up</source>
+        <target>למעלה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-keys">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/outline-keys.</note>
+      </notes>
+      <segment>
+        <source>Keyboard shortcuts</source>
+        <target>קיצורי מקלדת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-only">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-only.</note>
+      </notes>
+      <segment>
+        <source>This page only</source>
+        <target>רק בדף זה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-style-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-style-help.</note>
+      </notes>
+      <segment>
+        <source>Applies to this page, including new blocks. Styles set on individual blocks take priority.</source>
+        <target>חל על הדף הזה, כולל בלוקים חדשים. לסגנונות של בלוקים בודדים יש עדיפות.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-styles">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-styles.</note>
+      </notes>
+      <segment>
+        <source>Typography</source>
+        <target>טיפוגרפיה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-styles-updated">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-styles-updated.</note>
+      </notes>
+      <segment>
+        <source>Page typography updated.</source>
+        <target>טיפוגרפיית הדף עודכנה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-add-footer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-add-footer.</note>
+      </notes>
+      <segment>
+        <source>Add to footer</source>
+        <target>הוספה לכותרת התחתונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-add-header">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-add-header.</note>
+      </notes>
+      <segment>
+        <source>Add to header</source>
+        <target>הוספה לכותרת העליונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-discard">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-discard.</note>
+      </notes>
+      <segment>
+        <source>Leave without the last edit</source>
+        <target>יציאה ללא העריכה האחרונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-done">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-done.</note>
+      </notes>
+      <segment>
+        <source>Back to page</source>
+        <target>חזרה לדף</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-empty">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-empty.</note>
+      </notes>
+      <segment>
+        <source>Choose a layout on the canvas or add your first block here.</source>
+        <target>אפשר לבחור פריסה על גבי משטח העבודה או להוסיף כאן בלוק ראשון.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-footer-starter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-footer-starter.</note>
+      </notes>
+      <segment>
+        <source>Copyright and link</source>
+        <target>זכויות יוצרים וקישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-guide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-guide.</note>
+      </notes>
+      <segment>
+        <source>Shared across all pages</source>
+        <target>משותף לכל הדפים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-header-starter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-header-starter.</note>
+      </notes>
+      <segment>
+        <source>Site title and link</source>
+        <target>כותרת האתר וקישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-home">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-home.</note>
+      </notes>
+      <segment>
+        <source>Home</source>
+        <target>דף הבית</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-invalid.</note>
+      </notes>
+      <segment>
+        <source>This edit could not be added to the website. Undo it or correct the block before leaving.</source>
+        <target>לא ניתן להוסיף את השינוי לאתר. לפני היציאה יש לבטל אותו או לתקן את הבלוק.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-one">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-one.</note>
+      </notes>
+      <segment>
+        <source>1 column</source>
+        <target>עמודה אחת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-site-name">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-site-name.</note>
+      </notes>
+      <segment>
+        <source>Site name</source>
+        <target>שם האתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-unsupported">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-unsupported.</note>
+      </notes>
+      <segment>
+        <source>This website design requires a host that supports shared layouts.</source>
+        <target>עיצוב אתר זה דורש מערכת מארחת התומכת בפריסות משותפות.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.selection-actions">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/selection-actions.</note>
+      </notes>
+      <segment>
+        <source>Edit selected block</source>
+        <target>עריכת הבלוק שנבחר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.selection-add-after">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/selection-add-after.</note>
+      </notes>
+      <segment>
+        <source>Add after</source>
+        <target>הוספה אחרי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.selection-add-before">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/selection-add-before.</note>
+      </notes>
+      <segment>
+        <source>Add before</source>
+        <target>הוספה לפני</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.side-hide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/side-hide.</note>
+      </notes>
+      <segment>
+        <source>Hide sidebar</source>
+        <target>הסתרת סרגל הצד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.side-show">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/side-show.</note>
+      </notes>
+      <segment>
+        <source>Show sidebar</source>
+        <target>הצגת סרגל הצד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-all">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-all.</note>
+      </notes>
+      <segment>
+        <source>Defaults for every page. Local choices take priority.</source>
+        <target>ברירות מחדל לכל הדפים. להגדרות מקומיות יש עדיפות.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-build-footer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-build-footer.</note>
+      </notes>
+      <segment>
+        <source>Build footer</source>
+        <target>בניית כותרת תחתונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-build-header">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-build-header.</note>
+      </notes>
+      <segment>
+        <source>Build header</source>
+        <target>בניית כותרת עליונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-builder">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-builder.</note>
+      </notes>
+      <segment>
+        <source>Builder</source>
+        <target>בונה הדפים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-buttons">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-buttons.</note>
+      </notes>
+      <segment>
+        <source>Buttons</source>
+        <target>לחצנים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-cards">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-cards.</note>
+      </notes>
+      <segment>
+        <source>Cards</source>
+        <target>כרטיסים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-changed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-changed.</note>
+      </notes>
+      <segment>
+        <source>Website design changed</source>
+        <target>עיצוב האתר השתנה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-components">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-components.</note>
+      </notes>
+      <segment>
+        <source>Components</source>
+        <target>רכיבים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-add">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-add.</note>
+      </notes>
+      <segment>
+        <source>Add link</source>
+        <target>הוספת קישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-addresses">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-addresses.</note>
+      </notes>
+      <segment>
+        <source>Use a path like /news, a section like #contact or a full HTTPS address.</source>
+        <target>יש להזין נתיב כמו /news, מקטע כמו #contact או כתובת HTTPS מלאה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-advanced">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-advanced.</note>
+      </notes>
+      <segment>
+        <source>Text and alignment</source>
+        <target>טקסט ויישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-align">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-align.</note>
+      </notes>
+      <segment>
+        <source>Alignment</source>
+        <target>יישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-auto">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-auto.</note>
+      </notes>
+      <segment>
+        <source>Auto</source>
+        <target>אוטומטי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-background">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-background.</note>
+      </notes>
+      <segment>
+        <source>Background</source>
+        <target>רקע</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-border">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-border.</note>
+      </notes>
+      <segment>
+        <source>Border color</source>
+        <target>צבע מסגרת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-border-style">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-border-style.</note>
+      </notes>
+      <segment>
+        <source>Border style</source>
+        <target>סגנון מסגרת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-both">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-both.</note>
+      </notes>
+      <segment>
+        <source>Both</source>
+        <target>שניהם</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-bottom">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-bottom.</note>
+      </notes>
+      <segment>
+        <source>Footer</source>
+        <target>כותרת תחתונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-button">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-button.</note>
+      </notes>
+      <segment>
+        <source>Button</source>
+        <target>לחצן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-capitalize">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-capitalize.</note>
+      </notes>
+      <segment>
+        <source>Capitalize words</source>
+        <target>אות ראשונה גדולה בכל מילה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-case">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-case.</note>
+      </notes>
+      <segment>
+        <source>Text case</source>
+        <target>רישיות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-center">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-center.</note>
+      </notes>
+      <segment>
+        <source>Center</source>
+        <target>מרכז</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-chrome">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-chrome.</note>
+      </notes>
+      <segment>
+        <source>Appearance</source>
+        <target>מראה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-collapse">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-collapse.</note>
+      </notes>
+      <segment>
+        <source>Collapse</source>
+        <target>כיווץ</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-colors">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-colors.</note>
+      </notes>
+      <segment>
+        <source>Colors</source>
+        <target>צבעים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-corners">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-corners.</note>
+      </notes>
+      <segment>
+        <source>Corner radius (px)</source>
+        <target>רדיוס פינות (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-dashed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-dashed.</note>
+      </notes>
+      <segment>
+        <source>Dashed</source>
+        <target>מקווקו</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-divider">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-divider.</note>
+      </notes>
+      <segment>
+        <source>Divider</source>
+        <target>קו הפרדה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-dotted">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-dotted.</note>
+      </notes>
+      <segment>
+        <source>Dotted</source>
+        <target>מנוקד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-edges">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-edges.</note>
+      </notes>
+      <segment>
+        <source>Borders and shadow</source>
+        <target>מסגרות וצל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-end">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-end.</note>
+      </notes>
+      <segment>
+        <source>End</source>
+        <target>סוף</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-footer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-footer.</note>
+      </notes>
+      <segment>
+        <source>Text above footer blocks</source>
+        <target>טקסט מעל הבלוקים בכותרת התחתונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-gap-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-gap-help.</note>
+      </notes>
+      <segment>
+        <source>The gap separates columns, grid items and stacked blocks.</source>
+        <target>הרווח מפריד בין עמודות, פריטים ברשת ובלוקים המונחים זה מתחת לזה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-header">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-header.</note>
+      </notes>
+      <segment>
+        <source>Text above header blocks</source>
+        <target>טקסט מעל הבלוקים בכותרת העליונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-heading">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-heading.</note>
+      </notes>
+      <segment>
+        <source>Heading</source>
+        <target>כותרת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-invalid.</note>
+      </notes>
+      <segment>
+        <source>Enter plain text without angle brackets.</source>
+        <target>יש להזין טקסט פשוט ללא סוגריים משולשים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-label">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-label.</note>
+      </notes>
+      <segment>
+        <source>Link text</source>
+        <target>טקסט הקישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-limit">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-limit.</note>
+      </notes>
+      <segment>
+        <source>You can add up to 32 items.</source>
+        <target>אפשר להוסיף עד 32 פריטים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-link">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-link.</note>
+      </notes>
+      <segment>
+        <source>Link</source>
+        <target>קישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-links">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-links.</note>
+      </notes>
+      <segment>
+        <source>Link color</source>
+        <target>צבע קישור</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-lower">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-lower.</note>
+      </notes>
+      <segment>
+        <source>Lowercase</source>
+        <target>אותיות קטנות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-menu">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-menu.</note>
+      </notes>
+      <segment>
+        <source>Menu location</source>
+        <target>מיקום התפריט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-mobile">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-mobile.</note>
+      </notes>
+      <segment>
+        <source>Mobile menu</source>
+        <target>תפריט לנייד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-module-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-module-help.</note>
+      </notes>
+      <segment>
+        <source>Changes to an item shown in both places affect the header and footer. Use blocks for new content.</source>
+        <target>שינוי פריט שמוצג בשני המקומות ישפיע על הכותרת העליונה והתחתונה. להוספת תוכן חדש יש להשתמש בבלוקים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-motion">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-motion.</note>
+      </notes>
+      <segment>
+        <source>These settings apply to blocks with an animation. Only slide and parallax use movement.</source>
+        <target>הגדרות אלה חלות על בלוקים עם הנפשה. רק החלקה ופרלקסה משתמשות בתנועה.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-no-menu">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-no-menu.</note>
+      </notes>
+      <segment>
+        <source>Add a link to choose where the menu appears.</source>
+        <target>יש להוסיף קישור כדי לבחור היכן יוצג התפריט.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-padding">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-padding.</note>
+      </notes>
+      <segment>
+        <source>Inner spacing (px)</source>
+        <target>ריווח פנימי (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-position">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-position.</note>
+      </notes>
+      <segment>
+        <source>Show in</source>
+        <target>הצגה בתוך</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-shadow">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-shadow.</note>
+      </notes>
+      <segment>
+        <source>Shadow</source>
+        <target>צל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-soft">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-soft.</note>
+      </notes>
+      <segment>
+        <source>Soft</source>
+        <target>רך</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-solid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-solid.</note>
+      </notes>
+      <segment>
+        <source>Solid</source>
+        <target>רציף</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-spacing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-spacing.</note>
+      </notes>
+      <segment>
+        <source>Layout gap (px)</source>
+        <target>רווח בפריסה (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-spacing-title">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-spacing-title.</note>
+      </notes>
+      <segment>
+        <source>Spacing</source>
+        <target>ריווח</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-start">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-start.</note>
+      </notes>
+      <segment>
+        <source>Start</source>
+        <target>התחלה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-strong">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-strong.</note>
+      </notes>
+      <segment>
+        <source>Strong</source>
+        <target>חזק</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-text">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-text.</note>
+      </notes>
+      <segment>
+        <source>Text</source>
+        <target>טקסט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-thickness">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-thickness.</note>
+      </notes>
+      <segment>
+        <source>Border width (px)</source>
+        <target>עובי מסגרת (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-top">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-top.</note>
+      </notes>
+      <segment>
+        <source>Header</source>
+        <target>כותרת עליונה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-tracking">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-tracking.</note>
+      </notes>
+      <segment>
+        <source>Letter spacing (px)</source>
+        <target>ריווח אותיות (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-upper">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-upper.</note>
+      </notes>
+      <segment>
+        <source>Uppercase</source>
+        <target>אותיות גדולות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-url">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-url.</note>
+      </notes>
+      <segment>
+        <source>Destination</source>
+        <target>יעד</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-width">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-width.</note>
+      </notes>
+      <segment>
+        <source>Max width (px)</source>
+        <target>רוחב מרבי (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-wrap">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-wrap.</note>
+      </notes>
+      <segment>
+        <source>Wrap links</source>
+        <target>גלישת קישורים לשורה הבאה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-current">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-current.</note>
+      </notes>
+      <segment>
+        <source>Edit current page</source>
+        <target>עריכת הדף הנוכחי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-current-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-current-hint.</note>
+      </notes>
+      <segment>
+        <source>Typography for this page</source>
+        <target>טיפוגרפיה לדף זה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-design-file">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-design-file.</note>
+      </notes>
+      <segment>
+        <source>Website design file</source>
+        <target>קובץ עיצוב האתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-download">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-download.</note>
+      </notes>
+      <segment>
+        <source>Download website design</source>
+        <target>הורדת עיצוב האתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-draft">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-draft.</note>
+      </notes>
+      <segment>
+        <source>Unsaved website changes</source>
+        <target>שינויים באתר שטרם נשמרו</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-failed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-failed.</note>
+      </notes>
+      <segment>
+        <source>Save failed. Your website changes are still in this draft.</source>
+        <target>השמירה נכשלה. השינויים באתר עדיין נמצאים בטיוטה הזאת.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-forms">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-forms.</note>
+      </notes>
+      <segment>
+        <source>Forms</source>
+        <target>טפסים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-general">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-general.</note>
+      </notes>
+      <segment>
+        <source>General</source>
+        <target>כללי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-global">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-global.</note>
+      </notes>
+      <segment>
+        <source>Global colors and spacing</source>
+        <target>צבעים וריווח לכל האתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-import">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-import.</note>
+      </notes>
+      <segment>
+        <source>Import website design</source>
+        <target>ייבוא עיצוב אתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-invalid.</note>
+      </notes>
+      <segment>
+        <source>Could not open this design. Choose a valid Studio site style JSON file.</source>
+        <target>לא ניתן לפתוח את העיצוב. יש לבחור קובץ JSON תקין של סגנון אתר ב־Studio.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-layout">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-layout.</note>
+      </notes>
+      <segment>
+        <source>Layout</source>
+        <target>פריסה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-layout-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-layout-hint.</note>
+      </notes>
+      <segment>
+        <source>Header, footer and width</source>
+        <target>כותרת עליונה, כותרת תחתונה ורוחב</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-loaded">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-loaded.</note>
+      </notes>
+      <segment>
+        <source>Website design imported.</source>
+        <target>עיצוב האתר יובא.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-menus">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-menus.</note>
+      </notes>
+      <segment>
+        <source>Menus</source>
+        <target>תפריטים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-menus-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-menus-hint.</note>
+      </notes>
+      <segment>
+        <source>Manage navigation links</source>
+        <target>ניהול קישורי הניווט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-motion">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-motion.</note>
+      </notes>
+      <segment>
+        <source>Animations</source>
+        <target>הנפשות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-navigation">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-navigation.</note>
+      </notes>
+      <segment>
+        <source>Navigation</source>
+        <target>ניווט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-no-pages">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-no-pages.</note>
+      </notes>
+      <segment>
+        <source>No pages found. Try another name.</source>
+        <target>לא נמצאו דפים. אפשר לנסות שם אחר.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-pages">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-pages.</note>
+      </notes>
+      <segment>
+        <source>Pages</source>
+        <target>דפים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-pages-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-pages-hint.</note>
+      </notes>
+      <segment>
+        <source>Switch pages</source>
+        <target>מעבר בין דפים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-redo">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-redo.</note>
+      </notes>
+      <segment>
+        <source>Redo website change</source>
+        <target>ביצוע חוזר של השינוי באתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-region-info">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-region-info.</note>
+      </notes>
+      <segment>
+        <source>Arrange sections, columns and blocks once for every page.</source>
+        <target>סידור מקטעים, עמודות ובלוקים פעם אחת לכל הדפים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-reset">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-reset.</note>
+      </notes>
+      <segment>
+        <source>Reset website design</source>
+        <target>איפוס עיצוב האתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-reset-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-reset-hint.</note>
+      </notes>
+      <segment>
+        <source>Remove shared styles, header, footer and menus. Page content stays in place.</source>
+        <target>הסרת סגנונות משותפים, כותרת עליונה, כותרת תחתונה ותפריטים. תוכן הדפים יישאר במקומו.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-save">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-save.</note>
+      </notes>
+      <segment>
+        <source>Save website design</source>
+        <target>שמירת עיצוב האתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-saved">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-saved.</note>
+      </notes>
+      <segment>
+        <source>Website design up to date</source>
+        <target>עיצוב האתר מעודכן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-saving">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-saving.</note>
+      </notes>
+      <segment>
+        <source>Saving website design…</source>
+        <target>עיצוב האתר נשמר כעת…</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-search">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-search.</note>
+      </notes>
+      <segment>
+        <source>Search pages</source>
+        <target>חיפוש דפים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-settings">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-settings.</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>הגדרות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-settings-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-settings-hint.</note>
+      </notes>
+      <segment>
+        <source>Import, export or reset</source>
+        <target>ייבוא, ייצוא או איפוס</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-shared-items">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-shared-items.</note>
+      </notes>
+      <segment>
+        <source>Shared items</source>
+        <target>פריטים משותפים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-style">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-style.</note>
+      </notes>
+      <segment>
+        <source>Style</source>
+        <target>סגנון</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-style-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-style-hint.</note>
+      </notes>
+      <segment>
+        <source>Fonts, colors and effects</source>
+        <target>גופנים, צבעים ואפקטים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-templates">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-templates.</note>
+      </notes>
+      <segment>
+        <source>Templates</source>
+        <target>תבניות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-templates-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-templates-hint.</note>
+      </notes>
+      <segment>
+        <source>Insert a ready-made layout</source>
+        <target>הוספת פריסה מוכנה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-typography">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-typography.</note>
+      </notes>
+      <segment>
+        <source>Typography</source>
+        <target>טיפוגרפיה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-undo">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-undo.</note>
+      </notes>
+      <segment>
+        <source>Undo website change</source>
+        <target>ביטול השינוי באתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-website">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-website.</note>
+      </notes>
+      <segment>
+        <source>Website</source>
+        <target>אתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.size-roles">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/size-roles.</note>
+      </notes>
+      <segment>
+        <source>Theme size roles</source>
+        <target>תפקידי גודל בערכת העיצוב</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.stack-block">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/stack-block.</note>
+      </notes>
+      <segment>
+        <source>One below another</source>
+        <target>זה מתחת לזה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.stack-flow">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/stack-flow.</note>
+      </notes>
+      <segment>
+        <source>Arrange blocks</source>
+        <target>סידור בלוקים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.stack-inline">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/stack-inline.</note>
+      </notes>
+      <segment>
+        <source>Side by side</source>
+        <target>זה לצד זה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.style-headings">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/style-headings.</note>
+      </notes>
+      <segment>
+        <source>Headings</source>
+        <target>כותרות</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.style-other-text">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/style-other-text.</note>
+      </notes>
+      <segment>
+        <source>Other text</source>
+        <target>טקסט אחר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.style-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/style-page.</note>
+      </notes>
+      <segment>
+        <source>Page</source>
+        <target>דף</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-body">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-body.</note>
+      </notes>
+      <segment>
+        <source>Body</source>
+        <target>גוף הטקסט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-bold">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-bold.</note>
+      </notes>
+      <segment>
+        <source>Bold</source>
+        <target>מודגש</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-classic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-classic.</note>
+      </notes>
+      <segment>
+        <source>Times New Roman</source>
+        <target>Times New Roman</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-clear">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-clear.</note>
+      </notes>
+      <segment>
+        <source>Use theme color</source>
+        <target>שימוש בצבע ערכת העיצוב</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-color.</note>
+      </notes>
+      <segment>
+        <source>Text color</source>
+        <target>צבע טקסט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-decoration">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-decoration.</note>
+      </notes>
+      <segment>
+        <source>Decoration</source>
+        <target>קישוט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-font">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-font.</note>
+      </notes>
+      <segment>
+        <source>Font</source>
+        <target>גופן</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-heading">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-heading.</note>
+      </notes>
+      <segment>
+        <source>Text style</source>
+        <target>סגנון טקסט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-hex">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-hex.</note>
+      </notes>
+      <segment>
+        <source>Hex color</source>
+        <target>צבע הקסדצימלי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-invalid.</note>
+      </notes>
+      <segment>
+        <source>Use a hex color such as #2670CA.</source>
+        <target>יש להזין קוד צבע הקסדצימלי כמו #2670CA.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-italic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-italic.</note>
+      </notes>
+      <segment>
+        <source>Italic</source>
+        <target>נטוי</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-link">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-link.</note>
+      </notes>
+      <segment>
+        <source>Font, color &amp; decoration</source>
+        <target>גופן, צבע וקישוט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-medium">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-medium.</note>
+      </notes>
+      <segment>
+        <source>Medium</source>
+        <target>בינוני</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-mono">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-mono.</note>
+      </notes>
+      <segment>
+        <source>Monospace</source>
+        <target>רוחב קבוע</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-none">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-none.</note>
+      </notes>
+      <segment>
+        <source>None</source>
+        <target>ללא</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-normal">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-normal.</note>
+      </notes>
+      <segment>
+        <source>Normal</source>
+        <target>רגיל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-overline">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-overline.</note>
+      </notes>
+      <segment>
+        <source>Overline</source>
+        <target>קו עליון</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-regular">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-regular.</note>
+      </notes>
+      <segment>
+        <source>Regular</source>
+        <target>רגיל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-reset">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-reset.</note>
+      </notes>
+      <segment>
+        <source>Reset</source>
+        <target>איפוס</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-sans">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-sans.</note>
+      </notes>
+      <segment>
+        <source>Arial</source>
+        <target>Arial</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-serif">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-serif.</note>
+      </notes>
+      <segment>
+        <source>Georgia</source>
+        <target>Georgia</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-strike">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-strike.</note>
+      </notes>
+      <segment>
+        <source>Strikethrough</source>
+        <target>קו חוצה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-style">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-style.</note>
+      </notes>
+      <segment>
+        <source>Style</source>
+        <target>סגנון</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-summary">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-summary.</note>
+      </notes>
+      <segment>
+        <source>Summary</source>
+        <target>סיכום</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-system">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-system.</note>
+      </notes>
+      <segment>
+        <source>System UI</source>
+        <target>גופן המערכת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-theme">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-theme.</note>
+      </notes>
+      <segment>
+        <source>Theme</source>
+        <target>ערכת עיצוב</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-title">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-title.</note>
+      </notes>
+      <segment>
+        <source>Title</source>
+        <target>כותרת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-underline">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-underline.</note>
+      </notes>
+      <segment>
+        <source>Underline</source>
+        <target>קו תחתון</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-updated">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-updated.</note>
+      </notes>
+      <segment>
+        <source>Text style updated.</source>
+        <target>סגנון הטקסט עודכן.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-weight">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-weight.</note>
+      </notes>
+      <segment>
+        <source>Weight</source>
+        <target>משקל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-appearance">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-appearance.</note>
+      </notes>
+      <segment>
+        <source>Size and weight</source>
+        <target>גודל ומשקל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-base">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-base.</note>
+      </notes>
+      <segment>
+        <source>Base style</source>
+        <target>סגנון בסיס</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-browse">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-browse.</note>
+      </notes>
+      <segment>
+        <source>Browse fonts</source>
+        <target>עיון בגופנים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-bullet">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-bullet.</note>
+      </notes>
+      <segment>
+        <source>Bullet</source>
+        <target>תבליט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-custom">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-custom.</note>
+      </notes>
+      <segment>
+        <source>Custom</source>
+        <target>מותאם אישית</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-custom-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-custom-color.</note>
+      </notes>
+      <segment>
+        <source>Custom color</source>
+        <target>צבע מותאם אישית</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-default">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-default.</note>
+      </notes>
+      <segment>
+        <source>Default</source>
+        <target>ברירת מחדל</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-edit">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-edit.</note>
+      </notes>
+      <segment>
+        <source>Edit global typography</source>
+        <target>עריכת הטיפוגרפיה של האתר כולו</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-empty">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-empty.</note>
+      </notes>
+      <segment>
+        <source>No matching fonts.</source>
+        <target>לא נמצאו גופנים מתאימים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-faces">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-faces.</note>
+      </notes>
+      <segment>
+        <source>Fonts must be installed or supplied by your site. The preview uses the same fallback as the page.</source>
+        <target>הגופנים צריכים להיות מותקנים במכשיר או מסופקים על ידי האתר. בתצוגה המקדימה ובדף משמש אותו גופן חלופי.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-gap">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-gap.</note>
+      </notes>
+      <segment>
+        <source>Gap (px)</source>
+        <target>רווח (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-height">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-height.</note>
+      </notes>
+      <segment>
+        <source>Line height</source>
+        <target>גובה שורה</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-length">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-length.</note>
+      </notes>
+      <segment>
+        <source>Length (%)</source>
+        <target>אורך (%)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-letter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-letter.</note>
+      </notes>
+      <segment>
+        <source>Letter spacing (px)</source>
+        <target>ריווח אותיות (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-level">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-level.</note>
+      </notes>
+      <segment>
+        <source>Text level</source>
+        <target>רמת טקסט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-levels">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-levels.</note>
+      </notes>
+      <segment>
+        <source>Each heading level</source>
+        <target>כל רמת כותרת</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-line">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-line.</note>
+      </notes>
+      <segment>
+        <source>Line</source>
+        <target>קו</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-mobile">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-mobile.</note>
+      </notes>
+      <segment>
+        <source>Mobile (px)</source>
+        <target>נייד (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-reset-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-reset-color.</note>
+      </notes>
+      <segment>
+        <source>Clear color override</source>
+        <target>הסרת התאמת הצבע</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-roles">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-roles.</note>
+      </notes>
+      <segment>
+        <source>Default applies across the site. Choose Secondary or Tertiary on individual blocks.</source>
+        <target>ברירת המחדל חלה על כל האתר. אפשר לבחור סגנון משני או שלישוני לבלוקים בודדים.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-rule">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-rule.</note>
+      </notes>
+      <segment>
+        <source>Line and bullet</source>
+        <target>קו ותבליט</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-rule-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-rule-color.</note>
+      </notes>
+      <segment>
+        <source>Line color</source>
+        <target>צבע הקו</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-rule-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-rule-help.</note>
+      </notes>
+      <segment>
+        <source>Line fills the space beside the text. Center the text for a line on both sides. Bullet adds a vertical bar.</source>
+        <target>הקו ממלא את החלל שלצד הטקסט. מרכוז הטקסט יציג קו משני הצדדים. תבליט יוסיף פס אנכי.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-search">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-search.</note>
+      </notes>
+      <segment>
+        <source>Search fonts</source>
+        <target>חיפוש גופנים</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-secondary">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-secondary.</note>
+      </notes>
+      <segment>
+        <source>Secondary</source>
+        <target>משני</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-site">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-site.</note>
+      </notes>
+      <segment>
+        <source>Site</source>
+        <target>אתר</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-size">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-size.</note>
+      </notes>
+      <segment>
+        <source>Size (px)</source>
+        <target>גודל (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-spacing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-spacing.</note>
+      </notes>
+      <segment>
+        <source>Spacing and screen sizes</source>
+        <target>ריווח וגדלי מסך</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-tablet">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-tablet.</note>
+      </notes>
+      <segment>
+        <source>Tablet (px)</source>
+        <target>טאבלט (פיקסלים)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-tertiary">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-tertiary.</note>
+      </notes>
+      <segment>
+        <source>Tertiary</source>
+        <target>שלישוני</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-width">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-width.</note>
+      </notes>
+      <segment>
+        <source>Thickness (px)</source>
+        <target>עובי (פיקסלים)</target>
       </segment>
     </unit>
   </file>

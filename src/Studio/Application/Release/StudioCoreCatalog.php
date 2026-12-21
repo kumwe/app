@@ -42,6 +42,7 @@ final readonly class StudioCoreCatalog
      * @param  string                   $release            Exact coordinated Studio release.
      * @param  stdClass                 $coreLayout         Hosted target options supplied to Studio's layout factory.
      * @param  array<string, stdClass>  $layoutDefinitions  Materialized layout definitions keyed by exact type.
+     * @param  array<string, stdClass>  $productionDefinitions  Native website blocks indexed by type.
      * @param  list<stdClass>           $blocks             `{type, version, revision}` locks in type order.
      * @param  list<stdClass>           $patterns           `{id, version, revision}` references in identifier order.
      *
@@ -51,6 +52,7 @@ final readonly class StudioCoreCatalog
         public string $release,
         public stdClass $coreLayout,
         public array $layoutDefinitions,
+        public array $productionDefinitions,
         public array $blocks,
         public array $patterns,
     ) {
@@ -93,10 +95,33 @@ final readonly class StudioCoreCatalog
 
         $blocks = self::coordinates($decoded->blocks, 'type');
 
+        $definitions = [];
+        $production = $decoded->productionDefinitions ?? null;
+        if (!is_array($production) || count($production) !== count($blocks)) {
+            throw new RuntimeException('Missing Studio website block definitions.');
+        }
+        $indexed = array_column($blocks, null, 'type');
+        foreach ($production as $definition) {
+            $type = $definition instanceof stdClass ? $definition->type ?? null : null;
+            if (
+                !$definition instanceof stdClass || !is_string($type)
+                || !isset($indexed[$type]) || isset($definitions[$type])
+                || ($definition->kind ?? null) !== 'block-definition'
+                || ($definition->version ?? null) !== $indexed[$type]->version
+                || !is_string($definition->revision ?? null)
+                || (!in_array($type, StudioLayoutBlockRenderer::BLOCK_TYPES, true)
+                    && $definition->revision !== $indexed[$type]->revision)
+            ) {
+                throw new RuntimeException('Inconsistent Studio website catalog.');
+            }
+            $definitions[$type] = $definition;
+        }
+
         return new self(
             $release,
             $decoded->coreLayout,
             self::layouts($decoded->coreLayout, $decoded->layoutDefinitions, $blocks),
+            $definitions,
             $blocks,
             self::coordinates($decoded->patterns, 'id'),
         );

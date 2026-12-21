@@ -45,9 +45,10 @@ final readonly class SiteRenderer
      * resolved entry point, and a `canonical_url` given as a root-relative path is rewritten against the
      * configured base URL. A canonical URL that is already absolute is left as the caller supplied it.
      *
-     * @param   string                $template  Template name without the `.twig` suffix, resolved
+     * @param   string                $template        Template name without the `.twig` suffix, resolved
      *          against the site template namespace.
-     * @param   array<string, mixed>  $data      View variables for the template, by Twig variable name.
+     * @param   array<string, mixed>  $data            View variables for the template, by Twig variable name.
+     * @param   bool                  $includeModules  Disable scripts when rendering a sandboxed preview.
      *
      * @return  string  The rendered HTML document.
      *
@@ -56,12 +57,15 @@ final readonly class SiteRenderer
      *
      * @since   2.0.0
      */
-    public function render(string $template, array $data = []): string
+    public function render(string $template, array $data = [], bool $includeModules = true): string
     {
         $data['site_assets'] = ($this->assets ?? new ViteAssetManifest(''))->entry(
             'assets/site/main.ts',
             '/assets/site.css',
         )->toArray();
+        if (!$includeModules) {
+            $data['site_assets']['modules'] = [];
+        }
         $canonicalUrl = $data['canonical_url'] ?? null;
         if (is_string($canonicalUrl) && str_starts_with($canonicalUrl, '/') && $this->baseUrl !== '') {
             $data['canonical_url'] = rtrim($this->baseUrl, '/') . $canonicalUrl;

@@ -30,6 +30,9 @@ use Kumwe\App\Studio\Application\Host\StudioProducerError;
 use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
 use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
+use Kumwe\App\Studio\Application\Projection\StudioPageProjection;
+use Kumwe\App\Studio\Application\Projection\StudioPageLinks;
+use Kumwe\App\Media\Application\MediaStorage;
 use Kumwe\App\Studio\Application\Projection\StudioProjectionRejected;
 use Kumwe\App\Studio\Domain\Artifact\StoredStudioArtifact;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
@@ -192,6 +195,7 @@ final readonly class ContentStudioAuthoringService
      *         for its own labels and save consequences.
      * @param  StudioItemCompositionPolicy             $itemComposition  The App-wide item-composition policy the
      *         reusable type declares and every item layout read, plan and save obeys (App ADR 0025).
+     * @param  ?MediaStorage                           $media            Site media for page image references.
      *
      * @since  2.0.0
      */
@@ -207,6 +211,7 @@ final readonly class ContentStudioAuthoringService
         private ContentStudioAuthoringCatalog $catalog,
         private Translator $translator,
         private StudioItemCompositionPolicy $itemComposition = new StudioItemCompositionPolicy(),
+        private ?MediaStorage $media = null,
     ) {
     }
 
@@ -260,7 +265,7 @@ final readonly class ContentStudioAuthoringService
         }
 
         return $this->validated('authoring-target', 'resolution', (object) [
-            'target' => $this->catalog->declaration($session->binding),
+            'target' => $this->catalog->declaration($session->binding, $session->target->sitePage),
             'resourceContext' => $session->resourceContext(),
             'availableStarts' => $session->availableStarts(),
             'initialPresentation' => $presentation,
@@ -558,8 +563,23 @@ final readonly class ContentStudioAuthoringService
         if ($definition === null) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/type-required');
         }
-        [$title, $slug, $data] = $this->contentValues($entry, $state->model);
         try {
+            $page = $state->record !== null && StudioContentCompositionService::sitePage($state->blueprint);
+            if ($page && ($draft->itemBlueprint ?? null) instanceof stdClass) {
+                StudioPageLinks::reconcile($state->blueprint, $draft->itemBlueprint, $entry);
+            }
+            [$title, $slug, $data] = $this->contentValues($entry, $state->model);
+            if ($page) {
+                $data = StudioPageProjection::restore(
+                    $data,
+                    $state->record->entry->data(),
+                    function (string $id) use ($context): ?string {
+                        $url = $this->media?->find($context->site(), $id)?->toArray()['url'] ?? null;
+
+                        return is_string($url) ? $url : null;
+                    },
+                );
+            }
             if ($state->record === null) {
                 $record = $this->content->create(
                     $context,
@@ -615,7 +635,7 @@ final readonly class ContentStudioAuthoringService
         if ($reason !== null) {
             $this->keepItemLayout($context, $state, $record, $layout['layout'] ?? null, $reason);
         }
-        $successor = $this->editTarget($record, $definition);
+        $successor = $this->editTarget($record, $definition, $session->target->sitePage);
         $this->contexts->advance($context, $session->host->resourceId, $successor);
         $advanced = $this->advanced($session, $successor);
 
@@ -1061,6 +1081,12 @@ final readonly class ContentStudioAuthoringService
         $migration = null;
         if ($itemLayout !== null) {
             $blueprint = $itemLayout->document();
+            if (StudioContentCompositionService::sitePage($blueprint)) {
+                StudioPageProjection::present($model, $entry);
+                if (($entry->values ?? null) instanceof stdClass) {
+                    StudioPageLinks::present($blueprint, $entry->values);
+                }
+            }
             $migration = $this->catalog->migrationDraft($context->site(), $session, $blueprint);
             if ($migration !== null) {
                 $blueprint = $migration;
@@ -1277,7 +1303,7 @@ final readonly class ContentStudioAuthoringService
         if (
             !is_string($outcome)
             || !in_array($outcome, $this->admittedOutcomes($state), true)
-            || ($session->binding !== null && $outcome !== 'save-item')
+            || (($session->binding !== null || $session->target->sitePage) && $outcome !== 'save-item')
         ) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/outcome-unavailable');
         }
@@ -1598,7 +1624,7 @@ final readonly class ContentStudioAuthoringService
             'kind' => 'authoring-session',
             'sessionId' => $session->sessionId(),
             'sessionGeneration' => $session->generation,
-            'target' => $this->catalog->declaration($session->binding),
+            'target' => $this->catalog->declaration($session->binding, $session->target->sitePage),
             'resourceContext' => $session->resourceContext(),
             'start' => $start,
         ];
@@ -1614,12 +1640,17 @@ final readonly class ContentStudioAuthoringService
             'diagnostics' => $state->diagnostics,
         ];
         $document->capabilities = (object) [
-            'modes' => ['model', 'blueprint', 'content'],
+            'modes' => $session->target->sitePage ? ['blueprint', 'content'] : ['model', 'blueprint', 'content'],
             'presentationStates' => self::PRESENTATIONS,
-            'saveOutcomes' => $session->binding === null ? self::saveOutcomes() : ['save-item'],
+            'saveOutcomes' => $session->binding === null && !$session->target->sitePage
+                ? self::saveOutcomes()
+                : ['save-item'],
         ];
         $document->presentation = (object) ['current' => $presentation, 'returnContext' => $returnContext];
-        $document->contributionGeneration = $this->catalog->contributionGeneration($session->binding);
+        $document->contributionGeneration = $this->catalog->contributionGeneration(
+            $session->binding,
+            $session->target->sitePage,
+        );
         $document->extensions = (object) [
             'kumwe.app/return' => (object) ['path' => $session->target->returnPath],
         ];
@@ -1775,13 +1806,17 @@ final readonly class ContentStudioAuthoringService
      *
      * @param   ContentRecord          $record      Persisted item.
      * @param   ContentTypeDefinition  $definition  Type version the record pins.
+     * @param   bool                   $sitePage    Preserve the native page projection after a save.
      *
      * @return  ContentStudioAuthoringTarget  Edit target.
      *
      * @since   2.0.0
      */
-    private function editTarget(ContentRecord $record, ContentTypeDefinition $definition): ContentStudioAuthoringTarget
-    {
+    private function editTarget(
+        ContentRecord $record,
+        ContentTypeDefinition $definition,
+        bool $sitePage = false,
+    ): ContentStudioAuthoringTarget {
         return new ContentStudioAuthoringTarget(
             StudioAuthoringIntent::Edit,
             ContentStudioProjector::modelId($definition->id),
@@ -1790,6 +1825,7 @@ final readonly class ContentStudioAuthoringService
             ContentStudioProjector::entryId($record->entry->id()),
             ContentStudioProjector::entryRevision($record->entry->version()),
             '/administrator/content/' . rawurlencode($record->entry->id()) . '/edit',
+            $sitePage,
         );
     }
 
@@ -1883,17 +1919,18 @@ final readonly class ContentStudioAuthoringService
      * A composed block the catalogue no longer offers (its extension was disabled or removed) cannot be
      * locked, so the save is refused rather than storing a layout whose lock does not cover it.
      *
-     * @param   array<mixed>  $roots  Authored root nodes.
+     * @param   array<mixed>  $roots     Authored root nodes.
+     * @param   bool          $sitePage  Resolve locks against Studio's native page catalogue.
      *
      * @return  list<stdClass>  One catalogue lock per composed block type, in catalogue order.
      *
      * @since   2.0.0
      */
-    private function lockedBlocks(array $roots): array
+    private function lockedBlocks(array $roots, bool $sitePage = false): array
     {
         $used = self::usedBlockTypes($roots);
         $locks = array_values(array_filter(
-            $this->catalog->blockLocks(),
+            $this->catalog->blockLocks($sitePage),
             static fn (stdClass $lock): bool => is_string($lock->type ?? null) && isset($used[$lock->type]),
         ));
         if (count($locks) !== count($used)) {
@@ -1948,7 +1985,9 @@ final readonly class ContentStudioAuthoringService
             $sameModel = CanonicalJson::stringify($itemBlueprint->model ?? null)
                 === CanonicalJson::stringify($state->coordinates->model ?? null);
             $typeRoots = ($state->typeBlueprint ?? $state->blueprint)->roots ?? [];
-            $inherits = CanonicalJson::stringify($roots) === CanonicalJson::stringify($typeRoots);
+            $inherits = CanonicalJson::stringify($roots) === CanonicalJson::stringify($typeRoots)
+                && CanonicalJson::stringify($itemBlueprint->typography ?? null)
+                    === CanonicalJson::stringify($state->typeBlueprint->typography ?? null);
         } catch (CanonicalEncodingException) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/invalid-draft');
         }
@@ -1969,7 +2008,8 @@ final readonly class ContentStudioAuthoringService
         if ($entryId === null) {
             StudioProducerError::refuse('internal', 'studio.authoring/invalid-identity');
         }
-        $locks = $this->lockedBlocks($roots);
+        $sitePage = StudioContentCompositionService::sitePage($state->blueprint);
+        $locks = $this->lockedBlocks($roots, $sitePage);
         try {
             $layout = $this->compositions->admitItemLayout(
                 $context,
@@ -1978,8 +2018,10 @@ final readonly class ContentStudioAuthoringService
                 $definition->version,
                 $roots,
                 $locks,
-                $this->catalog->renderableBlockLocks(),
+                $this->catalog->renderableBlockLocks($sitePage),
                 $base,
+                $sitePage,
+                ($itemBlueprint->typography ?? null) instanceof stdClass ? $itemBlueprint->typography : null,
             );
         } catch (StudioCompositionLockMismatch) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/unlocked-block');

@@ -1935,6 +1935,33 @@
             ]
         },
         {
+            "name": "administrator.content.edit-link",
+            "methods": [
+                "GET"
+            ],
+            "path": "/administrator/content/edit-link",
+            "handler": "Kumwe\\App\\Administrator\\Http\\Handler\\AdministratorPageEditLinkHandler",
+            "operations": [
+                {
+                    "operation": "read",
+                    "classification": "browser-only",
+                    "reason": "navigation",
+                    "machine_readable_via": {
+                        "rest": [
+                            "getContent"
+                        ],
+                        "cli": [
+                            "content get"
+                        ],
+                        "mcp": [
+                            "kumwe_content_get"
+                        ]
+                    },
+                    "note": "Resolves the public path to an authorized Edit Page link without reading a draft or opening a session."
+                }
+            ]
+        },
+        {
             "name": "administrator.content.edit",
             "methods": [
                 "GET"

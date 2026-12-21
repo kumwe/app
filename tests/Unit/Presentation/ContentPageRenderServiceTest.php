@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Tests\Unit\Presentation;
 
 use Kumwe\App\Presentation\Application\SitePresentation;
+use Kumwe\App\Presentation\Asset\ViteAssetManifest;
 use Kumwe\App\Presentation\ContentPageRenderService;
 use Kumwe\App\Presentation\SiteRenderer;
 use Kumwe\App\Presentation\Twig\SiteTwigEnvironment;
@@ -12,6 +13,7 @@ use Kumwe\App\Site\Application\SiteSettings;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Twig\Loader\ArrayLoader;
+use Twig\TwigFunction;
 
 /**
  * Pins how the render service hands a page its palette: as a versioned same-origin stylesheet link.
@@ -107,6 +109,83 @@ final class ContentPageRenderServiceTest extends TestCase
             '<link rel="stylesheet" href="/studio/preview.css" data-studio-composition>',
             $preview['html'],
         );
+    }
+
+    /**
+     * Preview and public page shells both defer to an authored heading and suppress legacy sections.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testStudioPageUsesTheComposedHeadingExactlyOnceOnBothSurfaces(): void
+    {
+        $template = file_get_contents(dirname(__DIR__, 3) . '/templates/site/page.twig');
+        self::assertIsString($template);
+        $twig = new SiteTwigEnvironment(new ArrayLoader([
+            'page.twig' => $template,
+            'layout.twig' => '<head></head>{% block content %}{% endblock %}',
+        ]));
+        $twig->addFunction(new TwigFunction('t', static fn (): string => ''));
+        $settings = self::createStub(SiteSettings::class);
+        $settings->method('current')->willReturn(['site_name' => 'Site']);
+        $service = new ContentPageRenderService($settings, new SiteRenderer($twig));
+        $entry = [
+            'title' => 'Fallback',
+            'data' => ['heading' => 'Legacy heading', 'summary' => 'Legacy summary'],
+            'body_html' => '<h1 data-studio-part="heading">Studio heading</h1>',
+        ];
+        $style = '/studio/styles/' . str_repeat('a', 64) . '.css?page=%2F';
+        $published = $service->render('page', $entry, '/', '/', null, 'core.public.page', studioStylesheetHref: $style);
+        $preview = $service->renderPreview('page', $entry, '/', '/', null, 'core.public.page', '/studio/preview.css');
+        foreach ([$published, $preview['html']] as $html) {
+            self::assertSame(1, substr_count($html, '<h1'));
+            self::assertStringContainsString($entry['body_html'], $html);
+            self::assertStringNotContainsString('Legacy', $html);
+        }
+        $entry['body_html'] = '<p>Intro</p>';
+        $published = $service->render('page', $entry, '/', '/', null, 'core.public.page', studioStylesheetHref: $style);
+        self::assertStringContainsString('<h1>Fallback</h1>', $published);
+        $legacy = $service->render('page', $entry, '/', '/', null, 'core.public.page');
+        self::assertStringContainsString('Legacy heading', $legacy);
+        self::assertStringContainsString('Legacy summary', $legacy);
+    }
+
+    /**
+     * The preview sandbox prohibits scripts, while the public site still needs its entry module.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testPreviewOmitsPublicScriptsAndKeepsTheSiteStylesheet(): void
+    {
+        $manifest = tempnam(sys_get_temp_dir(), 'studio-manifest-');
+        self::assertIsString($manifest);
+        try {
+            file_put_contents($manifest, json_encode([
+                'assets/site/main.ts' => [
+                    'src' => 'assets/site/main.ts',
+                    'isEntry' => true,
+                    'file' => 'js/site.js',
+                    'css' => ['css/site.css'],
+                ],
+            ], JSON_THROW_ON_ERROR));
+            $twig = new SiteTwigEnvironment(new ArrayLoader([
+                'page.twig' => '<head></head>{{ site_assets.stylesheets|join }}{{ site_assets.modules|join }}',
+            ]));
+            $settings = self::createStub(SiteSettings::class);
+            $settings->method('current')->willReturn(['site_name' => 'Site']);
+            $renderer = new SiteRenderer($twig, new ViteAssetManifest($manifest));
+            $service = new ContentPageRenderService($settings, $renderer);
+            $published = $service->render('page', null, '/', '/', null, 'core.public.page');
+            $preview = $service->renderPreview('page', null, '/', '/', null, 'core.public.page', '/studio/preview.css');
+            self::assertStringContainsString('/assets/build/js/site.js', $published);
+            self::assertStringContainsString('/assets/build/css/site.css', $preview['html']);
+            self::assertStringNotContainsString('/assets/build/js/site.js', $preview['html']);
+        } finally {
+            unlink($manifest);
+        }
     }
 
     /**

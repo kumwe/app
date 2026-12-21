@@ -177,6 +177,7 @@ final readonly class ContentPageRenderService
 
         $variables = [
             'site_name' => $settings['site_name'],
+            'studio_page' => $studioStylesheetHref !== null,
             'navigation' => $navigation,
             'current_path' => $currentPath,
             'canonical_url' => $canonicalUrl,
@@ -259,6 +260,7 @@ final readonly class ContentPageRenderService
         $presentation['css_variables'] = [];
         $variables = [
             'site_name' => $settings['site_name'],
+            'studio_page' => true,
             'navigation' => [],
             'current_path' => $currentPath,
             'canonical_url' => $canonicalUrl,
@@ -270,7 +272,7 @@ final readonly class ContentPageRenderService
         if ($entry !== null) {
             $variables['entry'] = $entry;
         }
-        $html = $this->renderer->render($template, $variables);
+        $html = $this->renderer->render($template, $variables, includeModules: false);
         $offset = strripos($html, '</head>');
         if ($offset === false) {
             throw new \InvalidArgumentException('A themed content document must contain a closing head tag.');

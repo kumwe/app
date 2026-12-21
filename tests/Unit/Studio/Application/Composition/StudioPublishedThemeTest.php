@@ -44,7 +44,7 @@ final class StudioPublishedThemeTest extends TestCase
      * @var    string
      * @since  2.0.0
      */
-    private string $root;
+    private string $root = '';
 
     /**
      * Build a minimal deterministic public-theme deployment.
@@ -73,11 +73,17 @@ final class StudioPublishedThemeTest extends TestCase
         $sources = [
             'src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php',
             'src/Studio/Application/Projection/ContentStudioProjector.php',
+            'src/Studio/Application/Projection/StudioPageLinks.php',
+            'src/Studio/Application/Projection/StudioPageProjection.php',
+            'src/Studio/Application/Projection/StudioPageValues.php',
             'src/Studio/Application/Preview/StudioPreviewBindingResolver.php',
             'resources/studio-contract/studio-release.json',
         ];
         foreach (['src/Studio/Application/Rendering', 'src/Studio/Presentation/Preview'] as $tree) {
-            foreach (glob($project . '/' . $tree . '/*.php') ?: [] as $source) {
+            $files = glob($project . '/' . $tree . '/*.php');
+            self::assertIsArray($files);
+            self::assertNotEmpty($files);
+            foreach ($files as $source) {
                 $sources[] = $tree . '/' . basename($source);
             }
         }
@@ -211,15 +217,15 @@ final class StudioPublishedThemeTest extends TestCase
     }
 
     /**
-     * Keep qualified RC locks across binary-only upgrades while renewing live session authority.
+     * Preserve a custom build across binary-only upgrades without inferring obsolete v1 locks.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testQualifiedPublicThemeLocksSurviveOnlyAnUnchangedRendererAndPresentation(): void
+    public function testCustomPublicThemeLocksSurviveOnlyAnUnchangedRendererAndPresentation(): void
     {
-        $settings = $this->createStub(SiteSettings::class);
+        $settings = self::createStub(SiteSettings::class);
         $presentation = SitePresentation::defaults();
         $settings->method('current')->willReturnCallback(static function () use (&$presentation): array {
             return ['presentation' => $presentation];
@@ -235,22 +241,22 @@ final class StudioPublishedThemeTest extends TestCase
         $deploy = fn (string $version): StudioPublishedTheme => $theme(
             StudioBuiltInThemeRelease::fromDeployment($this->root, $version, new RuntimeArtifactDigester()),
         );
-        // v1 release digests for this deployment fixture under RC1, RC2 and an unqualified beta.
+        // The old v1 hashes cover the fixture's templates and assets but omit its changed renderer.
         $prior = [
             '9b0217a7fef7bf2257743a3d76d15848c0ab1950897d5da853c1b85281327e29',
             'b766b53177a5c6382325c7b03f583a02721a85caf6d583b4e1c45b0cb915b344',
             'ba54a71a1656c607294466e7f74413d108a13429743467c618c646a4591640b4',
         ];
-        [$first, $second, $beta] = array_map(
+        $obsolete = array_map(
             static fn (string $hash): \stdClass => $theme(new StudioBuiltInThemeRelease($hash))
                 ->reference($site)->document(),
             $prior,
         );
         $candidate = $deploy('2.0.0-rc.3');
         $live = $candidate->reference($site);
-        self::assertTrue($live->matches($first));
-        self::assertTrue($live->matches($second));
-        self::assertFalse($live->matches($beta));
+        foreach ($obsolete as $lock) {
+            self::assertFalse($live->matches($lock));
+        }
         foreach (['2.0.0-rc.4', '2.0.0'] as $version) {
             $next = $deploy($version);
             self::assertTrue($next->reference($site)->matches($live->document()));
@@ -258,13 +264,24 @@ final class StudioPublishedThemeTest extends TestCase
         }
 
         $presentation['active_scheme'] = 'ocean';
-        self::assertFalse($candidate->reference($site)->matches($first));
+        self::assertFalse($candidate->reference($site)->matches($live->document()));
         $presentation = SitePresentation::defaults();
-        file_put_contents($this->root . '/src/Studio/Application/Rendering/StudioLayoutBlockRenderer.php', 'changed');
-        $changed = $deploy('2.0.0-rc.3')->reference($site);
-        self::assertFalse($changed->matches($first));
-        self::assertFalse($changed->matches($second));
-        self::assertFalse($changed->matches($live->document()));
+        $renderers = [
+            'Rendering/StudioLayoutBlockRenderer.php',
+            'Rendering/StudioPageBlockRenderer.php',
+            'Projection/StudioPageLinks.php',
+            'Projection/StudioPageProjection.php',
+            'Projection/StudioPageValues.php',
+        ];
+        foreach ($renderers as $file) {
+            file_put_contents($this->root . '/src/Studio/Application/' . $file, 'changed');
+            $changed = $deploy('2.0.0-rc.3')->reference($site);
+            self::assertFalse($changed->matches($live->document()), $file);
+            foreach ($obsolete as $lock) {
+                self::assertFalse($changed->matches($lock));
+            }
+            $live = $changed;
+        }
     }
 
     /**
@@ -276,7 +293,7 @@ final class StudioPublishedThemeTest extends TestCase
      */
     public function testReviewedSiteRebuildRetainsPublishedReleaseCandidateLocks(): void
     {
-        $settings = $this->createStub(SiteSettings::class);
+        $settings = self::createStub(SiteSettings::class);
         $presentation = SitePresentation::defaults();
         $settings->method('current')->willReturnCallback(static function () use (&$presentation): array {
             return ['presentation' => $presentation];
@@ -298,12 +315,13 @@ final class StudioPublishedThemeTest extends TestCase
         $presentation['active_scheme'] = 'ocean';
         $otherPalette = $candidate->reference($site);
 
-        // Default-site locks from RC1, RC2, RC3 and the subsequent Vite 8.4.2 build.
+        // Default-site locks from RC1, RC2, RC3 and the subsequent Vite 8.4.2 and 8.4.4 builds.
         $revisions = [
             'published-1b642d5ac2dba2bb23fcffb88b61952afc9802ba5da90c4848d3b3d57c0450f6',
             'published-fbaddf99e46367c82183313775ebfb0784102cf1d2012dbce5f5740f7f3d5ac2',
             'published-e3f32105c6e75b7647c4bdb9d8b0045d7ae06bb3bcfff94afbd1b89fcd4992c3',
             'published-c99177467f5eea99c0703fa2264bafcfcf582168034b9051463640b46921e32b',
+            'published-8b4b09574173487b89bb3b2d67d5d34be650e03d0989ea903b27b2c37ba7433c',
         ];
         foreach ($revisions as $revision) {
             $lock = (object) ['id' => 'core.theme/site', 'version' => '1.0.0', 'revision' => $revision];
@@ -324,7 +342,7 @@ final class StudioPublishedThemeTest extends TestCase
     public function testExtensionThemeAndPresentationProduceOneExactReference(): void
     {
         $settingsDocument = ['presentation' => SitePresentation::defaults()];
-        $settings = $this->createStub(SiteSettings::class);
+        $settings = self::createStub(SiteSettings::class);
         $settings->method('current')->willReturnCallback(
             static function () use (&$settingsDocument): array {
                 return $settingsDocument;
@@ -371,7 +389,7 @@ final class StudioPublishedThemeTest extends TestCase
      */
     public function testMissingValidatedPresentationIsRefused(): void
     {
-        $settings = $this->createStub(SiteSettings::class);
+        $settings = self::createStub(SiteSettings::class);
         $settings->method('current')->willReturn([]);
         $projection = new StudioPublishedTheme(
             $settings,
@@ -384,7 +402,7 @@ final class StudioPublishedThemeTest extends TestCase
         );
 
         $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('validated public presentation');
+        $this->expectExceptionMessageIs('The validated public presentation projection is unavailable.');
         $projection->reference(SiteContext::fromString('default'));
     }
 

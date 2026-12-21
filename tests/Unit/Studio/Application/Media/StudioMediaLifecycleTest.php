@@ -656,7 +656,10 @@ final class StudioMediaLifecycleTest extends TestCase
             $completed = $service->completeUpload($context, $snapshot, $grant->uploadId);
             self::assertIsString($completed->id);
             self::assertSame('ready', $completed->state);
-            self::assertInstanceOf(stdClass::class, $service->get($context, $completed->id));
+            $asset = $service->get($context, $completed->id);
+            self::assertInstanceOf(stdClass::class, $asset);
+            self::assertSame('/media/' . $completed->id . '/direct.jpg', $asset->extensions->{'kumwe.app/media-url'});
+            self::assertObjectNotHasProperty('extensions', $completed);
             self::assertSame($completed->id, $service->uploadStatus($context, $completed->id)->id);
             self::assertNull($service->get($context, '00000000-0000-4000-8000-999999999999'));
             self::assertRejected(

@@ -19,11 +19,10 @@ and [how to handle a failed rehearsal](../development.md#upgrade-rehearsals).
 
 ### Work towards stable
 
-1. **Improve Studio usability upstream.** Keep the [current App integration](studio-integration.md#current-app-pin)
-   on Studio beta.14, Producer 0.9.0 and Extension SDK 0.4.2. [Studio beta.15](https://github.com/kumwe/studio/releases/tag/studio-v0.1.0-beta.15)
-   introduced the illustrated block library. Use the [Playground](https://studio.kumwe.net/) to
-   simplify how authors find, insert, move and edit blocks. Bring those changes into App once the
-   product owner is satisfied with the editing experience and selects a Studio release.
+1. **Verify Studio in App.** The [current integration](studio-integration.md#current-app-pin) uses
+   Studio beta.22 for Content New and Edit and for Edit Page on the bundled website. Review the
+   [28-page check](../studio-composition-authoring.md#editing-the-bundled-website) and refresh the
+   Composer lock after the matching Producer and Extension SDK packages are published.
 2. **Continue maintenance in parallel.** Use the [App #176](https://github.com/kumwe/app/pull/176)
    asset rebuild to check that saved layouts still open and render. Restore
    [Composer dependency updates](https://github.com/kumwe/app/actions/runs/49210381733).

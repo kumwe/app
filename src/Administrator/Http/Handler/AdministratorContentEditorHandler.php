@@ -184,6 +184,7 @@ final readonly class AdministratorContentEditorHandler implements RequestHandler
             'content_types' => $types,
             'content_type' => $selectedType->toArray(),
             'studio_authoring' => $studioAuthoring,
+            'studio_site_page' => $studioTarget->sitePage,
             'editor_input' => $this->editorInput($submission),
             'content_violations' => $submission === null ? [] : $submission->violations,
             'version_conflict' => $this->versionConflict($entry, $submission),

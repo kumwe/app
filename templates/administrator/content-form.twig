@@ -7,7 +7,7 @@
     {% embed '@kis/page-header.twig' with {
       eyebrow: content_type.name,
       title: entry ? entry.title : t('core.administrator.content_form.create_content'),
-      purpose: entry ? t('core.administrator.content_form.update_fields_publication_timing_and_workflow') : t('core.administrator.content_form.complete_the_fields_below_kumwe_validates'),
+      purpose: studio_authoring.available ? '' : (entry ? t('core.administrator.content_form.update_fields_publication_timing_and_workflow') : t('core.administrator.content_form.complete_the_fields_below_kumwe_validates')),
       entry: entry
     } only %}
       {% block metadata %}
@@ -20,7 +20,7 @@
       <a href="#content-details">{{ t('core.administrator.business_choices.details') }}</a>
       <a href="#content-fields">{{ t('core.administrator.content_form.content_fields') }}</a>
       <a href="#content-publication">{{ t('core.administrator.business_definitions.publication') }}</a>
-      {% if entry %}<a href="#content-workflow">{{ t('core.administrator.business_definitions.workflow') }}</a>{% endif %}
+      <a href="#content-workflow"{% if not entry %} hidden{% endif %}>{{ t('core.administrator.business_definitions.workflow') }}</a>
     </nav>
 
     {% if studio_authoring.available and studio_authoring.configuration %}
@@ -33,7 +33,7 @@
         </div>
         {% include '_studio-block-issues.twig' with {issues: studio_deployment.blockIssues} only %}
         <p class="text-muted text-small studio-authoring-status" role="status" aria-live="polite" data-studio-launch-status data-studio-launch-state="pending" data-message-failed="{{ t('core.administrator.content_form.studio_page_builder_could_not_start') }}" data-message-ready="{{ t('core.administrator.content_form.studio_page_builder_is_ready') }}" data-message-deferred="{{ t('core.administrator.content_form.studio_page_builder_loads_when_you_switch') }}" data-message-saved="{{ t('core.administrator.content_form.studio_changes_saved') }}" data-message-discard="{{ t('core.administrator.content_form.discard_unsaved_studio_changes') }}">{{ t('core.administrator.content_form.studio_page_builder_is_loading') }}</p>
-        <div class="studio-authoring-mount" hidden data-studio-module-url="{{ studio_deployment.moduleUrl }}" data-studio-return-path="{{ studio_deployment.returnPath }}" id="{{ studio_deployment.mountId }}" data-kumwe-studio="{{ studio_deployment.configurationId }}"></div>
+        <div class="studio-authoring-mount" hidden{% if studio_site_page %} data-studio-site-page{% endif %} data-studio-module-url="{{ studio_deployment.moduleUrl }}" data-studio-return-path="{{ studio_deployment.returnPath }}" id="{{ studio_deployment.mountId }}" data-kumwe-studio="{{ studio_deployment.configurationId }}"></div>
         <script id="{{ studio_deployment.configurationId }}" type="application/json">{{ studio_deployment.configurationJson|raw }}</script>
         {# The accepted-revision preview is secondary to the shell above it, so it waits in a closed disclosure
            (App ADR 0024). studio-launch.ts finds the button, status and frame by their data attributes. #}
@@ -88,7 +88,7 @@
 
     <div class="editor-grid">
       <kumwe-dirty-form>
-      <form action="{{ entry ? '/administrator/content/' ~ entry.id : '/administrator/content' }}" method="post" class="panel editor-main editor-form stack" data-kis-dirty-form data-studio-authoring-fallback-form data-studio-authoring-intent="{{ studio_authoring.target.intent }}">
+      <form action="{{ entry ? '/administrator/content/' ~ entry.id : '/administrator/content' }}" method="post" class="panel editor-main editor-form stack" data-kis-dirty-form data-studio-authoring-fallback-form{% if editor_input %} data-retained-input{% endif %} data-studio-authoring-intent="{{ studio_authoring.target.intent }}">
       <input type="hidden" name="_csrf" value="{{ csrf }}">
       <input type="hidden" name="content_type" value="{{ content_type.id }}">
       {% if entry %}<input type="hidden" name="version" value="{{ entry.version }}">{% endif %}
@@ -114,13 +114,17 @@
           <div><p class="eyebrow">{{ t('core.administrator.content_form.content_model') }}</p><h2>{{ content_type.name }}</h2><p class="text-muted text-small">{{ t('core.administrator.content_form.top_level_fields_model_version', {fields: (fields|length), version: content_type.version}) }}</p></div>
           {% if capabilities['content.update'] is defined %}<a href="/administrator/content-models">{{ t('core.administrator.content_form.manage_content_model') }}</a>{% endif %}
         </section>
-        {% if entry %}<section id="content-workflow" class="panel panel-body stack kis-phase-five-card"><div class="workflow-state"><span class="workflow-state-dot" aria-hidden="true"></span><div><p class="eyebrow">{{ t('core.administrator.content_form.workflow_state') }}</p><h2>{{ entry.status|replace({'_': ' '})|title }}</h2><p class="text-muted text-small">{{ t('core.administrator.content_form.content_version', {version: entry.version}) }}</p></div></div><div class="workflow-actions">
+      </aside>
+    </div>
+
+    {% if entry %}
+      <section id="content-workflow" class="panel panel-body stack kis-phase-five-card"><div class="workflow-state"><span class="workflow-state-dot" aria-hidden="true"></span><div><p class="eyebrow">{{ t('core.administrator.content_form.workflow_state') }}</p><h2>{{ entry.status|replace({'_': ' '})|title }}</h2><p class="text-muted text-small">{{ t('core.administrator.content_form.content_version', {version: entry.version}) }}</p></div></div><div class="workflow-actions">
           {% set available_transition = false %}
           {% for transition in workflow.transitions %}{% if transition.from == entry.status and capabilities[transition.required_capability] is defined %}{% set available_transition = true %}<form action="/administrator/content/{{ entry.id }}/transition" method="post"><input type="hidden" name="_csrf" value="{{ csrf }}"><input type="hidden" name="version" value="{{ entry.version }}"><input type="hidden" name="status" value="{{ transition.to }}"><button class="full{% if transition.to == 'published' %} primary{% endif %}" type="submit">{{ t('core.administrator.content_form.move_to', {to: (transition.to|replace({'_': ' '})|title)}) }}</button></form>{% endif %}{% endfor %}
           {% if not available_transition %}<p class="text-muted text-small">{{ t('core.administrator.content_form.no_workflow_action_is_available_for') }}</p>{% endif %}
-        </div></section>{% endif %}
-      </aside>
-      </div>
+        </div>
+      </section>
+    {% endif %}
     {% if media_assets is not empty %}
     <kumwe-media-picker>
       <dialog class="media-dialog" aria-labelledby="media-dialog-title">

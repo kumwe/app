@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type FrameLocator, type Locator, type Page } from '@playwright/test';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import { gotoAfterRuntimeConvergence } from './support/runtime-convergence';
-import { blockPaletteButton, openStudioAdvanced, openStudioPanel } from './support/studio-navigation';
+import { blockPaletteButton, openStudioAdvanced, openStudioBlockActions, openStudioPanel } from './support/studio-navigation';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL
   ?? 'browser-administrator@kumwe.test';
@@ -443,11 +443,9 @@ async function rootNodeIds(shell: Locator): Promise<string[]> {
 
 async function clearCompositionRoots(page: Page, shell: Locator): Promise<void> {
   for (const nodeId of await rootNodeIds(shell)) {
-    await openStudioPanel(shell, 'outline');
+    await openStudioBlockActions(shell, nodeId);
     const entry = shell.locator(`button.outline-entry[data-node-id="${nodeId}"]`);
-    await entry.click();
-    await openStudioPanel(shell, 'outline');
-    const actions = entry.locator('xpath=..').getByRole('group', { name: 'Block actions' });
+    const actions = shell.locator('aside.outline .outline-controls');
     await persistCompositionChange(page, () =>
       actions.getByRole('button', { name: 'Delete', exact: true }).click());
     await expect(entry).toHaveCount(0);
@@ -1028,8 +1026,7 @@ test('the composition editor saves a columns preset before an existing child and
   const grid = await persistCompositionChange(page, () => insertRoot(shell, 'Grid'));
   expect(await childNodeIds(shell, section)).toEqual([grid]);
 
-  await openStudioPanel(shell, 'outline');
-  await shell.locator(`button.outline-entry[data-node-id="${grid}"]`).click();
+  await openStudioBlockActions(shell, grid);
   await shell.locator('button.outline-add-before').click();
   await persistCompositionChange(page, () => shell.locator('button.palette-columns[data-columns="2"]').click());
   const children = await childNodeIds(shell, section);
@@ -1069,8 +1066,7 @@ test('measured canvas select, reorder and reparent have keyboard parity', async 
   });
 
   const firstSectionId = await insertRoot(shell, 'Section');
-  await openStudioPanel(shell, 'outline');
-  await shell.locator(`button.outline-entry[data-node-id="${firstSectionId}"]`).click();
+  await openStudioBlockActions(shell, firstSectionId);
   await shell.locator('button.outline-add-after').click();
   const secondSectionId = await insertRoot(shell, 'Section');
   const firstSection = shell.locator(`button.outline-entry[data-node-id="${firstSectionId}"]`);

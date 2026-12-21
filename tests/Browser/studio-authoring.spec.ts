@@ -7,13 +7,12 @@ import {
   awaitStudioLaunchSettled,
   focusStop,
   readAcceptedPreview,
-  STUDIO_SURFACE_PREFERENCE_KEY,
   tabStops,
   tabUntil,
   type FocusStop,
 } from './support/studio-authoring';
 import { journeyLocale, localized, studio, text } from './support/studio-journey-text';
-import { insertBoundField, insertStudioRoot, openStudioAdvanced, openStudioPanel } from './support/studio-navigation';
+import { insertBoundField, insertStudioRoot, openStudioAdvanced, openStudioBlockActions, openStudioPanel } from './support/studio-navigation';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL ?? 'browser-administrator@kumwe.test';
 const administratorPassword = process.env.KUMWE_BROWSER_ADMIN_PASSWORD ?? 'browser administrator password';
@@ -40,11 +39,11 @@ async function expectAccessible(page: Page): Promise<void> {
 
 /**
  * The Content editor mounts the pinned Studio page builder as its default surface and swaps with the
- * structured form on request, remembering the editor's choice across navigations.
+ * structured form on request. A previous request must never change the next item's editor.
  *
  * The page carries the Producer-emitted deployment as an inert JSON block and a `modulepreload` for
  * the exact browser module; the start module imports that module, mounts the contextual shell into
- * the target, and only then hides the structured form. Without a network path to the configured
+ * the target, and hides the structured form during launch. Without a network path to the configured
  * package origin the launch reports `failed` and the form stays, which this journey treats as a real
  * failure: the page builder is the deliverable.
  */
@@ -53,6 +52,8 @@ test('the Studio page builder mounts on Content New and swaps with the structure
 }) => {
   test.slow();
   await signInToAdministrator(page);
+  // A stale preference from an older installation must not bypass Studio.
+  await page.evaluate(() => window.localStorage.setItem('kumwe.studio.surface', 'form'));
 
   await page.goto('/administrator/content/new');
   const region = page.locator('[data-studio-authoring-region]');
@@ -77,7 +78,8 @@ test('the Studio page builder mounts on Content New and swaps with the structure
   await expect(page.getByRole('heading', { name: 'Choose how to start' })).toBeVisible();
   await page.getByRole('radio', { name: /Blank start/u }).check();
   await page.getByRole('button', { name: 'Start Studio' }).click();
-  await expect(mount.locator('kumwe-studio-contextual')).toBeAttached();
+  await expect(mount.locator('kumwe-studio-contextual .contextual-workspace')).toHaveAttribute('data-mode', 'blueprint');
+  await expect(page.locator('[data-content-type-selector]')).toBeHidden();
   await expect(page.getByRole('heading', { name: 'Choose how to start' })).toBeHidden();
   await expect(page.locator('[data-studio-launch-status]')).toHaveText('The Studio page builder is ready.');
   await expectNoDocumentOverflow(page, { root: '#administrator-content', detectControlOverlaps: false });
@@ -88,11 +90,13 @@ test('the Studio page builder mounts on Content New and swaps with the structure
   await expect(mount).toBeHidden();
   await expect(title).toBeVisible();
   await expect(page.getByRole('button', { name: 'Use the page builder' })).toHaveAttribute('aria-pressed', 'true');
-  expect(await page.evaluate((key) => window.localStorage.getItem(key), STUDIO_SURFACE_PREFERENCE_KEY))
-    .toBe('form');
-
-  // The remembered choice survives a navigation: the page opens on the form and Studio waits for the toggle.
+  // Ordinary navigation always opens Studio, even after explicitly inspecting the form.
   await page.reload();
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await expect(region).toHaveAttribute('data-studio-surface', 'studio');
+  await expect(title).toBeHidden();
+
+  await page.goto('/administrator/content/new?surface=form');
   expect(await awaitStudioLaunchSettled(page)).toBe('deferred');
   await expect(page.locator('[data-studio-launch-status]')).toHaveText('The page builder loads when you switch to it.');
   await expect(region).toHaveAttribute('data-studio-surface', 'form');
@@ -107,16 +111,6 @@ test('the Studio page builder mounts on Content New and swaps with the structure
   await expect(mount).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Choose how to start' })).toBeVisible();
   await expect(title).toBeHidden();
-  expect(await page.evaluate((key) => window.localStorage.getItem(key), STUDIO_SURFACE_PREFERENCE_KEY))
-    .toBe('studio');
-
-  // An explicit surface in the URL wins over the remembered one and becomes the new memory.
-  await page.goto('/administrator/content/new?surface=form');
-  expect(await awaitStudioLaunchSettled(page)).toBe('deferred');
-  await expect(region).toHaveAttribute('data-studio-surface', 'form');
-  await expect(title).toBeVisible();
-  expect(await page.evaluate((key) => window.localStorage.getItem(key), STUDIO_SURFACE_PREFERENCE_KEY))
-    .toBe('form');
 });
 
 /**
@@ -265,8 +259,7 @@ async function inspectDefaultField(shell: Locator, field: string): Promise<void>
 
 /** Insert a two-column preset before the default section, then undo the entire insertion. */
 async function inspectColumnsPreset(shell: Locator): Promise<void> {
-  await openStudioPanel(shell, 'outline', journeyLocale);
-  await shell.locator('button.outline-entry[data-node-id="default/section"]').click();
+  await openStudioBlockActions(shell, 'default/section', journeyLocale);
   await shell.locator('button.outline-add-before').click();
   await shell.locator('button.palette-columns[data-columns="2"]').click();
   await expect.poll(() => rootTypes(shell)).toEqual(['studio.core/columns', ...TYPE_ROOTS]);
@@ -354,6 +347,12 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
   for (const presentation of ['maximized', 'fullscreen', 'minimized', 'inline'] as const) {
     await shell.getByRole('button', { name: studio(`presentation-${presentation}`), exact: true }).click();
     await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', presentation);
+    const fullscreen = presentation === 'fullscreen';
+    await expect(page.locator('[data-studio-form-sections]')).toHaveJSProperty('inert', fullscreen);
+    if (fullscreen) {
+      const viewport = await page.evaluate(() => ({ width: window.innerWidth, height: window.innerHeight }));
+      expect(await page.locator('[data-studio-fullscreen]').boundingBox()).toEqual({ x: 0, y: 0, ...viewport });
+    }
     await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'true');
     await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'blank');
   }
@@ -457,10 +456,9 @@ test('the existing item reopens with its exact revisions, saves, and refuses a s
   await expect(version).toHaveValue(String(originalVersion + 1));
   await expect(page.locator('#content-workflow input[name="version"]').first()).toHaveValue(String(originalVersion + 1));
 
-  // Reopening shows the accepted revision, never the refused one.
-  await page.locator('[data-studio-surface-toggle]').click();
+  // Workflow and Studio share the accepted revision, never the refused one.
   expect(await awaitStudioLaunchSettled(page)).toBe('ready');
-  await expect(page).toHaveURL((url) => url.searchParams.get('surface') === 'studio');
+  await expect(page.locator('[data-studio-authoring-fallback-form]')).toBeHidden();
   await mode(shellOf(page), 'content');
   await expect(shellOf(page).getByRole('textbox', { name: 'Summary', exact: true }))
     .toHaveValue('Accepted by the first editor.');
@@ -516,7 +514,7 @@ test('an existing item whose type has no layout opens with its blocks in the Out
   const narrow = await page.evaluate(() => matchMedia('(max-width: 50rem)').matches);
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-presentation', narrow ? 'inline' : 'maximized');
 
-  await mode(shell, 'blueprint');
+  await expect(shell.getByRole('tab', { name: studio('mode-blueprint') })).toHaveAttribute('aria-selected', 'true');
   const workspace = await shell.locator('.workspace').boundingBox();
   const footer = await shell.locator('.contextual-status').boundingBox();
   if (workspace === null || footer === null) throw new Error('Studio must expose its workspace and status.');
@@ -735,6 +733,15 @@ test('the accepted item previews through the authenticated channel and renders p
   await expect(page.locator('.studio-preview-extension-grid', { hasText: 'Contributed grid: 3 columns' })).toBeVisible();
   expect(await page.locator('script[src*="studio-browser"], link[href*="studio-browser"]').count()).toBe(0);
   expect(await page.locator('[data-studio-preview-marker]').count()).toBe(0);
+
+  // A public page opens the same authorized item, even after using the structured form.
+  const editPage = page.locator('[data-site-edit-page]');
+  await expect(editPage).toHaveAttribute('href', `${editPath}?surface=studio`);
+  await expect(editPage).toBeVisible();
+  await editPage.click();
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await expect(shellOf(page).locator('.contextual-workspace')).toHaveAttribute('data-start', 'existing');
+  await expect(shellOf(page).locator('.contextual-identity p')).toHaveText(identity);
 });
 
 /**
@@ -761,10 +768,8 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   expect(await slotChildIds(shell, 0, 'content')).toEqual(DEFAULT_ORDER);
 
   // The explicit, non-drag move control of the Outline moves the selected block within its section.
-  await openStudioPanel(shell, 'outline', journeyLocale);
-  await shell.locator('button.outline-entry[data-node-id="default/field/summary"]').click();
-  await openStudioPanel(shell, 'outline', journeyLocale);
-  const moveUp = shell.locator('button.outline-move-up');
+  await openStudioBlockActions(shell, 'default/field/summary', journeyLocale);
+  const moveUp = shell.locator('aside.outline button.outline-move-up');
   await expect(moveUp).toBeEnabled();
   await moveUp.click();
   await expect.poll(() => slotChildIds(shell, 0, 'content')).toEqual(MOVED_ORDER);
@@ -907,7 +912,8 @@ test('the contextual shell is operable by keyboard alone with named controls in 
 
   // Modes by arrow keys, then a typed field defined without a pointer.
   await tabUntil(page, (stop) => stop.role === 'tab', 12);
-  for (const key of ['ArrowLeft', 'ArrowLeft']) await page.keyboard.press(key);
+  expect(header[8]?.name).toBe(studio('mode-blueprint'));
+  await page.keyboard.press('ArrowLeft');
   const model = await focusStop(page);
   expect(model.name).toBe(studio('mode-model'));
   await expect(model.locator).toHaveAttribute('aria-selected', 'true');
@@ -957,7 +963,7 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   // Find the pattern by its translated label without tabbing through the whole catalogue.
   const pattern = text('core.administrator.content_form.studio_pattern_empty_section');
   await page.keyboard.insertText(pattern);
-  await tabUntil(page, (stop) => stop.name === pattern, 4);
+  await tabUntil(page, (stop) => stop.name === pattern, 6);
   await page.keyboard.press('Enter');
   await expect.poll(() => rootTypes(shell)).toEqual([expect.any(String), 'studio.core/section']);
   await expectAccessible(page);
@@ -992,7 +998,6 @@ async function changeSignedItemTitle(page: Page, summary: string): Promise<void>
   await form.locator('button[type="submit"]').click();
   await expect(form.locator('input[name="version"]')).toHaveValue(String(version + 1));
   await expect(form.locator('textarea[name="field__summary"]')).toHaveValue(summary);
-  await toggle.click();
   expect(await awaitStudioLaunchSettled(page)).toBe('ready');
   await mode(shellOf(page), 'content');
   await expect(shellOf(page).getByRole('textbox', { name: 'Title', exact: true })).toHaveValue(title);

@@ -329,13 +329,13 @@ final class StudioPreviewBindingRendererTest extends TestCase
     }
 
     /**
-     * Prove only the canonical value port with a structured binding object is resolvable at all.
+     * A renderer cannot borrow another port’s binding or resolve a malformed binding.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testOnlyTheValuePortWithAStructuredBindingResolves(): void
+    public function testOnlyTheRequestedPortWithAStructuredBindingResolves(): void
     {
         $resolver = new StudioPreviewBindingResolver();
         $values = new StudioPreviewBindingValues((object) ['field' => 'secret'], new stdClass());

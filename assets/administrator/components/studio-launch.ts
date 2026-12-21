@@ -9,11 +9,9 @@
  * page builder and the structured form, dirty-state confirmation, navigation when the shell
  * asks to return, the interface-locale message catalogue, and the authenticated preview surface.
  *
- * The page builder is the default surface. An editor who switched to the structured form is
- * remembered across navigations, and `?surface=form` or `?surface=studio` names the surface
- * explicitly. A page that opens on the form defers the mount until the editor asks for the page
- * builder: a mount nobody looks at costs the module download and would leave a second copy of
- * every content field in the document.
+ * Every ordinary New or Edit opens Studio. The fallback form is local to an explicit request or
+ * a refused form submission, whose unsaved inputs must stay visible. In either case defer the
+ * mount until the author asks for it, avoiding a second copy of the fields behind the form.
  *
  * `mountStudio()` resolves only once a session is open. On a create target that offers more
  * than a blank start, Studio first attaches its create-source chooser to the mount and awaits the
@@ -29,22 +27,19 @@
  * then `deferred` or `loading`, then `ready` or `failed`; Studio's own `error` and `saved` follow.
  */
 
-import type { KumweStudioContextualElement, StudioInsertRequestDetail } from '@kumwe/studio';
+import type { KumweStudioContextualElement } from '@kumwe/studio';
+import type { ResolvedWebMedia } from '@kumwe/studio-renderer-web';
 import { computePreviewDraftDigest } from '@kumwe/studio-preview';
 import type {
-  StudioConfiguration, StudioDeploymentOperationEndpoints,
+  MediaAsset, StudioConfiguration, StudioDeploymentOperationEndpoints,
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
-import { insertStudioBlock } from './studio-insertion';
 import { studioFieldControls } from './studio-field-controls';
 
 const MOUNT_SELECTOR = '[data-kumwe-studio][data-studio-module-url]';
 
 /** The elements Studio attaches to the mount: the create-source chooser, then the contextual shell. */
 const STUDIO_ELEMENT_SELECTOR = 'kumwe-studio-hosted-start, kumwe-studio-contextual';
-
-/** Where the editor's last surface choice is remembered. */
-const SURFACE_PREFERENCE_KEY = 'kumwe.studio.surface';
 
 /** The Studio message namespaces the contextual shell reads its labels from. */
 const MESSAGE_NAMESPACES = ['studio.shell', 'studio.contextual'];
@@ -100,32 +95,6 @@ function isStudioBrowserModule(candidate: unknown): candidate is StudioBrowserMo
       === 'function' &&
     typeof (candidate as { StudioAuthoringControlRegistry?: unknown }).StudioAuthoringControlRegistry === 'function'
   );
-}
-
-function isSurface(candidate: unknown): candidate is Surface {
-  return candidate === 'studio' || candidate === 'form';
-}
-
-function requestedSurface(): Surface | null {
-  const requested = new URL(window.location.href).searchParams.get('surface');
-  return isSurface(requested) ? requested : null;
-}
-
-function rememberedSurface(): Surface | null {
-  try {
-    const remembered = window.localStorage.getItem(SURFACE_PREFERENCE_KEY);
-    return isSurface(remembered) ? remembered : null;
-  } catch {
-    return null;
-  }
-}
-
-function rememberSurface(surface: Surface): void {
-  try {
-    window.localStorage.setItem(SURFACE_PREFERENCE_KEY, surface);
-  } catch {
-    // Storage may be unavailable; the choice then lasts for this page only.
-  }
 }
 
 function returnPathOf(detail: SaveCompleteDetail | undefined): string | undefined {
@@ -224,6 +193,58 @@ class HostPortClient {
     }
     return body as HostResult;
   }
+}
+
+/**
+ * The hosted local canvas deliberately leaves media delivery to App. Resolve from the declared
+ * media port only. Reuse lookups within this mount so typing does not refetch every visible asset.
+ * An absent or refused lookup leaves Studio's ordinary unavailable-image placeholder intact.
+ */
+function setupCanvasMedia(shell: KumweStudioContextualElement, client: HostPortClient): void {
+  const context = shell.localCanvasContext;
+  if (context === undefined || context.renderContext?.resolveMedia || !client.supports('media/get')) return;
+
+  const lookups = new Map<string, Promise<Partial<MediaAsset> | undefined>>();
+  const unavailable: ResolvedWebMedia = { src: '', altText: '' };
+  const fieldText = (path: readonly string[] | undefined): string | undefined => {
+    let value: unknown = shell.snapshot?.state.entry.values;
+    for (const key of path ?? []) {
+      if (!value || typeof value !== 'object' || !Object.hasOwn(value, key)) return undefined;
+      value = (value as Record<string, unknown>)[key];
+    }
+    return typeof value === 'string' ? value : undefined;
+  };
+
+  shell.localCanvasContext = {
+    ...context,
+    renderContext: {
+      ...context.renderContext,
+      async resolveMedia({ assetId, assetRevision, accessibility }): Promise<ResolvedWebMedia> {
+        if (!/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(assetId)) return unavailable;
+        let lookup = lookups.get(assetId);
+        if (!lookup) {
+          lookup = client.call('media/get', { assetId }).then(({ value }) =>
+            typeof value === 'object' && value !== null ? value as Partial<MediaAsset> : undefined,
+          ).catch(() => undefined);
+          lookups.set(assetId, lookup);
+        }
+        const asset = await lookup;
+        if (asset?.kind !== 'media-asset' || asset.id !== assetId || asset.state !== 'ready'
+          || (assetRevision !== undefined && assetRevision !== asset.revision)) return unavailable;
+        const src = asset.extensions?.['kumwe.app/media-url'];
+        if (typeof src !== 'string' || !src.startsWith(`/media/${assetId}/`)
+          || !/^[/a-zA-Z0-9._%~-]+$/u.test(src) || new URL(src, window.location.origin).pathname !== src) {
+          return unavailable;
+        }
+        const media = { src, mediaType: asset.mediaType };
+        if (accessibility.mode === 'decorative') return { ...media, altText: '' };
+        const altText = accessibility.mode === 'informative' ? accessibility.altText : fieldText(accessibility.altFieldPath);
+        if (!altText?.trim()) return unavailable;
+        const caption = accessibility.mode === 'informative' ? accessibility.caption : fieldText(accessibility.captionFieldPath);
+        return { ...media, altText, caption };
+      },
+    },
+  };
 }
 
 /** Studio message overrides keyed by Studio message key, as the contextual shell accepts them. */
@@ -408,6 +429,29 @@ function focusRegionHeading(region: HTMLElement): void {
   heading.focus();
 }
 
+/** Keep the administrator behind fullscreen Studio out of the tab order, preserving any pre-existing inert state. */
+function bindPresentation(mount: HTMLElement, shell: KumweStudioContextualElement): void {
+  const background = new Set<HTMLElement>();
+  const sync = (): void => {
+    const fullscreen = shell.currentPresentation === 'fullscreen';
+    mount.toggleAttribute('data-studio-fullscreen', fullscreen);
+    if (!fullscreen) {
+      for (const element of background) element.inert = false;
+      background.clear();
+      return;
+    }
+    for (let panel = mount; panel.parentElement && panel !== document.body; panel = panel.parentElement) {
+      for (const peer of panel.parentElement.children) {
+        if (peer === panel || !(peer instanceof HTMLElement) || peer.inert || peer.matches('script, link, style')) continue;
+        peer.inert = true;
+        background.add(peer);
+      }
+    }
+  };
+  shell.addEventListener('studio-contextual-presentation-change', sync);
+  sync();
+}
+
 export async function setupStudioLaunch(): Promise<void> {
   const mount = document.querySelector<HTMLElement>(MOUNT_SELECTOR);
   const region = mount?.closest<HTMLElement>('[data-studio-authoring-region]') ?? null;
@@ -418,6 +462,7 @@ export async function setupStudioLaunch(): Promise<void> {
   if (mount === null || region === null || formShell === null || status === null || toggle === null) return;
 
   const moduleUrl = mount.dataset.studioModuleUrl ?? '';
+  const sitePage = mount.hasAttribute('data-studio-site-page');
   const returnPath = mount.dataset.studioReturnPath ?? '/administrator/content';
   let savedReturnPath: string | undefined;
   let client: HostPortClient | undefined;
@@ -434,15 +479,24 @@ export async function setupStudioLaunch(): Promise<void> {
     ready: status.dataset.messageReady ?? 'The Studio page builder is ready.',
   };
 
-  const requested = requestedSurface();
-  if (requested !== null) rememberSurface(requested);
-  let surface: Surface = requested ?? rememberedSurface() ?? 'studio';
+  const editor = region.closest('[data-kis-surface]');
+  const typeSelector = editor?.querySelector<HTMLElement>('[data-content-type-selector]')?.closest('form');
+  const workflow = editor?.querySelector<HTMLElement>('#content-workflow');
+  const workflowLink = editor?.querySelector<HTMLAnchorElement>('[data-studio-form-sections] a[href="#content-workflow"]');
+  const sections = editor?.querySelectorAll<HTMLAnchorElement>('[data-studio-form-sections] a[href^="#"]');
+  const explicitForm = new URL(window.location.href).searchParams.get('surface') === 'form';
+  let surface: Surface = explicitForm || form?.hasAttribute('data-retained-input') ? 'form' : 'studio';
 
   const show = (next: Surface): void => {
     surface = next;
     region.dataset.studioSurface = next;
     mount.hidden = next !== 'studio';
     formShell.hidden = next !== 'form';
+    if (typeSelector) typeSelector.hidden = formShell.hidden;
+    // The canvas and Content tab own the title, slug and fields. Keep scheduling and workflow reachable.
+    for (const link of sections ?? []) {
+      if (link.hash === '#content-details' || link.hash === '#content-fields') link.hidden = formShell.hidden;
+    }
     toggle.textContent = next === 'studio' ? labels.showForm : labels.showStudio;
     toggle.setAttribute('aria-pressed', next === 'form' ? 'true' : 'false');
   };
@@ -519,18 +573,30 @@ export async function setupStudioLaunch(): Promise<void> {
       attached.observe(mount, { childList: true });
       // The public mount API checks that configuration.mount resolves to this exact element. A document-wide
       // discovery pass would also claim neighboring local/hosted instances and couple their failures and handles.
+      // Studio owns insertion, including block-specific defaults, slot destinations and grouped undo.
       const handle = await imported.mountStudio(mount, configuration, {
         root: region,
         hosted: () => ({ authoringControlRegistry: registry, messages }),
       });
       attached.disconnect();
       shell = handle.element as KumweStudioContextualElement;
+      if (client !== undefined) setupCanvasMedia(shell, client);
+      bindPresentation(mount, shell);
       // At Studio's narrow-header breakpoint the wrapped controls and mode tabs can leave less
       // room than the workspace minimum in a maximized shell. Inline lets the page grow around
       // the panels. Choose it once, keeping the authorized start and later user choices intact.
-      if (window.matchMedia('(max-width: 50rem)').matches && shell.currentPresentation === 'maximized'
-        && shell.snapshot?.capabilities.presentationStates.includes('inline')) {
-        shell.setPresentation('inline');
+      if (shell.currentPresentation === 'maximized') {
+        const presentations = shell.snapshot?.capabilities.presentationStates;
+        if (window.matchMedia('(max-width: 50rem)').matches) {
+          if (presentations?.includes('inline')) shell.setPresentation('inline');
+          if (sitePage && !window.location.hash && window.scrollY === 0 && focusedElement() === null) {
+            // On a phone, the surrounding page title and actions alone can fill the first screen.
+            mount.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        } else if (sitePage && !window.location.hash && presentations?.includes('fullscreen')) {
+          // A page canvas needs the full viewport. A deep link to Workflow or Publication must remain reachable.
+          shell.setPresentation('fullscreen');
+        }
       }
       if (focusInMount && focusedElement() === null) focusRegionHeading(region);
       if (client !== undefined) {
@@ -559,7 +625,6 @@ export async function setupStudioLaunch(): Promise<void> {
       url.searchParams.set('surface', next);
       window.history.replaceState(window.history.state, '', url);
     }
-    rememberSurface(next);
     show(next);
   };
 
@@ -571,7 +636,12 @@ export async function setupStudioLaunch(): Promise<void> {
       return;
     }
     const destination = new URL(savedReturnPath, window.location.origin);
-    destination.searchParams.set('surface', 'form');
+    // A bare fragment on the same edit URL would expose stale actions without a fresh PHP request.
+    if (section === '#content-workflow') {
+      if (!new URL(window.location.href).searchParams.has('surface')) destination.searchParams.set('surface', 'studio');
+    } else {
+      destination.searchParams.set('surface', 'form');
+    }
     const locale = new URL(window.location.href).searchParams.get('locale');
     if (locale !== null) destination.searchParams.set('locale', locale);
     destination.hash = section;
@@ -587,12 +657,11 @@ export async function setupStudioLaunch(): Promise<void> {
     void launch();
   });
 
-  const sections = region.closest('[data-kis-surface]')?.querySelectorAll<HTMLAnchorElement>(
-    '[data-studio-form-sections] a[href^="#"]',
-  );
   for (const link of sections ?? []) {
     link.addEventListener('click', (event) => {
       if (surface !== 'studio' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      // Workflow is next to Studio. Only a save makes its original revision and actions stale.
+      if (link.hash === '#content-workflow' && savedReturnPath === undefined) return;
       // A same-page anchor scrolls normally once the form is visible. A fresh page needs the fragment instead.
       if (savedReturnPath !== undefined) event.preventDefault();
       openForm(link.hash);
@@ -600,6 +669,14 @@ export async function setupStudioLaunch(): Promise<void> {
   }
 
   mount.addEventListener('studio-contextual-return-request', (event) => {
+    // Return from a website page to its surrounding Content editor without re-opening fullscreen or losing a draft.
+    if (sitePage && shell?.currentPresentation === 'fullscreen'
+      && shell.snapshot?.capabilities.presentationStates.includes('maximized')) {
+      event.preventDefault();
+      shell.setPresentation('maximized');
+      focusRegionHeading(region);
+      return;
+    }
     const detail = (event as CustomEvent<ReturnRequestDetail>).detail;
     if (detail?.returnContext !== undefined && !leaveStudio(savedReturnPath ?? returnPath)) event.preventDefault();
   });
@@ -608,29 +685,14 @@ export async function setupStudioLaunch(): Promise<void> {
     const next = returnPathOf((event as CustomEvent<SaveCompleteDetail>).detail);
     if (next !== undefined) {
       savedReturnPath = next;
+      if (workflow) workflow.hidden = true;
+      if (workflowLink) workflowLink.hidden = !new URL(next, window.location.origin).pathname.endsWith('/edit');
       // A save may have finished while the editor was switching surfaces.
       if (surface === 'form') switchSurface('studio');
     }
     status.textContent = status.dataset.messageSaved ?? 'Saved.';
     status.dataset.studioLaunchState = 'saved';
     preview.markStale();
-  });
-
-  mount.addEventListener('studio-insert-request', (event) => {
-    if (event.defaultPrevented) return;
-    const canvas = shell?.blueprintElement;
-    if (canvas === undefined || client === undefined) {
-      event.preventDefault();
-      return;
-    }
-    try {
-      const detail = (event as CustomEvent<StudioInsertRequestDetail>).detail;
-      insertStudioBlock(canvas, detail, client.session.sessionGeneration);
-    } catch (error) {
-      // A failed host insert must not fall through to the shell's default action.
-      event.preventDefault();
-      console.error('Studio refused the requested block insertion.', error);
-    }
   });
 
   mount.addEventListener('studio-host-error', (event) => {
@@ -654,5 +716,7 @@ export async function setupStudioLaunch(): Promise<void> {
     show('form');
     return;
   }
+  // Hide duplicate controls before the module fetch. A failed import reopens the fallback.
+  show('studio');
   await launch();
 }

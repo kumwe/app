@@ -107,6 +107,9 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
             $this->itemComposition->allowsItemLayouts() ? $itemLayout : null,
         );
 
+        if (\Kumwe\App\Studio\Application\Composition\StudioContentCompositionService::sitePage($document)) {
+            $values = \Kumwe\App\Studio\Application\Projection\StudioPageProjection::values($values);
+        }
         return new StudioPreviewBindingValues($values, new stdClass());
     }
 
@@ -135,7 +138,7 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
             return $draft;
         }
         try {
-            [$model] = $this->authoring($context, $snapshot->session->resourceId);
+            [$model, $values] = $this->authoring($context, $snapshot->session->resourceId);
         } catch (StudioProjectionRejected | StudioPreviewRefused) {
             return $draft;
         }
@@ -143,6 +146,15 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
         $draftModel = $document->model ?? null;
         if (!$draftModel instanceof stdClass || !self::sameCoordinate($draftModel, $model)) {
             return $draft;
+        }
+        if (\Kumwe\App\Studio\Application\Composition\StudioContentCompositionService::sitePage($document)) {
+            // Rebuild the exact link and anchor properties disclosed on open before comparing draft digests.
+            \Kumwe\App\Studio\Application\Projection\StudioPageLinks::present(
+                $document,
+                \Kumwe\App\Studio\Application\Projection\StudioPageProjection::values($values),
+            );
+
+            return new StudioPreviewDraft($draft->siteIdentifier, $document);
         }
         $presented = StudioContentDefaultComposition::presented(
             $document,

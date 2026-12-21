@@ -20,6 +20,10 @@ use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
+use Kumwe\App\Studio\Application\Projection\StudioPageProjection;
+use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
+use Kumwe\App\Studio\Application\Rendering\StudioLayoutBlockRenderer;
+use Kumwe\Producer\Canonical\CanonicalJson;
 use Kumwe\Producer\Error\HostRefusal;
 use Kumwe\Producer\Render\BlockCoordinate;
 use Kumwe\Producer\Render\BlockRendererRegistry;
@@ -48,6 +52,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
      * @param  StudioBlockRendererRuntime          $blocks      Fresh live canonical Producer registry authority.
      * @param  ExtensionContributionRegistrySet    $registries  Live owner-bound canonical block definitions.
      * @param  ContentProjectionBindingRepository  $bindings    Exact persisted Content field identities.
+     * @param  ?StudioCoreCatalog                  $catalog     Release-pinned Studio production definitions.
      *
      * @since  2.0.0
      */
@@ -58,6 +63,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
         private StudioBlockRendererRuntime $blocks,
         private ExtensionContributionRegistrySet $registries,
         private ContentProjectionBindingRepository $bindings,
+        private ?StudioCoreCatalog $catalog = null,
     ) {
     }
 
@@ -165,7 +171,8 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
             throw new StudioCompositionThemeMismatch();
         }
         $dependencyLock = $blueprint->dependencyLock ?? null;
-        $definitions = $this->liveDefinitions();
+        $sitePage = StudioContentCompositionService::sitePage($blueprint);
+        $definitions = $this->liveDefinitions($sitePage);
         try {
             $runtime = $this->blocks->registry();
         } catch (\Throwable) {
@@ -178,7 +185,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
         }
         $identifiers = [];
         $validators = [];
-        $fieldPaths = $this->fieldPaths($definition);
+        $fieldPaths = $this->fieldPaths($definition, $sitePage);
         foreach ($roots as $root) {
             $this->assertNode($root, $locks, $definitions, $fieldPaths, $identifiers, $validators);
         }
@@ -273,7 +280,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
      * @param   mixed                                                        $candidate    Candidate Blueprint node.
      * @param   array<string, BlockCoordinate>                               $locks        Exact live lock map.
      * @param   array<string, array{document: stdClass, integrity: string}>  $definitions  Live exact definitions.
-     * @param   array<string, true>                                          $fieldPaths   Exact projected Content
+     * @param   array<string, mixed>                                         $fieldPaths   Exact projected Content
      *          field paths.
      * @param   array<string, true>                                          $identifiers  Node identities already
      *          encountered in this tree.
@@ -379,12 +386,14 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
      * index for each decision ensures a previously published Blueprint cannot retain a withdrawn schema.
      * Canonical bytes are decoded afresh so mutable `stdClass` aliases never become an authority.
      *
+     * @param   bool  $sitePage  Whether Studio native layout definitions supersede the hosted ones.
+     *
      * @return  array<string, array{document: stdClass, integrity: string}>  Live exact definitions keyed by
      *          type and semantic version.
      *
      * @since   2.0.0
      */
-    private function liveDefinitions(): array
+    private function liveDefinitions(bool $sitePage): array
     {
         $bindings = [];
         foreach ($this->registries->compositionHostBindings()->entries() as $entry) {
@@ -425,6 +434,21 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
             $definitions[$document->type . "\0" . $document->version] = [
                 'document' => $document,
                 'integrity' => 'sha256-' . base64_encode(hash('sha256', $canonical->canonical, true)),
+            ];
+        }
+
+        // Website pages use Studio's native layouts. Hosted layouts keep their distinct child
+        // allow-list and renderer revision. Both surfaces can lock the same production leaves.
+        foreach ($this->catalog->productionDefinitions ?? [] as $type => $document) {
+            if (!$sitePage && in_array($type, StudioLayoutBlockRenderer::BLOCK_TYPES, true)) {
+                continue;
+            }
+            if (!is_string($document->version ?? null)) {
+                throw new StudioPublishedBlueprintMismatch();
+            }
+            $definitions[$type . "\0" . $document->version] = [
+                'document' => $document,
+                'integrity' => 'sha256-' . base64_encode(hash('sha256', CanonicalJson::stringify($document), true)),
             ];
         }
 
@@ -525,7 +549,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
      * Require every entry-field binding to address the exact App-projected Content model.
      *
      * @param   stdClass             $bindings    Candidate Blueprint binding map.
-     * @param   array<string, true>  $fieldPaths  Exact projected Content field paths.
+     * @param   array<string, mixed>  $fieldPaths  Exact projected Content field paths.
      *
      * @return  void
      *
@@ -541,47 +565,61 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
                 continue;
             }
             $path = $source->fieldPath ?? null;
-            if (!is_array($path) || !array_is_list($path)) {
+            if (!is_array($path) || !array_is_list($path) || $path === []) {
                 throw new StudioPublishedBlueprintMismatch();
             }
-            $segments = [];
+            $schema = $fieldPaths;
             foreach ($path as $segment) {
                 if (!is_string($segment)) {
                     throw new StudioPublishedBlueprintMismatch();
                 }
-                $segments[] = $segment;
-            }
-            if (count($segments) !== 1 || !isset($fieldPaths[$segments[0]])) {
-                throw new StudioPublishedBlueprintMismatch();
+                $properties = $schema['properties'] ?? null;
+                if (($schema['type'] ?? null) === 'object' && is_array($properties)) {
+                    $schema = $properties[$segment] ?? null;
+                } elseif (
+                    ($schema['type'] ?? null) === 'array'
+                    && ($fieldPaths['sitePage'] ?? false) === true
+                    && preg_match('/^item-([1-9][0-9]*)$/D', $segment, $matches) === 1
+                    && (int) $matches[1] <= StudioPageProjection::MAX_ROWS
+                    && (!isset($schema['maxItems']) || (int) $matches[1] <= $schema['maxItems'])
+                ) {
+                    $schema = $schema['items'] ?? null;
+                } else {
+                    throw new StudioPublishedBlueprintMismatch();
+                }
+                if (!is_array($schema)) {
+                    throw new StudioPublishedBlueprintMismatch();
+                }
             }
         }
     }
 
     /**
-     * Project the exact flat field identifiers exposed by the App-owned Content model port.
+     * Project the exact field identifiers and nested schemas exposed by the App-owned model port.
      *
      * @param   ContentTypeDefinition  $definition  Exact published Content definition.
+     * @param   bool                   $sitePage    Whether collection rows are exposed as named children.
      *
-     * @return  array<string, true>  Title, slug, and the exact identity of each schema-owned data field.
+     * @return  array<string, mixed>  Object schema including all addressable Content fields.
      *
      * @since   2.0.0
      */
-    private function fieldPaths(ContentTypeDefinition $definition): array
+    private function fieldPaths(ContentTypeDefinition $definition, bool $sitePage): array
     {
         $binding = $this->bindings->blueprint($definition->site, $definition->id, $definition->version);
         if ($binding?->fieldIds !== null && count($binding->fieldIds) !== count($definition->fields())) {
             throw new StudioPublishedModelMismatch();
         }
-        $paths = ['title' => true, 'slug' => true];
+        $paths = ['title' => ['type' => 'string'], 'slug' => ['type' => 'string']];
         foreach ($definition->fields() as $field) {
             try {
                 $id = $binding?->fieldId($field->key) ?? 'data_' . $field->key;
             } catch (InvalidArgumentException) {
                 throw new StudioPublishedModelMismatch();
             }
-            $paths[$id] = true;
+            $paths[$id] = $field->schema;
         }
 
-        return $paths;
+        return ['type' => 'object', 'properties' => $paths, 'sitePage' => $sitePage];
     }
 }
