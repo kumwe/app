@@ -291,16 +291,13 @@ final class StudioPreviewBindingRendererTest extends TestCase
     }
 
     /**
-     * Prove preview rendering fails closed when the Producer engine records an enhancement request,
-     * because the App has no canonical enhancement runtime yet. Motion intent on a node's design
-     * properties is the engine-owned path that requests one; the frozen SDK fragment SPI gives
-     * contributed renderers no way to request enhancements at all.
+     * The preview sandbox plays Producer's accessible CSS animation without loading scripts.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testCanonicalPreviewRefusesProducerEnhancementsUntilOneCanonicalRuntimeExists(): void
+    public function testCanonicalPreviewRendersMotionThroughTheSandboxStylesheet(): void
     {
         [$renderer, $theme] = $this->canonicalRuntime();
         $document = self::lockTheme(self::document('core/field-text', (object) [
@@ -312,9 +309,7 @@ final class StudioPreviewBindingRendererTest extends TestCase
         $document->roots[0]->properties = (object) ['design' => (object) ['animation' => 'fade']];
         $draft = new StudioPreviewDraft('default', $document);
 
-        $this->expectException(RenderException::class);
-        $this->expectExceptionMessage('The pinned Studio enhancement runtime does not implement motion.');
-        $renderer->render(
+        $rendered = $renderer->render(
             self::snapshot($draft),
             $draft,
             new StudioPreviewRenderRequest(
@@ -326,6 +321,10 @@ final class StudioPreviewBindingRendererTest extends TestCase
             ),
             new StudioPreviewBindingValues(new stdClass(), new stdClass()),
         );
+        self::assertStringContainsString('data-studio-animation="fade"', $rendered->html);
+        self::assertStringNotContainsString('<script', $rendered->html);
+        self::assertStringContainsString('@media (prefers-reduced-motion:no-preference)', $rendered->stylesheet ?? '');
+        self::assertStringContainsString('@keyframes studio-', $rendered->stylesheet ?? '');
     }
 
     /**

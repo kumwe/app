@@ -8,6 +8,7 @@ use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
 use Doctrine\DBAL\Connection;
+use Doctrine\DBAL\Query\QueryBuilder;
 use Doctrine\DBAL\Types\Types;
 use InvalidArgumentException;
 use JsonException;
@@ -21,6 +22,7 @@ use Kumwe\Content\Domain\ContentEntry;
 use Kumwe\Content\Domain\ContentRevision;
 use Kumwe\Content\Domain\PublicationWindow;
 use Kumwe\Content\Domain\VersionConflict;
+use Kumwe\App\Content\Application\PublishedContentIndex;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
 use RuntimeException;
 
@@ -40,7 +42,10 @@ use RuntimeException;
  *
  * @since  2.0.0
  */
-final readonly class DoctrineContentRepository implements SiteScopedContentRepository, ContentSearchRepository
+final readonly class DoctrineContentRepository implements
+    SiteScopedContentRepository,
+    ContentSearchRepository,
+    PublishedContentIndex
 {
     /**
      * Deepest storage window any listing may start at, so no batch examines more than 10,500 rows (P5-G).
@@ -360,40 +365,111 @@ final readonly class DoctrineContentRepository implements SiteScopedContentRepos
         if (!in_array($identityColumn, ['id', 'slug'], true)) {
             throw new InvalidArgumentException('The published content identity column is invalid.');
         }
-        $query = $this->database->createQueryBuilder()
-            ->select(...[...$this->columns(), 'wv.public_states AS definition_public_states'])
+        $query = $this->publishedCandidates($site, $time)
+            ->addSelect(...$this->columns())
+            ->andWhere(sprintf('e.%s = :identity', $identityColumn))
+            ->setParameter('identity', $identity)
+            ->setMaxResults(50);
+        foreach ($query->executeQuery()->fetchAllAssociative() as $row) {
+            if ($this->publicState($row)) {
+                return $this->map($row);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Read the latest public references without loading bodies or rendering the entries recursively.
+     * A collection and a permalink share both the publication window and pinned workflow decision.
+     *
+     * @param   SiteContext        $site  Owning site.
+     * @param   DateTimeImmutable  $time  Public visibility instant.
+     *
+     * @return  list<array{id: string, title: string, slug: string}>  Up to 100 visible references.
+     *
+     * @since   2.0.0
+     */
+    public function recentPublished(SiteContext $site, DateTimeImmutable $time): array
+    {
+        $query = $this->publishedCandidates($site, $time)
+            ->addSelect('e.id', 'e.title', 'e.slug', 'e.workflow_state_key')
+            ->orderBy('e.updated_at', 'DESC')
+            ->addOrderBy('e.id', 'DESC')
+            ->setMaxResults(500);
+        $items = [];
+        for ($offset = 0; $offset <= self::MAXIMUM_OFFSET; $offset += 500) {
+            $rows = $query->setFirstResult($offset)->executeQuery()->fetchAllAssociative();
+            foreach ($rows as $row) {
+                if (!$this->publicState($row)) {
+                    continue;
+                }
+                $items[] = [
+                    'id' => $this->requiredString($row, 'id'),
+                    'title' => $this->requiredString($row, 'title'),
+                    'slug' => $this->requiredString($row, 'slug'),
+                ];
+                if (count($items) === 100) {
+                    return $items;
+                }
+            }
+            if (count($rows) < 500) {
+                break;
+            }
+        }
+
+        return $items;
+    }
+
+    /**
+     * Select only the owning site's non-deleted entries with an open publication window.
+     *
+     * @param   SiteContext        $site  Owning site.
+     * @param   DateTimeImmutable  $time  Public visibility instant.
+     *
+     * @return  QueryBuilder  Candidates requiring the pinned public-state test before use.
+     *
+     * @since   2.0.0
+     */
+    private function publishedCandidates(SiteContext $site, DateTimeImmutable $time): QueryBuilder
+    {
+        return $this->database->createQueryBuilder()
+            ->select('wv.public_states AS definition_public_states')
             ->from($this->tables->raw('content_entries'), 'e')
-            ->where(sprintf('e.%s = :identity', $identityColumn))
             ->innerJoin(
                 'e',
                 $this->tables->raw('workflow_definition_versions'),
                 'wv',
                 'wv.workflow_id = e.workflow_id AND wv.version = e.workflow_version',
             )
-            ->andWhere('e.site_identifier = :site')
+            ->where('e.site_identifier = :site')
             ->andWhere('e.deleted_at IS NULL')
             ->andWhere('(e.publish_at IS NULL OR e.publish_at <= :visible_at)')
             ->andWhere('(e.unpublish_at IS NULL OR e.unpublish_at > :visible_at)')
-            ->setParameter('identity', $identity)
             ->setParameter('site', $site->identifier())
-            ->setParameter('visible_at', $time, Types::DATETIME_IMMUTABLE)
-            ->setMaxResults(50);
-        foreach ($query->executeQuery()->fetchAllAssociative() as $row) {
-            try {
-                $publicStates = is_string($row['definition_public_states'] ?? null)
-                    ? json_decode($row['definition_public_states'], true, 16, JSON_THROW_ON_ERROR)
-                    : $row['definition_public_states'];
-            } catch (JsonException $exception) {
-                throw new RuntimeException('Stored workflow public states are invalid.', 0, $exception);
-            }
-            if (
-                is_array($publicStates)
-                && in_array($this->requiredString($row, 'workflow_state_key'), $publicStates, true)
-            ) {
-                return $this->map($row);
-            }
+            ->setParameter('visible_at', $time, Types::DATETIME_IMMUTABLE);
+    }
+
+    /**
+     * The version of the workflow pinned to this entry decides which states are public.
+     *
+     * @param   array<string, mixed>  $row  Candidate and its exact workflow's public states.
+     *
+     * @return  bool  Whether a public read may disclose the candidate.
+     *
+     * @since   2.0.0
+     */
+    private function publicState(array $row): bool
+    {
+        try {
+            $publicStates = is_string($row['definition_public_states'] ?? null)
+                ? json_decode($row['definition_public_states'], true, 16, JSON_THROW_ON_ERROR)
+                : $row['definition_public_states'];
+        } catch (JsonException $exception) {
+            throw new RuntimeException('Stored workflow public states are invalid.', 0, $exception);
         }
-        return null;
+
+        return is_array($publicStates)
+            && in_array($this->requiredString($row, 'workflow_state_key'), $publicStates, true);
     }
 
     /**

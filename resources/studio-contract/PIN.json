@@ -1,59 +1,59 @@
 {
     "note": "Exact coordinated Studio release pin per kumwe/app#104 and D16/ADR 0007. Producer owns the PHP schema, browser-asset and testkit authorities and vendors nothing App consumes twice. App resolves the eight npm packages from the public npm registry at these exact versions (package.json pins them exactly; package-lock.json records the official registry tarball and its SHA-512 integrity) and loads the Studio browser module and enhancement runtime at run time from the configured npm CDN with the manifest SRI values Producer publishes. No package tarball is committed to this repository. A re-pin changes this record, package.json, package-lock.json and the Producer dependency atomically.",
     "release_record": {
-        "release": "0.1.0-beta.22",
+        "release": "0.1.0-beta.25",
         "file": "studio-release.json",
-        "sha256": "e919d45649cf3d154cad7b2fd22fbf62bd85b39dd8904ee15aaa2740131a01b3"
+        "sha256": "66e37127c77c848aba678ad0b5ebbf582d64257d8ecb0936cb82086938e6b6f1"
     },
     "registry": "https://registry.npmjs.org",
     "pinned": {
         "@kumwe/studio": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio/-/studio-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "69cd52c54256f1171252545bdaa3375d18fbc58d266f0e3a7bf79e6e5e44220f",
-            "integrity": "sha512-d5lZo7SQJoy1XJVCYTwwWP0lwReUPLU48qplPQ8V5E5RLkL5h+FsGwA83r8HygzfLTCM/r1nJVC1SZoj33XmKw=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio/-/studio-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "6ad2044fc9707ec2fff00c45163f60ae6259cdc72626e08f297809d923f9bae3",
+            "integrity": "sha512-L9TrWJPOc86TMj1hn25jnS1V3i+sjao+ejWVN5sgN6kMIfkB/A1uQfhyA76D7XRjvPvxawCheoNXB2dGoTeM7w=="
         },
         "@kumwe/studio-core": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-core/-/studio-core-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "cd212ac7052dc413f487a062d480f950b20ea006c7066b89eb7847ab33552ff6",
-            "integrity": "sha512-ea2eth/+1t1GgcXktRMkCCgVpIWaV66jQ0fSstG6vGE7ayv0TZ5bkZiytF3+k+bNeVuylBaZ2WiqAbfu8qAkpA=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-core/-/studio-core-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "0c00c97ab64925b767679692c736600ff742da142b50280313e735f8a51a3121",
+            "integrity": "sha512-5aA/Xn0Q+mGeD4ihnAEW5gqvTe3wAhQxoV8iBfcWP31Fxt9N/HyRscJrk47AdcHLwQ4Itrfi9azeXMmmeE+XmA=="
         },
         "@kumwe/studio-media": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-media/-/studio-media-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "fcc801db49fb9d0994023b8e3f56a49aa434e22a2e3149cfc0f0ef696b8946dc",
-            "integrity": "sha512-5q28XzHJTxu4ShJShbtz8Y62mlJRTOFItvI1uajAuJwbZRhUneAgxYyWCmFC+rirnknDi55d8XxSjUHdnniwhQ=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-media/-/studio-media-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "37c60c399cad71b7146fa7716adb2dd1878d045f7f47f93c434fa654436ccd2f",
+            "integrity": "sha512-o14O8Er60czmJkkEeVfKk+vHHnzgEByxnihJVf2amAPNAvAZolEonx3jOjI93XcID4Fjib1sZDndeXqHuwmsAg=="
         },
         "@kumwe/studio-preview": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-preview/-/studio-preview-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "cc73f76145cd89c8a4fd2df0b3a2944e44674562d0cc58c8dfd75d8c4892f102",
-            "integrity": "sha512-Nigq2T3yuhrRrJUDYbY5QD6HMyIcWU3y9RUYpSiAxkIK01+bj7pw9MkTy8Dj1dmY4jMiD9M+VnfQGIXEpNxwzg=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-preview/-/studio-preview-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "4d95c8bb3aa524c4b74eb8697ca92ba7e2631d256b77090ad8b47895e859e99b",
+            "integrity": "sha512-FPXaCZYrJ+pbRprVZTVaR+ssGVRyr+zrsoAoxU9JkP5HtljI0JJNmathFIDW0AD6FbWn3dJ2GLl7J+hMgSWkqw=="
         },
         "@kumwe/studio-protocol": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-protocol/-/studio-protocol-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "79cf0366befc3acaed4fb9b6acd55491d52c223dae76240e2518e54ecaf1fb11",
-            "integrity": "sha512-guXHwBiCTVRU3xvBn4tNQoS+lFXf3Vth3v8m1UaUN6VBTrbUFKiSpGR5QiTQ7Nz8rwKIf6JM5qIGR9oozCJ/Sw=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-protocol/-/studio-protocol-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "b6be006edfe7ad76b24b038bde4120269c7103e961f174e5874582a72b3e4a85",
+            "integrity": "sha512-UDcRnw12beyQdPYa0PGciklgo/dWbctX9rYRiG8VSHVLwbQ3vadIrDKWita0MlAYJlUEbYarXKM+/+4SN5Q3VQ=="
         },
         "@kumwe/studio-renderer-web": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-renderer-web/-/studio-renderer-web-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "dda6a17970ceec9ebff71a062891d077df575d5485ef7e942a372ed7f8312ba0",
-            "integrity": "sha512-MoaOESUNOQtnkMcZfZT5RNEYcmxjbI9oSnRi5yd0GtP+uRLGBaUKDyjaTFTg58+VSh4mVUy/rrBbciruZe+HDg=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-renderer-web/-/studio-renderer-web-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "4e0a48cf75ece12b0891b1f4de8f70a042f7ba82fdc44ac3510f19b3e04ca847",
+            "integrity": "sha512-ieXzcEwQsHudRq+89hTeDGzNsz9fKuD8b8J8LPhInYG/qvGkQjFk3EvZsmKhP6e1jtd/13kx7J8vk/3wKEokcw=="
         },
         "@kumwe/studio-rich-text": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-rich-text/-/studio-rich-text-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "3492f41d10ec5b1cc056aa5bf0e62d1f506d848063bc2779f85b63878657aeab",
-            "integrity": "sha512-SYNN/zW/eY0OybR8YUeGJ57LaAgqRfRPHyOkDCgMq+3+OC3RoBuZbCH7N4Jcjml8iQ1YdjlRhY/cOeJtgTXO4w=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-rich-text/-/studio-rich-text-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "fa5372525b9fbde23caa8d2c47519c009eed18a9fdc33b9dc6f47b7ef4dbc85e",
+            "integrity": "sha512-TCPcRd1yXHBspdYKalYRzgmgeDY0sSGpA/szn5z6Zix8WssMMoIeGJ4AbRrR77GbDsmxHOAI5cA6QLcp0V4JHw=="
         },
         "@kumwe/studio-testkit": {
-            "version": "0.1.0-beta.22",
-            "tarball": "https://registry.npmjs.org/@kumwe/studio-testkit/-/studio-testkit-0.1.0-beta.22.tgz",
-            "npm_tarball_sha256": "c63a6684c6b8f03cda46ce99085bab7a9f6e5bd68890091f1e55a4ff4f3f6a5b",
-            "integrity": "sha512-iUUpoy+AixLxRLzVfAKdKb7wibPT/HyEXe5/IbJWxwnmpRlK8g9ifMZs4Rn7GAsjBguc7ExxV6m0IDUQchMIGA=="
+            "version": "0.1.0-beta.25",
+            "tarball": "https://registry.npmjs.org/@kumwe/studio-testkit/-/studio-testkit-0.1.0-beta.25.tgz",
+            "npm_tarball_sha256": "9a1a4acdeebad9e4041490c4346acaa835fb44b17a8e7fba6433ec449bda90ba",
+            "integrity": "sha512-x/2GgQhiNPWaCDJR75UJDsxpuFGSoFqPbqd+h7dwzMTjI+NNYGfFSEVqCo1MNO36b5XYMsf9jlXnNRF/8/zBsQ=="
         }
     }
 }

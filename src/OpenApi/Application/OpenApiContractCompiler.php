@@ -382,7 +382,7 @@ final readonly class OpenApiContractCompiler
                 'updateMenu',
                 'updateMenuItem',
             ],
-            'settings.manage' => ['getSettings', 'updateSettings'],
+            'settings.manage' => ['getSettings', 'updateSettings', 'getStudioWebsite', 'updateStudioWebsite'],
             'users.manage' => [
                 'assignRole',
                 'createGrant',

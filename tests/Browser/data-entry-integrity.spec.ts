@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { revealContentControls } from './support/studio-authoring';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL ?? 'browser-administrator@kumwe.test';
 const administratorPassword = process.env.KUMWE_BROWSER_ADMIN_PASSWORD ?? 'browser administrator password';
@@ -212,6 +213,7 @@ test.describe('data-entry integrity', () => {
     await page.getByRole('button', { name: 'Create draft' }).click();
     await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
     const editorPath = new URL(page.url()).pathname;
+    await revealContentControls(page);
     await page.locator('[data-studio-surface-toggle]').click();
     const form = page.locator('[data-studio-authoring-fallback-form]');
 

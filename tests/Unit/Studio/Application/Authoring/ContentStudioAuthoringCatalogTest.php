@@ -9,6 +9,7 @@ use Kumwe\App\Extension\Contribution\ExtensionContributionRegistrySet;
 use Kumwe\App\BusinessSurface\Presentation\Field\SdkFieldConfigurationAdmission;
 use Kumwe\App\Extension\Contribution\StudioPreviewRendererContribution;
 use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringCatalog;
+use Kumwe\App\Studio\Application\Authoring\ContentStudioAuthoringService;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionCatalog;
 use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
@@ -99,6 +100,49 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
     }
 
     /**
+     * Both targets resolve all production patterns without shipping a duplicate native version.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testEveryProductionPatternUsesTheTargetLayoutFamily(): void
+    {
+        $catalog = self::catalog(new ExtensionContributionRegistrySet(
+            new DeterministicCanonicalEncoder(),
+            new SdkFieldConfigurationAdmission(),
+        ));
+        $core = StudioCoreCatalog::bundled();
+        foreach ([false, true] as $sitePage) {
+            $locks = array_column($catalog->blockLocks($sitePage), null, 'type');
+            $payloads = array_column($catalog->contributionPayloads(sitePage: $sitePage), null, 'id');
+            $dependencies = [];
+            foreach ($catalog->declaration(sitePage: $sitePage)->contributionDependencies as $dependency) {
+                if ($dependency->kind === 'pattern' && $core->hasPattern($dependency->id)) {
+                    self::assertTrue($dependency->required);
+                    self::assertArrayNotHasKey($dependency->id, $dependencies);
+                    $dependencies[$dependency->id] = $dependency->versions;
+                }
+            }
+            self::assertCount(10, $dependencies);
+            foreach ($core->patterns as $native) {
+                $id = $native->id;
+                if ($sitePage || !isset($core->hostedPatterns[$id])) {
+                    self::assertSame($native->version, $dependencies[$id]);
+                    self::assertArrayNotHasKey($id, $payloads);
+                    continue;
+                }
+                self::assertArrayNotHasKey($id, $payloads);
+                self::assertSame($core->hostedPatterns[$id]->version, $dependencies[$id]);
+                self::assertNotSame($native->version, $dependencies[$id]);
+                foreach ($core->hostedPatterns[$id]->blockDependencies as $required) {
+                    self::assertEquals($locks[$required->type], $required);
+                }
+            }
+        }
+    }
+
+    /**
      * Only unavailable saved coordinates reach the page, in lock order, without altering the document.
      *
      * @return  void
@@ -137,7 +181,15 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
             [...(array) $locks['core/field-boolean'], 'reason' => 'integrity'],
             [...(array) $unsupported, 'reason' => 'renderer'],
         ], $catalog->blockIssues($saved));
+        $permissions = [ContentStudioAuthoringService::EDIT_BLUEPRINT];
+        self::assertSame($saved, $catalog->editingBlueprint($saved, $permissions));
         self::assertSame($before, CanonicalJson::stringify($saved));
+
+        $sparse = (object) ['dependencyLock' => (object) ['blocks' => [$locks['core/field-date']]]];
+        self::assertSame($sparse, $catalog->editingBlueprint($sparse, []));
+        $editing = $catalog->editingBlueprint($sparse, $permissions);
+        self::assertEquals(array_values($locks), $editing->dependencyLock->blocks);
+        self::assertSame([$locks['core/field-date']], $sparse->dependencyLock->blocks);
     }
 
     /**
@@ -308,6 +360,13 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
                     foreach ($record[$family] as $position => $definition) {
                         if ($definition['type'] === 'studio.core/section') {
                             $record[$family][$position]['version'] = '9.9.9';
+                        }
+                    }
+                }
+                foreach ($record['hostedPatterns'] as $pattern => $document) {
+                    foreach ($document['blockDependencies'] as $position => $lock) {
+                        if ($lock['type'] === 'studio.core/section') {
+                            $record['hostedPatterns'][$pattern]['blockDependencies'][$position]['version'] = '9.9.9';
                         }
                     }
                 }

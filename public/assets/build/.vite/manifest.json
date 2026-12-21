@@ -3,12 +3,12 @@
     "file": "js/appearance-iEBP8yYc.js",
     "name": "appearance"
   },
-  "_preview-identity-Cq_snQSX.js": {
-    "file": "js/preview-identity-Cq_snQSX.js",
+  "_preview-identity-DsVOpjQX.js": {
+    "file": "js/preview-identity-DsVOpjQX.js",
     "name": "preview-identity"
   },
-  "_reveal-validation-ZX834UuX.js": {
-    "file": "js/reveal-validation-ZX834UuX.js",
+  "_reveal-validation-D6Ok7_Mn.js": {
+    "file": "js/reveal-validation-D6Ok7_Mn.js",
     "name": "reveal-validation"
   },
   "_site-edit-links-Dnr2q6cn.js": {
@@ -16,13 +16,13 @@
     "name": "site-edit-links"
   },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-Bidj9Hln.js",
+    "file": "js/studio-composition-1TDqIdDO.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_reveal-validation-ZX834UuX.js",
-      "_preview-identity-Cq_snQSX.js",
+      "_reveal-validation-D6Ok7_Mn.js",
+      "_preview-identity-DsVOpjQX.js",
       "assets/administrator/main.ts"
     ],
     "dynamicImports": [
@@ -30,21 +30,79 @@
     ]
   },
   "assets/administrator/components/studio-launch.ts": {
-    "file": "js/studio-launch-DPPiwxv6.js",
+    "file": "js/studio-launch-DECq8Cj0.js",
     "name": "studio-launch",
     "src": "assets/administrator/components/studio-launch.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_preview-identity-Cq_snQSX.js"
+      "_preview-identity-DsVOpjQX.js",
+      "_reveal-validation-D6Ok7_Mn.js"
+    ],
+    "css": [
+      "css/studio-launch-DOSb4mPc.css"
+    ],
+    "assets": [
+      "fonts/inter-latin-wght-normal-B-_oQOMI.woff2",
+      "fonts/inter-latin-wght-italic-DQ8weT7a.woff2",
+      "fonts/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+      "fonts/inter-latin-ext-wght-italic-DXRc8EdG.woff2",
+      "fonts/merriweather-latin-wght-normal-BovdrKvB.woff2",
+      "fonts/merriweather-latin-wght-italic-BcExiaCi.woff2",
+      "fonts/merriweather-latin-ext-wght-normal-BZx4mOJf.woff2",
+      "fonts/merriweather-latin-ext-wght-italic-ClIGil6i.woff2",
+      "fonts/montserrat-latin-wght-normal-l_AIctKy.woff2",
+      "fonts/montserrat-latin-wght-italic-jzfX-GOl.woff2",
+      "fonts/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2",
+      "fonts/montserrat-latin-ext-wght-italic-C8utfXoj.woff2",
+      "fonts/nunito-latin-wght-normal-BzFMHfZw.woff2",
+      "fonts/nunito-latin-wght-italic-ZB3Aladm.woff2",
+      "fonts/nunito-latin-ext-wght-normal-CXYtwYOx.woff2",
+      "fonts/nunito-latin-ext-wght-italic-CmZo11nB.woff2",
+      "fonts/open-sans-latin-wght-normal-CWNzRldh.woff2",
+      "fonts/open-sans-latin-wght-italic-Bf1Hxpwk.woff2",
+      "fonts/open-sans-latin-ext-wght-normal-DPNHYqvY.woff2",
+      "fonts/open-sans-latin-ext-wght-italic-CT8UZlj2.woff2",
+      "fonts/raleway-latin-wght-normal-CSF1BaNN.woff2",
+      "fonts/raleway-latin-wght-italic-RigrtYt2.woff2",
+      "fonts/raleway-latin-ext-wght-normal-CwtNDoQR.woff2",
+      "fonts/raleway-latin-ext-wght-italic-MbfTa5YI.woff2",
+      "fonts/roboto-latin-wght-normal-ccAYIvAh.woff2",
+      "fonts/roboto-latin-wght-italic-BZYj8CJm.woff2",
+      "fonts/roboto-latin-ext-wght-normal-DYIxWhlt.woff2",
+      "fonts/roboto-latin-ext-wght-italic-BdF9m8sc.woff2",
+      "fonts/urbanist-latin-wght-normal-D69JTELx.woff2",
+      "fonts/urbanist-latin-wght-italic-BOChW9eM.woff2",
+      "fonts/urbanist-latin-ext-wght-normal-Bdxck5Au.woff2",
+      "fonts/urbanist-latin-ext-wght-italic-B0fWwXEP.woff2",
+      "fonts/lato-latin-400-normal-BEhtfm5r.woff2",
+      "fonts/lato-latin-700-normal-BUGMgin4.woff2",
+      "fonts/lato-latin-400-italic-Dc0B1559.woff2",
+      "fonts/lato-latin-700-italic-Jzc1y7Yy.woff2",
+      "fonts/lato-latin-ext-400-normal-CK4GAP86.woff2",
+      "fonts/lato-latin-ext-700-normal-C6gwlRgY.woff2",
+      "fonts/lato-latin-ext-400-italic-Dg-ZdBy0.woff2",
+      "fonts/lato-latin-ext-700-italic-COy6bFiU.woff2",
+      "fonts/poppins-latin-400-normal-cpxAROuN.woff2",
+      "fonts/poppins-latin-500-normal-C8OXljZJ.woff2",
+      "fonts/poppins-latin-700-normal-Qrb0O0WB.woff2",
+      "fonts/poppins-latin-400-italic-B4GYq972.woff2",
+      "fonts/poppins-latin-500-italic-o28Otv0U.woff2",
+      "fonts/poppins-latin-700-italic-RKf6esGj.woff2",
+      "fonts/poppins-latin-ext-400-normal-by3JarPu.woff2",
+      "fonts/poppins-latin-ext-500-normal-CK-6C4Hw.woff2",
+      "fonts/poppins-latin-ext-700-normal-cby-RkWa.woff2",
+      "fonts/poppins-latin-ext-400-italic-D4M8lIzc.woff2",
+      "fonts/poppins-latin-ext-500-italic-f1HubyB2.woff2",
+      "fonts/poppins-latin-ext-700-italic-BW-xMzBf.woff2"
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-DihWtyny.js",
+    "file": "js/administrator-DFmxNqF0.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,
     "imports": [
-      "_reveal-validation-ZX834UuX.js",
+      "_reveal-validation-D6Ok7_Mn.js",
       "_appearance-iEBP8yYc.js",
       "_site-edit-links-Dnr2q6cn.js"
     ],
@@ -53,16 +111,16 @@
       "assets/administrator/components/studio-launch.ts"
     ],
     "css": [
-      "css/administrator-Dz1-ZjwW.css"
+      "css/administrator-DcfeXdOn.css"
     ]
   },
   "assets/portal/main.ts": {
-    "file": "js/portal-DrwF3btt.js",
+    "file": "js/portal-BBysPaX1.js",
     "name": "portal",
     "src": "assets/portal/main.ts",
     "isEntry": true,
     "imports": [
-      "_reveal-validation-ZX834UuX.js",
+      "_reveal-validation-D6Ok7_Mn.js",
       "_appearance-iEBP8yYc.js"
     ],
     "css": [
@@ -70,16 +128,70 @@
     ]
   },
   "assets/site/main.ts": {
-    "file": "js/site-DnCLI1kX.js",
+    "file": "js/site-ColtQ-Bl.js",
     "name": "site",
     "src": "assets/site/main.ts",
     "isEntry": true,
     "imports": [
       "_site-edit-links-Dnr2q6cn.js",
-      "_reveal-validation-ZX834UuX.js"
+      "_reveal-validation-D6Ok7_Mn.js"
     ],
     "css": [
-      "css/site-C2sF3g52.css"
+      "css/site-CwjZFx_e.css"
+    ],
+    "assets": [
+      "fonts/inter-latin-wght-normal-B-_oQOMI.woff2",
+      "fonts/inter-latin-wght-italic-DQ8weT7a.woff2",
+      "fonts/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+      "fonts/inter-latin-ext-wght-italic-DXRc8EdG.woff2",
+      "fonts/merriweather-latin-wght-normal-BovdrKvB.woff2",
+      "fonts/merriweather-latin-wght-italic-BcExiaCi.woff2",
+      "fonts/merriweather-latin-ext-wght-normal-BZx4mOJf.woff2",
+      "fonts/merriweather-latin-ext-wght-italic-ClIGil6i.woff2",
+      "fonts/montserrat-latin-wght-normal-l_AIctKy.woff2",
+      "fonts/montserrat-latin-wght-italic-jzfX-GOl.woff2",
+      "fonts/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2",
+      "fonts/montserrat-latin-ext-wght-italic-C8utfXoj.woff2",
+      "fonts/nunito-latin-wght-normal-BzFMHfZw.woff2",
+      "fonts/nunito-latin-wght-italic-ZB3Aladm.woff2",
+      "fonts/nunito-latin-ext-wght-normal-CXYtwYOx.woff2",
+      "fonts/nunito-latin-ext-wght-italic-CmZo11nB.woff2",
+      "fonts/open-sans-latin-wght-normal-CWNzRldh.woff2",
+      "fonts/open-sans-latin-wght-italic-Bf1Hxpwk.woff2",
+      "fonts/open-sans-latin-ext-wght-normal-DPNHYqvY.woff2",
+      "fonts/open-sans-latin-ext-wght-italic-CT8UZlj2.woff2",
+      "fonts/raleway-latin-wght-normal-CSF1BaNN.woff2",
+      "fonts/raleway-latin-wght-italic-RigrtYt2.woff2",
+      "fonts/raleway-latin-ext-wght-normal-CwtNDoQR.woff2",
+      "fonts/raleway-latin-ext-wght-italic-MbfTa5YI.woff2",
+      "fonts/roboto-latin-wght-normal-ccAYIvAh.woff2",
+      "fonts/roboto-latin-wght-italic-BZYj8CJm.woff2",
+      "fonts/roboto-latin-ext-wght-normal-DYIxWhlt.woff2",
+      "fonts/roboto-latin-ext-wght-italic-BdF9m8sc.woff2",
+      "fonts/urbanist-latin-wght-normal-D69JTELx.woff2",
+      "fonts/urbanist-latin-wght-italic-BOChW9eM.woff2",
+      "fonts/urbanist-latin-ext-wght-normal-Bdxck5Au.woff2",
+      "fonts/urbanist-latin-ext-wght-italic-B0fWwXEP.woff2",
+      "fonts/lato-latin-400-normal-BEhtfm5r.woff2",
+      "fonts/lato-latin-700-normal-BUGMgin4.woff2",
+      "fonts/lato-latin-400-italic-Dc0B1559.woff2",
+      "fonts/lato-latin-700-italic-Jzc1y7Yy.woff2",
+      "fonts/lato-latin-ext-400-normal-CK4GAP86.woff2",
+      "fonts/lato-latin-ext-700-normal-C6gwlRgY.woff2",
+      "fonts/lato-latin-ext-400-italic-Dg-ZdBy0.woff2",
+      "fonts/lato-latin-ext-700-italic-COy6bFiU.woff2",
+      "fonts/poppins-latin-400-normal-cpxAROuN.woff2",
+      "fonts/poppins-latin-500-normal-C8OXljZJ.woff2",
+      "fonts/poppins-latin-700-normal-Qrb0O0WB.woff2",
+      "fonts/poppins-latin-400-italic-B4GYq972.woff2",
+      "fonts/poppins-latin-500-italic-o28Otv0U.woff2",
+      "fonts/poppins-latin-700-italic-RKf6esGj.woff2",
+      "fonts/poppins-latin-ext-400-normal-by3JarPu.woff2",
+      "fonts/poppins-latin-ext-500-normal-CK-6C4Hw.woff2",
+      "fonts/poppins-latin-ext-700-normal-cby-RkWa.woff2",
+      "fonts/poppins-latin-ext-400-italic-D4M8lIzc.woff2",
+      "fonts/poppins-latin-ext-500-italic-f1HubyB2.woff2",
+      "fonts/poppins-latin-ext-700-italic-BW-xMzBf.woff2"
     ]
   },
   "node_modules/@editorjs/editorjs/dist/editorjs.mjs": {
@@ -87,5 +199,213 @@
     "name": "editorjs",
     "src": "node_modules/@editorjs/editorjs/dist/editorjs.mjs",
     "isDynamicEntry": true
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-italic.woff2": {
+    "file": "fonts/inter-latin-ext-wght-italic-DXRc8EdG.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2": {
+    "file": "fonts/inter-latin-ext-wght-normal-D1UEuuI2.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-italic.woff2": {
+    "file": "fonts/inter-latin-wght-italic-DQ8weT7a.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "fonts/inter-latin-wght-normal-B-_oQOMI.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-ext-wght-italic.woff2": {
+    "file": "fonts/merriweather-latin-ext-wght-italic-ClIGil6i.woff2",
+    "src": "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-ext-wght-normal.woff2": {
+    "file": "fonts/merriweather-latin-ext-wght-normal-BZx4mOJf.woff2",
+    "src": "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-italic.woff2": {
+    "file": "fonts/merriweather-latin-wght-italic-BcExiaCi.woff2",
+    "src": "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-normal.woff2": {
+    "file": "fonts/merriweather-latin-wght-normal-BovdrKvB.woff2",
+    "src": "node_modules/@fontsource-variable/merriweather/files/merriweather-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-italic.woff2": {
+    "file": "fonts/montserrat-latin-ext-wght-italic-C8utfXoj.woff2",
+    "src": "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2": {
+    "file": "fonts/montserrat-latin-ext-wght-normal-BsZE-iaG.woff2",
+    "src": "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-italic.woff2": {
+    "file": "fonts/montserrat-latin-wght-italic-jzfX-GOl.woff2",
+    "src": "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2": {
+    "file": "fonts/montserrat-latin-wght-normal-l_AIctKy.woff2",
+    "src": "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/nunito/files/nunito-latin-ext-wght-italic.woff2": {
+    "file": "fonts/nunito-latin-ext-wght-italic-CmZo11nB.woff2",
+    "src": "node_modules/@fontsource-variable/nunito/files/nunito-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/nunito/files/nunito-latin-ext-wght-normal.woff2": {
+    "file": "fonts/nunito-latin-ext-wght-normal-CXYtwYOx.woff2",
+    "src": "node_modules/@fontsource-variable/nunito/files/nunito-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-italic.woff2": {
+    "file": "fonts/nunito-latin-wght-italic-ZB3Aladm.woff2",
+    "src": "node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2": {
+    "file": "fonts/nunito-latin-wght-normal-BzFMHfZw.woff2",
+    "src": "node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-ext-wght-italic.woff2": {
+    "file": "fonts/open-sans-latin-ext-wght-italic-CT8UZlj2.woff2",
+    "src": "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-ext-wght-normal.woff2": {
+    "file": "fonts/open-sans-latin-ext-wght-normal-DPNHYqvY.woff2",
+    "src": "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-italic.woff2": {
+    "file": "fonts/open-sans-latin-wght-italic-Bf1Hxpwk.woff2",
+    "src": "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2": {
+    "file": "fonts/open-sans-latin-wght-normal-CWNzRldh.woff2",
+    "src": "node_modules/@fontsource-variable/open-sans/files/open-sans-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/raleway/files/raleway-latin-ext-wght-italic.woff2": {
+    "file": "fonts/raleway-latin-ext-wght-italic-MbfTa5YI.woff2",
+    "src": "node_modules/@fontsource-variable/raleway/files/raleway-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/raleway/files/raleway-latin-ext-wght-normal.woff2": {
+    "file": "fonts/raleway-latin-ext-wght-normal-CwtNDoQR.woff2",
+    "src": "node_modules/@fontsource-variable/raleway/files/raleway-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/raleway/files/raleway-latin-wght-italic.woff2": {
+    "file": "fonts/raleway-latin-wght-italic-RigrtYt2.woff2",
+    "src": "node_modules/@fontsource-variable/raleway/files/raleway-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2": {
+    "file": "fonts/raleway-latin-wght-normal-CSF1BaNN.woff2",
+    "src": "node_modules/@fontsource-variable/raleway/files/raleway-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/roboto/files/roboto-latin-ext-wght-italic.woff2": {
+    "file": "fonts/roboto-latin-ext-wght-italic-BdF9m8sc.woff2",
+    "src": "node_modules/@fontsource-variable/roboto/files/roboto-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/roboto/files/roboto-latin-ext-wght-normal.woff2": {
+    "file": "fonts/roboto-latin-ext-wght-normal-DYIxWhlt.woff2",
+    "src": "node_modules/@fontsource-variable/roboto/files/roboto-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-italic.woff2": {
+    "file": "fonts/roboto-latin-wght-italic-BZYj8CJm.woff2",
+    "src": "node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2": {
+    "file": "fonts/roboto-latin-wght-normal-ccAYIvAh.woff2",
+    "src": "node_modules/@fontsource-variable/roboto/files/roboto-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-ext-wght-italic.woff2": {
+    "file": "fonts/urbanist-latin-ext-wght-italic-B0fWwXEP.woff2",
+    "src": "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-ext-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-ext-wght-normal.woff2": {
+    "file": "fonts/urbanist-latin-ext-wght-normal-Bdxck5Au.woff2",
+    "src": "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-ext-wght-normal.woff2"
+  },
+  "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-wght-italic.woff2": {
+    "file": "fonts/urbanist-latin-wght-italic-BOChW9eM.woff2",
+    "src": "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-wght-italic.woff2"
+  },
+  "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2": {
+    "file": "fonts/urbanist-latin-wght-normal-D69JTELx.woff2",
+    "src": "node_modules/@fontsource-variable/urbanist/files/urbanist-latin-wght-normal.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-400-italic.woff2": {
+    "file": "fonts/lato-latin-400-italic-Dc0B1559.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-400-italic.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2": {
+    "file": "fonts/lato-latin-400-normal-BEhtfm5r.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-700-italic.woff2": {
+    "file": "fonts/lato-latin-700-italic-Jzc1y7Yy.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-700-italic.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-700-normal.woff2": {
+    "file": "fonts/lato-latin-700-normal-BUGMgin4.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-ext-400-italic.woff2": {
+    "file": "fonts/lato-latin-ext-400-italic-Dg-ZdBy0.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-ext-400-italic.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-ext-400-normal.woff2": {
+    "file": "fonts/lato-latin-ext-400-normal-CK4GAP86.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-ext-700-italic.woff2": {
+    "file": "fonts/lato-latin-ext-700-italic-COy6bFiU.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-ext-700-italic.woff2"
+  },
+  "node_modules/@fontsource/lato/files/lato-latin-ext-700-normal.woff2": {
+    "file": "fonts/lato-latin-ext-700-normal-C6gwlRgY.woff2",
+    "src": "node_modules/@fontsource/lato/files/lato-latin-ext-700-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-400-italic.woff2": {
+    "file": "fonts/poppins-latin-400-italic-B4GYq972.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-400-italic.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2": {
+    "file": "fonts/poppins-latin-400-normal-cpxAROuN.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-500-italic.woff2": {
+    "file": "fonts/poppins-latin-500-italic-o28Otv0U.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-500-italic.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2": {
+    "file": "fonts/poppins-latin-500-normal-C8OXljZJ.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-500-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-700-italic.woff2": {
+    "file": "fonts/poppins-latin-700-italic-RKf6esGj.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-700-italic.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2": {
+    "file": "fonts/poppins-latin-700-normal-Qrb0O0WB.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-ext-400-italic.woff2": {
+    "file": "fonts/poppins-latin-ext-400-italic-D4M8lIzc.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-400-italic.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-ext-400-normal.woff2": {
+    "file": "fonts/poppins-latin-ext-400-normal-by3JarPu.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-400-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-ext-500-italic.woff2": {
+    "file": "fonts/poppins-latin-ext-500-italic-f1HubyB2.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-500-italic.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-ext-500-normal.woff2": {
+    "file": "fonts/poppins-latin-ext-500-normal-CK-6C4Hw.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-500-normal.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-ext-700-italic.woff2": {
+    "file": "fonts/poppins-latin-ext-700-italic-BW-xMzBf.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-700-italic.woff2"
+  },
+  "node_modules/@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2": {
+    "file": "fonts/poppins-latin-ext-700-normal-cby-RkWa.woff2",
+    "src": "node_modules/@fontsource/poppins/files/poppins-latin-ext-700-normal.woff2"
   }
 }

@@ -84,7 +84,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
       cpSync(path, target);
     }
     const cli = cliContract();
-    const mcp = json("docs/machine-contract/mcp-v2.json");
+    const mcp = json("docs/machine-contract/mcp-v3.json");
     const index = { kind: "kumwe-release-documentation-index", contractVersion: "1.0.0", release: version,
       sourceCommit: commit, referenceModelSha256: sha(read("resources/release/documentation.json")),
       verification: model.verification.map((command) => ({ command: `composer ${command}`, result: "passed" })),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Studio\Application\Rendering;
 
+use Kumwe\Producer\Render\CompositionRenderer;
 use Kumwe\Producer\Render\RenderException;
 use Kumwe\Producer\Render\RenderResult;
 use Kumwe\Producer\Schema\StudioContractResources;
@@ -27,6 +28,44 @@ final class StudioRenderResultAdmission
      * @since  2.0.0
      */
     private static ?array $families = null;
+
+    /**
+     * Studio publishes motion through scoped CSS with reduced-motion protection. The editor runtime
+     * can replay it, but a public page needs no script to do so. Only discharge a typed motion
+     * request that Producer actually compiled for this node. All other requests must be published.
+     *
+     * @param   RenderResult  $result  Exact Producer output before script admission.
+     *
+     * @return  RenderResult  Same HTML and CSS with only supported script requests.
+     *
+     * @throws  RenderException  For uncompiled motion or an unpublished enhancement family.
+     *
+     * @since   2.0.0
+     */
+    public static function forPage(RenderResult $result): RenderResult
+    {
+        if (in_array('motion', $result->enhancementNames(), true)) {
+            preg_match_all('/@keyframes studio-(s[0-9a-f]{2,480})\{/', $result->css, $matches);
+            $compiled = array_fill_keys($matches[1], true);
+            $scripts = [];
+            foreach ($result->enhancements as $request) {
+                if (
+                    $request->kind === 'motion'
+                    && isset($compiled[$request->scope])
+                    && CompositionRenderer::scopeFor($request->nodeId) === $request->scope
+                    && array_keys($request->details) === ['animation']
+                    && in_array($request->details['animation'], ['fade', 'slide', 'scale', 'parallax'], true)
+                ) {
+                    continue;
+                }
+                $scripts[] = $request;
+            }
+            $result = new RenderResult($result->html, $result->css, $scripts);
+        }
+        self::assertSupported($result);
+
+        return $result;
+    }
 
     /**
      * Refuse a result declaring an enhancement the pinned runtime does not implement.

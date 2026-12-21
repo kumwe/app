@@ -47,7 +47,12 @@ final class StudioCoreCatalogTest extends TestCase
         self::assertTrue($catalog->hasBlock('studio.core/section'));
         self::assertFalse($catalog->hasBlock('core/field-text'));
         self::assertTrue($catalog->hasPattern('studio.pattern/faq'));
-        self::assertFalse($catalog->hasPattern('studio.pattern/hero'));
+        self::assertTrue($catalog->hasPattern('studio.pattern/hero'));
+        self::assertCount(10, $catalog->patterns);
+        self::assertCount(6, $catalog->hostedPatterns);
+        self::assertSame(['studio.core/section'], $catalog->patternRootTypes['studio.pattern/hero']);
+        self::assertSame(['studio.core/accordion'], $catalog->patternRootTypes['studio.pattern/faq']);
+        self::assertArrayNotHasKey('studio.pattern/faq', $catalog->hostedPatterns);
         self::assertFalse($catalog->hasPattern('core/pattern-empty-section'));
         $coordinates = $catalog->blockCoordinates();
         self::assertCount(count($catalog->blocks), $coordinates);
@@ -68,11 +73,18 @@ final class StudioCoreCatalogTest extends TestCase
             StudioLayoutBlockRenderer::BLOCK_TYPES,
             array_keys($catalog->layoutDefinitions),
         );
-        foreach ($catalog->layoutDefinitions as $definition) {
+        self::assertTrue($catalog->coreLayout->includeProductionContent);
+        self::assertTrue($catalog->coreLayout->includeProductionPresentation);
+        foreach ($catalog->layoutDefinitions as $type => $definition) {
+            $nativeChildren = $catalog->productionDefinitions[$type]->slots[0]->accepts->types;
             self::assertEqualsCanonicalizing(
-                array_merge(StudioLayoutBlockRenderer::BLOCK_TYPES, StudioContentFieldBlockRenderer::BLOCK_TYPES),
+                array_merge($nativeChildren, StudioContentFieldBlockRenderer::BLOCK_TYPES),
                 $definition->slots[0]->accepts->types,
             );
+            self::assertObjectHasProperty('design', $definition->propertySchema->properties);
+            self::assertCount(50, $definition->slots[0]->accepts->types);
+            self::assertContains('studio.core/heading', $definition->slots[0]->accepts->types);
+            self::assertNotContains('studio.core/tab', $definition->slots[0]->accepts->types);
             self::assertEquals($catalog->coreLayout->rendererRequirements, $definition->rendererRequirements);
         }
     }
@@ -96,9 +108,16 @@ final class StudioCoreCatalogTest extends TestCase
             'stale lock' => $definition->revision = 'layout-section-r1',
             'missing layout' => array_pop($record->layoutDefinitions),
             'extra host type' => $record->coreLayout->acceptedChildTypes[] = 'vendor/card',
-            'widened slot' => $definition->slots[0]->accepts->types[] = 'studio.core/heading',
+            'widened slot' => $definition->slots[0]->accepts->types[] = 'studio.core/tab',
             'wrong slot' => $definition->slots[0]->id = 'other',
             'different renderer' => $definition->rendererRequirements[0]->capability = 'vendor/layout',
+            'disabled presentation' => $record->coreLayout->includeProductionPresentation = false,
+            'disabled production content' => $record->coreLayout->includeProductionContent = false,
+            'unknown root' => $record->patternRootTypes->{'studio.pattern/hero'} = ['vendor/card'],
+            'missing pattern' => array_pop($record->hostedPatterns),
+            'stale pattern lock' => $record->hostedPatterns[0]->blockDependencies[0]->revision = 'stale',
+            'stale pattern revision' => $record->hostedPatterns[0]->revision = 'stale',
+            'shadowed native pattern' => $record->hostedPatterns[0]->version = '1.0.0',
         };
 
         $this->expectException(RuntimeException::class);
@@ -116,6 +135,8 @@ final class StudioCoreCatalogTest extends TestCase
     {
         $drifts = [
             'stale lock', 'missing layout', 'extra host type', 'widened slot', 'wrong slot', 'different renderer',
+            'disabled production content', 'unknown root', 'missing pattern', 'stale pattern lock',
+            'shadowed native pattern', 'stale pattern revision', 'disabled presentation',
         ];
         foreach ($drifts as $drift) {
             yield $drift => [$drift];

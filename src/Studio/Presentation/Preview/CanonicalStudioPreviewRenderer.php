@@ -16,6 +16,7 @@ use Kumwe\App\Studio\Application\Preview\StudioPreviewRenderer;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewStylesheet;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioRenderResultAdmission;
+use Kumwe\App\Studio\Application\Website\StudioWebsite;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewDraft;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewIdentity;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewRenderedDocument;
@@ -38,6 +39,7 @@ final readonly class CanonicalStudioPreviewRenderer implements StudioPreviewRend
      * @param  StudioPreviewBindingResolver  $bindings        Host-owned Content binding evaluator.
      * @param  StudioPublishedTheme          $theme           Live trusted public-theme projection.
      * @param  string                        $siteIdentifier  Site whose canonical theme is configured.
+     * @param  ?StudioWebsite                $website         Shared website defaults for native blocks.
      *
      * @since  2.0.0
      */
@@ -47,6 +49,7 @@ final readonly class CanonicalStudioPreviewRenderer implements StudioPreviewRend
         private StudioPreviewBindingResolver $bindings,
         private StudioPublishedTheme $theme,
         private string $siteIdentifier,
+        private ?StudioWebsite $website = null,
     ) {
     }
 
@@ -97,9 +100,14 @@ final readonly class CanonicalStudioPreviewRenderer implements StudioPreviewRend
             : 'expanded';
         $result = (new CompositionRenderer($this->blocks->registry($viewport)))->renderDocument(
             $document,
-            $this->bindings->renderContext($site, $values, $identity['markerMap']),
+            $this->bindings->renderContext(
+                $site,
+                $values,
+                $identity['markerMap'],
+                $this->website?->current()->style,
+            ),
         );
-        StudioRenderResultAdmission::assertSupported($result);
+        $result = StudioRenderResultAdmission::forPage($result);
         $path = '/administrator/studio/preview';
         $page = $this->pages->renderPreview(
             'page',

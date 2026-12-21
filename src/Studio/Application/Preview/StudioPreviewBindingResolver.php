@@ -17,8 +17,8 @@ use stdClass;
  * One binding policy for both authenticated previews and the public Studio renderer.
  *
  * Entry fields and registered context values come only from {@see StudioPreviewBindingValues}; static
- * values are already part of the schema-admitted Blueprint. Resource/query sources and contributed
- * transforms remain unresolved until a separately authorized host registry implements them.
+ * values are already part of the schema-admitted Blueprint. Only the native collection query can list content, and
+ * it reads the public index, even in an authenticated preview.
  *
  * @since  2.0.0
  */
@@ -29,21 +29,24 @@ final readonly class StudioPreviewBindingResolver
      *
      * @param  ?MediaStorage              $media      Site-aware storage, absent on text-only hosts.
      * @param  StudioMediaAssetProjector  $projector  Canonical asset digest and metadata.
+     * @param  ?StudioContentCollection   $content    Site-scoped, public-only collections.
      *
      * @since  2.0.0
      */
     public function __construct(
         private ?MediaStorage $media = null,
         private StudioMediaAssetProjector $projector = new StudioMediaAssetProjector(),
+        private ?StudioContentCollection $content = null,
     ) {
     }
 
     /**
      * Both surfaces must use the same renderer profile, exact dependencies and authorized values.
      *
-     * @param   SiteContext                 $site     Trusted owning site.
-     * @param   StudioPreviewBindingValues  $values   Authorized entry and context values.
-     * @param   array<string, string>|null  $markers  Exact marker to node inventory for a preview.
+     * @param   SiteContext                 $site       Trusted owning site.
+     * @param   StudioPreviewBindingValues  $values     Authorized entry and context values.
+     * @param   array<string, string>|null  $markers    Exact marker to node inventory for a preview.
+     * @param   ?stdClass                   $siteStyle  Validated Website defaults for Producer's native styles.
      *
      * @return  RenderContext  Producer settings and callbacks for this document only.
      *
@@ -53,22 +56,27 @@ final readonly class StudioPreviewBindingResolver
         SiteContext $site,
         StudioPreviewBindingValues $values,
         ?array $markers = null,
+        ?stdClass $siteStyle = null,
     ): RenderContext {
+        $reader = $this->content?->reader($site);
+
         return new RenderContext(
-            resolveBinding: fn (stdClass $node, string $port) => $this->resolve($node, $port, $values),
+            resolveBinding: fn (stdClass $node, string $port) => $this->resolve($node, $port, $values, $reader),
             resolveMedia: fn (stdClass $reference) => $this->media($site, $reference, $values),
             previewMarkerMap: $markers,
             policy: RenderPolicy::RequireRegistered,
             visualStyles: true,
+            siteStyle: $siteStyle,
         );
     }
 
     /**
      * Resolve the exact port the registered renderer requested, including native Studio blocks.
      *
-     * @param   stdClass                    $node    Schema-admitted Blueprint node.
-     * @param   string                      $port    Exact port requested by the Producer renderer.
-     * @param   StudioPreviewBindingValues  $values  Trusted host-owned value namespaces.
+     * @param   stdClass                        $node    Schema-admitted Blueprint node.
+     * @param   string                          $port    Exact port requested by the Producer renderer.
+     * @param   StudioPreviewBindingValues      $values  Trusted host-owned value namespaces.
+     * @param   ?StudioContentCollectionReader  $reader  Public index for the render decision.
      *
      * @return  BindingResolution  Plain JSON value, hidden result, or closed unresolved result.
      *
@@ -78,6 +86,7 @@ final readonly class StudioPreviewBindingResolver
         stdClass $node,
         string $port,
         StudioPreviewBindingValues $values,
+        ?StudioContentCollectionReader $reader = null,
     ): BindingResolution {
         $bindings = $node->bindings ?? null;
         $binding = $bindings instanceof stdClass ? $bindings->{$port} ?? null : null;
@@ -91,6 +100,9 @@ final readonly class StudioPreviewBindingResolver
         $source = $binding->source ?? null;
         if (!$source instanceof stdClass || !is_string($source->kind ?? null)) {
             return self::failed($binding);
+        }
+        if ($reader !== null && StudioContentCollection::supports($node, $port, $source)) {
+            return BindingResolution::available($reader->references());
         }
         [$found, $value] = match ($source->kind) {
             'entry-field' => self::entryField($source, $values->entry()),

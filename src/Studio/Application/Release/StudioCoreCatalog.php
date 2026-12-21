@@ -45,6 +45,8 @@ final readonly class StudioCoreCatalog
      * @param  array<string, stdClass>  $productionDefinitions  Native website blocks indexed by type.
      * @param  list<stdClass>           $blocks             `{type, version, revision}` locks in type order.
      * @param  list<stdClass>           $patterns           `{id, version, revision}` references in identifier order.
+     * @param  array<string, list<string>>  $patternRootTypes  Native pattern roots keyed by identifier.
+     * @param  array<string, stdClass>  $hostedPatterns  Versions that lock the App layout family, keyed by ID.
      *
      * @since  2.0.0
      */
@@ -55,6 +57,8 @@ final readonly class StudioCoreCatalog
         public array $productionDefinitions,
         public array $blocks,
         public array $patterns,
+        public array $patternRootTypes,
+        public array $hostedPatterns,
     ) {
     }
 
@@ -89,6 +93,10 @@ final readonly class StudioCoreCatalog
             || $decoded->blocks === []
             || !is_array($decoded->patterns ?? null)
             || !array_is_list($decoded->patterns)
+            || $decoded->patterns === []
+            || !($decoded->patternRootTypes ?? null) instanceof stdClass
+            || !is_array($decoded->hostedPatterns ?? null)
+            || !array_is_list($decoded->hostedPatterns)
         ) {
             throw new RuntimeException('The Studio core catalog record does not describe the pinned release.');
         }
@@ -117,13 +125,19 @@ final readonly class StudioCoreCatalog
             $definitions[$type] = $definition;
         }
 
+        $layouts = self::layouts($decoded->coreLayout, $decoded->layoutDefinitions, $blocks, $definitions);
+        $patterns = self::coordinates($decoded->patterns, 'id');
+        $roots = self::patternRoots($decoded->patternRootTypes, $patterns, $definitions);
+
         return new self(
             $release,
             $decoded->coreLayout,
-            self::layouts($decoded->coreLayout, $decoded->layoutDefinitions, $blocks),
+            $layouts,
             $definitions,
             $blocks,
-            self::coordinates($decoded->patterns, 'id'),
+            $patterns,
+            $roots,
+            self::hostedPatterns($decoded->hostedPatterns, $patterns, $roots, $layouts + $definitions),
         );
     }
 
@@ -235,6 +249,7 @@ final readonly class StudioCoreCatalog
      * @param   stdClass        $options      Core layout options declared to the hosted session.
      * @param   list<mixed>     $definitions  Package-generated layout definitions.
      * @param   list<stdClass>  $blocks       Validated block locks.
+     * @param   array<string, stdClass>  $production  Native block definitions keyed by type.
      *
      * @return  array<string, stdClass>  Exact registered definitions keyed by layout type.
      *
@@ -242,12 +257,37 @@ final readonly class StudioCoreCatalog
      *
      * @since   2.0.0
      */
-    private static function layouts(stdClass $options, array $definitions, array $blocks): array
-    {
+    private static function layouts(
+        stdClass $options,
+        array $definitions,
+        array $blocks,
+        array $production,
+    ): array {
         $fields = StudioContentFieldBlockRenderer::BLOCK_TYPES;
         sort($fields, SORT_STRING);
         $types = StudioLayoutBlockRenderer::BLOCK_TYPES;
-        $accepted = array_merge($fields, $types);
+        // Studio excludes children that require a specific parent (e.g. a tab).
+        // Use the production slot, not every block that the session can lock.
+        $native = [];
+        foreach ($types as $type) {
+            $slots = $production[$type]->slots ?? null;
+            $slot = is_array($slots) && count($slots) === 1 ? $slots[0] ?? null : null;
+            $accepts = $slot instanceof stdClass ? $slot->accepts ?? null : null;
+            $children = $accepts instanceof stdClass ? $accepts->types ?? null : null;
+            if (!is_array($children) || !array_is_list($children) || $children === []) {
+                throw new RuntimeException('Missing Studio production layout slot.');
+            }
+            if ($native !== [] && $native !== $children) {
+                throw new RuntimeException('Inconsistent Studio production layout slots.');
+            }
+            $native = $children;
+        }
+        foreach ($native as $child) {
+            if (!is_string($child) || !isset($production[$child])) {
+                throw new RuntimeException('Unknown Studio production layout child.');
+            }
+        }
+        $accepted = array_merge($fields, $native);
         sort($accepted, SORT_STRING);
         $requirements = [
             (object) ['surface' => 'web', 'capability' => 'core.renderer/layout', 'versions' => '^1.0.0'],
@@ -255,7 +295,9 @@ final readonly class StudioCoreCatalog
         ];
         $renderers = CanonicalJson::stringify($requirements);
         if (
-            ($options->acceptedChildTypes ?? null) !== $fields
+            ($options->includeProductionContent ?? null) !== true
+            || ($options->includeProductionPresentation ?? null) !== true
+            || ($options->acceptedChildTypes ?? null) !== $fields
             || CanonicalJson::stringify($options->rendererRequirements ?? null) !== $renderers
             || count($definitions) !== count($types)
         ) {
@@ -294,6 +336,10 @@ final readonly class StudioCoreCatalog
                 || !$slot instanceof stdClass
                 || ($slot->id ?? null) !== ($local === 'section' ? 'content' : 'items')
                 || !$accepts instanceof stdClass || ($accepts->types ?? null) !== $accepted
+                || CanonicalJson::stringify($definition->propertySchema ?? null)
+                    !== CanonicalJson::stringify($production[$type]->propertySchema ?? null)
+                || CanonicalJson::stringify($definition->propertyControls ?? null)
+                    !== CanonicalJson::stringify($production[$type]->propertyControls ?? null)
                 || CanonicalJson::stringify($definition->rendererRequirements ?? null) !== $renderers
             ) {
                 throw new RuntimeException('The Studio core layout definition disagrees with its target or lock.');
@@ -303,6 +349,106 @@ final readonly class StudioCoreCatalog
         }
 
         return $layouts;
+    }
+
+    /**
+     * Admit only root types present in this release's production block catalog.
+     *
+     * @param   stdClass  $roots  Pattern to native root types.
+     * @param   list<stdClass>  $patterns  Native pattern coordinates.
+     * @param   array<string, stdClass>  $blocks  Native definitions by type.
+     *
+     * @return  array<string, list<string>>  Root types by native pattern ID.
+     *
+     * @since   2.0.0
+     */
+    private static function patternRoots(stdClass $roots, array $patterns, array $blocks): array
+    {
+        $result = [];
+        foreach ($patterns as $pattern) {
+            $id = $pattern->id;
+            $types = is_string($id) ? $roots->{$id} ?? null : null;
+            if (!is_string($id) || !is_array($types) || !array_is_list($types) || $types === []) {
+                throw new RuntimeException('Missing Studio pattern roots.');
+            }
+            foreach ($types as $type) {
+                if (!is_string($type) || !isset($blocks[$type])) {
+                    throw new RuntimeException('Unknown Studio pattern root.');
+                }
+                $result[$id][] = $type;
+            }
+        }
+        if (count($result) !== count(get_object_vars($roots))) {
+            throw new RuntimeException('Unexpected Studio pattern roots.');
+        }
+
+        return $result;
+    }
+
+    /**
+     * Check the alternate version against its native roots and every exact hosted block lock.
+     *
+     * @param   list<mixed>  $documents  Package-derived pattern documents.
+     * @param   list<stdClass>  $patterns  Native coordinates.
+     * @param   array<string, list<string>>  $roots  Root types by pattern ID.
+     * @param   array<string, stdClass>  $blocks  Hosted definitions by type.
+     *
+     * @return  array<string, stdClass>  Alternate pattern documents keyed by native ID.
+     *
+     * @since   2.0.0
+     */
+    private static function hostedPatterns(array $documents, array $patterns, array $roots, array $blocks): array
+    {
+        $section = $blocks['studio.core/section']->revision ?? null;
+        if (!is_string($section)) {
+            throw new RuntimeException('The Studio hosted pattern family is unavailable.');
+        }
+        $family = substr($section, strlen('layout-section-'));
+        $native = array_column($patterns, null, 'id');
+        $hosted = [];
+        foreach ($documents as $document) {
+            $id = $document instanceof stdClass ? $document->id ?? null : null;
+            if (
+                !$document instanceof stdClass || !is_string($id) || !isset($native[$id]) || isset($hosted[$id])
+                || ($document->kind ?? null) !== 'pattern'
+                || !($document->owner ?? null) instanceof stdClass
+                || ($document->owner->id ?? null) !== 'studio.core/blocks'
+                || !is_string($native[$id]->version)
+                || ($document->version ?? null) !== $native[$id]->version . '-layout.' . $family
+                || !is_string($native[$id]->revision)
+                || ($document->revision ?? null) !== $native[$id]->revision . '-' . $family
+                || !is_array($document->roots ?? null) || array_column($document->roots, 'type') !== $roots[$id]
+                || !is_array($document->blockDependencies ?? null)
+            ) {
+                throw new RuntimeException('Inconsistent Studio hosted pattern.');
+            }
+            $types = [];
+            foreach ($document->blockDependencies as $lock) {
+                $type = $lock instanceof stdClass ? $lock->type ?? null : null;
+                if (
+                    !is_string($type) || !isset($blocks[$type]) || isset($types[$type])
+                    || ($lock->version ?? null) !== $blocks[$type]->version
+                    || ($lock->revision ?? null) !== $blocks[$type]->revision
+                ) {
+                    throw new RuntimeException('Inconsistent Studio hosted pattern dependency.');
+                }
+                $types[$type] = true;
+            }
+            if (
+                array_diff($roots[$id], array_keys($types)) !== []
+                || array_intersect(array_keys($types), StudioLayoutBlockRenderer::BLOCK_TYPES) === []
+            ) {
+                throw new RuntimeException('Incomplete Studio hosted pattern dependencies.');
+            }
+            $hosted[$id] = $document;
+        }
+        foreach ($roots as $id => $types) {
+            if (!isset($hosted[$id]) && array_intersect($types, StudioLayoutBlockRenderer::BLOCK_TYPES) !== []) {
+                throw new RuntimeException('Missing Studio hosted pattern.');
+            }
+        }
+
+        return $hosted;
     }
 
     /**

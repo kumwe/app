@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import { gotoAfterRuntimeConvergence } from './support/runtime-convergence';
+import { publishContentDraft, revealContentControls } from './support/studio-authoring';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL ?? 'browser-administrator@kumwe.test';
 const administratorPassword = process.env.KUMWE_BROWSER_ADMIN_PASSWORD ?? 'browser administrator password';
@@ -1227,8 +1228,8 @@ test.describe('authenticated administrator', () => {
     await page.getByRole('button', { name: 'Create draft' }).click();
     await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/);
 
-    await page.getByRole('button', { name: 'Move to Review' }).click();
-    await page.getByRole('button', { name: 'Move to Published' }).click();
+    await revealContentControls(page);
+    await publishContentDraft(page);
     await expect(page.getByRole('link', { name: 'View page' })).toHaveAttribute('href', `/${slug}`);
 
     await page.goto('/administrator/navigation');

@@ -394,6 +394,26 @@ php bin/kumwe settings update \
 
 Presentation options omitted from an update retain their current database values. Use `--presentation-footer=TEXT` for the public footer, `--presentation-schemes-json='[...]'` to replace the reusable validated scheme list, or `--presentation-json='{...}'` to replace the complete presentation object returned by `settings get`. Only browser-managed site settings belong here. Change database, Redis, proxy, release, and secret configuration through the deployment environment.
 
+### Studio Website design
+
+Use a CLI token with `settings.manage` for the public site. This example reads the existing design, changes
+only the footer and publishes it at the revision just read. It uses `jq` to preserve the complete
+[Website envelope](machine-contract/README.md#studio-website-design). The argument file must be an
+absolute path readable only by its owner.
+
+```bash
+(
+  set -euo pipefail
+  umask 077
+  profile="$(mktemp)"
+  trap 'rm -f "$profile"' EXIT
+  php bin/kumwe studio-website get --site=corporate --token-file=/run/secrets/kumwe-operator-token |
+    jq '.styleJson |= (fromjson | .footer = "Contact us" | tojson)' > "$profile"
+  php bin/kumwe studio-website update --site=corporate --token-file=/run/secrets/kumwe-operator-token \
+    --argument-file="$profile"
+)
+```
+
 ## Users, groups, and grants
 
 Ordinary `users.manage` tokens retain their reads. For identity changes, including `token:create` with

@@ -116,8 +116,8 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
     /**
      * Return the draft a contextual Content authoring session was handed for one stored Blueprint revision.
      *
-     * Only a contextual Content authoring session is handed a derived default, and only for a stored empty
-     * draft whose model lock is the session target's projected model. Every other session, a refused or
+     * Reproduce the authorized editing locks, any derived default for an empty layout, and native page
+     * links before the preview host compares the exact draft digest. Every other session, a refused or
      * unprojectable target, and a model mismatch return `$draft` unchanged, so the caller's identity check
      * refuses exactly as it would without presentation.
      *
@@ -153,16 +153,18 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
                 $document,
                 \Kumwe\App\Studio\Application\Projection\StudioPageProjection::values($values),
             );
-
-            return new StudioPreviewDraft($draft->siteIdentifier, $document);
+        } else {
+            $document = StudioContentDefaultComposition::presented(
+                $document,
+                $model,
+                $this->catalog->renderableBlockLocks(),
+            );
         }
-        $presented = StudioContentDefaultComposition::presented(
-            $document,
-            $model,
-            $this->catalog->renderableBlockLocks(),
-        );
 
-        return $presented === $document ? $draft : new StudioPreviewDraft($draft->siteIdentifier, $presented);
+        return new StudioPreviewDraft(
+            $draft->siteIdentifier,
+            $this->catalog->editingBlueprint($document, $snapshot->permissions),
+        );
     }
 
     /**

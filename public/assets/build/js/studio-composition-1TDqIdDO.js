@@ -1,12 +1,12 @@
-import { c as A$11, d as b$15, f as j$12, h as r$25, l as D$11, m as i$25, p as w$15, s as i$26, u as E$13 } from "./reveal-validation-ZX834UuX.js";
-import { n as canonicalStringify, r as utf8ByteLength, t as computePreviewDraftDigest } from "./preview-identity-Cq_snQSX.js";
-import { t as __vitePreload } from "./administrator-DihWtyny.js";
+import { c as A$10, d as b$15, f as j$9, g as r$25, h as i$25, l as D$11, p as w$15, s as i$26, u as E$12 } from "./reveal-validation-D6Ok7_Mn.js";
+import { i as utf8ByteLength, n as canonicalStringify, r as canonicalUtf8Bytes, t as computePreviewDraftDigest } from "./preview-identity-DsVOpjQX.js";
+import { t as __vitePreload } from "./administrator-DFmxNqF0.js";
 // node_modules/lit-html/directive-helpers.js
 /**
 * @license
 * Copyright 2020 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
-*/ var { I: t$14 } = j$12, r$24 = (o) => void 0 === o.strings, m$15 = {}, p$17 = (o, t = m$15) => o._$AH = t;
+*/ var { I: t$14 } = j$9, r$24 = (o) => void 0 === o.strings, m$15 = {}, p$17 = (o, t = m$15) => o._$AH = t;
 // node_modules/lit-html/directive.js
 /**
 * @license
@@ -45,13 +45,13 @@ var i$23 = class {
 * @license
 * Copyright 2017 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
-*/ var s$21 = (i, t) => {
+*/ var s$20 = (i, t) => {
 	const e = i._$AN;
 	if (void 0 === e) return !1;
-	for (const i of e) i._$AO?.(t, !1), s$21(i, t);
+	for (const i of e) i._$AO?.(t, !1), s$20(i, t);
 	return !0;
 };
-var o$21 = (i) => {
+var o$20 = (i) => {
 	let t, e;
 	do {
 		if (void 0 === (t = i._$AM)) break;
@@ -67,18 +67,18 @@ var r$23 = (i) => {
 	}
 };
 function h$14(i) {
-	void 0 !== this._$AN ? (o$21(this), this._$AM = i, r$23(this)) : this._$AM = i;
+	void 0 !== this._$AN ? (o$20(this), this._$AM = i, r$23(this)) : this._$AM = i;
 }
 function n$23(i, t = !1, e = 0) {
 	const r = this._$AH, h = this._$AN;
-	if (void 0 !== h && 0 !== h.size) if (t) if (Array.isArray(r)) for (let i = e; i < r.length; i++) s$21(r[i], !1), o$21(r[i]);
-	else null != r && (s$21(r, !1), o$21(r));
-	else s$21(this, i);
+	if (void 0 !== h && 0 !== h.size) if (t) if (Array.isArray(r)) for (let i = e; i < r.length; i++) s$20(r[i], !1), o$20(r[i]);
+	else null != r && (s$20(r, !1), o$20(r));
+	else s$20(this, i);
 }
 var c$20 = (i) => {
 	i.type == t$13.CHILD && (i._$AP ??= n$23, i._$AQ ??= h$14);
 };
-var f$18 = class extends i$23 {
+var f$16 = class extends i$23 {
 	constructor() {
 		super(...arguments), this._$AN = void 0;
 	}
@@ -86,7 +86,7 @@ var f$18 = class extends i$23 {
 		super._$AT(i, t, e), r$23(this), this.isConnected = i._$AU;
 	}
 	_$AO(i, t = !0) {
-		i !== this.isConnected && (this.isConnected = i, i ? this.reconnected?.() : this.disconnected?.()), t && (s$21(this, i), o$21(this));
+		i !== this.isConnected && (this.isConnected = i, i ? this.reconnected?.() : this.disconnected?.()), t && (s$20(this, i), o$20(this));
 	}
 	setValue(t) {
 		if (r$24(this._$Ct)) this._$Ct._$AI(t, this);
@@ -104,24 +104,24 @@ var f$18 = class extends i$23 {
 * Copyright 2020 Google LLC
 * SPDX-License-Identifier: BSD-3-Clause
 */
-var o$20 = /* @__PURE__ */ new WeakMap();
-var n$22 = e$13(class extends f$18 {
+var o$19 = /* @__PURE__ */ new WeakMap();
+var n$22 = e$13(class extends f$16 {
 	render(i) {
-		return A$11;
+		return A$10;
 	}
 	update(i, [s]) {
 		const e = s !== this.G;
-		return e && this.rt(void 0), (e || this.lt !== this.ct) && (this.G = s, this.ht = i.options?.host, this.rt(this.ct = i.element)), A$11;
+		return e && this.rt(void 0), (e || this.lt !== this.ct) && (this.G = s, this.ht = i.options?.host, this.rt(this.ct = i.element)), A$10;
 	}
 	rt(t) {
 		if (void 0 !== this.G) if (this.isConnected || (t = void 0), "function" == typeof this.G) {
 			const i = this.ht ?? globalThis;
-			let s = o$20.get(i);
-			void 0 === s && (s = /* @__PURE__ */ new WeakMap(), o$20.set(i, s)), void 0 !== s.get(this.G) && this.G.call(this.ht, void 0), s.set(this.G, t), void 0 !== t && this.G.call(this.ht, t);
+			let s = o$19.get(i);
+			void 0 === s && (s = /* @__PURE__ */ new WeakMap(), o$19.set(i, s)), void 0 !== s.get(this.G) && this.G.call(this.ht, void 0), s.set(this.G, t), void 0 !== t && this.G.call(this.ht, t);
 		} else this.G.value = t;
 	}
 	get lt() {
-		return "function" == typeof this.G ? o$20.get(this.ht ?? globalThis)?.get(this.G) : this.G?.value;
+		return "function" == typeof this.G ? o$19.get(this.ht ?? globalThis)?.get(this.G) : this.G?.value;
 	}
 	disconnected() {
 		this.lt === this.ct && this.rt(void 0);
@@ -146,8 +146,8 @@ var i$22 = e$13(class extends i$23 {
 	}
 	update(t, [s, e]) {
 		if (Array.isArray(s)) {
-			if (Array.isArray(this.ot) && this.ot.length === s.length && s.every((r, t) => r === this.ot[t])) return E$13;
-		} else if (this.ot === s) return E$13;
+			if (Array.isArray(this.ot) && this.ot.length === s.length && s.every((r, t) => r === this.ot[t])) return E$12;
+		} else if (this.ot === s) return E$12;
 		return this.ot = Array.isArray(s) ? Array.from(s) : s, this.render(s, e);
 	}
 });
@@ -157,21 +157,21 @@ function cloneContractValue(e) {
 }
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
-	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], d = cloneContractValue(o.model), f = t$12(o, c, u), m = /* @__PURE__ */ new Map();
-	for (let e of l) m.set(h$13(e.type, e.version), e);
+	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], f = cloneContractValue(o.model), m = t$12(o, c, u), h = /* @__PURE__ */ new Map();
+	for (let e of l) h.set(p$16(e.type, e.version), e);
 	let g = {
 		blueprintId: o.id,
-		definitions: m,
+		definitions: h,
 		diagnostics: u,
-		fields: f ? s$20(c.fields) : [],
-		modelCompatible: f,
-		modelReference: d
+		fields: m ? s$19(c.fields) : [],
+		modelCompatible: m,
+		modelReference: f
 	}, _ = [];
-	return p$16(o.roots, (e) => {
+	return d$17(o.roots, (e) => {
 		_.push(n$21(e, g));
 	}), cloneContractValue({
 		diagnostics: u,
-		model: d,
+		model: f,
 		nodes: _
 	});
 }
@@ -196,7 +196,7 @@ function t$12(e, t, n) {
 			expected: e.model.revision,
 			member: `revision`
 		}
-	]) i.actual !== i.expected && (r = !1, n.push(m$14(i.code, `The projected model ${i.member} {actual} does not match the Blueprint lock {expected}.`, `error`, {
+	]) i.actual !== i.expected && (r = !1, n.push(f$15(i.code, `The projected model ${i.member} {actual} does not match the Blueprint lock {expected}.`, `error`, {
 		actual: i.actual,
 		expected: i.expected,
 		member: i.member
@@ -204,15 +204,17 @@ function t$12(e, t, n) {
 	return r;
 }
 function n$21(e, t) {
-	let n = t.definitions.get(h$13(e.type, e.version))?.ports ?? [], a = new Set(n.map((e) => e.id)), o = Object.keys(e.bindings).filter((e) => !a.has(e)).sort(_$16), s = [...n.map((n) => r$22(e, n, t)), ...o.map((n) => i$21(e, n, t))];
+	let n = t.definitions.get(p$16(e.type, e.version))?.ports ?? [], a = new Set(n.map((e) => e.id)), o = Object.keys(e.bindings).filter((e) => !a.has(e)).sort(m$14), s = [...n.map((n) => r$22(e, n, t)), ...o.map((n) => i$21(e, n, t))];
 	return {
 		nodeId: e.id,
 		ports: s
 	};
 }
 function r$22(t, n, r) {
-	let i = r.modelCompatible ? r.fields.filter((e) => e.field.authoring?.hidden !== !0 && l$21(e.field, n)).map(({ field: e, fieldPath: t }) => o$19(e, t)) : [], s = t.bindings[n.id];
-	if (s === void 0) return n.required && r.diagnostics.push(m$14(`studio.binding/required-port-unbound`, `Required block port {port} is not bound to a source.`, `warning`, { port: n.id }, {
+	let i = r.modelCompatible ? r.fields.filter((e) => e.field.authoring?.hidden !== !0 && function(e, t) {
+		return c$19(e) === t.multiple && l$21(e, t.valueType);
+	}(e.field, n)).map(({ field: e, fieldPath: t }) => o$18(e, t)) : [], s = t.bindings[n.id];
+	if (s === void 0) return n.required && r.diagnostics.push(f$15(`studio.binding/required-port-unbound`, `Required block port {port} is not bound to a source.`, `warning`, { port: n.id }, {
 		artifactId: r.blueprintId,
 		nodeId: t.id
 	})), {
@@ -232,42 +234,46 @@ function r$22(t, n, r) {
 		status: `non-field-source`,
 		valueType: n.valueType
 	};
-	let p = [...s.source.fieldPath];
-	if (!r.modelCompatible) return a$18(n, s, p, i);
-	let h = c$19(r.fields, p);
-	return h === void 0 ? (r.diagnostics.push(m$14(`studio.binding/field-missing`, `Binding port {port} addresses field path {fieldPath}, which the locked model no longer declares.`, `error`, {
-		fieldPath: p.join(`.`),
+	let d = [...s.source.fieldPath];
+	if (!r.modelCompatible) return a$17(n, s, d, i);
+	let p = function(e, t) {
+		return e.find((e) => function(e, t) {
+			return e.length === t.length && e.every((e, n) => e === t[n]);
+		}(e.fieldPath, t));
+	}(r.fields, d);
+	return p === void 0 ? (r.diagnostics.push(f$15(`studio.binding/field-missing`, `Binding port {port} addresses field path {fieldPath}, which the locked model no longer declares.`, `error`, {
+		fieldPath: d.join(`.`),
 		port: n.id
 	}, {
 		artifactId: r.blueprintId,
-		fieldPath: p,
+		fieldPath: d,
 		nodeId: t.id
-	})), a$18(n, s, p, i)) : u$20(h.field) === n.multiple ? d$17(h.field, n.valueType) ? {
+	})), a$17(n, s, d, i)) : c$19(p.field) === n.multiple ? l$21(p.field, n.valueType) ? {
 		binding: cloneContractValue(s),
-		boundFieldPath: p,
+		boundFieldPath: d,
 		candidates: i,
 		multiple: n.multiple,
 		port: n.id,
 		required: n.required,
 		status: `resolved`,
 		valueType: n.valueType
-	} : (r.diagnostics.push(m$14(`studio.binding/field-kind-incompatible`, `Binding port {port} expects {valueType}, but field {fieldPath} now projects as {fieldKind}.`, `error`, {
-		fieldKind: f$17(h.field),
-		fieldPath: p.join(`.`),
+	} : (r.diagnostics.push(f$15(`studio.binding/field-kind-incompatible`, `Binding port {port} expects {valueType}, but field {fieldPath} now projects as {fieldKind}.`, `error`, {
+		fieldKind: u$20(p.field),
+		fieldPath: d.join(`.`),
 		port: n.id,
 		valueType: n.valueType
 	}, {
 		artifactId: r.blueprintId,
-		fieldPath: p,
+		fieldPath: d,
 		nodeId: t.id
-	})), a$18(n, s, p, i)) : (r.diagnostics.push(m$14(`studio.binding/field-cardinality-incompatible`, `Binding port {port} and field {fieldPath} no longer have compatible cardinality.`, `error`, {
-		fieldPath: p.join(`.`),
+	})), a$17(n, s, d, i)) : (r.diagnostics.push(f$15(`studio.binding/field-cardinality-incompatible`, `Binding port {port} and field {fieldPath} no longer have compatible cardinality.`, `error`, {
+		fieldPath: d.join(`.`),
 		port: n.id
 	}, {
 		artifactId: r.blueprintId,
-		fieldPath: p,
+		fieldPath: d,
 		nodeId: t.id
-	})), a$18(n, s, p, i));
+	})), a$17(n, s, d, i));
 }
 function i$21(t, n, r) {
 	let i = t.bindings[n];
@@ -275,7 +281,7 @@ function i$21(t, n, r) {
 		candidates: [],
 		port: n,
 		status: `invalid`
-	} : (r.diagnostics.push(m$14(`studio.binding/port-missing`, `Binding port {port} is not declared by the locked block definition.`, `error`, { port: n }, {
+	} : (r.diagnostics.push(f$15(`studio.binding/port-missing`, `Binding port {port} is not declared by the locked block definition.`, `error`, { port: n }, {
 		artifactId: r.blueprintId,
 		nodeId: t.id
 	})), {
@@ -286,7 +292,7 @@ function i$21(t, n, r) {
 		status: `invalid`
 	});
 }
-function a$18(t, n, r, i) {
+function a$17(t, n, r, i) {
 	return {
 		binding: cloneContractValue(n),
 		boundFieldPath: [...r],
@@ -298,7 +304,7 @@ function a$18(t, n, r, i) {
 		valueType: t.valueType
 	};
 }
-function o$19(t, n) {
+function o$18(t, n) {
 	return {
 		cardinality: t.cardinality,
 		...t.authoring?.control === void 0 ? {} : { control: t.authoring.control },
@@ -308,7 +314,7 @@ function o$19(t, n) {
 		label: cloneContractValue(t.label)
 	};
 }
-function s$20(e) {
+function s$19(e) {
 	let t = [], n = (e, r) => {
 		let i = e.map((e, t) => ({
 			field: e,
@@ -324,29 +330,23 @@ function s$20(e) {
 	};
 	return n(e, []), t;
 }
-function c$19(e, t) {
-	return e.find((e) => g$15(e.fieldPath, t));
-}
-function l$21(e, t) {
-	return u$20(e) === t.multiple && d$17(e, t.valueType);
-}
-function u$20(e) {
+function c$19(e) {
 	return e.cardinality === `many`;
 }
-function d$17(e, t) {
-	let n = f$17(e);
+function l$21(e, t) {
+	let n = u$20(e);
 	return n === t ? !0 : t === `text` ? n === `string` || n === `enum` : t === `number` ? n === `decimal` || n === `integer` : !1;
 }
-function f$17(e) {
+function u$20(e) {
 	return e.kind === `collection` ? e.itemKind ?? `object` : e.kind;
 }
-function p$16(e, t) {
+function d$17(e, t) {
 	for (let n of e) {
 		t(n);
-		for (let e of Object.keys(n.slots).sort(_$16)) p$16(n.slots[e] ?? [], t);
+		for (let e of Object.keys(n.slots).sort(m$14)) d$17(n.slots[e] ?? [], t);
 	}
 }
-function m$14(e, t, n, r, i) {
+function f$15(e, t, n, r, i) {
 	return {
 		code: e,
 		...i === void 0 ? {} : { location: i },
@@ -358,13 +358,10 @@ function m$14(e, t, n, r, i) {
 		severity: n
 	};
 }
-function h$13(e, t) {
+function p$16(e, t) {
 	return `${e}@${t}`;
 }
-function g$15(e, t) {
-	return e.length === t.length && e.every((e, n) => e === t[n]);
-}
-function _$16(e, t) {
+function m$14(e, t) {
 	return e < t ? -1 : +(e > t);
 }
 // node_modules/@kumwe/studio-protocol/dist/types.js
@@ -374,8 +371,8 @@ var STUDIO_WIRE_PROTOCOL_VERSION = `0.1.0-draft.2`;
 var n$20 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
 var r$21 = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u;
 var i$20 = /^[a-f0-9]{64}$/u;
-var a$17 = /^studio\.preview\/node\/([a-f0-9]{64})\/(0|[1-9][0-9]{0,4})$/u;
-var o$18 = /* @__PURE__ */ new Set([
+var a$16 = /^studio\.preview\/node\/([a-f0-9]{64})\/(0|[1-9][0-9]{0,4})$/u;
+var o$17 = /* @__PURE__ */ new Set([
 	`cancelled`,
 	`conflict`,
 	`forbidden`,
@@ -390,7 +387,7 @@ var o$18 = /* @__PURE__ */ new Set([
 	`validation-failed`
 ]);
 function isHostPortError(t) {
-	return E$12(t) && T$14(t, [
+	return E$11(t) && T$14(t, [
 		`contractVersion`,
 		`kind`,
 		`category`,
@@ -401,10 +398,10 @@ function isHostPortError(t) {
 		`diagnostics`,
 		`retryAfterMilliseconds`,
 		`revision`
-	]) && t.contractVersion === "0.1-draft" && t.kind === `host-error` && typeof t.category == `string` && o$18.has(t.category) && w$14(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$8(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$6(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$10(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$5(t.diagnostics, S$14, 1e3));
+	]) && t.contractVersion === "0.1-draft" && t.kind === `host-error` && typeof t.category == `string` && o$17.has(t.category) && w$14(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$6(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$5(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$10(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$4(t.diagnostics, S$14, 1e3));
 }
 function isPreviewMessage(t) {
-	if (!E$12(t) || !T$14(t, [
+	if (!E$11(t) || !T$14(t, [
 		`contractVersion`,
 		`kind`,
 		`channelId`,
@@ -412,24 +409,24 @@ function isPreviewMessage(t) {
 		`sequence`,
 		`type`,
 		`payload`
-	]) || t.contractVersion !== "0.1-draft" || t.kind !== `preview-message` || !N$8(t.channelId) || !P$6(t.sessionGeneration) || !D$10(t.sequence) || typeof t.type != `string` || !E$12(t.payload)) return !1;
+	]) || t.contractVersion !== "0.1-draft" || t.kind !== `preview-message` || !N$6(t.channelId) || !P$5(t.sessionGeneration) || !D$10(t.sequence) || typeof t.type != `string` || !E$11(t.payload)) return !1;
 	switch (t.type) {
-		case `studio.preview/ready`: return f$16(t.payload);
+		case `studio.preview/ready`: return f$14(t.payload);
 		case `studio.preview/render`: return p$15(t.payload);
 		case `studio.preview/rendered`: return isPreviewRenderedPayload(t.payload);
 		case `studio.preview/select`: return b$14(t.payload);
-		case `studio.preview/measure`: return h$12(t.payload);
-		case `studio.preview/measurements`: return g$14(t.payload);
+		case `studio.preview/measure`: return h$13(t.payload);
+		case `studio.preview/measurements`: return g$13(t.payload);
 		case `studio.preview/error`: return x$14(t.payload);
 		case `studio.preview/reload`:
 		case `studio.preview/teardown`: return d$16(t.payload);
-		case `studio.preview/activated`: return s$19(t.payload);
+		case `studio.preview/activated`: return s$18(t.payload);
 		case `studio.preview/viewport`: return c$18(t.payload);
 		case `studio.preview/dispose`: return u$19(t.payload);
 		default: return !1;
 	}
 }
-function s$19(e) {
+function s$18(e) {
 	return T$14(e, [`interaction`, `marker`]) && isPreviewMarker(e.marker) && (e.interaction === `activate` || e.interaction === `context-menu` || e.interaction === `focus`);
 }
 function c$18(e) {
@@ -440,23 +437,23 @@ function c$18(e) {
 		`width`
 	].includes(e))) return !1;
 	let n = Object.hasOwn(e, `viewport`), r = Object.hasOwn(e, `width`), i = Object.hasOwn(e, `height`);
-	return n === (r || i) ? !1 : n ? M$8(e.viewport) : (!r || l$20(e.width)) && (!i || l$20(e.height));
+	return n === (r || i) ? !1 : n ? M$6(e.viewport) : (!r || l$20(e.width)) && (!i || l$20(e.height));
 }
 function l$20(e) {
 	return typeof e == `number` && Number.isSafeInteger(e) && e >= 240 && e <= 1e4;
 }
 function u$19(e) {
-	return !j$10(e.reason) || Object.keys(e).some((e) => e !== `draftDigest` && e !== `reason`) ? !1 : e.draftDigest === void 0 || typeof e.draftDigest == `string` && i$20.test(e.draftDigest);
+	return !j$7(e.reason) || Object.keys(e).some((e) => e !== `draftDigest` && e !== `reason`) ? !1 : e.draftDigest === void 0 || typeof e.draftDigest == `string` && i$20.test(e.draftDigest);
 }
 function d$16(e) {
-	return T$14(e, [`reason`]) && j$10(e.reason);
+	return T$14(e, [`reason`]) && j$7(e.reason);
 }
-function f$16(e) {
+function f$14(e) {
 	return T$14(e, [
 		`protocolVersion`,
 		`renderer`,
 		`viewports`
-	]) && e.protocolVersion === "0.1.0-draft.2" && j$10(e.renderer) && F$5(e.viewports, M$8, 20);
+	]) && e.protocolVersion === "0.1.0-draft.2" && j$7(e.renderer) && F$4(e.viewports, M$6, 20);
 }
 function p$15(e) {
 	return T$14(e, [
@@ -465,77 +462,77 @@ function p$15(e) {
 		`draftRevision`,
 		`requestId`,
 		`viewport`
-	]) && N$8(e.artifactId) && typeof e.draftDigest == `string` && i$20.test(e.draftDigest) && P$6(e.draftRevision) && N$8(e.requestId) && M$8(e.viewport);
+	]) && N$6(e.artifactId) && typeof e.draftDigest == `string` && i$20.test(e.draftDigest) && P$5(e.draftRevision) && N$6(e.requestId) && M$6(e.viewport);
 }
 function isPreviewRenderedPayload(e) {
-	if (!E$12(e) || !T$14(e, [
+	if (!E$11(e) || !T$14(e, [
 		`requestId`,
 		`draftDigest`,
 		`markers`,
 		`markerMap`,
 		`diagnostics`
-	]) || !N$8(e.requestId) || typeof e.draftDigest != `string` || !i$20.test(e.draftDigest) || !F$5(e.markers, isPreviewMarker, 1e5) || new Set(e.markers).size !== e.markers.length || !I$5(e.diagnostics, S$14, 1e4) || !m$13(e.markerMap)) return !1;
+	]) || !N$6(e.requestId) || typeof e.draftDigest != `string` || !i$20.test(e.draftDigest) || !F$4(e.markers, isPreviewMarker, 1e5) || new Set(e.markers).size !== e.markers.length || !I$4(e.diagnostics, S$14, 1e4) || !m$13(e.markerMap)) return !1;
 	let t = e.markerMap;
 	if (Object.keys(t).length !== e.markers.length) return !1;
 	let n = Object.values(t);
 	return new Set(n).size === n.length && e.markers.every((n, r) => {
-		let i = a$17.exec(n);
+		let i = a$16.exec(n);
 		return i !== null && i[1] === e.draftDigest && Number(i[2]) === r && Object.hasOwn(t, n);
 	});
 }
 function m$13(e) {
-	if (!E$12(e)) return !1;
+	if (!E$11(e)) return !1;
 	let t = Object.entries(e);
-	return t.length <= 1e5 && t.every(([e, t]) => isPreviewMarker(e) && N$8(t));
+	return t.length <= 1e5 && t.every(([e, t]) => isPreviewMarker(e) && N$6(t));
 }
-function h$12(e) {
-	return T$14(e, [`requestId`, `markers`]) && N$8(e.requestId) && F$5(e.markers, isPreviewMarker, 1e3) && e.markers.length >= 1 && new Set(e.markers).size === e.markers.length;
+function h$13(e) {
+	return T$14(e, [`requestId`, `markers`]) && N$6(e.requestId) && F$4(e.markers, isPreviewMarker, 1e3) && e.markers.length >= 1 && new Set(e.markers).size === e.markers.length;
 }
-function g$14(e) {
+function g$13(e) {
 	if (!T$14(e, [
 		`requestId`,
 		`draftDigest`,
 		`measurements`,
 		`unknown`,
 		`viewport`
-	]) || !N$8(e.requestId) || typeof e.draftDigest != `string` || !i$20.test(e.draftDigest) || !_$15(e.measurements) || !F$5(e.unknown, isPreviewMarker, 1e3) || new Set(e.unknown).size !== e.unknown.length || !y$14(e.viewport)) return !1;
+	]) || !N$6(e.requestId) || typeof e.draftDigest != `string` || !i$20.test(e.draftDigest) || !_$14(e.measurements) || !F$4(e.unknown, isPreviewMarker, 1e3) || new Set(e.unknown).size !== e.unknown.length || !y$14(e.viewport)) return !1;
 	let t = [...Object.keys(e.measurements), ...e.unknown];
-	return new Set(t).size === t.length && t.every((t) => a$17.exec(t)?.[1] === e.draftDigest);
+	return new Set(t).size === t.length && t.every((t) => a$16.exec(t)?.[1] === e.draftDigest);
 }
-function _$15(e) {
-	if (!E$12(e)) return !1;
+function _$14(e) {
+	if (!E$11(e)) return !1;
 	let t = Object.entries(e);
-	return t.length <= 1e3 && t.every(([e, t]) => isPreviewMarker(e) && I$5(t, v$13, 1e3) && t.length >= 1);
+	return t.length <= 1e3 && t.every(([e, t]) => isPreviewMarker(e) && I$4(t, v$14, 1e3) && t.length >= 1);
 }
-function v$13(e) {
-	return E$12(e) && T$14(e, [
+function v$14(e) {
+	return E$11(e) && T$14(e, [
 		`x`,
 		`y`,
 		`width`,
 		`height`
-	]) && k$10(e.x) && k$10(e.y) && A$10(e.width) && A$10(e.height);
+	]) && k$10(e.x) && k$10(e.y) && A$9(e.width) && A$9(e.height);
 }
 function y$14(e) {
-	return E$12(e) && T$14(e, [
+	return E$11(e) && T$14(e, [
 		`width`,
 		`height`,
 		`scrollX`,
 		`scrollY`,
 		`devicePixelRatio`
-	]) && A$10(e.width) && A$10(e.height) && k$10(e.scrollX) && k$10(e.scrollY) && typeof e.devicePixelRatio == `number` && Number.isFinite(e.devicePixelRatio) && e.devicePixelRatio > 0 && e.devicePixelRatio <= 100;
+	]) && A$9(e.width) && A$9(e.height) && k$10(e.scrollX) && k$10(e.scrollY) && typeof e.devicePixelRatio == `number` && Number.isFinite(e.devicePixelRatio) && e.devicePixelRatio > 0 && e.devicePixelRatio <= 100;
 }
 function b$14(e) {
-	return T$14(e, [`nodeId`], [`reveal`]) && N$8(e.nodeId) && (e.reveal === void 0 || typeof e.reveal == `boolean`);
+	return T$14(e, [`nodeId`], [`reveal`]) && N$6(e.nodeId) && (e.reveal === void 0 || typeof e.reveal == `boolean`);
 }
 function x$14(e) {
 	return T$14(e, [
 		`code`,
 		`message`,
 		`retryable`
-	], [`correlationId`]) && j$10(e.code) && w$14(e.message) && typeof e.retryable == `boolean` && (e.correlationId === void 0 || N$8(e.correlationId));
+	], [`correlationId`]) && j$7(e.code) && w$14(e.message) && typeof e.retryable == `boolean` && (e.correlationId === void 0 || N$6(e.correlationId));
 }
 function S$14(e) {
-	return !E$12(e) || !T$14(e, [
+	return !E$11(e) || !T$14(e, [
 		`code`,
 		`severity`,
 		`message`
@@ -543,29 +540,29 @@ function S$14(e) {
 		`location`,
 		`parameters`,
 		`remediations`
-	]) || !j$10(e.code) || typeof e.severity != `string` || ![
+	]) || !j$7(e.code) || typeof e.severity != `string` || ![
 		`information`,
 		`warning`,
 		`error`,
 		`blocking`
-	].includes(e.severity) || !w$14(e.message) || e.location !== void 0 && !C$14(e.location) || e.parameters !== void 0 && (!E$12(e.parameters) || Object.keys(e.parameters).length > 20 || !Object.keys(e.parameters).every((e) => R$5(e)) || !Object.values(e.parameters).every((e) => e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) ? !1 : e.remediations === void 0 || F$5(e.remediations, j$10, 10);
+	].includes(e.severity) || !w$14(e.message) || e.location !== void 0 && !C$14(e.location) || e.parameters !== void 0 && (!E$11(e.parameters) || Object.keys(e.parameters).length > 20 || !Object.keys(e.parameters).every((e) => R$4(e)) || !Object.values(e.parameters).every((e) => e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) ? !1 : e.remediations === void 0 || F$4(e.remediations, j$7, 10);
 }
 function C$14(e) {
-	return !E$12(e) || !T$14(e, [], [
+	return !E$11(e) || !T$14(e, [], [
 		`artifactId`,
 		`nodeId`,
 		`fieldPath`,
 		`jsonPointer`
-	]) ? !1 : (e.artifactId === void 0 || N$8(e.artifactId)) && (e.nodeId === void 0 || N$8(e.nodeId)) && (e.fieldPath === void 0 || F$5(e.fieldPath, M$8, 32)) && (e.jsonPointer === void 0 || typeof e.jsonPointer == `string` && e.jsonPointer.length <= 1e3);
+	]) ? !1 : (e.artifactId === void 0 || N$6(e.artifactId)) && (e.nodeId === void 0 || N$6(e.nodeId)) && (e.fieldPath === void 0 || F$4(e.fieldPath, M$6, 32)) && (e.jsonPointer === void 0 || typeof e.jsonPointer == `string` && e.jsonPointer.length <= 1e3);
 }
 function w$14(e) {
-	return E$12(e) && T$14(e, [`key`], [`defaultMessage`]) && j$10(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length > 0 && e.defaultMessage.length <= 500);
+	return E$11(e) && T$14(e, [`key`], [`defaultMessage`]) && j$7(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length > 0 && e.defaultMessage.length <= 500);
 }
 function T$14(e, t, n = []) {
 	let r = /* @__PURE__ */ new Set([...t, ...n]);
 	return t.every((t) => Object.hasOwn(e, t)) && Object.keys(e).every((e) => r.has(e));
 }
-function E$12(e) {
+function E$11(e) {
 	if (typeof e != `object` || !e || Array.isArray(e)) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t === Object.prototype || t === null;
@@ -577,40 +574,40 @@ var O$10 = 1e8;
 function k$10(e) {
 	return typeof e == `number` && Number.isFinite(e) && Math.abs(e) <= O$10;
 }
-function A$10(e) {
+function A$9(e) {
 	return typeof e == `number` && Number.isFinite(e) && e >= 0 && e <= O$10;
 }
-function j$10(e) {
+function j$7(e) {
 	return typeof e == `string` && e.length <= 160 && n$20.test(e);
 }
-function M$8(e) {
+function M$6(e) {
 	return typeof e == `string` && e.length <= 100 && !z$4(e) && r$21.test(e);
 }
-function N$8(e) {
+function N$6(e) {
 	return typeof e == `string` && e.length <= 240 && !z$4(e) && /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/u.test(e);
 }
 function isPreviewMarker(e, t) {
 	if (typeof e != `string`) return !1;
-	let n = a$17.exec(e);
+	let n = a$16.exec(e);
 	return n !== null && (t === void 0 || n[1] === t);
 }
-function P$6(e) {
+function P$5(e) {
 	return typeof e == `string` && e.length >= 1 && e.length <= 200;
 }
-function F$5(e, t, n) {
-	return I$5(e, t, n);
+function F$4(e, t, n) {
+	return I$4(e, t, n);
 }
-function I$5(e, t, n) {
-	if (!Array.isArray(e) || e.length > n || !L$4(e)) return !1;
+function I$4(e, t, n) {
+	if (!Array.isArray(e) || e.length > n || !L$3(e)) return !1;
 	for (let n of e) if (!t(n)) return !1;
 	return !0;
 }
-function L$4(e) {
+function L$3(e) {
 	if (Object.getPrototypeOf(e) !== Array.prototype || Object.getOwnPropertySymbols(e).length) return !1;
 	let t = Object.getOwnPropertyNames(e);
 	return t.length === e.length + 1 && t[e.length] === `length` && t.slice(0, -1).every((e, t) => e === String(t));
 }
-function R$5(e) {
+function R$4(e) {
 	if (e.length === 0 || e.length > 200 || z$4(e)) return !1;
 	for (let t = 0; t < e.length; t += 1) {
 		let n = e.charCodeAt(t);
@@ -1401,6 +1398,14 @@ var authoring_target_schema_default = {
 							"studio.core/columns"
 						] }, { "not": { "pattern": "^studio\\." } }]
 					}] }
+				},
+				"includeProductionContent": {
+					"description": "Also accept ordinary production layout children. The session must still lock each available block.",
+					"type": "boolean"
+				},
+				"includeProductionPresentation": {
+					"description": "Include the production design schema and presentation control before deriving the hosted layout revisions.",
+					"type": "boolean"
 				},
 				"rendererRequirements": {
 					"type": "array",
@@ -9967,13 +9972,13 @@ var CompiledSchemaValidator = class {
 		this.#e = e;
 	}
 	validate(e) {
-		let t = [], n = c$17(this.#e.root, e, ``, t, this.#e, /* @__PURE__ */ new Set(), /* @__PURE__ */ new WeakMap()), r = y$13(t);
+		let t = [], n = c$17(this.#e.root, e, ``, t, this.#e, /* @__PURE__ */ new Set(), /* @__PURE__ */ new WeakMap()), r = _$13(t);
 		if (n === r.length > 0) throw TypeError(`Schema validation verdict and diagnostics disagree.`);
 		return this.errors = r.length > 0 ? r : null, n;
 	}
 };
 function compileProfileSchema(e, t = {}) {
-	if (!T$13(e)) throw TypeError(`Schema root must be a plain JSON Schema object.`);
+	if (!C$13(e)) throw TypeError(`Schema root must be a plain JSON Schema object.`);
 	let r = [], i = /* @__PURE__ */ new Map(), a = (e, t) => {
 		let n = e.$id;
 		if (n !== void 0 && typeof n != `string`) throw TypeError(`Schema $id must be a string.`);
@@ -9991,12 +9996,12 @@ function compileProfileSchema(e, t = {}) {
 	};
 	a(e, !1);
 	for (let e of t.schemas ?? []) {
-		if (!T$13(e)) throw TypeError(`Registry schema documents must be plain JSON Schema objects.`);
+		if (!C$13(e)) throw TypeError(`Registry schema documents must be plain JSON Schema objects.`);
 		a(e, !0);
 	}
 	let s = /* @__PURE__ */ new WeakMap(), c = /* @__PURE__ */ new WeakMap(), l = [];
 	for (let e of r) n$19(e, s, l);
-	for (let e of l) c.set(e.node, o$17(e, i));
+	for (let e of l) c.set(e.node, o$16(e, i));
 	return new CompiledSchemaValidator({
 		patterns: s,
 		references: c,
@@ -10005,12 +10010,12 @@ function compileProfileSchema(e, t = {}) {
 }
 function n$19(e, n, o) {
 	let s = /* @__PURE__ */ new WeakSet(), c = (c, f) => {
-		let p = N$7(e, f);
-		if (!T$13(c)) throw TypeError(`${p} must be a plain JSON Schema object.`);
+		let p = A$8(e, f);
+		if (!C$13(c)) throw TypeError(`${p} must be a plain JSON Schema object.`);
 		if (s.has(c)) throw TypeError(`${p} reuses or cycles a schema object.`);
 		s.add(c), e.schemaPointers.add(f);
-		for (let [s, p] of D$9(c)) {
-			let m = N$7(e, A$9(f, s));
+		for (let [s, p] of T$13(c)) {
+			let m = A$8(e, O$9(f, s));
 			if (!t$11.has(s)) throw TypeError(`${m} uses keyword ${JSON.stringify(s)}, which the Studio schema interpreter does not support.`);
 			switch (s) {
 				case `$id`:
@@ -10020,7 +10025,7 @@ function n$19(e, n, o) {
 					if (p !== `https://json-schema.org/draft/2020-12/schema`) throw TypeError(`${m} must declare JSON Schema Draft 2020-12.`);
 					break;
 				case `$ref`:
-					if (typeof p != `string` || C$13(p) > 500) throw TypeError(`${m} must be a string of at most 500 characters.`);
+					if (typeof p != `string` || x$13(p) > 500) throw TypeError(`${m} must be a string of at most 500 characters.`);
 					o.push({
 						document: e,
 						node: c,
@@ -10030,7 +10035,7 @@ function n$19(e, n, o) {
 					break;
 				case `$defs`:
 				case `properties`:
-					u(p, A$9(f, s));
+					u(p, O$9(f, s));
 					break;
 				case `additionalProperties`:
 				case `contains`:
@@ -10040,32 +10045,32 @@ function n$19(e, n, o) {
 				case `not`:
 				case `propertyNames`:
 				case `then`:
-					l(p, A$9(f, s));
+					l(p, O$9(f, s));
 					break;
 				case `allOf`:
 				case `anyOf`:
 				case `oneOf`:
 				case `prefixItems`:
-					d(p, A$9(f, s));
+					d(p, O$9(f, s));
 					break;
 				case `type`:
 					i$19(p, m);
 					break;
 				case `enum`:
-					if (!E$11(p) || p.length === 0) throw TypeError(`${m} must be a dense, non-empty JSON array.`);
-					for (let e = 0; e < p.length; e += 1) if (p.slice(0, e).some((t) => S$13(t, p[e]))) throw TypeError(`${m} must contain unique JSON values.`);
+					if (!w$13(p) || p.length === 0) throw TypeError(`${m} must be a dense, non-empty JSON array.`);
+					for (let e = 0; e < p.length; e += 1) if (p.slice(0, e).some((t) => b$13(t, p[e]))) throw TypeError(`${m} must contain unique JSON values.`);
 					break;
 				case `examples`:
-					if (!E$11(p)) throw TypeError(`${m} must be a dense JSON array.`);
+					if (!w$13(p)) throw TypeError(`${m} must be a dense JSON array.`);
 					break;
 				case `const`:
 				case `default`: break;
 				case `required`:
-					a$16(p, m);
+					a$15(p, m);
 					break;
 				case `dependentRequired`:
-					if (!T$13(p)) throw TypeError(`${m} must be an object of property-name arrays.`);
-					for (let [e, t] of D$9(p)) a$16(t, `${m}.${e}`);
+					if (!C$13(p)) throw TypeError(`${m} must be an object of property-name arrays.`);
+					for (let [e, t] of T$13(p)) a$15(t, `${m}.${e}`);
 					break;
 				case `maxItems`:
 				case `maxContains`:
@@ -10106,16 +10111,16 @@ function n$19(e, n, o) {
 	}, l = (t, n) => {
 		typeof t == `boolean` ? e.schemaPointers.add(n) : c(t, n);
 	}, u = (t, n) => {
-		if (!T$13(t)) throw TypeError(`${N$7(e, n)} must be an object of schemas.`);
-		for (let [e, r] of D$9(t)) l(r, A$9(n, e));
+		if (!C$13(t)) throw TypeError(`${A$8(e, n)} must be an object of schemas.`);
+		for (let [e, r] of T$13(t)) l(r, O$9(n, e));
 	}, d = (t, n) => {
-		if (!E$11(t) || t.length === 0) throw TypeError(`${N$7(e, n)} must be a dense, non-empty array of schemas.`);
-		for (let [e, r] of t.entries()) l(r, A$9(n, String(e)));
+		if (!w$13(t) || t.length === 0) throw TypeError(`${A$8(e, n)} must be a dense, non-empty array of schemas.`);
+		for (let [e, r] of t.entries()) l(r, O$9(n, String(e)));
 	};
 	c(e.root, ``);
 }
 function r$20(e, t) {
-	if (typeof e != `string` || C$13(e) > 500) throw TypeError(`${t} must be a lexical pattern of at most 500 characters.`);
+	if (typeof e != `string` || x$13(e) > 500) throw TypeError(`${t} must be a lexical pattern of at most 500 characters.`);
 	try {
 		return new RegExp(e, `u`);
 	} catch (e) {
@@ -10127,43 +10132,46 @@ function i$19(t, n) {
 		if (!e$11.has(t)) throw TypeError(`${n} names an unknown JSON Schema type.`);
 		return;
 	}
-	if (!E$11(t) || t.length === 0) throw TypeError(`${n} must be a type name or a dense, non-empty array of them.`);
+	if (!w$13(t) || t.length === 0) throw TypeError(`${n} must be a type name or a dense, non-empty array of them.`);
 	let r = /* @__PURE__ */ new Set();
 	for (let i of t) {
 		if (typeof i != `string` || !e$11.has(i) || r.has(i)) throw TypeError(`${n} must list unique, known JSON Schema type names.`);
 		r.add(i);
 	}
 }
-function a$16(e, t) {
-	if (!E$11(e)) throw TypeError(`${t} must be a dense array of property names.`);
+function a$15(e, t) {
+	if (!w$13(e)) throw TypeError(`${t} must be a dense array of property names.`);
 	let n = /* @__PURE__ */ new Set();
 	for (let r of e) {
 		if (typeof r != `string` || n.has(r)) throw TypeError(`${t} must list unique property-name strings.`);
 		n.add(r);
 	}
 }
-function o$17(e, t) {
-	let n = `${N$7(e.document, e.pointer)}/$ref`, r = e.reference.indexOf(`#`), i = r === -1 ? e.reference : e.reference.slice(0, r), a = r === -1 ? `` : e.reference.slice(r + 1), o;
+function o$16(e, t) {
+	let n = `${A$8(e.document, e.pointer)}/$ref`, r = e.reference.indexOf(`#`), i = r === -1 ? e.reference : e.reference.slice(0, r), a = r === -1 ? `` : e.reference.slice(r + 1), o;
 	if (i === ``) o = e.document;
 	else {
-		let r = s$18(e.document.baseUri, i, n), a = t.get(r);
+		let r = s$17(e.document.baseUri, i, n), a = t.get(r);
 		if (a === void 0) throw TypeError(`${n} references ${r}, which is not in the registry.`);
 		o = a;
 	}
 	if (a !== `` && !a.startsWith(`/`)) throw TypeError(`${n} must use a JSON Pointer fragment.`);
-	let c = a === `` ? [] : a.slice(1).split(`/`).map((e) => M$7(e, n)), l = c.map((e) => `/${j$9(e)}`).join(``);
+	let c = a === `` ? [] : a.slice(1).split(`/`).map((e) => function(e, t) {
+		if (/(?:~[^01]|~$)/u.test(e)) throw TypeError(`${t} is not a valid JSON Pointer reference.`);
+		return e.replaceAll(`~1`, `/`).replaceAll(`~0`, `~`);
+	}(e, n)), l = c.map((e) => `/${k$9(e)}`).join(``);
 	if (l !== `` && !o.schemaPointers.has(l)) throw TypeError(`${n} does not reference a schema position.`);
 	let u = o.root;
 	for (let e of c) if (Array.isArray(u)) {
 		let t = Number(e);
 		if (!Number.isInteger(t) || t < 0 || t >= u.length) throw TypeError(`${n} does not resolve to a schema.`);
 		u = u[t];
-	} else if (T$13(u) && Object.hasOwn(u, e)) u = u[e];
+	} else if (C$13(u) && Object.hasOwn(u, e)) u = u[e];
 	else throw TypeError(`${n} does not resolve to a schema.`);
-	if (typeof u == `boolean` || T$13(u)) return u;
+	if (typeof u == `boolean` || C$13(u)) return u;
 	throw TypeError(`${n} does not resolve to a schema.`);
 }
-function s$18(e, t, n) {
+function s$17(e, t, n) {
 	if (/^[A-Za-z][A-Za-z0-9+.-]*:/u.test(t)) return t;
 	if (e === void 0) throw TypeError(`${n} uses a relative reference without a document base URI.`);
 	if (t.startsWith(`/`) || t.split(`/`).some((e) => e === `..` || e === `.`)) throw TypeError(`${n} must stay within the schema registry root.`);
@@ -10175,7 +10183,9 @@ function c$17(e, t, n, r, i, a, o) {
 		keyword: `false`,
 		message: `boolean schema is false`
 	}), e;
-	let s = _$14(o, e, n, t);
+	let s = function(e, t, n, r) {
+		return (e.get(t)?.get(n))?.get(r);
+	}(o, e, n, t);
 	if (s !== void 0) {
 		for (let e of s.diagnostics) r.push({ ...e });
 		return s.valid;
@@ -10188,9 +10198,9 @@ function c$17(e, t, n, r, i, a, o) {
 	} finally {
 		a.delete(e);
 	}
-	let d = y$13(r.slice(c));
+	let d = _$13(r.slice(c));
 	if (u === d.length > 0) throw TypeError(`Subschema validation verdict and diagnostics disagree.`);
-	return v$12(o, e, n, t, {
+	return g$12(o, e, n, t, {
 		diagnostics: d,
 		valid: u
 	}), u;
@@ -10209,7 +10219,7 @@ function l$19(e, t, n, r, i, a, o) {
 		c$17(l, t, n, r, i, a, o) || (s = !1);
 	}
 	let p = e.type;
-	return typeof p == `string` ? b$13(p, t) || l(`type`, `must be ${p}`) : Array.isArray(p) && (p.some((e) => typeof e == `string` && b$13(e, t)) || l(`type`, `must be ${p.join(`,`)}`)), e.enum !== void 0 && Array.isArray(e.enum) && (e.enum.some((e) => S$13(e, t)) || l(`enum`, `must be equal to one of the allowed values`)), Object.hasOwn(e, `const`) && !S$13(e.const, t) && l(`const`, `must be equal to constant`), u$18(e, t, n, r, i, a, o, l), typeof t == `string` ? d$15(e, t, l, i) : typeof t == `number` && Number.isFinite(t) ? f$15(e, t, l) : Array.isArray(t) ? h$11(e, t, n, r, i, o, l) || (s = !1) : w$13(t) && (g$13(e, t, n, r, i, o, l) || (s = !1)), s;
+	return typeof p == `string` ? v$13(p, t) || l(`type`, `must be ${p}`) : Array.isArray(p) && (p.some((e) => typeof e == `string` && v$13(e, t)) || l(`type`, `must be ${p.join(`,`)}`)), e.enum !== void 0 && Array.isArray(e.enum) && (e.enum.some((e) => b$13(e, t)) || l(`enum`, `must be equal to one of the allowed values`)), Object.hasOwn(e, `const`) && !b$13(e.const, t) && l(`const`, `must be equal to constant`), u$18(e, t, n, r, i, a, o, l), typeof t == `string` ? d$15(e, t, l, i) : typeof t == `number` && Number.isFinite(t) ? f$13(e, t, l) : Array.isArray(t) ? m$12(e, t, n, r, i, o, l) || (s = !1) : S$13(t) && (h$12(e, t, n, r, i, o, l) || (s = !1)), s;
 }
 function u$18(e, t, n, r, i, a, o, s) {
 	let l = (e) => c$17(e, t, n, [], i, a, o);
@@ -10227,7 +10237,7 @@ function u$18(e, t, n, r, i, a, o, s) {
 function d$15(e, t, n, r) {
 	let i = e.minLength, a = e.maxLength;
 	if (typeof i == `number` || typeof a == `number`) {
-		let e = C$13(t);
+		let e = x$13(t);
 		typeof i == `number` && e < i && n(`minLength`, `must NOT have fewer than ${i} characters`), typeof a == `number` && e > a && n(`maxLength`, `must NOT have more than ${a} characters`);
 	}
 	if (typeof e.pattern == `string`) {
@@ -10236,14 +10246,13 @@ function d$15(e, t, n, r) {
 		i.test(t) || n(`pattern`, `must match pattern "${e.pattern}"`);
 	}
 }
-function f$15(e, t, n) {
-	typeof e.minimum == `number` && t < e.minimum && n(`minimum`, `must be >= ${e.minimum}`), typeof e.maximum == `number` && t > e.maximum && n(`maximum`, `must be <= ${e.maximum}`), typeof e.exclusiveMinimum == `number` && t <= e.exclusiveMinimum && n(`exclusiveMinimum`, `must be > ${e.exclusiveMinimum}`), typeof e.exclusiveMaximum == `number` && t >= e.exclusiveMaximum && n(`exclusiveMaximum`, `must be < ${e.exclusiveMaximum}`), typeof e.multipleOf == `number` && (p$14(t, e.multipleOf) || n(`multipleOf`, `must be multiple of ${e.multipleOf}`));
+function f$13(e, t, n) {
+	typeof e.minimum == `number` && t < e.minimum && n(`minimum`, `must be >= ${e.minimum}`), typeof e.maximum == `number` && t > e.maximum && n(`maximum`, `must be <= ${e.maximum}`), typeof e.exclusiveMinimum == `number` && t <= e.exclusiveMinimum && n(`exclusiveMinimum`, `must be > ${e.exclusiveMinimum}`), typeof e.exclusiveMaximum == `number` && t >= e.exclusiveMaximum && n(`exclusiveMaximum`, `must be < ${e.exclusiveMaximum}`), typeof e.multipleOf == `number` && (function(e, t) {
+		let n = p$14(e), r = p$14(t), i = n.exponent - r.exponent;
+		return i >= 0 ? n.coefficient * 10n ** BigInt(i) % r.coefficient == 0n : n.coefficient % (r.coefficient * 10n ** BigInt(-i)) == 0n;
+	}(t, e.multipleOf) || n(`multipleOf`, `must be multiple of ${e.multipleOf}`));
 }
-function p$14(e, t) {
-	let n = m$12(e), r = m$12(t), i = n.exponent - r.exponent;
-	return i >= 0 ? n.coefficient * 10n ** BigInt(i) % r.coefficient == 0n : n.coefficient % (r.coefficient * 10n ** BigInt(-i)) == 0n;
-}
-function m$12(e) {
+function p$14(e) {
 	let t = JSON.stringify(Object.is(e, -0) ? 0 : e), n = /^(-?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/u.exec(t);
 	if (n === null) throw TypeError(`Canonical decimal conversion requires a finite number.`);
 	let r = n[3] ?? ``, i = BigInt(`${n[1] ?? ``}${n[2]}${r}`), a = Number(n[4] ?? 0) - r.length;
@@ -10253,7 +10262,7 @@ function m$12(e) {
 		exponent: a
 	};
 }
-function h$11(e, t, n, r, i, a, o) {
+function m$12(e, t, n, r, i, a, o) {
 	let s = !0, l = (e, o) => {
 		c$17(e, t[o], `${n}/${o}`, r, i, /* @__PURE__ */ new Set(), a) || (s = !1);
 	}, u = Array.isArray(e.prefixItems) ? e.prefixItems : void 0, d = u?.length ?? 0;
@@ -10264,7 +10273,7 @@ function h$11(e, t, n, r, i, a, o) {
 		else if (f !== !0) for (let e = d; e < t.length; e += 1) l(f, e);
 	}
 	if (typeof e.minItems == `number` && t.length < e.minItems && o(`minItems`, `must NOT have fewer than ${e.minItems} items`), typeof e.maxItems == `number` && t.length > e.maxItems && o(`maxItems`, `must NOT have more than ${e.maxItems} items`), e.uniqueItems === !0) {
-		let e = x$13(t);
+		let e = y$13(t);
 		e !== void 0 && o(`uniqueItems`, `must NOT have duplicate items (items ## ${e[0]} and ${e[1]} are identical)`);
 	}
 	if (e.contains !== void 0) {
@@ -10274,30 +10283,27 @@ function h$11(e, t, n, r, i, a, o) {
 	}
 	return s;
 }
-function g$13(e, t, n, r, i, a, o) {
-	let s = !0, l = Object.keys(t).filter((e) => t[e] !== void 0).sort(k$9), u = (e) => Object.hasOwn(t, e) && t[e] !== void 0, d = T$13(e.properties) ? e.properties : void 0;
-	if (d !== void 0) for (let [e, o] of D$9(d)) u(e) && !c$17(o, t[e], `${n}/${j$9(e)}`, r, i, /* @__PURE__ */ new Set(), a) && (s = !1);
-	if (Array.isArray(e.required)) for (let t of O$9(e.required)) u(t) || o(`required`, `must have required property '${t}'`);
+function h$12(e, t, n, r, i, a, o) {
+	let s = !0, l = Object.keys(t).filter((e) => t[e] !== void 0).sort(D$9), u = (e) => Object.hasOwn(t, e) && t[e] !== void 0, d = C$13(e.properties) ? e.properties : void 0;
+	if (d !== void 0) for (let [e, o] of T$13(d)) u(e) && !c$17(o, t[e], `${n}/${k$9(e)}`, r, i, /* @__PURE__ */ new Set(), a) && (s = !1);
+	if (Array.isArray(e.required)) for (let t of E$10(e.required)) u(t) || o(`required`, `must have required property '${t}'`);
 	let f = e.additionalProperties;
-	if (f !== void 0) for (let e of l) d !== void 0 && Object.hasOwn(d, e) || (f === !1 ? o(`additionalProperties`, `must NOT have additional properties`) : f !== !0 && !c$17(f, t[e], `${n}/${j$9(e)}`, r, i, /* @__PURE__ */ new Set(), a) && (s = !1));
+	if (f !== void 0) for (let e of l) d !== void 0 && Object.hasOwn(d, e) || (f === !1 ? o(`additionalProperties`, `must NOT have additional properties`) : f !== !0 && !c$17(f, t[e], `${n}/${k$9(e)}`, r, i, /* @__PURE__ */ new Set(), a) && (s = !1));
 	let p = e.propertyNames;
 	if (p !== void 0) for (let e of l) c$17(p, e, n, [], i, /* @__PURE__ */ new Set(), a) || o(`propertyNames`, `property name '${e}' is invalid`);
 	let m = e.dependentRequired;
-	if (T$13(m)) {
-		for (let [e, t] of D$9(m)) if (u(e) && Array.isArray(t)) for (let n of O$9(t)) u(n) || o(`dependentRequired`, `must have property ${n} when property ${e} is present`);
+	if (C$13(m)) {
+		for (let [e, t] of T$13(m)) if (u(e) && Array.isArray(t)) for (let n of E$10(t)) u(n) || o(`dependentRequired`, `must have property ${n} when property ${e} is present`);
 	}
 	return typeof e.minProperties == `number` && l.length < e.minProperties && o(`minProperties`, `must NOT have fewer than ${e.minProperties} properties`), typeof e.maxProperties == `number` && l.length > e.maxProperties && o(`maxProperties`, `must NOT have more than ${e.maxProperties} properties`), s;
 }
-function _$14(e, t, n, r) {
-	return (e.get(t)?.get(n))?.get(r);
-}
-function v$12(e, t, n, r, i) {
+function g$12(e, t, n, r, i) {
 	let a = e.get(t);
 	a === void 0 && (a = /* @__PURE__ */ new Map(), e.set(t, a));
 	let o = a.get(n);
 	o === void 0 && (o = /* @__PURE__ */ new Map(), a.set(n, o)), o.set(r, i);
 }
-function y$13(e) {
+function _$13(e) {
 	let t = /* @__PURE__ */ new Set(), n = [];
 	for (let r of e) {
 		let e = JSON.stringify([
@@ -10309,37 +10315,37 @@ function y$13(e) {
 	}
 	return n;
 }
-function b$13(e, t) {
+function v$13(e, t) {
 	switch (e) {
 		case `array`: return Array.isArray(t);
 		case `boolean`: return typeof t == `boolean`;
 		case `integer`: return typeof t == `number` && Number.isFinite(t) && t % 1 == 0;
 		case `null`: return t === null;
 		case `number`: return typeof t == `number` && Number.isFinite(t);
-		case `object`: return w$13(t);
+		case `object`: return S$13(t);
 		case `string`: return typeof t == `string`;
 		default: return !1;
 	}
 }
-function x$13(e) {
-	for (let t = 1; t < e.length; t += 1) for (let n = 0; n < t; n += 1) if (S$13(e[t], e[n])) return [n, t];
+function y$13(e) {
+	for (let t = 1; t < e.length; t += 1) for (let n = 0; n < t; n += 1) if (b$13(e[t], e[n])) return [n, t];
 }
-function S$13(e, t) {
+function b$13(e, t) {
 	if (e === t) return !0;
 	if (Array.isArray(e) && Array.isArray(t)) {
 		if (e.length !== t.length) return !1;
-		for (let n = 0; n < e.length; n += 1) if (!S$13(e[n], t[n])) return !1;
+		for (let n = 0; n < e.length; n += 1) if (!b$13(e[n], t[n])) return !1;
 		return !0;
 	}
 	if (typeof e == `object` && typeof t == `object` && e !== null && t !== null && !Array.isArray(e) && !Array.isArray(t)) {
 		let n = Object.keys(e), r = t;
 		if (n.length !== Object.keys(t).length) return !1;
-		for (let i of n) if (!Object.hasOwn(t, i) || !S$13(e[i], r[i])) return !1;
+		for (let i of n) if (!Object.hasOwn(t, i) || !b$13(e[i], r[i])) return !1;
 		return !0;
 	}
 	return !1;
 }
-function C$13(e) {
+function x$13(e) {
 	let t = 0;
 	for (let n = 0; n < e.length; n += 1) {
 		t += 1;
@@ -10348,48 +10354,44 @@ function C$13(e) {
 	}
 	return t;
 }
+function S$13(e) {
+	return typeof e == `object` && !!e && !Array.isArray(e);
+}
+function C$13(e) {
+	return typeof e == `object` && !!e && !Array.isArray(e);
+}
 function w$13(e) {
-	return typeof e == `object` && !!e && !Array.isArray(e);
-}
-function T$13(e) {
-	return typeof e == `object` && !!e && !Array.isArray(e);
-}
-function E$11(e) {
 	if (!Array.isArray(e)) return !1;
 	let t = Object.keys(e);
 	return t.length === e.length && t.every((e, t) => e === String(t));
 }
-function D$9(e) {
-	return Object.entries(e).sort(([e], [t]) => k$9(e, t));
+function T$13(e) {
+	return Object.entries(e).sort(([e], [t]) => D$9(e, t));
 }
-function O$9(e) {
+function E$10(e) {
 	let t = [];
 	for (let n of e) typeof n == `string` && t.push(n);
-	return t.sort(k$9);
+	return t.sort(D$9);
 }
-function k$9(e, t) {
+function D$9(e, t) {
 	return e < t ? -1 : +(e > t);
 }
-function A$9(e, t) {
-	return `${e}/${j$9(t)}`;
+function O$9(e, t) {
+	return `${e}/${k$9(t)}`;
 }
-function j$9(e) {
+function k$9(e) {
 	return e.replaceAll(`~`, `~0`).replaceAll(`/`, `~1`);
 }
-function M$7(e, t) {
-	if (/(?:~[^01]|~$)/u.test(e)) throw TypeError(`${t} is not a valid JSON Pointer reference.`);
-	return e.replaceAll(`~1`, `/`).replaceAll(`~0`, `~`);
-}
-function N$7(e, t) {
+function A$8(e, t) {
 	return `${e.baseUri ?? `schema`}#${t}`;
 }
 // node_modules/@kumwe/studio-core/dist/schema-profile.js
 var n$18 = 1e4;
 var r$19 = 1024;
 var i$18 = 1e4;
-var a$15 = 1e3;
-var o$16 = 262144;
-var s$17 = 1024;
+var a$14 = 1e3;
+var o$15 = 262144;
+var s$16 = 1024;
 var c$16 = 1e3;
 Object.freeze({
 	maxAlternatives: 64,
@@ -10398,15 +10400,15 @@ Object.freeze({
 	maxExamples: 100,
 	maxJsonDepth: 64,
 	maxJsonItems: i$18,
-	maxJsonProperties: a$15,
+	maxJsonProperties: a$14,
 	maxObjectKeyLength: 200,
 	maxPropertyNames: 512,
 	maxReferenceLength: 500,
 	maxReferences: 128,
-	maxSchemaBytes: o$16,
+	maxSchemaBytes: o$15,
 	maxSchemaDepth: 32,
 	maxSchemaMapProperties: 512,
-	maxSchemaNodes: s$17,
+	maxSchemaNodes: s$16,
 	maxTitleLength: c$16
 });
 Object.freeze([
@@ -10436,36 +10438,38 @@ var u$17 = /* @__PURE__ */ new Set([
 	`string`
 ]);
 var d$14 = class extends RangeError {};
-var f$14 = class extends TypeError {};
+var f$12 = class extends TypeError {};
 function compileStudioPropertySchema(e) {
-	Y$3(e) || L$3(`invalid-root`, ``, `Studio property schema root must be a JSON Schema object.`);
+	J$3(e) || I$3(`invalid-root`, ``, `Studio property schema root must be a JSON Schema object.`);
 	try {
-		U$3(e);
+		H$3(e);
 	} catch (e) {
-		e instanceof d$14 && L$3(`limit-exceeded`, ``, `Studio property schema exceeds ${o$16} canonical UTF-8 bytes.`), e instanceof f$14 || L$3(`invalid-root`, ``, `Studio property schema must be a bounded canonical JSON document.`, e);
+		e instanceof d$14 && I$3(`limit-exceeded`, ``, `Studio property schema exceeds ${o$15} canonical UTF-8 bytes.`), e instanceof f$12 || I$3(`invalid-root`, ``, `Studio property schema must be a bounded canonical JSON document.`, e);
 	}
 	let n = {
 		references: 0,
 		schemaNodes: 0,
 		seen: /* @__PURE__ */ new WeakSet()
 	}, r = [];
-	k$8(() => p$13(e, ``, 1, n), r), k$8(() => P$5(e), r), k$8(() => O$8(e), r);
-	let i = A$8(e, r);
+	O$8(() => p$13(e, ``, 1, n), r), O$8(() => N$5(e), r), O$8(() => function(e) {
+		e.additionalProperties !== !1 && I$3(`invalid-root`, `/additionalProperties`, `Studio property schema root must declare additionalProperties: false.`), e.type !== `object` && I$3(`invalid-root`, `/type`, `Studio property schema root must declare exactly type "object".`);
+	}(e), r);
+	let i = k$8(e, r);
 	if (i !== void 0) throw i;
 	try {
 		return compileProfileSchema(e);
 	} catch (e) {
-		L$3(`invalid-keyword-value`, ``, `Studio property schema does not compile under the strict profile.`, e);
+		I$3(`invalid-keyword-value`, ``, `Studio property schema does not compile under the strict profile.`, e);
 	}
 }
 function assertStudioPropertySchema(e) {
 	compileStudioPropertySchema(e);
 }
 function p$13(e, t, r, i) {
-	Y$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a JSON Schema object.`), J$3(e, t, i), _$13(t, r, i);
-	for (let [a, o] of G$3(e)) {
-		let e = R$4(t, a);
-		switch (N$6(a, t), l$18.has(a) || L$3(`unsupported-keyword`, e, `${z$3(e)} uses keyword ${JSON.stringify(a)}, which is not allowed by the Studio Schema Profile.`), a) {
+	J$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a JSON Schema object.`), q$3(e, t, i), _$12(t, r, i);
+	for (let [a, o] of W$3(e)) {
+		let e = L$2(t, a);
+		switch (M$5(a, t), l$18.has(a) || I$3(`unsupported-keyword`, e, `${R$3(e)} uses keyword ${JSON.stringify(a)}, which is not allowed by the Studio Schema Profile.`), a) {
 			case `$defs`:
 			case `properties`:
 				m$11(o, e, r + 1, i);
@@ -10477,19 +10481,19 @@ function p$13(e, t, r, i) {
 			case `not`:
 			case `propertyNames`:
 			case `then`:
-				g$12(o, e, r + 1, i);
+				g$11(o, e, r + 1, i);
 				break;
 			case `allOf`:
 			case `anyOf`:
 			case `oneOf`:
 			case `prefixItems`:
-				h$10(o, e, r + 1, i);
+				h$11(o, e, r + 1, i);
 				break;
 			case `$ref`:
-				v$11(o, e, i);
+				v$12(o, e, i);
 				break;
 			case `$schema`:
-				o !== `https://json-schema.org/draft/2020-12/schema` && L$3(`invalid-keyword-value`, e, `${z$3(e)} must declare JSON Schema Draft 2020-12.`);
+				o !== `https://json-schema.org/draft/2020-12/schema` && I$3(`invalid-keyword-value`, e, `${R$3(e)} must declare JSON Schema Draft 2020-12.`);
 				break;
 			case `enum`:
 				y$12(o, e, 1, i);
@@ -10524,15 +10528,15 @@ function p$13(e, t, r, i) {
 			case `exclusiveMinimum`:
 			case `maximum`:
 			case `minimum`:
-				E$10(o, e);
+				E$9(o, e);
 				break;
 			case `multipleOf`:
-				E$10(o, e), o <= 0 && L$3(`invalid-keyword-value`, e, `${z$3(e)} must be greater than zero.`);
+				E$9(o, e), o <= 0 && I$3(`invalid-keyword-value`, e, `${R$3(e)} must be greater than zero.`);
 				break;
 			case `readOnly`:
 			case `uniqueItems`:
 			case `writeOnly`:
-				typeof o != `boolean` && L$3(`invalid-keyword-value`, e, `${z$3(e)} must be a boolean.`);
+				typeof o != `boolean` && I$3(`invalid-keyword-value`, e, `${R$3(e)} must be a boolean.`);
 				break;
 			case `const`:
 			case `default`: D$8(o, e, 1, i);
@@ -10540,83 +10544,80 @@ function p$13(e, t, r, i) {
 	}
 }
 function m$11(e, t, n, r) {
-	Y$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be an object of schemas.`), J$3(e, t, r);
+	J$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be an object of schemas.`), q$3(e, t, r);
 	let i = Object.keys(e);
-	i.length > 512 && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds 512 schema entries.`);
-	for (let a of i.sort(q$3)) N$6(a, t), p$13(e[a], R$4(t, a), n, r);
+	i.length > 512 && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds 512 schema entries.`);
+	for (let a of i.sort(K$3)) M$5(a, t), p$13(e[a], L$2(t, a), n, r);
 }
-function h$10(e, t, n, r) {
-	Array.isArray(e) && K$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a dense JSON array of schemas.`), e.length === 0 && L$3(`invalid-keyword-value`, t, `${z$3(t)} must contain at least one schema.`), e.length > 64 && L$3(`limit-exceeded`, t, `${z$3(t)} must contain at most 64 schemas.`), J$3(e, t, r);
-	for (let [i, a] of e.entries()) g$12(a, R$4(t, String(i)), n, r);
+function h$11(e, t, n, r) {
+	Array.isArray(e) && G$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a dense JSON array of schemas.`), e.length === 0 && I$3(`invalid-keyword-value`, t, `${R$3(t)} must contain at least one schema.`), e.length > 64 && I$3(`limit-exceeded`, t, `${R$3(t)} must contain at most 64 schemas.`), q$3(e, t, r);
+	for (let [i, a] of e.entries()) g$11(a, L$2(t, String(i)), n, r);
 }
-function g$12(e, t, n, r) {
-	typeof e == `boolean` ? _$13(t, n, r) : p$13(e, t, n, r);
+function g$11(e, t, n, r) {
+	typeof e == `boolean` ? _$12(t, n, r) : p$13(e, t, n, r);
 }
-function _$13(e, t, n) {
-	t > 32 && L$3(`limit-exceeded`, e, `${z$3(e)} exceeds the Studio Schema Profile depth limit.`), n.schemaNodes += 1, n.schemaNodes > s$17 && L$3(`limit-exceeded`, e, `Studio property schema exceeds ${s$17} schema nodes.`);
+function _$12(e, t, n) {
+	t > 32 && I$3(`limit-exceeded`, e, `${R$3(e)} exceeds the Studio Schema Profile depth limit.`), n.schemaNodes += 1, n.schemaNodes > s$16 && I$3(`limit-exceeded`, e, `Studio property schema exceeds ${s$16} schema nodes.`);
 }
-function v$11(e, t, n) {
-	V$3(e) || L$3(`invalid-reference`, t, `${z$3(t)} must be a bounded local JSON Pointer reference.`), n.references += 1, n.references > 128 && L$3(`limit-exceeded`, t, `Studio property schema exceeds 128 references.`);
+function v$12(e, t, n) {
+	B$3(e) || I$3(`invalid-reference`, t, `${R$3(t)} must be a bounded local JSON Pointer reference.`), n.references += 1, n.references > 128 && I$3(`limit-exceeded`, t, `Studio property schema exceeds 128 references.`);
 }
 function y$12(t, n, i, a) {
-	Array.isArray(t) && K$3(t) || L$3(`invalid-keyword-value`, n, `${z$3(n)} must be a dense JSON array.`), t.length === 0 && L$3(`invalid-keyword-value`, n, `${z$3(n)} must contain at least one value.`), t.length > r$19 && L$3(`limit-exceeded`, n, `${z$3(n)} exceeds ${r$19} members.`), J$3(t, n, a);
+	Array.isArray(t) && G$3(t) || I$3(`invalid-keyword-value`, n, `${R$3(n)} must be a dense JSON array.`), t.length === 0 && I$3(`invalid-keyword-value`, n, `${R$3(n)} must contain at least one value.`), t.length > r$19 && I$3(`limit-exceeded`, n, `${R$3(n)} exceeds ${r$19} members.`), q$3(t, n, a);
 	let o = /* @__PURE__ */ new Set();
 	for (let [r, s] of t.entries()) {
-		D$8(s, R$4(n, String(r)), i, a);
+		D$8(s, L$2(n, String(r)), i, a);
 		let t = canonicalStringify(s, { maximumDepth: 65 });
-		o.has(t) && L$3(`invalid-keyword-value`, R$4(n, String(r)), `${z$3(n)} must contain unique JSON values.`), o.add(t);
+		o.has(t) && I$3(`invalid-keyword-value`, L$2(n, String(r)), `${R$3(n)} must contain unique JSON values.`), o.add(t);
 	}
 }
 function b$12(e, t, n, r) {
-	Array.isArray(e) && K$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a dense JSON array.`), e.length > 100 && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds 100 examples.`), J$3(e, t, r);
-	for (let [i, a] of e.entries()) D$8(a, R$4(t, String(i)), n, r);
+	Array.isArray(e) && G$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a dense JSON array.`), e.length > 100 && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds 100 examples.`), q$3(e, t, r);
+	for (let [i, a] of e.entries()) D$8(a, L$2(t, String(i)), n, r);
 }
 function x$12(e, t, n) {
-	Y$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be an object of property-name arrays.`), J$3(e, t, n);
+	J$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be an object of property-name arrays.`), q$3(e, t, n);
 	let r = Object.keys(e);
-	r.length > 512 && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds 512 dependency entries.`);
-	for (let i of r.sort(q$3)) N$6(i, t), S$12(e[i], R$4(t, i), 512, n);
+	r.length > 512 && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds 512 dependency entries.`);
+	for (let i of r.sort(K$3)) M$5(i, t), S$12(e[i], L$2(t, i), 512, n);
 }
 function S$12(e, t, n, r) {
-	Array.isArray(e) && K$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a dense array of property names.`), e.length > n && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds ${n} property names.`), J$3(e, t, r);
+	Array.isArray(e) && G$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a dense array of property names.`), e.length > n && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds ${n} property names.`), q$3(e, t, r);
 	let i = /* @__PURE__ */ new Set();
-	for (let [n, r] of e.entries()) typeof r != `string` && L$3(`invalid-keyword-value`, R$4(t, String(n)), `${z$3(t)} must contain only property-name strings.`), N$6(r, t, R$4(t, String(n))), i.has(r) && L$3(`invalid-keyword-value`, R$4(t, String(n)), `${z$3(t)} must list unique property names.`), i.add(r);
+	for (let [n, r] of e.entries()) typeof r != `string` && I$3(`invalid-keyword-value`, L$2(t, String(n)), `${R$3(t)} must contain only property-name strings.`), M$5(r, t, L$2(t, String(n))), i.has(r) && I$3(`invalid-keyword-value`, L$2(t, String(n)), `${R$3(t)} must list unique property names.`), i.add(r);
 }
 function C$12(e, t, n) {
 	if (typeof e == `string`) {
-		u$17.has(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} names an unknown JSON Schema type.`);
+		u$17.has(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} names an unknown JSON Schema type.`);
 		return;
 	}
-	(!Array.isArray(e) || !K$3(e) || e.length === 0 || e.length > 7) && L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a type name or a non-empty array of at most seven names.`), J$3(e, t, n);
+	(!Array.isArray(e) || !G$3(e) || e.length === 0 || e.length > 7) && I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a type name or a non-empty array of at most seven names.`), q$3(e, t, n);
 	let r = /* @__PURE__ */ new Set();
-	for (let [n, i] of e.entries()) (typeof i != `string` || !u$17.has(i) || r.has(i)) && L$3(`invalid-keyword-value`, R$4(t, String(n)), `${z$3(t)} must list unique, known JSON Schema type names.`), r.add(i);
+	for (let [n, i] of e.entries()) (typeof i != `string` || !u$17.has(i) || r.has(i)) && I$3(`invalid-keyword-value`, L$2(t, String(n)), `${R$3(t)} must list unique, known JSON Schema type names.`), r.add(i);
 }
 function w$12(e, t, n) {
-	typeof e != `string` && L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a string.`), H$3(e) > n && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds ${n} characters.`);
+	typeof e != `string` && I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a string.`), V$3(e) > n && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds ${n} characters.`);
 }
 function T$12(e, t) {
-	(typeof e != `number` || !Number.isInteger(e) || e < 0) && L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a non-negative integer.`);
+	(typeof e != `number` || !Number.isInteger(e) || e < 0) && I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a non-negative integer.`);
 }
-function E$10(e, t) {
-	typeof e == `number` && Number.isFinite(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a finite number.`);
+function E$9(e, t) {
+	typeof e == `number` && Number.isFinite(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a finite number.`);
 }
 function D$8(e, t, n, r) {
 	if (!(e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) {
-		if (n > 64 && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds the Studio Schema Profile JSON depth limit.`), Array.isArray(e)) {
-			K$3(e) || L$3(`invalid-keyword-value`, t, `${z$3(t)} must be a dense JSON array.`), J$3(e, t, r), e.length > i$18 && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds ${i$18} JSON items.`);
-			for (let [i, a] of e.entries()) D$8(a, R$4(t, String(i)), n + 1, r);
-		} else if (Y$3(e)) {
-			J$3(e, t, r);
+		if (n > 64 && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds the Studio Schema Profile JSON depth limit.`), Array.isArray(e)) {
+			G$3(e) || I$3(`invalid-keyword-value`, t, `${R$3(t)} must be a dense JSON array.`), q$3(e, t, r), e.length > i$18 && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds ${i$18} JSON items.`);
+			for (let [i, a] of e.entries()) D$8(a, L$2(t, String(i)), n + 1, r);
+		} else if (J$3(e)) {
+			q$3(e, t, r);
 			let i = Object.keys(e);
-			i.length > a$15 && L$3(`limit-exceeded`, t, `${z$3(t)} exceeds ${a$15} JSON properties.`);
-			for (let a of i.sort(q$3)) N$6(a, t), D$8(e[a], R$4(t, a), n + 1, r);
-		} else L$3(`invalid-keyword-value`, t, `${z$3(t)} is not JSON-compatible.`);
+			i.length > a$14 && I$3(`limit-exceeded`, t, `${R$3(t)} exceeds ${a$14} JSON properties.`);
+			for (let a of i.sort(K$3)) M$5(a, t), D$8(e[a], L$2(t, a), n + 1, r);
+		} else I$3(`invalid-keyword-value`, t, `${R$3(t)} is not JSON-compatible.`);
 	}
 }
-function O$8(e) {
-	e.additionalProperties !== !1 && L$3(`invalid-root`, `/additionalProperties`, `Studio property schema root must declare additionalProperties: false.`), e.type !== `object` && L$3(`invalid-root`, `/type`, `Studio property schema root must declare exactly type "object".`);
-}
-function k$8(e, t) {
+function O$8(e, t) {
 	try {
 		e();
 	} catch (e) {
@@ -10627,13 +10628,13 @@ function k$8(e, t) {
 		throw e;
 	}
 }
-function A$8(e, t) {
+function k$8(e, t) {
 	let n;
-	for (let r of t) (n === void 0 || j$8(e, r.schemaPath, n.schemaPath) < 0) && (n = r);
+	for (let r of t) (n === void 0 || A$7(e, r.schemaPath, n.schemaPath) < 0) && (n = r);
 	return n;
 }
-function j$8(e, t, n) {
-	let r = M$6(t), i = M$6(n), a = e, o = Math.min(r.length, i.length);
+function A$7(e, t, n) {
+	let r = j$6(t), i = j$6(n), a = e, o = Math.min(r.length, i.length);
 	for (let e = 0; e < o; e += 1) {
 		let t = r[e], n = i[e];
 		if (t === void 0 || n === void 0) break;
@@ -10642,19 +10643,19 @@ function j$8(e, t, n) {
 				let e = Number(t), r = Number(n);
 				if (Number.isSafeInteger(e) && Number.isSafeInteger(r)) return e - r;
 			}
-			return q$3(t, n);
+			return K$3(t, n);
 		}
-		a = (Y$3(a) || Array.isArray(a)) && Object.hasOwn(a, t) ? a[t] : void 0;
+		a = (J$3(a) || Array.isArray(a)) && Object.hasOwn(a, t) ? a[t] : void 0;
 	}
 	return r.length - i.length;
 }
-function M$6(e) {
+function j$6(e) {
 	return e === `` ? [] : e.slice(1).split(`/`).map((e) => e.replaceAll(`~1`, `/`).replaceAll(`~0`, `~`));
 }
-function N$6(e, t, n = R$4(t, e)) {
-	H$3(e) > 200 && L$3(`limit-exceeded`, n, `${z$3(t)} contains an object member name longer than 200 characters.`), (e.length === 0 || e === `__proto__` || e === `constructor` || e === `prototype` || B$3(e)) && L$3(`unsafe-member`, n, `${z$3(t)} contains forbidden object member name ${JSON.stringify(e)}.`);
+function M$5(e, t, n = L$2(t, e)) {
+	V$3(e) > 200 && I$3(`limit-exceeded`, n, `${R$3(t)} contains an object member name longer than 200 characters.`), (e.length === 0 || e === `__proto__` || e === `constructor` || e === `prototype` || z$3(e)) && I$3(`unsafe-member`, n, `${R$3(t)} contains forbidden object member name ${JSON.stringify(e)}.`);
 }
-function P$5(e) {
+function N$5(e) {
 	let t = [], n = /* @__PURE__ */ new Map(), r = [], i = [], a = [], o = /* @__PURE__ */ new WeakSet(), s = 0, c = (e, t) => ({
 		parent: e,
 		token: t
@@ -10664,7 +10665,7 @@ function P$5(e) {
 		let r = ``;
 		for (let e = t.length - 1; e >= 0; --e) {
 			let n = t[e];
-			n !== void 0 && (r = R$4(r, n));
+			n !== void 0 && (r = L$2(r, n));
 		}
 		return r;
 	}, u = (e) => {
@@ -10687,7 +10688,7 @@ function P$5(e) {
 		if (n === void 0 || o.has(n.node)) continue;
 		o.add(n.node);
 		let r = u(n.node), i = [], p = (e, t, a = n.diagnosticsEligible) => {
-			if (!Y$3(e)) return;
+			if (!J$3(e)) return;
 			let o = u(e);
 			d(r, o);
 			let s = n.depth + 1;
@@ -10698,24 +10699,24 @@ function P$5(e) {
 				path: t
 			});
 		};
-		for (let [i, o] of G$3(n.node)) {
+		for (let [i, o] of W$3(n.node)) {
 			let f = c(n.path, i);
 			switch (i) {
 				case `$defs`:
 				case `properties`:
-					if (Y$3(o)) {
+					if (J$3(o)) {
 						let e = Object.keys(o), t = e.length <= 512;
-						t && e.sort(q$3);
+						t && e.sort(K$3);
 						for (let r of e) p(o[r], c(f, r), n.diagnosticsEligible && t);
 					}
 					break;
 				case `$ref`:
-					if (V$3(o)) {
+					if (B$3(o)) {
 						let i = n.diagnosticsEligible && (s += 1) <= 128, c = i ? l(f) : ``;
 						try {
-							let n = I$4(e, o, c);
+							let n = F$3(e, o, c);
 							if (!n.schemaPosition) i && t.push(new StudioSchemaProfileError(`invalid-reference`, c, `Local schema reference ${o} does not resolve to a schema position.`));
-							else if (Y$3(n.value)) {
+							else if (J$3(n.value)) {
 								let e = u(n.value);
 								d(r, e), i && a.push({
 									path: c,
@@ -10742,7 +10743,7 @@ function P$5(e) {
 				case `anyOf`:
 				case `oneOf`:
 				case `prefixItems`: if (Array.isArray(o)) {
-					let e = o.length > 0 && o.length <= 64 && K$3(o);
+					let e = o.length > 0 && o.length <= 64 && G$3(o);
 					for (let t = 0; t < o.length; t += 1) Object.hasOwn(o, t) && p(o[t], c(f, String(t)), n.diagnosticsEligible && e);
 				}
 			}
@@ -10752,12 +10753,12 @@ function P$5(e) {
 			t !== void 0 && f.push(t);
 		}
 	}
-	let p = F$4(r, i);
+	let p = P$4(r, i);
 	for (let e of a) p[e.source] === p[e.target] && t.push(new StudioSchemaProfileError(`recursive-schema`, e.path, `Recursive contributed schemas are not admitted by the alpha profile.`));
-	let m = A$8(e, t);
+	let m = k$8(e, t);
 	if (m !== void 0) throw m;
 }
-function F$4(e, t) {
+function P$4(e, t) {
 	let n = new Uint8Array(e.length), r = [];
 	for (let t = 0; t < e.length; t += 1) {
 		if (n[t] !== 0) continue;
@@ -10792,7 +10793,7 @@ function F$4(e, t) {
 	}
 	return i;
 }
-function I$4(e, t, n) {
+function F$3(e, t, n) {
 	if (t === `#`) return {
 		schemaPosition: !0,
 		value: e
@@ -10800,7 +10801,7 @@ function I$4(e, t, n) {
 	let r = e, i = `schema`;
 	for (let e of t.slice(2).split(`/`)) {
 		let a = e.replaceAll(`~1`, `/`).replaceAll(`~0`, `~`), o = `other`;
-		if (i === `schema` && Y$3(r)) switch (a) {
+		if (i === `schema` && J$3(r)) switch (a) {
 			case `$defs`:
 			case `properties`:
 				o = `schema-map`;
@@ -10819,34 +10820,34 @@ function I$4(e, t, n) {
 			case `oneOf`:
 			case `prefixItems`: o = `schema-array`;
 		}
-		else (i === `schema-map` && Y$3(r) || i === `schema-array` && Array.isArray(r)) && (o = `schema`);
-		!Y$3(r) && !Array.isArray(r) && L$3(`invalid-reference`, n, `Local schema reference ${t} does not resolve to a schema.`), Object.hasOwn(r, a) || L$3(`invalid-reference`, n, `Local schema reference ${t} does not resolve to a schema.`), r = r[a], i = o;
+		else (i === `schema-map` && J$3(r) || i === `schema-array` && Array.isArray(r)) && (o = `schema`);
+		!J$3(r) && !Array.isArray(r) && I$3(`invalid-reference`, n, `Local schema reference ${t} does not resolve to a schema.`), Object.hasOwn(r, a) || I$3(`invalid-reference`, n, `Local schema reference ${t} does not resolve to a schema.`), r = r[a], i = o;
 	}
-	return typeof r != `boolean` && !Y$3(r) && L$3(`invalid-reference`, n, `Local schema reference ${t} does not resolve to a schema.`), {
+	return typeof r != `boolean` && !J$3(r) && I$3(`invalid-reference`, n, `Local schema reference ${t} does not resolve to a schema.`), {
 		schemaPosition: i === `schema`,
 		value: r
 	};
 }
-function L$3(e, t, n, r) {
+function I$3(e, t, n, r) {
 	throw new StudioSchemaProfileError(e, t, n, r === void 0 ? void 0 : { cause: r });
 }
-function R$4(e, t) {
+function L$2(e, t) {
 	return `${e}/${t.replaceAll(`~`, `~0`).replaceAll(`/`, `~1`)}`;
 }
-function z$3(e) {
+function R$3(e) {
 	return e === `` ? `schema root` : e;
 }
-function B$3(e) {
+function z$3(e) {
 	for (let t = 0; t < e.length; t += 1) {
 		let n = e.charCodeAt(t);
 		if (n <= 31 || n === 127) return !0;
 	}
 	return !1;
 }
-function V$3(e) {
-	return typeof e == `string` && H$3(e) <= 500 && !B$3(e) && /^#(?:\/(?:[A-Za-z0-9._!$&'()*+,;=:@-]|~[01])*)*$/u.test(e);
+function B$3(e) {
+	return typeof e == `string` && V$3(e) <= 500 && !z$3(e) && /^#(?:\/(?:[A-Za-z0-9._!$&'()*+,;=:@-]|~[01])*)*$/u.test(e);
 }
-function H$3(e) {
+function V$3(e) {
 	let t = 0;
 	for (let n = 0; n < e.length; n += 1) {
 		t += 1;
@@ -10855,9 +10856,9 @@ function H$3(e) {
 	}
 	return t;
 }
-function U$3(e) {
+function H$3(e) {
 	let t = [e], n = /* @__PURE__ */ new WeakSet(), r = 0, i = (e) => {
-		if (r += e, r > o$16) throw new d$14();
+		if ((r += e) > o$15) throw new d$14();
 	};
 	for (; t.length > 0;) {
 		let e = t.pop();
@@ -10870,39 +10871,39 @@ function U$3(e) {
 				i(e ? 4 : 5);
 				continue;
 			case `number`:
-				if (!Number.isFinite(e)) throw new f$14();
+				if (!Number.isFinite(e)) throw new f$12();
 				i(JSON.stringify(Object.is(e, -0) ? 0 : e).length);
 				continue;
 			case `string`:
-				W$3(e, i);
+				U$2(e, i);
 				continue;
 			case `object`: break;
-			default: throw new f$14();
+			default: throw new f$12();
 		}
-		if (n.has(e)) throw new f$14();
+		if (n.has(e)) throw new f$12();
 		if (n.add(e), Array.isArray(e)) {
 			let n = e;
-			if (i(2 + Math.max(0, n.length - 1)), !K$3(n)) throw new f$14();
+			if (i(2 + Math.max(0, n.length - 1)), !G$3(n)) throw new f$12();
 			for (let e = n.length - 1; e >= 0; --e) {
 				let r = n[e];
-				if (r === void 0) throw new f$14();
+				if (r === void 0) throw new f$12();
 				t.push(r);
 			}
 			continue;
 		}
-		if (!Y$3(e)) throw new f$14();
+		if (!J$3(e)) throw new f$12();
 		let r = Object.keys(e);
 		i(2 + Math.max(0, r.length - 1));
 		for (let n = r.length - 1; n >= 0; --n) {
 			let a = r[n];
 			if (a === void 0) continue;
 			let o = e[a];
-			if (o === void 0) throw new f$14();
-			W$3(a, i), i(1), t.push(o);
+			if (o === void 0) throw new f$12();
+			U$2(a, i), i(1), t.push(o);
 		}
 	}
 }
-function W$3(e, t) {
+function U$2(e, t) {
 	t(2);
 	for (let n = 0; n < e.length; n += 1) {
 		let r = e.charCodeAt(n);
@@ -10916,24 +10917,24 @@ function W$3(e, t) {
 		} else t(r >= 56320 && r <= 57343 ? 6 : 3);
 	}
 }
-function G$3(e) {
+function W$3(e) {
 	let t = Object.keys(e);
-	if (t.length <= l$18.size) return t.sort(q$3).map((t) => [t, e[t]]);
+	if (t.length <= l$18.size) return t.sort(K$3).map((t) => [t, e[t]]);
 	let n = [], r;
-	for (let e of t) l$18.has(e) ? n.push(e) : (r === void 0 || q$3(e, r) < 0) && (r = e);
-	return r !== void 0 && n.push(r), n.sort(q$3).map((t) => [t, e[t]]);
+	for (let e of t) l$18.has(e) ? n.push(e) : (r === void 0 || K$3(e, r) < 0) && (r = e);
+	return r !== void 0 && n.push(r), n.sort(K$3).map((t) => [t, e[t]]);
 }
-function K$3(e) {
+function G$3(e) {
 	let t = Object.keys(e);
 	return t.length === e.length && t.every((e, t) => e === String(t));
 }
-function q$3(e, t) {
+function K$3(e, t) {
 	return e < t ? -1 : +(e > t);
 }
-function J$3(e, t, n) {
-	n.seen.has(e) && L$3(`invalid-root`, t, `${z$3(t)} reuses or cycles a JSON object.`), n.seen.add(e);
+function q$3(e, t, n) {
+	n.seen.has(e) && I$3(`invalid-root`, t, `${R$3(t)} reuses or cycles a JSON object.`), n.seen.add(e);
 }
-function Y$3(e) {
+function J$3(e) {
 	if (typeof e != `object` || !e || Array.isArray(e)) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t === Object.prototype || t === null;
@@ -10967,6 +10968,12 @@ var BlockRegistry = class {
 function n$17(e) {
 	return /^(?:sha256-[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=|sha384-[A-Za-z0-9+/]{64}|sha512-[A-Za-z0-9+/]{85}[AQgw]==)(?![\s\S])/u.test(e);
 }
+// node_modules/@kumwe/studio-core/dist/fnv.js
+function fnv1a64Hex(e) {
+	let t = 14695981039346656037n;
+	for (let n of e) t = BigInt.asUintN(64, (t ^ BigInt(n)) * 1099511628211n);
+	return t.toString(16).padStart(16, `0`);
+}
 // node_modules/@kumwe/studio-core/dist/layout.js
 var CORE_LAYOUT_BLOCK_TYPES = Object.freeze({
 	columns: `studio.core/columns`,
@@ -10981,7 +10988,7 @@ var CORE_LAYOUT_THEME_CONTROLS = Object.freeze({
 	spacing: `layout-spacing`,
 	visibility: `layout-visibility`
 });
-Object.freeze([{
+var i$17 = Object.freeze([{
 	capability: `studio.renderer/layout`,
 	surface: `preview`,
 	versions: `^1.0.0`
@@ -10990,19 +10997,19 @@ Object.freeze([{
 	surface: `web`,
 	versions: `^1.0.0`
 }]);
-var a$14 = [
+var a$13 = [
 	`section`,
 	`stack`,
 	`grid`,
 	`columns`
 ];
-var o$15 = [
+var o$14 = [
 	`center`,
 	`end`,
 	`start`,
 	`stretch`
 ];
-var s$16 = [
+var s$15 = [
 	`preserve`,
 	`stack`,
 	`wrap`
@@ -11018,10 +11025,18 @@ var u$16 = [`hidden`, `visible`];
 function isCoreLayoutBlockType(e) {
 	return Object.values(CORE_LAYOUT_BLOCK_TYPES).includes(e);
 }
+function deriveCoreLayoutBlockDefinitions(e, n, a) {
+	let o = buildCoreLayoutFamily([...m$10(e.acceptedChildTypes ?? []), ...n], e.rendererRequirements ?? i$17, (e) => `layout-${e}`), s = e.includeProductionPresentation === !0 ? o.map(a) : o, c = s.map((e) => {
+		let t = { ...e };
+		return delete t.revision, t;
+	}), l = fnv1a64Hex(canonicalUtf8Bytes(c));
+	for (let e of s) e.revision = `${e.revision}-h${l}`;
+	return s;
+}
 function buildCoreLayoutFamily(e, t, n) {
-	let r = _$12([...Object.values(CORE_LAYOUT_BLOCK_TYPES), ...e]);
+	let r = g$10([...Object.values(CORE_LAYOUT_BLOCK_TYPES), ...e]);
 	if (t.length === 0) throw RangeError(`Core layout blocks require at least one trusted renderer capability.`);
-	return a$14.map((e) => d$13(e, r, t, n(e)));
+	return a$13.map((e) => d$13(e, r, t, n(e)));
 }
 function coreLayoutInitialProperties(e) {
 	switch (e) {
@@ -11070,38 +11085,37 @@ function d$13(t, r, i, a) {
 		ports: [],
 		propertyControls: c.map((e) => ({
 			control: `studio.control/${e}`,
-			property: m$10(e)
+			property: p$12(e)
 		})),
-		propertySchema: p$12(t),
+		propertySchema: f$11(t),
 		rendererRequirements: cloneContractValue([...i]),
 		revision: a,
-		slots: [f$13(t, r)],
+		slots: [function(e, t) {
+			let r = e === `section` ? `content` : `items`;
+			return {
+				accepts: { types: cloneContractValue(t) },
+				id: r,
+				label: {
+					defaultMessage: e === `section` ? `Content` : `Items`,
+					key: e === `section` ? `studio.blocks/section-content` : `studio.blocks/layout-items`
+				},
+				maximum: 100,
+				minimum: 0,
+				ordered: !0
+			};
+		}(t, r)],
 		themeControls: c,
 		type: o,
 		version: `1.0.0`
 	};
 }
-function f$13(e, t) {
-	let r = e === `section` ? `content` : `items`;
-	return {
-		accepts: { types: cloneContractValue(t) },
-		id: r,
-		label: {
-			defaultMessage: e === `section` ? `Content` : `Items`,
-			key: e === `section` ? `studio.blocks/section-content` : `studio.blocks/layout-items`
-		},
-		maximum: 100,
-		minimum: 0,
-		ordered: !0
-	};
-}
-function p$12(e) {
+function f$11(e) {
 	let t = {
-		alignment: { enum: [...o$15] },
+		alignment: { enum: [...o$14] },
 		spacing: { enum: [...l$17] },
 		visibility: { enum: [...u$16] }
 	};
-	return e === `stack` && (t.direction = { enum: [...c$15] }), (e === `grid` || e === `columns`) && (t.collapse = { enum: [...s$16] }, t.columns = {
+	return e === `stack` && (t.direction = { enum: [...c$15] }), (e === `grid` || e === `columns`) && (t.collapse = { enum: [...s$15] }, t.columns = {
 		maximum: 12,
 		minimum: 1,
 		type: `integer`
@@ -11111,7 +11125,7 @@ function p$12(e) {
 		type: `object`
 	};
 }
-function m$10(e) {
+function p$12(e) {
 	switch (e) {
 		case CORE_LAYOUT_THEME_CONTROLS.alignment: return `alignment`;
 		case CORE_LAYOUT_THEME_CONTROLS.collapse: return `collapse`;
@@ -11121,12 +11135,21 @@ function m$10(e) {
 		default: throw RangeError(`Unknown core layout control ${e}.`);
 	}
 }
-function g$11(e, t) {
+function m$10(e) {
+	if (e.length > 64) throw RangeError(`A core layout family lists at most 64 child types, layout types included.`);
+	let t = /* @__PURE__ */ new Set();
+	for (let n of e) {
+		if (t.has(n)) throw RangeError(`Core layout child type ${n} is listed more than once.`);
+		if (t.add(n), n.startsWith(`studio.`) && !isCoreLayoutBlockType(n)) throw RangeError(`Core layout slots cannot admit the reserved Studio type ${n}.`);
+	}
+	return [...t].filter((e) => !isCoreLayoutBlockType(e)).sort(h$10);
+}
+function h$10(e, t) {
 	return e < t ? -1 : +(e > t);
 }
-function _$12(e) {
+function g$10(e) {
 	let t = [...new Set(e)];
-	if (t.sort(g$11), t.length === 0) throw RangeError(`A core layout slot requires at least one accepted block type.`);
+	if (t.sort(h$10), t.length === 0) throw RangeError(`A core layout slot requires at least one accepted block type.`);
 	return t;
 }
 // node_modules/@kumwe/studio-core/dist/production.js
@@ -11198,12 +11221,12 @@ Object.freeze([
 	`studio.pattern/product`,
 	`studio.pattern/tabbed-content`
 ]);
-var s$15 = `1.0.0`;
-var c$14 = Object.freeze({
+var c$14 = `1.0.0`;
+var l$16 = Object.freeze({
 	id: `studio.core/blocks`,
-	version: s$15
+	version: c$14
 });
-var l$16 = Object.freeze([{
+var u$15 = Object.freeze([{
 	capability: `studio.renderer/semantic-web`,
 	surface: `preview`,
 	versions: `^1.0.0`
@@ -11212,80 +11235,83 @@ var l$16 = Object.freeze([{
 	surface: `web`,
 	versions: `^1.0.0`
 }]);
-var u$15 = Object.freeze(Object.values(CORE_PRODUCTION_BLOCK_TYPES));
-var d$12 = Object.freeze(u$15.filter((e) => e !== CORE_PRODUCTION_BLOCK_TYPES.accordionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.descriptionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.navigationItem && e !== CORE_PRODUCTION_BLOCK_TYPES.tab));
-var f$12 = (e, t = !1) => ({
+var d$12 = Object.freeze(Object.values(CORE_PRODUCTION_BLOCK_TYPES));
+var f$10 = Object.freeze(d$12.filter((e) => e !== CORE_PRODUCTION_BLOCK_TYPES.accordionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.descriptionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.navigationItem && e !== CORE_PRODUCTION_BLOCK_TYPES.tab));
+var p$11 = (e, t = !1) => ({
 	authoring: { control: `studio.control/single-line-text` },
 	id: e,
-	label: F$3(`port-${e}`, I$3(e)),
+	label: M$4(`port-${e}`, N$4(e)),
 	multiple: !1,
 	required: t,
 	valueType: `text`
 });
-var p$11 = (e, t = !1) => ({
+var m$9 = (e, t = !1) => ({
 	authoring: { control: `studio.control/integer` },
 	id: e,
-	label: F$3(`port-${e}`, I$3(e)),
+	label: M$4(`port-${e}`, N$4(e)),
 	multiple: !1,
 	required: t,
 	valueType: `integer`
 });
-var m$9 = (e = `content`) => ({
+var h$9 = (e = `content`) => ({
 	authoring: {
 		control: CORE_PRODUCTION_CONTROL_IDS.richText,
 		profile: `studio.rich-text/marketing`
 	},
 	id: e,
-	label: F$3(`port-${e}`, I$3(e)),
+	label: M$4(`port-${e}`, N$4(e)),
 	multiple: !1,
 	required: !1,
 	valueType: `rich-text`
 });
-var h$9 = (e, t = !1) => ({
+var g$9 = (e, t = !1) => ({
 	authoring: { control: t ? CORE_PRODUCTION_CONTROL_IDS.mediaCollection : CORE_PRODUCTION_CONTROL_IDS.mediaReference },
 	id: e,
-	label: F$3(`port-${e}`, I$3(e)),
+	label: M$4(`port-${e}`, N$4(e)),
 	multiple: t,
 	required: !1,
 	valueType: `media`
 });
-var g$10 = (e) => ({
+var _$11 = (e) => ({
 	authoring: {
 		control: CORE_PRODUCTION_CONTROL_IDS.source,
 		profile: e
 	},
 	id: `source`,
-	label: F$3(`port-source`, `Source`),
+	label: M$4(`port-source`, `Source`),
 	multiple: !1,
 	required: !0,
 	valueType: `text`
 });
-var _$11 = (e, t) => ({
+var v$11 = (e, t) => ({
 	authoring: { readOnly: !0 },
 	id: e,
-	label: F$3(`port-${e}`, I$3(e)),
+	label: M$4(`port-${e}`, N$4(e)),
 	multiple: t,
 	required: !0,
 	valueType: `resource`
 });
-var v$10 = (e = 2e4) => ({
+var y$11 = (e = 2e4) => ({
 	maxLength: e,
 	type: `string`
 });
-var y$11 = () => ({ type: `boolean` });
-var b$11 = (...e) => ({ enum: e });
-var x$11 = (e, t) => ({
+var b$11 = () => ({ type: `boolean` });
+var x$11 = (...e) => ({ enum: e });
+var S$11 = (e, t) => ({
 	maximum: t,
 	minimum: e,
 	type: `integer`
 });
-var S$11 = E$9();
-var C$11 = Object.freeze({
+var C$11 = function() {
+	let e = cloneContractValue(studioPresentationSchema);
+	return delete e.$id, delete e.$schema, delete e.title, e;
+}();
+var w$11 = Object.freeze({
 	accordion: {
 		accessibility: `composite`,
 		controls: { "allow-multiple": `studio.control/switch` },
 		defaults: { "allow-multiple": !1 },
-		properties: { "allow-multiple": y$11() },
+		properties: { "allow-multiple": b$11() },
 		slots: [{
 			accepts: [CORE_PRODUCTION_BLOCK_TYPES.accordionItem],
 			id: `items`,
@@ -11296,10 +11322,10 @@ var C$11 = Object.freeze({
 		accessibility: `composite`,
 		controls: { expanded: `studio.control/switch` },
 		defaults: { expanded: !1 },
-		ports: [f$12(`title`, !0)],
-		properties: { expanded: y$11() },
+		ports: [p$11(`title`, !0)],
+		properties: { expanded: b$11() },
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `content`,
 			maximum: 100
 		}]
@@ -11307,9 +11333,9 @@ var C$11 = Object.freeze({
 	article: {
 		accessibility: `landmark`,
 		defaults: {},
-		ports: [f$12(`title`)],
+		ports: [p$11(`title`)],
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `content`,
 			maximum: 200
 		}]
@@ -11318,8 +11344,8 @@ var C$11 = Object.freeze({
 		accessibility: `media`,
 		controls: { download: `studio.control/switch` },
 		defaults: { download: !0 },
-		ports: [h$9(`asset`), f$12(`label`)],
-		properties: { download: y$11() }
+		ports: [g$9(`asset`), p$11(`label`)],
+		properties: { download: b$11() }
 	},
 	audio: {
 		accessibility: `media`,
@@ -11331,10 +11357,10 @@ var C$11 = Object.freeze({
 			autoplay: !1,
 			controls: !0
 		},
-		ports: [h$9(`asset`), f$12(`transcript`)],
+		ports: [g$9(`asset`), p$11(`transcript`)],
 		properties: {
-			autoplay: y$11(),
-			controls: y$11()
+			autoplay: b$11(),
+			controls: b$11()
 		}
 	},
 	badge: {
@@ -11347,10 +11373,10 @@ var C$11 = Object.freeze({
 			appearance: `solid`,
 			tone: `neutral`
 		},
-		ports: [f$12(`label`, !0)],
+		ports: [p$11(`label`, !0)],
 		properties: {
-			appearance: b$11(`outline`, `soft`, `solid`),
-			tone: b$11(`error`, `information`, `neutral`, `success`, `warning`)
+			appearance: x$11(`outline`, `soft`, `solid`),
+			tone: x$11(`error`, `information`, `neutral`, `success`, `warning`)
 		}
 	},
 	callToAction: {
@@ -11363,31 +11389,31 @@ var C$11 = Object.freeze({
 			appearance: `primary`,
 			href: ``
 		},
-		ports: [f$12(`label`, !0)],
+		ports: [p$11(`label`, !0)],
 		properties: {
-			appearance: b$11(`primary`, `secondary`, `link`),
-			href: v$10(2048)
+			appearance: x$11(`primary`, `secondary`, `link`),
+			href: y$11(2048)
 		}
 	},
 	callout: {
 		accessibility: `composite`,
 		controls: { tone: `studio.control/select` },
 		defaults: { tone: `information` },
-		ports: [f$12(`title`), m$9()],
-		properties: { tone: b$11(`information`, `success`, `warning`, `danger`) }
+		ports: [p$11(`title`), h$9()],
+		properties: { tone: x$11(`information`, `success`, `warning`, `danger`) }
 	},
 	card: {
 		accessibility: `composite`,
 		controls: { appearance: `studio.control/select` },
 		defaults: { appearance: `plain` },
 		ports: [
-			h$9(`media`),
-			f$12(`title`),
-			m$9(`summary`)
+			g$9(`media`),
+			p$11(`title`),
+			h$9(`summary`)
 		],
-		properties: { appearance: b$11(`plain`, `bordered`, `elevated`) },
+		properties: { appearance: x$11(`plain`, `bordered`, `elevated`) },
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `actions`,
 			maximum: 5
 		}]
@@ -11401,7 +11427,7 @@ var C$11 = Object.freeze({
 				profile: `studio.chart/canonical`
 			},
 			id: `chart`,
-			label: F$3(`port-chart`, `Chart`),
+			label: M$4(`port-chart`, `Chart`),
 			multiple: !1,
 			required: !0,
 			valueType: `studio.value/chart`
@@ -11417,10 +11443,10 @@ var C$11 = Object.freeze({
 			language: `text`,
 			"show-line-numbers": !1
 		},
-		ports: [g$10(`studio.source/code`)],
+		ports: [_$11(`studio.source/code`)],
 		properties: {
-			language: v$10(100),
-			"show-line-numbers": y$11()
+			language: y$11(100),
+			"show-line-numbers": b$11()
 		}
 	},
 	contentCollection: {
@@ -11433,18 +11459,18 @@ var C$11 = Object.freeze({
 			limit: 12,
 			presentation: `cards`
 		},
-		ports: [_$11(`items`, !0)],
+		ports: [v$11(`items`, !0)],
 		properties: {
-			limit: x$11(1, 100),
-			presentation: b$11(`cards`, `grid`, `list`, `slideshow`)
+			limit: S$11(1, 100),
+			presentation: x$11(`cards`, `grid`, `list`, `slideshow`)
 		}
 	},
 	contentReference: {
 		accessibility: `data-display`,
 		controls: { presentation: `studio.control/select` },
 		defaults: { presentation: `summary` },
-		ports: [_$11(`item`, !1)],
-		properties: { presentation: b$11(`full`, `summary`, `title`) }
+		ports: [v$11(`item`, !1)],
+		properties: { presentation: x$11(`full`, `summary`, `title`) }
 	},
 	countdown: {
 		accessibility: `data-display`,
@@ -11456,10 +11482,10 @@ var C$11 = Object.freeze({
 			display: `detailed`,
 			"expired-behavior": `zero`
 		},
-		ports: [f$12(`target`, !0), f$12(`completion-message`)],
+		ports: [p$11(`target`, !0), p$11(`completion-message`)],
 		properties: {
-			display: b$11(`compact`, `detailed`),
-			"expired-behavior": b$11(`hide`, `message`, `zero`)
+			display: x$11(`compact`, `detailed`),
+			"expired-behavior": x$11(`hide`, `message`, `zero`)
 		}
 	},
 	cover: {
@@ -11472,13 +11498,13 @@ var C$11 = Object.freeze({
 			alignment: `center`,
 			overlay: `medium`
 		},
-		ports: [h$9(`background`)],
+		ports: [g$9(`background`)],
 		properties: {
-			alignment: b$11(`center`, `end`, `start`),
-			overlay: b$11(`light`, `medium`, `none`, `strong`)
+			alignment: x$11(`center`, `end`, `start`),
+			overlay: x$11(`light`, `medium`, `none`, `strong`)
 		},
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `content`,
 			maximum: 100
 		}]
@@ -11486,12 +11512,12 @@ var C$11 = Object.freeze({
 	descriptionItem: {
 		accessibility: `text`,
 		defaults: {},
-		ports: [f$12(`term`, !0), m$9(`description`)]
+		ports: [p$11(`term`, !0), h$9(`description`)]
 	},
 	descriptionList: {
 		accessibility: `data-display`,
 		defaults: {},
-		ports: [f$12(`title`)],
+		ports: [p$11(`title`)],
 		slots: [{
 			accepts: [CORE_PRODUCTION_BLOCK_TYPES.descriptionItem],
 			id: `items`,
@@ -11502,8 +11528,8 @@ var C$11 = Object.freeze({
 		accessibility: `data-display`,
 		controls: { theme: `studio.control/select` },
 		defaults: { theme: `neutral` },
-		ports: [g$10(`studio.source/mermaid`)],
-		properties: { theme: b$11(`dark`, `forest`, `neutral`) }
+		ports: [_$11(`studio.source/mermaid`)],
+		properties: { theme: x$11(`dark`, `forest`, `neutral`) }
 	},
 	dialog: {
 		accessibility: `interactive`,
@@ -11515,13 +11541,13 @@ var C$11 = Object.freeze({
 			modal: !0,
 			presentation: `modal`
 		},
-		ports: [f$12(`trigger-label`, !0), f$12(`title`, !0)],
+		ports: [p$11(`trigger-label`, !0), p$11(`title`, !0)],
 		properties: {
-			modal: y$11(),
-			presentation: b$11(`modal`, `offcanvas`, `overlay`)
+			modal: b$11(),
+			presentation: x$11(`modal`, `offcanvas`, `overlay`)
 		},
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `content`,
 			maximum: 100
 		}]
@@ -11530,8 +11556,8 @@ var C$11 = Object.freeze({
 		accessibility: `structural`,
 		controls: { style: `studio.control/select` },
 		defaults: { style: `solid` },
-		ports: [f$12(`label`)],
-		properties: { style: b$11(`dashed`, `dotted`, `solid`) }
+		ports: [p$11(`label`)],
+		properties: { style: x$11(`dashed`, `dotted`, `solid`) }
 	},
 	drawing: {
 		accessibility: `media`,
@@ -11542,7 +11568,7 @@ var C$11 = Object.freeze({
 				profile: `studio.drawing/canonical`
 			},
 			id: `drawing`,
-			label: F$3(`port-drawing`, `Drawing`),
+			label: M$4(`port-drawing`, `Drawing`),
 			multiple: !1,
 			required: !0,
 			valueType: `studio.value/drawing`
@@ -11552,8 +11578,8 @@ var C$11 = Object.freeze({
 		accessibility: `media`,
 		controls: { "aspect-ratio": `studio.control/select` },
 		defaults: { "aspect-ratio": `16:9` },
-		ports: [_$11(`resource`, !1)],
-		properties: { "aspect-ratio": b$11(`1:1`, `4:3`, `16:9`, `21:9`) }
+		ports: [v$11(`resource`, !1)],
+		properties: { "aspect-ratio": x$11(`1:1`, `4:3`, `16:9`, `21:9`) }
 	},
 	gallery: {
 		accessibility: `composite`,
@@ -11569,20 +11595,20 @@ var C$11 = Object.freeze({
 			lightbox: !1,
 			presentation: `grid`
 		},
-		ports: [h$9(`items`, !0)],
+		ports: [g$9(`items`, !0)],
 		properties: {
-			autoplay: y$11(),
-			columns: x$11(1, 12),
-			lightbox: y$11(),
-			presentation: b$11(`grid`, `slideshow`)
+			autoplay: b$11(),
+			columns: S$11(1, 12),
+			lightbox: b$11(),
+			presentation: x$11(`grid`, `slideshow`)
 		}
 	},
 	heading: {
 		accessibility: `text`,
 		controls: { level: `studio.control/select` },
 		defaults: { level: 2 },
-		ports: [f$12(`text`, !0)],
-		properties: { level: x$11(1, 6) }
+		ports: [p$11(`text`, !0)],
+		properties: { level: S$11(1, 6) }
 	},
 	icon: {
 		accessibility: `media`,
@@ -11594,10 +11620,10 @@ var C$11 = Object.freeze({
 			decorative: !0,
 			name: `symbol`
 		},
-		ports: [f$12(`alternative-text`)],
+		ports: [p$11(`alternative-text`)],
 		properties: {
-			decorative: y$11(),
-			name: v$10(200)
+			decorative: b$11(),
+			name: y$11(200)
 		}
 	},
 	image: {
@@ -11610,25 +11636,25 @@ var C$11 = Object.freeze({
 			fit: `cover`,
 			loading: `lazy`
 		},
-		ports: [h$9(`asset`)],
+		ports: [g$9(`asset`)],
 		properties: {
-			fit: b$11(`contain`, `cover`, `fill`, `scale-down`),
-			loading: b$11(`eager`, `lazy`)
+			fit: x$11(`contain`, `cover`, `fill`, `scale-down`),
+			loading: x$11(`eager`, `lazy`)
 		}
 	},
 	label: {
 		accessibility: `text`,
 		controls: { tone: `studio.control/select` },
 		defaults: { tone: `neutral` },
-		ports: [f$12(`text`, !0)],
-		properties: { tone: b$11(`error`, `information`, `neutral`, `success`, `warning`) }
+		ports: [p$11(`text`, !0)],
+		properties: { tone: x$11(`error`, `information`, `neutral`, `success`, `warning`) }
 	},
 	math: {
 		accessibility: `text`,
 		controls: { "display-mode": `studio.control/switch` },
 		defaults: { "display-mode": !0 },
-		ports: [g$10(`studio.source/latex`)],
-		properties: { "display-mode": y$11() }
+		ports: [_$11(`studio.source/latex`)],
+		properties: { "display-mode": b$11() }
 	},
 	money: {
 		accessibility: `data-display`,
@@ -11639,7 +11665,7 @@ var C$11 = Object.freeze({
 				profile: `studio.money/canonical`
 			},
 			id: `amount`,
-			label: F$3(`port-amount`, `Amount`),
+			label: M$4(`port-amount`, `Amount`),
 			multiple: !1,
 			required: !0,
 			valueType: `money`
@@ -11649,8 +11675,8 @@ var C$11 = Object.freeze({
 		accessibility: `landmark`,
 		controls: { presentation: `studio.control/select` },
 		defaults: { presentation: `nav` },
-		ports: [f$12(`label`)],
-		properties: { presentation: b$11(`breadcrumbs`, `dotnav`, `dropnav`, `navbar`, `nav`, `pagination`, `subnav`, `thumbnav`) },
+		ports: [p$11(`label`)],
+		properties: { presentation: x$11(`breadcrumbs`, `dotnav`, `dropnav`, `navbar`, `nav`, `pagination`, `subnav`, `thumbnav`) },
 		slots: [{
 			accepts: [CORE_PRODUCTION_BLOCK_TYPES.navigationItem],
 			id: `items`,
@@ -11667,10 +11693,10 @@ var C$11 = Object.freeze({
 			current: !1,
 			href: ``
 		},
-		ports: [f$12(`label`, !0)],
+		ports: [p$11(`label`, !0)],
 		properties: {
-			current: y$11(),
-			href: v$10(2048)
+			current: b$11(),
+			href: y$11(2048)
 		},
 		slots: [{
 			accepts: [CORE_PRODUCTION_BLOCK_TYPES.navigationItem],
@@ -11688,10 +11714,10 @@ var C$11 = Object.freeze({
 			dismissible: !1,
 			tone: `information`
 		},
-		ports: [f$12(`title`), m$9()],
+		ports: [p$11(`title`), h$9()],
 		properties: {
-			dismissible: y$11(),
-			tone: b$11(`comment`, `error`, `information`, `success`, `warning`)
+			dismissible: b$11(),
+			tone: x$11(`comment`, `error`, `information`, `success`, `warning`)
 		}
 	},
 	popover: {
@@ -11706,14 +11732,14 @@ var C$11 = Object.freeze({
 			placement: `auto`,
 			presentation: `popover`
 		},
-		ports: [f$12(`trigger-label`, !0), f$12(`title`)],
+		ports: [p$11(`trigger-label`, !0), p$11(`title`)],
 		properties: {
-			"dismiss-on-blur": y$11(),
-			placement: b$11(`auto`, `bottom`, `left`, `right`, `top`),
-			presentation: b$11(`dropbar`, `dropdown`, `popover`, `tooltip`)
+			"dismiss-on-blur": b$11(),
+			placement: x$11(`auto`, `bottom`, `left`, `right`, `top`),
+			presentation: x$11(`dropbar`, `dropdown`, `popover`, `tooltip`)
 		},
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `content`,
 			maximum: 100
 		}]
@@ -11722,13 +11748,13 @@ var C$11 = Object.freeze({
 		accessibility: `data-display`,
 		controls: { maximum: `studio.control/integer` },
 		defaults: { maximum: 100 },
-		ports: [f$12(`label`), p$11(`value`, !0)],
-		properties: { maximum: x$11(1, 1e6) }
+		ports: [p$11(`label`), m$9(`value`, !0)],
+		properties: { maximum: S$11(1, 1e6) }
 	},
 	richText: {
 		accessibility: `text`,
 		defaults: {},
-		ports: [m$9()]
+		ports: [h$9()]
 	},
 	search: {
 		accessibility: `interactive`,
@@ -11740,10 +11766,10 @@ var C$11 = Object.freeze({
 			action: ``,
 			"query-parameter": `q`
 		},
-		ports: [f$12(`label`), f$12(`placeholder`)],
+		ports: [p$11(`label`), p$11(`placeholder`)],
 		properties: {
-			action: v$10(2048),
-			"query-parameter": v$10(100)
+			action: y$11(2048),
+			"query-parameter": y$11(100)
 		}
 	},
 	spinner: {
@@ -11756,18 +11782,18 @@ var C$11 = Object.freeze({
 			active: !0,
 			size: `medium`
 		},
-		ports: [f$12(`label`)],
+		ports: [p$11(`label`)],
 		properties: {
-			active: y$11(),
-			size: b$11(`large`, `medium`, `small`)
+			active: b$11(),
+			size: x$11(`large`, `medium`, `small`)
 		}
 	},
 	tab: {
 		accessibility: `composite`,
 		defaults: {},
-		ports: [f$12(`title`, !0)],
+		ports: [p$11(`title`, !0)],
 		slots: [{
-			accepts: d$12,
+			accepts: f$10,
 			id: `content`,
 			maximum: 100
 		}]
@@ -11776,7 +11802,7 @@ var C$11 = Object.freeze({
 		accessibility: `composite`,
 		controls: { activation: `studio.control/select` },
 		defaults: { activation: `automatic` },
-		properties: { activation: b$11(`automatic`, `manual`) },
+		properties: { activation: x$11(`automatic`, `manual`) },
 		slots: [{
 			accepts: [CORE_PRODUCTION_BLOCK_TYPES.tab],
 			id: `items`,
@@ -11792,7 +11818,7 @@ var C$11 = Object.freeze({
 				profile: `studio.table/canonical`
 			},
 			id: `table`,
-			label: F$3(`port-table`, `Table`),
+			label: M$4(`port-table`, `Table`),
 			multiple: !1,
 			required: !0,
 			valueType: `studio.value/table`
@@ -11811,64 +11837,78 @@ var C$11 = Object.freeze({
 			muted: !1
 		},
 		ports: [
-			h$9(`asset`),
-			h$9(`poster`),
-			f$12(`captions`)
+			g$9(`asset`),
+			g$9(`poster`),
+			p$11(`captions`)
 		],
 		properties: {
-			autoplay: y$11(),
-			controls: y$11(),
-			muted: y$11()
+			autoplay: b$11(),
+			controls: b$11(),
+			muted: b$11()
 		}
 	}
 });
+function createCoreLayoutBlockDefinitions(e = {}) {
+	return deriveCoreLayoutBlockDefinitions(e, e.includeProductionContent === !0 ? f$10 : [], E$8);
+}
 function createCoreProductionBlockDefinitions() {
-	let e = buildCoreLayoutFamily(d$12, l$16, (e) => `layout-${e}-r1`).map(T$11), t = Object.keys(C$11).map((e) => w$11(e, C$11[e]));
+	let e = buildCoreLayoutFamily(f$10, u$15, (e) => `layout-${e}-r1`).map(E$8), t = Object.keys(w$11).map((e) => T$11(e, w$11[e]));
 	return [...e, ...t];
 }
 function coreProductionInitialProperties(e) {
 	if (isCoreLayoutBlockType(e)) return coreLayoutInitialProperties(e);
-	return cloneContractValue(C$11[P$4(e)].defaults);
+	return cloneContractValue(w$11[j$5(e)].defaults);
 }
 function isCoreProductionBlockType(e) {
-	return u$15.includes(e);
+	return d$12.includes(e);
 }
-function createCoreProductionPatterns() {
+function createCoreProductionPatterns(e = {}) {
+	let t = e.includeProductionContent === !0 ? createCoreLayoutBlockDefinitions(e) : [], n = new Map([...createCoreProductionBlockDefinitions(), ...t].map((e) => [e.type, e])), r = t[0]?.revision.split(`-`).at(-1), i = (e, t) => D$7(e, t, n, r);
 	return [
-		O$7(`article`, [k$7(`article`, `stack`, {}, [k$7(`article-title`, `heading`, { text: `Article title` }), k$7(`article-body`, `richText`, { content: N$5(`Start writing…`) })])]),
-		O$7(`collection-index`, [k$7(`collection-index`, `section`, {}, [k$7(`collection-heading`, `heading`, { text: `Latest content` }), k$7(`collection`, `contentCollection`, {}, void 0, { items: j$7(`studio.query/content`) })])]),
-		O$7(`document-header`, [k$7(`document-header`, `columns`, {}, [k$7(`document-logo`, `image`), k$7(`document-title`, `heading`, { text: `Document title` })])]),
-		O$7(`faq`, [k$7(`faq`, `accordion`, {}, [k$7(`faq-item`, `accordionItem`, { title: `Question` }, [k$7(`faq-answer`, `richText`, { content: N$5(`Answer`) })])])]),
-		O$7(`feature-grid`, [k$7(`features`, `grid`, {}, [
-			k$7(`feature-one`, `card`, { title: `Feature one` }),
-			k$7(`feature-two`, `card`, { title: `Feature two` }),
-			k$7(`feature-three`, `card`, { title: `Feature three` })
+		i(`article`, [O$7(`article`, `stack`, {}, [O$7(`article-title`, `heading`, { text: `Article title` }), O$7(`article-body`, `richText`, { content: A$6(`Start writing…`) })])]),
+		i(`collection-index`, [O$7(`collection-index`, `section`, {}, [O$7(`collection-heading`, `heading`, { text: `Latest content` }), O$7(`collection`, `contentCollection`, {}, void 0, { items: {
+			kind: `query-reference`,
+			parameters: {},
+			query: `studio.query/content`,
+			version: c$14
+		} })])]),
+		i(`document-header`, [O$7(`document-header`, `columns`, {}, [O$7(`document-logo`, `image`), O$7(`document-title`, `heading`, { text: `Document title` })])]),
+		i(`faq`, [O$7(`faq`, `accordion`, {}, [O$7(`faq-item`, `accordionItem`, { title: `Question` }, [O$7(`faq-answer`, `richText`, { content: A$6(`Answer`) })])])]),
+		i(`feature-grid`, [O$7(`features`, `grid`, {}, [
+			O$7(`feature-one`, `card`, { title: `Feature one` }),
+			O$7(`feature-two`, `card`, { title: `Feature two` }),
+			O$7(`feature-three`, `card`, { title: `Feature three` })
 		])]),
-		O$7(`hero`, [k$7(`hero`, `section`, {}, [k$7(`hero-stack`, `stack`, {}, [
-			k$7(`hero-title`, `heading`, { text: `Build something meaningful` }),
-			k$7(`hero-copy`, `richText`, { content: N$5(`A portable Studio page.`) }),
-			k$7(`hero-action`, `callToAction`, { label: `Get started` })
+		i(`hero`, [O$7(`hero`, `section`, {}, [O$7(`hero-stack`, `stack`, {}, [
+			O$7(`hero-title`, `heading`, { text: `Build something meaningful` }),
+			O$7(`hero-copy`, `richText`, { content: A$6(`A portable Studio page.`) }),
+			O$7(`hero-action`, `callToAction`, { label: `Get started` })
 		])])]),
-		O$7(`media-gallery`, [k$7(`media-gallery`, `gallery`)]),
-		O$7(`pricing`, [k$7(`pricing`, `card`, { title: `Plan` }, [k$7(`price`, `money`, { amount: {
+		i(`media-gallery`, [O$7(`media-gallery`, `gallery`)]),
+		i(`pricing`, [O$7(`pricing`, `card`, { title: `Plan` }, [O$7(`price`, `money`, { amount: {
 			amount: `0.00`,
 			currency: `USD`
-		} }), k$7(`price-action`, `callToAction`, { label: `Choose plan` })])]),
-		O$7(`product`, [k$7(`product`, `columns`, {}, [k$7(`product-media`, `gallery`), k$7(`product-copy`, `stack`, {}, [
-			k$7(`product-title`, `heading`, { text: `Product` }),
-			k$7(`product-description`, `richText`, { content: N$5(`Product description`) }),
-			k$7(`product-price`, `money`, {}, void 0, { amount: M$5(`catalog/product-price`, `studio.resource/money`) })
+		} }), O$7(`price-action`, `callToAction`, { label: `Choose plan` })])]),
+		i(`product`, [O$7(`product`, `columns`, {}, [O$7(`product-media`, `gallery`), O$7(`product-copy`, `stack`, {}, [
+			O$7(`product-title`, `heading`, { text: `Product` }),
+			O$7(`product-description`, `richText`, { content: A$6(`Product description`) }),
+			O$7(`product-price`, `money`, {}, void 0, { amount: {
+				id: `catalog/product-price`,
+				kind: `resource-reference`,
+				resourceType: `studio.resource/money`
+			} })
 		])])]),
-		O$7(`tabbed-content`, [k$7(`tabbed-content`, `tabs`, {}, [k$7(`tab-one`, `tab`, { title: `First` }, [k$7(`tab-one-copy`, `richText`, { content: N$5(`First panel`) })]), k$7(`tab-two`, `tab`, { title: `Second` }, [k$7(`tab-two-copy`, `richText`, { content: N$5(`Second panel`) })])])])
+		i(`tabbed-content`, [O$7(`tabbed-content`, `tabs`, {}, [O$7(`tab-one`, `tab`, { title: `First` }, [O$7(`tab-one-copy`, `richText`, { content: A$6(`First panel`) })]), O$7(`tab-two`, `tab`, { title: `Second` }, [O$7(`tab-two-copy`, `richText`, { content: A$6(`Second panel`) })])])])
 	];
 }
-function w$11(t, r) {
-	let i = CORE_PRODUCTION_BLOCK_TYPES[t];
+function T$11(t, r) {
+	var i;
+	let a = CORE_PRODUCTION_BLOCK_TYPES[t];
 	return {
 		accessibility: {
 			accessibleName: r.accessibility === `decorative` || r.accessibility === `structural` ? `not-applicable` : `derived`,
 			category: r.accessibility,
-			keyboard: F$3(`block-keyboard`, `Use Studio controls to edit and reorder this block.`),
+			keyboard: M$4(`block-keyboard`, `Use Studio controls to edit and reorder this block.`),
 			outputChecks: [`studio.check/accessible-name`, `studio.check/reflow`],
 			reducedMotion: [
 				`audio`,
@@ -11876,16 +11916,16 @@ function w$11(t, r) {
 				`video`
 			].includes(t) ? `disable-motion` : `not-applicable`
 		},
-		category: `studio.category/${R$3(r.accessibility)}`,
+		category: `studio.category/${(i = r.accessibility) === `structural` || i === `landmark` ? `layout` : i}`,
 		contractVersion: STUDIO_CONTRACT_VERSION,
 		editingModes: [`blueprint`, `content`],
 		icon: {
 			kind: `symbol`,
-			value: L$2(t)
+			value: P$3(t)
 		},
 		kind: `block-definition`,
-		label: F$3(`block-${L$2(t)}`, I$3(t)),
-		owner: c$14,
+		label: M$4(`block-${P$3(t)}`, N$4(t)),
+		owner: l$16,
 		ports: cloneContractValue([...r.ports ?? []]),
 		propertyControls: [...Object.entries(r.controls ?? {}).map(([e, t]) => ({
 			control: t,
@@ -11898,29 +11938,29 @@ function w$11(t, r) {
 			additionalProperties: !1,
 			properties: cloneContractValue({
 				...r.properties ?? {},
-				design: S$11
+				design: C$11
 			}),
 			...r.required === void 0 ? {} : { required: [...r.required] },
 			type: `object`
 		},
-		rendererRequirements: cloneContractValue([...l$16]),
-		revision: `production-${L$2(t)}-r1`,
+		rendererRequirements: cloneContractValue([...u$15]),
+		revision: `production-${P$3(t)}-r1`,
 		slots: (r.slots ?? []).map((e) => ({
 			accepts: { types: cloneContractValue([...e.accepts]) },
 			id: e.id,
-			label: F$3(`slot-${e.id}`, I$3(e.id)),
+			label: M$4(`slot-${e.id}`, N$4(e.id)),
 			maximum: e.maximum ?? 100,
 			minimum: e.minimum ?? 0,
 			ordered: !0
 		})),
 		themeControls: [],
-		type: i,
-		version: s$15
+		type: a,
+		version: c$14
 	};
 }
-function T$11(e) {
+function E$8(e) {
 	let t = e.propertySchema.properties;
-	if (!D$7(t)) throw TypeError(`${e.type} property schema must declare an object property map.`);
+	if (typeof t != `object` || !t || Array.isArray(t)) throw TypeError(`${e.type} property schema must declare an object property map.`);
 	return {
 		...e,
 		propertyControls: [...e.propertyControls ?? [], {
@@ -11931,24 +11971,19 @@ function T$11(e) {
 			...e.propertySchema,
 			properties: cloneContractValue({
 				...t,
-				design: S$11
+				design: C$11
 			})
 		}
 	};
 }
-function E$9() {
-	let e = cloneContractValue(studioPresentationSchema);
-	return delete e.$id, delete e.$schema, delete e.title, e;
-}
-function D$7(e) {
-	return typeof e == `object` && !!e && !Array.isArray(e);
-}
-function O$7(t, n) {
-	let r = new Map(createCoreProductionBlockDefinitions().map((e) => [e.type, e])), i = /* @__PURE__ */ new Set(), a = (e) => {
-		i.add(e.type), Object.values(e.slots).flat().forEach(a);
+function D$7(t, n, r, i) {
+	let a = /* @__PURE__ */ new Set(), o = (e) => {
+		a.add(e.type), Object.values(e.slots).flat().forEach(o);
 	};
-	return n.forEach(a), {
-		blockDependencies: [...i].sort().map((e) => {
+	n.forEach(o);
+	let u = i !== void 0 && [...a].some(isCoreLayoutBlockType);
+	return {
+		blockDependencies: [...a].sort().map((e) => {
 			let n = r.get(e);
 			if (n === void 0) throw Error(`Pattern ${t} uses unknown block ${e}.`);
 			return {
@@ -11960,35 +11995,35 @@ function O$7(t, n) {
 		contractVersion: STUDIO_CONTRACT_VERSION,
 		id: `studio.pattern/${t}`,
 		kind: `pattern`,
-		label: F$3(`pattern-${t}`, I$3(t)),
-		owner: c$14,
-		revision: `production-pattern-${t}-r1`,
+		label: M$4(`pattern-${t}`, N$4(t)),
+		owner: l$16,
+		revision: `production-pattern-${t}-r1${u ? `-${i}` : ``}`,
 		roots: n,
-		version: s$15
+		version: u ? `${c$14}-layout.${i}` : c$14
 	};
 }
-function k$7(e, t, n = {}, r, i = {}) {
-	let a = CORE_PRODUCTION_BLOCK_TYPES[t], c = t === `section` || t === `accordionItem` || t === `dialog` || t === `popover` || t === `tab` ? `content` : t === `card` ? `actions` : `items`, l = {};
-	for (let [e, t] of Object.entries(n)) l[e] = A$7({
+function O$7(e, t, n = {}, r, i = {}) {
+	let a = CORE_PRODUCTION_BLOCK_TYPES[t], o = t === `section` || t === `accordionItem` || t === `dialog` || t === `popover` || t === `tab` ? `content` : t === `card` ? `actions` : `items`, l = {};
+	for (let [e, t] of Object.entries(n)) l[e] = k$7({
 		kind: `static-value`,
 		value: t
 	});
-	for (let [e, t] of Object.entries(i)) l[e] = A$7(t);
+	for (let [e, t] of Object.entries(i)) l[e] = k$7(t);
 	let u = {
 		authoring: { mode: isCoreLayoutBlockType(a) || r !== void 0 ? `structural` : `content` },
 		bindings: l,
 		id: e,
 		properties: coreProductionInitialProperties(a),
-		slots: r === void 0 ? {} : { [c]: r },
+		slots: r === void 0 ? {} : { [o]: r },
 		type: a,
-		version: s$15
+		version: c$14
 	};
 	return t === `grid` && (u.responsive = { columns: {
 		expanded: 4,
 		medium: 2
 	} }), u;
 }
-function A$7(e) {
+function k$7(e) {
 	return {
 		onError: `error`,
 		onNull: `empty`,
@@ -11996,22 +12031,7 @@ function A$7(e) {
 		transforms: []
 	};
 }
-function j$7(e) {
-	return {
-		kind: `query-reference`,
-		parameters: {},
-		query: e,
-		version: s$15
-	};
-}
-function M$5(e, t) {
-	return {
-		id: e,
-		kind: `resource-reference`,
-		resourceType: t
-	};
-}
-function N$5(e) {
+function A$6(e) {
 	return {
 		content: [{
 			content: [{
@@ -12023,25 +12043,22 @@ function N$5(e) {
 		type: `doc`
 	};
 }
-function P$4(e) {
+function j$5(e) {
 	let t = Object.entries(CORE_PRODUCTION_BLOCK_TYPES).find(([, t]) => t === e);
 	if (t === void 0 || isCoreLayoutBlockType(e)) throw TypeError(`Unsupported production block ${e}.`);
 	return t[0];
 }
-function F$3(e, t) {
+function M$4(e, t) {
 	return {
 		defaultMessage: t,
 		key: `studio.blocks/${e}`
 	};
 }
-function I$3(e) {
+function N$4(e) {
 	return e.replace(/([a-z])([A-Z])/gu, `$1 $2`).replaceAll(`-`, ` `).replace(/^./u, (e) => e.toUpperCase());
 }
-function L$2(e) {
+function P$3(e) {
 	return e.replace(/([a-z])([A-Z])/gu, `$1-$2`).toLowerCase();
-}
-function R$3(e) {
-	return e === `structural` || e === `landmark` ? `layout` : e;
 }
 // node_modules/@kumwe/studio-core/dist/validation.js
 var s$14 = compileProfileSchema(blueprintSchema, { schemas: [commonSchema] });
@@ -12055,7 +12072,7 @@ function validateBlueprint(e, t, n = {}) {
 		diagnostics: o,
 		valid: !1
 	};
-	let c = g$9(e);
+	let c = g$8(e);
 	if (c !== void 0) return {
 		diagnostics: [c],
 		valid: !1
@@ -12064,7 +12081,7 @@ function validateBlueprint(e, t, n = {}) {
 		diagnostics: r,
 		valid: !1
 	};
-	let l = e, u = /* @__PURE__ */ new Set(), d = O$6(l.dependencyLock.blocks, r), f = 0, p = l.roots.map((e) => ({
+	let l = e, u = /* @__PURE__ */ new Set(), d = D$6(l.dependencyLock.blocks, r), f = 0, p = l.roots.map((e) => ({
 		depth: 1,
 		node: e
 	})).reverse();
@@ -12072,14 +12089,14 @@ function validateBlueprint(e, t, n = {}) {
 		let e = p.pop();
 		if (e === void 0) break;
 		let { depth: o, node: s } = e;
-		if (f += 1, f > a) break;
+		if ((f += 1) > a) break;
 		if (o > i) {
-			r.push(N$4(`maximum-depth`, `Node depth exceeds the configured limit of ${i}.`, s.id));
+			r.push(M$3(`maximum-depth`, `Node depth exceeds the configured limit of ${i}.`, s.id));
 			continue;
 		}
-		u.has(s.id) && r.push(N$4(`duplicate-node-id`, `Node identifier ${s.id} is not unique.`, s.id)), u.add(s.id);
+		u.has(s.id) && r.push(M$3(`duplicate-node-id`, `Node identifier ${s.id} is not unique.`, s.id)), u.add(s.id);
 		let c = t.resolveRegistration(s.type, s.version);
-		c === void 0 ? r.push(N$4(`block-unavailable`, `Block ${s.type}@${s.version} is not registered.`, s.id)) : (k$6(s, c.definition, c.verifiedIntegrity, d.get(A$6(s.type, s.version)), r), w$10(s, c.definition, t, r), j$6(s, c.definition, r)), M$4(s, n.fieldPaths, r);
+		c === void 0 ? r.push(M$3(`block-unavailable`, `Block ${s.type}@${s.version} is not registered.`, s.id)) : (O$6(s, c.definition, c.verifiedIntegrity, d.get(k$6(s.type, s.version)), r), w$10(s, c.definition, t, r), A$5(s, c.definition, r)), j$4(s, n.fieldPaths, r);
 		let l = Object.values(s.slots);
 		for (let e = l.length - 1; e >= 0; --e) {
 			let t = l[e];
@@ -12092,29 +12109,29 @@ function validateBlueprint(e, t, n = {}) {
 			}
 		}
 	}
-	return f > a && r.push(N$4(`maximum-nodes`, `Blueprint contains more than the configured limit of ${a} nodes.`)), {
+	return f > a && r.push(M$3(`maximum-nodes`, `Blueprint contains more than the configured limit of ${a} nodes.`)), {
 		diagnostics: r,
 		valid: r.every((e) => e.severity !== `blocking` && e.severity !== `error`)
 	};
 }
-var f$11;
+var f$9;
 var p$10;
 var m$8;
 function parseSiteBlocks(s) {
 	let c = { roots: s };
-	if (!Array.isArray(s) || h$8(c, 32, 5e3).length || g$9(c)) throw TypeError(`Invalid shared block tree.`);
-	if (p$10 ??= compileProfileSchema({
+	if (!Array.isArray(s) || h$8(c, 32, 5e3).length || g$8(c)) throw TypeError(`Invalid shared block tree.`);
+	if (!(p$10 ??= compileProfileSchema({
 		type: `array`,
 		items: { $ref: `https://schemas.kumwe.org/studio/v1/blueprint.schema.json#/$defs/node` }
-	}, { schemas: [blueprintSchema, commonSchema] }), !p$10.validate(s)) throw TypeError(`Invalid shared block.`);
-	f$11 ??= new BlockRegistry(createCoreProductionBlockDefinitions());
+	}, { schemas: [blueprintSchema, commonSchema] })).validate(s)) throw TypeError(`Invalid shared block.`);
+	f$9 ??= new BlockRegistry(createCoreProductionBlockDefinitions());
 	let l = s, u = /* @__PURE__ */ new Set(), d = [...l], _ = [];
 	for (let e of d) {
 		if (u.has(e.id)) throw TypeError(`Repeated shared block ID.`);
 		u.add(e.id);
-		let t = f$11.resolve(e.type, e.version);
+		let t = f$9.resolve(e.type, e.version);
 		if (!t) throw TypeError(`Unsupported shared block.`);
-		if (w$10(e, t, f$11, _), j$6(e, t, _), _.length) throw TypeError(_[0]?.message.defaultMessage);
+		if (w$10(e, t, f$9, _), A$5(e, t, _), _.length) throw TypeError(_[0]?.message.defaultMessage);
 		if (Object.keys(e.bindings).some((e) => !t.ports.some((t) => t.id === e))) throw TypeError(`Unknown shared block binding.`);
 		if (e.extensions && Object.keys(e.extensions).length) {
 			let t = e.extensions[`studio.pattern/source`];
@@ -12129,7 +12146,7 @@ function parseSiteBlocks(s) {
 function h$8(e, t, n) {
 	if (!S$10(e) || !Array.isArray(e.roots)) return [];
 	let r = e.roots;
-	if (r.length > n) return [N$4(`maximum-nodes`, `Blueprint contains more than the configured limit of ${n} nodes.`)];
+	if (r.length > n) return [M$3(`maximum-nodes`, `Blueprint contains more than the configured limit of ${n} nodes.`)];
 	let i = /* @__PURE__ */ new WeakSet(), a = r.length, o = r.map((e) => ({
 		depth: 1,
 		value: e
@@ -12137,11 +12154,11 @@ function h$8(e, t, n) {
 	for (; o.length > 0;) {
 		let e = o.pop();
 		if (e !== void 0 && S$10(e.value)) {
-			if (i.has(e.value)) return [N$4(`cyclic-blueprint`, `Blueprint nodes must form an acyclic JSON tree.`)];
-			if (i.add(e.value), e.depth > t) return [N$4(`maximum-depth`, `Node depth exceeds the configured limit of ${t}.`, typeof e.value.id == `string` ? e.value.id : void 0)];
+			if (i.has(e.value)) return [M$3(`cyclic-blueprint`, `Blueprint nodes must form an acyclic JSON tree.`)];
+			if (i.add(e.value), e.depth > t) return [M$3(`maximum-depth`, `Node depth exceeds the configured limit of ${t}.`, typeof e.value.id == `string` ? e.value.id : void 0)];
 			if (S$10(e.value.slots)) {
 				for (let t of Object.values(e.value.slots)) if (Array.isArray(t)) {
-					if (a += t.length, a > n) return [N$4(`maximum-nodes`, `Blueprint contains more than the configured limit of ${n} nodes.`)];
+					if ((a += t.length) > n) return [M$3(`maximum-nodes`, `Blueprint contains more than the configured limit of ${n} nodes.`)];
 					for (let n = t.length - 1; n >= 0; --n) o.push({
 						depth: e.depth + 1,
 						value: t[n]
@@ -12152,7 +12169,7 @@ function h$8(e, t, n) {
 	}
 	return [];
 }
-function g$9(e) {
+function g$8(e) {
 	let t = /* @__PURE__ */ new WeakSet(), n = [{
 		depth: 0,
 		value: e
@@ -12160,40 +12177,40 @@ function g$9(e) {
 	for (; n.length > 0;) {
 		let e = n.pop();
 		if (e === void 0) break;
-		if (i += 1, i > u$14) return N$4(`maximum-json-values`, `Blueprint exceeds the fixed alpha limit of ${u$14} JSON values.`);
-		if (e.depth > 64) return N$4(`maximum-value-depth`, `Blueprint JSON value depth exceeds the fixed alpha limit of 64.`);
+		if ((i += 1) > u$14) return M$3(`maximum-json-values`, `Blueprint exceeds the fixed alpha limit of ${u$14} JSON values.`);
+		if (e.depth > 64) return M$3(`maximum-value-depth`, `Blueprint JSON value depth exceeds the fixed alpha limit of 64.`);
 		let { value: a } = e;
 		if (a === null) r += 4;
 		else if (typeof a == `boolean`) r += a ? 4 : 5;
 		else if (typeof a == `number` && Number.isFinite(a)) r += String(a).length;
 		else if (typeof a == `string`) r += b$10(a);
 		else if (Array.isArray(a)) {
-			if (!_$10(a)) return N$4(`non-json-value`, `Blueprint arrays must be dense JSON arrays.`);
-			if (a.length > d$11) return N$4(`maximum-array-items`, `Blueprint arrays cannot exceed ${d$11} items.`);
-			if (t.has(a)) return N$4(`cyclic-blueprint`, `Blueprint must be an acyclic JSON document.`);
+			if (!_$10(a)) return M$3(`non-json-value`, `Blueprint arrays must be dense JSON arrays.`);
+			if (a.length > d$11) return M$3(`maximum-array-items`, `Blueprint arrays cannot exceed ${d$11} items.`);
+			if (t.has(a)) return M$3(`cyclic-blueprint`, `Blueprint must be an acyclic JSON document.`);
 			t.add(a), r += a.length + 2;
 			for (let t = a.length - 1; t >= 0; --t) n.push({
 				depth: e.depth + 1,
 				value: a[t]
 			});
-		} else if (v$9(a)) {
-			if (t.has(a)) return N$4(`cyclic-blueprint`, `Blueprint must be an acyclic JSON document.`);
+		} else if (v$10(a)) {
+			if (t.has(a)) return M$3(`cyclic-blueprint`, `Blueprint must be an acyclic JSON document.`);
 			t.add(a);
 			let i = Object.entries(a);
-			if (i.length > d$11) return N$4(`maximum-object-properties`, `Blueprint objects cannot exceed ${d$11} properties.`);
+			if (i.length > d$11) return M$3(`maximum-object-properties`, `Blueprint objects cannot exceed ${d$11} properties.`);
 			r += i.length + 2;
 			for (let t = i.length - 1; t >= 0; --t) {
 				let a = i[t];
 				if (a === void 0) continue;
 				let [o, s] = a;
-				if (!y$10(o)) return N$4(`unsafe-json-member`, `Blueprint contains an unsafe JSON object member name.`);
+				if (!y$10(o)) return M$3(`unsafe-json-member`, `Blueprint contains an unsafe JSON object member name.`);
 				r += b$10(o) + 1, n.push({
 					depth: e.depth + 1,
 					value: s
 				});
 			}
-		} else return N$4(`non-json-value`, `Blueprint must contain only JSON-compatible values.`);
-		if (r > l$15) return N$4(`maximum-json-bytes`, `Blueprint exceeds the fixed alpha limit of ${l$15} encoded bytes.`);
+		} else return M$3(`non-json-value`, `Blueprint must contain only JSON-compatible values.`);
+		if (r > l$15) return M$3(`maximum-json-bytes`, `Blueprint exceeds the fixed alpha limit of ${l$15} encoded bytes.`);
 	}
 }
 function _$10(e) {
@@ -12201,7 +12218,7 @@ function _$10(e) {
 	let t = Object.getOwnPropertyNames(e);
 	return t.length === e.length + 1 && t[e.length] === `length` && t.slice(0, -1).every((e, t) => e === String(t));
 }
-function v$9(e) {
+function v$10(e) {
 	if (!S$10(e) || Object.getOwnPropertySymbols(e).length > 0) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t !== Object.prototype && t !== null ? !1 : Object.getOwnPropertyNames(e).length === Object.keys(e).length;
@@ -12238,7 +12255,7 @@ function S$10(e) {
 	return typeof e == `object` && !!e && !Array.isArray(e);
 }
 function C$10(e) {
-	return (e ?? []).map((e) => N$4(`schema-${e.keyword}`, e.message, void 0, e.instancePath));
+	return (e ?? []).map((e) => M$3(`schema-${e.keyword}`, e.message, void 0, e.instancePath));
 }
 function w$10(e, t, r, i) {
 	let a = `${t.type}@${t.version}`, o = c$13.get(r);
@@ -12250,16 +12267,16 @@ function w$10(e, t, r, i) {
 	}
 	T$10(e, s, e.properties, void 0, i);
 	let l = /* @__PURE__ */ new Map();
-	for (let t of Object.keys(e.responsive ?? {}).sort(P$3)) {
+	for (let t of Object.keys(e.responsive ?? {}).sort(N$3)) {
 		let n = e.responsive?.[t];
-		if (n !== void 0) for (let r of Object.keys(n).sort(P$3)) {
+		if (n !== void 0) for (let r of Object.keys(n).sort(N$3)) {
 			let i = n[r];
 			if (i === void 0) continue;
 			let a = l.get(r) ?? { ...e.properties };
 			a[t] = i, l.set(r, a);
 		}
 	}
-	for (let t of [...l.keys()].sort(P$3)) {
+	for (let t of [...l.keys()].sort(N$3)) {
 		let n = l.get(t);
 		n !== void 0 && T$10(e, s, n, t, i);
 	}
@@ -12271,57 +12288,56 @@ function T$10(e, t, n, r, i) {
 		location: {
 			...t.location,
 			nodeId: e.id,
-			...r === void 0 ? {} : { jsonPointer: E$8(t.location?.jsonPointer, r) }
+			...r === void 0 ? {} : { jsonPointer: function(e, t) {
+				let n = e?.split(`/`).slice(1) ?? [], r = n.shift();
+				return r === void 0 ? `/responsive/${E$7(t)}` : [
+					``,
+					`responsive`,
+					r,
+					E$7(t),
+					...n
+				].join(`/`);
+			}(t.location?.jsonPointer, r) }
 		}
 	})));
 }
-function E$8(e, t) {
-	let n = e?.split(`/`).slice(1) ?? [], r = n.shift();
-	return r === void 0 ? `/responsive/${D$6(t)}` : [
-		``,
-		`responsive`,
-		r,
-		D$6(t),
-		...n
-	].join(`/`);
-}
-function D$6(e) {
+function E$7(e) {
 	return e.replaceAll(`~`, `~0`).replaceAll(`/`, `~1`);
 }
-function O$6(e, t) {
+function D$6(e, t) {
 	let n = /* @__PURE__ */ new Map();
 	for (let r of e) {
-		let e = A$6(r.type, r.version);
-		n.has(e) ? t.push(N$4(`block-lock-duplicate`, `Blueprint dependency lock repeats block ${r.type}@${r.version}.`)) : n.set(e, r);
+		let e = k$6(r.type, r.version);
+		n.has(e) ? t.push(M$3(`block-lock-duplicate`, `Blueprint dependency lock repeats block ${r.type}@${r.version}.`)) : n.set(e, r);
 	}
 	return n;
 }
-function k$6(e, t, n, r, i) {
-	r === void 0 ? i.push(N$4(`block-lock-missing`, `Block ${e.type}@${e.version} is absent from the Blueprint dependency lock.`, e.id)) : (r.revision !== t.revision && i.push(N$4(`block-lock-revision-mismatch`, `Block ${e.type}@${e.version} resolves to revision ${t.revision}, not locked revision ${r.revision}.`, e.id)), r.integrity !== void 0 && n === void 0 ? i.push(N$4(`block-lock-integrity-unverified`, `Block ${e.type}@${e.version} has a locked integrity value that the registry cannot verify.`, e.id)) : r.integrity !== void 0 && r.integrity !== n && i.push(N$4(`block-lock-integrity-mismatch`, `Block ${e.type}@${e.version} does not match its locked integrity value.`, e.id)));
+function O$6(e, t, n, r, i) {
+	r === void 0 ? i.push(M$3(`block-lock-missing`, `Block ${e.type}@${e.version} is absent from the Blueprint dependency lock.`, e.id)) : (r.revision !== t.revision && i.push(M$3(`block-lock-revision-mismatch`, `Block ${e.type}@${e.version} resolves to revision ${t.revision}, not locked revision ${r.revision}.`, e.id)), r.integrity !== void 0 && n === void 0 ? i.push(M$3(`block-lock-integrity-unverified`, `Block ${e.type}@${e.version} has a locked integrity value that the registry cannot verify.`, e.id)) : r.integrity !== void 0 && r.integrity !== n && i.push(M$3(`block-lock-integrity-mismatch`, `Block ${e.type}@${e.version} does not match its locked integrity value.`, e.id)));
 }
-function A$6(e, t) {
+function k$6(e, t) {
 	return `${e}@${t}`;
 }
-function j$6(e, t, n) {
+function A$5(e, t, n) {
 	let r = new Map(t.slots.map((e) => [e.id, e]));
 	for (let [t, i] of Object.entries(e.slots)) {
 		let a = r.get(t);
-		if (a === void 0) n.push(N$4(`slot-unknown`, `Slot ${t} is not declared by ${e.type}.`, e.id));
+		if (a === void 0) n.push(M$3(`slot-unknown`, `Slot ${t} is not declared by ${e.type}.`, e.id));
 		else {
-			i.length > a.maximum && n.push(N$4(`slot-maximum`, `Slot ${t} accepts at most ${a.maximum} children.`, e.id));
-			for (let e of i) a.accepts.types !== void 0 && !a.accepts.types.includes(e.type) && n.push(N$4(`slot-rejects-type`, `Slot ${t} does not accept ${e.type}.`, e.id));
+			i.length > a.maximum && n.push(M$3(`slot-maximum`, `Slot ${t} accepts at most ${a.maximum} children.`, e.id));
+			for (let e of i) a.accepts.types !== void 0 && !a.accepts.types.includes(e.type) && n.push(M$3(`slot-rejects-type`, `Slot ${t} does not accept ${e.type}.`, e.id));
 		}
 	}
-	for (let t of r.values()) (Object.hasOwn(e.slots, t.id) ? e.slots[t.id]?.length ?? 0 : 0) < t.minimum && n.push(N$4(`slot-minimum`, `Slot ${t.id} requires at least ${t.minimum} children.`, e.id));
+	for (let t of r.values()) (Object.hasOwn(e.slots, t.id) ? e.slots[t.id]?.length ?? 0 : 0) < t.minimum && n.push(M$3(`slot-minimum`, `Slot ${t.id} requires at least ${t.minimum} children.`, e.id));
 }
-function M$4(e, t, n) {
+function j$4(e, t, n) {
 	if (t !== void 0) for (let r of Object.values(e.bindings)) {
 		if (r.source.kind !== `entry-field`) continue;
 		let i = r.source.fieldPath.join(`.`);
-		t.has(i) || n.push(N$4(`field-unavailable`, `Field ${i} is not available to this Studio configuration.`, e.id));
+		t.has(i) || n.push(M$3(`field-unavailable`, `Field ${i} is not available to this Studio configuration.`, e.id));
 	}
 }
-function N$4(e, t, n, r) {
+function M$3(e, t, n, r) {
 	let i = {
 		code: `studio.validation/${e}`,
 		message: {
@@ -12332,7 +12348,7 @@ function N$4(e, t, n, r) {
 	};
 	return (n !== void 0 || r !== void 0) && (i.location = {}, n !== void 0 && (i.location.nodeId = n), r !== void 0 && (i.location.jsonPointer = r)), i;
 }
-function P$3(e, t) {
+function N$3(e, t) {
 	return e < t ? -1 : +(e > t);
 }
 var r$18 = /* @__PURE__ */ new Set([
@@ -12342,8 +12358,8 @@ var r$18 = /* @__PURE__ */ new Set([
 	`pie`
 ]);
 var i$16 = /^-?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?$/u;
-var a$13 = /^[A-Z]{3}$/u;
-var o$14 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
+var a$12 = /^[A-Z]{3}$/u;
+var o$13 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
 function parseStudioChartSpec(e) {
 	let t = d$10(e, [
 		`datasets`,
@@ -12352,7 +12368,7 @@ function parseStudioChartSpec(e) {
 		`type`
 	], `Chart`);
 	if (typeof t.type != `string` || !r$18.has(t.type)) throw TypeError(`Chart type must be bar, doughnut, line, or pie.`);
-	let n = f$10(t.labels, 200, 500, `Chart labels`);
+	let n = f$8(t.labels, 200, 500, `Chart labels`);
 	if (!Array.isArray(t.datasets) || t.datasets.length < 1 || t.datasets.length > 20) throw RangeError(`Chart datasets must contain between 1 and 20 datasets.`);
 	let i = {
 		datasets: t.datasets.map((e, t) => {
@@ -12393,7 +12409,7 @@ function parseStudioDrawingDocument(e) {
 			`points`,
 			`width`
 		], `Drawing stroke ${t}`);
-		if (typeof i.color != `string` || !o$14.test(i.color)) throw TypeError(`Drawing stroke ${t} uses an invalid color token.`);
+		if (typeof i.color != `string` || !o$13.test(i.color)) throw TypeError(`Drawing stroke ${t} uses an invalid color token.`);
 		if (typeof i.width != `number` || !Number.isFinite(i.width) || i.width < .25 || i.width > 64) throw RangeError(`Drawing stroke ${t} width is outside 0.25 through 64.`);
 		if (!Array.isArray(i.points) || i.points.length < 1 || i.points.length > 1e4) throw RangeError(`Drawing stroke ${t} must contain 1 through 10000 points.`);
 		let a = i.points.map((e, t) => {
@@ -12419,7 +12435,7 @@ function parseStudioDrawingDocument(e) {
 function parseStudioMoneyValue(e) {
 	let t = d$10(e, [`amount`, `currency`], `Money`);
 	if (typeof t.amount != `string` || !i$16.test(t.amount)) throw TypeError(`Money amount must be a canonical decimal string with at most six places.`);
-	if (typeof t.currency != `string` || !a$13.test(t.currency)) throw TypeError(`Money currency must be an uppercase ISO-style three-letter code.`);
+	if (typeof t.currency != `string` || !a$12.test(t.currency)) throw TypeError(`Money currency must be an uppercase ISO-style three-letter code.`);
 	return {
 		amount: t.amount,
 		currency: t.currency
@@ -12613,11 +12629,11 @@ function parseStudioTableDocument(e) {
 		`caption`,
 		`columns`,
 		`rows`
-	], `Table`), n = f$10(t.columns, 50, 500, `Table columns`);
+	], `Table`), n = f$8(t.columns, 50, 500, `Table columns`);
 	if (n.length === 0) throw RangeError(`Table must declare at least one column.`);
 	if (!Array.isArray(t.rows) || t.rows.length > 1e3) throw RangeError(`Table rows exceed the 1000-row limit.`);
 	let r = t.rows.map((e, t) => {
-		let r = f$10(e, 50, 5e3, `Table row ${t}`);
+		let r = f$8(e, 50, 5e3, `Table row ${t}`);
 		if (r.length !== n.length) throw RangeError(`Table row ${t} must contain one cell per column.`);
 		return r;
 	}), i;
@@ -12637,7 +12653,7 @@ function d$10(e, t, n) {
 	if (a !== void 0) throw TypeError(`${n} contains unknown member ${a}.`);
 	return r;
 }
-function f$10(e, t, n, r) {
+function f$8(e, t, n, r) {
 	if (!Array.isArray(e) || e.length > t) throw RangeError(`${r} exceed their item limit.`);
 	return e.map((e) => {
 		if (typeof e != `string` || e.length > n) throw TypeError(`${r} must be bounded strings.`);
@@ -12658,7 +12674,7 @@ function h$7(e, t, n) {
 		return e;
 	}
 }
-function g$8(e) {
+function g$7(e) {
 	let t = Object.keys(e);
 	return (n) => {
 		let r = d$10(n, t, `Site style`), i = {};
@@ -12673,7 +12689,7 @@ function _$9(e, t, n = !1) {
 		return r;
 	};
 }
-function v$8(e) {
+function v$9(e) {
 	return (t) => {
 		let n = h$7(t, e, `Site style`);
 		if (n === void 0) throw TypeError(`Missing site choice.`);
@@ -12684,25 +12700,25 @@ function y$9(e) {
 	if (typeof e != `string` || !l$14.test(e)) throw TypeError(`Invalid RGB color.`);
 	return e;
 }
-var b$9 = g$8({
+var b$9 = g$7({
 	color: y$9,
-	font: v$8(STUDIO_FONTS),
-	decoration: v$8(s$13)
+	font: v$9(STUDIO_FONTS),
+	decoration: v$9(s$13)
 });
 var x$9 = _$9(8, 256);
-var S$9 = g$8({
+var S$9 = g$7({
 	default: b$9,
 	secondary: b$9,
 	tertiary: b$9,
 	size: x$9,
 	mobileSize: x$9,
 	tabletSize: x$9,
-	weight: v$8([
+	weight: v$9([
 		`regular`,
 		`medium`,
 		`bold`
 	]),
-	style: v$8([`italic`, `normal`]),
+	style: v$9([`italic`, `normal`]),
 	lineHeight: _$9(.8, 4, !0),
 	letterSpacing: _$9(-5, 30, !0),
 	ruleColor: y$9,
@@ -12710,30 +12726,30 @@ var S$9 = g$8({
 	ruleGap: _$9(0, 100),
 	ruleLength: _$9(1, 100)
 });
-var C$9 = g$8({
+var C$9 = g$7({
 	color: y$9,
 	background: y$9,
 	radius: _$9(0, 100),
 	borderColor: y$9,
 	borderWidth: _$9(0, 12),
-	borderStyle: v$8([
+	borderStyle: v$9([
 		`solid`,
 		`dashed`,
 		`dotted`
 	]),
-	transform: v$8([
+	transform: v$9([
 		`none`,
 		`uppercase`,
 		`lowercase`,
 		`capitalize`
 	]),
-	align: v$8([
+	align: v$9([
 		`start`,
 		`center`,
 		`end`
 	]),
 	letterSpacing: _$9(-5, 30, !0),
-	shadow: v$8([
+	shadow: v$9([
 		`none`,
 		`soft`,
 		`strong`
@@ -12745,64 +12761,24 @@ function w$9(e, t = !1) {
 	return e;
 }
 var T$9 = /^(?:https:\/\/[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]{1,5})?(?:[/?#]|$)|\/(?!\/)|#)[^\s\\<>"']*$/u;
-function E$7(e) {
+function E$6(e) {
 	if (typeof e != `string` || e.length > 4096 || Array.from(e).length > 2048 || /[^ -~\u0080-\u{10ffff}]/u.test(e) || !T$9.test(e)) throw TypeError(`Expected a secure address, site path or fragment.`);
 	return e;
 }
-function D$5(e) {
-	if (!Array.isArray(e) || e.length > 32) throw RangeError(`A menu can contain at most 32 links.`);
-	return Array.from(e, (e) => {
-		let { label: t, url: n } = d$10(e, [`label`, `url`], `Menu link`);
-		return {
-			label: w$9(t, !0),
-			url: E$7(n)
-		};
-	});
-}
-var O$5 = v$8([
+var D$5 = v$9([
 	`header`,
 	`footer`,
 	`both`
 ]);
-var k$5 = v$8([
+var O$5 = v$9([
 	`heading`,
 	`text`,
 	`link`,
 	`button`,
 	`divider`
 ]);
-function A$5(e) {
-	if (!Array.isArray(e) || e.length > 32) throw RangeError(`A site can contain at most 32 modules.`);
-	return Array.from(e, (e) => {
-		let t = d$10(e, [
-			`kind`,
-			`position`,
-			`label`,
-			`url`
-		], `Site module`), n = k$5(t.kind), r = O$5(t.position);
-		if (n === `link` || n === `button`) return {
-			kind: n,
-			position: r,
-			label: w$9(t.label, !0),
-			url: E$7(t.url)
-		};
-		if (Object.hasOwn(t, `url`)) throw TypeError(`Only links and buttons take a URL.`);
-		if (n === `divider`) {
-			if (Object.hasOwn(t, `label`)) throw TypeError(`A divider has no label.`);
-			return {
-				kind: n,
-				position: r
-			};
-		}
-		return {
-			kind: n,
-			position: r,
-			label: w$9(t.label, !0)
-		};
-	});
-}
-var j$5 = g$8({
-	typography: g$8({
+var k$5 = g$7({
+	typography: g$7({
 		body: S$9,
 		h1: S$9,
 		h2: S$9,
@@ -12823,16 +12799,54 @@ var j$5 = g$8({
 	footer: w$9,
 	headerBlocks: parseSiteBlocks,
 	footerBlocks: parseSiteBlocks,
-	menu: D$5,
-	menuPosition: O$5,
+	menu: function(e) {
+		if (!Array.isArray(e) || e.length > 32) throw RangeError(`A menu can contain at most 32 links.`);
+		return Array.from(e, (e) => {
+			let { label: t, url: n } = d$10(e, [`label`, `url`], `Menu link`);
+			return {
+				label: w$9(t, !0),
+				url: E$6(n)
+			};
+		});
+	},
+	menuPosition: D$5,
 	headerStyle: C$9,
 	footerStyle: C$9,
-	modules: A$5,
-	mobileMenu: v$8([`collapse`, `wrap`]),
+	modules: function(e) {
+		if (!Array.isArray(e) || e.length > 32) throw RangeError(`A site can contain at most 32 modules.`);
+		return Array.from(e, (e) => {
+			let t = d$10(e, [
+				`kind`,
+				`position`,
+				`label`,
+				`url`
+			], `Site module`), n = O$5(t.kind), r = D$5(t.position);
+			if (n === `link` || n === `button`) return {
+				kind: n,
+				position: r,
+				label: w$9(t.label, !0),
+				url: E$6(t.url)
+			};
+			if (Object.hasOwn(t, `url`)) throw TypeError(`Only links and buttons take a URL.`);
+			if (n === `divider`) {
+				if (Object.hasOwn(t, `label`)) throw TypeError(`A divider has no label.`);
+				return {
+					kind: n,
+					position: r
+				};
+			}
+			return {
+				kind: n,
+				position: r,
+				label: w$9(t.label, !0)
+			};
+		});
+	},
+	mobileMenu: v$9([`collapse`, `wrap`]),
 	contentWidth: _$9(320, 2560)
 });
 function parseStudioSiteStyle(n) {
-	let r = j$5(n);
+	let r = k$5(n);
 	if ((r.headerBlocks || r.footerBlocks) && utf8ByteLength(canonicalStringify(r, { maximumDepth: 64 })) > 524288) throw RangeError(`Website design exceeds 512 KiB.`);
 	return r;
 }
@@ -12847,7 +12861,10 @@ function applyCommand(t, n) {
 	if (n.artifactId !== t.id) throw new StudioCommandError(`node-not-found`, `Command targets ${n.artifactId}, not Blueprint ${t.id}.`);
 	let i = cloneContractValue(t);
 	if (n.type === `studio.command/batch`) for (let e of r$17(n.payload.operations)) applyOperation(i, e);
-	else n.type === `studio.command/apply-pattern` ? h$6(i, n.payload) : n.type === `studio.command/reset-inherited-property` ? _$8(i, n.payload) : applyOperation(i, n);
+	else n.type === `studio.command/apply-pattern` ? h$6(i, n.payload) : n.type === `studio.command/reset-inherited-property` ? function(e, t) {
+		let { node: n, responsive: r } = g$6(e, t);
+		w$8(r, t.property), Object.keys(r).length === 0 && delete n.responsive;
+	}(i, n.payload) : applyOperation(i, n);
 	return i;
 }
 function r$17(e) {
@@ -12862,34 +12879,34 @@ function applyOperation(r, i) {
 	switch (i.type) {
 		case `studio.command/insert-node`:
 		case `studio.command/restore-node`:
-			p$8(r, i.payload.node), O$4(w$8(r, i.payload.destination), i.payload.destination.position, cloneContractValue(i.payload.node));
+			p$8(r, i.payload.node), T$8(x$8(r, i.payload.destination), i.payload.destination.position, cloneContractValue(i.payload.node));
 			break;
 		case `studio.command/remove-node`: {
-			let e = k$4(r.roots, i.payload.nodeId);
-			if (e === void 0) throw A$4(i.payload.nodeId);
-			e.collection.splice(e.index, 1), y$8(r, e);
+			let e = E$5(r.roots, i.payload.nodeId);
+			if (e === void 0) throw D$4(i.payload.nodeId);
+			e.collection.splice(e.index, 1), _$8(r, e);
 			break;
 		}
 		case `studio.command/move-node`: {
-			let e = k$4(r.roots, i.payload.nodeId);
-			if (e === void 0) throw A$4(i.payload.nodeId);
+			let e = E$5(r.roots, i.payload.nodeId);
+			if (e === void 0) throw D$4(i.payload.nodeId);
 			let t = i.payload.destination.parentNodeId;
-			if (t === i.payload.nodeId || t !== void 0 && k$4([e.node], t) !== void 0) throw new StudioCommandError(`illegal-move`, `A node cannot be moved into itself.`);
+			if (t === i.payload.nodeId || t !== void 0 && E$5([e.node], t) !== void 0) throw new StudioCommandError(`illegal-move`, `A node cannot be moved into itself.`);
 			let [n] = e.collection.splice(e.index, 1);
-			if (n === void 0) throw A$4(i.payload.nodeId);
-			y$8(r, e), O$4(w$8(r, i.payload.destination), i.payload.destination.position, n);
+			if (n === void 0) throw D$4(i.payload.nodeId);
+			_$8(r, e), T$8(x$8(r, i.payload.destination), i.payload.destination.position, n);
 			break;
 		}
 		case `studio.command/duplicate-node`: {
-			let t = k$4(r.roots, i.payload.nodeId);
-			if (t === void 0) throw A$4(i.payload.nodeId);
+			let t = E$5(r.roots, i.payload.nodeId);
+			if (t === void 0) throw D$4(i.payload.nodeId);
 			let n = u$12(r, t.node, i.payload.idMap), a = m$6(cloneContractValue(t.node), n);
-			i.payload.destination === void 0 ? O$4(t.collection, t.index + 1, a) : O$4(w$8(r, i.payload.destination), i.payload.destination.position, a);
+			i.payload.destination === void 0 ? T$8(t.collection, t.index + 1, a) : T$8(x$8(r, i.payload.destination), i.payload.destination.position, a);
 			break;
 		}
 		case `studio.command/reorder-children`: {
-			let e = x$8(r, i.payload.parentNodeId, i.payload.slot);
-			if (!b$8(e.map((e) => e.id), i.payload.order)) throw new StudioCommandError(`invalid-order`, `The requested order is not a permutation of the current children.`);
+			let e = y$8(r, i.payload.parentNodeId, i.payload.slot);
+			if (!v$8(e.map((e) => e.id), i.payload.order)) throw new StudioCommandError(`invalid-order`, `The requested order is not a permutation of the current children.`);
 			let t = new Map(e.map((e) => [e.id, e])), n = i.payload.order.map((e) => {
 				let n = t.get(e);
 				if (n === void 0) throw new StudioCommandError(`invalid-order`, `The requested order is not a permutation of the current children.`);
@@ -12899,31 +12916,31 @@ function applyOperation(r, i) {
 			break;
 		}
 		case `studio.command/set-property`: {
-			let t = k$4(r.roots, i.payload.nodeId);
-			if (t === void 0) throw A$4(i.payload.nodeId);
-			if (i.payload.viewport === void 0) E$6(t.node.properties, i.payload.property, cloneContractValue(i.payload.value));
+			let t = E$5(r.roots, i.payload.nodeId);
+			if (t === void 0) throw D$4(i.payload.nodeId);
+			if (i.payload.viewport === void 0) C$8(t.node.properties, i.payload.property, cloneContractValue(i.payload.value));
 			else {
-				let n = t.node.responsive ??= {}, r = T$8(n, i.payload.property);
-				r === void 0 && (r = {}, E$6(n, i.payload.property, r)), E$6(r, i.payload.viewport, cloneContractValue(i.payload.value));
+				let n = t.node.responsive ??= {}, r = S$8(n, i.payload.property);
+				r === void 0 && (r = {}, C$8(n, i.payload.property, r)), C$8(r, i.payload.viewport, cloneContractValue(i.payload.value));
 			}
 			break;
 		}
 		case `studio.command/unset-property`: {
-			let e = k$4(r.roots, i.payload.nodeId);
-			if (e === void 0) throw A$4(i.payload.nodeId);
+			let e = E$5(r.roots, i.payload.nodeId);
+			if (e === void 0) throw D$4(i.payload.nodeId);
 			if (i.payload.viewport === void 0) {
-				if (T$8(e.node.properties, i.payload.property) === void 0) throw j$4(i.payload.nodeId, i.payload.property);
-				D$4(e.node.properties, i.payload.property);
+				if (S$8(e.node.properties, i.payload.property) === void 0) throw O$4(i.payload.nodeId, i.payload.property);
+				w$8(e.node.properties, i.payload.property);
 			} else {
-				let t = e.node.responsive, n = t === void 0 ? void 0 : T$8(t, i.payload.property);
-				if (t === void 0 || n === void 0 || T$8(n, i.payload.viewport) === void 0) throw j$4(i.payload.nodeId, i.payload.property, i.payload.viewport);
-				D$4(n, i.payload.viewport), Object.keys(n).length === 0 && D$4(t, i.payload.property), Object.keys(t).length === 0 && delete e.node.responsive;
+				let t = e.node.responsive, n = t === void 0 ? void 0 : S$8(t, i.payload.property);
+				if (t === void 0 || n === void 0 || S$8(n, i.payload.viewport) === void 0) throw O$4(i.payload.nodeId, i.payload.property, i.payload.viewport);
+				w$8(n, i.payload.viewport), Object.keys(n).length === 0 && w$8(t, i.payload.property), Object.keys(t).length === 0 && delete e.node.responsive;
 			}
 			break;
 		}
 		case `studio.command/set-motion`: {
-			let { nodeId: e, motion: n } = i.payload, a = k$4(r.roots, e);
-			if (a === void 0) throw A$4(e);
+			let { nodeId: e, motion: n } = i.payload, a = E$5(r.roots, e);
+			if (a === void 0) throw D$4(e);
 			n === void 0 ? delete a.node.motion : a.node.motion = parseStudioMotion(n);
 			break;
 		}
@@ -12933,53 +12950,53 @@ function applyOperation(r, i) {
 			break;
 		}
 		case `studio.command/set-typography`: {
-			let { nodeId: e, typography: t } = i.payload, a = k$4(r.roots, e);
-			if (a === void 0) throw A$4(e);
+			let { nodeId: e, typography: t } = i.payload, a = E$5(r.roots, e);
+			if (a === void 0) throw D$4(e);
 			t === void 0 ? delete a.node.typography : a.node.typography = parseStudioTypography(t);
 			break;
 		}
 		case `studio.command/set-size-role`: {
-			let e = k$4(r.roots, i.payload.nodeId);
-			if (e === void 0) throw A$4(i.payload.nodeId);
-			if (i.payload.viewport === void 0) E$6(e.node.sizeRoles ??= {}, i.payload.axis, i.payload.role);
+			let e = E$5(r.roots, i.payload.nodeId);
+			if (e === void 0) throw D$4(i.payload.nodeId);
+			if (i.payload.viewport === void 0) C$8(e.node.sizeRoles ??= {}, i.payload.axis, i.payload.role);
 			else {
-				let t = e.node.responsiveSizeRoles ??= {}, n = T$8(t, i.payload.axis);
-				n === void 0 && (n = {}, E$6(t, i.payload.axis, n)), E$6(n, i.payload.viewport, i.payload.role);
+				let t = e.node.responsiveSizeRoles ??= {}, n = S$8(t, i.payload.axis);
+				n === void 0 && (n = {}, C$8(t, i.payload.axis, n)), C$8(n, i.payload.viewport, i.payload.role);
 			}
 			break;
 		}
 		case `studio.command/unset-size-role`: {
-			let e = k$4(r.roots, i.payload.nodeId);
-			if (e === void 0) throw A$4(i.payload.nodeId);
+			let e = E$5(r.roots, i.payload.nodeId);
+			if (e === void 0) throw D$4(i.payload.nodeId);
 			if (i.payload.viewport === void 0) {
 				let t = e.node.sizeRoles;
-				if (t === void 0 || T$8(t, i.payload.axis) === void 0) throw M$3(i.payload.nodeId, i.payload.axis);
-				D$4(t, i.payload.axis), Object.keys(t).length === 0 && delete e.node.sizeRoles;
+				if (t === void 0 || S$8(t, i.payload.axis) === void 0) throw k$4(i.payload.nodeId, i.payload.axis);
+				w$8(t, i.payload.axis), Object.keys(t).length === 0 && delete e.node.sizeRoles;
 			} else {
-				let t = e.node.responsiveSizeRoles, n = t === void 0 ? void 0 : T$8(t, i.payload.axis);
-				if (t === void 0 || n === void 0 || T$8(n, i.payload.viewport) === void 0) throw M$3(i.payload.nodeId, i.payload.axis, i.payload.viewport);
-				D$4(n, i.payload.viewport), Object.keys(n).length === 0 && D$4(t, i.payload.axis), Object.keys(t).length === 0 && delete e.node.responsiveSizeRoles;
+				let t = e.node.responsiveSizeRoles, n = t === void 0 ? void 0 : S$8(t, i.payload.axis);
+				if (t === void 0 || n === void 0 || S$8(n, i.payload.viewport) === void 0) throw k$4(i.payload.nodeId, i.payload.axis, i.payload.viewport);
+				w$8(n, i.payload.viewport), Object.keys(n).length === 0 && w$8(t, i.payload.axis), Object.keys(t).length === 0 && delete e.node.responsiveSizeRoles;
 			}
 			break;
 		}
 		case `studio.command/set-binding`: {
-			let t = k$4(r.roots, i.payload.nodeId);
-			if (t === void 0) throw A$4(i.payload.nodeId);
-			E$6(t.node.bindings, i.payload.port, cloneContractValue(i.payload.binding));
+			let t = E$5(r.roots, i.payload.nodeId);
+			if (t === void 0) throw D$4(i.payload.nodeId);
+			C$8(t.node.bindings, i.payload.port, cloneContractValue(i.payload.binding));
 			break;
 		}
 		case `studio.command/remove-binding`: {
-			let e = k$4(r.roots, i.payload.nodeId);
-			if (e === void 0) throw A$4(i.payload.nodeId);
-			if (T$8(e.node.bindings, i.payload.port) === void 0) throw N$3(i.payload.nodeId, i.payload.port);
-			D$4(e.node.bindings, i.payload.port);
+			let e = E$5(r.roots, i.payload.nodeId);
+			if (e === void 0) throw D$4(i.payload.nodeId);
+			if (S$8(e.node.bindings, i.payload.port) === void 0) throw A$4(i.payload.nodeId, i.payload.port);
+			w$8(e.node.bindings, i.payload.port);
 			break;
 		}
-		default: S$8(i);
+		default: b$8(i);
 	}
 }
 function u$12(e, t, n) {
-	let r = f$9(t), i = /* @__PURE__ */ new Map();
+	let r = f$7(t), i = /* @__PURE__ */ new Map();
 	for (let [e, t] of Object.entries(n)) i.set(e, t);
 	if (i.size !== r.size) throw d$9();
 	let a = /* @__PURE__ */ new Set();
@@ -12987,14 +13004,14 @@ function u$12(e, t, n) {
 		let n = i.get(t);
 		if (n === void 0) throw d$9();
 		if (a.has(n)) throw new StudioCommandError(`invalid-id-map`, `The identifier map assigns ${n} more than once.`);
-		if (a.add(n), k$4(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
+		if (a.add(n), E$5(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 	}
 	return i;
 }
 function d$9() {
 	return new StudioCommandError(`invalid-id-map`, `The identifier map must remap every node of the duplicated subtree exactly once.`);
 }
-function f$9(e) {
+function f$7(e) {
 	let t = /* @__PURE__ */ new Set(), n = [e];
 	for (; n.length > 0;) {
 		let e = n.pop();
@@ -13005,7 +13022,7 @@ function f$9(e) {
 	return t;
 }
 function p$8(e, t) {
-	for (let n of f$9(t)) if (k$4(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
+	for (let n of f$7(t)) if (E$5(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 }
 function m$6(e, t) {
 	let n = [e];
@@ -13021,7 +13038,7 @@ function m$6(e, t) {
 }
 function h$6(t, n) {
 	let r = /* @__PURE__ */ new Set();
-	for (let e of n.nodes) for (let t of f$9(e)) r.add(t);
+	for (let e of n.nodes) for (let t of f$7(e)) r.add(t);
 	let i = /* @__PURE__ */ new Map();
 	for (let [e, t] of Object.entries(n.idMap)) i.set(e, t);
 	if (i.size !== r.size) throw d$9();
@@ -13030,22 +13047,22 @@ function h$6(t, n) {
 		let n = i.get(e);
 		if (n === void 0) throw d$9();
 		if (a.has(n)) throw new StudioCommandError(`invalid-id-map`, `The identifier map assigns ${n} more than once.`);
-		if (a.add(n), k$4(t.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
+		if (a.add(n), E$5(t.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 	}
-	let o = w$8(t, n.destination);
+	let o = x$8(t, n.destination);
 	for (let [t, r] of n.nodes.entries()) {
 		let a = m$6(cloneContractValue(r), i);
-		E$6(a.extensions ??= {}, `studio.pattern/source`, {
+		C$8(a.extensions ??= {}, `studio.pattern/source`, {
 			id: n.pattern.id,
 			revision: n.pattern.revision,
 			version: n.pattern.version
-		}), O$4(o, n.destination.position + t, a);
+		}), T$8(o, n.destination.position + t, a);
 	}
 }
-function g$7(e, t) {
-	let n = k$4(e.roots, t.nodeId);
-	if (n === void 0) throw A$4(t.nodeId);
-	let r = n.node.responsive, i = r === void 0 ? void 0 : T$8(r, t.property);
+function g$6(e, t) {
+	let n = E$5(e.roots, t.nodeId);
+	if (n === void 0) throw D$4(t.nodeId);
+	let r = n.node.responsive, i = r === void 0 ? void 0 : S$8(r, t.property);
 	if (r === void 0 || i === void 0 || Object.keys(i).length === 0) throw new StudioCommandError(`property-not-found`, `Property ${t.property} has no responsive overrides on node ${t.nodeId}.`);
 	return {
 		node: n.node,
@@ -13054,15 +13071,11 @@ function g$7(e, t) {
 	};
 }
 function _$8(e, t) {
-	let { node: n, responsive: r } = g$7(e, t);
-	D$4(r, t.property), Object.keys(r).length === 0 && delete n.responsive;
-}
-function y$8(e, t) {
 	if (t.collection.length > 0 || t.parentNodeId === void 0 || t.slot === void 0) return;
-	let n = k$4(e.roots, t.parentNodeId)?.node;
-	n !== void 0 && T$8(n.slots, t.slot) === t.collection && D$4(n.slots, t.slot);
+	let n = E$5(e.roots, t.parentNodeId)?.node;
+	n !== void 0 && S$8(n.slots, t.slot) === t.collection && w$8(n.slots, t.slot);
 }
-function b$8(e, t) {
+function v$8(e, t) {
 	if (e.length !== t.length) return !1;
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) n.set(t, (n.get(t) ?? 0) + 1);
@@ -13073,33 +13086,30 @@ function b$8(e, t) {
 	}
 	return !0;
 }
-function x$8(e, t, n) {
+function y$8(e, t, n) {
 	if (t === void 0) return e.roots;
 	if (n === void 0) throw new StudioCommandError(`parent-not-found`, `A parent destination requires a named slot.`);
-	let r = k$4(e.roots, t)?.node;
+	let r = E$5(e.roots, t)?.node;
 	if (r === void 0) throw new StudioCommandError(`parent-not-found`, `Parent node ${t} was not found.`);
-	let i = T$8(r.slots, n);
+	let i = S$8(r.slots, n);
 	if (i === void 0) throw new StudioCommandError(`invalid-order`, `Slot ${n} on node ${t} has no children to reorder.`);
 	return i;
 }
-function S$8(e) {
-	throw new StudioCommandError(`unsupported-command`, `Unsupported Blueprint command type: ${C$8(e)}.`);
+function b$8(e) {
+	throw new StudioCommandError(`unsupported-command`, `Unsupported Blueprint command type: ${typeof e == `object` && e && `type` in e && typeof e.type == `string` && e.type.length <= 160 && /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u.test(e.type) ? e.type : `unknown`}.`);
 }
-function C$8(e) {
-	return typeof e == `object` && e && `type` in e && typeof e.type == `string` && e.type.length <= 160 && /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u.test(e.type) ? e.type : `unknown`;
-}
-function w$8(e, t) {
+function x$8(e, t) {
 	if (t.parentNodeId === void 0) return e.roots;
 	if (t.slot === void 0) throw new StudioCommandError(`parent-not-found`, `A parent destination requires a named slot.`);
-	let n = k$4(e.roots, t.parentNodeId)?.node;
+	let n = E$5(e.roots, t.parentNodeId)?.node;
 	if (n === void 0) throw new StudioCommandError(`parent-not-found`, `Parent node ${t.parentNodeId} was not found.`);
-	let r = T$8(n.slots, t.slot);
-	return r === void 0 && (r = [], E$6(n.slots, t.slot, r)), r;
+	let r = S$8(n.slots, t.slot);
+	return r === void 0 && (r = [], C$8(n.slots, t.slot, r)), r;
 }
-function T$8(e, t) {
+function S$8(e, t) {
 	return Object.hasOwn(e, t) ? e[t] : void 0;
 }
-function E$6(e, t, n) {
+function C$8(e, t, n) {
 	Object.defineProperty(e, t, {
 		configurable: !0,
 		enumerable: !0,
@@ -13107,14 +13117,14 @@ function E$6(e, t, n) {
 		writable: !0
 	});
 }
-function D$4(e, t) {
+function w$8(e, t) {
 	Object.hasOwn(e, t) && delete e[t];
 }
-function O$4(e, t, n) {
+function T$8(e, t, n) {
 	if (!Number.isInteger(t) || t < 0 || t > e.length) throw new StudioCommandError(`invalid-index`, `Insertion index ${t} is outside the slot.`);
 	e.splice(t, 0, n);
 }
-function k$4(e, t, n, r) {
+function E$5(e, t, n, r) {
 	for (let [i, a] of e.entries()) {
 		if (a.id === t) {
 			let t = {
@@ -13125,21 +13135,21 @@ function k$4(e, t, n, r) {
 			return n !== void 0 && r !== void 0 && (t.parentNodeId = n, t.slot = r), t;
 		}
 		for (let [e, n] of Object.entries(a.slots)) {
-			let r = k$4(n, t, a.id, e);
+			let r = E$5(n, t, a.id, e);
 			if (r !== void 0) return r;
 		}
 	}
 }
-function A$4(e) {
+function D$4(e) {
 	return new StudioCommandError(`node-not-found`, `Node ${e} was not found.`);
 }
-function j$4(e, t, n) {
+function O$4(e, t, n) {
 	return new StudioCommandError(`property-not-found`, `Property ${n === void 0 ? t : `${t} for viewport ${n}`} is not set on node ${e}.`);
 }
-function M$3(e, t, n) {
+function k$4(e, t, n) {
 	return new StudioCommandError(`property-not-found`, `No size role is set on node ${e} for ${n === void 0 ? `axis ${t}` : `axis ${t} for viewport ${n}`}.`);
 }
-function N$3(e, t) {
+function A$4(e, t) {
 	return new StudioCommandError(`binding-not-found`, `Binding ${t} is not present on node ${e}.`);
 }
 // node_modules/@kumwe/studio-core/dist/entry-commands.js
@@ -13253,7 +13263,7 @@ var i$15 = Object.freeze({
 	model: p$7([`studio.command/add-model-field`]),
 	"read-only": p$7([])
 });
-var a$12 = p$7(r$16);
+var a$11 = p$7(r$16);
 function permittedCommandTypes(e) {
 	return i$15[e];
 }
@@ -13274,8 +13284,8 @@ function assertHybridCommandInBounds(n, r) {
 			for (let i of r.payload.operations) {
 				let r = i.type;
 				if (r === `studio.command/batch` || r === `studio.command/apply-pattern` || r === `studio.command/reset-inherited-property`) return;
-				if (!a$12.has(i.type)) throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${i.type} is not permitted in hybrid mode.`);
-				o$13(n, i);
+				if (!a$11.has(i.type)) throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${i.type} is not permitted in hybrid mode.`);
+				o$12(n, i);
 				try {
 					applyOperation(n, i);
 				} catch {
@@ -13285,10 +13295,10 @@ function assertHybridCommandInBounds(n, r) {
 			return;
 		case `studio.command/apply-pattern`:
 		case `studio.command/reset-inherited-property`: throw new StudioCommandError(`mode-forbidden`, `Command type ${r.type} is not permitted in hybrid mode.`);
-		default: o$13(n, r);
+		default: o$12(n, r);
 	}
 }
-function o$13(e, n) {
+function o$12(e, n) {
 	switch (n.type) {
 		case `studio.command/insert-node`:
 		case `studio.command/restore-node`:
@@ -13313,7 +13323,7 @@ function o$13(e, n) {
 			return;
 		}
 		case `studio.command/reorder-children`:
-			if (n.payload.parentNodeId === void 0) throw f$8();
+			if (n.payload.parentNodeId === void 0) throw f$6();
 			l$13(s$12(e.roots, n.payload.parentNodeId)?.node, n.payload.slot);
 			return;
 		default: throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${n.type} is not permitted in hybrid mode.`);
@@ -13336,12 +13346,12 @@ function s$12(e, t, n, r) {
 	}
 }
 function c$11(e, t, n) {
-	if (t.parentNodeId === void 0) throw f$8();
+	if (t.parentNodeId === void 0) throw f$6();
 	let r = s$12(e.roots, t.parentNodeId)?.node;
 	r !== void 0 && (l$13(r, t.slot), u$11(r, t.slot, n));
 }
 function l$13(e, n) {
-	if (e === void 0) throw f$8();
+	if (e === void 0) throw f$6();
 	if (e.authoring.mode !== `structural` && (n === void 0 || e.authoring.slots?.[n]?.composable !== !0)) throw new StudioCommandError(`mode-forbidden`, `Hybrid composition is bounded to structural slots; node ${e.id} declares neither structural authoring nor a composable marker for the affected slot.`);
 }
 function u$11(e, n, r) {
@@ -13357,7 +13367,7 @@ function d$8(e) {
 		for (let t of Object.values(e.slots)) n.push(...t);
 	}
 }
-function f$8() {
+function f$6() {
 	return new StudioCommandError(`mode-forbidden`, `Hybrid composition is bounded to structural slots; the document roots are out of bounds.`);
 }
 function p$7(e) {
@@ -13384,22 +13394,22 @@ var STUDIO_SITE_REGIONS_CAPABILITY = Object.freeze({
 	version: `1.0.0`
 });
 function supportsStudioSiteRegions(e) {
-	return supportsStudioSiteStyle(e) && o$12(e, STUDIO_SITE_REGIONS_CAPABILITY.id);
+	return supportsStudioSiteStyle(e) && o$11(e, STUDIO_SITE_REGIONS_CAPABILITY.id);
 }
 function supportsStudioSiteStyle(e) {
-	return o$12(e, STUDIO_SITE_STYLE_CAPABILITY.id);
+	return o$11(e, STUDIO_SITE_STYLE_CAPABILITY.id);
 }
-function o$12(e, t) {
+function o$11(e, t) {
 	return e.capabilities.some((e) => e.id === t && e.version === `1.0.0`);
 }
 function supportsStudioMotion(e) {
-	return o$12(e, `studio.renderer/motion`);
+	return o$11(e, `studio.renderer/motion`);
 }
 function supportsStudioPageTypography(e) {
-	return o$12(e, STUDIO_PAGE_TYPOGRAPHY_CAPABILITY.id);
+	return o$11(e, STUDIO_PAGE_TYPOGRAPHY_CAPABILITY.id);
 }
 function supportsStudioTypography(e) {
-	return o$12(e, `studio.renderer/typography`);
+	return o$11(e, `studio.renderer/typography`);
 }
 var STUDIO_PROTOCOL_MAXIMUM_COMMAND_POLICY_LIMITS = Object.freeze({
 	maxChildrenPerSlot: 1e4,
@@ -13458,12 +13468,12 @@ function assertBlueprintWithinSessionPolicy(e, t) {
 	for (; a.length > 0;) {
 		let e = a.pop();
 		if (e === void 0) break;
-		if (r += 1, r > t.maxNodes) throw T$7(`maxNodes`, r, t.maxNodes);
+		if ((r += 1) > t.maxNodes) throw T$7(`maxNodes`, r, t.maxNodes);
 		if (e.depth > t.maxDepth) throw T$7(`maxDepth`, e.depth, t.maxDepth);
 		let o = Object.entries(e.node.slots);
 		if (o.length > t.maxSlotsPerNode) throw T$7(`maxSlotsPerNode`, o.length, t.maxSlotsPerNode);
-		if (i += S$7(e.node.properties), i += S$7(e.node.responsive), i > t.maxPropertyBytes) throw T$7(`maxPropertyBytes`, i, t.maxPropertyBytes);
-		if (n += x$7(e.node.extensions), n > t.maxExtensionBytes) throw T$7(`maxExtensionBytes`, n, t.maxExtensionBytes);
+		if (i += S$7(e.node.properties), (i += S$7(e.node.responsive)) > t.maxPropertyBytes) throw T$7(`maxPropertyBytes`, i, t.maxPropertyBytes);
+		if ((n += x$7(e.node.extensions)) > t.maxExtensionBytes) throw T$7(`maxExtensionBytes`, n, t.maxExtensionBytes);
 		for (let [, n] of o) {
 			if (n.length > t.maxChildrenPerSlot) throw T$7(`maxChildrenPerSlot`, n.length, t.maxChildrenPerSlot);
 			for (let t of n) a.push({
@@ -13504,7 +13514,7 @@ function l$12(e, r, i) {
 	} else if (r.type === `studio.command/apply-pattern`) {
 		d$7(e, r.payload.destination.parentNodeId, a);
 		for (let e of r.payload.nodes) h$5(e, i, `create`);
-	} else r.type === `studio.command/reset-inherited-property` ? f$7(e, r.payload.nodeId, a) : u$10(e, r, i);
+	} else r.type === `studio.command/reset-inherited-property` ? f$5(e, r.payload.nodeId, a) : u$10(e, r, i);
 }
 function u$10(e, t, n) {
 	let { permissions: r } = n;
@@ -13515,47 +13525,45 @@ function u$10(e, t, n) {
 			return;
 		case `studio.command/remove-node`: {
 			let i = _$7(e, t.payload.nodeId);
-			g$6(i.parent, r), h$5(i.node, n, `existing`);
+			g$5(i.parent, r), h$5(i.node, n, `existing`);
 			return;
 		}
 		case `studio.command/move-node`: {
 			let i = _$7(e, t.payload.nodeId);
-			g$6(i.parent, r), h$5(i.node, n, `existing`), d$7(e, t.payload.destination.parentNodeId, r);
+			g$5(i.parent, r), h$5(i.node, n, `existing`), d$7(e, t.payload.destination.parentNodeId, r);
 			return;
 		}
 		case `studio.command/duplicate-node`: {
 			let i = _$7(e, t.payload.nodeId);
-			g$6(i.parent, r), h$5(i.node, n, `create`), d$7(e, t.payload.destination?.parentNodeId, r);
+			g$5(i.parent, r), h$5(i.node, n, `create`), d$7(e, t.payload.destination?.parentNodeId, r);
 			return;
 		}
 		case `studio.command/reorder-children`:
 			d$7(e, t.payload.parentNodeId, r);
-			for (let n of t.payload.order) f$7(e, n, r);
+			for (let n of t.payload.order) f$5(e, n, r);
 			return;
 		case `studio.command/set-motion`:
-			f$7(e, t.payload.nodeId, r), p$6(n, `motion`);
+			f$5(e, t.payload.nodeId, r), p$6(n, `motion`);
 			return;
 		case `studio.command/set-page-typography`:
 			p$6(n, `pageTypography`), m$5(n, t.payload.typography);
 			return;
 		case `studio.command/set-typography`:
-			f$7(e, t.payload.nodeId, r), p$6(n, `typography`), m$5(n, t.payload.typography);
+			f$5(e, t.payload.nodeId, r), p$6(n, `typography`), m$5(n, t.payload.typography);
 			return;
 		case `studio.command/remove-binding`:
 		case `studio.command/set-binding`:
 		case `studio.command/set-property`:
 		case `studio.command/set-size-role`:
 		case `studio.command/unset-property`:
-		case `studio.command/unset-size-role`:
-			f$7(e, t.payload.nodeId, r);
-			return;
+		case `studio.command/unset-size-role`: f$5(e, t.payload.nodeId, r);
 	}
 }
 function d$7(e, t, n) {
-	t !== void 0 && f$7(e, t, n);
+	t !== void 0 && f$5(e, t, n);
 }
-function f$7(e, t, n) {
-	g$6(_$7(e, t).node, n);
+function f$5(e, t, n) {
+	g$5(_$7(e, t).node, n);
 }
 function p$6(e, t) {
 	if (!e[t]) throw new StudioCommandError(`unsupported-command`, `This host does not support ${t === `pageTypography` ? `page typography` : t === `siteStyle` ? `site style` : t} overrides.`);
@@ -13579,11 +13587,11 @@ function h$5(e, t, n) {
 	for (; r.length > 0;) {
 		let e = r.pop();
 		if (e === void 0) break;
-		g$6(e, t.permissions), n === `create` && e.motion !== void 0 && (p$6(t, `motion`), parseStudioMotion(e.motion)), n === `create` && e.typography !== void 0 && (p$6(t, `typography`), m$5(t, parseStudioTypography(e.typography)));
+		g$5(e, t.permissions), n === `create` && e.motion !== void 0 && (p$6(t, `motion`), parseStudioMotion(e.motion)), n === `create` && e.typography !== void 0 && (p$6(t, `typography`), m$5(t, parseStudioTypography(e.typography)));
 		for (let t of Object.values(e.slots)) r.push(...t);
 	}
 }
-function g$6(e, t) {
+function g$5(e, t) {
 	let n = e?.authoring.requiredPermission;
 	if (n !== void 0 && !t.has(n)) throw new StudioCommandError(`permission-forbidden`, `Node ${String(e?.id)} requires the ${n} permission for this command.`);
 }
@@ -13821,7 +13829,7 @@ function u$9(e, t) {
 var p$5 = `studio.port/artifact`;
 var m$4 = `studio.port/model`;
 var h$4 = `studio.port/recovery`;
-var g$5 = `studio.port/resource`;
+var g$4 = `studio.port/resource`;
 var _$6 = `studio.operation/artifact.load`;
 var v$6 = `studio.operation/artifact.save`;
 var y$6 = `studio.operation/model.get`;
@@ -13831,7 +13839,7 @@ var S$6 = `studio.operation/recovery.load`;
 var C$6 = `studio.operation/recovery.discard`;
 var w$6 = `studio.operation/resource.search`;
 var T$6 = /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/u;
-var E$5 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
+var E$4 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
 var D$3 = /* @__PURE__ */ new Set([
 	`__proto__`,
 	`prototype`,
@@ -13866,7 +13874,7 @@ async function openStudioSession(e, t) {
 	if (i.diagnostics.some((e) => e.severity === `blocking`)) throw new StudioHostSessionError(`configuration-blocked`, `The resolved Studio configuration cannot open a Blueprint host session.`, i.diagnostics);
 	let m = n.artifacts.blueprint;
 	if (m === void 0) throw new StudioHostSessionError(`configuration-blocked`, `A Blueprint host session requires an explicit locked Blueprint reference.`, i.diagnostics);
-	let h = new SessionIdentifierAllocator(t.identifiers), g = createContext(n, h.requestId(_$6), { operationId: _$6 }), v = await ie(() => e.artifact.load(m, g));
+	let h = new SessionIdentifierAllocator(t.identifiers), g = createContext(n, h.requestId(_$6), { operationId: _$6 }), v = await re(() => e.artifact.load(m, g));
 	if (!F$2(v, m.id)) throw new StudioHostSessionError(`unexpected-artifact`, `The host returned an artifact outside the Blueprint session profile.`, [createDiagnostic(`studio.host/unexpected-artifact`, `The artifact port did not return the configured Blueprint.`, `blocking`, { artifactId: m.id })]);
 	let y = P$2(v.value, v.revision);
 	assertBlueprintWithinSessionPolicy(y, n.limits);
@@ -13898,7 +13906,7 @@ var A$3 = class {
 	#s;
 	#c = Promise.resolve();
 	constructor(e, t, n, r, i, a, o, c, l) {
-		this.#e = e, this.#t = t, this.#n = n, this.negotiation = ae(r), this.diagnostics = cloneContractValue(r.diagnostics), this.session = c, this.#s = l, this.recovery = i ? Object.freeze({
+		this.#e = e, this.#t = t, this.#n = n, this.negotiation = ie(r), this.diagnostics = cloneContractValue(r.diagnostics), this.session = c, this.#s = l, this.recovery = i ? Object.freeze({
 			discard: () => this.#l(),
 			load: () => this.#u(),
 			store: (e) => this.#h(e)
@@ -13980,7 +13988,7 @@ var A$3 = class {
 		if (!L$1(n)) throw adapterContractFailure(`studio.host/unexpected-model-result`, `The model port returned a malformed or duplicate model collection.`);
 		return {
 			...n.revision === void 0 ? {} : { revision: n.revision },
-			value: cloneContractValue(n.value).sort(re)
+			value: cloneContractValue(n.value).sort(X$2)
 		};
 	}
 	async #p(e, t) {
@@ -14057,7 +14065,7 @@ var SessionIdentifierAllocator = class {
 		this.#t.clear(), this.#n.clear();
 	}
 	idempotencyKey(e, t) {
-		let n = j$3((e) => this.#e.idempotencyKey(e), e, `idempotency`), r = `${e}\u0000${n}`, i = this.#t.get(r);
+		let n = j$3((e) => this.#e.idempotencyKey(e), e, `idempotency`), r = `${e} ${n}`, i = this.#t.get(r);
 		if (i !== void 0 && i !== t) throw new StudioHostSessionError(`invalid-identifier`, `The idempotency-key factory reused a key for another mutation intent.`);
 		return this.#t.set(r, t), n;
 	}
@@ -14103,10 +14111,10 @@ function te(e, t, n) {
 	return e.model === void 0 && (i = !1, n.diagnostics.push(createDiagnostic(`studio.host/adapter-port-unavailable`, `The capability document advertises model reads but the adapter does not implement them.`, `information`, { port: m$4 }))), i;
 }
 function ne(e, t, n) {
-	let r = t.hostCapabilities.ports.find((e) => e.id === g$5);
+	let r = t.hostCapabilities.ports.find((e) => e.id === g$4);
 	if (r === void 0) return !1;
 	let i = !0;
-	return r.operations.includes(w$6) || (i = !1, n.diagnostics.push(createDiagnostic(`studio.host/missing-optional-operation`, `The resource port omits ${w$6}; resource discovery is disabled.`, `information`, { operationId: w$6 }))), e.resource === void 0 && (i = !1, n.diagnostics.push(createDiagnostic(`studio.host/adapter-port-unavailable`, `The capability document advertises resource discovery but the adapter does not implement it.`, `information`, { port: g$5 }))), i;
+	return r.operations.includes(w$6) || (i = !1, n.diagnostics.push(createDiagnostic(`studio.host/missing-optional-operation`, `The resource port omits ${w$6}; resource discovery is disabled.`, `information`, { operationId: w$6 }))), e.resource === void 0 && (i = !1, n.diagnostics.push(createDiagnostic(`studio.host/adapter-port-unavailable`, `The capability document advertises resource discovery but the adapter does not implement it.`, `information`, { port: g$4 }))), i;
 }
 function M$2(e, t) {
 	e.artifacts.blueprint === void 0 && t.diagnostics.push(createDiagnostic(`studio.host/missing-blueprint-artifact`, `A Blueprint session requires a locked Blueprint artifact reference.`, `blocking`)), (e.mode !== `blueprint` || e.composite !== `single`) && t.diagnostics.push(createDiagnostic(`studio.host/unsupported-session-profile`, `This host-session profile opens only single Blueprint configurations.`, `blocking`, {
@@ -14116,7 +14124,7 @@ function M$2(e, t) {
 }
 function N$2(e, t) {
 	let n = new Set(t ?? []);
-	return n.delete(p$5), e.features.offlineRecovery && n.add(h$4), e.hostCapabilities.ports.some((e) => e.id === m$4) && n.add(m$4), e.hostCapabilities.ports.some((e) => e.id === g$5) && n.add(g$5), [...n];
+	return n.delete(p$5), e.features.offlineRecovery && n.add(h$4), e.hostCapabilities.ports.some((e) => e.id === m$4) && n.add(m$4), e.hostCapabilities.ports.some((e) => e.id === g$4) && n.add(g$4), [...n];
 }
 function createContext(e, t, n) {
 	return {
@@ -14156,7 +14164,10 @@ function F$2(e, t) {
 }
 function I$2(e, t) {
 	if (!q$2(e) || !J$2(e.value)) return !1;
-	let n = X$2(t);
+	let n = function(e) {
+		let t = e;
+		return $$2(t.revision) ? t.revision : void 0;
+	}(t);
 	return e.value.id === t.id && e.value.version === t.version && (n === void 0 || e.value.revision === n) && (e.revision === void 0 || e.revision === e.value.revision);
 }
 function L$1(e) {
@@ -14164,14 +14175,14 @@ function L$1(e) {
 	let t = /* @__PURE__ */ new Set();
 	for (let n of e.value) {
 		if (!J$2(n)) return !1;
-		let e = `${n.id}\u0000${n.version}\u0000${n.revision}`;
+		let e = `${n.id} ${n.version} ${n.revision}`;
 		if (t.has(e)) return !1;
 		t.add(e);
 	}
 	return !0;
 }
 function R$2(e) {
-	return !G$2(e) || !K$2(e, [`limit`, `resourceType`], [`cursor`, `search`]) ? !1 : typeof e.limit == `number` && Number.isSafeInteger(e.limit) && e.limit >= STUDIO_RESOURCE_SEARCH_LIMITS.minimumLimit && e.limit <= STUDIO_RESOURCE_SEARCH_LIMITS.maximumLimit && U$2(e.resourceType) && W$2(e.cursor, STUDIO_RESOURCE_SEARCH_LIMITS.maximumCursorLength, !1) && W$2(e.search, STUDIO_RESOURCE_SEARCH_LIMITS.maximumSearchLength, !0);
+	return !G$2(e) || !K$2(e, [`limit`, `resourceType`], [`cursor`, `search`]) ? !1 : typeof e.limit == `number` && Number.isSafeInteger(e.limit) && e.limit >= STUDIO_RESOURCE_SEARCH_LIMITS.minimumLimit && e.limit <= STUDIO_RESOURCE_SEARCH_LIMITS.maximumLimit && U$1(e.resourceType) && W$2(e.cursor, STUDIO_RESOURCE_SEARCH_LIMITS.maximumCursorLength, !1) && W$2(e.search, STUDIO_RESOURCE_SEARCH_LIMITS.maximumSearchLength, !0);
 }
 function z$2(e, t) {
 	return !(!q$2(e) || !B$2(e.value, t));
@@ -14193,10 +14204,10 @@ function V$2(e, t) {
 	]) && Q$2(e.id) && e.resourceType === t && H$2(e.label);
 }
 function H$2(e) {
-	return G$2(e) && K$2(e, [`key`], [`defaultMessage`]) && U$2(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length >= 1 && e.defaultMessage.length <= 500);
+	return G$2(e) && K$2(e, [`key`], [`defaultMessage`]) && U$1(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length >= 1 && e.defaultMessage.length <= 500);
 }
-function U$2(e) {
-	return typeof e == `string` && e.length <= 160 && E$5.test(e);
+function U$1(e) {
+	return typeof e == `string` && e.length <= 160 && E$4.test(e);
 }
 function W$2(e, t, n) {
 	return e === void 0 || typeof e == `string` && e.length <= t && (n || e.length >= 1);
@@ -14219,11 +14230,7 @@ function J$2(e) {
 function Y$2(e) {
 	return k$3.validate(e);
 }
-function X$2(e) {
-	let t = e;
-	return $$2(t.revision) ? t.revision : void 0;
-}
-function re(e, t) {
+function X$2(e, t) {
 	return Z$2(e.id, t.id) || Z$2(e.version, t.version) || Z$2(e.revision, t.revision);
 }
 function Z$2(e, t) {
@@ -14239,7 +14246,7 @@ function mutationFingerprint(e, t, n) {
 		}
 	});
 }
-async function ie(e) {
+async function re(e) {
 	try {
 		return await e();
 	} catch (e) {
@@ -14265,7 +14272,7 @@ function adapterContractFailure(n, r) {
 function isStaleGenerationFailure(e) {
 	return e.error.category === `invalid-request` && (e.error.diagnostics?.some((e) => e.code === "studio.host/stale-session-generation") ?? !1);
 }
-function ae(e) {
+function ie(e) {
 	return {
 		availablePorts: [...e.availablePorts],
 		diagnostics: cloneContractValue(e.diagnostics),
@@ -14393,7 +14400,7 @@ var RegistryGeneration = class {
 	}
 	contributions(e) {
 		if (e === `block`) return this.blocks();
-		let t = `${e}\u0000`;
+		let t = `${e} `;
 		return [...this.#e.entries()].filter(([e]) => e.startsWith(t)).sort(([e], [t]) => e.localeCompare(t)).map(([, e]) => cloneContractValue(e));
 	}
 	authoringTargets() {
@@ -14553,21 +14560,21 @@ var ContributionRuntime = class {
 		let n = [], r = /* @__PURE__ */ new Set();
 		for (let i of b$5(t)) {
 			if (i.owner.id !== e.id || i.owner.version !== e.version) {
-				n.push(E$4(`studio.contribution/owner-mismatch`, `${i.kind} ${i.id} declares owner ${i.owner.id}@${i.owner.version}.`));
+				n.push(E$3(`studio.contribution/owner-mismatch`, `${i.kind} ${i.id} declares owner ${i.owner.id}@${i.owner.version}.`));
 				continue;
 			}
 			let t = x$5(i.kind, i.id, i.version);
 			if (r.has(t)) {
-				n.push(E$4(`studio.contribution/duplicate-contribution`, `${i.kind} ${i.id}@${i.version} is contributed twice by ${e.id}.`));
+				n.push(E$3(`studio.contribution/duplicate-contribution`, `${i.kind} ${i.id}@${i.version} is contributed twice by ${e.id}.`));
 				continue;
 			}
 			r.add(t);
 			let a = this.#a(i.kind, i.id, e.id);
-			a !== void 0 && n.push(E$4(`studio.contribution/cross-owner-collision`, `${i.kind} ${i.id} is owned by ${a}.`));
+			a !== void 0 && n.push(E$3(`studio.contribution/cross-owner-collision`, `${i.kind} ${i.id} is owned by ${a}.`));
 			let o = _$5[i.kind];
 			if (!o.validate(i.payload)) {
 				let e = o.errors?.[0];
-				n.push(E$4(`studio.contribution/invalid-definition`, `${i.kind} ${i.id}@${i.version} ${e?.instancePath ?? `document`} ${e?.message ?? `violates its canonical schema`}.`));
+				n.push(E$3(`studio.contribution/invalid-definition`, `${i.kind} ${i.id}@${i.version} ${e?.instancePath ?? `document`} ${e?.message ?? `violates its canonical schema`}.`));
 			}
 		}
 		if (n.length === 0) try {
@@ -14576,7 +14583,7 @@ var ContributionRuntime = class {
 			for (let e of t.blocks) n.register(cloneContractValue(e));
 			for (let e of t.fieldAdapters) e.optionSchema !== void 0 && assertStudioPropertySchema(e.optionSchema);
 		} catch (e) {
-			n.push(E$4(`studio.contribution/invalid-definition`, e instanceof Error ? e.message : `A contributed definition is invalid.`));
+			n.push(E$3(`studio.contribution/invalid-definition`, e instanceof Error ? e.message : `A contributed definition is invalid.`));
 		}
 		return n;
 	}
@@ -14663,7 +14670,7 @@ function b$5(e) {
 	];
 }
 function x$5(e, t, n) {
-	return `${e}\u0000${t}\u0000${n}`;
+	return `${e} ${t} ${n}`;
 }
 function S$5(e) {
 	return e === `authoring-target` || e === `block` || e === `design-vocabulary` || e === `field-adapter` || e === `inspector` || e === `migration` || e === `pattern`;
@@ -14672,7 +14679,7 @@ function C$5(e) {
 	return e === `block-definition` ? `block` : e;
 }
 function w$5(e, t, n) {
-	let r = `${t}\u0000${n}\u0000`;
+	let r = `${t} ${n} `;
 	return [...e.entries()].filter(([e]) => e.startsWith(r)).map(([e, t]) => ({
 		payload: cloneContractValue(t),
 		version: e.slice(r.length)
@@ -14681,7 +14688,7 @@ function w$5(e, t, n) {
 function T$5(e, t, n) {
 	return e.surface !== t.resourceContext.surface || t.resourceContext.resource === void 0 || !e.resourceTypes.includes(t.resourceContext.resource.type) || !e.eligibility.includes(t.intent) || t.requestedPresentation !== void 0 && !e.presentationStates.includes(t.requestedPresentation) || n.mode !== void 0 && !e.modes.includes(n.mode) ? !1 : e.requiredCapabilities.every((e) => n.capabilities.some((t) => t.id === e.id && satisfiesVersionRange(t.version, e.versions)));
 }
-function E$4(e, t) {
+function E$3(e, t) {
 	return {
 		code: e,
 		message: {
@@ -14762,11 +14769,11 @@ function recipeSelectionOperations(t, n, r) {
 * SPDX-License-Identifier: BSD-3-Clause
 */ var e$9 = class extends i$23 {
 	constructor(i) {
-		if (super(i), this.it = A$11, i.type !== t$13.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
+		if (super(i), this.it = A$10, i.type !== t$13.CHILD) throw Error(this.constructor.directiveName + "() can only be used in child bindings");
 	}
 	render(r) {
-		if (r === A$11 || null == r) return this._t = void 0, this.it = r;
-		if (r === E$13) return r;
+		if (r === A$10 || null == r) return this._t = void 0, this.it = r;
+		if (r === E$12) return r;
 		if ("string" != typeof r) throw Error(this.constructor.directiveName + "() called with a non-string value");
 		if (r === this.it) return this._t;
 		this.it = r;
@@ -14779,7 +14786,7 @@ function recipeSelectionOperations(t, n, r) {
 	}
 };
 e$9.directiveName = "unsafeHTML", e$9.resultType = 1;
-var o$11 = e$13(e$9);
+var o$10 = e$13(e$9);
 // node_modules/@kumwe/studio-preview/dist/preview-client.js
 var PreviewChannelError = class extends Error {
 	code;
@@ -15255,17 +15262,17 @@ var PreviewHost = class {
 		try {
 			s = this.#n(a, i.controller.signal);
 		} catch {
-			this.#O(i, o$10());
+			this.#O(i, o$9());
 			return;
 		}
 		Promise.resolve(s).then((e) => {
 			try {
 				this.#A(i, a, e);
 			} catch {
-				this.#O(i, o$10());
+				this.#O(i, o$9());
 			}
 		}, () => {
-			this.#O(i, o$10());
+			this.#O(i, o$9());
 		});
 	}
 	#T(e) {
@@ -15283,9 +15290,8 @@ var PreviewHost = class {
 			draftDigest: e.draftDigest,
 			generation: this.#x,
 			requestId: e.requestId
-		};
+		}, n;
 		this.#g = t;
-		let n;
 		try {
 			n = this.#r(e, t.controller.signal);
 		} catch {
@@ -15375,7 +15381,7 @@ var PreviewHost = class {
 			sessionGeneration: this.#l,
 			type: `studio.preview/measurements`
 		};
-		isPreviewMessage(c) ? (this.#h = void 0, this.#E(c)) : this.#O(e, o$10());
+		isPreviewMessage(c) ? (this.#h = void 0, this.#E(c)) : this.#O(e, o$9());
 	}
 	#j(e) {
 		this.#I(e) && (this.#g = void 0, this.#k(e.requestId, {
@@ -15421,7 +15427,7 @@ var PreviewHost = class {
 		return !this.#_ && this.#g === e && e.generation === this.#x;
 	}
 };
-function o$10() {
+function o$9() {
 	return {
 		code: `studio.preview/measure-failed`,
 		defaultMessage: `Preview measurement failed.`,
@@ -15430,67 +15436,66 @@ function o$10() {
 }
 // node_modules/@kumwe/studio-renderer-web/dist/enhance.js
 async function enhanceStudioWeb(t, n, r = {}) {
-	let i = [], o = r.signal;
-	for (let a of n.enhancements) {
+	let a = [], o = r.signal;
+	for (let i of n.enhancements) {
 		if (o?.aborted === !0) break;
-		let n = t.querySelector(`[data-studio-scope="${a.scope}"]`);
-		if (n !== null) switch (a.kind) {
+		let n = t.querySelector(`[data-studio-scope="${i.scope}"]`);
+		if (n !== null) switch (i.kind) {
 			case `tabs`:
-				i.push(enhanceTabs(n, a));
+				a.push(enhanceTabs(n, i));
 				break;
 			case `dialog`:
-				i.push(enhanceDialog(n));
+				a.push(enhanceDialog(n));
 				break;
 			case `notice`:
-				i.push(enhanceNotice(n));
+				a.push(enhanceNotice(n));
 				break;
 			case `popover`:
-				i.push(enhancePopover(n, a));
+				a.push(enhancePopover(n, i));
 				break;
 			case `motion`:
-				i.push(e$8(n, a));
+				a.push(e$8(n, i));
 				break;
 			case `countdown`:
-				i.push(enhanceCountdown(n, a));
+				a.push(enhanceCountdown(n, i));
 				break;
 			case `lightbox`:
-				i.push(enhanceLightbox(n));
+				a.push(enhanceLightbox(n));
 				break;
 			case `navigation`:
-				i.push(enhanceNavigation(n));
+				a.push(enhanceNavigation(n));
 				break;
 			case `slideshow`:
-				i.push(enhanceSlideshow(n, a));
+				a.push(enhanceSlideshow(n, i));
 				break;
 			case `chart`:
 				if (r.adapters?.chart !== void 0) {
 					let e = n.querySelector(`[data-studio-chart-visual]`);
 					if (e !== null) {
 						let t = document.createElement(`canvas`);
-						t.setAttribute(`aria-hidden`, `true`), e.replaceChildren(t), i.push(await r.adapters.chart.enhance(t, a.spec));
+						t.setAttribute(`aria-hidden`, `true`), e.replaceChildren(t), a.push(await r.adapters.chart.enhance(t, i.spec));
 					}
 				}
 				break;
 			case `diagram`: {
 				let e = n.querySelector(`[data-studio-diagram-source]`);
-				e && r.adapters?.diagram && e.replaceWith(await r.adapters.diagram.render(a.source, a.theme));
+				e && r.adapters?.diagram && e.replaceWith(await r.adapters.diagram.render(i.source, i.theme));
 				break;
 			}
 			case `math`: {
 				let e = n.querySelector(`[data-studio-math-source]`);
 				e && r.adapters?.math && e.replaceWith(await r.adapters.math.render({
-					displayMode: a.displayMode,
-					source: a.source
+					displayMode: i.displayMode,
+					source: i.source
 				}));
-				break;
 			}
 		}
 	}
-	let s = () => a$11(i);
+	let s = () => i$14(a);
 	o?.addEventListener(`abort`, s, { once: !0 });
 	let c = !1;
 	return { dispose() {
-		c || (c = !0, o?.removeEventListener(`abort`, s), a$11(i));
+		c || (c = !0, o?.removeEventListener(`abort`, s), i$14(a));
 	} };
 }
 function enhanceTabs(e, n) {
@@ -15523,29 +15528,30 @@ function enhanceTabs(e, n) {
 function enhanceDialog(e) {
 	let n = e.querySelector(`[data-studio-dialog]`);
 	if (n === null) return () => void 0;
-	let a = n.querySelector(`[data-studio-dialog-trigger]`), o = n.querySelector(`[data-studio-dialog-panel]`), s = n.querySelector(`[data-studio-dialog-close]`);
-	if (a === null || o === null) return () => void 0;
-	let c = [], l, u = () => {
-		n.open = !1, a.setAttribute(`aria-expanded`, `false`), l?.focus();
+	let i = n.querySelector(`[data-studio-dialog-trigger]`), a = n.querySelector(`[data-studio-dialog-panel]`), o = n.querySelector(`[data-studio-dialog-close]`);
+	if (i === null || a === null) return () => void 0;
+	let s = [], c, l = () => {
+		n.open = !1, i.setAttribute(`aria-expanded`, `false`), c?.focus();
 	};
-	return t$8(c, n, `toggle`, () => {
-		a.setAttribute(`aria-expanded`, String(n.open)), n.open && (l = a, r$14(o)?.focus());
-	}), s !== null && t$8(c, s, `click`, u), t$8(c, o, `keydown`, (e) => {
+	return t$8(s, n, `toggle`, () => {
+		var e;
+		i.setAttribute(`aria-expanded`, String(n.open)), n.open && (c = i, (e = a, r$14(e)[0] ?? e)?.focus());
+	}), o !== null && t$8(s, o, `click`, l), t$8(s, a, `keydown`, (e) => {
 		if (!(e instanceof KeyboardEvent)) return;
 		if (e.key === `Escape`) {
-			e.preventDefault(), u();
+			e.preventDefault(), l();
 			return;
 		}
 		if (e.key !== `Tab` || n.dataset.studioDialogModal !== `true`) return;
-		let t = i$14(o);
+		let t = r$14(a);
 		if (t.length === 0) {
-			e.preventDefault(), o.focus();
+			e.preventDefault(), a.focus();
 			return;
 		}
-		let r = t.indexOf(document.activeElement), a = e.shiftKey ? r <= 0 ? t.length - 1 : r - 1 : r < 0 || r === t.length - 1 ? 0 : r + 1;
-		(e.shiftKey && r <= 0 || !e.shiftKey && r === t.length - 1) && (e.preventDefault(), t[a]?.focus());
-	}), a.setAttribute(`aria-expanded`, String(n.open)), () => {
-		c.forEach(({ listener: e, target: t, type: n }) => t.removeEventListener(n, e)), n.open = !1, a.removeAttribute(`aria-expanded`);
+		let i = t.indexOf(document.activeElement), o = e.shiftKey ? i <= 0 ? t.length - 1 : i - 1 : i < 0 || i === t.length - 1 ? 0 : i + 1;
+		(e.shiftKey && i <= 0 || !e.shiftKey && i === t.length - 1) && (e.preventDefault(), t[o]?.focus());
+	}), i.setAttribute(`aria-expanded`, String(n.open)), () => {
+		s.forEach(({ listener: e, target: t, type: n }) => t.removeEventListener(n, e)), n.open = !1, i.removeAttribute(`aria-expanded`);
 	};
 }
 function enhanceNotice(e) {
@@ -15684,12 +15690,9 @@ function n$14() {
 	return window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
 }
 function r$14(e) {
-	return i$14(e)[0] ?? e;
-}
-function i$14(e) {
 	return [...e.querySelectorAll(`a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])`)].filter((e) => !e.hidden);
 }
-function a$11(e) {
+function i$14(e) {
 	for (; e.length > 0;) e.pop()?.();
 }
 // node_modules/@kumwe/studio-rich-text/dist/profiles.js
@@ -15920,7 +15923,7 @@ var StudioQuoteTool = class extends t$6 {
 	}
 	save() {
 		let e = structuredClone(this.node), t = h$3(e.content ?? []);
-		return e.content = g$4(e.content ?? [], this.saveInline(t)), { node: e };
+		return e.content = g$3(e.content ?? [], this.saveInline(t)), { node: e };
 	}
 };
 var StudioDelimiterTool = class {
@@ -15964,7 +15967,7 @@ var StudioCalloutTool = class extends t$6 {
 		let e = structuredClone(this.node);
 		e.attrs = { tone: this.#e?.value ?? `info` };
 		let t = h$3(e.content ?? []);
-		return e.content = g$4(e.content ?? [], this.saveInline(t)), { node: e };
+		return e.content = g$3(e.content ?? [], this.saveInline(t)), { node: e };
 	}
 };
 var StudioCodeTool = class {
@@ -16046,7 +16049,7 @@ var StudioListTool = class {
 			let r = document.createElement(`li`);
 			r.dataset.index = String(e), r.dataset.studioDepth = String(t.depth), r.setAttribute(`aria-level`, String(t.depth + 1));
 			let i = _$4(`List item ${e + 1}`, t.editableBlock.content ?? [], this.#e);
-			i.dataset.listText = String(e), r.append(i), this.#e || r.append(S$4(`Move item up`, () => this.#l(e, -1), !d$6(t, -1)), S$4(`Move item down`, () => this.#l(e, 1), !d$6(t, 1)), S$4(`Indent item`, () => this.#s(e), !f$6(t)), S$4(`Outdent item`, () => this.#c(e), t.ownerItem === void 0), S$4(`Remove item`, () => this.#u(e), !p$4(t, this.#t))), n.append(r);
+			i.dataset.listText = String(e), r.append(i), this.#e || r.append(S$4(`Move item up`, () => this.#l(e, -1), !d$6(t, -1)), S$4(`Move item down`, () => this.#l(e, 1), !d$6(t, 1)), S$4(`Indent item`, () => this.#s(e), !f$4(t)), S$4(`Outdent item`, () => this.#c(e), t.ownerItem === void 0), S$4(`Remove item`, () => this.#u(e), !p$4(t, this.#t))), n.append(r);
 		}
 		e.append(n), this.#e || e.append(S$4(`Add list item`, () => this.#o()));
 	}
@@ -16067,7 +16070,7 @@ var StudioListTool = class {
 	#s(e) {
 		this.#a();
 		let t = this.#n[e];
-		if (t === void 0 || !f$6(t)) return;
+		if (t === void 0 || !f$4(t)) return;
 		let n = t.parentList.content ?? [], r = n.indexOf(t.item), i = n[r - 1];
 		if (i === void 0) return;
 		n.splice(r, 1);
@@ -16375,9 +16378,9 @@ function i$12(e) {
 	return t;
 }
 function a$10(e, t) {
-	return v$4(o$9(e), o$9(t)) ? structuredClone([...e]) : t;
+	return v$4(o$8(e), o$8(t)) ? structuredClone([...e]) : t;
 }
-function o$9(e) {
+function o$8(e) {
 	let t = [];
 	for (let n of e) {
 		if (n.type === `hardBreak`) {
@@ -16462,7 +16465,7 @@ function d$6(e, t) {
 	let n = e.parentList.content ?? [], r = n.indexOf(e.item);
 	return r >= 0 && r + t >= 0 && r + t < n.length;
 }
-function f$6(e) {
+function f$4(e) {
 	return e.depth >= 4 ? !1 : (e.parentList.content ?? []).indexOf(e.item) > 0;
 }
 function p$4(e, t) {
@@ -16474,7 +16477,7 @@ function m$3(e, t) {
 function h$3(e) {
 	return e.find((e) => e.type === `paragraph` || e.type === `heading`)?.content ?? [];
 }
-function g$4(e, t) {
+function g$3(e, t) {
 	let n = structuredClone([...e]), r = n.findIndex((e) => e.type === `paragraph` || e.type === `heading`);
 	if (r < 0) return t.length > 0 && n.unshift({
 		content: structuredClone([...t]),
@@ -16696,7 +16699,7 @@ var i$11 = class {
 		let r = document.createElement(`section`), i = studioEditorJsTools()[e.type].toolbox.title;
 		if (r.className = `studio-rich-text-strict-block`, r.dataset.studioRichTextIndex = String(t), r.setAttribute(`aria-label`, `${i} block ${String(t + 1)}`), r.setAttribute(`role`, `group`), r.append(e.tool.render()), !this.#t.readOnly && this.#r.length > 1) {
 			let e = document.createElement(`div`);
-			e.className = `studio-rich-text-strict-block-controls`, e.setAttribute(`aria-label`, `${i} block actions`), e.setAttribute(`role`, `toolbar`), e.append(o$8(`Move block up`, `↑`, () => this.#o(t, -1), t === 0), o$8(`Move block down`, `↓`, () => this.#o(t, 1), t === this.#r.length - 1), o$8(`Remove block`, `Remove`, () => this.#s(t))), r.append(e);
+			e.className = `studio-rich-text-strict-block-controls`, e.setAttribute(`aria-label`, `${i} block actions`), e.setAttribute(`role`, `toolbar`), e.append(o$7(`Move block up`, `↑`, () => this.#o(t, -1), t === 0), o$7(`Move block down`, `↓`, () => this.#o(t, 1), t === this.#r.length - 1), o$7(`Remove block`, `Remove`, () => this.#s(t))), r.append(e);
 		}
 		return r;
 	}
@@ -16709,15 +16712,15 @@ var i$11 = class {
 			let t = document.createElement(`option`);
 			t.textContent = e[n].toolbox.title, t.value = n, c.append(t);
 		}
-		return c.value = `paragraph`, s.className = `studio-rich-text-strict-insert`, s.setAttribute(`aria-label`, `Text blocks`), s.setAttribute(`role`, `toolbar`), s.append(c, o$8(`Add rich text block`, `Add`, () => {
+		return c.value = `paragraph`, s.className = `studio-rich-text-strict-insert`, s.setAttribute(`aria-label`, `Text blocks`), s.setAttribute(`role`, `toolbar`), s.append(c, o$7(`Add rich text block`, `Add`, () => {
 			d$5(c.value) && this.#a(c.value);
-		})), a && s.append(o$8(`Remove block`, `Remove`, () => this.#s(0))), r.append(i, s), r;
+		})), a && s.append(o$7(`Remove block`, `Remove`, () => this.#s(0))), r.append(i, s), r;
 	}
 	#f() {
 		let e = document.createElement(`div`);
 		e.className = `studio-rich-text-strict-toolbar`, e.setAttribute(`aria-label`, `Rich text tools`), e.setAttribute(`role`, `toolbar`);
 		let t = s$8(), n = (e, n, r) => {
-			let i = o$8(n, r, () => this.#p(e, f$5(t.value)));
+			let i = o$7(n, r, () => this.#p(e, f$3(t.value)));
 			return i.dataset.format = e, i.addEventListener(`mousedown`, (e) => e.preventDefault()), i;
 		}, r = document.createElement(`span`);
 		return r.append(t, n(`highlight`, `Highlight selected text`, `Highlight`)), e.append(n(`bold`, `Bold selected text`, `B`), n(`italic`, `Italicize selected text`, `I`), n(`strike`, `Strike selected text`, `S`), n(`code`, `Format selected text as code`, `</>`), n(`hard-break`, `Insert line break`, `↵`), r), e;
@@ -16754,7 +16757,7 @@ var i$11 = class {
 function a$9(e) {
 	return e.querySelector(`[contenteditable="true"], textarea:not(:disabled)`) ?? e.querySelector(`input:not(:disabled), select:not(:disabled)`) ?? e.querySelector(`button:not(:disabled)`);
 }
-function o$8(e, t, n, r = !1) {
+function o$7(e, t, n, r = !1) {
 	let i = document.createElement(`button`);
 	return i.disabled = r, i.textContent = t, i.title = e, i.type = `button`, i.setAttribute(`aria-label`, e), i.addEventListener(`click`, n), i;
 }
@@ -16794,7 +16797,7 @@ function u$6(e) {
 function d$5(e) {
 	return STUDIO_EDITOR_JS_TOOL_NAMES.some((t) => t === e);
 }
-function f$5(e) {
+function f$3(e) {
 	return [
 		`accent`,
 		`danger`,
@@ -16889,7 +16892,7 @@ var n$11 = Object.freeze([
 var r$11 = 1048576;
 var i$10 = 2e4;
 var a$8 = e$5.length;
-var o$7 = Object.freeze({
+var o$6 = Object.freeze({
 	maximumDepth: 128,
 	maximumDocumentBytes: 0xa00000,
 	maximumMarks: 4e5,
@@ -16902,7 +16905,7 @@ var s$7 = Object.freeze({
 	maximumItemsPerArray: 1e4,
 	maximumPropertiesPerObject: 1e3,
 	maximumStringLength: 1048576,
-	maximumTotalBytes: o$7.maximumDocumentBytes
+	maximumTotalBytes: o$6.maximumDocumentBytes
 });
 var DEFAULT_RICH_TEXT_ATTRIBUTE_LIMITS = Object.freeze({
 	maximumDepth: 8,
@@ -16934,7 +16937,7 @@ var DEFAULT_RICH_TEXT_PROFILE = Object.freeze({
 });
 function parseRichTextDocument(e, t = DEFAULT_RICH_TEXT_PROFILE) {
 	z$1(t);
-	let n = f$4(e, `$`, 1, t, U$1(t), {
+	let n = f$2(e, `$`, 1, t, H$1(t), {
 		attributeBytes: 0,
 		markCount: 0,
 		nodeCount: 0,
@@ -16946,10 +16949,10 @@ function parseRichTextDocument(e, t = DEFAULT_RICH_TEXT_PROFILE) {
 		content: n.content ?? [],
 		type: `doc`
 	};
-	if (I$1(JSON.stringify(r)) > H$1(t)) throw RangeError(`Rich-text document exceeds its total-byte limit.`);
+	if (I$1(JSON.stringify(r)) > V$1(t)) throw RangeError(`Rich-text document exceeds its total-byte limit.`);
 	return r;
 }
-function f$4(e, t, n, r, o, s) {
+function f$2(e, t, n, r, o, s) {
 	if (!R$1(e) || (P$1(e, t, [
 		`attrs`,
 		`content`,
@@ -16965,9 +16968,9 @@ function f$4(e, t, n, r, o, s) {
 		if (typeof e.text != `string`) throw TypeError(`${t}.text must be a string.`);
 		if (c.text = e.text, s.textLength += e.text.length, s.textLength > r.maximumTextLength) throw RangeError(`Rich-text document exceeds its text-length limit.`);
 	}
-	if (e.attrs !== void 0 && (c.attrs = E$3(e.attrs, `${t}.attrs`, e.type, r, o, s)), e.content !== void 0) {
+	if (e.attrs !== void 0 && (c.attrs = E$2(e.attrs, `${t}.attrs`, e.type, r, o, s)), e.content !== void 0) {
 		if (!Array.isArray(e.content)) throw TypeError(`${t}.content must be an array.`);
-		N$1(e.content, `${t}.content`), c.content = e.content.map((e, i) => f$4(e, `${t}.content[${i}]`, n + 1, r, o, s));
+		N$1(e.content, `${t}.content`), c.content = e.content.map((e, i) => f$2(e, `${t}.content[${i}]`, n + 1, r, o, s));
 	}
 	if (e.marks !== void 0) {
 		if (!Array.isArray(e.marks)) throw TypeError(`${t}.marks must be an array.`);
@@ -16983,7 +16986,7 @@ function p$2(e, t, n, r, i) {
 	if (!R$1(e) || (P$1(e, t, [`attrs`, `type`]), typeof e.type != `string` || e.type.length === 0)) throw TypeError(`${t} must be a mark with a non-empty type.`);
 	if (!n.allowedMarks.includes(e.type)) throw TypeError(`${t} uses disallowed mark type "${e.type}".`);
 	let a = { type: e.type };
-	if (e.attrs !== void 0 && (a.attrs = E$3(e.attrs, `${t}.attrs`, `mark:${e.type}`, n, r, i)), a.type === `highlight`) {
+	if (e.attrs !== void 0 && (a.attrs = E$2(e.attrs, `${t}.attrs`, `mark:${e.type}`, n, r, i)), a.type === `highlight`) {
 		let e = a.attrs?.tone;
 		if (typeof e != `string` || ![
 			`accent`,
@@ -17003,7 +17006,7 @@ function m$2(e, t, r) {
 				`marks`,
 				`text`
 			]), e.content === void 0 || e.content.length === 0) throw TypeError(`${t}.content must contain at least one block node.`);
-			w$3(e.content, t, g$3);
+			w$3(e.content, t, g$2);
 			break;
 		case `text`:
 			if (C$3(e, t, [`attrs`, `content`]), e.text === void 0) throw TypeError(`${t}.text is required for a text node.`);
@@ -17040,17 +17043,17 @@ function m$2(e, t, r) {
 				`attrs`,
 				`marks`,
 				`text`
-			]), T$3(e.content, t, g$3), e.content?.[0]?.type !== `paragraph`) throw TypeError(`${t}.content must begin with a paragraph node.`);
+			]), T$3(e.content, t, g$2), e.content?.[0]?.type !== `paragraph`) throw TypeError(`${t}.content must begin with a paragraph node.`);
 			break;
 		case `blockquote`:
 			C$3(e, t, [
 				`attrs`,
 				`marks`,
 				`text`
-			]), T$3(e.content, t, g$3);
+			]), T$3(e.content, t, g$2);
 			break;
 		case `callout`:
-			if (C$3(e, t, [`marks`, `text`]), T$3(e.content, t, g$3), typeof e.attrs?.tone != `string` || ![
+			if (C$3(e, t, [`marks`, `text`]), T$3(e.content, t, g$2), typeof e.attrs?.tone != `string` || ![
 				`danger`,
 				`info`,
 				`success`,
@@ -17110,7 +17113,7 @@ function h$2(e, t) {
 	}
 	if (n.has(`code`) && n.size > 1) throw TypeError(`${t} cannot combine code with another mark.`);
 }
-var g$3 = /* @__PURE__ */ new Set([
+var g$2 = /* @__PURE__ */ new Set([
 	`blockquote`,
 	`bulletList`,
 	`callout`,
@@ -17143,7 +17146,7 @@ function T$3(e, t, n) {
 	if (e === void 0 || e.length === 0) throw TypeError(`${t}.content must contain at least one child node.`);
 	w$3(e, t, n);
 }
-function E$3(e, t, n, r, i, a) {
+function E$2(e, t, n, r, i, a) {
 	let o = D$2(e, t, 1, i, a), s = r.allowedAttributes[n] ?? [];
 	for (let e of Object.keys(o)) if (!s.includes(e)) throw TypeError(`${t}.${e} is not allowed for ${n}.`);
 	return o;
@@ -17221,12 +17224,12 @@ function z$1(r) {
 		[`maximumDepth`, r.maximumDepth],
 		[`maximumNodes`, r.maximumNodes],
 		[`maximumTextLength`, r.maximumTextLength]
-	]) B$1(e, t, o$7[e]);
+	]) B$1(e, t, o$6[e]);
 	for (let [e, t] of [
-		[`maximumDocumentBytes`, H$1(r)],
+		[`maximumDocumentBytes`, V$1(r)],
 		[`maximumMarks`, r.maximumMarks ?? i$10],
 		[`maximumMarksPerNode`, r.maximumMarksPerNode ?? a$8]
-	]) B$1(e, t, o$7[e]);
+	]) B$1(e, t, o$6[e]);
 	if ((r.maximumMarksPerNode ?? a$8) > (r.maximumMarks ?? i$10)) throw RangeError(`maximumMarksPerNode cannot exceed maximumMarks.`);
 	if (!r.allowedNodes.includes(`doc`) || !r.allowedNodes.includes(`text`)) throw TypeError(`Rich-text profile must allow doc and text nodes.`);
 	if (new Set(r.allowedNodes).size !== r.allowedNodes.length) throw TypeError(`Rich-text profile node names must be unique.`);
@@ -17235,19 +17238,18 @@ function z$1(r) {
 	if (s !== void 0) throw TypeError(`Rich-text profile node "${s}" has no portable grammar.`);
 	let c = r.allowedMarks.find((t) => !e$5.includes(t));
 	if (c !== void 0) throw TypeError(`Rich-text profile mark "${c}" has no portable grammar.`);
-	V$1(r.headingLevels ?? n$11), U$1(r);
+	(function(e) {
+		if (e.length === 0 || new Set(e).size !== e.length || e.some((e) => !Number.isInteger(e) || e < 1 || e > 6)) throw RangeError(`headingLevels must contain unique integer levels from 1 through 6.`);
+	})(r.headingLevels ?? n$11), H$1(r);
 }
 function B$1(e, t, n) {
 	if (!Number.isInteger(t) || t < 1) throw RangeError(`${e} must be a positive integer.`);
 	if (t > n) throw RangeError(`${e} exceeds the immutable safety ceiling of ${n}.`);
 }
 function V$1(e) {
-	if (e.length === 0 || new Set(e).size !== e.length || e.some((e) => !Number.isInteger(e) || e < 1 || e > 6)) throw RangeError(`headingLevels must contain unique integer levels from 1 through 6.`);
-}
-function H$1(e) {
 	return e.maximumDocumentBytes ?? r$11;
 }
-function U$1(e) {
+function H$1(e) {
 	let t = {
 		...DEFAULT_RICH_TEXT_ATTRIBUTE_LIMITS,
 		...e.attributeLimits
@@ -17300,22 +17302,19 @@ function i$9(e, t) {
 	if (t > 64) throw RangeError(`Safe markup exceeds 64 levels.`);
 	return e.kind === `text` ? escapeHtml(e.value) : a$7(e, t);
 }
-function a$7(a, s) {
+function a$7(a, o) {
 	if (!e$4.has(a.tag)) throw TypeError(`Safe markup tag ${a.tag} is not allowed.`);
 	if (a.children.length > 1e4) throw RangeError(`Safe markup element exceeds its child limit.`);
-	let c = r$10[a.tag] ?? /* @__PURE__ */ new Set(), l = Object.entries(a.attributes ?? {}).sort(([e], [t]) => e.localeCompare(t)).map(([e, t]) => {
-		if (!n$10.has(e) && !c.has(e)) throw TypeError(`Attribute ${e} is not allowed on ${a.tag}.`);
-		if (e === `href` && !o$6(t)) throw TypeError(`Safe markup link uses a forbidden URL.`);
+	let s = r$10[a.tag] ?? /* @__PURE__ */ new Set(), c = Object.entries(a.attributes ?? {}).sort(([e], [t]) => e.localeCompare(t)).map(([e, t]) => {
+		if (!n$10.has(e) && !s.has(e)) throw TypeError(`Attribute ${e} is not allowed on ${a.tag}.`);
+		if (e === `href` && !(t.startsWith(`/`) || t.startsWith(`#`) || /^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?(?:[/#?]|$)/u.test(t))) throw TypeError(`Safe markup link uses a forbidden URL.`);
 		return ` ${e}="${escapeAttribute(t)}"`;
 	}).join(``);
 	if (t$3.has(a.tag)) {
 		if (a.children.length > 0) throw TypeError(`Void tag ${a.tag} cannot have children.`);
-		return `<${a.tag}${l}>`;
+		return `<${a.tag}${c}>`;
 	}
-	return `<${a.tag}${l}>${a.children.map((e) => i$9(e, s + 1)).join(``)}</${a.tag}>`;
-}
-function o$6(e) {
-	return e.startsWith(`/`) || e.startsWith(`#`) || /^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?(?:[/#?]|$)/u.test(e);
+	return `<${a.tag}${c}>${a.children.map((e) => i$9(e, o + 1)).join(``)}</${a.tag}>`;
 }
 function escapeHtml(e) {
 	return e.replaceAll(`&`, `&amp;`).replaceAll(`<`, `&lt;`).replaceAll(`>`, `&gt;`);
@@ -17384,9 +17383,7 @@ function studioTextParts(e) {
 function validTypography(e) {
 	if (e !== void 0) try {
 		return parseStudioTypography(e);
-	} catch {
-		return;
-	}
+	} catch {}
 }
 function studioTextLevel(t, n) {
 	if (n === `body`) return `body`;
@@ -17395,13 +17392,10 @@ function studioTextLevel(t, n) {
 	let r = t.properties.level;
 	return typeof r == `number` && Number.isInteger(r) && r >= 1 && r <= 6 ? `h${r}` : `h2`;
 }
-function c$6(e) {
-	return e === "default" || e === `secondary` || e === `tertiary`;
+function c$6(e, t) {
+	return e === "default" || e === `secondary` || e === `tertiary` ? t(e) ?? t(`default`) : e;
 }
-function l$7(e, t) {
-	return c$6(e) ? t(e) ?? t(`default`) : e;
-}
-function u$5(e, t, n, r = !1) {
+function l$7(e, t, n, r = !1) {
 	let { ruleColor: i = `currentColor`, ruleGap: a = 12, ruleLength: o = 100, ruleWidth: s = 2 } = n ?? {}, c = `content:"";display:inline-block;vertical-align:middle;background:${i}`;
 	if (t === `line`) {
 		let t = `${c};position:relative;inline-size:${o}%;block-size:${s}px`;
@@ -17409,31 +17403,31 @@ function u$5(e, t, n, r = !1) {
 	}
 	return t === `bullet` ? `${e}::before{${c};position:static;inline-size:${s}px;block-size:${o / 100}em;margin-inline:0 ${a}px}` + (r ? `${e}::after{content:none}` : ``) : r ? `${e}::before,${e}::after{content:none}` : ``;
 }
-function d$4(e, t) {
-	let n = [], r = l$7(e.color, (e) => t?.[e]?.color), i = l$7(e.font, (e) => t?.[e]?.font);
+function u$5(e, t) {
+	let n = [], r = c$6(e.color, (e) => t?.[e]?.color), i = c$6(e.font, (e) => t?.[e]?.font);
 	return r !== void 0 && n.push(`color:${r}`), i !== void 0 && n.push(`font-family:${STUDIO_FONT_STACKS[i]}`), e.style !== void 0 && n.push(`font-style:${e.style}`), e.weight !== void 0 && n.push(`font-weight:${o$5[e.weight]}`), n;
 }
-function f$3(e) {
+function d$4(e) {
 	return `text-decoration:` + (e === `line` || e === `bullet` ? `none` : e);
 }
 function typographyCss(e, t, n, i) {
 	let o = a$6.get(e.type);
 	if (o === void 0) return ``;
-	let c = validTypography(e.typography), p = ``;
+	let f = validTypography(e.typography), p = ``;
 	for (let a of s$6) {
 		let s = o[a];
 		if (s === void 0) continue;
 		let m = {
 			...n?.[a],
-			...c?.[a]
-		}, h = i?.typography?.[studioTextLevel(e, a)], g = d$4(m, h), _ = l$7(m.decoration, (e) => h?.[e]?.decoration);
-		if (_ !== void 0 && g.push(f$3(_)), !g.length) continue;
+			...f?.[a]
+		}, h = i?.typography?.[studioTextLevel(e, a)], g = u$5(m, h), _ = c$6(m.decoration, (e) => h?.[e]?.decoration);
+		if (_ !== void 0 && g.push(d$4(_)), !g.length) continue;
 		let v = `${t}>${s}`;
 		p += v;
 		let y = s.endsWith(r$9);
 		if (y && (p += `,${v} *:is(p,li,h1,h2,h3,h4,h5,h6,blockquote,td,th)`), p += `{${g.join(`;`)}}`, _ !== void 0) {
 			let e = (y ? Object.values(i?.typography ?? {}) : [h]).some((e) => e?.default?.decoration === `line` || e?.default?.decoration === `bullet`), t = y ? `:is(${v}:not(:has(*)):not(:empty),${v} :is(p,h1,h2,h3,h4,h5,h6,li:not(:has(p))))` : v;
-			p += u$5(t, _, h, e);
+			p += l$7(t, _, h, e);
 		}
 	}
 	return p;
@@ -17451,17 +17445,17 @@ function siteTypographyCss(e) {
 	]) {
 		let a = e.typography?.[i];
 		if (!a) continue;
-		let { size: o, mobileSize: s, tabletSize: c, letterSpacing: l, lineHeight: p } = a, m = d$4({
+		let { size: o, mobileSize: s, tabletSize: c, letterSpacing: f, lineHeight: p } = a, m = u$5({
 			...a.default,
 			...a
 		});
-		o !== void 0 && m.push(`font-size:${o}px`), l !== void 0 && m.push(`letter-spacing:${l}px`), p !== void 0 && m.push(`line-height:${p}`);
+		o !== void 0 && m.push(`font-size:${o}px`), f !== void 0 && m.push(`letter-spacing:${f}px`), p !== void 0 && m.push(`line-height:${p}`);
 		let h = i === `body` ? `${n},${r} :is(p,li,td,th,blockquote)` : `${r} ${i === `h3` ? `:is(h3,[data-studio-block=accordion-item]>details>summary)` : i}`;
 		m.length && (t += `${h}{${m.join(`;`)}}`);
 		let g = a.default?.decoration;
 		if (g !== void 0) {
 			let e = i === `body` ? `${r} :is(p,li:not(:has(p)):not(nav *),[data-studio-site-text],:where(:is(article,aside)>[data-studio-part=content]:not(:has(*)):not(:empty)),[data-studio-label],[data-studio-badge],a[data-studio-part=action],span[data-studio-part=action])` : h;
-			t += `${e}{${f$3(g)}}` + u$5(e, g, a);
+			t += `${e}{${d$4(g)}}` + l$7(e, g, a);
 		}
 		c !== void 0 && (t += `@media (width>=48rem){@media (width<75rem){${h}{font-size:${c}px}}}`), s !== void 0 && (t += `@media (width<48rem){${h}{font-size:${s}px}}`);
 	}
@@ -17682,17 +17676,16 @@ async function renderStudioWeb(e, t = {}) {
 		defaults: validTypography(e.typography),
 		css: [],
 		enhancements: []
-	};
-	async function s(e, t = []) {
-		let n = await _$2(t, {
+	}, s;
+	async function c(e, t = []) {
+		let n = await v$2(t, {
 			...a,
 			region: e,
 			defaults: void 0
 		});
 		return siteBar(i ?? {}, e, n.join(``), r === e);
 	}
-	let c;
-	r ? c = await s(r, e.roots) : (c = i ? await s(`header`, i.headerBlocks) : ``, c += (await _$2(e.roots, a, void 0, !0)).join(``), i && (c += await s(`footer`, i.footerBlocks)));
+	r ? s = await c(r, e.roots) : (s = i ? await c(`header`, i.headerBlocks) : ``, s += (await v$2(e.roots, a, void 0, !0)).join(``), i && (s += await c(`footer`, i.footerBlocks)));
 	let l = [
 		`[data-studio-block]{box-sizing:border-box;min-inline-size:0}.studio-visually-hidden{clip-path:inset(50%);white-space:nowrap;block-size:1px;inline-size:1px;position:absolute;overflow:hidden}[data-studio-align=center]{text-align:center}[data-studio-align=end]{text-align:end}[data-studio-align=stretch]{align-self:stretch}[data-studio-height=content]{block-size:fit-content}[data-studio-height=full]{block-size:100%}[data-studio-height=viewport]{min-block-size:100dvb}[data-studio-inverse=true]{background:var(--studio-inverse-background,CanvasText);color:var(--studio-inverse-foreground,Canvas)}[data-studio-margin=none]{margin:0}[data-studio-margin=compact]{margin:.5rem}[data-studio-margin=comfortable]{margin:1rem}[data-studio-margin=spacious]{margin:2rem}[data-studio-padding=none]{padding:0}[data-studio-padding=compact]{padding:.5rem}[data-studio-padding=comfortable]{padding:1rem}[data-studio-padding=spacious]{padding:2rem}[data-studio-marker=none]{list-style:none}[data-studio-marker=disc]{list-style:outside}[data-studio-marker=decimal]{list-style:decimal}[data-studio-marker=check]{list-style:"✓  "}[data-studio-position=relative]{position:relative}[data-studio-position=sticky]{z-index:10;position:sticky;inset-block-start:0}[data-studio-scroll=auto]{overflow:auto}[data-studio-scroll=clip]{overflow:clip}[data-studio-scroll=snap]{scroll-snap-type:block mandatory;overflow:auto}[data-studio-width=content]{inline-size:fit-content;max-inline-size:100%}[data-studio-width=full]{inline-size:100%}[data-studio-print=only],[data-studio-visible-compact=hidden]{display:none}[data-studio-motion]{opacity:0;transition:opacity .25s,transform .25s}[data-studio-motion=scale]{transform:scale(.98)}[data-studio-motion=slide]{transform:translateY(1rem)}[data-studio-motion-visible]{opacity:1;transform:none}[data-studio-motion=parallax]{opacity:1;transform:translateY(var(--studio-parallax-offset,0))}@media (width>=48rem){[data-studio-visible-medium=hidden]{display:none}[data-studio-visible-medium=visible]{display:block}}@media (width>=75rem){[data-studio-visible-expanded=hidden]{display:none}[data-studio-visible-expanded=visible]{display:block}}@media print{[data-studio-print=hide]{display:none!important}[data-studio-print=only]{display:block}}[data-studio-layout=section]{inline-size:100%}[data-studio-layout=stack]{gap:var(--studio-space,1rem);flex-direction:column;display:flex}[data-studio-layout=grid],[data-studio-layout=columns]{gap:var(--studio-space,1rem);grid-template-columns:repeat(var(--studio-columns-compact,1),minmax(0,1fr));display:grid}@media (width>=48rem){[data-studio-layout=grid],[data-studio-layout=columns]{grid-template-columns:repeat(var(--studio-columns-medium,var(--studio-columns-compact,1)),minmax(0,1fr))}}@media (width>=75rem){[data-studio-layout=grid],[data-studio-layout=columns]{grid-template-columns:repeat(var(--studio-columns-expanded,var(--studio-columns-medium,var(--studio-columns-compact,1))),minmax(0,1fr))}}[data-studio-gallery=grid]{grid-template-columns:repeat(var(--studio-gallery-columns,1),minmax(0,1fr));gap:1rem;display:grid}[data-studio-gallery=slideshow] [data-studio-slide]{scroll-snap-align:start}[data-studio-gallery=slideshow] [data-studio-part=content]{scroll-snap-type:x mandatory;display:flex;overflow-x:auto}[data-studio-gallery] figure{margin:0}[data-studio-block=drawing] svg,[data-studio-part=media]{block-size:auto;max-inline-size:100%}[data-studio-block=tabs] [data-studio-tab-list][hidden]{display:none}[data-studio-dialog],[data-studio-popover]{position:relative}[data-studio-dialog] summary,[data-studio-popover] summary{cursor:pointer}[data-studio-dialog-panel],[data-studio-popover-panel]{color:canvastext;background:canvas;border:1px solid;max-block-size:min(80vh,50rem);max-inline-size:min(90vw,50rem);padding:1rem;overflow:auto}[data-studio-dialog][open][data-studio-dialog-modal=true] [data-studio-dialog-panel]{z-index:1000;position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%)}[data-studio-dialog-presentation=offcanvas][open] [data-studio-dialog-panel]{z-index:1000;block-size:100dvb;max-block-size:none;max-inline-size:min(90vw,30rem);position:fixed;inset:0 0 0 auto;transform:none}[data-studio-dialog-presentation=overlay][open] [data-studio-dialog-panel]{z-index:1000;max-inline-size:none;position:fixed;inset:auto 1rem 1rem}[data-studio-popover-panel]{z-index:100;position:absolute;inset-block-start:100%;inset-inline-start:0}[data-studio-popover-placement=top] [data-studio-popover-panel]{inset-block:auto 100%}[data-studio-notice]{border-inline-start:.25rem solid;padding:.75rem 1rem}[data-studio-cover]{isolation:isolate;place-items:center;min-block-size:20rem;display:grid;position:relative;overflow:hidden}[data-studio-cover]>img{object-fit:cover;z-index:-2;block-size:100%;inline-size:100%;position:absolute;inset:0}[data-studio-cover]:after{background:rgb(0 0 0/var(--studio-cover-overlay,.35));content:"";z-index:-1;position:absolute;inset:0}[data-studio-navigation] ul{flex-wrap:wrap;gap:.75rem;margin:0;padding:0;list-style:none;display:flex}[data-studio-navigation=breadcrumbs] li+li:before{content:"/";margin-inline-end:.75rem}[data-studio-navigation=navbar]{justify-content:space-between;align-items:center;display:flex}[data-studio-badge],[data-studio-label]{border-radius:.25rem;padding:.15em .5em;display:inline-block}[data-studio-badge=soft]{opacity:.85}[data-studio-badge=outline]{border:1px solid}[data-studio-spinner]{border:.2em solid;border-inline-end-color:#0000;border-radius:50%;block-size:1.5em;inline-size:1.5em;animation:1s linear infinite studio-spin;display:inline-block}@keyframes studio-spin{to{transform:rotate(1turn)}}[data-studio-lightbox-dialog]{color:canvastext;background:canvas;max-block-size:90dvb;inline-size:min(90vw,70rem);padding:1rem}[data-studio-lightbox-dialog] img{block-size:auto;max-block-size:75dvb;max-inline-size:100%}[data-studio-chart-table]{border-collapse:collapse;inline-size:100%}[data-studio-chart-table] th,[data-studio-chart-table] td{text-align:end;border:1px solid;padding:.35rem}[data-studio-chart-table] th:first-child{text-align:start}@media (prefers-reduced-motion:reduce){[data-studio-gallery=slideshow] [data-studio-part=content]{scroll-behavior:auto}[data-studio-motion]{opacity:1!important;transition:none!important;transform:none!important}}`,
 		PRESENTATION_CSS,
@@ -17702,21 +17695,22 @@ async function renderStudioWeb(e, t = {}) {
 	return t.cspNonce !== void 0 && (assertCspNonce(t.cspNonce), u = ` nonce="${escapeAttribute(t.cspNonce)}"`), {
 		css: l,
 		enhancements: a.enhancements,
-		html: c,
+		html: s,
 		styleElement: `<style${u} data-studio-renderer="semantic-web">${l}</style>`
 	};
 }
-async function g$2(t, n, r) {
-	let i = (n.region ? n.region + `-` : ``) + Xe$1(t.id), a = n.region && !n.context.editingRegion ? `data-studio-region-node` : `data-studio-node`, o = `[data-studio-scope=${i}][data-studio-block][${a}]`, s = n.region ? void 0 : n.context.scopedStyles, c = s !== void 0 && Object.hasOwn(s, t.id) ? s[t.id] : void 0;
-	c !== void 0 && n.css.push(compileStudioScopedStyleSheet(i, c)), n.css.push(blockStyles(t, o, n.site)), (n.defaults || t.typography !== void 0) && n.css.push(typographyCss(t, o, n.defaults, n.site));
-	let l = Ze$1(t, i, n);
-	r && n.site && (l += ` data-studio-site`);
-	let u = t.properties.appearance;
-	t.type === CORE_PRODUCTION_BLOCK_TYPES.card && (u === `bordered` || u === `elevated`) && (l += ` data-studio-card="${u}"`);
-	let f = await ce(t, i, n), p = `data-studio-block="${escapeAttribute(Ye$1(t.type))}" ${a}="${escapeAttribute(t.id)}" data-studio-scope="${i}"${l}`;
-	return t.type === CORE_PRODUCTION_BLOCK_TYPES.descriptionItem ? `<div data-studio-description-item ${p}>${f}</div>` : t.type === CORE_PRODUCTION_BLOCK_TYPES.navigationItem ? `<li data-studio-navigation-item ${p}>${f}</li>` : `<div ${p}>${f}</div>`;
+async function _$2(t, n, r) {
+	var i;
+	let a = (n.region ? n.region + `-` : ``) + ti$1(t.id), o = n.region && !n.context.editingRegion ? `data-studio-region-node` : `data-studio-node`, s = `[data-studio-scope=${a}][data-studio-block][${o}]`, c = n.region ? void 0 : n.context.scopedStyles, l = c !== void 0 && Object.hasOwn(c, t.id) ? c[t.id] : void 0;
+	l !== void 0 && n.css.push(compileStudioScopedStyleSheet(a, l)), n.css.push(blockStyles(t, s, n.site)), (n.defaults || t.typography !== void 0) && n.css.push(typographyCss(t, s, n.defaults, n.site));
+	let u = ni$1(t, a, n);
+	r && n.site && (u += ` data-studio-site`);
+	let f = t.properties.appearance;
+	t.type === CORE_PRODUCTION_BLOCK_TYPES.card && (f === `bordered` || f === `elevated`) && (u += ` data-studio-card="${f}"`);
+	let p = await se(t, a, n), m = `data-studio-block="${escapeAttribute((i = t.type).slice(i.indexOf(`/`) + 1))}" ${o}="${escapeAttribute(t.id)}" data-studio-scope="${a}"${u}`;
+	return t.type === CORE_PRODUCTION_BLOCK_TYPES.descriptionItem ? `<div data-studio-description-item ${m}>${p}</div>` : t.type === CORE_PRODUCTION_BLOCK_TYPES.navigationItem ? `<li data-studio-navigation-item ${m}>${p}</li>` : `<div ${m}>${p}</div>`;
 }
-async function _$2(e, t, n, r = !1) {
+async function v$2(e, t, n, r = !1) {
 	let i = await Promise.all(e.map(async (e) => {
 		let i = {
 			region: t.region,
@@ -17727,7 +17721,7 @@ async function _$2(e, t, n, r = !1) {
 			enhancements: []
 		};
 		n !== void 0 && (i.accordion = n);
-		let a = await g$2(e, i, r);
+		let a = await _$2(e, i, r);
 		return {
 			css: i.css,
 			enhancements: i.enhancements,
@@ -17737,62 +17731,62 @@ async function _$2(e, t, n, r = !1) {
 	for (let e of i) t.css.push(...e.css), t.enhancements.push(...e.enhancements);
 	return i.map((e) => e.html);
 }
-async function ce(t, n, r) {
+async function se(t, n, r) {
 	switch (t.type) {
-		case CORE_PRODUCTION_BLOCK_TYPES.section: return b$2(t, `section`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.stack: return b$2(t, `stack`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.grid: return x$2(t, `grid`, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.columns: return x$2(t, `columns`, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.heading: return de(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.richText: return fe(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.image: return pe(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.gallery: return me(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.video: return he(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.audio: return ge(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.attachment: return _e(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.code: return ve(t, `code`, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.math: return ye(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.diagram: return be(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.dialog: return xe(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.chart: return Se(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.drawing: return C$2(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.section: return x$2(t, `section`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.stack: return x$2(t, `stack`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.grid: return S$2(t, `grid`, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.columns: return S$2(t, `columns`, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.heading: return ue(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.richText: return de(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.image: return et(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.gallery: return tt(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.video: return nt(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.audio: return rt(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.attachment: return it(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.code: return at(t, `code`, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.math: return ot(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.diagram: return st(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.dialog: return ct(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.chart: return lt(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.drawing: return ut(t, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.embed: return w$2(t, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.callToAction: return T$2(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.card: return E$2(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.card: return E$1(t, n, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.accordion: {
 			let e = t.slots.items ?? [];
-			return (await _$2(e, r, e.length > 1 && t.properties[`allow-multiple`] !== !0 ? n : void 0)).join(``);
+			return (await v$2(e, r, e.length > 1 && t.properties[`allow-multiple`] !== !0 ? n : void 0)).join(``);
 		}
 		case CORE_PRODUCTION_BLOCK_TYPES.accordionItem: return D$1(t, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.tabs: return O$1(t, n, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.tab: return k$1(t, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.callout: return A$1(t, r);
 		case CORE_PRODUCTION_BLOCK_TYPES.contentReference: return j$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.contentCollection: return Ce(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.money: return we(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.notice: return Te(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.popover: return Ee(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.article: return De(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.badge: return Oe(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.countdown: return ke(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.cover: return Ae(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.descriptionItem: return je(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.descriptionList: return Me(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.divider: return Ne(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.icon: return Pe(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.label: return Fe(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.navigation: return Ie(t, n, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.navigationItem: return Le(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.progress: return M(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.search: return Re(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.spinner: return ze$1(t, r);
-		case CORE_PRODUCTION_BLOCK_TYPES.table: return Be$1(t, r);
-		default: return le(t, r) ?? `<p role="status">Unsupported Studio block ${escapeHtml(t.type)}</p>`;
+		case CORE_PRODUCTION_BLOCK_TYPES.contentCollection: return dt(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.money: return en(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.notice: return tn(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.popover: return nn(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.article: return rn(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.badge: return an(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.countdown: return on(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.cover: return sn(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.descriptionItem: return cn(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.descriptionList: return ln(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.divider: return un(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.icon: return dn(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.label: return er(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.navigation: return tr(t, n, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.navigationItem: return nr(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.progress: return rr(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.search: return M(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.spinner: return ir$1(t, r);
+		case CORE_PRODUCTION_BLOCK_TYPES.table: return ar$1(t, r);
+		default: return ce(t, r) ?? `<p role="status">Unsupported Studio block ${escapeHtml(t.type)}</p>`;
 	}
 }
-var v$2 = 1e5;
-var y$2 = v$2 * 2;
-function le(e, t) {
+var y$2 = 1e5;
+var b$2 = y$2 * 2;
+function ce(e, t) {
 	let n = t.context.localFields?.find(({ type: t, version: n }) => t === e.type && n === e.version);
 	if (n === void 0) return;
 	let r = () => P(e, `value`, t), i = ``;
@@ -17834,68 +17828,68 @@ function le(e, t) {
 			break;
 		}
 		case `rich-text`:
-			i = ue(r());
+			i = le(r());
 			break;
 		default: return;
 	}
 	let a = n.valueType === `rich-text` ? `article` : `p`;
-	return `<${a} data-studio-part="value">${escapeHtml(i.length > v$2 ? Array.from(i.slice(0, y$2)).slice(0, v$2).join(``) : i)}</${a}>`;
+	return `<${a} data-studio-part="value">${escapeHtml(i.length > y$2 ? Array.from(i.slice(0, b$2)).slice(0, y$2).join(``) : i)}</${a}>`;
 }
-function ue(e) {
+function le(e) {
 	let t = ``, n = 1e5;
 	function r(e, i) {
-		if (--n, typeof e == `string`) t += e.slice(0, y$2 - t.length);
+		if (--n, typeof e == `string`) t += e.slice(0, b$2 - t.length);
 		else {
 			if ($$1(e)) {
-				if (Object.hasOwn(e, `text`) && (t += Z$1(e.text).slice(0, y$2 - t.length)), !Object.hasOwn(e, `content`)) return;
+				if (Object.hasOwn(e, `text`) && (t += Z$1(e.text).slice(0, b$2 - t.length)), !Object.hasOwn(e, `content`)) return;
 				e = e.content;
 			}
 			if (i !== 128 && Array.isArray(e)) for (let a of e) {
-				if (n === 0 || t.length >= y$2) break;
+				if (n === 0 || t.length >= b$2) break;
 				r(a, i + 1);
 			}
 		}
 	}
 	return r(e, 0), t;
 }
-async function b$2(e, t, n) {
+async function x$2(e, t, n) {
 	return `<div data-studio-layout="${t}" data-studio-part="content">${await N(e, t === `section` ? `content` : `items`, n)}</div>`;
 }
-async function x$2(e, t, n, r) {
+async function S$2(e, t, n, r) {
 	let i = J$1(e.responsive?.columns?.compact ?? e.properties.columns, 1, 12, 1), a = J$1(e.responsive?.columns?.medium, 1, 12, i), o = J$1(e.responsive?.columns?.expanded, 1, 12, a);
 	return r.css.push(`[data-studio-scope=${n}]{--studio-columns-compact:${i};--studio-columns-medium:${a};--studio-columns-expanded:${o}}`), `<div data-studio-layout="${t}" data-studio-part="content">${await N(e, `items`, r)}</div>`;
 }
-async function de(e, t) {
+async function ue(e, t) {
 	let n = J$1(e.properties.level, 1, 6, 2);
 	return `<h${n} data-studio-part="heading">${escapeHtml(Z$1(await P(e, `text`, t)))}</h${n}>`;
 }
-async function fe(e, t) {
+async function de(e, t) {
 	let n = await P(e, `content`, t);
-	if (Je$1(n)) return `<div data-studio-part="content">${renderSafeMarkupFragment(n)}</div>`;
+	if ($$1(n) && n.kind === `safe-markup-fragment` && Array.isArray(n.nodes) && typeof n.policy == `string`) return `<div data-studio-part="content">${renderSafeMarkupFragment(n)}</div>`;
 	try {
 		return `<div data-studio-part="content">${z(parseRichTextDocument(n))}</div>`;
 	} catch {
 		return `<div data-studio-part="content"></div>`;
 	}
 }
-function S$2(e, t, n, r, i) {
+function C$2(e, t, n, r, i) {
 	if (!I(n)) return;
 	let a = n.renditionIntent?.fit, o = n.focalPoint;
 	if (a === void 0 && o === void 0 && i?.properties.fit === void 0 && i?.responsive?.fit === void 0) return;
 	let s = (e) => typeof e == `number` && e >= 0 && e <= 1 ? Math.round(e * 1e4) / 100 : 50, c = t === `[data-studio-cover]` ? `` : `display:block;width:100%;height:auto;aspect-ratio:16/9;`, l = (n) => `[data-studio-scope=${e}][data-studio-block]>${t}>img{${c}object-fit:${n === `contain` || n === `scale-down` || n === `fill` ? n : `cover`};object-position:${s(o?.x)}% ${s(o?.y)}%}`;
 	r.css.push(!i || a !== void 0 ? l(a) : responsiveStyles(i, (e) => l(e(`fit`))));
 }
-async function pe(e, t, n) {
+async function et(e, t, n) {
 	let r = await P(e, `asset`, n), i = await F(r, n);
 	if (i === void 0) return `<p role="status">Image unavailable</p>`;
-	S$2(t, `figure`, r, n, e);
+	C$2(t, `figure`, r, n, e);
 	let a = K$1(i), o = i.caption === void 0 ? `` : `<figcaption>${escapeHtml(i.caption)}</figcaption>`;
 	return `<figure><img data-studio-part="media" src="${escapeAttribute(i.src)}" alt="${escapeAttribute(i.altText)}" loading="${e.properties.loading === `eager` ? `eager` : `lazy`}"${a}>${o}</figure>`;
 }
-async function me(e, t, n) {
+async function tt(e, t, n) {
 	let r = await P(e, `items`, n), i = Array.isArray(r) ? r : [], a = await Promise.all(i.map((e) => F(e, n))), o = [];
 	a.forEach((r, a) => {
-		r !== void 0 && (S$2(t, `[data-studio-gallery] [data-studio-slide="${o.length}"]${e.properties.lightbox === !0 ? `>a` : ``}`, i[a], n), o.push(r));
+		r !== void 0 && (C$2(t, `[data-studio-gallery] [data-studio-slide="${o.length}"]${e.properties.lightbox === !0 ? `>a` : ``}`, i[a], n), o.push(r));
 	});
 	let s = e.properties.presentation === `slideshow` ? `slideshow` : `grid`, c = e.properties.lightbox === !0, l = e.properties.autoplay === !0;
 	n.css.push(responsiveStyles(e, (e) => `[data-studio-scope=${t}]{--studio-gallery-columns:${J$1(e(`columns`), 1, 12, 4)}}`)), s === `slideshow` && o.length > 0 && n.enhancements.push({
@@ -17911,30 +17905,30 @@ async function me(e, t, n) {
 	let u = o.map((e, t) => `<figure data-studio-slide="${t}">${c ? `<a data-studio-lightbox-open="${t}" href="${escapeAttribute(e.src)}">` : ``}<img data-studio-part="media" src="${escapeAttribute(e.src)}" alt="${escapeAttribute(e.altText)}"${K$1(e)}>${c ? `</a>` : ``}${e.caption === void 0 ? `` : `<figcaption>${escapeHtml(e.caption)}</figcaption>`}</figure>`).join(``);
 	return `<section data-studio-gallery="${s}"${s === `slideshow` ? ` data-studio-slideshow-autoplay="${String(l)}"` : ``} aria-label="Media gallery"><div data-studio-part="content">${u}</div>${s === `slideshow` && o.length > 0 ? `<p><button type="button" data-studio-slide-previous>Previous</button><button type="button" data-studio-slide-next>Next</button></p>` : ``}</section>`;
 }
-async function he(e, t) {
+async function nt(e, t) {
 	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Video unavailable</p>`;
 	let r = await F(await P(e, `poster`, t), t), i = `${e.properties.controls === !1 ? `` : ` controls`}${e.properties.autoplay === !0 ? ` autoplay` : ``}${e.properties.muted === !0 ? ` muted` : ``}`;
 	return `<video data-studio-part="media" src="${escapeAttribute(n.src)}"${r === void 0 ? `` : ` poster="${escapeAttribute(r.src)}"`}${i}>${escapeHtml(Z$1(await P(e, `captions`, t)))}</video>`;
 }
-async function ge(e, t) {
+async function rt(e, t) {
 	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Audio unavailable</p>`;
 	let r = `${e.properties.controls === !1 ? `` : ` controls`}${e.properties.autoplay === !0 ? ` autoplay` : ``}`, i = Z$1(await P(e, `transcript`, t));
 	return `<audio data-studio-part="media" src="${escapeAttribute(n.src)}"${r}></audio>${i.length === 0 ? `` : `<details><summary>Transcript</summary><p>${escapeHtml(i)}</p></details>`}`;
 }
-async function _e(e, t) {
+async function it(e, t) {
 	let n = await F(await P(e, `asset`, t), t);
 	if (n === void 0) return `<p role="status">Attachment unavailable</p>`;
 	let r = Z$1(await P(e, `label`, t)) || `Download attachment`;
 	return `<a data-studio-part="action" href="${escapeAttribute(n.src)}"${e.properties.download === !1 ? `` : ` download`}>${escapeHtml(r)}</a>`;
 }
-async function ve(e, t, n) {
+async function at(e, t, n) {
 	let r = Z$1(await P(e, `source`, n)), i = Y$1(e.properties.language, t), a = e.properties[`show-line-numbers`] === !0 ? r.split(/\r\n?|\n/u).map((e, t) => `<span data-studio-line="${t + 1}">${escapeHtml(e)}</span>`).join(`
 `) : escapeHtml(r);
 	return `<pre data-studio-part="content"><code data-language="${escapeAttribute(i)}">${a}</code></pre>`;
 }
-async function ye(e, t, n) {
+async function ot(e, t, n) {
 	let r = Z$1(await P(e, `source`, n)), i = e.properties[`display-mode`] !== !1;
 	return n.enhancements.push({
 		displayMode: i,
@@ -17944,7 +17938,7 @@ async function ye(e, t, n) {
 		source: r
 	}), `<code data-studio-math-source>${escapeHtml(r)}</code>`;
 }
-async function be(e, t, n) {
+async function st(e, t, n) {
 	let r = Z$1(await P(e, `source`, n)), i = e.properties.theme;
 	return n.enhancements.push({
 		kind: `diagram`,
@@ -17954,7 +17948,7 @@ async function be(e, t, n) {
 		theme: i === `dark` || i === `forest` ? i : `neutral`
 	}), `<pre data-studio-diagram-source><code>${escapeHtml(r)}</code></pre>`;
 }
-async function xe(e, t, n) {
+async function ct(e, t, n) {
 	let r = Z$1(await P(e, `trigger-label`, n)) || `Open dialog`, i = Z$1(await P(e, `title`, n)) || `Dialog`, a = e.properties.modal !== !1, o = Y$1(e.properties.presentation, ``), s = [
 		`modal`,
 		`offcanvas`,
@@ -17967,7 +17961,7 @@ async function xe(e, t, n) {
 		scope: t
 	}), `<details data-studio-dialog data-studio-dialog-modal="${String(a)}" data-studio-dialog-presentation="${s}"><summary data-studio-dialog-trigger>${escapeHtml(r)}</summary><section data-studio-dialog-panel role="dialog" aria-modal="${String(a)}" aria-labelledby="${t}-dialog-title" tabindex="-1"><h2 data-studio-part="heading" id="${t}-dialog-title">${escapeHtml(i)}</h2><div data-studio-part="content">${await N(e, `content`, n)}</div><button type="button" data-studio-dialog-close>Close</button></section></details>`;
 }
-async function Se(e, n, r) {
+async function lt(e, n, r) {
 	let i;
 	try {
 		i = parseStudioChartSpec(await P(e, `chart`, r));
@@ -17983,7 +17977,7 @@ async function Se(e, n, r) {
 	let a = i.labels.map((e) => `<th scope="col">${escapeHtml(e)}</th>`).join(``), o = i.datasets.map((e) => `<tr><th scope="row">${escapeHtml(e.label)}</th>${e.values.map((e) => `<td>${escapeHtml(String(e))}</td>`).join(``)}</tr>`).join(``);
 	return `${i.title === void 0 ? `` : `<h3 data-studio-part="heading">${escapeHtml(i.title)}</h3>`}<div data-studio-chart-visual aria-hidden="true"></div><table data-studio-chart-table><thead><tr><th scope="col">Series</th>${a}</tr></thead><tbody>${o}</tbody></table>`;
 }
-async function C$2(e, t) {
+async function ut(e, t) {
 	let r;
 	try {
 		r = parseStudioDrawingDocument(await P(e, `drawing`, t));
@@ -18001,16 +17995,16 @@ async function T$2(e, t) {
 	let n = Z$1(await P(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``));
 	return r === void 0 ? `<span data-studio-part="action">${escapeHtml(n)}</span>` : `<a data-studio-part="action" href="${escapeAttribute(r)}">${escapeHtml(n)}</a>`;
 }
-async function E$2(e, t, n) {
+async function E$1(e, t, n) {
 	let r = await P(e, `media`, n), i = await F(r, n);
-	i !== void 0 && S$2(t, i.caption ? `article>figure` : `article`, r, n);
+	i !== void 0 && C$2(t, i.caption ? `article>figure` : `article`, r, n);
 	let a = Z$1(await P(e, `title`, n)), o = await P(e, `summary`, n), c;
 	try {
 		c = z(parseRichTextDocument(o));
 	} catch {
 		c = escapeHtml(Z$1(o));
 	}
-	let l = studioCardIcon(e), d = l === void 0 ? `` : await g$2(l, n, !1), f = await _$2((e.slots.actions ?? []).slice(l === void 0 ? 0 : 1), n), p = i === void 0 ? `` : `<img data-studio-part="media" src="${escapeAttribute(i.src)}" alt="${escapeAttribute(i.altText)}"${K$1(i)}>`;
+	let l = studioCardIcon(e), d = l === void 0 ? `` : await _$2(l, n, !1), f = await v$2((e.slots.actions ?? []).slice(l === void 0 ? 0 : 1), n), p = i === void 0 ? `` : `<img data-studio-part="media" src="${escapeAttribute(i.src)}" alt="${escapeAttribute(i.altText)}"${K$1(i)}>`;
 	return `<article>${d}${i?.caption ? `<figure>${p}<figcaption>${escapeHtml(i.caption)}</figcaption></figure>` : p}<h3 data-studio-part="heading">${escapeHtml(a)}</h3><div data-studio-part="content">${c}</div><div data-studio-part="action">${f.join(``)}</div></article>`;
 }
 async function D$1(e, t) {
@@ -18024,7 +18018,7 @@ async function O$1(e, t, n) {
 		kind: `tabs`,
 		nodeId: e.id,
 		scope: t
-	}), `<div data-studio-tabs data-studio-tabs-activation="${r}"><div data-studio-tab-list hidden>${(await Promise.all(i.map(async (e, t) => `<button type="button" data-studio-tab="${t}">${escapeHtml(Z$1(await P(e, `title`, n)))}</button>`))).join(``)}</div><div data-studio-part="content">${(await _$2(i, n)).join(``)}</div></div>`;
+	}), `<div data-studio-tabs data-studio-tabs-activation="${r}"><div data-studio-tab-list hidden>${(await Promise.all(i.map(async (e, t) => `<button type="button" data-studio-tab="${t}">${escapeHtml(Z$1(await P(e, `title`, n)))}</button>`))).join(``)}</div><div data-studio-part="content">${(await v$2(i, n)).join(``)}</div></div>`;
 }
 async function k$1(e, t) {
 	return `<section data-studio-tab-panel><h3 data-studio-part="heading">${escapeHtml(Z$1(await P(e, `title`, t)))}</h3><div data-studio-part="content">${await N(e, `content`, t)}</div></section>`;
@@ -18048,7 +18042,7 @@ async function j$1(e, t) {
 	let n = L(await P(e, `item`, t));
 	return n === void 0 ? `<p role="status">Content unavailable</p>` : R(n, e.properties.presentation !== `title`);
 }
-async function Ce(e, t, n) {
+async function dt(e, t, n) {
 	let r = await P(e, `items`, n), i = (Array.isArray(r) ? r : []).map(L).filter((e) => e !== void 0).slice(0, J$1(e.properties.limit, 1, 100, 12)), a = typeof e.properties.presentation == `string` ? e.properties.presentation : ``, o = [
 		`cards`,
 		`grid`,
@@ -18062,7 +18056,7 @@ async function Ce(e, t, n) {
 		scope: t
 	}), `<div data-studio-collection="${o}"${o === `slideshow` ? ` data-studio-slideshow-autoplay="false"` : ``} data-studio-part="content">${i.map((e, t) => `<article${o === `slideshow` ? ` data-studio-slide="${t}"` : ``}>${R(e, !0)}</article>`).join(``)}</div>`;
 }
-async function we(e, t) {
+async function en(e, t) {
 	try {
 		let n = parseStudioMoneyValue(await P(e, `amount`, t));
 		return `<data value="${escapeAttribute(`${n.currency} ${n.amount}`)}">${escapeHtml(`${n.amount} ${n.currency}`)}</data>`;
@@ -18070,20 +18064,19 @@ async function we(e, t) {
 		return `<span role="status">Amount unavailable</span>`;
 	}
 }
-async function Te(e, t, n) {
+async function tn(e, t, n) {
 	let r = Z$1(await P(e, `title`, n)), i = await P(e, `content`, n), a = typeof e.properties.tone == `string` ? e.properties.tone : ``, o = [
 		`comment`,
 		`error`,
 		`information`,
 		`success`,
 		`warning`
-	].includes(a) ? a : `information`, c = o === `error` || o === `warning`, l = e.properties.dismissible === !0;
+	].includes(a) ? a : `information`, c = o === `error` || o === `warning`, l = e.properties.dismissible === !0, u;
 	l && n.enhancements.push({
 		kind: `notice`,
 		nodeId: e.id,
 		scope: t
 	});
-	let u;
 	try {
 		u = z(parseRichTextDocument(i));
 	} catch {
@@ -18091,7 +18084,7 @@ async function Te(e, t, n) {
 	}
 	return `<aside data-studio-notice data-studio-tone="${o}" role="${c ? `alert` : `status`}" aria-live="${c ? `assertive` : `polite`}">${r.length === 0 ? `` : `<h3 data-studio-part="heading">${escapeHtml(r)}</h3>`}<div data-studio-part="content">${u}</div>${l ? `<button type="button" data-studio-notice-dismiss>Dismiss</button>` : ``}</aside>`;
 }
-async function Ee(e, t, n) {
+async function nn(e, t, n) {
 	let r = Z$1(await P(e, `trigger-label`, n)) || `Show details`, i = Z$1(await P(e, `title`, n)), a = typeof e.properties.placement == `string` ? e.properties.placement : ``, o = [
 		`auto`,
 		`bottom`,
@@ -18107,18 +18100,18 @@ async function Ee(e, t, n) {
 		scope: t
 	}), `<details data-studio-popover data-studio-popover-placement="${o}" data-studio-popover-presentation="${c}" data-studio-popover-dismiss-on-blur="${String(e.properties[`dismiss-on-blur`] !== !1)}"><summary data-studio-popover-trigger>${escapeHtml(r)}</summary><aside data-studio-popover-panel role="${c === `tooltip` ? `tooltip` : `region`}" aria-labelledby="${t}-popover-title" tabindex="-1">${i.length === 0 ? `<span class="studio-visually-hidden" id="${t}-popover-title">${escapeHtml(r)}</span>` : `<h3 data-studio-part="heading" id="${t}-popover-title">${escapeHtml(i)}</h3>`}<div data-studio-part="content">${await N(e, `content`, n)}</div></aside></details>`;
 }
-async function De(e, t) {
+async function rn(e, t) {
 	let n = Z$1(await P(e, `title`, t));
 	return `<article>${n.length === 0 ? `` : `<h2 data-studio-part="heading">${escapeHtml(n)}</h2>`}<div data-studio-part="content">${await N(e, `content`, t)}</div></article>`;
 }
-async function Oe(e, t) {
+async function an(e, t) {
 	return `<span data-studio-badge="${[
 		`outline`,
 		`soft`,
 		`solid`
 	].includes(Y$1(e.properties.appearance, ``)) ? Y$1(e.properties.appearance, ``) : `solid`}" data-studio-tone="${X$1(e.properties.tone)}">${escapeHtml(Z$1(await P(e, `label`, t)))}</span>`;
 }
-async function ke(e, t, n) {
+async function on(e, t, n) {
 	let r = Z$1(await P(e, `target`, n)), i = Date.parse(r);
 	if (!Number.isFinite(i)) return `<span role="status">Countdown unavailable</span>`;
 	let a = new Date(i).toISOString(), o = Z$1(await P(e, `completion-message`, n)), s = e.properties.display === `compact` ? `compact` : `detailed`, c = [
@@ -18136,9 +18129,9 @@ async function ke(e, t, n) {
 		target: a
 	}), `<time data-studio-countdown data-studio-countdown-display="${s}" data-studio-countdown-expired-behavior="${c}" datetime="${a}" aria-live="polite"><span data-studio-countdown-value>${escapeHtml(a)}</span><span data-studio-countdown-complete hidden>${escapeHtml(o)}</span></time>`;
 }
-async function Ae(e, t, n) {
+async function sn(e, t, n) {
 	let r = await P(e, `background`, n), i = await F(r, n);
-	i !== void 0 && S$2(t, `[data-studio-cover]`, r, n);
+	i !== void 0 && C$2(t, `[data-studio-cover]`, r, n);
 	let a = Y$1(e.properties.overlay, `medium`), o = a === `none` ? 0 : a === `light` ? .2 : a === `strong` ? .65 : .4;
 	return n.css.push(`[data-studio-scope=${t}]{--studio-cover-overlay:${o}}`), `<section data-studio-cover data-studio-cover-align="${[
 		`center`,
@@ -18146,7 +18139,7 @@ async function Ae(e, t, n) {
 		`start`
 	].includes(Y$1(e.properties.alignment, ``)) ? Y$1(e.properties.alignment, ``) : `center`}">${i === void 0 ? `` : `<img src="${escapeAttribute(i.src)}" alt="" aria-hidden="true"${K$1(i)}>`}<div data-studio-part="content">${await N(e, `content`, n)}</div></section>`;
 }
-async function je(e, t) {
+async function cn(e, t) {
 	let n = Z$1(await P(e, `term`, t)), r = await P(e, `description`, t), i;
 	try {
 		i = z(parseRichTextDocument(r));
@@ -18155,11 +18148,11 @@ async function je(e, t) {
 	}
 	return `<dt>${escapeHtml(n)}</dt><dd>${i}</dd>`;
 }
-async function Me(e, t) {
-	let n = Z$1(await P(e, `title`, t)), r = await _$2(e.slots.items ?? [], t);
+async function ln(e, t) {
+	let n = Z$1(await P(e, `title`, t)), r = await v$2(e.slots.items ?? [], t);
 	return `${n.length === 0 ? `` : `<h3 data-studio-part="heading">${escapeHtml(n)}</h3>`}<dl>${r.join(``)}</dl>`;
 }
-async function Ne(e, t) {
+async function un(e, t) {
 	let n = [
 		`dashed`,
 		`dotted`,
@@ -18167,14 +18160,14 @@ async function Ne(e, t) {
 	].includes(Y$1(e.properties.style, ``)) ? Y$1(e.properties.style, ``) : `solid`, r = Z$1(await P(e, `label`, t));
 	return `<hr data-studio-divider="${n}"${r.length === 0 ? `` : ` aria-label="${escapeAttribute(r)}"`}>`;
 }
-async function Pe(e, t) {
+async function dn(e, t) {
 	let n = Y$1(e.properties.name, `symbol`), r = /^[a-z][a-z0-9-]{0,62}(?:\/[a-z][a-z0-9-]{0,62})?$/u.test(n) ? n : `symbol`, i = e.properties.decorative !== !1, a = Z$1(await P(e, `alternative-text`, t)) || `Icon`, o = isStudioCardIconName(r) ? `<svg width="2em" height="2em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><path d="${STUDIO_CARD_ICONS[r]}"></path></svg>` : ``;
 	return `<span data-studio-icon="${escapeAttribute(r)}" aria-hidden="true">${o}</span>${i ? `` : `<span class="studio-visually-hidden">${escapeHtml(a)}</span>`}`;
 }
-async function Fe(e, t) {
+async function er(e, t) {
 	return `<span data-studio-label data-studio-tone="${X$1(e.properties.tone)}">${escapeHtml(Z$1(await P(e, `text`, t)))}</span>`;
 }
-async function Ie(e, t, n) {
+async function tr(e, t, n) {
 	let r = Y$1(e.properties.presentation, ``), i = [
 		`breadcrumbs`,
 		`dotnav`,
@@ -18190,22 +18183,22 @@ async function Ie(e, t, n) {
 		nodeId: e.id,
 		scope: t
 	});
-	let o = await _$2(e.slots.items ?? [], n);
+	let o = await v$2(e.slots.items ?? [], n);
 	return `<nav data-studio-navigation="${i}" aria-label="${escapeAttribute(a)}"><ul>${o.join(``)}</ul></nav>`;
 }
-async function Le(e, t) {
-	let n = Z$1(await P(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``)), i = r === void 0 ? `<span>${escapeHtml(n)}</span>` : `<a href="${escapeAttribute(r)}"${e.properties.current === !0 ? ` aria-current="page"` : ``}>${escapeHtml(n)}</a>`, a = await _$2(e.slots.children ?? [], t);
+async function nr(e, t) {
+	let n = Z$1(await P(e, `label`, t)), r = Q$1(Y$1(e.properties.href, ``)), i = r === void 0 ? `<span>${escapeHtml(n)}</span>` : `<a href="${escapeAttribute(r)}"${e.properties.current === !0 ? ` aria-current="page"` : ``}>${escapeHtml(n)}</a>`, a = await v$2(e.slots.children ?? [], t);
 	return `${i}${a.length === 0 ? `` : `<button type="button" data-studio-navigation-toggle aria-label="Toggle ${escapeAttribute(n)} navigation">Expand</button><ul data-studio-navigation-children>${a.join(``)}</ul>`}`;
 }
-async function M(e, t) {
+async function rr(e, t) {
 	let n = J$1(e.properties.maximum, 1, 1e6, 100), r = await P(e, `value`, t), i = typeof r == `number` && Number.isFinite(r) ? Math.max(0, Math.min(n, r)) : 0;
 	return `<label>${escapeHtml(Z$1(await P(e, `label`, t)) || `Progress`)} <progress max="${n}" value="${i}">${i} / ${n}</progress></label>`;
 }
-async function Re(e, t) {
+async function M(e, t) {
 	let n = Q$1(Y$1(e.properties.action, ``)), r = Y$1(e.properties[`query-parameter`], `q`), i = /^[A-Za-z][A-Za-z0-9_-]{0,99}$/u.test(r) ? r : `q`, a = Z$1(await P(e, `label`, t)) || `Search`, o = Z$1(await P(e, `placeholder`, t));
 	return `<form role="search" method="get"${n === void 0 ? `` : ` action="${escapeAttribute(n)}"`}><label>${escapeHtml(a)} <input type="search" name="${i}"${o.length === 0 ? `` : ` placeholder="${escapeAttribute(o)}"`}></label><button type="submit">Search</button></form>`;
 }
-async function ze$1(e, t) {
+async function ir$1(e, t) {
 	let n = Z$1(await P(e, `label`, t)) || `Loading`;
 	return e.properties.active === !1 ? `<span role="status">${escapeHtml(n)}</span>` : `<span role="status"><span data-studio-spinner data-studio-spinner-size="${[
 		`large`,
@@ -18213,7 +18206,7 @@ async function ze$1(e, t) {
 		`small`
 	].includes(Y$1(e.properties.size, ``)) ? Y$1(e.properties.size, ``) : `medium`}" aria-hidden="true"></span><span class="studio-visually-hidden">${escapeHtml(n)}</span></span>`;
 }
-async function Be$1(e, t) {
+async function ar$1(e, t) {
 	try {
 		let n = parseStudioTableDocument(await P(e, `table`, t)), r = n.columns.map((e) => `<th scope="col">${escapeHtml(e)}</th>`).join(``), i = n.rows.map((e) => `<tr>${e.map((e) => `<td>${escapeHtml(e)}</td>`).join(``)}</tr>`).join(``);
 		return `<table data-studio-table>${n.caption === void 0 ? `` : `<caption>${escapeHtml(n.caption)}</caption>`}<thead><tr>${r}</tr></thead><tbody>${i}</tbody></table>`;
@@ -18222,7 +18215,7 @@ async function Be$1(e, t) {
 	}
 }
 async function N(e, t, n) {
-	return (await _$2(e.slots[t] ?? [], n)).join(``);
+	return (await v$2(e.slots[t] ?? [], n)).join(``);
 }
 function P(e, t, n) {
 	if (n.region) {
@@ -18233,13 +18226,13 @@ function P(e, t, n) {
 }
 async function F(e, t) {
 	if (!I(e) || t.context.resolveMedia === void 0) return;
-	let n = t.region ? await t.context.resolveMedia(e, t.region) : await t.context.resolveMedia(e), r = Ve$1(n, t.context.allowBlobMedia === !0);
+	let n = t.region ? await t.context.resolveMedia(e, t.region) : await t.context.resolveMedia(e), r = or$1(n, t.context.allowBlobMedia === !0);
 	return r === void 0 ? void 0 : {
 		...n,
 		src: r
 	};
 }
-function Ve$1(e, t) {
+function or$1(e, t) {
 	let n = Q$1(e.src);
 	if (n !== void 0) return n;
 	if (!t || !/^blob:https?:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?\/[A-Za-z0-9._~-]+$/u.test(e.src)) return;
@@ -18275,23 +18268,23 @@ function B(e) {
 		case `paragraph`: return `<p>${t}</p>`;
 		case `heading`: return `<h${G$1(e.attrs?.level)}>${t}</h${G$1(e.attrs?.level)}>`;
 		case `blockquote`: return `<blockquote>${t}</blockquote>`;
-		case `callout`: return `<aside data-studio-rich-text-callout data-studio-tone="${Ge$1(e.attrs?.tone)}">${t}</aside>`;
+		case `callout`: return `<aside data-studio-rich-text-callout data-studio-tone="${ur$1(e.attrs?.tone)}">${t}</aside>`;
 		case `bulletList`: return `<ul>${t}</ul>`;
 		case `orderedList`: return `<ol${typeof e.attrs?.start == `number` ? ` start="${e.attrs.start}"` : ``}>${t}</ol>`;
 		case `listItem`: return `<li>${t}</li>`;
-		case `checklist`: return We$1(e);
+		case `checklist`: return lr$1(e);
 		case `checklistItem`: return H(e, W$1(e.attrs?.level), []);
-		case `table`: return Ue$1(e);
+		case `table`: return cr$1(e);
 		case `tableRow`: return `<tr>${t}</tr>`;
 		case `tableCell`: return `<td>${t}</td>`;
-		case `codeBlock`: return `<pre><code data-language="${escapeAttribute(qe$1(e.attrs?.language, `text`))}">${escapeHtml(e.text ?? ``)}</code></pre>`;
+		case `codeBlock`: return `<pre><code data-language="${escapeAttribute(ei$1(e.attrs?.language, `text`))}">${escapeHtml(e.text ?? ``)}</code></pre>`;
 		case `horizontalRule`: return `<hr>`;
 		case `hardBreak`: return `<br>`;
-		case `text`: return He$1(escapeHtml(e.text ?? ``), e.marks ?? []);
+		case `text`: return sr$1(escapeHtml(e.text ?? ``), e.marks ?? []);
 		default: return ``;
 	}
 }
-function He$1(e, t) {
+function sr$1(e, t) {
 	let n = e;
 	for (let e of [
 		`bold`,
@@ -18303,7 +18296,7 @@ function He$1(e, t) {
 		let r = t.find((t) => t.type === e);
 		if (r === void 0) continue;
 		if (e === `highlight`) {
-			n = `<mark data-studio-tone="${Ke$1(r.attrs?.tone)}">${n}</mark>`;
+			n = `<mark data-studio-tone="${dr$1(r.attrs?.tone)}">${n}</mark>`;
 			continue;
 		}
 		let i = e === `bold` ? `strong` : e === `italic` ? `em` : e === `strike` ? `del` : `code`;
@@ -18311,7 +18304,7 @@ function He$1(e, t) {
 	}
 	return n;
 }
-function Ue$1(e) {
+function cr$1(e) {
 	let t = e.content ?? [], n = (e, t) => `<tr>${(e.content ?? []).map((e) => {
 		let n = (e.content ?? []).map(B).join(``);
 		return t ? `<th scope="col">${n}</th>` : `<td>${n}</td>`;
@@ -18322,7 +18315,7 @@ function Ue$1(e) {
 	}
 	return `<table data-studio-rich-text-table><tbody>${t.map((e) => n(e, !1)).join(``)}</tbody></table>`;
 }
-function We$1(e) {
+function lr$1(e) {
 	let t = [], n = [t];
 	for (let t of e.content ?? []) {
 		let e = W$1(t.attrs?.level);
@@ -18356,23 +18349,20 @@ function H(e, t, n) {
 function U(e) {
 	return (e.content ?? []).some((e) => e.type === `text` && (e.text?.length ?? 0) > 0 || U(e));
 }
-function Ge$1(e) {
+function ur$1(e) {
 	return e === `danger` || e === `success` || e === `warning` ? e : `info`;
 }
-function Ke$1(e) {
+function dr$1(e) {
 	return e === `danger` || e === `info` || e === `success` || e === `warning` ? e : `accent`;
 }
 function W$1(e) {
 	return e === 1 || e === 2 || e === 3 || e === 4 ? e : 0;
 }
-function qe$1(e, t) {
+function ei$1(e, t) {
 	return typeof e == `string` ? e : t;
 }
 function G$1(e) {
 	return e === 3 || e === 4 ? e : 2;
-}
-function Je$1(e) {
-	return $$1(e) && e.kind === `safe-markup-fragment` && Array.isArray(e.nodes) && typeof e.policy == `string`;
 }
 function K$1(e) {
 	return `${e.width === void 0 ? `` : ` width="${q$1(e.width)}"`}${e.height === void 0 ? `` : ` height="${q$1(e.height)}"`}`;
@@ -18402,16 +18392,13 @@ function Z$1(e) {
 function Q$1(e) {
 	return e.startsWith(`/`) || e.startsWith(`#`) || /^https:\/\/[A-Za-z0-9.-]+(?::[0-9]+)?(?:[/#?]|$)/u.test(e) ? e : void 0;
 }
-function Ye$1(e) {
-	return e.slice(e.indexOf(`/`) + 1);
-}
-function Xe$1(e) {
+function ti$1(e) {
 	if (!/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,239}$/u.test(e)) throw TypeError(`Studio node id must be a schema-valid stable identifier.`);
 	let t = `s`;
 	for (let n = 0; n < e.length; n += 1) t += e.charCodeAt(n).toString(16).padStart(2, `0`);
 	return t;
 }
-function Ze$1(e, t, n) {
+function ni$1(e, t, n) {
 	if (e.properties.design === void 0) return ``;
 	let r;
 	try {
@@ -18578,6 +18565,8 @@ var StudioLocalCanvas = class {
 .canvas-page :is(h1,h2,h3,h4,h5,h6){line-height:1.2}
 .canvas-page [data-studio-layout]:empty{min-block-size:max(4rem,var(--studio-slot-height,0px));outline:1px dashed #c5cad2;outline-offset:-1px}
 .canvas-page :is(h1,h2,h3,h4,h5,h6,[data-studio-part=value]):empty{min-block-size:1.2em;outline:1px dashed #c5cad2}
+.canvas-page [data-studio-field-hint]:empty{padding:.75em 1em;outline-offset:-1px;border-radius:.25em}
+.canvas-page [data-studio-field-hint]:empty::before{content:attr(data-studio-field-hint);font-weight:500;opacity:.8}
 .canvas-page [data-studio-block]:not([data-studio-position]){position:relative}
 :host([data-edit-bars]) [data-studio-bar]:hover{cursor:pointer;outline:2px solid var(--studio-primary);outline-offset:2px}
 .canvas-page img{max-inline-size:100%;block-size:auto}
@@ -18586,23 +18575,29 @@ var StudioLocalCanvas = class {
 .canvas-page :is(a,span)[data-studio-part=action]{display:inline-block;padding:.7em 1.2em;border:1px solid currentColor;border-radius:.3rem;text-decoration:none}
 ` + b + v), D$11(b$15`<div class="canvas-frame">
           <div class="canvas-viewport">
-            <div class="canvas-page">${o$11(g.html)}</div>
+            <div class="canvas-page">${o$10(g.html)}</div>
           </div>
         </div>`, this.#t);
 			let x = this.#t.querySelector(`.canvas-page`);
 			if (x === null) throw Error(`The local canvas has no rendered page.`);
 			p.roots.length || h.editingRegion || x.querySelector(`slot`) || x.insertBefore(x.ownerDocument.createElement(`slot`), x.querySelector(`footer[data-studio-bar]`)), this.#d = o$4(p.roots);
-			let S = [...x.querySelectorAll(`[data-studio-node]`)].map((e) => e.dataset.studioNode ?? ``);
-			if (S.length !== this.#d.size || new Set(S).size !== S.length || S.some((e) => !this.#d.has(e))) throw Error(`The local canvas renderer did not preserve the exact node inventory.`);
-			let C = await enhanceStudioWeb(x, {
+			let S = [...x.querySelectorAll(`[data-studio-node]`)], C = S.map((e) => e.dataset.studioNode ?? ``);
+			if (C.length !== this.#d.size || new Set(C).size !== C.length || C.some((e) => !this.#d.has(e))) throw Error(`The local canvas renderer did not preserve the exact node inventory.`);
+			if (this.#n.fieldLabel) for (let e of S) {
+				let t = e.querySelector(`:scope > [data-studio-part="value"]`);
+				if (!t) continue;
+				let n = t.hasChildNodes() ? void 0 : this.#n.fieldLabel(e.dataset.studioNode ?? ``);
+				n ? t.dataset.studioFieldHint = n : delete t.dataset.studioFieldHint;
+			}
+			let w = await enhanceStudioWeb(x, {
 				...g,
 				enhancements: g.enhancements.filter((e) => e.kind !== `motion`)
 			}, { signal: f.signal });
 			if (!this.#v(d, f)) {
-				C.dispose();
+				w.dispose();
 				return;
 			}
-			this.#s = C, this.#u = _, this.#a?.disconnect(), this.#a?.observe(this.#e), this.#a?.observe(x), this.#S(), this.#n.onState(`current`), this.#x();
+			this.#s = w, this.#u = _, this.#a?.disconnect(), this.#a?.observe(this.#e), this.#a?.observe(x), this.#S(), this.#n.onState(`current`), this.#x();
 		} catch {
 			if (!this.#v(d, f)) return;
 			this.#u = void 0, this.#s?.dispose(), this.#s = void 0, D$11(null, this.#t), this.#n.onGeometry(void 0), this.#n.onState(`unavailable`);
@@ -18772,7 +18767,7 @@ function renderScalarControl(i) {
       type=${p ? `number` : `text`}
       .value=${typeof c == `string` || typeof c == `number` ? String(c) : ``}
       ?disabled=${l}
-      step=${p ? s.type === `integer` ? `1` : `any` : A$11}
+      step=${p ? s.type === `integer` ? `1` : `any` : A$10}
       min=${n$6(s.minimum)}
       max=${n$6(s.maximum)}
       minlength=${n$6(s.minLength)}
@@ -18782,7 +18777,7 @@ function renderScalarControl(i) {
   </label>`;
 }
 function n$6(e) {
-	return typeof e == `number` && Number.isFinite(e) ? String(e) : A$11;
+	return typeof e == `number` && Number.isFinite(e) ? String(e) : A$10;
 }
 function r$6(e) {
 	return e === null || typeof e == `string` || typeof e == `boolean` || typeof e == `number` && Number.isFinite(e);
@@ -19569,7 +19564,7 @@ var builderStyles = i$25`
 * SPDX-License-Identifier: BSD-3-Clause
 */ var i$3 = e$13(class extends i$23 {
 	constructor() {
-		super(...arguments), this.key = A$11;
+		super(...arguments), this.key = A$10;
 	}
 	render(r, t) {
 		return this.key = r, t;
@@ -19688,7 +19683,7 @@ function l$5(e) {
 	return !!e && Object.hasOwn(roles, e);
 }
 function renderTextStyle({ node: t, page: n, site: s, baseFont: c, baseColor: u, parts: d, part: f, disabled: p, message: m, onPart: h, onChange: g, onSite: _ }) {
-	if (!d[0]) return A$11;
+	if (!d[0]) return A$10;
 	let v = d.includes(f) ? f : d[0], y = (t ? t.typography : n)?.[v] ?? {}, b = t ? n?.[v] : void 0, x = studioTextLevel(t, v), S = !t && v === `heading`, C = S ? void 0 : s?.typography?.[x], w = s?.typography?.body, T = {
 		font: C?.default?.font ?? w?.default?.font ?? c,
 		color: C?.default?.color ?? w?.default?.color ?? u,
@@ -19717,8 +19712,8 @@ function renderTextStyle({ node: t, page: n, site: s, baseFont: c, baseColor: u,
 		}}
       >
         <option value="" .selected=${!h}>${f}</option>
-        ${r ? roleNames.filter((e) => e !== "default" || c !== void 0 || h === "default").map((e) => b$15`<option value=${e} .selected=${h === e}>${o(e)}</option>`) : A$11}
-        ${e === `color` && h && !l$5(h) ? b$15`<option value=${h} selected>${m(`studio.shell/type-custom`)} · ${h}</option>` : A$11}
+        ${r ? roleNames.filter((e) => e !== "default" || c !== void 0 || h === "default").map((e) => b$15`<option value=${e} .selected=${h === e}>${o(e)}</option>`) : A$10}
+        ${e === `color` && h && !l$5(h) ? b$15`<option value=${h} selected>${m(`studio.shell/type-custom`)} · ${h}</option>` : A$10}
         ${r && n.length ? b$15`<optgroup label=${m(`studio.shell/type-custom`)}>${g}</optgroup>` : g}
       </select>
     </label>`;
@@ -19750,10 +19745,10 @@ function renderTextStyle({ node: t, page: n, site: s, baseFont: c, baseColor: u,
                 >
                   ${m(n === `heading` ? t ? `studio.shell/text-style-title` : `studio.shell/style-headings` : t ? t.type === CORE_PRODUCTION_BLOCK_TYPES.card ? `studio.shell/text-style-summary` : `studio.shell/text-style-body` : `studio.shell/style-other-text`)}
                 </button>`)}
-          </div>` : A$11}
-    ${t ? A$11 : b$15`<p class="hint">${m(`studio.shell/page-style-help`)}</p>`}
+          </div>` : A$10}
+    ${t ? A$10 : b$15`<p class="hint">${m(`studio.shell/page-style-help`)}</p>`}
     ${O(`font`, `studio.shell/text-style-font`)}
-    ${s ? O(`color`, `studio.shell/text-style-color`) : A$11}
+    ${s ? O(`color`, `studio.shell/text-style-color`) : A$10}
     ${i$3(JSON.stringify([t?.id, v]), renderColor({
 		id: t ? `color-picker` : `page-color-picker`,
 		label: m(s ? `studio.shell/type-custom-color` : `studio.shell/text-style-color`),
@@ -19774,7 +19769,7 @@ function renderTextStyle({ node: t, page: n, site: s, baseFont: c, baseColor: u,
             @click=${() => _(S ? `h1` : x)}
           >
             ${m(`studio.shell/type-edit`)}${!S && v === `heading` ? ` · ` + x.toUpperCase() : ``}
-          </button>` : A$11}
+          </button>` : A$10}
   </section>`;
 }
 // node_modules/@kumwe/studio/dist/motion-controls.js
@@ -19837,7 +19832,7 @@ function renderMotionControls(i) {
             <h3>${c(`studio.shell/motion-movement`)}</h3>
             ${f(`direction`, `studio.shell/motion-direction`, n$4, `up`)}
             ${d(`distance`, `studio.shell/motion-distance`, 24, 1, 150)}
-          ` : A$11}
+          ` : A$10}
     ${a === `parallax` ? b$15`<p class="hint">${c(`studio.shell/motion-scroll`)}</p>` : b$15`
             <h3>${c(`studio.shell/motion-timing`)}</h3>
             ${d(`duration`, `studio.shell/motion-duration`, 450, 100, 5e3)}
@@ -19847,7 +19842,7 @@ function renderMotionControls(i) {
     ${u ? b$15`<button type="button" class="motion-replay" @click=${u}>
               ${c(`studio.shell/motion-replay`)}
             </button>
-            <p class="motion-reduced hint">${c(`studio.shell/motion-reduced`)}</p>` : A$11}
+            <p class="motion-reduced hint">${c(`studio.shell/motion-reduced`)}</p>` : A$10}
   </div>`;
 }
 // node_modules/@kumwe/studio/dist/site-controls.js
@@ -19907,7 +19902,7 @@ function renderSiteControls(e) {
 			n !== i && o(n);
 		}}
       >
-        ${e !== `menuPosition` && e !== `mobileMenu` ? b$15`<option value="" .selected=${!i}>${p}</option>` : A$11}
+        ${e !== `menuPosition` && e !== `mobileMenu` ? b$15`<option value="" .selected=${!i}>${p}</option>` : A$10}
         ${a.map(([e, t]) => b$15`<option value=${e} .selected=${i === e}>${d(t)}</option>`)}
       </select>
     </label>`;
@@ -19924,7 +19919,7 @@ function renderSiteControls(e) {
 			change: (e) => r(e === `` ? void 0 : e)
 		});
 	}
-	function _() {
+	return b$15`<div class="site-fields">${function() {
 		let i = (t, r) => b$15`<details ?open=${!!l[t] || !l[`${t}Blocks`]?.length}>
           <summary>${d(r)}</summary>
           <input
@@ -19994,8 +19989,8 @@ function renderSiteControls(e) {
       <details>
         <summary>${d(`studio.shell/site-control-edges`)}</summary>
         ${siteNumber(`borderWidth`, d(`studio.shell/site-control-thickness`), _.borderWidth, 0, 12, v(`borderWidth`), p)}
-        ${_.borderWidth === 0 ? A$11 : g(`borderColor`, `studio.shell/site-control-border`, _.borderColor, v(`borderColor`))}
-        ${_.borderWidth === 0 ? A$11 : h(`borderStyle`, `studio.shell/site-control-border-style`, _.borderStyle, [
+        ${_.borderWidth === 0 ? A$10 : g(`borderColor`, `studio.shell/site-control-border`, _.borderColor, v(`borderColor`))}
+        ${_.borderWidth === 0 ? A$10 : h(`borderStyle`, `studio.shell/site-control-border-style`, _.borderStyle, [
 			[`solid`, `studio.shell/site-control-solid`],
 			[`dashed`, `studio.shell/site-control-dashed`],
 			[`dotted`, `studio.shell/site-control-dotted`]
@@ -20021,9 +20016,8 @@ function renderSiteControls(e) {
 		], v(`transform`))}
         ${siteNumber(`letterSpacing`, d(`studio.shell/site-control-tracking`), _.letterSpacing, -5, 30, v(`letterSpacing`), p)}
       </details>
-      ${t === `headerStyle` ? i(`header`, `studio.shell/site-control-header`) : t === `footerStyle` ? i(`footer`, `studio.shell/site-control-footer`) : A$11}`;
-	}
-	return b$15`<div class="site-fields">${_()}</div>`;
+      ${t === `headerStyle` ? i(`header`, `studio.shell/site-control-header`) : t === `footerStyle` ? i(`footer`, `studio.shell/site-control-footer`) : A$10}`;
+	}()}</div>`;
 }
 var l$4 = {
 	text: `studio.shell/site-control-text`,
@@ -20037,7 +20031,7 @@ function u$3({ site: e, region: t, message: i, onChange: a }, u) {
 		item: e,
 		index: t
 	})).filter(({ item: e }) => !(`kind` in e) || e.position === u || e.position === `both`);
-	if (u && !p.length) return A$11;
+	if (u && !p.length) return A$10;
 	let m = i(`studio.shell/site-control-invalid`), h = i(`studio.shell/site-control-addresses`), g = (n) => {
 		let r = !u && !f.length && !e.menuPosition && t === `footer` ? {
 			...e,
@@ -20088,9 +20082,9 @@ function u$3({ site: e, region: t, message: i, onChange: a }, u) {
               >
                 ${s$2.map(([e, t]) => b$15`<option value=${e} .selected=${o.position === e}>${i(t)}</option>`)}
               </select>
-            </label>` : A$11}
-      ${o?.kind === `divider` ? A$11 : l(`label`, o ? `studio.shell/site-control-text` : `studio.shell/site-control-label`)}
-      ${o && !o.url ? A$11 : l(`url`, `studio.shell/site-control-url`)}
+            </label>` : A$10}
+      ${o?.kind === `divider` ? A$10 : l(`label`, o ? `studio.shell/site-control-text` : `studio.shell/site-control-label`)}
+      ${o && !o.url ? A$10 : l(`url`, `studio.shell/site-control-url`)}
     `;
 	};
 	function v(e, t) {
@@ -20114,25 +20108,7 @@ function u$3({ site: e, region: t, message: i, onChange: a }, u) {
 		}
 		v(i, n ?? t);
 	}
-	function b(e) {
-		e.preventDefault();
-		let t = e.currentTarget;
-		if (!(t instanceof HTMLFormElement) || f.length >= 32) return;
-		let n = t.querySelector(`[name=label]`), r = t.querySelector(`[name=url]`);
-		if (!n || !r) return;
-		let i = n.value.trim(), a = r.value.trim();
-		c$3(n, { menu: [{
-			label: i,
-			url: `/`
-		}] }, m) && c$3(r, { menu: [{
-			label: i,
-			url: a
-		}] }, h) && (g([...f, {
-			label: i,
-			url: a
-		}]), n.value = ``, r.value = ``, n.focus());
-	}
-	let x = p.map(({ item: e }, t) => b$15`<details name="site-item">
+	let b = p.map(({ item: e }, t) => b$15`<details name="site-item">
         <summary>
           ${`kind` in e ? b$15`${e.label ?? i(l$4[e.kind])}
                   <span
@@ -20160,8 +20136,25 @@ function u$3({ site: e, region: t, message: i, onChange: a }, u) {
 	return u ? b$15`<details class="site-shared">
       <summary>${i(`studio.shell/site-shared-items`)}</summary>
       <p class="hint">${i(`studio.shell/site-control-module-help`)}</p>
-      ${x}
-    </details>` : b$15`${x}${f.length === 32 ? b$15`<p class="hint">${i(`studio.shell/site-control-limit`)}</p>` : b$15` <form @submit=${b}>
+      ${b}
+    </details>` : b$15`${b}${f.length === 32 ? b$15`<p class="hint">${i(`studio.shell/site-control-limit`)}</p>` : b$15` <form @submit=${function(e) {
+		e.preventDefault();
+		let t = e.currentTarget;
+		if (!(t instanceof HTMLFormElement) || f.length >= 32) return;
+		let n = t.querySelector(`[name=label]`), r = t.querySelector(`[name=url]`);
+		if (!n || !r) return;
+		let i = n.value.trim(), a = r.value.trim();
+		c$3(n, { menu: [{
+			label: i,
+			url: `/`
+		}] }, m) && c$3(r, { menu: [{
+			label: i,
+			url: a
+		}] }, h) && (g([...f, {
+			label: i,
+			url: a
+		}]), n.value = ``, r.value = ``, n.focus());
+	}}>
           ${_(f.length)}
           <p class="hint">${h}</p>
           <button type="submit">+ ${i(`studio.shell/site-control-add`)}</button>
@@ -20338,7 +20331,28 @@ function renderSiteTypography({ site: u, level: d, baseFont: f, baseColor: p, me
       </select>
     </label>`;
 	}
-	function T(t) {
+	return b$15`<div class="text-style site-typography">
+    <div class="text-style-header">
+      <label>
+        ${m(`studio.shell/type-level`)}
+        <select
+          name="level"
+          @change=${(e) => {
+		let t = e.currentTarget;
+		if (!(t instanceof HTMLSelectElement)) return;
+		let n = c$2.find((e) => e === t.value);
+		n && n !== d && h(n);
+	}}
+        >
+          ${c$2.map((t) => b$15`<option value=${t} .selected=${d === t}>${t === `body` ? m(`studio.shell/text-style-body`) : t.toUpperCase()}</option>`)}
+        </select>
+      </label>
+      <button type="button" ?disabled=${!Object.keys(_).length} @click=${() => S({})}>
+        ${m(`studio.shell/text-style-reset`)}
+      </button>
+    </div>
+    ${i$3(d, b$15`
+        <div class="type-roles">${roleNames.map(function(t) {
 		let n = _[t] ?? {}, o = t === "default" ? void 0 : _.default, c = n.font ?? o?.font ?? b, u = m(roles[t]), d = (e, r) => S(l$3(_, t, l$3(n, e, r)));
 		return b$15`<details name="type-role" data-role=${t} ?open=${t === "default"}>
       <summary>
@@ -20400,29 +20414,7 @@ function renderSiteTypography({ site: u, level: d, baseFont: f, baseColor: p, me
               </button>` : ``}
       </div>
     </details>`;
-	}
-	return b$15`<div class="text-style site-typography">
-    <div class="text-style-header">
-      <label>
-        ${m(`studio.shell/type-level`)}
-        <select
-          name="level"
-          @change=${(e) => {
-		let t = e.currentTarget;
-		if (!(t instanceof HTMLSelectElement)) return;
-		let n = c$2.find((e) => e === t.value);
-		n && n !== d && h(n);
-	}}
-        >
-          ${c$2.map((t) => b$15`<option value=${t} .selected=${d === t}>${t === `body` ? m(`studio.shell/text-style-body`) : t.toUpperCase()}</option>`)}
-        </select>
-      </label>
-      <button type="button" ?disabled=${!Object.keys(_).length} @click=${() => S({})}>
-        ${m(`studio.shell/text-style-reset`)}
-      </button>
-    </div>
-    ${i$3(d, b$15`
-        <div class="type-roles">${roleNames.map(T)}</div>
+	})}</div>
         <p class="hint">${m(`studio.shell/type-roles`)}</p>
         <div class="type-fields">
           <h3>${m(`studio.shell/type-appearance`)}</h3>
@@ -20485,8 +20477,8 @@ function renderSitePanel(t) {
       type="button"
       class="site-row"
       data-site-open=${e}
-      data-build-region=${a ? i : A$11}
-      title=${a ? p(i === `header` ? `studio.shell/site-build-header` : `studio.shell/site-build-footer`) : A$11}
+      data-build-region=${a ? i : A$10}
+      title=${a ? p(i === `header` ? `studio.shell/site-build-header` : `studio.shell/site-build-footer`) : A$10}
       @click=${() => i && y ? y(i) : m(e)}
     >
       ${t}
@@ -20506,7 +20498,7 @@ function renderSitePanel(t) {
           <strong id="site-label-${e}">${p(l$2[e])}</strong>
           <small id="site-hint-${e}">${p(i)}</small>
         </span>
-        ${e === `layout` || e === `style` ? A$11 : builderIcon(`next`)}
+        ${e === `layout` || e === `style` ? A$10 : builderIcon(`next`)}
       </button>`, a = b$15`<svg class="site-art" viewBox="0 0 54 36" aria-hidden="true">
       <rect
         x="1"
@@ -20540,8 +20532,8 @@ function renderSitePanel(t) {
         ${e(`style`, s, `studio.shell/site-style-hint`)}
       </div>
       ${e(`menus`, builderIcon(`link`), `studio.shell/site-menus-hint`)}
-      ${u.pages.length || t.pageOptions !== A$11 ? e(`pages`, builderIcon(`page`), u.pages.length ? `studio.shell/site-pages-hint` : `studio.shell/site-current-hint`) : A$11}
-      ${t.templates ? e(`templates`, builderIcon(`library`), `studio.shell/site-templates-hint`) : A$11}
+      ${u.pages.length || t.pageOptions !== A$10 ? e(`pages`, builderIcon(`page`), u.pages.length ? `studio.shell/site-pages-hint` : `studio.shell/site-current-hint`) : A$10}
+      ${t.templates ? e(`templates`, builderIcon(`library`), `studio.shell/site-templates-hint`) : A$10}
       ${e(`settings`, builderIcon(`settings`), u.downloadable ? `studio.shell/site-settings-hint` : `studio.shell/site-reset`)}
     </div>`;
 	}
@@ -20556,75 +20548,10 @@ function renderSitePanel(t) {
 			_(`studio.shell/site-invalid`);
 		}
 	}
-	function E() {
-		switch (f) {
-			case `website`: return w();
-			case `style`: return b$15`<h3>${p(`studio.shell/site-general`)}</h3>
-          ${C(`global`)}${C(`typography`)}
-          <h3>${p(`studio.shell/site-components`)}</h3>
-          ${C(`button`)}${C(`card`)}${C(`form`)}${C(`navigation`)}${C(`motion`)}`;
-			case `pages`: {
-				let e = t.query.trim().toLocaleLowerCase(), i = u.pages.filter((t) => t.label.toLocaleLowerCase().includes(e)), a = p(`studio.shell/site-search`);
-				return b$15` ${u.pages.length ? b$15`<input
-                type="search"
-                aria-label=${a}
-                placeholder=${a}
-                .value=${t.query}
-                @input=${(e) => t.search(e.currentTarget.value)}
-              />` : A$11}
-        ${e ? A$11 : b$15`<button type="button" class="site-row current-page" @click=${g}>
-                  ${p(`studio.shell/site-current`)}
-                </button>
-                ${t.pageOptions}`}
-        ${i.map((e) => b$15`<button type="button" class="site-row" @click=${() => u.openPage(e.id)}>
-              ${e.label}
-            </button>`)}
-        ${e && !i.length ? b$15`<p role="status">${p(`studio.shell/site-no-pages`)}</p>` : A$11}`;
-			}
-			case `settings`: return b$15` ${u.downloadable ? b$15`<h3>${p(`studio.shell/site-design-file`)}</h3>
-                  <button type="button" @click=${() => u.download()}>
-                    ${p(`studio.shell/site-download`)}
-                  </button>
-                  <label
-                    >${p(`studio.shell/site-import`)}<input
-                      type="file"
-                      accept=".json,application/json"
-                      @change=${T}
-                  /></label>` : A$11}
-          <p class="hint">${p(`studio.shell/site-reset-hint`)}</p>
-          <button
-            class="site-reset"
-            type="button"
-            ?disabled=${!Object.keys(b).length}
-            @click=${() => S({})}
-          >
-            ${p(`studio.shell/site-reset`)}
-          </button>`;
-			case `typography`: return renderSiteTypography({
-				site: b,
-				level: d,
-				...u.baseFont ? { baseFont: u.baseFont } : {},
-				baseColor: u.baseColors?.[d === `body` ? `body` : `heading`],
-				onLevel: t.onLevel,
-				onChange: S,
-				message: (e) => p(e)
-			});
-			case `templates`: return A$11;
-			default: return b$15` ${f === `layout` ? b$15`<p class="hint">${p(`studio.shell/site-region-info`)}</p>
-                ${C(`headerStyle`)}${C(`footerStyle`)}` : A$11}
-        ${renderSiteControls({
-				section: f,
-				site: b,
-				region: t.region,
-				onChange: S,
-				message: p
-			})}`;
-		}
-	}
-	let D = v ? p(l$2[v]) : t.region ? p(l$2[t.region === `header` ? `headerStyle` : `footerStyle`]) : p(`studio.shell/site-builder`);
+	let E = v ? p(l$2[v]) : t.region ? p(l$2[t.region === `header` ? `headerStyle` : `footerStyle`]) : p(`studio.shell/site-builder`);
 	return b$15`<div class="panel-header site-head">
       <button type="button" class="panel-back" @click=${h}>
-        ${builderIcon(`left`)}${p(`studio.shell/panel-back-to`, { label: D })}
+        ${builderIcon(`left`)}${p(`studio.shell/panel-back-to`, { label: E })}
       </button>
       <h2 tabindex="-1">${p(l$2[f])}</h2>
       <div
@@ -20658,7 +20585,71 @@ function renderSitePanel(t) {
                   >${p(u.status === `failed` ? `studio.shell/site-failed` : x ? `studio.shell/site-saving` : u.dirty ? `studio.shell/site-draft` : `studio.shell/site-saved`)}</span
                 >` : p(`studio.shell/site-all`)}
       </div>
-      <fieldset ?disabled=${x}>${i$3(f, E())}</fieldset>
+      <fieldset ?disabled=${x}>${i$3(f, function() {
+		switch (f) {
+			case `website`: return w();
+			case `style`: return b$15`<h3>${p(`studio.shell/site-general`)}</h3>
+          ${C(`global`)}${C(`typography`)}
+          <h3>${p(`studio.shell/site-components`)}</h3>
+          ${C(`button`)}${C(`card`)}${C(`form`)}${C(`navigation`)}${C(`motion`)}`;
+			case `pages`: {
+				let e = t.query.trim().toLocaleLowerCase(), i = u.pages.filter((t) => t.label.toLocaleLowerCase().includes(e)), a = p(`studio.shell/site-search`);
+				return b$15` ${u.pages.length ? b$15`<input
+                type="search"
+                aria-label=${a}
+                placeholder=${a}
+                .value=${t.query}
+                @input=${(e) => t.search(e.currentTarget.value)}
+              />` : A$10}
+        ${e ? A$10 : b$15`<button type="button" class="site-row current-page" @click=${g}>
+                  ${p(`studio.shell/site-current`)}
+                </button>
+                ${t.pageOptions}`}
+        ${i.map((e) => b$15`<button type="button" class="site-row" @click=${() => u.openPage(e.id)}>
+              ${e.label}
+            </button>`)}
+        ${e && !i.length ? b$15`<p role="status">${p(`studio.shell/site-no-pages`)}</p>` : A$10}`;
+			}
+			case `settings`: return b$15` ${u.downloadable ? b$15`<h3>${p(`studio.shell/site-design-file`)}</h3>
+                  <button type="button" @click=${() => u.download()}>
+                    ${p(`studio.shell/site-download`)}
+                  </button>
+                  <label
+                    >${p(`studio.shell/site-import`)}<input
+                      type="file"
+                      accept=".json,application/json"
+                      @change=${T}
+                  /></label>` : A$10}
+          <p class="hint">${p(`studio.shell/site-reset-hint`)}</p>
+          <button
+            class="site-reset"
+            type="button"
+            ?disabled=${!Object.keys(b).length}
+            @click=${() => S({})}
+          >
+            ${p(`studio.shell/site-reset`)}
+          </button>`;
+			case `typography`: return renderSiteTypography({
+				site: b,
+				level: d,
+				...u.baseFont ? { baseFont: u.baseFont } : {},
+				baseColor: u.baseColors?.[d === `body` ? `body` : `heading`],
+				onLevel: t.onLevel,
+				onChange: S,
+				message: (e) => p(e)
+			});
+			case `templates`: return A$10;
+			default: return b$15` ${f === `layout` ? b$15`<p class="hint">${p(`studio.shell/site-region-info`)}</p>
+                ${C(`headerStyle`)}${C(`footerStyle`)}` : A$10}
+        ${renderSiteControls({
+				section: f,
+				site: b,
+				region: t.region,
+				onChange: S,
+				message: p
+			})}`;
+		}
+	}())}</fieldset>
     </div>`;
 }
 var sitePanelStyles = i$25`
@@ -23750,7 +23741,7 @@ var n$1 = class {
 	#c;
 	#l = !1;
 	constructor(t, n, r = `single`) {
-		this.#t = y$1(t.holder, `Media picker`), this.#s = r, this.#n = t.onChange, this.#i = n.uploadsEnabled !== !1, this.#o = i$1(t.value);
+		this.#t = v$1(t.holder, `Media picker`), this.#s = r, this.#n = t.onChange, this.#i = n.uploadsEnabled !== !1, this.#o = i$1(t.value);
 		let a = typeof r == `number` ? void 0 : n.uploadTransportFactory?.() ?? n.uploadTransport;
 		this.#e = new StudioMediaFieldController({
 			...t.binding === void 0 ? {} : { binding: t.binding },
@@ -23805,13 +23796,13 @@ var n$1 = class {
 		let e = this.#e.state, t = this.#t.matches(`:focus-within`);
 		this.#t.replaceChildren(this.#c ? this.#m(e) : this.#p(e));
 		let n = document.createElement(`p`);
-		n.setAttribute(`role`, e.status === `error` ? `alert` : `status`), n.setAttribute(`aria-live`, `polite`), n.textContent = this.#v(e), n.textContent && this.#t.append(n), e.upload?.state === `failed` && this.#t.append(T$1(`Retry media upload`, () => {
+		n.setAttribute(`role`, e.status === `error` ? `alert` : `status`), n.setAttribute(`aria-live`, `polite`), n.textContent = this.#v(e), n.textContent && this.#t.append(n), e.upload?.state === `failed` && this.#t.append(w$1(`Retry media upload`, () => {
 			this.#_(() => this.#e.retryUpload());
 		}, this.readOnly)), e.upload !== void 0 && ![
 			`cancelled`,
 			`complete`,
 			`failed`
-		].includes(e.upload.state) && this.#t.append(T$1(`Cancel media upload`, () => this.#e.cancelUpload())), t && this.focus();
+		].includes(e.upload.state) && this.#t.append(w$1(`Cancel media upload`, () => this.#e.cancelUpload())), t && this.focus();
 	}
 	#p(e) {
 		let t = document.createElement(`section`);
@@ -23819,29 +23810,29 @@ var n$1 = class {
 		let n = e.value;
 		if (typeof this.#s == `number` && n !== void 0) return this.#h(t, n), t;
 		let r = document.createElement(`div`);
-		if (r.className = `media-actions`, r.append(T$1(n === void 0 ? `Choose media` : `Replace media`, () => {
+		if (r.className = `media-actions`, r.append(w$1(n === void 0 ? `Choose media` : `Replace media`, () => {
 			this.#c = !0, this.#_(() => this.#e.open()), this.focus();
 		}, this.readOnly)), n !== void 0) {
 			let i = document.createElement(`p`);
-			i.textContent = e.asset?.filename ?? n.assetId, e.asset?.state === `ready` && e.asset.id === n.assetId && (i.dataset.mediaAsset = n.assetId), t.append(i), r.append(T$1(`Clear media`, () => this.#e.clear(), this.readOnly));
+			i.textContent = e.asset?.filename ?? n.assetId, e.asset?.state === `ready` && e.asset.id === n.assetId && (i.dataset.mediaAsset = n.assetId), t.append(i), r.append(w$1(`Clear media`, () => this.#e.clear(), this.readOnly));
 		}
 		return t.append(r), n !== void 0 && !this.#t.parentElement?.hasAttribute(`data-media-source-only`) && this.#h(t, n), t;
 	}
 	#m(e) {
 		let t = document.createElement(`section`);
 		t.setAttribute(`aria-label`, `Media library`);
-		let n = S$1(`Search media`, this.#t.querySelector(`[aria-label="Search media"]`)?.value ?? ``, this.readOnly), r = document.createElement(`div`);
+		let n = x$1(`Search media`, this.#t.querySelector(`[aria-label="Search media"]`)?.value ?? ``, this.readOnly), r = document.createElement(`div`);
 		r.className = `media-actions`;
-		let i = T$1(`Search media library`, () => {
+		let i = w$1(`Search media library`, () => {
 			this.#_(() => this.#e.search(n.value));
 		}, this.readOnly);
 		i.textContent = `Search`, n.addEventListener(`keydown`, (e) => {
 			e.key === `Enter` && !e.isComposing && (e.preventDefault(), i.click());
-		}), r.append(i), t.append(x$1(`Search media`, n), r), this.#s !== `collection` && e.status !== `uploading` && r.append(T$1(`Cancel`, () => {
+		}), r.append(i), t.append(b$1(`Search media`, n), r), this.#s !== `collection` && e.status !== `uploading` && r.append(w$1(`Cancel`, () => {
 			this.#c = !1, this.#a = void 0, e.value !== void 0 && e.asset === void 0 ? this.#_(() => this.#e.resolve()) : this.#f();
 		}));
-		for (let n of e.library.assets) t.append(T$1(`Select ${E$1(n)}`, () => this.#e.select(n), this.readOnly));
-		e.library.nextCursor !== void 0 && t.append(T$1(`Load more media`, () => {
+		for (let n of e.library.assets) t.append(w$1(`Select ${T$1(n)}`, () => this.#e.select(n), this.readOnly));
+		e.library.nextCursor !== void 0 && t.append(w$1(`Load more media`, () => {
 			this.#_(() => this.#e.loadNext());
 		}, this.readOnly));
 		let a = document.createElement(`input`);
@@ -23849,28 +23840,28 @@ var n$1 = class {
 			if (!this.#i) return;
 			let e = a.files?.[0];
 			e !== void 0 && this.#_(() => this.#e.upload(e));
-		}), a.hidden = !this.#i, t.append(a.hidden ? a : x$1(`Upload media`, a)), t;
+		}), a.hidden = !this.#i, t.append(a.hidden ? a : b$1(`Upload media`, a)), t;
 	}
 	#h(e, t) {
 		let n = this.#t.parentElement?.hasAttribute(`data-media-background`), r = typeof this.#s == `number` ? `Media ${this.#s}` : `Media`, i = t.accessibility, a = document.createElement(`details`), o = document.createElement(`summary`);
 		if (o.textContent = !n && i.mode === `informative` ? `Caption and display` : `Display settings`, a.open = this.#t.querySelector(`details`)?.open ?? !1, a.append(o), !n && i.mode === `bound`) e.append(`Alternative text comes from linked content.`);
 		else if (!n) {
 			if (i.mode === `informative`) {
-				let t = S$1(r + ` alternative text`, i.altText, this.readOnly, `textarea`);
-				t.rows = 3, t.maxLength = 5e3, t.required = !0, t.placeholder = `Describe the image for screen readers`, t.addEventListener(typeof this.#s == `number` ? `change` : `input`, () => this.#d(() => this.#e.setAltText(t.value))), e.append(x$1(`Alternative text`, t));
-				let n = S$1(r + ` caption`, i.caption ?? ``, this.readOnly, `textarea`);
-				n.maxLength = 2e4, n.addEventListener(`input`, () => this.#d(() => this.#e.setCaption(n.value))), a.append(x$1(`Caption`, n));
+				let t = x$1(r + ` alternative text`, i.altText, this.readOnly, `textarea`);
+				t.rows = 3, t.maxLength = 5e3, t.required = !0, t.placeholder = `Describe the image for screen readers`, t.addEventListener(typeof this.#s == `number` ? `change` : `input`, () => this.#d(() => this.#e.setAltText(t.value))), e.append(b$1(`Alternative text`, t));
+				let n = x$1(r + ` caption`, i.caption ?? ``, this.readOnly, `textarea`);
+				n.maxLength = 2e4, n.addEventListener(`input`, () => this.#d(() => this.#e.setCaption(n.value))), a.append(b$1(`Caption`, n));
 			}
-			let t = S$1(r + ` is decorative`, ``, this.readOnly);
+			let t = x$1(r + ` is decorative`, ``, this.readOnly);
 			t.type = `checkbox`, t.checked = i.mode === `decorative`, t.addEventListener(`change`, () => {
 				this.#e.setDecorative(t.checked), this.#t.querySelector(`input[type=checkbox]`)?.focus();
-			}), e.append(x$1(`Decorative image (skip in screen readers)`, t));
+			}), e.append(b$1(`Decorative image (skip in screen readers)`, t));
 		}
-		let s = S$1(r + ` rendition role`, t.renditionIntent?.role ?? `content`, this.readOnly);
+		let s = x$1(r + ` rendition role`, t.renditionIntent?.role ?? `content`, this.readOnly);
 		s.maxLength = 100, s.pattern = `[a-z][a-z0-9]*(?:[._\\-][a-z0-9]+)*`;
-		let c = this.#t.parentElement?.dataset.mediaFit, l = c ? b$1[c] : void 0, u = w$1(r + ` rendition fit`, {
+		let c = this.#t.parentElement?.dataset.mediaFit, l = c ? y$1[c] : void 0, u = C$1(r + ` rendition fit`, {
 			"": l === void 0 ? `Automatic` : `Block default · ` + l,
-			...b$1
+			...y$1
 		}, t.renditionIntent?.fit ?? ``, this.readOnly), d = this.#g(t), f = () => {
 			d.hidden = (u.value || c) === `fill`;
 		}, p = () => {
@@ -23883,10 +23874,10 @@ var n$1 = class {
 		};
 		f(), s.addEventListener(`change`, p), u.addEventListener(`change`, p);
 		let m = document.createElement(`details`), h = document.createElement(`summary`);
-		h.textContent = `Image delivery`, m.append(h, x$1(`Media role`, s), `Your site can use this name to choose an image size.`), a.append(x$1(`Image fit`, u), d, m), e.append(a);
+		h.textContent = `Image delivery`, m.append(h, b$1(`Media role`, s), `Your site can use this name to choose an image size.`), a.append(b$1(`Image fit`, u), d, m), e.append(a);
 	}
 	#g(e) {
-		let t = document.createElement(`div`), n = C$1(`Media focal point x`, e.focalPoint?.x ?? .5, this.readOnly), r = C$1(`Media focal point y`, e.focalPoint?.y ?? .5, this.readOnly), i = {
+		let t = document.createElement(`div`), n = S$1(`Media focal point x`, e.focalPoint?.x ?? .5, this.readOnly), r = S$1(`Media focal point y`, e.focalPoint?.y ?? .5, this.readOnly), i = {
 			"50,50": `Center`,
 			"0,0": `Top left`,
 			"50,0": `Top center`,
@@ -23897,8 +23888,8 @@ var n$1 = class {
 			"50,100": `Bottom center`,
 			"100,100": `Bottom right`,
 			custom: `Custom`
-		}, a = n.value + `,` + r.value, o = w$1(typeof this.#s == `number` ? `Focal point ${this.#s}` : `Focal point`, i, a in i ? a : `custom`, this.readOnly), s = document.createElement(`div`);
-		s.className = `media-focal`, s.hidden = o.value !== `custom`, s.append(x$1(`From left (%)`, n), x$1(`From top (%)`, r));
+		}, a = n.value + `,` + r.value, o = C$1(typeof this.#s == `number` ? `Focal point ${this.#s}` : `Focal point`, i, a in i ? a : `custom`, this.readOnly), s = document.createElement(`div`);
+		s.className = `media-focal`, s.hidden = o.value !== `custom`, s.append(b$1(`From left (%)`, n), b$1(`From top (%)`, r));
 		let c = () => {
 			n.reportValidity() && r.reportValidity() && this.#d(() => this.#e.setFocalPoint({
 				x: n.valueAsNumber / 100,
@@ -23911,7 +23902,7 @@ var n$1 = class {
 			e !== void 0 && t !== void 0 && (n.value = e, r.value = t, c());
 		});
 		let l = document.createElement(`small`);
-		return l.textContent = `Choose the area to keep visible when the image is cropped.`, t.append(x$1(`Focal point`, o), l, s), t;
+		return l.textContent = `Choose the area to keep visible when the image is cropped.`, t.append(b$1(`Focal point`, o), l, s), t;
 	}
 	async #_(e) {
 		try {
@@ -23946,7 +23937,7 @@ var r$1 = class {
 	readOnly;
 	#o;
 	constructor(e, t) {
-		this.#a = t, this.#e = y$1(e.holder, `Media collection editor`), this.#t = document.createElement(`ol`), this.#t.setAttribute(`aria-label`, `Selected media order`), this.#n = e.onChange, this.#o = a$1(e.value), this.readOnly = v$1(e);
+		this.#a = t, this.#e = v$1(e.holder, `Media collection editor`), this.#t = document.createElement(`ol`), this.#t.setAttribute(`aria-label`, `Selected media order`), this.#n = e.onChange, this.#o = a$1(e.value), this.readOnly = _$1(e);
 		let r = document.createElement(`div`);
 		this.#r = new n$1({
 			...e.binding === void 0 ? {} : { binding: e.binding },
@@ -24008,7 +23999,7 @@ var r$1 = class {
 						value: this.value()
 					});
 				}
-			}, this.#a, e + 1)), r.append(T$1(`Move media ${e + 1} up`, () => this.#l(e, -1), this.readOnly || e === 0), T$1(`Move media ${e + 1} down`, () => this.#l(e, 1), this.readOnly || e === this.#o.length - 1), T$1(`Remove media ${e + 1}`, () => this.#c(this.#o.filter((t, n) => n !== e)), this.readOnly)), this.#t.append(r);
+			}, this.#a, e + 1)), r.append(w$1(`Move media ${e + 1} up`, () => this.#l(e, -1), this.readOnly || e === 0), w$1(`Move media ${e + 1} down`, () => this.#l(e, 1), this.readOnly || e === this.#o.length - 1), w$1(`Remove media ${e + 1}`, () => this.#c(this.#o.filter((t, n) => n !== e)), this.readOnly)), this.#t.append(r);
 		}
 	}
 };
@@ -24020,7 +24011,7 @@ function a$1(e) {
 	return e.map(o$1);
 }
 function o$1(e) {
-	let n = f$2(e, [
+	let n = d$2(e, [
 		`accessibility`,
 		`assetId`,
 		`assetRevision`,
@@ -24032,18 +24023,24 @@ function o$1(e) {
 		`usage`
 	], `Media reference`);
 	if (n.contractVersion !== `0.1-draft` || n.kind !== `media-reference`) throw TypeError(`Media reference has an unsupported contract or kind.`);
-	let r = m$1(n.assetId, /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/u, 240, `asset id`), i = m$1(n.usage, /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u, 160, `usage`), a = {
+	let r = p$1(n.assetId, /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/u, 240, `asset id`), i = p$1(n.usage, /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u, 160, `usage`), a = {
 		accessibility: s$1(n.accessibility),
 		assetId: r,
 		contractVersion: `0.1-draft`,
 		kind: `media-reference`,
 		usage: i
 	};
-	if (n.assetRevision !== void 0 && (a.assetRevision = m$1(n.assetRevision, /^.{1,200}$/u, 200, `revision`)), n.focalPoint !== void 0 && (a.focalPoint = c$1(n.focalPoint)), n.cropIntent !== void 0 && (a.cropIntent = l$1(n.cropIntent)), n.renditionIntent !== void 0 && (a.renditionIntent = u$2(n.renditionIntent)), validateMediaReference(a).some((e) => e.severity === `error`)) throw TypeError(`Media value must be a canonical Studio media reference.`);
+	if (n.assetRevision !== void 0 && (a.assetRevision = p$1(n.assetRevision, /^.{1,200}$/u, 200, `revision`)), n.focalPoint !== void 0 && (a.focalPoint = function(e) {
+		let t = d$2(e, [`x`, `y`], `Media focal point`);
+		return {
+			x: g$1(t.x, `Focal x`),
+			y: g$1(t.y, `Focal y`)
+		};
+	}(n.focalPoint)), n.cropIntent !== void 0 && (a.cropIntent = c$1(n.cropIntent)), n.renditionIntent !== void 0 && (a.renditionIntent = l$1(n.renditionIntent)), validateMediaReference(a).some((e) => e.severity === `error`)) throw TypeError(`Media value must be a canonical Studio media reference.`);
 	return a;
 }
 function s$1(e) {
-	let t = f$2(e, [
+	let t = d$2(e, [
 		`altFieldPath`,
 		`altText`,
 		`caption`,
@@ -24051,14 +24048,14 @@ function s$1(e) {
 		`mode`
 	], `Media accessibility`);
 	switch (t.mode) {
-		case `decorative`: return p$1(t, [`mode`], `Decorative media accessibility`), { mode: `decorative` };
+		case `decorative`: return f$1(t, [`mode`], `Decorative media accessibility`), { mode: `decorative` };
 		case `informative`: {
-			p$1(t, [
+			f$1(t, [
 				`altText`,
 				`caption`,
 				`mode`
 			], `Informative media accessibility`);
-			let e = h$1(t.altText, 1, 5e3, `Media alternative text`), n = t.caption === void 0 ? void 0 : h$1(t.caption, 0, 2e4, `Media caption`);
+			let e = m$1(t.altText, 1, 5e3, `Media alternative text`), n = t.caption === void 0 ? void 0 : m$1(t.caption, 0, 2e4, `Media caption`);
 			return {
 				altText: e,
 				...n === void 0 ? {} : { caption: n },
@@ -24066,12 +24063,12 @@ function s$1(e) {
 			};
 		}
 		case `bound`: {
-			p$1(t, [
+			f$1(t, [
 				`altFieldPath`,
 				`captionFieldPath`,
 				`mode`
 			], `Bound media accessibility`);
-			let e = d$2(t.altFieldPath, `Alternative-text field path`), n = t.captionFieldPath === void 0 ? void 0 : d$2(t.captionFieldPath, `Caption field path`);
+			let e = u$2(t.altFieldPath, `Alternative-text field path`), n = t.captionFieldPath === void 0 ? void 0 : u$2(t.captionFieldPath, `Caption field path`);
 			return {
 				altFieldPath: e,
 				...n === void 0 ? {} : { captionFieldPath: n },
@@ -24082,60 +24079,52 @@ function s$1(e) {
 	}
 }
 function c$1(e) {
-	let t = f$2(e, [`x`, `y`], `Media focal point`);
-	return {
-		x: _$1(t.x, `Focal x`),
-		y: _$1(t.y, `Focal y`)
-	};
-}
-function l$1(e) {
-	let t = f$2(e, [
+	let t = d$2(e, [
 		`height`,
 		`mode`,
 		`width`,
 		`x`,
 		`y`
 	], `Media crop intent`);
-	if (t.mode === `aspect-ratio`) return p$1(t, [
+	if (t.mode === `aspect-ratio`) return f$1(t, [
 		`height`,
 		`mode`,
 		`width`
 	], `Aspect-ratio crop`), {
-		height: g$1(t.height, 1, 1e4, `Crop height`),
+		height: h$1(t.height, 1, 1e4, `Crop height`),
 		mode: `aspect-ratio`,
-		width: g$1(t.width, 1, 1e4, `Crop width`)
+		width: h$1(t.width, 1, 1e4, `Crop width`)
 	};
 	if (t.mode === `rectangle`) {
-		p$1(t, [
+		f$1(t, [
 			`height`,
 			`mode`,
 			`width`,
 			`x`,
 			`y`
 		], `Rectangle crop`);
-		let e = _$1(t.width, `Crop width`), n = _$1(t.height, `Crop height`);
+		let e = g$1(t.width, `Crop width`), n = g$1(t.height, `Crop height`);
 		if (e === 0 || n === 0) throw RangeError(`Crop dimensions must be positive.`);
 		return {
 			height: n,
 			mode: `rectangle`,
 			width: e,
-			x: _$1(t.x, `Crop x`),
-			y: _$1(t.y, `Crop y`)
+			x: g$1(t.x, `Crop x`),
+			y: g$1(t.y, `Crop y`)
 		};
 	}
 	throw TypeError(`Media crop mode is invalid.`);
 }
-function u$2(e) {
-	let t = f$2(e, [
+function l$1(e) {
+	let t = d$2(e, [
 		`fit`,
 		`preferredMediaTypes`,
 		`role`
-	], `Media rendition intent`), n = m$1(t.role, /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u, 100, `rendition role`), r = t.fit;
+	], `Media rendition intent`), n = p$1(t.role, /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u, 100, `rendition role`), r = t.fit, i;
 	if (r !== void 0 && r !== `contain` && r !== `cover` && r !== `fill` && r !== `scale-down`) throw TypeError(`Media rendition fit is invalid.`);
-	let i;
 	if (t.preferredMediaTypes !== void 0) {
 		if (!Array.isArray(t.preferredMediaTypes) || t.preferredMediaTypes.length > 10) throw RangeError(`Preferred media types exceed their item limit.`);
-		if (i = t.preferredMediaTypes.map((e) => m$1(e, /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/u, 200, `preferred media type`)), new Set(i).size !== i.length) throw TypeError(`Preferred media types must be unique.`);
+		if (i = t.preferredMediaTypes.map((e) => p$1(e, /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/u, 200, `preferred media type`)), new Set(i).size !== i.length) throw TypeError(`Preferred media types must be unique.`);
 	}
 	return {
 		...r === void 0 ? {} : { fit: r },
@@ -24143,20 +24132,20 @@ function u$2(e) {
 		role: n
 	};
 }
-function d$2(e, t) {
+function u$2(e, t) {
 	if (!Array.isArray(e) || e.length < 1 || e.length > 32) throw RangeError(`${t} must have 1 through 32 segments.`);
-	return e.map((e) => m$1(e, /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u, 100, `${t} segment`));
+	return e.map((e) => p$1(e, /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u, 100, `${t} segment`));
 }
-function f$2(e, t, n) {
+function d$2(e, t, n) {
 	if (typeof e != `object` || !e || Array.isArray(e) || Object.getPrototypeOf(e) !== Object.prototype) throw TypeError(`${n} must be a plain JSON object.`);
 	let r = e;
-	return p$1(r, t, n), r;
+	return f$1(r, t, n), r;
 }
-function p$1(e, t, n) {
+function f$1(e, t, n) {
 	let r = new Set(t), i = Object.keys(e).find((e) => !r.has(e));
 	if (i !== void 0) throw TypeError(`${n} contains unknown member ${i}.`);
 }
-function m$1(e, t, n, r) {
+function p$1(e, t, n, r) {
 	if (typeof e != `string` || e.length > n || [
 		`__proto__`,
 		`constructor`,
@@ -24164,44 +24153,44 @@ function m$1(e, t, n, r) {
 	].includes(e) || !t.test(e)) throw TypeError(`Media ${r} is invalid.`);
 	return e;
 }
-function h$1(e, t, n, r) {
+function m$1(e, t, n, r) {
 	if (typeof e != `string` || e.length < t || e.length > n) throw RangeError(`${r} must contain ${t} through ${n} characters.`);
 	return e;
 }
-function g$1(e, t, n, r) {
+function h$1(e, t, n, r) {
 	if (typeof e != `number` || !Number.isInteger(e) || e < t || e > n) throw RangeError(`${r} must be an integer from ${t} through ${n}.`);
 	return e;
 }
-function _$1(e, t) {
+function g$1(e, t) {
 	if (typeof e != `number` || !Number.isFinite(e) || e < 0 || e > 1) throw RangeError(`${t} must be a finite number from 0 through 1.`);
 	return e;
 }
-function v$1(e) {
+function _$1(e) {
 	return e.readOnly === !0 || e.binding !== void 0 && e.binding.source.kind !== `static-value`;
 }
-function y$1(e, t) {
+function v$1(e, t) {
 	let n = document.createElement(`section`);
 	return n.className = `studio-authoring-control studio-media-control`, n.setAttribute(`aria-label`, t), e.append(n), n;
 }
-var b$1 = {
+var y$1 = {
 	contain: `Show whole image`,
 	cover: `Crop to fill`,
 	fill: `Stretch to fill`,
 	"scale-down": `Shrink only`
 };
-function x$1(e, t) {
+function b$1(e, t) {
 	let n = document.createElement(`label`);
 	return t instanceof HTMLInputElement && t.type === `checkbox` ? n.append(t, e) : n.append(e, t), n;
 }
-function S$1(e, t, n, r = `input`) {
+function x$1(e, t, n, r = `input`) {
 	let i = document.createElement(r);
 	return i.value = t, i.disabled = n, i.setAttribute(`aria-label`, e), i;
 }
-function C$1(e, t, n) {
-	let r = S$1(e, String(Number((t * 100).toFixed(8))), n);
+function S$1(e, t, n) {
+	let r = x$1(e, String(Number((t * 100).toFixed(8))), n);
 	return r.type = `number`, r.min = `0`, r.max = `100`, r.step = `any`, r.required = !0, r;
 }
-function w$1(e, t, n, r) {
+function C$1(e, t, n, r) {
 	let i = document.createElement(`select`);
 	i.disabled = r, i.setAttribute(`aria-label`, e);
 	for (let [e, r] of Object.entries(t)) {
@@ -24210,11 +24199,11 @@ function w$1(e, t, n, r) {
 	}
 	return i;
 }
-function T$1(e, t, n = !1) {
+function w$1(e, t, n = !1) {
 	let r = document.createElement(`button`);
 	return r.type = `button`, r.textContent = e, r.disabled = n, r.setAttribute(`aria-label`, e), r.addEventListener(`click`, t), r;
 }
-function E$1(e) {
+function T$1(e) {
 	return `${e.filename} (${e.mediaKind})`;
 }
 // node_modules/@kumwe/studio/dist/authoring-controls.js
@@ -24274,7 +24263,7 @@ var StudioAuthoringControlRegistry = class StudioAuthoringControlRegistry {
 		switch (e) {
 			case `studio.control/rich-text`: return this.#a(t);
 			case `studio.control/source`: return new d$1(t, this.#e, this.#i);
-			case `studio.control/chart`: return new f$1(t);
+			case `studio.control/chart`: return new f(t);
 			case `studio.control/drawing`: return new m(t);
 			case `studio.control/media-reference`: return mountStudioMediaReferenceControl(t, this.#o());
 			case `studio.control/media-collection`: return mountStudioMediaCollectionControl(t, this.#o());
@@ -24382,7 +24371,7 @@ var d$1 = class {
 		}
 	}
 };
-var f$1 = class {
+var f = class {
 	#e;
 	#t;
 	readOnly;
@@ -24870,7 +24859,9 @@ function serializeScopedCss(e) {
 	return e.rules.map((e) => {
 		let t = Object.entries(e.declarations).sort(([e], [t]) => e.localeCompare(t)).map(([e, t]) => `  ${e}: ${t};`).join(`
 `);
-		return `${e.target} {\n${t}\n}`;
+		return `${e.target} {
+${t}
+}`;
 	}).join(`
 
 `);
@@ -24944,11 +24935,11 @@ function mountStudioResourceBindingControl(t) {
 	return new e$1(t);
 }
 function isStudioResourceReference(e) {
-	return !d(e) || !c(e, [
+	return !u(e) || !s(e, [
 		`id`,
 		`kind`,
 		`resourceType`
-	]) ? !1 : e.kind === `resource-reference` && f(e.id) && u(e.resourceType);
+	]) ? !1 : e.kind === `resource-reference` && d(e.id) && l(e.resourceType);
 }
 var e$1 = class {
 	#e;
@@ -24975,7 +24966,7 @@ var e$1 = class {
 	#b = 0;
 	#x;
 	constructor(e) {
-		this.readOnly = e.readOnly || i(e.binding), this.#h = s(e.binding), this.#r = document.createElement(`section`), this.#r.className = `studio-resource-binding-control`, this.#r.setAttribute(`aria-label`, `Resource browser for ${e.label}`), this.#a = e.onChange, this.#u = e.service, this.#p = o(e.service.resourceTypes), this.#n = document.createElement(`p`), this.#n.className = `studio-resource-current`, this.#n.setAttribute(`aria-live`, `polite`), this.#f = document.createElement(`select`), this.#f.setAttribute(`aria-label`, `Resource type`);
+		this.readOnly = e.readOnly || i(e.binding), this.#h = o(e.binding), this.#r = document.createElement(`section`), this.#r.className = `studio-resource-binding-control`, this.#r.setAttribute(`aria-label`, `Resource browser for ${e.label}`), this.#a = e.onChange, this.#u = e.service, this.#p = a(e.service.resourceTypes), this.#n = document.createElement(`p`), this.#n.className = `studio-resource-current`, this.#n.setAttribute(`aria-live`, `polite`), this.#f = document.createElement(`select`), this.#f.setAttribute(`aria-label`, `Resource type`);
 		for (let e of this.#p) {
 			let t = document.createElement(`option`);
 			t.value = e.id, t.textContent = r(e.label), t.selected = e.id === this.#h?.resourceType, this.#f.append(t);
@@ -25065,9 +25056,9 @@ function t(e, t, n = !1) {
 	return r.type = `button`, r.textContent = e, r.setAttribute(`aria-label`, e), r.disabled = n, r.addEventListener(`click`, t), r;
 }
 function n(e, t) {
-	let n = new Set(e.map((e) => `${e.resourceType}\u0000${e.id}`));
+	let n = new Set(e.map((e) => `${e.resourceType} ${e.id}`));
 	for (let e of t) {
-		let t = `${e.resourceType}\u0000${e.id}`;
+		let t = `${e.resourceType} ${e.id}`;
 		if (n.has(t)) throw TypeError(`Resource search repeated an existing item.`);
 		n.add(t);
 	}
@@ -25080,10 +25071,21 @@ function i(e) {
 	return e !== void 0 && e.source.kind !== `resource-reference`;
 }
 function parseStudioResourceSearchPage(e, t) {
-	if (!d(e) || !c(e, [`items`, `nextCursor`]) || !Array.isArray(e.items)) throw TypeError(`Resource search returned an invalid page.`);
+	if (!u(e) || !s(e, [`items`, `nextCursor`]) || !Array.isArray(e.items)) throw TypeError(`Resource search returned an invalid page.`);
 	if (e.items.length > t.limit) throw RangeError(`Resource search returned too many items.`);
-	let n = e.items.map((e) => a(e, t.resourceType));
-	if (new Set(n.map((e) => `${e.resourceType}\u0000${e.id}`)).size !== n.length) throw TypeError(`Resource search returned duplicate items.`);
+	let n = e.items.map((e) => function(e, t) {
+		if (!u(e) || !s(e, [
+			`id`,
+			`label`,
+			`resourceType`
+		]) || !d(e.id) || e.resourceType !== t || !c(e.label)) throw TypeError(`Resource search returned an invalid item.`);
+		return {
+			id: e.id,
+			label: structuredClone(e.label),
+			resourceType: t
+		};
+	}(e, t.resourceType));
+	if (new Set(n.map((e) => `${e.resourceType} ${e.id}`)).size !== n.length) throw TypeError(`Resource search returned duplicate items.`);
 	let r = e.nextCursor;
 	if (r !== void 0 && (typeof r != `string` || r.length === 0 || r.length > 500)) throw TypeError(`Resource search returned an invalid cursor.`);
 	return {
@@ -25091,48 +25093,36 @@ function parseStudioResourceSearchPage(e, t) {
 		...r === void 0 ? {} : { nextCursor: r }
 	};
 }
-function a(e, t) {
-	if (!d(e) || !c(e, [
-		`id`,
-		`label`,
-		`resourceType`
-	]) || !f(e.id) || e.resourceType !== t || !l(e.label)) throw TypeError(`Resource search returned an invalid item.`);
-	return {
-		id: e.id,
-		label: structuredClone(e.label),
-		resourceType: t
-	};
-}
-function o(e) {
+function a(e) {
 	if (e.length > 100) throw RangeError(`Resource type inventory exceeds 100 entries.`);
 	let t = /* @__PURE__ */ new Set();
 	return e.map((e) => {
-		if (!d(e) || !c(e, [`id`, `label`]) || !u(e.id) || !l(e.label) || t.has(e.id)) throw TypeError(`Resource type inventory is invalid or duplicated.`);
+		if (!u(e) || !s(e, [`id`, `label`]) || !l(e.id) || !c(e.label) || t.has(e.id)) throw TypeError(`Resource type inventory is invalid or duplicated.`);
 		return t.add(e.id), structuredClone(e);
 	});
 }
-function s(e) {
+function o(e) {
 	if (e?.source.kind === `resource-reference`) {
 		if (!isStudioResourceReference(e.source)) throw TypeError(`Resource binding is not canonical.`);
 		return structuredClone(e.source);
 	}
 }
-function c(e, t) {
+function s(e, t) {
 	let n = Object.keys(e);
 	return n.length <= t.length && n.every((e) => t.includes(e));
 }
-function l(e) {
-	return !d(e) || !c(e, [`key`, `defaultMessage`]) || !u(e.key) ? !1 : e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length >= 1 && e.defaultMessage.length <= 500;
+function c(e) {
+	return !u(e) || !s(e, [`key`, `defaultMessage`]) || !l(e.key) ? !1 : e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length >= 1 && e.defaultMessage.length <= 500;
 }
-function u(e) {
+function l(e) {
 	return typeof e == `string` && e.length <= 160 && /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u.test(e);
 }
-function d(e) {
+function u(e) {
 	if (typeof e != `object` || !e || Array.isArray(e)) return !1;
 	let t = Object.getPrototypeOf(e);
 	return t === Object.prototype || t === null;
 }
-function f(e) {
+function d(e) {
 	return typeof e == `string` && e.length <= 240 && ![
 		`__proto__`,
 		`prototype`,
@@ -25141,13 +25131,13 @@ function f(e) {
 }
 // node_modules/@kumwe/studio/dist/kumwe-studio.js
 var e;
-var ze = {
+var ir = {
 	all: `studio.shell/library-all`,
 	layout: `studio.shell/library-layout`,
 	media: `studio.shell/library-media`,
 	patterns: `studio.shell/patterns-heading`
 };
-var Be = [
+var ar = [
 	CORE_PRODUCTION_BLOCK_TYPES.image,
 	CORE_PRODUCTION_BLOCK_TYPES.gallery,
 	CORE_PRODUCTION_BLOCK_TYPES.video,
@@ -25165,7 +25155,7 @@ var W = [
 	CORE_PRODUCTION_BLOCK_TYPES.section,
 	CORE_PRODUCTION_BLOCK_TYPES.divider
 ];
-var Ve = /* @__PURE__ */ new Map([
+var or = /* @__PURE__ */ new Map([
 	[CORE_PRODUCTION_BLOCK_TYPES.callToAction, `studio.shell/library-button-keywords`],
 	[CORE_PRODUCTION_BLOCK_TYPES.image, `studio.shell/library-image-keywords`],
 	[CORE_PRODUCTION_BLOCK_TYPES.richText, `studio.shell/library-rich-text-keywords`]
@@ -25975,7 +25965,7 @@ var KumweStudioElement = class extends i$26 {
 		super(), this.libraryQuery = ``, this.libraryFilter = `all`, this.activePane = `canvas`, this.libraryOpen = !0, this.panelView = `structure`, this.panelScopeId = void 0, this.pendingInsertDestination = void 0;
 	}
 	get activeViewport() {
-		let e = this.#$e();
+		let e = this.#et();
 		if (e.length === 0) return;
 		let t = e.find((e) => e.id === this.#i), n = e.find((e) => e.id === this.configuration?.session.preview.initialViewport);
 		return t ?? n ?? e.find((e) => e.base) ?? e[0];
@@ -26006,24 +25996,23 @@ var KumweStudioElement = class extends i$26 {
 			let e = `The current Studio session is read-only.`;
 			throw this.#K(`studio.shell/announce-conflict`, { message: e }), Error(e);
 		}
-		let t = this.#R;
+		let t = this.#R, n;
 		if (t === void 0) throw Error(`Load a blueprint document before executing a command.`);
-		let n;
 		try {
 			n = t.execute(e);
 		} catch (e) {
-			throw e instanceof StudioCommandError && He.has(e.code) ? this.#K(`studio.shell/announce-conflict`, { message: e.message }) : this.#K(`studio.shell/announce-command-failed`, { message: e instanceof Error ? e.message : String(e) }), e;
+			throw e instanceof StudioCommandError && sr.has(e.code) ? this.#K(`studio.shell/announce-conflict`, { message: e.message }) : this.#K(`studio.shell/announce-command-failed`, { message: e instanceof Error ? e.message : String(e) }), e;
 		}
 		return this.#q(n), this.selectedNodeId = t.selection[0], this.#oe({
 			command: e,
 			document: n,
 			source: `command`
-		}), this.#Qi(), n;
+		}), this.#$i(), n;
 	}
 	revealInspector() {
-		let e = this.#Ei();
+		let e = this.#Di();
 		this.activePane = `inspector`, this.panelView = `details`, e && this.updateComplete.then(() => {
-			this.panelView === `details` && this.#Di();
+			this.panelView === `details` && this.#Oi();
 		});
 	}
 	selectNode(e) {
@@ -26033,22 +26022,22 @@ var KumweStudioElement = class extends i$26 {
 	}
 	markSaved(e, t) {
 		let n = this.#R;
-		n !== void 0 && (n.markSaved(e ?? n.savedRevision, t), this.#q(n.document), this.#Qi());
+		n !== void 0 && (n.markSaved(e ?? n.savedRevision, t), this.#q(n.document), this.#$i());
 	}
 	refreshPreviewGeometry() {
 		this.#A?.refreshGeometry(), this.#t?.refreshGeometry();
 	}
 	teardownPreview(e) {
-		this.#A !== void 0 && (this.#dt(`studio.shell/announce-preview-torn-down`, { reason: e }), this.#A.teardown(e));
+		this.#A !== void 0 && (this.#ft(`studio.shell/announce-preview-torn-down`, { reason: e }), this.#A.teardown(e));
 	}
 	disconnectedCallback() {
-		this.siteDesign?.removeEventListener(`update`, this.#Vt), this.#Li(), this.#_n(), this.#wn(), this.ownerDocument.removeEventListener(`keydown`, this.#E, !0), this.teardownPreview(`studio.preview/surface-disconnected`), super.disconnectedCallback();
+		this.siteDesign?.removeEventListener(`update`, this.#Ht), this.#Ri(), this.#vn(), this.#Tn(), this.ownerDocument.removeEventListener(`keydown`, this.#E, !0), this.teardownPreview(`studio.preview/surface-disconnected`), super.disconnectedCallback();
 	}
 	connectedCallback() {
-		super.connectedCallback(), this.siteDesign?.addEventListener(`update`, this.#Vt), this.ownerDocument.addEventListener(`keydown`, this.#E, !0), this.requestUpdate();
+		super.connectedCallback(), this.siteDesign?.addEventListener(`update`, this.#Ht), this.ownerDocument.addEventListener(`keydown`, this.#E, !0), this.requestUpdate();
 	}
 	notifyPreviewMessage(e) {
-		e.type === `studio.preview/reload` ? this.#dt(`studio.shell/announce-preview-reloaded`, { reason: e.payload.reason }) : e.type === `studio.preview/teardown` && this.#dt(`studio.shell/announce-preview-torn-down`, { reason: e.payload.reason });
+		e.type === `studio.preview/reload` ? this.#ft(`studio.shell/announce-preview-reloaded`, { reason: e.payload.reason }) : e.type === `studio.preview/teardown` && this.#ft(`studio.shell/announce-preview-torn-down`, { reason: e.payload.reason });
 	}
 	redo() {
 		let e = this.#R;
@@ -26059,7 +26048,7 @@ var KumweStudioElement = class extends i$26 {
 			command: null,
 			document: t,
 			source: `redo`
-		}), this.#Qi(), this.#K(`studio.shell/announce-redid`), t;
+		}), this.#$i(), this.#K(`studio.shell/announce-redid`), t;
 	}
 	undo() {
 		let e = this.#R;
@@ -26070,25 +26059,25 @@ var KumweStudioElement = class extends i$26 {
 			command: null,
 			document: t,
 			source: `undo`
-		}), this.#Qi(), this.#K(`studio.shell/announce-undid`), t;
+		}), this.#$i(), this.#K(`studio.shell/announce-undid`), t;
 	}
 	willUpdate(e) {
-		e.has(`siteDesign`) && (e.get(`siteDesign`)?.removeEventListener(`update`, this.#Vt), this.isConnected && this.siteDesign?.addEventListener(`update`, this.#Vt), this.siteView = void 0), (this.#M?.cancelled === !1 || this.#j?.map !== void 0) && (e.has(`document`) || e.has(`configuration`) || e.has(`commandSession`) || e.has(`patterns`)) && this.#X(), (e.has(`viewports`) || e.has(`theme`)) && (this.#i = void 0), this.#Si(), e.has(`inspectorMode`) && this.inspectorMode !== void 0 && (this.activePane = this.inspectorMode === `blueprint` ? `canvas` : `inspector`);
+		e.has(`siteDesign`) && (e.get(`siteDesign`)?.removeEventListener(`update`, this.#Ht), this.isConnected && this.siteDesign?.addEventListener(`update`, this.#Ht), this.siteView = void 0), (this.#M?.cancelled === !1 || this.#j?.map !== void 0) && (e.has(`document`) || e.has(`configuration`) || e.has(`commandSession`) || e.has(`patterns`)) && this.#X(), (e.has(`viewports`) || e.has(`theme`)) && (this.#i = void 0), this.#Ci(), e.has(`inspectorMode`) && this.inspectorMode !== void 0 && (this.activePane = this.inspectorMode === `blueprint` ? `canvas` : `inspector`);
 		let t = e;
-		if (t.has(`selectedNodeId`) && (this.#Ct = `heading`, this.#Wn !== this.selectedNodeId && (this.#Wn = void 0), this.#wt = `content`), (this.panelView !== `details` || this.#ci.at(-1)?.child !== this.selectedNodeId) && (this.#ci = []), (this.#C !== void 0 || e.has(`inspectorMode`)) && (this.#pi = !1), t.has(`activePane`) || e.has(`inspectorMode`) && this.inspectorMode !== void 0) {
+		if (t.has(`selectedNodeId`) && (this.#wt = `heading`, this.#Gn !== this.selectedNodeId && (this.#Gn = void 0), this.#Tt = `content`), (this.panelView !== `details` || this.#li.at(-1)?.child !== this.selectedNodeId) && (this.#li = []), (this.#C !== void 0 || e.has(`inspectorMode`)) && (this.#mi = !1), t.has(`activePane`) || e.has(`inspectorMode`) && this.inspectorMode !== void 0) {
 			let t = this.panelView;
 			this.activePane === `outline` ? this.panelView = `structure` : this.activePane === `inspector` ? this.panelView = `details` : e.has(`inspectorMode`) && this.inspectorMode === `blueprint` && (this.panelView = `structure`), this.panelView !== t && (this.#b = void 0);
 		}
-		(this.panelView !== `details` || e.has(`inspectorMode`) || t.has(`selectedNodeId`)) && (this.siteView = void 0), e.has(`configuration`) && this.#ft(), (e.has(`configuration`) || e.has(`previewBinding`)) && this.#Bi(), (e.has(`document`) || e.has(`configuration`) || e.has(`commandSession`)) && (this.#_ ? this.#_ = !1 : this.#pt()), (e.has(`document`) || e.has(`configuration`) || e.has(`contentModel`)) && this.#Gr();
+		(this.panelView !== `details` || e.has(`inspectorMode`) || t.has(`selectedNodeId`)) && (this.siteView = void 0), e.has(`configuration`) && this.#pt(), (e.has(`configuration`) || e.has(`previewBinding`)) && this.#Vi(), (e.has(`document`) || e.has(`configuration`) || e.has(`commandSession`)) && (this.#_ ? this.#_ = !1 : this.#mt()), (e.has(`document`) || e.has(`configuration`) || e.has(`contentModel`)) && this.#Kr();
 		let n = this.pendingInsertDestination;
-		n !== void 0 && (this.panelView !== `structure` || !isDestinationCurrent(this.document?.roots ?? [], n) || e.has(`document`) && !this.#ke(n)) && this.#Oe(), this.siteView && !this.#Xt() && (this.siteView = void 0), this.#zt && (!this.#Ht() || e.has(`siteDesign`)) && (this.#zt = void 0), this.libraryOpen && this.panelView === `structure` || (this.#mi = !1);
+		n !== void 0 && (this.panelView !== `structure` || !isDestinationCurrent(this.document?.roots ?? [], n) || e.has(`document`) && !this.#ke(n)) && this.#Oe(), this.siteView && !this.#Zt() && (this.siteView = void 0), this.#Bt && (!this.#Ut() || e.has(`siteDesign`)) && (this.#Bt = void 0), this.libraryOpen && this.panelView === `structure` || (this.#hi = !1);
 	}
 	updated(e) {
-		this.#Ii(e), this.#fi(e), this.selectedNodeId !== this.#e && (this.#e = this.selectedNodeId, this.dispatchEvent(new CustomEvent(`studio-selection-change`, {
+		this.#Li(e), this.#pi(e), this.selectedNodeId !== this.#e && (this.#e = this.selectedNodeId, this.dispatchEvent(new CustomEvent(`studio-selection-change`, {
 			bubbles: !0,
 			composed: !0,
 			detail: { nodeId: this.selectedNodeId }
-		}))), e.has(`authoringControlRegistry`) && this.#_n(), e.has(`resourceSearchService`) && this.#wn();
+		}))), e.has(`authoringControlRegistry`) && this.#vn(), e.has(`resourceSearchService`) && this.#Tn();
 		for (let e of this.shadowRoot?.querySelectorAll(`select[data-current-value]`) ?? []) {
 			let t = e.dataset.currentValue;
 			t !== void 0 && e.value !== t && (e.value = t);
@@ -26100,30 +26089,30 @@ var KumweStudioElement = class extends i$26 {
 			e != null && (e.scrollTop = 0);
 		}
 		this.#y = this.libraryOpen;
-		let n = this.#ii(), r = n instanceof HTMLElement && n.classList.contains(`outline-entry`) ? n.dataset.nodeId : void 0;
+		let n = this.#ai(), r = n instanceof HTMLElement && n.classList.contains(`outline-entry`) ? n.dataset.nodeId : void 0;
 		r !== this.focusedEntryNodeId && (this.focusedEntryNodeId = r);
 		for (let e of this.shadowRoot?.querySelectorAll(`select.layout-role-select`) ?? []) e.value = e.dataset.role ?? ``;
-		(e.has(`document`) || e.has(`configuration`) || e.has(`previewBinding`) || e.has(`theme`) || e.has(`viewports`)) && this.#zi(), this.#s = this.#s.catch(() => void 0).then(async () => {
-			await this.#dn(), this.#bn();
+		(e.has(`document`) || e.has(`configuration`) || e.has(`previewBinding`) || e.has(`theme`) || e.has(`viewports`)) && this.#Bi(), this.#s = this.#s.catch(() => void 0).then(async () => {
+			await this.#fn(), this.#xn();
 		});
 		let i = this.#C;
-		i !== void 0 && (this.#C = void 0, this.activePane === `canvas` && this.#Ai() ? (this.shadowRoot?.querySelector(`.preview-stage`) ?? this.shadowRoot?.querySelector(`.canvas-chip[aria-pressed="true"]`) ?? this.shadowRoot?.querySelector(`.pane-switcher button[aria-pressed="true"]`))?.focus() : this.#fe(i));
+		i !== void 0 && (this.#C = void 0, this.activePane === `canvas` && this.#ji() ? (this.shadowRoot?.querySelector(`.preview-stage`) ?? this.shadowRoot?.querySelector(`.canvas-chip[aria-pressed="true"]`) ?? this.shadowRoot?.querySelector(`.pane-switcher button[aria-pressed="true"]`))?.focus() : this.#fe(i));
 	}
 	render() {
 		this.#a = void 0;
 		let e = this.#R, t = this.#he(), r = this.document?.roots ?? [], a = this.document === void 0 || this.selectedNodeId === void 0 ? void 0 : findOutlineLocation(this.document.roots, this.selectedNodeId)?.node, o = [...this.#h, ...this.#c.values()].sort((e, t) => G[e.severity] - G[t.severity]), s = this.#ce(), c = this.#le(), u = this.libraryFilter === `patterns` || this.libraryFilter === `all` ? c.filter((e) => this.#U(Q(e.label))) : [], d = s.filter((e) => {
-			if (this.libraryFilter === `patterns` || this.libraryFilter === `layout` && e.slots.length === 0 || this.libraryFilter === `media` && !Be.includes(e.type)) return !1;
-			let t = Ve.get(e.type);
-			return this.#U(Q(e.label)) || t !== void 0 && this.#U(this.#$i(t));
+			if (this.libraryFilter === `patterns` || this.libraryFilter === `layout` && e.slots.length === 0 || this.libraryFilter === `media` && !ar.includes(e.type)) return !1;
+			let t = or.get(e.type);
+			return this.#U(Q(e.label)) || t !== void 0 && this.#U(this.#ea(t));
 		});
-		if (this.#Mi()) {
+		if (this.#Ni()) {
 			let e = (e) => {
 				let t = W.indexOf(e);
 				return t < 0 ? W.length : t;
 			};
 			d.sort((t, n) => e(t.type) - e(n.type));
 		}
-		let f = this.libraryFilter === `all` || this.libraryFilter === `layout` ? this.#fr() : A$11, p = this.#mi && this.libraryOpen && this.panelView === `structure`, m = d.length + u.length + (f === A$11 ? 0 : f.length), h = (e) => this.libraryFilter === `all` && W.includes(e.type) ? `studio.shell/chooser-common` : Be.includes(e.type) ? `studio.shell/library-media` : e.slots.length === 0 ? `studio.shell/chooser-basic` : Object.values(CORE_LAYOUT_BLOCK_TYPES).includes(e.type) ? `studio.shell/library-layout` : `studio.shell/chooser-groups`, g = [
+		let f = this.libraryFilter === `all` || this.libraryFilter === `layout` ? this.#pr() : A$10, p = this.#hi && this.libraryOpen && this.panelView === `structure`, m = d.length + u.length + (f === A$10 ? 0 : f.length), h = (e) => this.libraryFilter === `all` && W.includes(e.type) ? `studio.shell/chooser-common` : ar.includes(e.type) ? `studio.shell/library-media` : e.slots.length === 0 ? `studio.shell/chooser-basic` : Object.values(CORE_LAYOUT_BLOCK_TYPES).includes(e.type) ? `studio.shell/library-layout` : `studio.shell/chooser-groups`, g = [
 			`studio.shell/chooser-common`,
 			`studio.shell/chooser-basic`,
 			`studio.shell/library-media`,
@@ -26131,28 +26120,28 @@ var KumweStudioElement = class extends i$26 {
 			`studio.shell/chooser-groups`
 		];
 		d.sort((e, t) => g.indexOf(h(e)) - g.indexOf(h(t)));
-		let _ = d.length === 0 && u.length === 0 && (f === A$11 || f.length === 0);
+		let _ = d.length === 0 && u.length === 0 && (f === A$10 || f.length === 0);
 		return b$15`
       <div
         class="workspace"
-        ?hidden=${!!this.#zt}
+        ?hidden=${!!this.#Bt}
         data-pane=${this.activePane}
         data-chooser=${p ? `expanded` : `docked`}
         data-carrying=${String(this.#M?.active === !0 && !this.#M.cancelled)}
-        data-sidebar=${this.#pi ? `hidden` : `shown`}
+        data-sidebar=${this.#mi ? `hidden` : `shown`}
         data-contextual=${this.inspectorMode === void 0 ? `false` : `true`}
         data-library=${this.libraryOpen ? `open` : `closed`}
         data-panel-view=${this.panelView}
-        data-site-panel=${this.siteView ?? A$11}
-        data-panel-scope=${this.panelScopeId ?? A$11}
+        data-site-panel=${this.siteView ?? A$10}
+        data-panel-scope=${this.panelScopeId ?? A$10}
         @pointerdown=${(e) => {
-			e.pointerId === this.#gi && (this.#gi = void 0);
+			e.pointerId === this.#_i && (this.#_i = void 0);
 		}}
         @keydown=${(e) => {
-			this.#Ze(e);
+			this.#Qe(e);
 		}}
       >
-        <nav class="pane-switcher" aria-label=${this.#$i(`studio.shell/workspace-panels`)}>
+        <nav class="pane-switcher" aria-label=${this.#ea(`studio.shell/workspace-panels`)}>
           ${[
 			`canvas`,
 			`library`,
@@ -26165,32 +26154,32 @@ var KumweStudioElement = class extends i$26 {
 			this.activePane = e;
 		}}
               >
-                ${this.#$i(Qe[e])}
+                ${this.#ea(ai[e])}
               </button>`)}
         </nav>
-        ${this.#bt()} ${this.#pr()}
-        ${p ? b$15`<div class="chooser-shade" @click=${() => this.#V()}></div>` : A$11}
+        ${this.#xt()} ${this.#mr()}
+        ${p ? b$15`<div class="chooser-shade" @click=${() => this.#V()}></div>` : A$10}
         <aside
           @focusout=${(e) => {
-			this.#mi && e.relatedTarget instanceof Node && e.currentTarget instanceof HTMLElement && !e.currentTarget.contains(e.relatedTarget) && (this.#mi = !1, this.#hi = !1, this.requestUpdate());
+			this.#hi && e.relatedTarget instanceof Node && e.currentTarget instanceof HTMLElement && !e.currentTarget.contains(e.relatedTarget) && (this.#hi = !1, this.#gi = !1, this.requestUpdate());
 		}}
           class="panel library"
           id="library"
-          aria-label=${this.#$i(`studio.shell/palette-label`)}
+          aria-label=${this.#ea(`studio.shell/palette-label`)}
           @pointermove=${(e) => {
-			this.#kr(e);
-		}}
-          @pointerup=${(e) => {
 			this.#Ar(e);
 		}}
-          @pointercancel=${(e) => {
+          @pointerup=${(e) => {
 			this.#jr(e);
+		}}
+          @pointercancel=${(e) => {
+			this.#Mr(e);
 		}}
         >
           <div class="library-tools">
             <div class="library-heading">
-              <h2>${this.#$i(`studio.shell/palette-heading`)}</h2>
-              ${p ? b$15`<span class="chooser-count">${this.#$i(`studio.shell/chooser-count`, { count: String(m) })}</span>` : A$11}
+              <h2>${this.#ea(`studio.shell/palette-heading`)}</h2>
+              ${p ? b$15`<span class="chooser-count">${this.#ea(`studio.shell/chooser-count`, { count: String(m) })}</span>` : A$10}
               <button
                 type="button"
                 class="chooser-toggle"
@@ -26199,25 +26188,25 @@ var KumweStudioElement = class extends i$26 {
 		}}
               >
                 ${builderIcon(p ? `collapse` : `expand`)}
-                ${this.#$i(p ? `studio.shell/chooser-dock` : `studio.shell/chooser-expand`)}
+                ${this.#ea(p ? `studio.shell/chooser-dock` : `studio.shell/chooser-expand`)}
               </button>
               <button
                 type="button"
                 class="chooser-close"
-                title=${this.#$i(`studio.shell/chooser-close`)}
-                aria-label=${this.#$i(`studio.shell/chooser-close`)}
-                @click=${() => this.#Oi()}
+                title=${this.#ea(`studio.shell/chooser-close`)}
+                aria-label=${this.#ea(`studio.shell/chooser-close`)}
+                @click=${() => this.#ki()}
               >
                 ${builderIcon(`close`)}
               </button>
             </div>
             <label class="library-search">
               ${builderIcon(`search`)}
-              <span class="assistive">${this.#$i(`studio.shell/library-search`)}</span>
+              <span class="assistive">${this.#ea(`studio.shell/library-search`)}</span>
               <input
                 type="search"
-                placeholder=${this.#$i(`studio.shell/library-search`)}
-                aria-describedby=${this.pendingInsertDestination === void 0 ? A$11 : `library-destination`}
+                placeholder=${this.#ea(`studio.shell/library-search`)}
+                aria-describedby=${this.pendingInsertDestination === void 0 ? A$10 : `library-destination`}
                 .value=${this.libraryQuery}
                 @input=${(e) => {
 			e.currentTarget instanceof HTMLInputElement && (this.libraryQuery = e.currentTarget.value);
@@ -26227,22 +26216,22 @@ var KumweStudioElement = class extends i$26 {
             <div
               class="library-filters"
               role="group"
-              aria-label=${this.#$i(`studio.shell/library-filter`)}
+              aria-label=${this.#ea(`studio.shell/library-filter`)}
             >
-              ${Object.keys(ze).map((e) => e === `patterns` && c.length === 0 ? A$11 : b$15`<button
+              ${Object.keys(ir).map((e) => e === `patterns` && c.length === 0 ? A$10 : b$15`<button
                       type="button"
                       aria-pressed=${this.libraryFilter === e ? `true` : `false`}
                       @click=${() => {
 			this.#H(e);
 		}}
                     >
-                      ${this.#$i(ze[e])}
+                      ${this.#ea(ir[e])}
                     </button>`)}
             </div>
-            ${this.#dr()}
+            ${this.#fr()}
           </div>
           ${_ ? b$15`<p class="hint" role="status">
-                    ${this.#$i(`studio.shell/library-no-results`)}
+                    ${this.#ea(`studio.shell/library-no-results`)}
                   </p>
                   <button
                     class="library-reset"
@@ -26251,41 +26240,41 @@ var KumweStudioElement = class extends i$26 {
 			this.libraryQuery = ``, this.#H(`all`), this.shadowRoot?.querySelector(`.library-search input`)?.focus();
 		}}
                   >
-                    ${this.#$i(`studio.shell/library-reset`)}
-                  </button>` : this.#he() ? A$11 : b$15`<p class="hint library-guide">
+                    ${this.#ea(`studio.shell/library-reset`)}
+                  </button>` : this.#he() ? A$10 : b$15`<p class="hint library-guide">
                     <span class="library-drag" ?hidden=${this.canvasGeometry === void 0}
-                      >${this.#$i(`studio.shell/library-hint`)}</span
+                      >${this.#ea(`studio.shell/library-hint`)}</span
                     >
                     <span
                       class="library-tap"
                       data-measured=${String(this.canvasGeometry !== void 0)}
-                      >${this.#$i(`studio.shell/library-hint-small`)}</span
+                      >${this.#ea(`studio.shell/library-hint-small`)}</span
                     >
                   </p>`}
           <ul class="palette">
             ${d.map((e, t) => b$15`
-                ${p && (t === 0 || h(d[t - 1] ?? e) !== h(e)) ? b$15`<li class="chooser-group"><h3>${this.#$i(h(e))}</h3></li>` : A$11}
+                ${p && (t === 0 || h(d[t - 1] ?? e) !== h(e)) ? b$15`<li class="chooser-group"><h3>${this.#ea(h(e))}</h3></li>` : A$10}
                 <li>
                   <button
                     type="button"
                     class="palette-block"
                     data-block-type=${e.type}
                     ?disabled=${!this.#ge(e)}
-                    @click=${() => this.#zr(e)}
+                    @click=${() => this.#Br(e)}
                     @pointerdown=${(t) => {
-			this.#Or(t, e);
+			this.#kr(t, e);
 		}}
                   >
                     ${p ? builderIcon(e.type, `block-symbol`) : renderBlockPreview(e.type)}
                     ${Q(e.label)}
                   </button>
                 </li>
-                ${e.type === CORE_LAYOUT_BLOCK_TYPES.columns ? f : A$11}
+                ${e.type === CORE_LAYOUT_BLOCK_TYPES.columns ? f : A$10}
               `)}
-            ${d.some((e) => e.type === CORE_LAYOUT_BLOCK_TYPES.columns) ? A$11 : f}
+            ${d.some((e) => e.type === CORE_LAYOUT_BLOCK_TYPES.columns) ? A$10 : f}
           </ul>
-          ${u.length === 0 ? A$11 : b$15`
-                  <h2 class="pattern-heading">${this.#$i(`studio.shell/patterns-heading`)}</h2>
+          ${u.length === 0 ? A$10 : b$15`
+                  <h2 class="pattern-heading">${this.#ea(`studio.shell/patterns-heading`)}</h2>
                   <ul class="palette pattern-palette">
                     ${u.map((e) => b$15`
                         <li>
@@ -26293,13 +26282,13 @@ var KumweStudioElement = class extends i$26 {
                             type="button"
                             class="pattern-apply"
                             data-pattern-id=${e.id}
-                            ?disabled=${this.#ot(e) === void 0}
+                            ?disabled=${this.#st(e) === void 0}
                             @click=${() => {
-			this.#Rr() || this.#it(e);
+			this.#zr() || this.#at(e);
 		}}
                             @pointerdown=${(t) => {
 			let n = e.roots[0];
-			n !== void 0 && this.#Or(t, this.#ue(n), {
+			n !== void 0 && this.#kr(t, this.#ue(n), {
 				kind: `pattern`,
 				pattern: e
 			});
@@ -26315,145 +26304,145 @@ var KumweStudioElement = class extends i$26 {
 
         <aside
           class="panel outline"
-          aria-label=${this.#$i(`studio.shell/outline-heading`)}
+          aria-label=${this.#ea(`studio.shell/outline-heading`)}
           tabindex="0"
         >
-          ${this.#tn()} ${this.#Hn(`structure`)}
-          ${this.#zn(r)}
+          ${this.#nn()} ${this.#Un(`structure`)}
+          ${this.#Bn(r)}
           <div class="outline-tools">
             <details class="outline-keys">
-              <summary>${this.#$i(`studio.shell/outline-keys`)}</summary>
-              <p class="hint">${this.#$i(`studio.shell/outline-hint`)}</p>
+              <summary>${this.#ea(`studio.shell/outline-keys`)}</summary>
+              <p class="hint">${this.#ea(`studio.shell/outline-hint`)}</p>
             </details>
-            ${this.#Xt() ? A$11 : this.#rn()}
+            ${this.#Zt() ? A$10 : this.#in()}
           </div>
         </aside>
 
         <aside
           class="panel inspector"
-          aria-label=${this.#$i(`studio.shell/inspector-heading`)}
+          aria-label=${this.#ea(`studio.shell/inspector-heading`)}
           tabindex="-1"
         >
-          ${this.siteView ? this.#en() : this.#Hn(`details`)}
-          ${this.siteView ? A$11 : this.#vt()}
+          ${this.siteView ? this.#tn() : this.#Un(`details`)}
+          ${this.siteView ? A$10 : this.#yt()}
           <slot class="inspector-slot" name="contextual-inspector"></slot>
           <div
             class="inspector-default"
             ?hidden=${this.siteView !== void 0 || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`}
           >
-            ${a === void 0 ? b$15`<p>${this.#$i(`studio.shell/inspector-empty`)}</p>` : this.#an(a)}
+            ${a === void 0 ? b$15`<p>${this.#ea(`studio.shell/inspector-empty`)}</p>` : this.#on(a)}
           </div>
         </aside>
 
         <main
           class="canvas"
           tabindex="-1"
-          aria-label=${this.#$i(`studio.shell/canvas-label`)}
+          aria-label=${this.#ea(`studio.shell/canvas-label`)}
           data-empty=${r.length === 0 ? `true` : `false`}
-          data-viewport=${this.activeViewport?.id ?? A$11}
+          data-viewport=${this.activeViewport?.id ?? A$10}
           @pointermove=${(e) => {
-			this.#He(e);
-		}}
-          @pointerup=${(e) => {
 			this.#Ue(e);
 		}}
+          @pointerup=${(e) => {
+			this.#We(e);
+		}}
           @pointercancel=${(e) => {
-			this.#Ve(e);
+			this.#He(e);
 		}}
         >
           <div class="canvas-toolbar">
             <button
               class="sidebar-toggle"
               type="button"
-              aria-expanded=${String(!this.#pi)}
-              aria-label=${this.#$i(this.#pi ? `studio.shell/side-show` : `studio.shell/side-hide`)}
-              title=${this.#$i(this.#pi ? `studio.shell/side-show` : `studio.shell/side-hide`)}
+              aria-expanded=${String(!this.#mi)}
+              aria-label=${this.#ea(this.#mi ? `studio.shell/side-show` : `studio.shell/side-hide`)}
+              title=${this.#ea(this.#mi ? `studio.shell/side-show` : `studio.shell/side-hide`)}
               @click=${() => {
-			this.#pi = !this.#pi, this.requestUpdate();
+			this.#mi = !this.#mi, this.requestUpdate();
 		}}
             >
-              ${builderIcon(this.#pi ? `expand` : `collapse`)}
+              ${builderIcon(this.#mi ? `expand` : `collapse`)}
             </button>
-            ${this.#Lr()}
+            ${this.#Rr()}
             <button
               type="button"
               class="command-palette-toggle"
               aria-expanded=${this.paletteOpen === !0 ? `true` : `false`}
               @click=${(e) => {
-			this.#ea(e);
+			this.#ta(e);
 		}}
             >
-              ${builderIcon(`search`)} ${this.#$i(`studio.shell/command-palette-toggle`)}
+              ${builderIcon(`search`)} ${this.#ea(`studio.shell/command-palette-toggle`)}
             </button>
             <div
               class="toolbar"
               role="group"
-              aria-label=${this.#$i(`studio.shell/history-label`)}
+              aria-label=${this.#ea(`studio.shell/history-label`)}
             >
               <button
                 type="button"
-                title=${this.#$i(`studio.shell/undo`)}
+                title=${this.#ea(`studio.shell/undo`)}
                 ?disabled=${e?.canUndo !== !0 || t}
                 @click=${() => {
 			this.undo();
 		}}
               >
                 ${builderIcon(`undo`)}<span class="toolbar-label"
-                  >${this.#$i(`studio.shell/undo`)}</span
+                  >${this.#ea(`studio.shell/undo`)}</span
                 >
               </button>
               <button
                 type="button"
-                title=${this.#$i(`studio.shell/redo`)}
+                title=${this.#ea(`studio.shell/redo`)}
                 ?disabled=${e?.canRedo !== !0 || t}
                 @click=${() => {
 			this.redo();
 		}}
               >
                 ${builderIcon(`redo`)}<span class="toolbar-label"
-                  >${this.#$i(`studio.shell/redo`)}</span
+                  >${this.#ea(`studio.shell/redo`)}</span
                 >
               </button>
             </div>
-            ${this.#nr()}
+            ${this.#rr()}
           </div>
-          ${r.length === 0 && !this.#Mi() ? this.#ur() : A$11}
-          ${this.#rr()} ${this.#sr()} ${this.#St()}
-          ${r.length === 0 || this.#Mi() || this.#Ri() && this.previewBinding !== void 0 ? A$11 : b$15`<ul class="tree structural-canvas-fallback">
-                    ${r.map((e) => this.#yt(e))}
+          ${r.length === 0 && !this.#Ni() ? this.#dr() : A$10}
+          ${this.#ir()} ${this.#cr()} ${this.#Ct()}
+          ${r.length === 0 || this.#Ni() || this.#zi() && this.previewBinding !== void 0 ? A$10 : b$15`<ul class="tree structural-canvas-fallback">
+                    ${r.map((e) => this.#bt(e))}
                   </ul>`}
         </main>
 
         <section
           class="panel diagnostics"
           data-empty=${o.length === 0 ? `true` : `false`}
-          aria-label=${this.#$i(`studio.shell/diagnostics-heading`)}
+          aria-label=${this.#ea(`studio.shell/diagnostics-heading`)}
         >
-          <h2>${this.#$i(`studio.shell/diagnostics-heading`)}</h2>
+          <h2>${this.#ea(`studio.shell/diagnostics-heading`)}</h2>
           ${o.length === 0 ? b$15`<p class="diagnostics-empty">
-                  ${this.#$i(`studio.shell/diagnostics-empty`)}
+                  ${this.#ea(`studio.shell/diagnostics-empty`)}
                 </p>` : b$15`<ul class="diagnostics-list">
-                  ${o.map((e) => this.#xt(e))}
+                  ${o.map((e) => this.#St(e))}
                 </ul>`}
         </section>
 
-        <footer class="statusbar" aria-label=${this.#$i(`studio.shell/status-label`)}>
-          ${e === void 0 ? A$11 : b$15`<span class="save-state" data-dirty=${e.dirty ? `true` : `false`}>
-                  ${this.#$i(e.dirty ? `studio.shell/save-state-unsaved` : `studio.shell/save-state-saved`)}
+        <footer class="statusbar" aria-label=${this.#ea(`studio.shell/status-label`)}>
+          ${e === void 0 ? A$10 : b$15`<span class="save-state" data-dirty=${e.dirty ? `true` : `false`}>
+                  ${this.#ea(e.dirty ? `studio.shell/save-state-unsaved` : `studio.shell/save-state-saved`)}
                 </span>`}
           <p class="assistive" aria-live="polite">${this.announcement ?? ``}</p>
         </footer>
       </div>
-      ${this.#qt()}
+      ${this.#Jt()}
     `;
 	}
 	#B() {
-		this.#mi = !this.#Ai(), this.requestUpdate(), this.updateComplete.then(() => {
-			this.#mi && this.shadowRoot?.querySelector(`.library-search input`)?.focus();
+		this.#hi = !this.#ji(), this.requestUpdate(), this.updateComplete.then(() => {
+			this.#hi && this.shadowRoot?.querySelector(`.library-search input`)?.focus();
 		});
 	}
 	#V() {
-		this.#hi = !1, this.#mi = !1, this.requestUpdate(), this.updateComplete.then(() => {
+		this.#gi = !1, this.#hi = !1, this.requestUpdate(), this.updateComplete.then(() => {
 			this.shadowRoot?.querySelector(`.library-search input`)?.focus();
 		});
 	}
@@ -26473,8 +26462,8 @@ var KumweStudioElement = class extends i$26 {
 			this.#K(`studio.shell/announce-name-required`);
 			return;
 		}
-		let a = this.#ut(r.value, i);
-		a !== void 0 && this.#qi(e, i, a.value, t) && (n.value = ``, r.value = ``);
+		let a = this.#dt(r.value, i);
+		a !== void 0 && this.#Ji(e, i, a.value, t) && (n.value = ``, r.value = ``);
 	}
 	#G(e) {
 		let t = this.shadowRoot?.querySelector(`input.inspector-add-property-name`) ?? null, n = this.shadowRoot?.querySelector(`input.inspector-add-property-value`) ?? null;
@@ -26484,8 +26473,8 @@ var KumweStudioElement = class extends i$26 {
 			this.#K(`studio.shell/announce-name-required`);
 			return;
 		}
-		let i = this.#ut(n.value, r);
-		i !== void 0 && this.#qi(e, r, i.value, void 0) && (t.value = ``, n.value = ``);
+		let i = this.#dt(n.value, r);
+		i !== void 0 && this.#Ji(e, r, i.value, void 0) && (t.value = ``, n.value = ``);
 	}
 	#K(e, t) {
 		this.announcement = messageText(e, this.messages, t), this.#u = !0;
@@ -26497,15 +26486,15 @@ var KumweStudioElement = class extends i$26 {
 		return n === void 0 ? e.sizeRoles?.[t] : e.responsiveSizeRoles?.[t]?.[n.id];
 	}
 	#Y(e) {
-		return this.#$i(Ue[e]);
+		return this.#ea(cr[e]);
 	}
 	#X() {
 		let e = this.#j;
-		if (e !== void 0) return this.#j = void 0, this.#gi = e.pointerId, this.#br(e), e.active && this.#K(`studio.shell/announce-drag-cancelled`, { label: e.label }), this.requestUpdate(), !0;
+		if (e !== void 0) return this.#j = void 0, this.#_i = e.pointerId, this.#xr(e), e.active && this.#K(`studio.shell/announce-drag-cancelled`, { label: e.label }), this.requestUpdate(), !0;
 		let t = this.#M;
-		if (t !== void 0 && !t.cancelled) return this.#gi = t.pointerId, t.cancelled = !0, delete t.target, this.#Nr(t), t.active && this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }), this.requestUpdate(), !0;
+		if (t !== void 0 && !t.cancelled) return this.#_i = t.pointerId, t.cancelled = !0, delete t.target, this.#Pr(t), t.active && this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }), this.requestUpdate(), !0;
 		let n = this.#g;
-		return n !== void 0 && (this.#g = void 0, this.#ht(n), n.active && this.#K(`studio.shell/announce-drag-cancelled`, { label: n.label }), this.requestUpdate(), !0);
+		return n !== void 0 && (this.#g = void 0, this.#gt(n), n.active && this.#K(`studio.shell/announce-drag-cancelled`, { label: n.label }), this.requestUpdate(), !0);
 	}
 	#Z() {
 		let e = this.shadowRoot?.activeElement;
@@ -26534,14 +26523,14 @@ var KumweStudioElement = class extends i$26 {
 		if (n === void 0 || r === void 0 || !this.#_e(e, `studio.command/remove-node`)) return;
 		let i = findOutlineLocation(r.roots, e.id);
 		if (i === void 0) return;
-		let a = i.index > 0 ? i.collection[i.index - 1]?.id : void 0, o = i.parentNodeId, s = this.#Be(e), c = { position: i.index };
+		let a = i.index > 0 ? i.collection[i.index - 1]?.id : void 0, o = i.parentNodeId, s = this.#Ve(e), c = { position: i.index };
 		i.parentNodeId !== void 0 && i.slot !== void 0 && (c.parentNodeId = i.parentNodeId, c.slot = i.slot);
 		let l = structuredClone(i.node), u = {
 			...this.#$(r, n),
 			payload: { nodeId: e.id },
 			type: `studio.command/remove-node`
 		};
-		if (this.#Jr(u)) {
+		if (this.#Yr(u)) {
 			this.#F.push({
 				destination: c,
 				label: s,
@@ -26550,12 +26539,12 @@ var KumweStudioElement = class extends i$26 {
 			let e = this.configuration?.session.limits.maxHistoryEntries ?? 100;
 			this.#F.length > e && this.#F.splice(0, this.#F.length - e);
 			let n = a ?? o ?? this.document?.roots[0]?.id;
-			!t && n !== void 0 && (this.#Yr(n), this.#C = n), this.#K(`studio.shell/announce-deleted`, { label: s });
+			!t && n !== void 0 && (this.#Xr(n), this.#C = n), this.#K(`studio.shell/announce-deleted`, { label: s });
 		}
 	}
 	#ne() {
 		let e = this.#R, t = this.document, n = this.#re(), r = n === void 0 ? void 0 : this.#ie(n);
-		if (e === void 0 || t === void 0 || n === void 0 || r === void 0 || !this.#mt(`studio.command/restore-node`)) return;
+		if (e === void 0 || t === void 0 || n === void 0 || r === void 0 || !this.#ht(`studio.command/restore-node`)) return;
 		let i = {
 			...this.#$(t, e),
 			payload: {
@@ -26564,7 +26553,7 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/restore-node`
 		};
-		this.#Jr(i) && (this.#F.splice(this.#F.lastIndexOf(n), 1), this.#Yr(n.node.id), this.#C = n.node.id, this.#K(`studio.shell/announce-restored`, { label: n.label }));
+		this.#Yr(i) && (this.#F.splice(this.#F.lastIndexOf(n), 1), this.#Xr(n.node.id), this.#C = n.node.id, this.#K(`studio.shell/announce-restored`, { label: n.label }));
 	}
 	#re() {
 		let e = this.document;
@@ -26608,7 +26597,7 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/duplicate-node`
 		};
-		this.#Jr(a) && (this.#Yr(i), this.#C = i, this.#K(`studio.shell/announce-duplicated`, { label: this.#Be(e) }));
+		this.#Yr(a) && (this.#Xr(i), this.#C = i, this.#K(`studio.shell/announce-duplicated`, { label: this.#Ve(e) }));
 	}
 	#oe(e) {
 		this.dispatchEvent(new CustomEvent(`studio-document-change`, {
@@ -26618,7 +26607,7 @@ var KumweStudioElement = class extends i$26 {
 		}));
 	}
 	#se() {
-		let e = (this.paletteFilter ?? ``).trim().toLowerCase(), t = this.#ct();
+		let e = (this.paletteFilter ?? ``).trim().toLowerCase(), t = this.#lt();
 		return e.length === 0 ? t : t.filter((t) => t.label.toLowerCase().includes(e));
 	}
 	#ce() {
@@ -26662,10 +26651,10 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/insert-node`
 		};
-		this.#Jr(c) && this.#me(o, Q(e.label));
+		this.#Yr(c) && this.#me(o, Q(e.label));
 	}
 	#me(e, t) {
-		this.#hi && this.#mi && (this.libraryOpen = !1), this.#Yr(e), this.activePane = `canvas`, this.#C = e, this.#K(`studio.shell/announce-inserted`, { label: t }), this.#Oe();
+		this.#gi && this.#hi && (this.libraryOpen = !1), this.#Xr(e), this.activePane = `canvas`, this.#C = e, this.#K(`studio.shell/announce-inserted`, { label: t }), this.#Oe();
 	}
 	#he() {
 		return this.configuration?.session.sessionState === `read-only` || this.#R?.sessionState === `read-only`;
@@ -26674,7 +26663,7 @@ var KumweStudioElement = class extends i$26 {
 		return this.#Se(e) !== void 0;
 	}
 	#_e(e, t) {
-		if (!this.#mt(t)) return !1;
+		if (!this.#ht(t)) return !1;
 		if (this.#R?.mode !== `hybrid`) return !0;
 		let n = this.document;
 		if (n === void 0) return !1;
@@ -26686,7 +26675,7 @@ var KumweStudioElement = class extends i$26 {
 		return t !== `studio.command/duplicate-node` || a?.includes(e.type) !== !1;
 	}
 	#ve(e) {
-		if (!this.#mt(`studio.command/insert-node`)) return;
+		if (!this.#ht(`studio.command/insert-node`)) return;
 		let t = this.document;
 		if (t === void 0) return;
 		let n = this.selectedNodeId === void 0 ? void 0 : findOutlineLocation(t.roots, this.selectedNodeId)?.node, r = n === void 0 ? void 0 : this.#ue(n);
@@ -26700,7 +26689,7 @@ var KumweStudioElement = class extends i$26 {
 	}
 	#ye(e, t) {
 		let n = this.document?.roots, r = this.#be(t);
-		return n !== void 0 && this.#mt(`studio.command/insert-node`) && isDestinationCurrent(n, t) && (t.parentNodeId === void 0 ? this.#R?.mode !== `hybrid` : r !== void 0 && this.#xe(r.parent, r.slot, e));
+		return n !== void 0 && this.#ht(`studio.command/insert-node`) && isDestinationCurrent(n, t) && (t.parentNodeId === void 0 ? this.#R?.mode !== `hybrid` : r !== void 0 && this.#xe(r.parent, r.slot, e));
 	}
 	#be(e) {
 		let { parentNodeId: t } = e, n = t === void 0 ? void 0 : findOutlineLocation(this.document?.roots ?? [], t)?.node, r = n === void 0 ? void 0 : this.#ue(n)?.slots.find((t) => t.id === e.slot);
@@ -26744,30 +26733,30 @@ var KumweStudioElement = class extends i$26 {
 		return t.add(r), r;
 	}
 	#Oe() {
-		this.#hi = !1, this.#mi && (this.#mi = !1, this.requestUpdate()), this.pendingInsertDestination = void 0;
+		this.#gi = !1, this.#hi && (this.#hi = !1, this.requestUpdate()), this.pendingInsertDestination = void 0;
 	}
 	#ke(e) {
 		let t = this.#w, n = destinationEntries(this.document?.roots ?? [], e);
 		return t !== void 0 && n?.length === t.length && n.every((e, n) => e === t[n]);
 	}
 	#Ae(e) {
-		let t = this.document?.roots;
-		if (t === void 0) return;
-		let n, r;
-		if (e.parentNodeId === void 0 || e.slot === void 0) n = this.#$i(`studio.shell/chooser-page`), r = t.length;
-		else {
-			let i = findOutlineLocation(t, e.parentNodeId)?.node;
-			if (i === void 0) return;
-			n = this.#$i(`studio.shell/move-slot-collection`, {
-				parent: `${this.#Be(i)} (${i.id})`,
-				slot: this.#je(i, e.slot)
-			}), r = i.slots[e.slot]?.length ?? 0;
+		let t = this.document?.roots, n, r;
+		if (t !== void 0) {
+			if (e.parentNodeId === void 0 || e.slot === void 0) n = this.#ea(`studio.shell/chooser-page`), r = t.length;
+			else {
+				let i = findOutlineLocation(t, e.parentNodeId)?.node;
+				if (i === void 0) return;
+				n = this.#ea(`studio.shell/move-slot-collection`, {
+					parent: `${this.#Ve(i)} (${i.id})`,
+					slot: this.#je(i, e.slot)
+				}), r = i.slots[e.slot]?.length ?? 0;
+			}
+			return this.#ea(`studio.shell/move-destination-option`, {
+				collection: n,
+				count: String(r + 1),
+				position: String(e.position + 1)
+			});
 		}
-		return this.#$i(`studio.shell/move-destination-option`, {
-			collection: n,
-			count: String(r + 1),
-			position: String(e.position + 1)
-		});
 	}
 	#je(e, t) {
 		let n = this.#ue(e)?.slots.find((e) => e.id === t);
@@ -26803,11 +26792,11 @@ var KumweStudioElement = class extends i$26 {
 			payload: c,
 			type: `studio.command/reorder-children`
 		};
-		this.#Jr(l) && (this.#C = e.id, this.#K(t === -1 ? `studio.shell/announce-moved-up` : `studio.shell/announce-moved-down`, { label: this.#Be(e) }));
+		this.#Yr(l) && (this.#C = e.id, this.#K(t === -1 ? `studio.shell/announce-moved-up` : `studio.shell/announce-moved-down`, { label: this.#Ve(e) }));
 	}
 	#Fe(e) {
 		let t = this.document, n = t === void 0 ? void 0 : findOutlineLocation(t.roots, e.id);
-		if (t === void 0 || n === void 0 || !this.#mt(`studio.command/move-node`)) return [];
+		if (t === void 0 || n === void 0 || !this.#ht(`studio.command/move-node`)) return [];
 		let r = [];
 		for (let t of this.#Ie(e)) {
 			let i = n.parentNodeId === t.parentNodeId && n.slot === t.slot, a = t.collection.filter((t) => t.id !== e.id);
@@ -26818,7 +26807,7 @@ var KumweStudioElement = class extends i$26 {
 				let c = {
 					destination: s,
 					id: `${t.parentNodeId ?? `document`}--${t.slot ?? `roots`}--${o}`,
-					label: this.#$i(`studio.shell/move-destination-option`, {
+					label: this.#ea(`studio.shell/move-destination-option`, {
 						collection: t.label,
 						count: String(a.length + 1),
 						position: String(o + 1)
@@ -26838,7 +26827,7 @@ var KumweStudioElement = class extends i$26 {
 		if (t === void 0) return [];
 		let n = [{
 			collection: t.roots,
-			label: this.#$i(`studio.shell/document-roots`),
+			label: this.#ea(`studio.shell/document-roots`),
 			specificity: 0
 		}], r = t.roots.map((e) => ({
 			node: e,
@@ -26854,8 +26843,8 @@ var KumweStudioElement = class extends i$26 {
 			})));
 			for (let t of o?.slots ?? []) t.accepts.types.includes(e.type) && n.push({
 				collection: i.slots[t.id] ?? [],
-				label: this.#$i(`studio.shell/move-slot-collection`, {
-					parent: `${this.#Be(i)} (${i.id})`,
+				label: this.#ea(`studio.shell/move-slot-collection`, {
+					parent: `${this.#Ve(i)} (${i.id})`,
 					slot: Q(t.label)
 				}),
 				parentNodeId: i.id,
@@ -26867,7 +26856,7 @@ var KumweStudioElement = class extends i$26 {
 	}
 	#Le(e, t) {
 		let n = this.document, r = n === void 0 ? void 0 : findOutlineLocation(n.roots, e.id);
-		if (n === void 0 || r === void 0 || !this.#mt(`studio.command/move-node`)) return !1;
+		if (n === void 0 || r === void 0 || !this.#ht(`studio.command/move-node`)) return !1;
 		let i = t.parentNodeId;
 		if (i === e.id || i !== void 0 && findAncestry([e], i).length > 0) return !1;
 		let a = r.parentNodeId === t.parentNodeId && r.slot === t.slot;
@@ -26890,55 +26879,67 @@ var KumweStudioElement = class extends i$26 {
 		return l === void 0 || !this.#Me(l, r.slot) ? !1 : (o.authoring.slots?.[t.slot]?.allowedBlocks ?? o.authoring.allowedBlocks)?.includes(e.type) !== !1;
 	}
 	#Re(e, t) {
-		let n = this.#R, r = this.document;
-		if (n === void 0 || r === void 0 || !this.#Le(e, t.destination)) return;
-		let i;
-		if (t.order === void 0) i = {
-			...this.#$(r, n),
-			payload: {
-				destination: structuredClone(t.destination),
-				nodeId: e.id
-			},
-			type: `studio.command/move-node`
-		};
-		else {
-			let e = { order: [...t.order] };
-			t.destination.parentNodeId !== void 0 && t.destination.slot !== void 0 && (e.parentNodeId = t.destination.parentNodeId, e.slot = t.destination.slot), i = {
+		let n = this.#R, r = this.document, i;
+		if (n !== void 0 && r !== void 0 && this.#Le(e, t.destination)) {
+			if (t.order === void 0) i = {
 				...this.#$(r, n),
-				payload: e,
-				type: `studio.command/reorder-children`
+				payload: {
+					destination: structuredClone(t.destination),
+					nodeId: e.id
+				},
+				type: `studio.command/move-node`
 			};
+			else {
+				let e = { order: [...t.order] };
+				t.destination.parentNodeId !== void 0 && t.destination.slot !== void 0 && (e.parentNodeId = t.destination.parentNodeId, e.slot = t.destination.slot), i = {
+					...this.#$(r, n),
+					payload: e,
+					type: `studio.command/reorder-children`
+				};
+			}
+			this.#Yr(i) && (this.#Xr(e.id), this.#C = e.id, this.#K(`studio.shell/announce-moved-to`, {
+				destination: t.label,
+				label: this.#Ve(e)
+			}));
 		}
-		this.#Jr(i) && (this.#Yr(e.id), this.#C = e.id, this.#K(`studio.shell/announce-moved-to`, {
-			destination: t.label,
-			label: this.#Be(e)
-		}));
 	}
 	#ze(e, t) {
 		let n = [...this.shadowRoot?.querySelectorAll(`button.outline-entry`) ?? []], r = n.findIndex((t) => t === e);
 		r !== -1 && n[r + t]?.focus();
 	}
 	#Be(e) {
-		let t = this.#ue(e), n = t === void 0 ? e.type : Q(t.label), r = columnPosition(this.document?.roots ?? [], e.id);
-		return r === void 0 ? n : this.#$i(`studio.shell/outline-column-of`, {
-			count: String(r.count),
-			label: n,
-			position: String(r.position)
-		});
+		let t = e.bindings.value?.source;
+		if (t?.kind !== `entry-field` || !this.localCanvasContext?.renderContext?.localFields?.some(({ type: t, version: n }) => t === e.type && n === e.version)) return;
+		let n = this.contentModel?.fields, r;
+		for (let e of t.fieldPath) {
+			if (!(r = n?.find((t) => t.id === e)) || r.authoring?.hidden) return;
+			n = r.fields;
+		}
+		return r && Q(r.label);
 	}
 	#Ve(e) {
-		this.#g?.pointerId === e.pointerId && this.#X();
+		let t = this.#Be(e);
+		if (t) return t;
+		let n = this.#ue(e), r = n === void 0 ? e.type : Q(n.label), i = columnPosition(this.document?.roots ?? [], e.id);
+		return i === void 0 ? r : this.#ea(`studio.shell/outline-column-of`, {
+			count: String(i.count),
+			label: r,
+			position: String(i.position)
+		});
 	}
 	#He(e) {
-		let t = this.#g;
-		if (t === void 0 || e.pointerId !== t.pointerId) return;
-		t.active = !0;
-		let n = this.#Wr(e, t);
-		n !== void 0 && (t.targetIndex = n), this.requestUpdate();
+		this.#g?.pointerId === e.pointerId && this.#X();
 	}
 	#Ue(e) {
 		let t = this.#g;
-		if (t === void 0 || e.pointerId !== t.pointerId || (this.#g = void 0, this.#ht(t), !t.active)) return;
+		if (t === void 0 || e.pointerId !== t.pointerId) return;
+		t.active = !0;
+		let n = this.#Gr(e, t);
+		n !== void 0 && (t.targetIndex = n), this.requestUpdate();
+	}
+	#We(e) {
+		let t = this.#g;
+		if (t === void 0 || e.pointerId !== t.pointerId || (this.#g = void 0, this.#gt(t), !t.active)) return;
 		if (this.requestUpdate(), t.targetIndex === t.sourceIndex) {
 			this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label });
 			return;
@@ -26955,20 +26956,20 @@ var KumweStudioElement = class extends i$26 {
 			payload: s,
 			type: `studio.command/reorder-children`
 		};
-		this.#Jr(c) && (this.#Yr(t.nodeId), this.#K(`studio.shell/announce-dropped`, {
+		this.#Yr(c) && (this.#Xr(t.nodeId), this.#K(`studio.shell/announce-dropped`, {
 			count: String(t.order.length),
 			label: t.label,
 			position: String(t.targetIndex + 1)
 		}));
 	}
-	#We(e, t) {
+	#Ge(e, t) {
 		let n = this.document;
 		if (n === void 0 || this.#R === void 0 || !this.#_e(t, `studio.command/reorder-children`) || e.button !== 0 || this.#g !== void 0) return;
 		let r = findOutlineLocation(n.roots, t.id);
 		if (r === void 0 || r.collection.length < 2) return;
 		let i = {
 			active: !1,
-			label: this.#Be(t),
+			label: this.#Ve(t),
 			nodeId: t.id,
 			order: r.collection.map((e) => e.id),
 			pointerId: e.pointerId,
@@ -26985,44 +26986,44 @@ var KumweStudioElement = class extends i$26 {
 		}
 		this.#g = i;
 	}
-	#Ge(e, t, n, r) {
+	#Ke(e, t, n, r) {
 		let i = e.currentTarget;
 		if (i instanceof HTMLInputElement) {
 			if (e.key === `Enter`) {
 				e.preventDefault();
-				let a = this.#ut(i.value, n);
+				let a = this.#dt(i.value, n);
 				if (a === void 0) return;
-				this.#qi(t, n, a.value, r);
+				this.#Ji(t, n, a.value, r);
 				let o = this.#ee(t.id) ?? t;
-				i.value = this.#Vi(o, n, r);
+				i.value = this.#Hi(o, n, r);
 			} else if (e.key === `Escape`) {
 				e.preventDefault(), e.stopPropagation();
 				let a = this.#ee(t.id) ?? t;
-				i.value = this.#Vi(a, n, r), this.#K(`studio.shell/announce-edit-cancelled`, { property: n });
+				i.value = this.#Hi(a, n, r), this.#K(`studio.shell/announce-edit-cancelled`, { property: n });
 			}
-		}
-	}
-	#Ke(e, t, n) {
-		let r = e.currentTarget;
-		if (!(r instanceof HTMLSelectElement)) return;
-		let i = r.value, a = this.#Yi();
-		if (i.length !== 0 && i !== this.#J(t, n, a) && !this.#Ji(t, n, i)) {
-			let e = this.#ee(t.id) ?? t;
-			r.value = this.#J(e, n, a) ?? ``;
 		}
 	}
 	#qe(e, t, n) {
 		let r = e.currentTarget;
+		if (!(r instanceof HTMLSelectElement)) return;
+		let i = r.value, a = this.#Xi();
+		if (i.length !== 0 && i !== this.#J(t, n, a) && !this.#Yi(t, n, i)) {
+			let e = this.#ee(t.id) ?? t;
+			r.value = this.#J(e, n, a) ?? ``;
+		}
+	}
+	#Je(e, t, n) {
+		let r = e.currentTarget;
 		if (!(r instanceof HTMLInputElement)) return;
-		let i = this.#Yi();
+		let i = this.#Xi();
 		if (e.key === `Enter`) {
 			e.preventDefault();
 			let a = r.value.trim();
-			if (!Ze(a)) {
+			if (!ii(a)) {
 				this.#K(`studio.shell/announce-size-role-invalid`, { axis: this.#Y(n) });
 				return;
 			}
-			this.#Ji(t, n, a);
+			this.#Yi(t, n, a);
 			let o = this.#ee(t.id) ?? t;
 			r.value = this.#J(o, n, i) ?? ``;
 		} else if (e.key === `Escape`) {
@@ -27031,9 +27032,9 @@ var KumweStudioElement = class extends i$26 {
 			r.value = this.#J(a, n, i) ?? ``, this.#K(`studio.shell/announce-edit-cancelled`, { property: this.#Y(n) });
 		}
 	}
-	#Je(e, t) {
+	#Ye(e, t) {
 		if (e.key === ` `) {
-			e.preventDefault(), this.#Un = t.id, this.requestUpdate(), this.#Yr(t.id);
+			e.preventDefault(), this.#Wn = t.id, this.requestUpdate(), this.#Xr(t.id);
 			return;
 		}
 		if (e.key === `ArrowUp` || e.key === `ArrowDown`) {
@@ -27043,59 +27044,58 @@ var KumweStudioElement = class extends i$26 {
 			return;
 		}
 		let n = e.altKey || e.ctrlKey || e.metaKey || e.shiftKey;
-		e.key === `ArrowRight` && !n ? (e.preventDefault(), hasListedChildren(t) ? this.#ai(t.id) : this.#Fr(t.id)) : e.key === `ArrowLeft` && !n ? this.panelScopeId !== void 0 && (e.preventDefault(), this.#oi()) : e.key === `Delete` ? (e.preventDefault(), this.#te(t)) : (e.key === `d` || e.key === `D`) && (e.ctrlKey || e.metaKey) && (e.preventDefault(), this.#ae(t));
-	}
-	#Ye(e) {
-		if (e.key !== `ArrowUp` && e.key !== `ArrowDown`) return;
-		e.preventDefault();
-		let t = this.#lt(), n = t.findIndex((t) => t === e.currentTarget);
-		n !== -1 && (e.key === `ArrowDown` ? t[n + 1]?.focus() : n === 0 ? this.shadowRoot?.querySelector(`.command-palette input`)?.focus() : t[n - 1]?.focus());
+		e.key === `ArrowRight` && !n ? (e.preventDefault(), hasListedChildren(t) ? this.#oi(t.id) : this.#Ir(t.id)) : e.key === `ArrowLeft` && !n ? this.panelScopeId !== void 0 && (e.preventDefault(), this.#si()) : e.key === `Delete` ? (e.preventDefault(), this.#te(t)) : (e.key === `d` || e.key === `D`) && (e.ctrlKey || e.metaKey) && (e.preventDefault(), this.#ae(t));
 	}
 	#Xe(e) {
-		if (e.key === `ArrowDown`) e.preventDefault(), this.#lt()[0]?.focus();
+		if (e.key !== `ArrowUp` && e.key !== `ArrowDown`) return;
+		e.preventDefault();
+		let t = this.#ut(), n = t.findIndex((t) => t === e.currentTarget);
+		n !== -1 && (e.key === `ArrowDown` ? t[n + 1]?.focus() : n === 0 ? this.shadowRoot?.querySelector(`.command-palette input`)?.focus() : t[n - 1]?.focus());
+	}
+	#Ze(e) {
+		if (e.key === `ArrowDown`) e.preventDefault(), this.#ut()[0]?.focus();
 		else if (e.key === `Enter`) {
 			e.preventDefault();
 			let t = this.#se().find((e) => !e.disabled);
-			t !== void 0 && this.#qr(t);
+			t !== void 0 && this.#Jr(t);
 		}
 	}
-	#Ze(e) {
-		if ((e.key === `k` || e.key === `K`) && (e.ctrlKey || e.metaKey)) e.preventDefault(), this.#ea(e);
+	#Qe(e) {
+		if ((e.key === `k` || e.key === `K`) && (e.ctrlKey || e.metaKey)) e.preventDefault(), this.#ta(e);
 		else if (e.key === `Escape`) {
 			if (this.#X()) {
 				e.preventDefault();
 				return;
 			}
-			if (this.paletteOpen === !0 && (e.preventDefault(), this.#Q(!0)), !e.defaultPrevented && this.#Qe(e)) {
-				e.preventDefault(), this.#mi && this.#V(), this.#Oe();
+			if (this.paletteOpen === !0 && (e.preventDefault(), this.#Q(!0)), !e.defaultPrevented && this.#$e(e)) {
+				e.preventDefault(), this.#hi && this.#V(), this.#Oe();
 				return;
 			}
-			if (e.defaultPrevented || this.inspectorMode === `content` || this.inspectorMode === `model` || this.#Ci(e) === null) return;
-			this.panelView === `details` ? (e.preventDefault(), this.#bi()) : this.panelScopeId !== void 0 && (e.preventDefault(), this.#oi());
+			if (e.defaultPrevented || this.inspectorMode === `content` || this.inspectorMode === `model` || this.#wi(e) === null) return;
+			this.panelView === `details` ? (e.preventDefault(), this.#xi()) : this.panelScopeId !== void 0 && (e.preventDefault(), this.#si());
 		}
 	}
-	#Qe(e) {
-		if (this.pendingInsertDestination === void 0 && !this.#mi) return !1;
+	#$e(e) {
+		if (this.pendingInsertDestination === void 0 && !this.#hi) return !1;
 		let t = e.composedPath()[0];
 		return !(t instanceof Element) || this.shadowRoot?.querySelector(`aside.library`)?.contains(t) !== !0 ? !1 : !(t instanceof HTMLInputElement && t.value !== ``);
 	}
-	#$e() {
+	#et() {
 		return [...this.viewports ?? this.theme?.viewports ?? []].sort((e, t) => e.order - t.order);
 	}
-	#et() {
+	#tt() {
 		return this.designControls ?? this.theme?.designControls;
 	}
-	#tt() {
+	#nt() {
 		let e = this.activeViewport;
 		return e === void 0 || e.base ? void 0 : e;
 	}
-	#nt(e, t) {
+	#rt(e, t) {
 		return e.propertyControls?.find((e) => e.control.endsWith(`/${t.id}`))?.property ?? t.id;
 	}
-	#rt(e, t) {
-		let n = this.document, r = this.#R, i = this.theme;
-		if (n === void 0 || r === void 0 || i === void 0 || !this.#mt(`studio.command/batch`)) return;
-		let a;
+	#it(e, t) {
+		let n = this.document, r = this.#R, i = this.theme, a;
+		if (n === void 0 || r === void 0 || i === void 0 || !this.#ht(`studio.command/batch`)) return;
 		try {
 			a = recipeSelectionOperations(e, i, t);
 		} catch (e) {
@@ -27107,18 +27107,18 @@ var KumweStudioElement = class extends i$26 {
 			payload: { operations: a },
 			type: `studio.command/batch`
 		};
-		if (!this.#Jr(o)) return;
+		if (!this.#Yr(o)) return;
 		let s = i.recipes.find((e) => e.id === t);
 		this.#K(`studio.shell/announce-recipe-applied`, { recipe: s === void 0 ? t : Q(s.label) });
 	}
-	#it(e, t) {
-		let n = this.#R, r = this.document, i = this.#ot(e, t);
+	#at(e, t) {
+		let n = this.#R, r = this.document, i = this.#st(e, t);
 		if (n === void 0 || r === void 0 || i === void 0) return;
 		let a = {
 			...this.#$(r, n),
 			payload: {
 				destination: i,
-				idMap: this.#at(e),
+				idMap: this.#ot(e),
 				nodes: structuredClone(e.roots),
 				pattern: {
 					id: e.id,
@@ -27128,13 +27128,13 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/apply-pattern`
 		};
-		if (this.#Jr(a)) {
-			this.#hi && this.#mi && (this.libraryOpen = !1), this.#Oe();
+		if (this.#Yr(a)) {
+			this.#gi && this.#hi && (this.libraryOpen = !1), this.#Oe();
 			let t = a.payload.idMap[e.roots[0]?.id ?? ``];
-			t !== void 0 && (this.#Yr(t), this.activePane = `canvas`, this.#C = t), this.#K(`studio.shell/announce-pattern-applied`, { pattern: Q(e.label) });
+			t !== void 0 && (this.#Xr(t), this.activePane = `canvas`, this.#C = t), this.#K(`studio.shell/announce-pattern-applied`, { pattern: Q(e.label) });
 		}
 	}
-	#at(e) {
+	#ot(e) {
 		let t = collectDocumentIds(this.document?.roots ?? []), n = {}, r = [...e.roots];
 		for (; r.length > 0;) {
 			let e = r.shift();
@@ -27151,8 +27151,8 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return n;
 	}
-	#ot(e, t = this.pendingInsertDestination) {
-		if (!this.#mt(`studio.command/apply-pattern`) || e.roots.length === 0) return;
+	#st(e, t = this.pendingInsertDestination) {
+		if (!this.#ht(`studio.command/apply-pattern`) || e.roots.length === 0) return;
 		let n = this.#ce(), r = [...e.roots];
 		for (; r.length > 0;) {
 			let e = r.pop();
@@ -27161,7 +27161,7 @@ var KumweStudioElement = class extends i$26 {
 		}
 		let i = this.document;
 		if (i === void 0) return;
-		if (t !== void 0) return this.#st(e, t) ? t : void 0;
+		if (t !== void 0) return this.#ct(e, t) ? t : void 0;
 		let a = this.selectedNodeId === void 0 ? void 0 : findOutlineLocation(i.roots, this.selectedNodeId)?.node, o = a === void 0 ? void 0 : this.#ue(a);
 		if (a !== void 0 && o !== void 0) for (let t of o.slots) {
 			let n = a.slots[t.id] ?? [];
@@ -27173,42 +27173,42 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return this.#R?.mode === `hybrid` ? void 0 : { position: i.roots.length };
 	}
-	#st(e, t) {
+	#ct(e, t) {
 		let n = this.#ce(), r = this.#be(t);
 		return e.roots.every((e) => {
 			let r = n.find((t) => t.type === e.type && t.version === e.version);
 			return r !== void 0 && this.#ye(r, t);
 		}) && (t.parentNodeId === void 0 || r !== void 0 && (r.parent.slots[r.slot.id]?.length ?? 0) + e.roots.length <= r.slot.maximum);
 	}
-	#ct() {
+	#lt() {
 		let e = this.#R, t = this.document, n = this.#he(), r = [], i = t === void 0 || this.selectedNodeId === void 0 ? void 0 : findOutlineLocation(t.roots, this.selectedNodeId);
 		if (i !== void 0) {
 			let e = i.node, t = i.index === 0, n = i.index === i.collection.length - 1;
 			r.push({
 				disabled: !this.#_e(e, `studio.command/reorder-children`) || t,
 				id: `move-up`,
-				label: this.#$i(`studio.shell/move-up`),
+				label: this.#ea(`studio.shell/move-up`),
 				run: () => {
 					this.#Pe(e, -1);
 				}
 			}, {
 				disabled: !this.#_e(e, `studio.command/reorder-children`) || n,
 				id: `move-down`,
-				label: this.#$i(`studio.shell/move-down`),
+				label: this.#ea(`studio.shell/move-down`),
 				run: () => {
 					this.#Pe(e, 1);
 				}
 			}, {
 				disabled: !this.#_e(e, `studio.command/duplicate-node`),
 				id: `duplicate`,
-				label: this.#$i(`studio.shell/duplicate`),
+				label: this.#ea(`studio.shell/duplicate`),
 				run: () => {
 					this.#ae(e);
 				}
 			}, {
 				disabled: !this.#_e(e, `studio.command/remove-node`),
 				id: `delete`,
-				label: this.#$i(`studio.shell/delete`),
+				label: this.#ea(`studio.shell/delete`),
 				run: () => {
 					this.#te(e);
 				}
@@ -27216,37 +27216,37 @@ var KumweStudioElement = class extends i$26 {
 			for (let t of this.#Fe(e)) r.push({
 				disabled: !1,
 				id: `move-to-${t.id}`,
-				label: this.#$i(`studio.shell/command-move-to`, { destination: t.label }),
+				label: this.#ea(`studio.shell/command-move-to`, { destination: t.label }),
 				run: () => {
 					this.#Re(e, t);
 				}
 			});
 		}
 		r.push({
-			disabled: n || !this.#mt(`studio.command/restore-node`) || this.#re() === void 0,
+			disabled: n || !this.#ht(`studio.command/restore-node`) || this.#re() === void 0,
 			id: `restore-last-deleted`,
-			label: this.#$i(`studio.shell/restore-last-deleted`),
+			label: this.#ea(`studio.shell/restore-last-deleted`),
 			run: () => {
 				this.#ne();
 			}
 		}, {
 			disabled: n || e?.canUndo !== !0,
 			id: `undo`,
-			label: this.#$i(`studio.shell/undo`),
+			label: this.#ea(`studio.shell/undo`),
 			run: () => {
 				this.undo();
 			}
 		}, {
 			disabled: n || e?.canRedo !== !0,
 			id: `redo`,
-			label: this.#$i(`studio.shell/redo`),
+			label: this.#ea(`studio.shell/redo`),
 			run: () => {
 				this.redo();
 			}
 		}, {
 			disabled: i === void 0,
 			id: `clear-selection`,
-			label: this.#$i(`studio.shell/command-clear-selection`),
+			label: this.#ea(`studio.shell/command-clear-selection`),
 			run: () => {
 				this.#R?.clearSelection(), this.selectedNodeId = void 0, this.#A?.selectNode(void 0), this.#K(`studio.shell/announce-selection-cleared`);
 			}
@@ -27254,59 +27254,58 @@ var KumweStudioElement = class extends i$26 {
 		for (let e of this.#ce()) r.push({
 			disabled: !this.#ge(e),
 			id: `insert-${e.type}@${e.version}`,
-			label: this.#$i(`studio.shell/command-insert`, { label: Q(e.label) }),
+			label: this.#ea(`studio.shell/command-insert`, { label: Q(e.label) }),
 			run: () => {
 				this.#pe(e);
 			}
 		});
-		let a = this.#Hr()?.columns, o = a === void 0 || !this.#ge(a);
+		let a = this.#Ur()?.columns, o = a === void 0 || !this.#ge(a);
 		for (let e of a === void 0 ? [] : $) r.push({
 			disabled: o,
 			id: `insert-columns-${e}`,
-			label: this.#$i(`studio.shell/command-insert`, { label: this.#$i(`studio.shell/add-columns`, { count: String(e) }) }),
+			label: this.#ea(`studio.shell/command-insert`, { label: this.#ea(`studio.shell/add-columns`, { count: String(e) }) }),
 			run: () => {
-				this.#Ur(e);
+				this.#Wr(e);
 			}
 		});
 		for (let e of this.#le()) r.push({
-			disabled: this.#ot(e) === void 0,
+			disabled: this.#st(e) === void 0,
 			id: `apply-pattern-${e.id}`,
-			label: this.#$i(`studio.shell/command-apply-pattern`, { pattern: Q(e.label) }),
+			label: this.#ea(`studio.shell/command-apply-pattern`, { pattern: Q(e.label) }),
 			run: () => {
-				this.#it(e);
+				this.#at(e);
 			}
 		});
 		return r;
 	}
-	#lt() {
+	#ut() {
 		return [...this.shadowRoot?.querySelectorAll(`button.command-entry`) ?? []].filter((e) => !e.disabled);
 	}
-	#ut(e, t) {
+	#dt(e, t) {
 		try {
 			return { value: JSON.parse(e) };
 		} catch {
 			this.#K(`studio.shell/announce-invalid-value`, { label: t });
-			return;
 		}
 	}
-	#dt(e, t) {
+	#ft(e, t) {
 		this.#u && this.isUpdatePending ? this.#D.push(messageText(e, this.messages, t)) : this.#K(e, t);
 	}
-	#ft() {
+	#pt() {
 		let e = new BlockRegistry();
 		for (let t of this.#ce()) try {
 			e.register(t);
 		} catch {}
 		this.#I = e;
 	}
-	#pt() {
-		this.#zt = void 0, this.#Mt = !1, this.siteView = void 0, this.#ci = [], this.#pi = !1, this.#mi = !1, this.#hi = !1, this.hoveredNodeId = void 0, this.focusedEntryNodeId = void 0, this.pendingInsertDestination = void 0, this.#de = void 0;
-		let e = this.panelView, t = this.#ri();
+	#mt() {
+		this.#Bt = void 0, this.#Nt = !1, this.siteView = void 0, this.#li = [], this.#mi = !1, this.#hi = !1, this.#gi = !1, this.hoveredNodeId = void 0, this.focusedEntryNodeId = void 0, this.pendingInsertDestination = void 0, this.#de = void 0;
+		let e = this.panelView, t = this.#ii();
 		this.panelScopeId = void 0, this.#b = void 0, this.panelView = this.inspectorMode === `content` || this.inspectorMode === `model` ? `details` : `structure`, e === `details` && this.panelView === `structure` && (t && this.updateComplete.then(() => {
-			this.panelView === `structure` && (this.#ii() === null || this.#ri()) && this.shadowRoot?.querySelector(`aside.outline`)?.focus();
-		}), this.#xi(`structure`, void 0));
+			this.panelView === `structure` && (this.#ai() === null || this.#ii()) && this.shadowRoot?.querySelector(`aside.outline`)?.focus();
+		}), this.#Si(`structure`, void 0));
 		let n = (this.document?.roots.length ?? 0) === 0;
-		if (this.#ti() || (this.libraryOpen = n && !this.localCanvasContext?.renderContext?.editingRegion, this.libraryFilter = `all`), this.commandSession !== void 0) this.#R = this.commandSession, this.#z = this.configuration?.session.sessionGeneration ?? this.document?.revision ?? ``;
+		if (this.#ni() || (this.libraryOpen = n && !this.localCanvasContext?.renderContext?.editingRegion, this.libraryFilter = `all`), this.commandSession !== void 0) this.#R = this.commandSession, this.#z = this.configuration?.session.sessionGeneration ?? this.document?.revision ?? ``;
 		else if (this.document === void 0) this.#R = void 0, this.#z = ``;
 		else {
 			let e = this.configuration?.session.sessionGeneration ?? this.document.revision, t = {
@@ -27318,20 +27317,20 @@ var KumweStudioElement = class extends i$26 {
 			let n = this.configuration?.session.limits.maxHistoryEntries;
 			n !== void 0 && (t.maximumHistoryEntries = n), this.#R = new StudioSession(t), this.#z = e;
 		}
-		this.#g = void 0, this.selectedNodeId = void 0, this.#A?.selectNode(void 0), this.#Qi();
+		this.#g = void 0, this.selectedNodeId = void 0, this.#A?.selectNode(void 0), this.#$i();
 	}
-	#mt(e) {
+	#ht(e) {
 		let t = this.#R;
 		return t !== void 0 && permittedCommandTypes(t.mode).has(e);
 	}
-	#ht(e) {
+	#gt(e) {
 		try {
 			e.capture?.releasePointerCapture(e.pointerId);
 		} catch {}
 	}
-	#gt(e, t) {
+	#_t(e, t) {
 		let n = this.#R, r = this.document;
-		if (n === void 0 || r === void 0 || !this.#mt(`studio.command/remove-binding`)) return;
+		if (n === void 0 || r === void 0 || !this.#ht(`studio.command/remove-binding`)) return;
 		let i = {
 			...this.#$(r, n),
 			payload: {
@@ -27340,11 +27339,11 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/remove-binding`
 		};
-		this.#Jr(i) && this.#K(`studio.shell/announce-binding-removed`, { port: t });
+		this.#Yr(i) && this.#K(`studio.shell/announce-binding-removed`, { port: t });
 	}
-	#_t(e, t) {
+	#vt(e, t) {
 		let n = this.#R, r = this.document;
-		if (n === void 0 || r === void 0 || !this.#mt(`studio.command/reset-inherited-property`) || Object.keys(e.responsive?.[t] ?? {}).length === 0) return;
+		if (n === void 0 || r === void 0 || !this.#ht(`studio.command/reset-inherited-property`) || Object.keys(e.responsive?.[t] ?? {}).length === 0) return;
 		let i = {
 			...this.#$(r, n),
 			payload: {
@@ -27353,22 +27352,22 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/reset-inherited-property`
 		};
-		this.#Jr(i) && this.#K(`studio.shell/announce-inheritance-reset`, { property: t });
+		this.#Yr(i) && this.#K(`studio.shell/announce-inheritance-reset`, { property: t });
 	}
-	#vt() {
+	#yt() {
 		let e = this.document?.roots;
-		if (e === void 0 || this.selectedNodeId === void 0) return A$11;
+		if (e === void 0 || this.selectedNodeId === void 0) return A$10;
 		let t = findAncestry(e, this.selectedNodeId);
-		return t.length === 0 ? A$11 : b$15`
+		return t.length === 0 ? A$10 : b$15`
       <nav
         class="breadcrumb"
         data-single=${String(t.length === 1)}
-        aria-label=${this.#$i(`studio.shell/breadcrumb-label`)}
+        aria-label=${this.#ea(`studio.shell/breadcrumb-label`)}
       >
         <ol>
           ${t.map((e, r) => r === t.length - 1 ? b$15`<li>
                   <span class="breadcrumb-current" aria-current="true">
-                    ${this.#Be(e)}
+                    ${this.#Ve(e)}
                   </span>
                 </li>` : b$15`<li>
                   <button
@@ -27376,17 +27375,17 @@ var KumweStudioElement = class extends i$26 {
                     class="breadcrumb-entry"
                     data-node-id=${e.id}
                     @click=${() => {
-			this.#li = !0, this.#Fr(e.id);
+			this.#ui = !0, this.#Ir(e.id);
 		}}
                   >
-                    ${this.#Be(e)}
+                    ${this.#Ve(e)}
                   </button>
                 </li>`)}
         </ol>
       </nav>
     `;
 	}
-	#yt(e) {
+	#bt(e) {
 		let t = this.#ue(e), r = Object.entries(e.slots);
 		return b$15`
       <li>
@@ -27396,10 +27395,10 @@ var KumweStudioElement = class extends i$26 {
           data-node-id=${e.id}
           aria-pressed=${this.selectedNodeId === e.id ? `true` : `false`}
           @click=${() => {
-			this.#Yr(e.id);
+			this.#Xr(e.id);
 		}}
           @pointerdown=${(t) => {
-			this.#We(t, e);
+			this.#Ge(t, e);
 		}}
         >
           ${t === void 0 ? e.type : Q(t.label)}
@@ -27407,38 +27406,38 @@ var KumweStudioElement = class extends i$26 {
         ${r.map(([e, t]) => b$15`
             <section class="node-children" aria-label=${e}>
               <ul class="tree">
-                ${t.map((e) => this.#yt(e))}
+                ${t.map((e) => this.#bt(e))}
               </ul>
             </section>
           `)}
       </li>
     `;
 	}
-	#bt() {
-		if (this.paletteOpen !== !0) return A$11;
+	#xt() {
+		if (this.paletteOpen !== !0) return A$10;
 		let e = this.#se();
 		return b$15`
       <section
         class="command-palette"
-        aria-label=${this.#$i(`studio.shell/command-palette-label`)}
+        aria-label=${this.#ea(`studio.shell/command-palette-label`)}
       >
         <input
           type="text"
-          aria-label=${this.#$i(`studio.shell/command-palette-input-label`)}
+          aria-label=${this.#ea(`studio.shell/command-palette-input-label`)}
           .value=${this.paletteFilter ?? ``}
           @input=${(e) => {
 			let t = e.currentTarget;
 			t instanceof HTMLInputElement && (this.paletteFilter = t.value);
 		}}
           @keydown=${(e) => {
-			this.#Xe(e);
+			this.#Ze(e);
 		}}
         />
-        <p class="hint">${this.#$i(`studio.shell/command-palette-hint`)}</p>
-        ${e.length === 0 ? b$15`<p class="command-empty">${this.#$i(`studio.shell/command-palette-empty`)}</p>` : b$15`
+        <p class="hint">${this.#ea(`studio.shell/command-palette-hint`)}</p>
+        ${e.length === 0 ? b$15`<p class="command-empty">${this.#ea(`studio.shell/command-palette-empty`)}</p>` : b$15`
                 <ul
                   class="command-results"
-                  aria-label=${this.#$i(`studio.shell/command-palette-results-label`)}
+                  aria-label=${this.#ea(`studio.shell/command-palette-results-label`)}
                 >
                   ${e.map((e) => b$15`
                       <li>
@@ -27448,10 +27447,10 @@ var KumweStudioElement = class extends i$26 {
                           data-command-id=${e.id}
                           ?disabled=${e.disabled}
                           @click=${() => {
-			this.#qr(e);
+			this.#Jr(e);
 		}}
                           @keydown=${(e) => {
-			this.#Ye(e);
+			this.#Xe(e);
 		}}
                         >
                           ${e.label}
@@ -27463,13 +27462,13 @@ var KumweStudioElement = class extends i$26 {
       </section>
     `;
 	}
-	#xt(e) {
+	#St(e) {
 		let t = b$15`<span class="diagnostic-severity">
-      ${this.#$i(qe[e.severity])}
-    </span>`, r = e.location?.nodeId, i = e.code === `studio.binding/required-port-unbound` && r !== void 0 ? findOutlineLocation(this.document?.roots ?? [], r)?.node : void 0, a = i === void 0 ? void 0 : this.#ue(i)?.ports.find((t) => t.id === e.parameters?.port), o = i && a ? this.#$i(`studio.shell/missing-content`, {
-			block: this.#Be(i),
+      ${this.#ea(ei[e.severity])}
+    </span>`, r = e.location?.nodeId, i = e.code === `studio.binding/required-port-unbound` && r !== void 0 ? findOutlineLocation(this.document?.roots ?? [], r)?.node : void 0, a = i === void 0 ? void 0 : this.#ue(i)?.ports.find((t) => t.id === e.parameters?.port), o = i && a ? this.#ea(`studio.shell/missing-content`, {
+			block: this.#Ve(i),
 			field: Q(a.label)
-		}) : Ye(e);
+		}) : ni(e);
 		return b$15`
       <li data-diagnostic-code=${e.code}>
         ${r === void 0 ? b$15`<span class="diagnostic-text">${t} ${o}</span>` : b$15`
@@ -27478,7 +27477,7 @@ var KumweStudioElement = class extends i$26 {
                   class="diagnostic-entry"
                   data-node-id=${r}
                   @click=${() => {
-			a && this.#Mi() && (this.inspectorMode === `blueprint` || this.inspectorMode === void 0) ? this.#Fr(r) : this.#Kr(r);
+			a && this.#Ni() && (this.inspectorMode === `blueprint` || this.inspectorMode === void 0) ? this.#Ir(r) : this.#qr(r);
 		}}
                 >
                   ${t} ${o}
@@ -27487,26 +27486,26 @@ var KumweStudioElement = class extends i$26 {
       </li>
     `;
 	}
-	#St() {
+	#Ct() {
 		let e = this.#g;
 		return e?.active === !0 ? b$15`
       <p class="drop-indicator">
-        ${this.#$i(`studio.shell/drag-drop-position`, {
+        ${this.#ea(`studio.shell/drag-drop-position`, {
 			count: String(e.order.length),
 			label: e.label,
 			position: String(e.targetIndex + 1)
 		})}
       </p>
-    ` : A$11;
+    ` : A$10;
 	}
-	#Ct = `heading`;
-	#wt = `content`;
-	#Tt(e) {
-		let t = this.#$i(`studio.shell/inspector-advanced`), r = e === `content` ? this.#$i(`studio.shell/inspector-content`) : e === `settings` ? this.#$i(`studio.shell/inspector-settings`) : this.messages?.[`studio.shell/inspector-advanced`]?.defaultMessage ?? this.#$i(`studio.shell/inspector-advanced-short`);
+	#wt = `heading`;
+	#Tt = `content`;
+	#Et(e) {
+		let t = this.#ea(`studio.shell/inspector-advanced`), r = e === `content` ? this.#ea(`studio.shell/inspector-content`) : e === `settings` ? this.#ea(`studio.shell/inspector-settings`) : this.messages?.[`studio.shell/inspector-advanced`]?.defaultMessage ?? this.#ea(`studio.shell/inspector-advanced-short`);
 		return b$15`<summary
-      title=${e === `advanced` ? t : A$11}
+      title=${e === `advanced` ? t : A$10}
       @click=${(t) => {
-			t.preventDefault(), this.#wt = this.#wt === e ? `content` : e, this.requestUpdate();
+			t.preventDefault(), this.#Tt = this.#Tt === e ? `content` : e, this.requestUpdate();
 		}}
       @keydown=${(e) => {
 			if (e.key !== `ArrowRight` && e.key !== `ArrowLeft` || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !(e.currentTarget instanceof HTMLElement)) return;
@@ -27517,20 +27516,20 @@ var KumweStudioElement = class extends i$26 {
       ${r}
     </summary>`;
 	}
-	#Et(e) {
+	#Dt(e) {
 		if (e.type !== CORE_PRODUCTION_BLOCK_TYPES.section && e.type !== CORE_PRODUCTION_BLOCK_TYPES.columns) return [];
-		let t = this.#Hr(), r = this.#ue(e);
+		let t = this.#Ur(), r = this.#ue(e);
 		if (!t || !r) return [];
 		let a = e.slots.content ?? [], o = e.type === CORE_PRODUCTION_BLOCK_TYPES.columns ? [e] : a.filter((e) => e.type === CORE_PRODUCTION_BLOCK_TYPES.columns), s = t.columns.slots.find((e) => e.id === `items`), c = t.stack.slots.find((e) => e.id === `items`), l = this.activeViewport, d = this.document, f = this.#R, p = this.configuration?.session;
 		if (!d || !f || !s || !p) return [];
 		let m = Math.min(100, p.limits.maxCommandBatch), h = Math.min(s.maximum, p.limits.maxChildrenPerSlot), g = (e) => !e.authoring.requiredPermission || p.permissions.includes(e.authoring.requiredPermission), _ = (e) => g(e) && Object.values(e.slots).every((e) => e.every(_));
 		return (o.length ? o : [void 0]).map((r, p) => {
 			if (r && this.#ue(r) !== t.columns) return b$15``;
-			let v = r?.slots.items ?? [], y = r ? this.#Zn(r, `items`) : 1, ee = !r && !!c && a.length < m && a.length <= c.maximum && this.#ye(t.columns, {
+			let v = r?.slots.items ?? [], y = r ? this.#Qn(r, `items`) : 1, ee = !r && !!c && a.length < m && a.length <= c.maximum && this.#ye(t.columns, {
 				parentNodeId: e.id,
 				position: 0,
 				slot: `content`
-			}) && (!a.length || this.#mt(`studio.command/move-node`) && a.every((e) => c.accepts.types.includes(e.type) && _(e) && (f.mode !== `hybrid` || !this.#Ne(e)))), b = g(r ?? e) && this.#mt(`studio.command/batch`) && (r ? this.#mt(`studio.command/set-property`) : ee), te = b && (!r || this.#ye(t.stack, slotEndDestination(r, `items`))), x = r && v.length < y ? y : Math.min(12, y + 1), S = (e, t = !1) => {
+			}) && (!a.length || this.#ht(`studio.command/move-node`) && a.every((e) => c.accepts.types.includes(e.type) && _(e) && (f.mode !== `hybrid` || !this.#Ne(e)))), b = g(r ?? e) && this.#ht(`studio.command/batch`) && (r ? this.#ht(`studio.command/set-property`) : ee), te = b && (!r || this.#ye(t.stack, slotEndDestination(r, `items`))), x = r && v.length < y ? y : Math.min(12, y + 1), S = (e, t = !1) => {
 				if (!b || !Number.isInteger(e) || e < 1 || e > 12) return !1;
 				if (!r) return e <= h;
 				let n = t ? 1 : Math.max(0, e - v.length);
@@ -27546,20 +27545,20 @@ var KumweStudioElement = class extends i$26 {
 					row: r,
 					section: e,
 					viewport: l,
-					viewports: this.#$e()
+					viewports: this.#et()
 				});
-				o.length && this.#Jr({
+				o.length && this.#Yr({
 					...this.#$(d, f),
 					payload: { operations: o },
 					type: `studio.command/batch`
 				}) && this.#K(`studio.shell/columns-changed`, { count: String(n) });
 			}, w = r && this.#Te(r, `items`);
 			return b$15`<section class="section-columns">
-        ${o.length > 1 ? b$15`<h3>${this.#$i(`studio.shell/columns-group`, { number: String(p + 1) })}</h3>` : A$11}
+        ${o.length > 1 ? b$15`<h3>${this.#ea(`studio.shell/columns-group`, { number: String(p + 1) })}</h3>` : A$10}
         <div class="column-controls">
           <label>
             <span
-              >${this.#$i(`studio.shell/columns-per-row`)}${l ? b$15`<br /><small>${Q(l.label)}</small>` : A$11}</span
+              >${this.#ea(`studio.shell/columns-per-row`)}${l ? b$15`<br /><small>${Q(l.label)}</small>` : A$10}</span
             >
             <select
               class="column-count"
@@ -27582,16 +27581,16 @@ var KumweStudioElement = class extends i$26 {
             ?disabled=${!S(x, !0)}
             @click=${() => C(x, !0)}
           >
-            <span aria-hidden="true">+</span> ${this.#$i(`studio.shell/columns-add`)}
+            <span aria-hidden="true">+</span> ${this.#ea(`studio.shell/columns-add`)}
           </button>
         </div>
         <p>
-          ${r ? this.#$i(`studio.shell/columns-wrap`) : a.length >= m ? this.#$i(`studio.shell/columns-full`) : this.#$i(`studio.shell/columns-first`)}
+          ${r ? this.#ea(`studio.shell/columns-wrap`) : a.length >= m ? this.#ea(`studio.shell/columns-full`) : this.#ea(`studio.shell/columns-first`)}
         </p>
         ${r ? b$15`
                 <div class="column-cells" data-columns=${y}>
                   ${v.map((e, t) => {
-				let r = this.#$i(`studio.shell/columns-cell`, { number: String(t + 1) }), i = this.#Qn(e) ?? (e.type === CORE_PRODUCTION_BLOCK_TYPES.stack ? void 0 : this.#Be(e)), a = i ? `${r} · ${i}` : r;
+				let r = this.#ea(`studio.shell/columns-cell`, { number: String(t + 1) }), i = this.#$n(e) ?? (e.type === CORE_PRODUCTION_BLOCK_TYPES.stack ? void 0 : this.#Ve(e)), a = i ? `${r} · ${i}` : r;
 				return b$15`<button
                       type="button"
                       class="inspector-item"
@@ -27605,40 +27604,40 @@ var KumweStudioElement = class extends i$26 {
 					this.hoveredNodeId === e.id && (this.hoveredNodeId = void 0);
 				}}
                       @click=${() => {
-					this.hoveredNodeId = void 0, this.#_i(e.id);
+					this.hoveredNodeId = void 0, this.#vi(e.id);
 				}}
                     >
                       ${y > 2 ? t + 1 : r}
                     </button>`;
 			})}
                 </div>
-                ${r === e && w ? this.#Bn(`inspector-item-add`, this.#$i(`studio.shell/add-block-into`, { slot: Q(s.label) }), w, `items`, e.id) : A$11}
-              ` : A$11}
+                ${r === e && w ? this.#Vn(`inspector-item-add`, this.#ea(`studio.shell/add-block-into`, { slot: Q(s.label) }), w, `items`, e.id) : A$10}
+              ` : A$10}
       </section>`;
 		});
 	}
-	#Dt(e) {
-		return isStudioCardIconName(e) ? w$15`<svg class="builder-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d=${STUDIO_CARD_ICONS[e]}></path></svg>` : A$11;
-	}
 	#Ot(e) {
-		if (e.type !== CORE_PRODUCTION_BLOCK_TYPES.card && e.type !== CORE_PRODUCTION_BLOCK_TYPES.icon) return A$11;
+		return isStudioCardIconName(e) ? w$15`<svg class="builder-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d=${STUDIO_CARD_ICONS[e]}></path></svg>` : A$10;
+	}
+	#kt(e) {
+		if (e.type !== CORE_PRODUCTION_BLOCK_TYPES.card && e.type !== CORE_PRODUCTION_BLOCK_TYPES.icon) return A$10;
 		let t = e.type === CORE_PRODUCTION_BLOCK_TYPES.icon ? e : studioCardIcon(e), r = this.#ce().find((e) => e.type === CORE_PRODUCTION_BLOCK_TYPES.icon), a = {
 			parentNodeId: e.id,
 			slot: `actions`,
 			position: 0
 		};
-		if (!r || !t && !this.#ye(r, a)) return A$11;
+		if (!r || !t && !this.#ye(r, a)) return A$10;
 		let o = {
-			"card-boxes": this.#$i(`studio.shell/card-boxes`),
-			"card-cube": this.#$i(`studio.shell/card-cube`),
-			"card-puzzle": this.#$i(`studio.shell/card-puzzle`),
-			"card-code": this.#$i(`studio.shell/card-code`),
-			"card-star": this.#$i(`studio.shell/card-star`),
-			"card-heart": this.#$i(`studio.shell/card-heart`),
-			"card-check": this.#$i(`studio.shell/card-check`),
-			"card-globe": this.#$i(`studio.shell/card-globe`),
-			"card-arrow": this.#$i(`studio.shell/card-arrow`)
-		}, s = t?.properties.name, c = Q(r.label), l = this.#$i(`studio.shell/card-no-icon`);
+			"card-boxes": this.#ea(`studio.shell/card-boxes`),
+			"card-cube": this.#ea(`studio.shell/card-cube`),
+			"card-puzzle": this.#ea(`studio.shell/card-puzzle`),
+			"card-code": this.#ea(`studio.shell/card-code`),
+			"card-star": this.#ea(`studio.shell/card-star`),
+			"card-heart": this.#ea(`studio.shell/card-heart`),
+			"card-check": this.#ea(`studio.shell/card-check`),
+			"card-globe": this.#ea(`studio.shell/card-globe`),
+			"card-arrow": this.#ea(`studio.shell/card-arrow`)
+		}, s = t?.properties.name, c = Q(r.label), l = this.#ea(`studio.shell/card-no-icon`);
 		return b$15`<section class="card-icons" aria-label=${c}>
       <div class="card-icon-title">
         <span>${c}</span
@@ -27667,21 +27666,21 @@ var KumweStudioElement = class extends i$26 {
                   <circle cx="12" cy="12" r="9"></circle>
                   <path d="M6 18 18 6"></path>
                 </svg>
-              </button>` : A$11}
+              </button>` : A$10}
         ${Object.entries(o).map(([e, i]) => b$15`<button
               type="button"
               title=${i}
               aria-label=${i}
               aria-pressed=${String(s === e)}
-              ?disabled=${t !== void 0 && !this.#mt(`studio.command/set-property`)}
+              ?disabled=${t !== void 0 && !this.#ht(`studio.command/set-property`)}
               @click=${() => {
 			if (e === s) return;
 			if (t) {
-				this.#qi(t, `name`, e, void 0);
+				this.#Ji(t, `name`, e, void 0);
 				return;
 			}
 			let n = this.document, i = this.#R;
-			n && i && this.#ye(r, a) && this.#Jr({
+			n && i && this.#ye(r, a) && this.#Yr({
 				...this.#$(n, i),
 				payload: {
 					destination: a,
@@ -27702,22 +27701,22 @@ var KumweStudioElement = class extends i$26 {
 			}) && this.#K(`studio.shell/announce-inserted`, { label: c });
 		}}
             >
-              ${this.#Dt(e)}
+              ${this.#Ot(e)}
             </button>`)}
       </div>
     </section>`;
 	}
-	#kt(e) {
+	#At(e) {
 		let t = this.#ue(e);
-		return e.type === CORE_PRODUCTION_BLOCK_TYPES.columns && t && t === this.#Hr()?.columns ? [] : levelSlots(e, t).map(({ slot: r, children: a }) => {
+		return e.type === CORE_PRODUCTION_BLOCK_TYPES.columns && t && t === this.#Ur()?.columns ? [] : levelSlots(e, t).map(({ slot: r, children: a }) => {
 			let o = t?.slots.find((e) => e.id === r), s = o === void 0 ? r : Q(o.label), c = this.#Te(e, r), l = a.filter((t) => t !== studioCardIcon(e)), d = e.type === CORE_PRODUCTION_BLOCK_TYPES.grid && r === `items`, f = d && l.every((e) => e.type === CORE_PRODUCTION_BLOCK_TYPES.card);
 			return b$15`<section class="inspector-section inspector-items">
         <h3>
-          ${r === `items` && o === void 0 ? this.#$i(`studio.shell/inspector-items`) : s}
+          ${r === `items` && o === void 0 ? this.#ea(`studio.shell/inspector-items`) : s}
         </h3>
         <ul class="inspector-rows">
           ${l.map((e) => {
-				let t = this.#Qn(e), r = this.#Be(e);
+				let t = this.#$n(e), r = this.#Ve(e);
 				return b$15`<li>
               <button
                 type="button"
@@ -27730,247 +27729,260 @@ var KumweStudioElement = class extends i$26 {
 					this.hoveredNodeId === e.id && (this.hoveredNodeId = void 0);
 				}}
                 @click=${() => {
-					this.hoveredNodeId = void 0, this.#_i(e.id);
+					this.hoveredNodeId = void 0, this.#vi(e.id);
 				}}
               >
-                ${this.#Dt(studioCardIcon(e)?.properties.name)}
+                ${this.#Ot(studioCardIcon(e)?.properties.name)}
                 <span dir="auto">${t?.length ? t : r}</span>
-                ${t && !f ? b$15`<small>${r}</small>` : A$11}
+                ${t && !f ? b$15`<small>${r}</small>` : A$10}
                 <span class="inspector-next" aria-hidden="true">›</span>
               </button>
             </li>`;
 			})}
         </ul>
-        ${c === void 0 ? A$11 : this.#Bn(`inspector-item-add`, d ? this.#$i(`studio.shell/inspector-add-item`) : e.type === CORE_PRODUCTION_BLOCK_TYPES.card && r === `actions` ? this.#$i(`studio.shell/inspector-add-action`) : this.#$i(`studio.shell/add-block-into`, { slot: s }), c, r, e.id)}
-        ${d && l.length > 0 ? b$15`<button type="button" class="arrange-items" @click=${() => this.#ai(e.id)}>${this.#$i(`studio.shell/grid-arrange`)}</button>` : A$11}
+        ${c === void 0 ? A$10 : this.#Vn(`inspector-item-add`, d ? this.#ea(`studio.shell/inspector-add-item`) : e.type === CORE_PRODUCTION_BLOCK_TYPES.card && r === `actions` ? this.#ea(`studio.shell/inspector-add-action`) : this.#ea(`studio.shell/add-block-into`, { slot: s }), c, r, e.id)}
+        ${d && l.length > 0 ? b$15`<button type="button" class="arrange-items" @click=${() => this.#oi(e.id)}>${this.#ea(`studio.shell/grid-arrange`)}</button>` : A$10}
       </section>`;
 		});
 	}
-	#At = [];
-	#jt = ``;
-	#Mt = !1;
-	#Nt;
-	#Pt = `h1`;
-	#Ft = `structure`;
-	#It;
-	#Lt = 0;
-	#Rt;
+	#jt = [];
+	#Mt = ``;
+	#Nt = !1;
+	#Pt;
+	#Ft = `h1`;
+	#It = `structure`;
+	#Lt;
+	#Rt = 0;
 	#zt;
-	#Bt = !1;
-	#Vt = () => {
-		this.#Bt || (this.#zt = void 0), this.requestUpdate();
+	#Bt;
+	#Vt = !1;
+	#Ht = () => {
+		this.#Vt || (this.#Bt = void 0), this.requestUpdate();
 	};
-	#Ht() {
-		return this.#Xt() && !this.localCanvasContext?.renderContext?.editingRegion && this.siteDesign?.status !== `saving` && this.sessionMode === `blueprint` && (!this.configuration || supportsStudioSiteRegions(this.configuration.session.hostCapabilities));
+	#Ut() {
+		return this.#Zt() && !this.localCanvasContext?.renderContext?.editingRegion && this.siteDesign?.status !== `saving` && this.sessionMode === `blueprint` && (!this.configuration || supportsStudioSiteRegions(this.configuration.session.hostCapabilities));
 	}
-	#Ut(t) {
-		if (!this.#Ht() || !this.siteDesign || !this.document || this.#zt) return;
+	#Wt(t) {
+		if (!this.#Ut() || !this.siteDesign || !this.document || this.#Bt) return;
 		let r = this.siteDesign.style, i = r[t === `header` ? `headerBlocks` : `footerBlocks`] ?? [];
 		delete r.headerBlocks, delete r.footerBlocks;
-		let a = {
+		let a = new Map(this.#ce().map((e) => [e.type, e.version])), s = this.#p.filter((e) => a.get(e.type) === e.version), c = s.map(({ type: e, version: t, revision: n }) => ({
+			type: e,
+			version: t,
+			revision: n
+		})), l = {
 			...this.document,
-			roots: i
+			status: `draft`,
+			roots: i,
+			dependencyLock: {
+				...this.document.dependencyLock,
+				blocks: c
+			}
 		};
-		delete a.typography;
-		let s = this.configuration && {
+		delete l.typography;
+		let u = this.configuration && {
 			...this.configuration,
-			blockDefinitions: this.#ce().filter((e) => isCoreProductionBlockType(e.type))
-		}, c = {
+			session: {
+				...this.configuration.session,
+				blocks: c
+			},
+			blockDefinitions: s
+		}, d = this.#le(), f = this.#m.filter((e) => d.some((t) => t.id === e.id && t.owner.id === e.owner.id) && e.blockDependencies.every((e) => a.get(e.type) === e.version)), p = {
 			...this.localCanvasContext,
 			renderContext: {
 				...this.localCanvasContext?.renderContext,
 				editingRegion: t,
 				siteStyle: r
 			}
-		}, l = (e) => e.stopPropagation(), u = b$15`<kumwe-studio
+		}, m = (e) => e.stopPropagation(), h = b$15`<kumwe-studio
       data-site-region=${t}
       .siteDesign=${this.siteDesign}
       ${n$22((t) => {
-			t instanceof e && (t.#Nt = (e) => this.#Gt(e));
+			t instanceof e && (t.#Pt = (e) => this.#Kt(e));
 		})}
-      .configuration=${s}
-      .document=${a}
-      .localCanvasContext=${c}
+      .configuration=${u}
+      .document=${l}
+      .localCanvasContext=${p}
       .entryValues=${this.entryValues}
       .authoringControlRegistry=${this.authoringControlRegistry}
       .contentModel=${this.contentModel}
       .messages=${this.messages}
-      .patterns=${this.#le().filter((e) => this.#m.some((t) => t.id === e.id))}
+      .patterns=${f}
       .resourceSearchService=${this.resourceSearchService}
-      .designControls=${this.#et()}
-      .viewports=${this.#$e()}
+      .designControls=${this.#tt()}
+      .viewports=${this.#et()}
       .inspectorMode=${`blueprint`}
-      @studio-document-change=${this.#Wt}
-      @studio-insert-request=${l}
-      @studio-selection-change=${l}
-      @studio-dirty-changed=${l}
-      @studio-viewport-change=${l}
-      @studio-scoped-style-change=${l}
+      @studio-document-change=${this.#Gt}
+      @studio-insert-request=${m}
+      @studio-selection-change=${m}
+      @studio-dirty-changed=${m}
+      @studio-viewport-change=${m}
+      @studio-scoped-style-change=${m}
     ></kumwe-studio>`;
-		this.#zt = {
+		this.#Bt = {
 			name: t,
-			editor: u,
+			editor: h,
 			invalid: !1
 		}, this.requestUpdate(), this.updateComplete.then(() => this.shadowRoot?.querySelector(`.region-heading`)?.focus());
 	}
-	#Wt = (e) => {
+	#Gt = (e) => {
 		e.stopPropagation();
-		let t = this.#zt, n = this.siteDesign;
-		if (!t || !n || !this.#Ht()) return;
+		let t = this.#Bt, n = this.siteDesign;
+		if (!t || !n || !this.#Ut()) return;
 		let r = n.style, i = t.name === `header` ? `headerBlocks` : `footerBlocks`, a = e.detail.document.roots;
-		a.length ? r[i] = a : Reflect.deleteProperty(r, i), this.#Gt(r);
+		a.length ? r[i] = a : Reflect.deleteProperty(r, i), this.#Kt(r);
 	};
-	#Gt(e) {
-		let t = this.#zt;
-		if (t && this.siteDesign && this.#Ht()) {
-			this.#Bt = !0;
+	#Kt(e) {
+		let t = this.#Bt;
+		if (t && this.siteDesign && this.#Ut()) {
+			this.#Vt = !0;
 			try {
 				this.siteDesign.edit(e), t.invalid = !1;
 			} catch {
 				t.invalid = !0;
 			} finally {
-				this.#Bt = !1, this.requestUpdate();
+				this.#Vt = !1, this.requestUpdate();
 			}
 		}
 	}
-	#Kt() {
-		let e = this.#zt?.name;
-		this.#zt = void 0, this.requestUpdate(), this.updateComplete.then(() => {
+	#qt() {
+		let e = this.#Bt?.name;
+		this.#Bt = void 0, this.requestUpdate(), this.updateComplete.then(() => {
 			this.refreshPreviewGeometry(), (this.shadowRoot?.querySelector(`[data-build-region="${e}"]`) ?? this.shadowRoot?.querySelector(`main.canvas`))?.focus({ preventScroll: !0 }), e && this.#t?.ready.then(() => {
-				this.#zt || this.#t?.revealRegion(e);
+				this.#Bt || this.#t?.revealRegion(e);
 			});
 		});
 	}
-	#qt() {
-		let e = this.#zt;
-		if (!e) return A$11;
-		let t = this.#$i(e.name === `footer` ? `studio.shell/site-control-bottom` : `studio.shell/site-control-top`);
+	#Jt() {
+		let e = this.#Bt;
+		if (!e) return A$10;
+		let t = this.#ea(e.name === `footer` ? `studio.shell/site-control-bottom` : `studio.shell/site-control-top`);
 		return b$15`<section class="region-workspace" aria-label=${t}>
       <div class="region-toolbar">
         <h2 tabindex="-1" class="region-heading">${builderIcon(`layout`)}${t}</h2>
-        <span>${this.#$i(`studio.shell/region-guide`)}</span>
-        <button type="button" data-region-done @click=${this.#Kt}>
-          ${this.#$i(e.invalid ? `studio.shell/region-discard` : this.siteView === `layout` ? `studio.shell/panel-back-to` : `studio.shell/region-done`, { label: this.#$i(`studio.shell/site-layout`) })}
+        <span>${this.#ea(`studio.shell/region-guide`)}</span>
+        <button type="button" data-region-done @click=${this.#qt}>
+          ${this.#ea(e.invalid ? `studio.shell/region-discard` : this.siteView === `layout` ? `studio.shell/panel-back-to` : `studio.shell/region-done`, { label: this.#ea(`studio.shell/site-layout`) })}
         </button>
       </div>
-      ${e.invalid ? b$15`<p role="alert">${this.#$i(`studio.shell/region-invalid`)}</p>` : A$11}
+      ${e.invalid ? b$15`<p role="alert">${this.#ea(`studio.shell/region-invalid`)}</p>` : A$10}
       ${i$22([e], () => e.editor)}
     </section>`;
 	}
-	#Jt() {
+	#Yt() {
 		return !this.configuration || supportsStudioSiteStyle(this.configuration.session.hostCapabilities);
 	}
-	#Yt() {
-		if (this.#Jt()) return this.siteDesign?.style ?? this.theme?.siteStyle ?? this.localCanvasContext?.renderContext?.siteStyle;
-	}
 	#Xt() {
-		return !!this.siteDesign && this.#Jt() && this.#Mi() && (!this.inspectorMode || this.inspectorMode === `blueprint`) && !this.#he();
+		if (this.#Yt()) return this.siteDesign?.style ?? this.theme?.siteStyle ?? this.localCanvasContext?.renderContext?.siteStyle;
 	}
-	#Zt(e) {
-		let t = this.#Yt(), n = this.siteDesign?.baseFont;
+	#Zt() {
+		return !!this.siteDesign && this.#Yt() && this.#Ni() && (!this.inspectorMode || this.inspectorMode === `blueprint`) && !this.#he();
+	}
+	#Qt(e) {
+		let t = this.#Xt(), n = this.siteDesign?.baseFont;
 		return {
 			...t ? {
 				site: t,
 				baseColor: this.siteDesign?.baseColors?.[e]
 			} : {},
 			...n ? { baseFont: n } : {},
-			...this.#Xt() ? { onSite: (e) => {
-				this.#Pt = e, this.#Qt(`typography`);
+			...this.#Zt() ? { onSite: (e) => {
+				this.#Ft = e, this.#$t(`typography`);
 			} } : {}
 		};
 	}
-	#Qt(e) {
-		if (this.#Xt()) {
-			if (e === `pages` && (this.#jt = ``), e === `templates`) this.siteView = void 0, this.panelView = `structure`, this.libraryQuery = ``, this.#H(`patterns`), this.libraryOpen = !0, this.activePane = `library`, this.#B(), this.updateComplete.then(() => this.shadowRoot?.querySelector(`.library-search input`)?.focus());
+	#$t(e) {
+		if (this.#Zt()) {
+			if (e === `pages` && (this.#Mt = ``), e === `templates`) this.siteView = void 0, this.panelView = `structure`, this.libraryQuery = ``, this.#H(`patterns`), this.libraryOpen = !0, this.activePane = `library`, this.#B(), this.updateComplete.then(() => this.shadowRoot?.querySelector(`.library-search input`)?.focus());
 			else {
-				if (!this.siteView) this.#Ft = this.panelView, this.#It = this.#ii(), this.#Lt = this.shadowRoot?.querySelector(this.panelView === `details` ? `aside.inspector` : `aside.outline`)?.scrollTop ?? 0, this.#At = [];
+				if (!this.siteView) this.#It = this.panelView, this.#Lt = this.#ai(), this.#Rt = this.shadowRoot?.querySelector(this.panelView === `details` ? `aside.inspector` : `aside.outline`)?.scrollTop ?? 0, this.#jt = [];
 				else {
-					let t = this.#At.indexOf(e);
-					t < 0 ? this.#At.push(this.siteView) : this.#At.length = t;
+					let t = this.#jt.indexOf(e);
+					t < 0 ? this.#jt.push(this.siteView) : this.#jt.length = t;
 				}
-				this.panelView = `details`, (this.activePane === `outline` || this.#Ai()) && (this.activePane = `inspector`), this.#pi = !1, this.siteView = e, this.updateComplete.then(() => {
-					this.shadowRoot?.querySelector(`.site-head h2`)?.focus({ preventScroll: !0 }), this.#Pi();
+				this.panelView = `details`, (this.activePane === `outline` || this.#ji()) && (this.activePane = `inspector`), this.#mi = !1, this.siteView = e, this.updateComplete.then(() => {
+					this.shadowRoot?.querySelector(`.site-head h2`)?.focus({ preventScroll: !0 }), this.#Fi();
 				});
 			}
 		}
 	}
-	#$t(e = !1) {
+	#en(e = !1) {
 		let t = this.siteView;
-		this.#li = !0, this.siteView = e ? void 0 : this.#At.pop(), this.siteView || (this.panelView = this.#Ft, this.panelView === `structure` && this.activePane === `inspector` && (this.activePane = `outline`)), this.updateComplete.then(() => {
+		this.#ui = !0, this.siteView = e ? void 0 : this.#jt.pop(), this.siteView || (this.panelView = this.#It, this.panelView === `structure` && this.activePane === `inspector` && (this.activePane = `outline`)), this.updateComplete.then(() => {
 			let e = this.shadowRoot?.querySelector(this.panelView === `structure` ? `aside.outline` : `aside.inspector`);
 			if (!e) return;
-			e.scrollTop = this.siteView ? 0 : this.#Lt;
-			let n = this.siteView ? e.querySelector(t === `typography` && this.siteView === `pages` ? `.edit-global-type` : `[data-site-open="${t}"]`) : this.#It;
+			e.scrollTop = this.siteView ? 0 : this.#Rt;
+			let n = this.siteView ? e.querySelector(t === `typography` && this.siteView === `pages` ? `.edit-global-type` : `[data-site-open="${t}"]`) : this.#Lt;
 			(n instanceof HTMLElement && e.contains(n) ? n : e).focus({ preventScroll: !0 }), this.siteView && n?.scrollIntoView({ block: `nearest` });
 		});
 	}
-	#en() {
+	#tn() {
 		let e = this.siteDesign;
-		return !this.siteView || !e || !this.#Xt() ? A$11 : renderSitePanel({
+		return !this.siteView || !e || !this.#Zt() ? A$10 : renderSitePanel({
 			design: e,
 			view: this.siteView,
-			parent: this.#At.at(-1),
-			buildRegion: this.#Ht() ? (e) => this.#Ut(e) : void 0,
-			level: this.#Pt,
-			message: (e, t) => this.#$i(e, t),
-			back: () => this.#$t(),
-			exit: () => this.#$t(!0),
-			open: (e) => this.#Qt(e),
+			parent: this.#jt.at(-1),
+			buildRegion: this.#Ut() ? (e) => this.#Wt(e) : void 0,
+			level: this.#Ft,
+			message: (e, t) => this.#ea(e, t),
+			back: () => this.#en(),
+			exit: () => this.#en(!0),
+			open: (e) => this.#$t(e),
 			onLevel: (e) => {
-				this.#Pt = e, this.requestUpdate();
+				this.#Ft = e, this.requestUpdate();
 			},
 			templates: this.#le().length > 0,
-			pageOptions: this.siteView === `pages` || this.siteView === `website` ? this.#rn() : A$11,
-			query: this.#jt,
+			pageOptions: this.siteView === `pages` || this.siteView === `website` ? this.#in() : A$10,
+			query: this.#Mt,
 			search: (e) => {
-				this.#jt = e, this.requestUpdate();
+				this.#Mt = e, this.requestUpdate();
 			},
 			region: this.localCanvasContext?.renderContext?.editingRegion,
-			edit: this.#Nt,
+			edit: this.#Pt,
 			report: (e) => this.#K(e)
 		});
 	}
-	#tn() {
-		if (!this.#Xt()) return A$11;
-		let e = this.localCanvasContext?.renderContext?.editingRegion, t = (e, t) => b$15`<button type="button" data-site-open=${e} @click=${() => this.#Qt(e)}>
-        ${e === `website` ? builderIcon(`website`) : A$11}${this.#$i(t)}
-        ${e === `website` ? builderIcon(`next`) : A$11}
+	#nn() {
+		if (!this.#Zt()) return A$10;
+		let e = this.localCanvasContext?.renderContext?.editingRegion, t = (e, t) => b$15`<button type="button" data-site-open=${e} @click=${() => this.#$t(e)}>
+        ${e === `website` ? builderIcon(`website`) : A$10}${this.#ea(t)}
+        ${e === `website` ? builderIcon(`next`) : A$10}
       </button>`;
 		return b$15`<div class="site-launch">
       ${e ? b$15`${t(e === `header` ? `headerStyle` : `footerStyle`, `studio.shell/site-control-chrome`)}
             ${t(`menus`, `studio.shell/site-menus`)}` : t(`website`, `studio.shell/site-website`)}
     </div>`;
 	}
-	#nn = `heading`;
-	#rn() {
-		return this.inspectorMode && this.inspectorMode !== `blueprint` || this.localCanvasContext?.renderContext?.editingRegion || !this.#mt(`studio.command/set-page-typography`) || this.configuration && !supportsStudioPageTypography(this.configuration.session.hostCapabilities) ? A$11 : b$15`<details class="page-options" ?open=${this.#Mt}>
+	#rn = `heading`;
+	#in() {
+		return this.inspectorMode && this.inspectorMode !== `blueprint` || this.localCanvasContext?.renderContext?.editingRegion || !this.#ht(`studio.command/set-page-typography`) || this.configuration && !supportsStudioPageTypography(this.configuration.session.hostCapabilities) ? A$10 : b$15`<details class="page-options" ?open=${this.#Nt}>
       <summary
         @click=${(e) => {
-			e.preventDefault(), this.#Mt = !this.#Mt, this.requestUpdate();
+			e.preventDefault(), this.#Nt = !this.#Nt, this.requestUpdate();
 		}}
       >
-        ${this.#$i(`studio.shell/page-only`)}
+        ${this.#ea(`studio.shell/page-only`)}
       </summary>
-      ${this.#Mt ? this.#in() : A$11}
+      ${this.#Nt ? this.#an() : A$10}
     </details>`;
 	}
-	#in() {
-		let e = this.#nn;
+	#an() {
+		let e = this.#rn;
 		return renderTextStyle({
-			...this.#Zt(e),
+			...this.#Qt(e),
 			page: this.document?.typography,
 			parts: [`heading`, `body`],
 			part: e,
-			disabled: this.#he() || !this.#mt(`studio.command/set-page-typography`),
-			message: (e) => this.#$i(e),
+			disabled: this.#he() || !this.#ht(`studio.command/set-page-typography`),
+			message: (e) => this.#ea(e),
 			onPart: (e) => {
-				this.#nn = e, this.requestUpdate();
+				this.#rn = e, this.requestUpdate();
 			},
 			onChange: (t) => {
 				let n = this.document, r = this.#R;
-				if (!n || !r || this.#he() || !this.#mt(`studio.command/set-page-typography`)) return;
+				if (!n || !r || this.#he() || !this.#ht(`studio.command/set-page-typography`)) return;
 				let i = { ...n.typography };
-				Object.keys(t).length ? i[e] = t : Reflect.deleteProperty(i, e), this.#Jr({
+				Object.keys(t).length ? i[e] = t : Reflect.deleteProperty(i, e), this.#Yr({
 					...this.#$(n, r),
 					type: `studio.command/set-page-typography`,
 					payload: Object.keys(i).length ? { typography: i } : {}
@@ -27978,68 +27990,68 @@ var KumweStudioElement = class extends i$26 {
 			}
 		});
 	}
-	#an(e) {
-		let t = this.#he(), r = !this.#mt(`studio.command/set-property`), a = !this.#mt(`studio.command/set-binding`), o = this.#ue(e), s = !o?.ports.length && !o?.slots.length, c = this.#on(e, r), l = this.#f?.nodes.some((t) => t.nodeId === e.id && t.ports.length > 0) === !0, u = this.#On(e, a), d = o && (!this.configuration || supportsStudioTypography(this.configuration.session.hostCapabilities)) ? studioTextParts(e.type) : [], f = d.includes(this.#Ct) ? this.#Ct : d[0];
+	#on(e) {
+		let t = this.#he(), r = !this.#ht(`studio.command/set-property`), a = !this.#ht(`studio.command/set-binding`), o = this.#ue(e), s = !o?.ports.length && !o?.slots.length, c = this.#sn(e, r), l = this.#f?.nodes.some((t) => t.nodeId === e.id && t.ports.length > 0) === !0, u = this.#kn(e, a), d = o && (!this.configuration || supportsStudioTypography(this.configuration.session.hostCapabilities)) ? studioTextParts(e.type) : [], f = d.includes(this.#wt) ? this.#wt : d[0];
 		return b$15`
-      <h3 class="inspector-selection">${this.#Be(e)}</h3>
-      ${t ? b$15`<p class="hint inspector-read-only">${this.#$i(`studio.shell/inspector-read-only`)}</p>` : A$11}
+      <h3 class="inspector-selection">${this.#Ve(e)}</h3>
+      ${t ? b$15`<p class="hint inspector-read-only">${this.#ea(`studio.shell/inspector-read-only`)}</p>` : A$10}
       <div class="inspector-sections">
-        <details class="inspector-content" ?open=${this.#wt === `content`}>
-          ${this.#Tt(`content`)}
+        <details class="inspector-content" ?open=${this.#Tt === `content`}>
+          ${this.#Et(`content`)}
           ${f ? b$15`<button
                   class="text-style-link"
                   type="button"
                   @click=${() => {
-			this.#wt = `settings`, this.requestUpdate(), this.updateComplete.then(() => this.shadowRoot?.querySelector(`.inspector-settings .text-style h3`)?.focus());
+			this.#Tt = `settings`, this.requestUpdate(), this.updateComplete.then(() => this.shadowRoot?.querySelector(`.inspector-settings .text-style h3`)?.focus());
 		}}
                 >
                   <span aria-hidden="true">Aa</span
-                  >${this.#$i(`studio.shell/text-style-link`)}<span
+                  >${this.#ea(`studio.shell/text-style-link`)}<span
                     class="inspector-next"
                     aria-hidden="true"
                     >›</span
                   >
-                </button>` : A$11}
-          ${this.#Ot(e)} ${this.#Et(e)}
-          ${this.#sn(e, t)}
-          ${this.#ln(e, t)}
-          ${this.#vn(e, a)}
-          ${s ? c : A$11} ${this.#kt(e)}
+                </button>` : A$10}
+          ${this.#kt(e)} ${this.#Dt(e)}
+          ${this.#cn(e, t)}
+          ${this.#un(e, t)}
+          ${this.#yn(e, a)}
+          ${s ? c : A$10} ${this.#At(e)}
           ${l ? b$15`<button
                   type="button"
                   class="inspector-dynamic"
                   @click=${() => {
-			this.#wt = `advanced`, this.requestUpdate(), this.updateComplete.then(() => {
+			this.#Tt = `advanced`, this.requestUpdate(), this.updateComplete.then(() => {
 				this.shadowRoot?.querySelector(`.inspector-advanced[open] > summary`)?.focus();
 			});
 		}}
                 >
-                  ${builderIcon(`link`)}${this.#$i(`studio.shell/inspector-dynamic`)}<span
+                  ${builderIcon(`link`)}${this.#ea(`studio.shell/inspector-dynamic`)}<span
                     class="inspector-next"
                     aria-hidden="true"
                     >›</span
                   >
-                </button>` : A$11}
-          ${this.#Ln(e)}
+                </button>` : A$10}
+          ${this.#Rn(e)}
         </details>
-        <details class="inspector-settings" ?open=${this.#wt === `settings`}>
-          ${this.#Tt(`settings`)}
+        <details class="inspector-settings" ?open=${this.#Tt === `settings`}>
+          ${this.#Et(`settings`)}
           ${f ? renderTextStyle({
-			...this.#Zt(f),
+			...this.#Qt(f),
 			node: e,
 			page: this.document?.typography,
 			parts: d,
 			part: f,
-			disabled: t || !this.#mt(`studio.command/set-typography`),
-			message: (e) => this.#$i(e),
+			disabled: t || !this.#ht(`studio.command/set-typography`),
+			message: (e) => this.#ea(e),
 			onPart: (e) => {
-				this.#Ct = e, this.requestUpdate();
+				this.#wt = e, this.requestUpdate();
 			},
 			onChange: (t) => {
 				let n = this.document, r = this.#R;
-				if (!n || !r || !this.#mt(`studio.command/set-typography`)) return;
+				if (!n || !r || !this.#ht(`studio.command/set-typography`)) return;
 				let i = { ...e.typography };
-				Object.keys(t).length ? i[f] = t : Reflect.deleteProperty(i, f), this.#Jr({
+				Object.keys(t).length ? i[f] = t : Reflect.deleteProperty(i, f), this.#Yr({
 					...this.#$(n, r),
 					payload: {
 						nodeId: e.id,
@@ -28048,51 +28060,51 @@ var KumweStudioElement = class extends i$26 {
 					type: `studio.command/set-typography`
 				}) && this.#K(`studio.shell/text-style-updated`);
 			}
-		}) : A$11}
-          ${s ? A$11 : c}
-          ${this.#En(e, o, r)}
-          ${this.#Tn(e, !this.#mt(`studio.command/batch`))}
-          ${this.#Dn(e, r)}
-          ${this.#Xi() === void 0 ? A$11 : this.#Mn(e, !this.#mt(`studio.command/set-size-role`))}
+		}) : A$10}
+          ${s ? A$10 : c}
+          ${this.#Dn(e, o, r)}
+          ${this.#En(e, !this.#ht(`studio.command/batch`))}
+          ${this.#On(e, r)}
+          ${this.#Zi() === void 0 ? A$10 : this.#Nn(e, !this.#ht(`studio.command/set-size-role`))}
         </details>
-        <details class="inspector-advanced" ?open=${this.#wt === `advanced`}>
-          ${this.#Tt(`advanced`)} ${l ? u : A$11}
-          ${this.#Xi() === void 0 ? b$15`<details class="inspector-sizing inspector-technical">
-                  <summary>${this.#$i(`studio.shell/size-roles`)}</summary>
-                  ${this.#Mn(e, !this.#mt(`studio.command/set-size-role`))}
-                </details>` : A$11}
+        <details class="inspector-advanced" ?open=${this.#Tt === `advanced`}>
+          ${this.#Et(`advanced`)} ${l ? u : A$10}
+          ${this.#Zi() === void 0 ? b$15`<details class="inspector-sizing inspector-technical">
+                  <summary>${this.#ea(`studio.shell/size-roles`)}</summary>
+                  ${this.#Nn(e, !this.#ht(`studio.command/set-size-role`))}
+                </details>` : A$10}
           <details class="inspector-technical">
-            <summary>${this.#$i(`studio.shell/inspector-technical`)}</summary>
-            ${l && this.contentModel ? b$15`<p class="hint inspector-binding-model">${this.#$i(`studio.shell/inspector-binding-model`, { model: `${this.contentModel.id}@${this.contentModel.version}#${this.contentModel.revision}` })}</p>` : A$11}
+            <summary>${this.#ea(`studio.shell/inspector-technical`)}</summary>
+            ${l && this.contentModel ? b$15`<p class="hint inspector-binding-model">${this.#ea(`studio.shell/inspector-binding-model`, { model: `${this.contentModel.id}@${this.contentModel.version}#${this.contentModel.revision}` })}</p>` : A$10}
             <dl>
               <div>
-                <dt>${this.#$i(`studio.shell/inspector-identifier`)}</dt>
+                <dt>${this.#ea(`studio.shell/inspector-identifier`)}</dt>
                 <dd>${e.id}</dd>
               </div>
               <div>
-                <dt>${this.#$i(`studio.shell/inspector-type`)}</dt>
+                <dt>${this.#ea(`studio.shell/inspector-type`)}</dt>
                 <dd>${e.type}@${e.version}</dd>
               </div>
             </dl>
-            <p class="hint">${this.#$i(`studio.shell/inspector-hint`)}</p>
-            ${this.#Pn(e, r)}
-            ${l ? A$11 : u}
+            <p class="hint">${this.#ea(`studio.shell/inspector-hint`)}</p>
+            ${this.#Fn(e, r)}
+            ${l ? A$10 : u}
           </details>
-          ${this.activeViewport === void 0 ? A$11 : b$15`<details class="inspector-technical">
-                  <summary>${this.#$i(`studio.shell/inspector-devices`)}</summary>
-                  <p class="hint">${this.#$i(`studio.shell/inspector-devices-help`)}</p>
-                  ${this.#Nn(e, r)}
+          ${this.activeViewport === void 0 ? A$10 : b$15`<details class="inspector-technical">
+                  <summary>${this.#ea(`studio.shell/inspector-devices`)}</summary>
+                  <p class="hint">${this.#ea(`studio.shell/inspector-devices-help`)}</p>
+                  ${this.#Pn(e, r)}
                 </details>`}
         </details>
       </div>
     `;
 	}
-	#on(e, t) {
-		let r = this.#ue(e), a = r?.propertySchema.properties, o = this.authoringControlRegistry ?? this.#l, s = typeof a == `object` && a && !Array.isArray(a) ? a : {}, c = this.#et(), l = this.#Mi(), d = this.#Zn(e, `items`), f = this.activeViewport, p = f ?? (e.responsive?.columns ? STUDIO_LOCAL_CANVAS_VIEWPORTS.find((e) => e.id === `expanded`) : void 0);
+	#sn(e, t) {
+		let r = this.#ue(e), a = r?.propertySchema.properties, o = this.authoringControlRegistry ?? this.#l, s = typeof a == `object` && a && !Array.isArray(a) ? a : {}, c = this.#tt(), l = this.#Ni(), d = this.#Qn(e, `items`), f = this.activeViewport, p = f ?? (e.responsive?.columns ? STUDIO_LOCAL_CANVAS_VIEWPORTS.find((e) => e.id === `expanded`) : void 0);
 		return b$15`<section class="scalar-properties">
       ${e.type === CORE_PRODUCTION_BLOCK_TYPES.grid && r ? b$15`<label class="scalar-control" data-scalar-key="property:columns">
               <span
-                >${this.#$i(`studio.shell/grid-across`)}${f ? b$15` · ${Q(f.label)}` : A$11}</span
+                >${this.#ea(`studio.shell/grid-across`)}${f ? b$15` · ${Q(f.label)}` : A$10}</span
               >
               <select
                 class="grid-count"
@@ -28101,20 +28113,20 @@ var KumweStudioElement = class extends i$26 {
 			let r = n.currentTarget;
 			if (t || !(r instanceof HTMLSelectElement)) return;
 			let i = Number(r.value);
-			r.value = String(d), i !== d && Number.isInteger(i) && i >= 1 && i <= 12 && this.#qi(e, `columns`, i, p && (!p.base || e.responsive?.columns?.[p.id] !== void 0) ? p : void 0);
+			r.value = String(d), i !== d && Number.isInteger(i) && i >= 1 && i <= 12 && this.#Ji(e, `columns`, i, p && (!p.base || e.responsive?.columns?.[p.id] !== void 0) ? p : void 0);
 		}}
               >
                 ${Array.from({ length: 12 }, (e, t) => b$15`<option value=${t + 1} .selected=${d === t + 1}>${t + 1}</option>`)}
               </select>
-            </label>` : A$11}
+            </label>` : A$10}
       ${(r?.propertyControls ?? []).filter((e) => !o.supports(e.control)).map((n) => {
-			if (r?.themeControls.some((e) => n.control === `studio.control/${e}` && c?.some((t) => t.id === e)) || l && n.property === `collapse` && (e.type === CORE_PRODUCTION_BLOCK_TYPES.grid || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns)) return A$11;
+			if (r?.themeControls.some((e) => n.control === `studio.control/${e}` && c?.some((t) => t.id === e)) || l && n.property === `collapse` && (e.type === CORE_PRODUCTION_BLOCK_TYPES.grid || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns)) return A$10;
 			if (e.type === CORE_PRODUCTION_BLOCK_TYPES.image && n.property === `fit`) {
 				let t = e.bindings.asset?.source, n = t?.kind === `static-value` ? t.value : t?.kind === `entry-field` ? this.entryValues?.read(t.fieldPath) : void 0, r = n && typeof n == `object` && !Array.isArray(n) ? n.renditionIntent : void 0;
-				if (r && typeof r == `object` && !Array.isArray(r) && r.fit !== void 0) return A$11;
+				if (r && typeof r == `object` && !Array.isArray(r) && r.fit !== void 0) return A$10;
 			}
 			let a = s[n.property];
-			if (!isScalarControlSchema(a)) return A$11;
+			if (!isScalarControlSchema(a)) return A$10;
 			let o = (!l || !isCoreProductionBlockType(e.type) || [
 				`alignment`,
 				`spacing`,
@@ -28133,8 +28145,8 @@ var KumweStudioElement = class extends i$26 {
 			].includes(n.property)) && f && (!f.base || e.responsive?.[n.property]?.[f.id] !== void 0) ? f : void 0, d = o ? e.responsive?.[n.property]?.[o.id] ?? e.properties[n.property] : e.properties[n.property], p = e.type === CORE_PRODUCTION_BLOCK_TYPES.heading && n.property === `level` && a.type === `integer` && a.minimum === 1 && a.maximum === 6;
 			return renderScalarControl({
 				key: `property:` + n.property,
-				label: n.label === void 0 ? p ? this.#$i(`studio.shell/heading-level`) : n.property === `direction` && e.type === CORE_PRODUCTION_BLOCK_TYPES.stack ? this.#$i(`studio.shell/stack-flow`) : n.property.replaceAll(`-`, ` `).replace(/^./, (e) => e.toUpperCase()) : Q(n.label),
-				...e.type === CORE_PRODUCTION_BLOCK_TYPES.stack && n.property === `direction` ? { optionLabel: (e) => e === `inline` ? this.#$i(`studio.shell/stack-inline`) : this.#$i(`studio.shell/stack-block`) } : {},
+				label: n.label === void 0 ? p ? this.#ea(`studio.shell/heading-level`) : n.property === `direction` && e.type === CORE_PRODUCTION_BLOCK_TYPES.stack ? this.#ea(`studio.shell/stack-flow`) : n.property.replaceAll(`-`, ` `).replace(/^./, (e) => e.toUpperCase()) : Q(n.label),
+				...e.type === CORE_PRODUCTION_BLOCK_TYPES.stack && n.property === `direction` ? { optionLabel: (e) => e === `inline` ? this.#ea(`studio.shell/stack-inline`) : this.#ea(`studio.shell/stack-block`) } : {},
 				schema: p ? {
 					...a,
 					enum: [
@@ -28149,13 +28161,13 @@ var KumweStudioElement = class extends i$26 {
 				value: d,
 				readOnly: t,
 				onChange: (t) => {
-					this.#qi(e, n.property, t, o);
+					this.#Ji(e, n.property, t, o);
 				}
 			});
 		})}
     </section>`;
 	}
-	#sn(e, t) {
+	#cn(e, t) {
 		return b$15`<section class="scalar-ports">
       ${(this.#ue(e)?.ports ?? []).map((n) => {
 			let r = n.authoring?.control;
@@ -28165,34 +28177,34 @@ var KumweStudioElement = class extends i$26 {
 				`studio.control/switch`,
 				`studio.control/number`,
 				`studio.control/integer`
-			].includes(r ?? ``)) return A$11;
-			let a = e.bindings[n.id], o = a?.source.kind === `entry-field` ? a.source : void 0, s = o !== void 0 && this.#cn(o.fieldPath), c = o ? this.entryValues?.read(o.fieldPath) : a?.source.kind === `static-value` ? a.source.value : void 0, l = { type: n.valueType === `boolean` ? `boolean` : n.valueType === `integer` ? `integer` : n.valueType === `number` ? `number` : `string` };
+			].includes(r ?? ``)) return A$10;
+			let a = e.bindings[n.id], o = a?.source.kind === `entry-field` ? a.source : void 0, s = o !== void 0 && this.#ln(o.fieldPath), c = o ? this.entryValues?.read(o.fieldPath) : a?.source.kind === `static-value` ? a.source.value : void 0, l = { type: n.valueType === `boolean` ? `boolean` : n.valueType === `integer` ? `integer` : n.valueType === `number` ? `number` : `string` };
 			return renderScalarControl({
 				key: `port:` + n.id,
 				label: Q(n.label),
 				schema: l,
 				value: c,
 				multiline: r === `studio.control/multi-line-text`,
-				readOnly: t || n.authoring?.readOnly === !0 || a !== void 0 && a.source.kind !== `static-value` && !s || !o && !this.#mt(`studio.command/set-binding`),
+				readOnly: t || n.authoring?.readOnly === !0 || a !== void 0 && a.source.kind !== `static-value` && !s || !o && !this.#ht(`studio.command/set-binding`),
 				onChange: (t) => {
-					this.#pn(e, n.id, t);
+					this.#mn(e, n.id, t);
 				}
 			});
 		})}
     </section>`;
 	}
-	#cn(e) {
+	#ln(e) {
 		if (this.localCanvasContext?.renderContext?.editingRegion || this.entryValues === void 0 || this.#he()) return !1;
 		let t = this.contentModel?.fields, n;
 		for (let r of e) {
-			if (n = t?.find((e) => e.id === r), n === void 0 || n.authoring?.readOnly === !0 || n.authoring?.hidden === !0) return !1;
+			if ((n = t?.find((e) => e.id === r)) === void 0 || n.authoring?.readOnly === !0 || n.authoring?.hidden === !0) return !1;
 			t = n.fields;
 		}
 		return n !== void 0;
 	}
-	#ln(e, t) {
-		let r = this.#un(e, t);
-		return r.length === 0 ? A$11 : b$15`
+	#un(e, t) {
+		let r = this.#dn(e, t);
+		return r.length === 0 ? A$10 : b$15`
       <section class="inspector-section inspector-authoring" aria-label="Studio authoring controls">
         <h3 class="visually-hidden">Authoring</h3>
         <ul class="inspector-rows">
@@ -28206,7 +28218,7 @@ var KumweStudioElement = class extends i$26 {
                 <div
                   class="inspector-authoring-control"
                   ?data-optional-media=${e.type === CORE_PRODUCTION_BLOCK_TYPES.card && t.kind === `port` && t.name === `media`}
-                  data-media-fit=${e.type === CORE_PRODUCTION_BLOCK_TYPES.image ? e.properties.fit ?? `cover` : A$11}
+                  data-media-fit=${e.type === CORE_PRODUCTION_BLOCK_TYPES.image ? e.properties.fit ?? `cover` : A$10}
                   ?data-media-source-only=${t.control === STUDIO_AUTHORING_CONTROL_IDS.mediaReference && e.type !== CORE_PRODUCTION_BLOCK_TYPES.card && e.type !== CORE_PRODUCTION_BLOCK_TYPES.image && e.type !== CORE_PRODUCTION_BLOCK_TYPES.cover}
                   ?data-media-background=${e.type === CORE_PRODUCTION_BLOCK_TYPES.cover}
                   data-authoring-key=${t.key}
@@ -28218,7 +28230,7 @@ var KumweStudioElement = class extends i$26 {
       </section>
     `;
 	}
-	#un(e, t) {
+	#dn(e, t) {
 		let n = this.#ue(e);
 		if (n === void 0) return [];
 		let r = this.authoringControlRegistry ?? this.#l, i = [];
@@ -28249,24 +28261,24 @@ var KumweStudioElement = class extends i$26 {
 				name: a.id,
 				nodeId: e.id,
 				...n.profile === void 0 ? {} : { profile: n.profile },
-				readOnly: t || n.readOnly === !0 || o !== void 0 && o.source.kind !== `static-value` && !(o.source.kind === `entry-field` && this.#cn(o.source.fieldPath)),
+				readOnly: t || n.readOnly === !0 || o !== void 0 && o.source.kind !== `static-value` && !(o.source.kind === `entry-field` && this.#ln(o.source.fieldPath)),
 				value: s === void 0 && n.control === STUDIO_AUTHORING_CONTROL_IDS.richText ? q(n.control) : s
 			});
 		}
 		return i;
 	}
-	async #dn() {
+	async #fn() {
 		if (!this.isConnected || this.shadowRoot === null) {
-			this.#_n();
+			this.#vn();
 			return;
 		}
-		let e = this.document === void 0 || this.selectedNodeId === void 0 ? void 0 : this.#ee(this.selectedNodeId), t = e === void 0 ? [] : this.#un(e, this.#he()), n = /* @__PURE__ */ new Map();
+		let e = this.document === void 0 || this.selectedNodeId === void 0 ? void 0 : this.#ee(this.selectedNodeId), t = e === void 0 ? [] : this.#dn(e, this.#he()), n = /* @__PURE__ */ new Map();
 		for (let e of this.shadowRoot.querySelectorAll(`[data-authoring-key]`)) {
 			let t = e.dataset.authoringKey;
 			t !== void 0 && n.set(t, e);
 		}
 		let r = new Set(t.map((e) => e.key));
-		for (let [e, t] of this.#o) r.has(e) && n.get(e) === t.holder || this.#gn(e, t);
+		for (let [e, t] of this.#o) r.has(e) && n.get(e) === t.holder || this.#_n(e, t);
 		for (let e of [...this.#c.keys()]) r.has(e) || this.#c.delete(e);
 		let i = this.authoringControlRegistry ?? this.#l;
 		for (let e of t) {
@@ -28275,19 +28287,19 @@ var KumweStudioElement = class extends i$26 {
 			let r = J(e), a = this.#o.get(e.key);
 			if (a?.holder === t && a.signature === r) continue;
 			let o = a !== void 0 && this.shadowRoot.activeElement !== null && a.holder.contains(this.shadowRoot.activeElement);
-			a !== void 0 && this.#gn(e.key, a), t.replaceChildren();
+			a !== void 0 && this.#_n(e.key, a), t.replaceChildren();
 			try {
 				let n = {
 					...e.binding === void 0 ? {} : { binding: e.binding },
 					holder: t,
 					onChange: (t) => {
-						this.#fn(e, t);
+						this.#pn(e, t);
 					},
 					...e.profile === void 0 ? {} : { profile: e.profile },
 					readOnly: e.readOnly,
 					usage: `studio.media/content`,
 					value: structuredClone(e.value)
-				}, a = await i.mount(e.control, n), s = this.#ee(e.nodeId), c = s ? this.#un(s, this.#he()).find((t) => t.key === e.key) : void 0;
+				}, a = await i.mount(e.control, n), s = this.#ee(e.nodeId), c = s ? this.#dn(s, this.#he()).find((t) => t.key === e.key) : void 0;
 				if (!t.isConnected || c === void 0 || J(c) !== r) {
 					a.destroy();
 					continue;
@@ -28296,13 +28308,13 @@ var KumweStudioElement = class extends i$26 {
 					handle: a,
 					holder: t,
 					signature: r
-				}), this.#hn(e.key, void 0), o && a.focus();
+				}), this.#gn(e.key, void 0), o && a.focus();
 			} catch (n) {
 				if (n instanceof MediaServicesRequiredError) {
-					t.textContent = this.#$i(`studio.shell/media-service-required`), this.#hn(e.key, void 0);
+					t.textContent = this.#ea(`studio.shell/media-service-required`), this.#gn(e.key, void 0);
 					continue;
 				}
-				t.replaceChildren(document.createTextNode(n instanceof Error ? `Control unavailable: ${n.message}` : `Control unavailable.`)), this.#hn(e.key, {
+				t.replaceChildren(document.createTextNode(n instanceof Error ? `Control unavailable: ${n.message}` : `Control unavailable.`)), this.#gn(e.key, {
 					code: `studio.authoring/control-unavailable`,
 					location: { nodeId: e.nodeId },
 					message: {
@@ -28318,11 +28330,11 @@ var KumweStudioElement = class extends i$26 {
 			}
 		}
 	}
-	#fn(e, t) {
-		let n = this.#ee(e.nodeId);
+	#pn(e, t) {
+		let n = this.#ee(e.nodeId), r;
 		if (n === void 0 || e.readOnly) return;
 		if (!t.valid) {
-			this.#hn(e.key, {
+			this.#gn(e.key, {
 				code: `studio.authoring/invalid-control-value`,
 				location: { nodeId: n.id },
 				message: {
@@ -28337,11 +28349,10 @@ var KumweStudioElement = class extends i$26 {
 			});
 			return;
 		}
-		let r;
 		if (e.kind === `property`) {
 			let i = X(t.value);
 			if (i === void 0) {
-				this.#mn(e, n.id);
+				this.#hn(e, n.id);
 				return;
 			}
 			e.control === STUDIO_AUTHORING_CONTROL_IDS.scopedCss ? (this.dispatchEvent(new CustomEvent(`studio-scoped-style-change`, {
@@ -28351,18 +28362,18 @@ var KumweStudioElement = class extends i$26 {
 					nodeId: n.id,
 					value: i
 				}
-			})), r = !0) : r = this.#qi(n, e.name, i, void 0);
-		} else r = this.#pn(n, e.name, t.value);
+			})), r = !0) : r = this.#Ji(n, e.name, i, void 0);
+		} else r = this.#mn(n, e.name, t.value);
 		if (!r) return;
-		this.#hn(e.key, void 0);
-		let i = this.#ee(n.id), a = i ? this.#un(i, this.#he()).find((t) => t.key === e.key) : void 0, o = this.#o.get(e.key);
+		this.#gn(e.key, void 0);
+		let i = this.#ee(n.id), a = i ? this.#dn(i, this.#he()).find((t) => t.key === e.key) : void 0, o = this.#o.get(e.key);
 		o !== void 0 && a !== void 0 && (o.signature = J(a));
 	}
-	#pn(e, t, n) {
+	#mn(e, t, n) {
 		let r = e.bindings[t];
 		if (r?.source.kind === `entry-field`) {
 			let e = X(n);
-			if (e === void 0 || !this.#cn(r.source.fieldPath)) return !1;
+			if (e === void 0 || !this.#ln(r.source.fieldPath)) return !1;
 			try {
 				return this.entryValues?.write(r.source.fieldPath, e), !0;
 			} catch (e) {
@@ -28370,11 +28381,11 @@ var KumweStudioElement = class extends i$26 {
 			}
 		}
 		if (r !== void 0 && r.source.kind !== `static-value`) return !1;
-		if (n === void 0) return r === void 0 || (this.#gt(e, t), this.#ee(e.id)?.bindings[t] === void 0);
+		if (n === void 0) return r === void 0 || (this.#_t(e, t), this.#ee(e.id)?.bindings[t] === void 0);
 		let i = X(n);
 		if (i === void 0) return !1;
 		let a = this.#R, o = this.document;
-		if (a === void 0 || o === void 0 || !this.#mt(`studio.command/set-binding`)) return !1;
+		if (a === void 0 || o === void 0 || !this.#ht(`studio.command/set-binding`)) return !1;
 		let s = r === void 0 ? {
 			onError: `error`,
 			onNull: `empty`,
@@ -28398,10 +28409,10 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/set-binding`
 		};
-		return this.#Jr(c) ? (this.#K(`studio.shell/announce-binding-set`, { port: t }), !0) : !1;
+		return this.#Yr(c) ? (this.#K(`studio.shell/announce-binding-set`, { port: t }), !0) : !1;
 	}
-	#mn(e, t) {
-		this.#hn(e.key, {
+	#hn(e, t) {
+		this.#gn(e.key, {
 			code: `studio.authoring/non-canonical-control-value`,
 			location: { nodeId: t },
 			message: {
@@ -28415,27 +28426,27 @@ var KumweStudioElement = class extends i$26 {
 			severity: `error`
 		});
 	}
-	#hn(e, t) {
+	#gn(e, t) {
 		let n = this.#c.get(e);
 		if (t === void 0) {
 			if (n === void 0) return;
 			this.#c.delete(e), this.requestUpdate();
 		} else (n?.code !== t.code || n.message.defaultMessage !== t.message.defaultMessage) && (this.#c.set(e, t), this.requestUpdate());
 	}
-	#gn(e, t) {
+	#_n(e, t) {
 		try {
 			t.handle.destroy();
 		} catch {}
 		this.#o.delete(e);
 	}
-	#_n() {
-		for (let [e, t] of this.#o) this.#gn(e, t);
+	#vn() {
+		for (let [e, t] of this.#o) this.#_n(e, t);
 		this.#c.clear();
 	}
-	#vn(e, t) {
-		let r = this.#yn(e, t);
-		if (r.length === 0) return A$11;
-		let a = this.resourceSearchService !== void 0 && this.#Wi();
+	#yn(e, t) {
+		let r = this.#bn(e, t);
+		if (r.length === 0) return A$10;
+		let a = this.resourceSearchService !== void 0 && this.#Gi();
 		return b$15`
       <section class="inspector-section inspector-resource-bindings" aria-label="Resource bindings">
         <h3>Resources</h3>
@@ -28456,7 +28467,7 @@ var KumweStudioElement = class extends i$26 {
       </section>
     `;
 	}
-	#yn(e, t) {
+	#bn(e, t) {
 		let n = this.#ue(e);
 		return n === void 0 ? [] : n.ports.filter((e) => e.valueType === `resource`).map((n) => {
 			let r = e.bindings[n.id];
@@ -28471,19 +28482,19 @@ var KumweStudioElement = class extends i$26 {
 			};
 		});
 	}
-	#bn() {
+	#xn() {
 		let e = this.resourceSearchService;
-		if (!this.isConnected || this.shadowRoot === null || e === void 0 || !this.#Wi()) {
-			this.#wn();
+		if (!this.isConnected || this.shadowRoot === null || e === void 0 || !this.#Gi()) {
+			this.#Tn();
 			return;
 		}
-		let t = this.document === void 0 || this.selectedNodeId === void 0 ? void 0 : this.#ee(this.selectedNodeId), n = t === void 0 ? [] : this.#yn(t, this.#he()), r = /* @__PURE__ */ new Map();
+		let t = this.document === void 0 || this.selectedNodeId === void 0 ? void 0 : this.#ee(this.selectedNodeId), n = t === void 0 ? [] : this.#bn(t, this.#he()), r = /* @__PURE__ */ new Map();
 		for (let e of this.shadowRoot.querySelectorAll(`[data-resource-authoring-key]`)) {
 			let t = e.dataset.resourceAuthoringKey;
 			t !== void 0 && r.set(t, e);
 		}
 		let i = new Set(n.map((e) => e.key));
-		for (let [e, t] of this.#L) i.has(e) && r.get(e) === t.holder || this.#Cn(e, t);
+		for (let [e, t] of this.#L) i.has(e) && r.get(e) === t.holder || this.#wn(e, t);
 		let a = !1;
 		for (let e of [...this.#c.keys()]) e.startsWith(`resource:`) && !i.has(e) && (this.#c.delete(e), a = !0);
 		a && this.requestUpdate();
@@ -28493,17 +28504,17 @@ var KumweStudioElement = class extends i$26 {
 			let i = Y(t), a = this.#L.get(t.key);
 			if (a?.holder === n && a.signature === i) continue;
 			let o = a !== void 0 && this.shadowRoot.activeElement !== null && a.holder.contains(this.shadowRoot.activeElement);
-			a !== void 0 && this.#Cn(t.key, a), n.replaceChildren();
+			a !== void 0 && this.#wn(t.key, a), n.replaceChildren();
 			try {
 				let r = mountStudioResourceBindingControl({
 					...t.binding === void 0 ? {} : { binding: t.binding },
 					holder: n,
 					label: t.label,
 					multiple: t.multiple,
-					onChange: (e) => this.#xn(t, e),
+					onChange: (e) => this.#Sn(t, e),
 					readOnly: t.readOnly,
 					service: e
-				}), a = this.#ee(t.nodeId), s = a ? this.#yn(a, this.#he()).find((e) => e.key === t.key) : void 0;
+				}), a = this.#ee(t.nodeId), s = a ? this.#bn(a, this.#he()).find((e) => e.key === t.key) : void 0;
 				if (!n.isConnected || s === void 0 || Y(s) !== i) {
 					r.destroy();
 					continue;
@@ -28512,9 +28523,9 @@ var KumweStudioElement = class extends i$26 {
 					handle: r,
 					holder: n,
 					signature: i
-				}), this.#hn(t.key, void 0), o && r.focus();
+				}), this.#gn(t.key, void 0), o && r.focus();
 			} catch {
-				n.replaceChildren(document.createTextNode(`Resource browser is unavailable.`)), this.#hn(t.key, {
+				n.replaceChildren(document.createTextNode(`Resource browser is unavailable.`)), this.#gn(t.key, {
 					code: `studio.authoring/resource-control-unavailable`,
 					location: { nodeId: t.nodeId },
 					message: {
@@ -28527,27 +28538,26 @@ var KumweStudioElement = class extends i$26 {
 			}
 		}
 	}
-	#xn(e, t) {
+	#Sn(e, t) {
 		let n = this.#ee(e.nodeId);
 		if (n === void 0 || e.readOnly) return;
-		let r = this.#yn(n, this.#he()).find((t) => t.key === e.key);
+		let r = this.#bn(n, this.#he()).find((t) => t.key === e.key), i;
 		if (r === void 0 || r.readOnly) return;
-		let i;
 		if (t.source === void 0) {
 			if (n.bindings[e.port] === void 0) return;
-			this.#gt(n, e.port), i = this.#ee(n.id)?.bindings[e.port] === void 0;
-		} else i = this.#Sn(n, e.port, t.source);
+			this.#_t(n, e.port), i = this.#ee(n.id)?.bindings[e.port] === void 0;
+		} else i = this.#Cn(n, e.port, t.source);
 		if (!i) return;
-		this.#hn(e.key, void 0);
-		let a = this.#ee(n.id), o = a ? this.#yn(a, this.#he()).find((t) => t.key === e.key) : void 0, s = this.#L.get(e.key);
+		this.#gn(e.key, void 0);
+		let a = this.#ee(n.id), o = a ? this.#bn(a, this.#he()).find((t) => t.key === e.key) : void 0, s = this.#L.get(e.key);
 		s !== void 0 && o !== void 0 && (s.signature = Y(o));
 	}
-	#Sn(e, t, n) {
+	#Cn(e, t, n) {
 		if (!isStudioResourceReference(n)) return !1;
 		let r = e.bindings[t];
 		if (r !== void 0 && r.source.kind !== `resource-reference`) return !1;
 		let i = this.#R, a = this.document;
-		if (i === void 0 || a === void 0 || !this.#mt(`studio.command/set-binding`)) return !1;
+		if (i === void 0 || a === void 0 || !this.#ht(`studio.command/set-binding`)) return !1;
 		let o = {
 			onError: `error`,
 			onNull: `empty`,
@@ -28562,45 +28572,45 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/set-binding`
 		};
-		return this.#Jr(s) ? (this.#K(`studio.shell/announce-binding-set`, { port: t }), !0) : !1;
+		return this.#Yr(s) ? (this.#K(`studio.shell/announce-binding-set`, { port: t }), !0) : !1;
 	}
-	#Cn(e, t) {
+	#wn(e, t) {
 		try {
 			t.handle.destroy();
 		} catch {}
 		this.#L.delete(e);
 	}
-	#wn() {
-		for (let [e, t] of this.#L) this.#Cn(e, t);
+	#Tn() {
+		for (let [e, t] of this.#L) this.#wn(e, t);
 		let e = !1;
 		for (let t of [...this.#c.keys()]) t.startsWith(`resource:`) && (this.#c.delete(t), e = !0);
 		e && this.isConnected && this.requestUpdate();
 	}
-	#Tn(e, t) {
+	#En(e, t) {
 		let r = this.theme;
-		if (r === void 0) return A$11;
+		if (r === void 0) return A$10;
 		let a = r.recipes.filter((t) => t.blockType === e.type);
-		if (a.length === 0) return A$11;
+		if (a.length === 0) return A$10;
 		let o = e.properties[RECIPE_MARKER_PROPERTY];
 		return b$15`
       <section
         class="inspector-section inspector-recipes"
-        aria-label=${this.#$i(`studio.shell/inspector-recipes-heading`)}
+        aria-label=${this.#ea(`studio.shell/inspector-recipes-heading`)}
       >
-        <h3>${this.#$i(`studio.shell/inspector-recipes-heading`)}</h3>
+        <h3>${this.#ea(`studio.shell/inspector-recipes-heading`)}</h3>
         <label class="inspector-row">
-          <span class="inspector-name">${this.#$i(`studio.shell/inspector-recipe-label`)}</span>
+          <span class="inspector-name">${this.#ea(`studio.shell/inspector-recipe-label`)}</span>
           <select
             class="inspector-recipe-select"
             data-current-value=${typeof o == `string` ? o : ``}
             ?disabled=${t}
             @change=${(t) => {
 			let n = t.currentTarget;
-			n instanceof HTMLSelectElement && n.value !== `` && this.#rt(e, n.value);
+			n instanceof HTMLSelectElement && n.value !== `` && this.#it(e, n.value);
 		}}
           >
             <option value="" disabled .selected=${typeof o != `string`}>
-              ${this.#$i(`studio.shell/inspector-recipe-placeholder`)}
+              ${this.#ea(`studio.shell/inspector-recipe-placeholder`)}
             </option>
             ${a.map((e) => b$15`
                 <option value=${e.id} .selected=${o === e.id}>
@@ -28612,11 +28622,11 @@ var KumweStudioElement = class extends i$26 {
       </section>
     `;
 	}
-	#En(e, t, r) {
+	#Dn(e, t, r) {
 		let a = CORE_PRODUCTION_CONTROL_IDS.presentation;
-		if (!t?.propertyControls?.some((e) => e.property === `design` && e.control === a) || (this.authoringControlRegistry ?? this.#l).supports(a)) return A$11;
+		if (!t?.propertyControls?.some((e) => e.property === `design` && e.control === a) || (this.authoringControlRegistry ?? this.#l).supports(a)) return A$10;
 		let o = (t.propertySchema.properties?.design)?.properties?.animation, { design: s = {} } = e.properties;
-		if (!isScalarControlSchema(o) || !Array.isArray(o.enum) || typeof s != `object` || !s || Array.isArray(s)) return A$11;
+		if (!isScalarControlSchema(o) || !Array.isArray(o.enum) || typeof s != `object` || !s || Array.isArray(s)) return A$10;
 		let c = [
 			[`none`, `studio.shell/block-animation-none`],
 			[`fade`, `studio.shell/block-animation-fade`],
@@ -28626,13 +28636,13 @@ var KumweStudioElement = class extends i$26 {
 		], l = o.enum, u = c.filter(([e]) => l.includes(e)), f = s.animation ?? `none`, p = (t = !1, n = !1) => {
 			let r = this.document, i = () => {
 				if (this.selectedNodeId === e.id && this.document === r && this.isConnected) {
-					if (n && this.#wt === `settings`) {
+					if (n && this.#Tt === `settings`) {
 						let e = this.shadowRoot?.querySelector(`aside.inspector`), t = e?.querySelector(`.motion-controls`);
 						if (e && t) {
 							let n = t.getBoundingClientRect().bottom - e.getBoundingClientRect().bottom + 12, r = (e.querySelector(`[data-scalar-key="property:design.animation"]`)?.getBoundingClientRect().top ?? 0) - e.getBoundingClientRect().top - 60;
 							n > 0 && r > 0 && e.scrollBy?.({
 								top: Math.min(r, n),
-								behavior: this.#di() ? `smooth` : `instant`
+								behavior: this.#fi() ? `smooth` : `instant`
 							});
 						}
 					}
@@ -28642,7 +28652,7 @@ var KumweStudioElement = class extends i$26 {
 			t && a?.requestAnimationFrame ? a.requestAnimationFrame(i) : i();
 		};
 		return u.some(([e]) => e === f) ? b$15`<label class="scalar-control" data-scalar-key="property:design.animation">
-        <span>${this.#$i(`studio.shell/block-animation`)}</span>
+        <span>${this.#ea(`studio.shell/block-animation`)}</span>
         <select
           data-current-value=${f}
           ?disabled=${r}
@@ -28650,25 +28660,25 @@ var KumweStudioElement = class extends i$26 {
 			let n = t.currentTarget;
 			if (r || !(n instanceof HTMLSelectElement)) return;
 			let i = n.value;
-			i !== f && u.some(([e]) => e === i) && this.#qi(e, `design`, {
+			i !== f && u.some(([e]) => e === i) && this.#Ji(e, `design`, {
 				...s,
 				animation: i
 			}, void 0) && i !== `none` && p(!0, !0);
 		}}
         >
-          ${u.map(([e, t]) => b$15`<option value=${e} .selected=${f === e}>${this.#$i(t)}</option>`)}
+          ${u.map(([e, t]) => b$15`<option value=${e} .selected=${f === e}>${this.#ea(t)}</option>`)}
         </select>
       </label>
       ${f !== `none` && typeof f == `string` && (!this.configuration || supportsStudioMotion(this.configuration.session.hostCapabilities)) ? renderMotionControls({
 			kind: f,
 			motion: e.motion,
-			defaults: this.#Yt()?.motion,
-			disabled: this.#he() || !this.#mt(`studio.command/set-motion`),
-			replay: this.#Mi() ? () => p() : void 0,
-			message: (e) => this.#$i(e),
+			defaults: this.#Xt()?.motion,
+			disabled: this.#he() || !this.#ht(`studio.command/set-motion`),
+			replay: this.#Ni() ? () => p() : void 0,
+			message: (e) => this.#ea(e),
 			change: (t) => {
 				let n = this.document, r = this.#R;
-				n && r && this.#mt(`studio.command/set-motion`) && this.#Jr({
+				n && r && this.#ht(`studio.command/set-motion`) && this.#Yr({
 					...this.#$(n, r),
 					payload: {
 						nodeId: e.id,
@@ -28677,30 +28687,30 @@ var KumweStudioElement = class extends i$26 {
 					type: `studio.command/set-motion`
 				}) && (this.#K(`studio.shell/motion-updated`), p(!0));
 			}
-		}) : A$11}` : A$11;
+		}) : A$10}` : A$10;
 	}
-	#Dn(e, t) {
-		let r = this.#ue(e), a = this.#et();
-		if (r === void 0 || a === void 0) return A$11;
-		let o = r.themeControls.filter((e) => !this.#Mi() || e !== `layout-collapse`).map((e) => a.find((t) => t.id === e)).filter((e) => e !== void 0);
-		if (o.length === 0) return A$11;
-		let s = this.#tt();
+	#On(e, t) {
+		let r = this.#ue(e), a = this.#tt();
+		if (r === void 0 || a === void 0) return A$10;
+		let o = r.themeControls.filter((e) => !this.#Ni() || e !== `layout-collapse`).map((e) => a.find((t) => t.id === e)).filter((e) => e !== void 0);
+		if (o.length === 0) return A$10;
+		let s = this.#nt();
 		return b$15`
       <section
         class="inspector-section inspector-design"
-        aria-label=${this.#$i(`studio.shell/inspector-design-heading`)}
+        aria-label=${this.#ea(`studio.shell/inspector-design-heading`)}
       >
-        <h3>${this.#$i(`studio.shell/inspector-design-heading`)}</h3>
+        <h3>${this.#ea(`studio.shell/inspector-design-heading`)}</h3>
         <ul class="inspector-rows">
           ${o.map((i) => {
-			let a = this.#nt(r, i), o = e.properties[a], c = s === void 0 ? void 0 : e.responsive?.[a]?.[s.id], l = c ?? o;
+			let a = this.#rt(r, i), o = e.properties[a], c = s === void 0 ? void 0 : e.responsive?.[a]?.[s.id], l = c ?? o;
 			return b$15`
               <li class="inspector-row" data-control=${i.id}>
                 <label class="inspector-name" for=${`design-${e.id}-${i.id}`}>
                   ${Q(i.label)}
                 </label>
                 <span class="inspector-provenance">
-                  ${s === void 0 ? this.#$i(`studio.shell/inspector-provenance-base`) : c === void 0 ? this.#$i(`studio.shell/inspector-provenance-inherited`, { value: JSON.stringify(o) }) : this.#$i(`studio.shell/inspector-provenance-overridden`, {
+                  ${s === void 0 ? this.#ea(`studio.shell/inspector-provenance-base`) : c === void 0 ? this.#ea(`studio.shell/inspector-provenance-inherited`, { value: JSON.stringify(o) }) : this.#ea(`studio.shell/inspector-provenance-overridden`, {
 				value: JSON.stringify(c),
 				viewport: Q(s.label)
 			})}
@@ -28713,11 +28723,11 @@ var KumweStudioElement = class extends i$26 {
                   ?disabled=${t}
                   @change=${(t) => {
 				let n = t.currentTarget;
-				n instanceof HTMLSelectElement && n.value !== `` && this.#qi(e, a, n.value, s);
+				n instanceof HTMLSelectElement && n.value !== `` && this.#Ji(e, a, n.value, s);
 			}}
                 >
                   <option value="" disabled .selected=${typeof l != `string`}>
-                    ${this.#$i(`studio.shell/inspector-design-placeholder`)}
+                    ${this.#ea(`studio.shell/inspector-design-placeholder`)}
                   </option>
                   ${i.choices.map((e) => b$15`
                       <option value=${e.id} .selected=${l === e.id}>
@@ -28731,10 +28741,10 @@ var KumweStudioElement = class extends i$26 {
                   data-property=${a}
                   ?disabled=${t || (s === void 0 ? o : c) === void 0}
                   @click=${() => {
-				this.#ta(e, a, s);
+				this.#na(e, a, s);
 			}}
                 >
-                  ${this.#$i(`studio.shell/inspector-design-unset`)}
+                  ${this.#ea(`studio.shell/inspector-design-unset`)}
                 </button>
               </li>
             `;
@@ -28743,85 +28753,85 @@ var KumweStudioElement = class extends i$26 {
       </section>
     `;
 	}
-	#On(e, t) {
+	#kn(e, t) {
 		let r = this.#f?.nodes.find((t) => t.nodeId === e.id);
-		if (r === void 0) return this.#Ui() ? b$15`
+		if (r === void 0) return this.#Wi() ? b$15`
           <section
             class="inspector-section inspector-bindings"
-            aria-label=${this.#$i(`studio.shell/inspector-bindings-heading`)}
+            aria-label=${this.#ea(`studio.shell/inspector-bindings-heading`)}
           >
-            <h3>${this.#$i(`studio.shell/inspector-bindings-heading`)}</h3>
+            <h3>${this.#ea(`studio.shell/inspector-bindings-heading`)}</h3>
             <p class="inspector-empty inspector-binding-model-unavailable">
-              ${this.#$i(`studio.shell/inspector-binding-model-unavailable`)}
+              ${this.#ea(`studio.shell/inspector-binding-model-unavailable`)}
             </p>
           </section>
-        ` : this.#jn(e, t);
+        ` : this.#Mn(e, t);
 		let a = !this.#f?.diagnostics.some((e) => e.code.startsWith(`studio.binding/model-`)), o = new Set((this.#ue(e)?.ports ?? []).filter((e) => e.valueType === `resource`).map((e) => e.id)), s = r.ports.filter((e) => !o.has(e.port));
 		return b$15`
       <section
         class="inspector-section inspector-bindings"
-        aria-label=${this.#$i(`studio.shell/inspector-bindings-heading`)}
+        aria-label=${this.#ea(`studio.shell/inspector-bindings-heading`)}
       >
-        <h3>${this.#$i(`studio.shell/inspector-dynamic`)}</h3>
+        <h3>${this.#ea(`studio.shell/inspector-dynamic`)}</h3>
         <p class="hint">
-          ${this.#$i(`studio.shell/fields-help`)}
-          ${s.some(({ binding: e }) => e?.source.kind === `static-value`) ? this.#$i(`studio.shell/inspector-binding-static`) : A$11}
+          ${this.#ea(`studio.shell/fields-help`)}
+          ${s.some(({ binding: e }) => e?.source.kind === `static-value`) ? this.#ea(`studio.shell/inspector-binding-static`) : A$10}
         </p>
         ${a ? s.length === 0 ? b$15`<p class="inspector-empty">
-                  ${this.#$i(`studio.shell/inspector-bindings-empty`)}
+                  ${this.#ea(`studio.shell/inspector-bindings-empty`)}
                 </p>` : b$15`<ul class="inspector-rows">
-                  ${s.map((n) => this.#kn(e, n, t))}
+                  ${s.map((n) => this.#An(e, n, t))}
                 </ul>` : b$15`<p class="inspector-empty inspector-binding-model-mismatch">
-                ${this.#$i(`studio.shell/inspector-binding-model-mismatch`)}
+                ${this.#ea(`studio.shell/inspector-binding-model-mismatch`)}
               </p>`}
       </section>
     `;
 	}
-	#kn(e, t, r) {
-		let a = this.#ue(e)?.ports.find((e) => e.id === t.port), o = t.boundFieldPath, s = o === void 0 ? `` : JSON.stringify(o), c = t.candidates.find((e) => JSON.stringify(e.fieldPath) === s), l = a === void 0 ? t.port : Q(a.label), u = t.binding?.source.kind === `static-value`, d = t.binding === void 0 ? A$11 : b$15`<button
+	#An(e, t, r) {
+		let a = this.#ue(e)?.ports.find((e) => e.id === t.port), o = t.boundFieldPath, s = o === void 0 ? `` : JSON.stringify(o), c = t.candidates.find((e) => JSON.stringify(e.fieldPath) === s), l = a === void 0 ? t.port : Q(a.label), u = t.binding?.source.kind === `static-value`, d = t.binding === void 0 ? A$10 : b$15`<button
             type="button"
             class="inspector-binding-remove"
             data-port=${t.port}
-            aria-label=${this.#$i(u ? `studio.shell/inspector-clear-label` : `studio.shell/inspector-unlink-label`, { port: l })}
+            aria-label=${this.#ea(u ? `studio.shell/inspector-clear-label` : `studio.shell/inspector-unlink-label`, { port: l })}
             ?disabled=${r}
             @click=${() => {
-			this.#gt(e, t.port);
+			this.#_t(e, t.port);
 		}}
           >
-            ${this.#$i(u ? `studio.shell/inspector-clear-value` : `studio.shell/inspector-unlink`)}
+            ${this.#ea(u ? `studio.shell/inspector-clear-value` : `studio.shell/inspector-unlink`)}
           </button>`;
 		return b$15`
       <li class="inspector-row inspector-binding-model" data-port=${t.port}>
         <label class="inspector-name" for=${`binding-${e.id}-${t.port}`}>
           ${l}
-          ${t.required === !0 ? this.#$i(`studio.shell/inspector-binding-required`) : A$11}
+          ${t.required === !0 ? this.#ea(`studio.shell/inspector-binding-required`) : A$10}
         </label>
         ${t.status === `non-field-source` && !u ? b$15`<span class="inspector-binding-status">
-                ${this.#$i(`studio.shell/inspector-binding-non-field-source`)}
+                ${this.#ea(`studio.shell/inspector-binding-non-field-source`)}
               </span>` : t.status === `invalid` ? b$15`<span class="inspector-binding-status">
-                  ${this.#$i(`studio.shell/inspector-binding-invalid`)}
-                </span>` : A$11}
+                  ${this.#ea(`studio.shell/inspector-binding-invalid`)}
+                </span>` : A$10}
         <select
           id=${`binding-${e.id}-${t.port}`}
           class="inspector-binding-field"
           data-port=${t.port}
           data-current-value=${s}
-          data-authoring-control=${c?.control ?? A$11}
+          data-authoring-control=${c?.control ?? A$10}
           ?disabled=${r || t.valueType === void 0 || t.candidates.length === 0}
           @change=${(n) => {
 			let r = n.currentTarget;
 			if (!(r instanceof HTMLSelectElement) || r.value === ``) return;
 			let i = t.candidates.find((e) => JSON.stringify(e.fieldPath) === r.value);
-			i !== void 0 && this.#Gi(e, t.port, i);
+			i !== void 0 && this.#Ki(e, t.port, i);
 		}}
         >
           <option value="" .selected=${c === void 0}>
-            ${t.candidates.length === 0 ? this.#$i(`studio.shell/inspector-binding-no-compatible-fields`) : this.#$i(`studio.shell/inspector-binding-field-placeholder`)}
+            ${t.candidates.length === 0 ? this.#ea(`studio.shell/inspector-binding-no-compatible-fields`) : this.#ea(`studio.shell/inspector-binding-field-placeholder`)}
           </option>
           ${t.candidates.map((e) => b$15`
               <option
                 value=${JSON.stringify(e.fieldPath)}
-                data-authoring-control=${e.control ?? A$11}
+                data-authoring-control=${e.control ?? A$10}
                 .selected=${JSON.stringify(e.fieldPath) === s}
               >
                 ${Q(e.label)} (${e.fieldPath.join(`.`)})
@@ -28830,29 +28840,29 @@ var KumweStudioElement = class extends i$26 {
         </select>
 
         <details class="inspector-field-details">
-          <summary>${this.#$i(`studio.shell/inspector-field-details`)}</summary>
-          ${t.valueType === void 0 ? A$11 : b$15`<span class="inspector-binding-status">
-                  ${this.#$i(`studio.shell/inspector-binding-accepts`, {
+          <summary>${this.#ea(`studio.shell/inspector-field-details`)}</summary>
+          ${t.valueType === void 0 ? A$10 : b$15`<span class="inspector-binding-status">
+                  ${this.#ea(`studio.shell/inspector-binding-accepts`, {
 			cardinality: t.multiple === !0 ? `many` : `one`,
 			"value-type": t.valueType
 		})}
                 </span>`}
-          ${o === void 0 ? A$11 : b$15`<code class="inspector-binding-path">${o.join(`.`)}</code>`}
-          ${c === void 0 ? A$11 : this.#An(c)}
-          ${u ? d : A$11}
+          ${o === void 0 ? A$10 : b$15`<code class="inspector-binding-path">${o.join(`.`)}</code>`}
+          ${c === void 0 ? A$10 : this.#jn(c)}
+          ${u ? d : A$10}
         </details>
-        ${u ? A$11 : d}
+        ${u ? A$10 : d}
       </li>
     `;
 	}
-	#An(e) {
-		let t = this.#Hi(e.fieldPath), r = e.control;
+	#jn(e) {
+		let t = this.#Ui(e.fieldPath), r = e.control;
 		if (t === void 0 || r === void 0) return b$15`<div class="inspector-binding-control">
         <span class="inspector-binding-status">
-          ${this.#$i(`studio.shell/inspector-binding-control-undeclared`)}
+          ${this.#ea(`studio.shell/inspector-binding-control-undeclared`)}
         </span>
       </div>`;
-		let a = Q(t.label), o = this.#$i(`studio.shell/inspector-binding-control-label`, {
+		let a = Q(t.label), o = this.#ea(`studio.shell/inspector-binding-control-label`, {
 			control: r,
 			field: a
 		}), s;
@@ -28868,7 +28878,7 @@ var KumweStudioElement = class extends i$26 {
 				break;
 			case `studio.control/select`:
 				s = b$15`<select aria-label=${o} disabled>
-          <option>${this.#$i(`studio.shell/inspector-binding-control-preview`)}</option>
+          <option>${this.#ea(`studio.shell/inspector-binding-control-preview`)}</option>
           ${(t.enumValues ?? []).map((e) => b$15`<option value=${e.value}>${Q(e.label)}</option>`)}
         </select>`;
 				break;
@@ -28882,12 +28892,12 @@ var KumweStudioElement = class extends i$26 {
 				s = b$15`<input
           type="text"
           aria-label=${o}
-          placeholder=${t.authoring?.placeholder === void 0 ? A$11 : Q(t.authoring.placeholder)}
+          placeholder=${t.authoring?.placeholder === void 0 ? A$10 : Q(t.authoring.placeholder)}
           disabled
         />`;
 				break;
 			default: s = b$15`<span class="inspector-binding-status">
-          ${this.#$i(`studio.shell/inspector-binding-control-unavailable`, { control: r })}
+          ${this.#ea(`studio.shell/inspector-binding-control-unavailable`, { control: r })}
         </span>`;
 		}
 		return b$15`<div
@@ -28899,16 +28909,16 @@ var KumweStudioElement = class extends i$26 {
       ${s}
     </div>`;
 	}
-	#jn(e, t) {
+	#Mn(e, t) {
 		let r = this.#ue(e)?.ports ?? [], a = new Set(r.filter((e) => e.valueType === `resource`).map((e) => e.id)), o = Object.entries(e.bindings).filter(([e]) => !a.has(e)), s = r.length === 0 || r.some((e) => e.valueType !== `resource`);
 		return b$15`
       <section
         class="inspector-section inspector-bindings"
-        aria-label=${this.#$i(`studio.shell/inspector-bindings-heading`)}
+        aria-label=${this.#ea(`studio.shell/inspector-bindings-heading`)}
       >
-        <h3>${this.#$i(`studio.shell/inspector-bindings-heading`)}</h3>
+        <h3>${this.#ea(`studio.shell/inspector-bindings-heading`)}</h3>
         ${o.length === 0 ? b$15`<p class="inspector-empty">
-                ${this.#$i(`studio.shell/inspector-bindings-empty`)}
+                ${this.#ea(`studio.shell/inspector-bindings-empty`)}
               </p>` : b$15`
                 <ul class="inspector-rows">
                   ${o.map(([r, i]) => b$15`
@@ -28919,13 +28929,13 @@ var KumweStudioElement = class extends i$26 {
                           type="button"
                           class="inspector-binding-remove"
                           data-port=${r}
-                          aria-label=${this.#$i(`studio.shell/inspector-remove-binding-label`, { port: r })}
+                          aria-label=${this.#ea(`studio.shell/inspector-remove-binding-label`, { port: r })}
                           ?disabled=${t}
                           @click=${() => {
-			this.#gt(e, r);
+			this.#_t(e, r);
 		}}
                         >
-                          ${this.#$i(`studio.shell/inspector-remove-binding`)}
+                          ${this.#ea(`studio.shell/inspector-remove-binding`)}
                         </button>
                       </li>
                     `)}
@@ -28935,13 +28945,13 @@ var KumweStudioElement = class extends i$26 {
                 <input
                   type="text"
                   class="inspector-binding-port"
-                  aria-label=${this.#$i(`studio.shell/inspector-binding-port-label`)}
+                  aria-label=${this.#ea(`studio.shell/inspector-binding-port-label`)}
                   ?disabled=${t}
                 />
                 <input
                   type="text"
                   class="inspector-binding-value-input"
-                  aria-label=${this.#$i(`studio.shell/inspector-binding-value-label`)}
+                  aria-label=${this.#ea(`studio.shell/inspector-binding-value-label`)}
                   ?disabled=${t}
                 />
                 <button
@@ -28949,39 +28959,39 @@ var KumweStudioElement = class extends i$26 {
                   class="inspector-binding-set"
                   ?disabled=${t}
                   @click=${() => {
-			this.#Ki(e);
+			this.#qi(e);
 		}}
                 >
-                  ${this.#$i(`studio.shell/inspector-set-binding`)}
+                  ${this.#ea(`studio.shell/inspector-set-binding`)}
                 </button>
-              </div>` : A$11}
+              </div>` : A$10}
       </section>
     `;
 	}
-	#Mn(e, t) {
-		let r = this.#Xi();
+	#Nn(e, t) {
+		let r = this.#Zi();
 		return b$15`
       <section
         class="inspector-section inspector-layout"
-        aria-label=${this.#$i(`studio.shell/inspector-layout-heading`)}
+        aria-label=${this.#ea(`studio.shell/inspector-layout-heading`)}
       >
-        <h3>${this.#$i(`studio.shell/inspector-layout-heading`)}</h3>
+        <h3>${this.#ea(`studio.shell/inspector-layout-heading`)}</h3>
         ${r?.length === 0 ? b$15`<p class="inspector-empty layout-no-roles">
-                ${this.#$i(`studio.shell/inspector-layout-no-roles`)}
+                ${this.#ea(`studio.shell/inspector-layout-no-roles`)}
               </p>` : b$15`
                 ${r === void 0 ? b$15`<p class="hint layout-fallback-hint">
-                        ${this.#$i(`studio.shell/inspector-layout-fallback-hint`)}
-                      </p>` : A$11}
+                        ${this.#ea(`studio.shell/inspector-layout-fallback-hint`)}
+                      </p>` : A$10}
                 <ul class="inspector-rows">
-                  ${We.map((n) => this.#Fn(e, n, r, t))}
+                  ${lr.map((n) => this.#In(e, n, r, t))}
                 </ul>
               `}
       </section>
     `;
 	}
-	#Nn(e, t) {
+	#Pn(e, t) {
 		let r = this.activeViewport;
-		if (r === void 0) return A$11;
+		if (r === void 0) return A$10;
 		let a = Q(r.label), o = [];
 		for (let [t, n] of Object.entries(e.properties)) o.push({
 			base: n,
@@ -29000,38 +29010,38 @@ var KumweStudioElement = class extends i$26 {
 		return b$15`
       <section
         class="inspector-section inspector-overrides"
-        aria-label=${this.#$i(`studio.shell/inspector-overrides-heading`, { viewport: a })}
+        aria-label=${this.#ea(`studio.shell/inspector-overrides-heading`, { viewport: a })}
       >
         <h3>
-          ${this.#$i(`studio.shell/inspector-overrides-heading`, { viewport: a })}
+          ${this.#ea(`studio.shell/inspector-overrides-heading`, { viewport: a })}
         </h3>
         ${o.length === 0 ? b$15`<p class="inspector-empty">
-                ${this.#$i(`studio.shell/inspector-overrides-empty`, { viewport: a })}
+                ${this.#ea(`studio.shell/inspector-overrides-empty`, { viewport: a })}
               </p>` : b$15`
                 <ul class="inspector-rows">
                   ${o.map(({ base: i, override: o, property: s }) => o === void 0 ? b$15`
                           <li class="inspector-row inspector-inherited" data-property=${s}>
                             <span class="inspector-name">${s}</span>
                             <span class="inspector-provenance">
-                              ${this.#$i(`studio.shell/inspector-provenance-inherited`, { value: JSON.stringify(i) })}
+                              ${this.#ea(`studio.shell/inspector-provenance-inherited`, { value: JSON.stringify(i) })}
                             </span>
                             <button
                               type="button"
                               class="inspector-inheritance-reset"
                               data-property=${s}
-                              ?disabled=${t || !this.#mt(`studio.command/reset-inherited-property`) || Object.keys(e.responsive?.[s] ?? {}).length === 0}
+                              ?disabled=${t || !this.#ht(`studio.command/reset-inherited-property`) || Object.keys(e.responsive?.[s] ?? {}).length === 0}
                               @click=${() => {
-			this.#_t(e, s);
+			this.#vt(e, s);
 		}}
                             >
-                              ${this.#$i(`studio.shell/inspector-reset-inheritance`)}
+                              ${this.#ea(`studio.shell/inspector-reset-inheritance`)}
                             </button>
                           </li>
                         ` : b$15`
                           <li class="inspector-row">
                             <span class="inspector-name">${s}</span>
                             <span class="inspector-provenance">
-                              ${this.#$i(`studio.shell/inspector-provenance-overridden`, {
+                              ${this.#ea(`studio.shell/inspector-provenance-overridden`, {
 			value: JSON.stringify(o),
 			viewport: a
 		})}
@@ -29040,41 +29050,41 @@ var KumweStudioElement = class extends i$26 {
                               type="text"
                               class="inspector-override-input"
                               data-property=${s}
-                              aria-label=${this.#$i(`studio.shell/inspector-override-value-label`, {
+                              aria-label=${this.#ea(`studio.shell/inspector-override-value-label`, {
 			property: s,
 			viewport: a
 		})}
                               .value=${JSON.stringify(o)}
                               ?disabled=${t}
                               @keydown=${(t) => {
-			this.#Ge(t, e, s, r);
+			this.#Ke(t, e, s, r);
 		}}
                             />
                             <button
                               type="button"
                               class="inspector-override-remove"
                               data-property=${s}
-                              aria-label=${this.#$i(`studio.shell/inspector-remove-override-label`, {
+                              aria-label=${this.#ea(`studio.shell/inspector-remove-override-label`, {
 			property: s,
 			viewport: a
 		})}
                               ?disabled=${t}
                               @click=${() => {
-			this.#ta(e, s, r);
+			this.#na(e, s, r);
 		}}
                             >
-                              ${this.#$i(`studio.shell/inspector-remove-override`)}
+                              ${this.#ea(`studio.shell/inspector-remove-override`)}
                             </button>
                             <button
                               type="button"
                               class="inspector-inheritance-reset"
                               data-property=${s}
-                              ?disabled=${t || !this.#mt(`studio.command/reset-inherited-property`)}
+                              ?disabled=${t || !this.#ht(`studio.command/reset-inherited-property`)}
                               @click=${() => {
-			this.#_t(e, s);
+			this.#vt(e, s);
 		}}
                             >
-                              ${this.#$i(`studio.shell/inspector-reset-inheritance`)}
+                              ${this.#ea(`studio.shell/inspector-reset-inheritance`)}
                             </button>
                           </li>
                         `)}
@@ -29084,13 +29094,13 @@ var KumweStudioElement = class extends i$26 {
           <input
             type="text"
             class="inspector-add-override-name"
-            aria-label=${this.#$i(`studio.shell/inspector-add-override-name-label`)}
+            aria-label=${this.#ea(`studio.shell/inspector-add-override-name-label`)}
             ?disabled=${t}
           />
           <input
             type="text"
             class="inspector-add-override-value"
-            aria-label=${this.#$i(`studio.shell/inspector-add-override-value-label`)}
+            aria-label=${this.#ea(`studio.shell/inspector-add-override-value-label`)}
             ?disabled=${t}
           />
           <button
@@ -29101,52 +29111,52 @@ var KumweStudioElement = class extends i$26 {
 			this.#W(e, r);
 		}}
           >
-            ${this.#$i(`studio.shell/inspector-add-override`)}
+            ${this.#ea(`studio.shell/inspector-add-override`)}
           </button>
         </div>
       </section>
     `;
 	}
-	#Pn(e, t) {
+	#Fn(e, t) {
 		let r = this.authoringControlRegistry ?? this.#l, i = new Set((this.#ue(e)?.propertyControls ?? []).filter((e) => r.supports(e.control)).map((e) => e.property)), a = Object.entries(e.properties).filter(([e]) => !i.has(e));
 		return b$15`
       <section
         class="inspector-section inspector-properties"
-        aria-label=${this.#$i(`studio.shell/inspector-properties`)}
+        aria-label=${this.#ea(`studio.shell/inspector-properties`)}
       >
-        <h3>${this.#$i(`studio.shell/inspector-properties`)}</h3>
+        <h3>${this.#ea(`studio.shell/inspector-properties`)}</h3>
         ${a.length === 0 ? b$15`<p class="inspector-empty">
-                ${this.#$i(`studio.shell/inspector-properties-empty`)}
+                ${this.#ea(`studio.shell/inspector-properties-empty`)}
               </p>` : b$15`
                 <ul class="inspector-rows">
                   ${a.map(([r, i]) => b$15`
                       <li class="inspector-row">
                         <span class="inspector-name">${r}</span>
                         <span class="inspector-provenance">
-                          ${this.#$i(`studio.shell/inspector-provenance-base`)}
+                          ${this.#ea(`studio.shell/inspector-provenance-base`)}
                         </span>
                         <input
                           type="text"
                           class="inspector-property-input"
                           data-property=${r}
-                          aria-label=${this.#$i(`studio.shell/inspector-property-value-label`, { property: r })}
+                          aria-label=${this.#ea(`studio.shell/inspector-property-value-label`, { property: r })}
                           .value=${JSON.stringify(i)}
                           ?disabled=${t}
                           @keydown=${(t) => {
-			this.#Ge(t, e, r, void 0);
+			this.#Ke(t, e, r, void 0);
 		}}
                         />
                         <button
                           type="button"
                           class="inspector-property-unset"
                           data-property=${r}
-                          aria-label=${this.#$i(`studio.shell/inspector-unset-label`, { property: r })}
+                          aria-label=${this.#ea(`studio.shell/inspector-unset-label`, { property: r })}
                           ?disabled=${t}
                           @click=${() => {
-			this.#ta(e, r, void 0);
+			this.#na(e, r, void 0);
 		}}
                         >
-                          ${this.#$i(`studio.shell/inspector-unset`)}
+                          ${this.#ea(`studio.shell/inspector-unset`)}
                         </button>
                       </li>
                     `)}
@@ -29156,13 +29166,13 @@ var KumweStudioElement = class extends i$26 {
           <input
             type="text"
             class="inspector-add-property-name"
-            aria-label=${this.#$i(`studio.shell/inspector-add-property-name-label`)}
+            aria-label=${this.#ea(`studio.shell/inspector-add-property-name-label`)}
             ?disabled=${t}
           />
           <input
             type="text"
             class="inspector-add-property-value"
-            aria-label=${this.#$i(`studio.shell/inspector-add-property-value-label`)}
+            aria-label=${this.#ea(`studio.shell/inspector-add-property-value-label`)}
             ?disabled=${t}
           />
           <button
@@ -29173,17 +29183,17 @@ var KumweStudioElement = class extends i$26 {
 			this.#G(e);
 		}}
           >
-            ${this.#$i(`studio.shell/inspector-add-property`)}
+            ${this.#ea(`studio.shell/inspector-add-property`)}
           </button>
         </div>
       </section>
     `;
 	}
-	#Fn(e, t, r, a) {
-		let o = this.#Y(t), s = e.sizeRoles?.[t], c = this.#Yi(), l = this.#J(e, t, c), u = c === void 0 ? void 0 : Q(c.label), d = u === void 0 ? this.#$i(`studio.shell/inspector-layout-role-label-base`, { axis: o }) : this.#$i(`studio.shell/inspector-layout-role-label-viewport`, {
+	#In(e, t, r, a) {
+		let o = this.#Y(t), s = e.sizeRoles?.[t], c = this.#Xi(), l = this.#J(e, t, c), u = c === void 0 ? void 0 : Q(c.label), d = u === void 0 ? this.#ea(`studio.shell/inspector-layout-role-label-base`, { axis: o }) : this.#ea(`studio.shell/inspector-layout-role-label-viewport`, {
 			axis: o,
 			viewport: u
-		}), f = u === void 0 ? this.#$i(`studio.shell/inspector-layout-unset-label-base`, { axis: o }) : this.#$i(`studio.shell/inspector-layout-unset-label-viewport`, {
+		}), f = u === void 0 ? this.#ea(`studio.shell/inspector-layout-unset-label-base`, { axis: o }) : this.#ea(`studio.shell/inspector-layout-unset-label-viewport`, {
 			axis: o,
 			viewport: u
 		});
@@ -29191,11 +29201,11 @@ var KumweStudioElement = class extends i$26 {
       <li class="inspector-row layout-axis" data-axis=${t}>
         <span class="inspector-name">${o}</span>
         <span class="inspector-provenance layout-base-state" data-axis=${t}>
-          ${s === void 0 ? this.#$i(`studio.shell/inspector-layout-base-none`) : this.#$i(`studio.shell/inspector-layout-base-role`, { role: s })}
+          ${s === void 0 ? this.#ea(`studio.shell/inspector-layout-base-none`) : this.#ea(`studio.shell/inspector-layout-base-role`, { role: s })}
         </span>
-        ${u === void 0 ? A$11 : b$15`
+        ${u === void 0 ? A$10 : b$15`
                 <span class="inspector-provenance layout-viewport-state" data-axis=${t}>
-                  ${l === void 0 ? s === void 0 ? this.#$i(`studio.shell/inspector-provenance-inherited-none`) : this.#$i(`studio.shell/inspector-provenance-inherited`, { value: s }) : this.#$i(`studio.shell/inspector-provenance-overridden`, {
+                  ${l === void 0 ? s === void 0 ? this.#ea(`studio.shell/inspector-provenance-inherited-none`) : this.#ea(`studio.shell/inspector-provenance-inherited`, { value: s }) : this.#ea(`studio.shell/inspector-provenance-overridden`, {
 			value: l,
 			viewport: u
 		})}
@@ -29210,7 +29220,7 @@ var KumweStudioElement = class extends i$26 {
                   .value=${l ?? ``}
                   ?disabled=${a}
                   @keydown=${(n) => {
-			this.#qe(n, e, t);
+			this.#Je(n, e, t);
 		}}
                 />
               ` : b$15`
@@ -29221,11 +29231,11 @@ var KumweStudioElement = class extends i$26 {
                   aria-label=${d}
                   ?disabled=${a}
                   @change=${(n) => {
-			this.#Ke(n, e, t);
+			this.#qe(n, e, t);
 		}}
                 >
                   <option value="" disabled ?selected=${l === void 0}>
-                    ${this.#$i(`studio.shell/inspector-layout-role-placeholder`)}
+                    ${this.#ea(`studio.shell/inspector-layout-role-placeholder`)}
                   </option>
                   ${r.map((e) => b$15`
                       <option value=${e.id} ?selected=${l === e.id}>
@@ -29241,125 +29251,125 @@ var KumweStudioElement = class extends i$26 {
           aria-label=${f}
           ?disabled=${a || l === void 0}
           @click=${() => {
-			this.#na(e, t);
+			this.#ra(e, t);
 		}}
         >
-          ${this.#$i(`studio.shell/inspector-layout-unset`)}
+          ${this.#ea(`studio.shell/inspector-layout-unset`)}
         </button>
       </li>
     `;
 	}
-	#In(e) {
+	#Ln(e) {
 		let r = findOutlineLocation(this.document?.roots ?? [], e.id), i = !this.#_e(e, `studio.command/reorder-children`), a = r === void 0 || r.index === 0, o = r === void 0 || r.index === r.collection.length - 1;
 		return b$15`
       <button
         type="button"
         class="outline-move-up"
-        title=${this.#$i(`studio.shell/move-up`)}
+        title=${this.#ea(`studio.shell/move-up`)}
         ?disabled=${i || a}
         @click=${() => {
 			this.#Pe(e, -1);
 		}}
       >
-        ${builderIcon(`up`)}<span class="action-label">${this.#$i(`studio.shell/move-up`)}</span>
+        ${builderIcon(`up`)}<span class="action-label">${this.#ea(`studio.shell/move-up`)}</span>
       </button>
       <button
         type="button"
         class="outline-move-down"
-        title=${this.#$i(`studio.shell/move-down`)}
+        title=${this.#ea(`studio.shell/move-down`)}
         ?disabled=${i || o}
         @click=${() => {
 			this.#Pe(e, 1);
 		}}
       >
         ${builderIcon(`down`)}<span class="action-label"
-          >${this.#$i(`studio.shell/move-down`)}</span
+          >${this.#ea(`studio.shell/move-down`)}</span
         >
       </button>
       <button
         type="button"
         class="outline-duplicate"
-        title=${this.#$i(`studio.shell/duplicate`)}
+        title=${this.#ea(`studio.shell/duplicate`)}
         ?disabled=${!this.#_e(e, `studio.command/duplicate-node`)}
         @click=${() => {
 			this.#ae(e);
 		}}
       >
         ${builderIcon(`duplicate`)}<span class="action-label"
-          >${this.#$i(`studio.shell/duplicate`)}</span
+          >${this.#ea(`studio.shell/duplicate`)}</span
         >
       </button>
       <button
         type="button"
         class="outline-delete"
-        title=${this.#$i(`studio.shell/delete`)}
+        title=${this.#ea(`studio.shell/delete`)}
         ?disabled=${!this.#_e(e, `studio.command/remove-node`)}
         @click=${() => {
 			this.#te(e);
 		}}
       >
         ${builderIcon(`delete`)}<span class="action-label"
-          >${this.#$i(`studio.shell/delete`)}</span
+          >${this.#ea(`studio.shell/delete`)}</span
         >
       </button>
     `;
 	}
-	#Ln(e) {
-		if (this.#he() || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`) return A$11;
+	#Rn(e) {
+		if (this.#he() || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`) return A$10;
 		let t = this.document?.roots ?? [];
 		return b$15`<div
       class="selection-actions"
       role="group"
-      aria-label=${this.#$i(`studio.shell/selection-actions`)}
+      aria-label=${this.#ea(`studio.shell/selection-actions`)}
     >
-      ${this.#In(e)}
-      ${this.#Bn(`selection-add-before`, this.#$i(`studio.shell/selection-add-before`), this.#Ce(beforeDestination(t, e.id)))}
-      ${this.#Bn(`selection-add-after`, this.#$i(`studio.shell/selection-add-after`), this.#Ce(afterDestination(t, e.id)))}
+      ${this.#Ln(e)}
+      ${this.#Vn(`selection-add-before`, this.#ea(`studio.shell/selection-add-before`), this.#Ce(beforeDestination(t, e.id)))}
+      ${this.#Vn(`selection-add-after`, this.#ea(`studio.shell/selection-add-after`), this.#Ce(afterDestination(t, e.id)))}
     </div>`;
 	}
-	#Rn(e) {
+	#zn(e) {
 		let t = this.document?.roots ?? [], r = this.#Fe(e);
 		return b$15`
       <div
         class="outline-controls"
         role="group"
-        aria-label=${this.#$i(`studio.shell/block-actions`)}
+        aria-label=${this.#ea(`studio.shell/block-actions`)}
       >
         <button
           type="button"
           class="outline-edit"
-          title=${this.#$i(`studio.shell/outline-edit`)}
+          title=${this.#ea(`studio.shell/outline-edit`)}
           @click=${() => {
-			this.#Fr(e.id);
+			this.#Ir(e.id);
 		}}
         >
           ${builderIcon(`edit`)}<span class="action-label"
-            >${this.#$i(`studio.shell/outline-edit`)}</span
+            >${this.#ea(`studio.shell/outline-edit`)}</span
           >
         </button>
         ${hasListedChildren(e) ? b$15`<button
                 type="button"
                 class="outline-open"
-                title=${this.#$i(`studio.shell/outline-open`)}
+                title=${this.#ea(`studio.shell/outline-open`)}
                 @click=${() => {
-			this.#ai(e.id);
+			this.#oi(e.id);
 		}}
               >
                 ${builderIcon(`right`)}<span class="action-label"
-                  >${this.#$i(`studio.shell/outline-open`)}</span
+                  >${this.#ea(`studio.shell/outline-open`)}</span
                 >
-              </button>` : A$11}
-        ${this.#In(e)}
+              </button>` : A$10}
+        ${this.#Ln(e)}
         <div class="map-inserts">
-          ${this.#Bn(`outline-add-before`, this.#$i(`studio.shell/add-block-before`), this.#Ce(beforeDestination(t, e.id)))}
-          ${this.#Bn(`outline-add-after`, this.#$i(`studio.shell/add-block-after`), this.#Ce(afterDestination(t, e.id)))}
-          ${(this.#ue(e)?.slots ?? []).map((t) => this.#Bn(`outline-add-into`, this.#$i(`studio.shell/add-block-into`, { slot: Q(t.label) }), this.#Te(e, t.id), t.id))}
+          ${this.#Vn(`outline-add-before`, this.#ea(`studio.shell/add-block-before`), this.#Ce(beforeDestination(t, e.id)))}
+          ${this.#Vn(`outline-add-after`, this.#ea(`studio.shell/add-block-after`), this.#Ce(afterDestination(t, e.id)))}
+          ${(this.#ue(e)?.slots ?? []).map((t) => this.#Vn(`outline-add-into`, this.#ea(`studio.shell/add-block-into`, { slot: Q(t.label) }), this.#Te(e, t.id), t.id))}
         </div>
         <label class="outline-move-destination-label">
-          <span class="assistive">${this.#$i(`studio.shell/move-destination-label`)}</span>
+          <span class="assistive">${this.#ea(`studio.shell/move-destination-label`)}</span>
           <select
             class="outline-move-destination"
-            title=${this.#$i(`studio.shell/move-destination-label`)}
+            title=${this.#ea(`studio.shell/move-destination-label`)}
             ?disabled=${r.length === 0}
             @change=${(t) => {
 			let n = t.currentTarget;
@@ -29369,7 +29379,7 @@ var KumweStudioElement = class extends i$26 {
 		}}
           >
             <option value="" selected disabled>
-              ${this.#$i(`studio.shell/move-destination-placeholder`)}
+              ${this.#ea(`studio.shell/move-destination-placeholder`)}
             </option>
             ${r.map((e) => b$15`
                 <option value=${e.id}>${e.label}</option>
@@ -29379,61 +29389,61 @@ var KumweStudioElement = class extends i$26 {
       </div>
     `;
 	}
-	#zn(e) {
+	#Bn(e) {
 		let t = this.panelScopeId, r = this.hoveredNodeId;
 		this.#x = r === void 0 ? r : listedAncestorOf(e, t, r);
 		let i = b$15`<p class="empty">
-      ${this.#$i(this.localCanvasContext?.renderContext?.editingRegion ? `studio.shell/region-empty` : `studio.shell/outline-empty`)}
+      ${this.#ea(this.localCanvasContext?.renderContext?.editingRegion ? `studio.shell/region-empty` : `studio.shell/outline-empty`)}
     </p>`;
 		if (t === void 0) {
 			if (e.length === 0 && this.localCanvasContext?.renderContext?.editingRegion) return i;
 			let t = b$15`<div class="outline-level-add">
-        ${this.#Bn(`outline-add-page`, this.#cr(), this.#we())}
+        ${this.#Vn(`outline-add-page`, this.#lr(), this.#we())}
       </div>`;
 			return e.length === 0 ? b$15`${i}${t}` : b$15`<ul class="tree">
-              ${e.map((e) => this.#tr(e, { nested: !0 }))}
+              ${e.map((e) => this.#nr(e, { nested: !0 }))}
             </ul>
             ${t}`;
 		}
 		let a = findOutlineLocation(e, t)?.node;
-		return a === void 0 || scopeChildren(e, t).length === 0 ? i : b$15`${levelSlots(a, this.#ue(a)).map(({ slot: e, children: t }) => this.#er(a, e, t, !1, { add: !0 }))}`;
+		return a === void 0 || scopeChildren(e, t).length === 0 ? i : b$15`${levelSlots(a, this.#ue(a)).map(({ slot: e, children: t }) => this.#tr(a, e, t, !1, { add: !0 }))}`;
 	}
-	#Bn(e, t, r, a, o) {
+	#Vn(e, t, r, a, o) {
 		return b$15`<button
       type="button"
       class=${e}
       title=${t}
       aria-label=${t}
-      data-parent-id=${o ?? A$11}
-      data-slot=${a ?? A$11}
+      data-parent-id=${o ?? A$10}
+      data-slot=${a ?? A$10}
       ?disabled=${r === void 0}
       @click=${() => {
-			r !== void 0 && this.#ki(r);
+			r !== void 0 && this.#Ai(r);
 		}}
     >
       <span class="add-glyph" aria-hidden="true">+</span><span class="add-label">${t}</span>
     </button>`;
 	}
-	#Vn(e) {
+	#Hn(e) {
 		return this.#x !== void 0 && this.#x === e.id;
 	}
-	#Hn(e) {
+	#Un(e) {
 		if (e === `details`) {
-			let e = this.#vi(), t = this.inspectorMode === void 0 || this.inspectorMode === `blueprint`;
+			let e = this.#yi(), t = this.inspectorMode === void 0 || this.inspectorMode === `blueprint`;
 			return b$15`
         <div class="panel-header">
           ${t ? b$15`<button
                   type="button"
                   class="panel-back"
-                  aria-label=${e ? this.#$i(`studio.shell/panel-back-to`, { label: this.#Be(e) }) : A$11}
+                  aria-label=${e ? this.#ea(`studio.shell/panel-back-to`, { label: this.#Ve(e) }) : A$10}
                   @click=${() => {
-				this.#bi();
+				this.#xi();
 			}}
                 >
                   <span class="panel-back-glyph" aria-hidden="true">&lsaquo;</span>
-                  ${this.#$i(`studio.shell/panel-back`)}
-                </button>` : A$11}
-          <h2>${this.#$i(`studio.shell/inspector-heading`)}</h2>
+                  ${this.#ea(`studio.shell/panel-back`)}
+                </button>` : A$10}
+          <h2>${this.#ea(`studio.shell/inspector-heading`)}</h2>
         </div>
       `;
 		}
@@ -29443,54 +29453,54 @@ var KumweStudioElement = class extends i$26 {
       aria-expanded=${this.libraryOpen ? `true` : `false`}
       aria-controls="library"
       @click=${() => {
-			this.#Oi();
+			this.#ki();
 		}}
     >
       ${builderIcon(this.libraryOpen ? `close` : `plus`)}
-      ${this.#$i(this.#Mi() && this.libraryOpen ? `studio.shell/library-hide` : `studio.shell/add-blocks-toggle`)}
+      ${this.#ea(this.#Ni() && this.libraryOpen ? `studio.shell/library-hide` : `studio.shell/add-blocks-toggle`)}
     </button>`;
 		if (r === void 0) return b$15`
         <div class="panel-header">
-          <h2>${this.#$i(`studio.shell/outline-heading`)}</h2>
+          <h2>${this.#ea(`studio.shell/outline-heading`)}</h2>
           ${a}
         </div>
       `;
-		let o = parentScopeOf(t, r.id), s = o === void 0 ? void 0 : findOutlineLocation(t, o)?.node, c = s === void 0 ? this.#$i(`studio.shell/panel-page`) : this.#Be(s);
+		let o = parentScopeOf(t, r.id), s = o === void 0 ? void 0 : findOutlineLocation(t, o)?.node, c = s === void 0 ? this.#ea(`studio.shell/panel-page`) : this.#Ve(s);
 		return b$15`
       <div class="panel-header" data-scope=${r.id}>
         <button
           type="button"
           class="panel-back"
           @click=${() => {
-			this.#oi();
+			this.#si();
 		}}
         >
           <span class="panel-back-glyph" aria-hidden="true">&lsaquo;</span>
-          ${this.#$i(`studio.shell/panel-back-to`, { label: c })}
+          ${this.#ea(`studio.shell/panel-back-to`, { label: c })}
         </button>
         ${a}
-        <h2 class="outline-scope-heading">${this.#Be(r)}</h2>
+        <h2 class="outline-scope-heading">${this.#Ve(r)}</h2>
         <button
           type="button"
           class="outline-whole-tree"
           @click=${() => {
-			this.#si();
+			this.#ci();
 		}}
         >
-          ${this.#$i(`studio.shell/outline-whole-tree`)}
+          ${this.#ea(`studio.shell/outline-whole-tree`)}
         </button>
       </div>
     `;
 	}
-	#Un;
 	#Wn;
-	#Gn = !1;
-	#Kn(e) {
+	#Gn;
+	#Kn = !1;
+	#qn(e) {
 		let t = this.document?.roots;
-		return (this.inspectorMode === void 0 || this.inspectorMode === `blueprint`) && (t?.length !== 1 || t[0]?.id !== e.id) && !this.#he() && this.#mt(`studio.command/move-node`) && this.#_e(e, `studio.command/reorder-children`);
+		return (this.inspectorMode === void 0 || this.inspectorMode === `blueprint`) && (t?.length !== 1 || t[0]?.id !== e.id) && !this.#he() && this.#ht(`studio.command/move-node`) && this.#_e(e, `studio.command/reorder-children`);
 	}
-	#qn(e, t, n) {
-		if (this.#Gn = !1, !n || e.button !== 0 || !e.isPrimary || this.document === void 0 || this.#j !== void 0 || this.#M?.cancelled === !1 || !(e.currentTarget instanceof HTMLElement) || e.pointerType === `touch` && !(e.target instanceof Element && e.target.closest(`.map-handle`))) return;
+	#Jn(e, t, n) {
+		if (this.#Kn = !1, !n || e.button !== 0 || !e.isPrimary || this.document === void 0 || this.#j !== void 0 || this.#M?.cancelled === !1 || !(e.currentTarget instanceof HTMLElement) || e.pointerType === `touch` && !(e.target instanceof Element && e.target.closest(`.map-handle`))) return;
 		let r = this.#Fe(t);
 		if (r.length !== 0) {
 			try {
@@ -29501,7 +29511,7 @@ var KumweStudioElement = class extends i$26 {
 			this.#j = {
 				active: !1,
 				capture: e.currentTarget,
-				label: this.#Be(t),
+				label: this.#Ve(t),
 				map: {
 					document: this.document,
 					destinations: r
@@ -29513,14 +29523,13 @@ var KumweStudioElement = class extends i$26 {
 			};
 		}
 	}
-	#Jn(e, t) {
+	#Yn(e, t) {
 		let n = t.map, r = this.shadowRoot?.elementFromPoint(e.clientX, e.clientY);
 		if (!n || !r?.closest(`aside.outline`)) return;
 		let i = n.document.roots, a = findOutlineLocation(i, t.nodeId);
 		if (!a) return;
-		let o = r.closest(`.map-row`), s = r.closest(`.map-slot`), c = o?.dataset.nodeId ?? s?.dataset.parentId, l = o ? void 0 : s?.dataset.slot;
+		let o = r.closest(`.map-row`), s = r.closest(`.map-slot`), c = o?.dataset.nodeId ?? s?.dataset.parentId, l = o ? void 0 : s?.dataset.slot, u, d;
 		if (c === void 0 || c === t.nodeId) return;
-		let u, d;
 		if (o) {
 			let t = o.getBoundingClientRect();
 			u = e.clientY < t.top + t.height / 2 ? `before` : `after`, d = u === `before` ? beforeDestination(i, c) : afterDestination(i, c);
@@ -29538,58 +29547,58 @@ var KumweStudioElement = class extends i$26 {
 			slot: l
 		};
 	}
-	#Yn(e) {
+	#Xn(e) {
 		let t = this.#j;
 		if (t?.pointerId !== e.pointerId || !t.map || !t.active && Math.hypot(e.clientX - t.originX, e.clientY - t.originY) < 4) return;
-		t.active = !0, this.#Gn = !0, this.#mr(e);
+		t.active = !0, this.#Kn = !0, this.#hr(e);
 		let n = this.shadowRoot?.querySelector(`aside.outline`), r = n?.getBoundingClientRect();
 		if (n && r && e.clientX >= r.left && e.clientX <= r.right) {
 			let t = e.clientY;
 			t > r.bottom - 32 && t < r.bottom && (n.scrollTop += 12), t > r.top && t < r.top + 56 && (n.scrollTop -= 12);
 		}
 		delete t.target, delete t.map.drop;
-		let i = this.#Jn(e, t);
+		let i = this.#Yn(e, t);
 		if (i) t.map.drop = i;
 		else if (this.canvasDirectManipulation === !0) {
-			let n = this.#Pr(e), r = findOutlineLocation(t.map.document.roots, t.nodeId)?.node;
+			let n = this.#Fr(e), r = findOutlineLocation(t.map.document.roots, t.nodeId)?.node;
 			if (n && r) {
-				let e = this.#Sr(r, n.x, n.y);
+				let e = this.#Cr(r, n.x, n.y);
 				e && (t.target = e);
 			}
 		}
 		this.requestUpdate();
 	}
-	#Xn(e) {
+	#Zn(e) {
 		let t = this.#j;
-		if (t?.pointerId !== e.pointerId || !t.map || (this.#j = void 0, this.#br(t), !t.active)) return;
+		if (t?.pointerId !== e.pointerId || !t.map || (this.#j = void 0, this.#xr(t), !t.active)) return;
 		this.requestUpdate();
-		let n = this.document === t.map.document ? findOutlineLocation(t.map.document.roots, t.nodeId)?.node : void 0, r = t.map.drop?.option ?? t.target, i = t.map.drop ? this.#Jn(e, t)?.option : this.canvasDirectManipulation === !0 && this.#Pr(e) ? t.target : void 0;
-		!n || !r || r !== i || !this.#Kn(n) || !this.#Le(n, r.destination) ? this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }) : this.#Re(n, r);
+		let n = this.document === t.map.document ? findOutlineLocation(t.map.document.roots, t.nodeId)?.node : void 0, r = t.map.drop?.option ?? t.target, i = t.map.drop ? this.#Yn(e, t)?.option : this.canvasDirectManipulation === !0 && this.#Fr(e) ? t.target : void 0;
+		!n || !r || r !== i || !this.#qn(n) || !this.#Le(n, r.destination) ? this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }) : this.#Re(n, r);
 	}
-	#Zn(e, t) {
+	#Qn(e, t) {
 		if (t !== `items` || e.type !== CORE_PRODUCTION_BLOCK_TYPES.columns && e.type !== CORE_PRODUCTION_BLOCK_TYPES.grid) return 1;
 		let n = this.activeViewport?.id ?? `expanded`, r = e.responsive?.columns, i = r?.[n] ?? (n === `expanded` ? r?.medium : void 0) ?? r?.compact ?? e.properties.columns;
 		return typeof i == `number` && Number.isInteger(i) && i > 0 ? Math.min(i, 12) : 1;
 	}
-	#Qn(e) {
+	#$n(e) {
 		if (e.type === CORE_PRODUCTION_BLOCK_TYPES.section || e.type === CORE_PRODUCTION_BLOCK_TYPES.stack || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns) for (let t of Object.values(e.slots).flat()) {
-			let e = this.#Qn(t);
+			let e = this.#$n(t);
 			if (e) return e;
 		}
 		let t = e.type === CORE_PRODUCTION_BLOCK_TYPES.heading ? e.bindings.text?.source : e.type === CORE_PRODUCTION_BLOCK_TYPES.callToAction ? e.bindings.label?.source : e.type === CORE_PRODUCTION_BLOCK_TYPES.card || e.type === CORE_PRODUCTION_BLOCK_TYPES.callout || e.type === CORE_PRODUCTION_BLOCK_TYPES.article || e.type === CORE_PRODUCTION_BLOCK_TYPES.notice || e.type === CORE_PRODUCTION_BLOCK_TYPES.accordionItem || e.type === CORE_PRODUCTION_BLOCK_TYPES.tab ? e.bindings.title?.source : void 0, n = t?.kind === `entry-field` ? this.entryValues?.read(t.fieldPath) : t?.kind === `static-value` ? t.value : void 0;
 		return typeof n == `string` ? n.trim().slice(0, 100) : void 0;
 	}
-	#$n(e) {
+	#er(e) {
 		let t = this.#Ce(afterDestination(this.document?.roots ?? [], e.id));
 		return b$15`
       <div class="map-shortcuts">
         <button
           type="button"
           class="map-actions"
-          title=${this.#$i(`studio.shell/block-actions`)}
-          aria-label=${this.#$i(`studio.shell/block-actions`)}
+          title=${this.#ea(`studio.shell/block-actions`)}
+          aria-label=${this.#ea(`studio.shell/block-actions`)}
           @click=${() => {
-			this.#Un = e.id, this.#Yr(e.id), this.#C = e.id, this.requestUpdate();
+			this.#Wn = e.id, this.#Xr(e.id), this.#C = e.id, this.requestUpdate();
 		}}
         >
           ${builderIcon(`more`)}
@@ -29597,18 +29606,18 @@ var KumweStudioElement = class extends i$26 {
         ${!this.#he() && (this.inspectorMode === void 0 || this.inspectorMode === `blueprint`) && this.#_e(e, `studio.command/duplicate-node`) ? b$15`<button
                 type="button"
                 class="map-duplicate"
-                title=${this.#$i(`studio.shell/duplicate`)}
-                aria-label=${this.#$i(`studio.shell/duplicate`)}
+                title=${this.#ea(`studio.shell/duplicate`)}
+                aria-label=${this.#ea(`studio.shell/duplicate`)}
                 @click=${() => this.#ae(e)}
               >
                 ${builderIcon(`duplicate`)}
-              </button>` : A$11}
+              </button>` : A$10}
       </div>
-      ${t === void 0 ? A$11 : this.#Bn(`map-after`, this.#$i(`studio.shell/add-block-after`), t)}
+      ${t === void 0 ? A$10 : this.#Vn(`map-after`, this.#ea(`studio.shell/add-block-after`), t)}
     `;
 	}
-	#er(e, t, r, a, o = {}) {
-		let s = this.#Zi(e, t), c = r.length === 0, l = o.add === !0, u = l || c ? this.#Te(e, t) : void 0, d = this.#j?.map?.drop;
+	#tr(e, t, r, a, o = {}) {
+		let s = this.#Qi(e, t), c = r.length === 0, l = o.add === !0, u = l || c ? this.#Te(e, t) : void 0, d = this.#j?.map?.drop;
 		return b$15`
       <section
         class="node-children map-slot"
@@ -29616,27 +29625,27 @@ var KumweStudioElement = class extends i$26 {
         data-parent-id=${e.id}
         data-slot=${t}
         data-level=${String(l)}
-        data-simple=${o.simple ? `true` : A$11}
-        data-drop=${d?.nodeId === e.id && d.slot === t ? d.edge : A$11}
+        data-simple=${o.simple ? `true` : A$10}
+        data-drop=${d?.nodeId === e.id && d.slot === t ? d.edge : A$10}
       >
         <span class="outline-slot-label">${s}</span>
-        ${c ? A$11 : b$15`<ul class="tree" data-columns=${String(this.#Zn(e, t))}>
-                ${r.map((e) => this.#tr(e, { nested: a }))}
+        ${c ? A$10 : b$15`<ul class="tree" data-columns=${String(this.#Qn(e, t))}>
+                ${r.map((e) => this.#nr(e, { nested: a }))}
               </ul>`}
         ${l || c && u !== void 0 ? b$15`<div class="outline-level-add">
-                ${this.#Bn(l ? `outline-add-into` : `map-add-empty`, this.#$i(`studio.shell/add-block-into`, { slot: this.#je(e, t) }), u, t, e.id)}
-              </div>` : A$11}
+                ${this.#Vn(l ? `outline-add-into` : `map-add-empty`, this.#ea(`studio.shell/add-block-into`, { slot: this.#je(e, t) }), u, t, e.id)}
+              </div>` : A$10}
       </section>
     `;
 	}
-	#tr(e, t) {
-		let r = this.#ue(e), a = this.selectedNodeId === e.id, o = a && (e.type !== CORE_PRODUCTION_BLOCK_TYPES.grid && e.id !== this.#Wn || this.#Un === e.id), s = t.nested && e.type !== CORE_PRODUCTION_BLOCK_TYPES.grid ? [...Object.entries(e.slots).filter(([, e]) => e.length > 0), ...(r?.slots ?? []).filter(({ id: t }) => !e.slots[t]?.length).map(({ id: e }) => [e, []])] : [], [c] = s, l = s.length === 1 && c !== void 0 && (e.type === CORE_PRODUCTION_BLOCK_TYPES.section || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns || e.type === CORE_PRODUCTION_BLOCK_TYPES.grid || e.type === CORE_PRODUCTION_BLOCK_TYPES.stack || c[1].length > 0 && r?.slots[0]?.id === c[0]), d = this.#Vn(e), f = this.#j, p = f?.map?.drop, m = Object.values(e.bindings).some((e) => e.source.kind !== `static-value`), h = this.#Be(e), g = columnPosition(this.document?.roots ?? [], e.id), _ = e.type === CORE_PRODUCTION_BLOCK_TYPES.stack || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns ? void 0 : this.#Qn(e), v = this.#Kn(e);
+	#nr(e, t) {
+		let r = this.#ue(e), a = this.selectedNodeId === e.id, o = a && (e.type !== CORE_PRODUCTION_BLOCK_TYPES.grid && e.id !== this.#Gn || this.#Wn === e.id), s = t.nested && e.type !== CORE_PRODUCTION_BLOCK_TYPES.grid ? [...Object.entries(e.slots).filter(([, e]) => e.length > 0), ...(r?.slots ?? []).filter(({ id: t }) => !e.slots[t]?.length).map(({ id: e }) => [e, []])] : [], [c] = s, l = s.length === 1 && c !== void 0 && (e.type === CORE_PRODUCTION_BLOCK_TYPES.section || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns || e.type === CORE_PRODUCTION_BLOCK_TYPES.grid || e.type === CORE_PRODUCTION_BLOCK_TYPES.stack || c[1].length > 0 && r?.slots[0]?.id === c[0]), d = this.#Hn(e), f = this.#j, p = f?.map?.drop, m = Object.values(e.bindings).some((e) => e.source.kind !== `static-value`), h = this.#Ve(e), g = columnPosition(this.document?.roots ?? [], e.id), _ = e.type === CORE_PRODUCTION_BLOCK_TYPES.stack || e.type === CORE_PRODUCTION_BLOCK_TYPES.columns ? void 0 : this.#$n(e), v = this.#qn(e);
 		return b$15`
       <li
         class="map-item"
-        data-drop=${p?.nodeId === e.id && p.slot === void 0 ? p.edge : A$11}
+        data-drop=${p?.nodeId === e.id && p.slot === void 0 ? p.edge : A$10}
         data-section=${String(e.type === CORE_PRODUCTION_BLOCK_TYPES.section)}
-        data-columns-block=${e.type === CORE_PRODUCTION_BLOCK_TYPES.columns ? `true` : A$11}
+        data-columns-block=${e.type === CORE_PRODUCTION_BLOCK_TYPES.columns ? `true` : A$10}
       >
         <div
           class="map-row"
@@ -29653,13 +29662,13 @@ var KumweStudioElement = class extends i$26 {
             class="outline-entry"
             data-node-id=${e.id}
             data-hovered=${String(d)}
-            data-carrying=${f?.active === !0 && f.nodeId === e.id ? `true` : A$11}
+            data-carrying=${f?.active === !0 && f.nodeId === e.id ? `true` : A$10}
             aria-pressed=${String(a)}
-            aria-label=${g ? h : A$11}
-            aria-description=${m ? this.#$i(`studio.shell/map-linked`) : A$11}
+            aria-label=${g ? h : A$10}
+            aria-description=${m ? this.#ea(`studio.shell/map-linked`) : A$10}
             title=${_ ? `${h} · ${_}` : h}
             @click=${(t) => {
-			if (t.detail !== 0 && this.#Gn) return;
+			if (t.detail !== 0 && this.#Kn) return;
 			let n = t.currentTarget;
 			if (n instanceof HTMLElement) {
 				let t = n.closest(`aside.outline`);
@@ -29668,16 +29677,16 @@ var KumweStudioElement = class extends i$26 {
 					offset: n.getBoundingClientRect().top - t.getBoundingClientRect().top
 				});
 			}
-			this.hoveredNodeId = void 0, this.#Fr(e.id);
+			this.hoveredNodeId = void 0, this.#Ir(e.id);
 		}}
             @keydown=${(t) => {
-			this.#Je(t, e);
+			this.#Ye(t, e);
 		}}
-            @pointerdown=${(t) => this.#qn(t, e, v)}
-            @pointermove=${(e) => this.#Yn(e)}
-            @pointerup=${(e) => this.#Xn(e)}
-            @pointercancel=${(e) => this.#yr(e)}
-            @lostpointercapture=${(e) => this.#yr(e)}
+            @pointerdown=${(t) => this.#Jn(t, e, v)}
+            @pointermove=${(e) => this.#Xn(e)}
+            @pointerup=${(e) => this.#Zn(e)}
+            @pointercancel=${(e) => this.#br(e)}
+            @lostpointercapture=${(e) => this.#br(e)}
             @pointerenter=${() => {
 			this.hoveredNodeId = e.id;
 		}}
@@ -29692,65 +29701,65 @@ var KumweStudioElement = class extends i$26 {
 			this.focusedEntryNodeId === e.id && (this.focusedEntryNodeId = void 0);
 		}}
           >
-            ${v ? b$15`<span class="map-handle" title=${this.#$i(`studio.shell/map-drag`)} aria-hidden="true"></span>` : A$11}
+            ${v ? b$15`<span class="map-handle" title=${this.#ea(`studio.shell/map-drag`)} aria-hidden="true"></span>` : A$10}
             ${builderIcon(e.type)}
             <span class="map-label"
-              >${g ? this.#$i(`studio.shell/columns-cell`, { number: String(g.position) }) : h}</span
+              >${g ? this.#ea(`studio.shell/columns-cell`, { number: String(g.position) }) : h}</span
             >
             ${r === void 0 ? b$15`<span class="unresolved"
-                    >${this.#$i(`studio.shell/unresolved-block`)}</span
-                  >` : A$11}
-            ${_ ? b$15`<span class="map-caption" aria-hidden="true" dir="auto">${_}</span>` : A$11}
-            ${m ? b$15`<span class="map-link" aria-hidden="true" title=${this.#$i(`studio.shell/map-linked`)}>${builderIcon(`link`)}</span>` : A$11}
+                    >${this.#ea(`studio.shell/unresolved-block`)}</span
+                  >` : A$10}
+            ${_ ? b$15`<span class="map-caption" aria-hidden="true" dir="auto">${_}</span>` : A$10}
+            ${m ? b$15`<span class="map-link" aria-hidden="true" title=${this.#ea(`studio.shell/map-linked`)}>${builderIcon(`link`)}</span>` : A$10}
           </button>
-          ${!o && d && !f?.active ? this.#$n(e) : A$11}
+          ${!o && d && !f?.active ? this.#er(e) : A$10}
         </div>
-        ${o ? this.#Rn(e) : A$11}
-        ${s.map(([t, n]) => this.#er(e, t, n, !0, { simple: l }))}
+        ${o ? this.#zn(e) : A$10}
+        ${s.map(([t, n]) => this.#tr(e, t, n, !0, { simple: l }))}
       </li>
     `;
 	}
-	#nr() {
-		if (this.#Mi()) return A$11;
-		let e = this.#Ri() && this.previewBinding !== void 0, t = e ? this.previewState ?? `connecting` : `unavailable`;
-		return !e || t !== `current` || this.canvasGeometry === void 0 ? A$11 : b$15`
+	#rr() {
+		if (this.#Ni()) return A$10;
+		let e = this.#zi() && this.previewBinding !== void 0, t = e ? this.previewState ?? `connecting` : `unavailable`;
+		return !e || t !== `current` || this.canvasGeometry === void 0 ? A$10 : b$15`
       <button
         type="button"
         class="canvas-edit-toggle"
         aria-pressed=${this.canvasDirectManipulation === !0 ? `true` : `false`}
         @click=${() => {
-			this.canvasDirectManipulation = this.canvasDirectManipulation !== !0, !this.canvasDirectManipulation && this.#j !== void 0 && this.#X(), this.#K(`studio.shell/announce-canvas-mode`, { state: this.#$i(this.canvasDirectManipulation ? `studio.shell/canvas-mode-editing` : `studio.shell/canvas-mode-interacting`) });
+			this.canvasDirectManipulation = this.canvasDirectManipulation !== !0, !this.canvasDirectManipulation && this.#j !== void 0 && this.#X(), this.#K(`studio.shell/announce-canvas-mode`, { state: this.#ea(this.canvasDirectManipulation ? `studio.shell/canvas-mode-editing` : `studio.shell/canvas-mode-interacting`) });
 		}}
       >
-        ${this.#$i(`studio.shell/canvas-edit-toggle`)}
+        ${this.#ea(`studio.shell/canvas-edit-toggle`)}
       </button>
     `;
 	}
-	#rr() {
-		if (this.#Mi()) return this.#Fi();
-		let e = this.#Ri() && this.previewBinding !== void 0, t = e ? this.previewState ?? `connecting` : `unavailable`, r = t === `closed` ? `studio.shell/preview-closed` : t === `connecting` ? `studio.shell/preview-connecting` : t === `current` ? `studio.shell/preview-current` : t === `rendering` ? `studio.shell/preview-rendering` : t === `stale` ? `studio.shell/preview-stale` : `studio.shell/preview-unavailable`;
+	#ir() {
+		if (this.#Ni()) return this.#Ii();
+		let e = this.#zi() && this.previewBinding !== void 0, t = e ? this.previewState ?? `connecting` : `unavailable`, r = t === `closed` ? `studio.shell/preview-closed` : t === `connecting` ? `studio.shell/preview-connecting` : t === `current` ? `studio.shell/preview-current` : t === `rendering` ? `studio.shell/preview-rendering` : t === `stale` ? `studio.shell/preview-stale` : `studio.shell/preview-unavailable`;
 		return b$15`
       <section
         class="preview-region"
         data-preview-state=${t}
-        aria-label=${this.#$i(`studio.shell/preview-label`)}
+        aria-label=${this.#ea(`studio.shell/preview-label`)}
       >
-        <h2 class="assistive">${this.#$i(`studio.shell/preview-heading`)}</h2>
-        <p class="preview-status">${this.#$i(r)}</p>
+        <h2 class="assistive">${this.#ea(`studio.shell/preview-heading`)}</h2>
+        <p class="preview-status">${this.#ea(r)}</p>
         ${e && t !== `closed` ? b$15`
                 <div
                   class="preview-stage"
                   role="group"
-                  aria-label=${this.#$i(`studio.shell/preview-label`)}
+                  aria-label=${this.#ea(`studio.shell/preview-label`)}
                   tabindex="0"
                   @keydown=${(e) => {
-			this.#Ir(e);
+			this.#Lr(e);
 		}}
                   @pointermove=${(e) => {
-			this.#$r(e);
+			this.#ei(e);
 		}}
                   @pointerleave=${() => {
-			this.#ei();
+			this.#ti();
 		}}
                 >
                   <slot
@@ -29762,16 +29771,16 @@ var KumweStudioElement = class extends i$26 {
 			});
 		}}
                   ></slot>
-                  ${this.#ir()}
+                  ${this.#ar()}
                 </div>
-                ${this.#hr()}
-              ` : A$11}
+                ${this.#gr()}
+              ` : A$10}
       </section>
     `;
 	}
-	#ir() {
+	#ar() {
 		let e = this.canvasGeometry;
-		if (e === void 0 || e.viewport.width <= 0 || e.viewport.height <= 0) return A$11;
+		if (e === void 0 || e.viewport.width <= 0 || e.viewport.height <= 0) return A$10;
 		let t = this.#j?.active === !0 ? this.#j.target?.indicator : this.#M?.active === !0 && !this.#M.cancelled ? this.#M.target?.indicator : void 0, r = Object.entries(e.measurements).sort(([e], [t]) => {
 			let n = this.document?.roots ?? [];
 			return findAncestry(n, e).length - findAncestry(n, t).length;
@@ -29786,13 +29795,13 @@ var KumweStudioElement = class extends i$26 {
         preserveAspectRatio="xMinYMin meet"
         aria-hidden="true"
         @pointermove=${(e) => {
-			this.#_r(e);
-		}}
-        @pointerup=${(e) => {
 			this.#vr(e);
 		}}
-        @pointercancel=${(e) => {
+        @pointerup=${(e) => {
 			this.#yr(e);
+		}}
+        @pointercancel=${(e) => {
+			this.#br(e);
 		}}
       >
         ${r.flatMap(([e, t]) => t.map((t, n) => w$15`
@@ -29814,15 +29823,15 @@ var KumweStudioElement = class extends i$26 {
 			this.hoveredNodeId === e && (this.hoveredNodeId = void 0);
 		}}
                 @pointerdown=${(t) => {
-			this.#gr(t, e);
+			this.#_r(t, e);
 		}}
                 @dblclick=${(t) => {
-			t.preventDefault(), this.#Fr(e);
+			t.preventDefault(), this.#Ir(e);
 		}}
               ></rect>
             `))}
-        ${this.#or(e)}
-        ${t === void 0 ? A$11 : w$15`
+        ${this.#sr(e)}
+        ${t === void 0 ? A$10 : w$15`
                 <rect
                   class="preview-canvas-drop-indicator"
                   x=${String(t.x)}
@@ -29832,29 +29841,29 @@ var KumweStudioElement = class extends i$26 {
                 ></rect>
               `}
       </svg>
-      ${this.#ar(e)}
+      ${this.#or(e)}
     `;
 	}
-	#ar(e) {
+	#or(e) {
 		let t = this.selectedNodeId;
-		if (this.siteView || !t || !this.canvasDirectManipulation || this.#he() || this.#j?.active || this.#M?.active || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`) return A$11;
+		if (this.siteView || !t || !this.canvasDirectManipulation || this.#he() || this.#j?.active || this.#M?.active || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`) return A$10;
 		let r = this.document?.roots ?? [], a = findOutlineLocation(r, t)?.node, o = Z(e.measurements[t] ?? []), { width: s, height: c } = e.viewport;
-		if (!o || !a || s < 144 || o.width <= 0 || o.height <= 0 || o.y + o.height <= 0 || o.y >= c || o.x >= s || o.x + o.width <= 0) return A$11;
+		if (!o || !a || s < 144 || o.width <= 0 || o.height <= 0 || o.y + o.height <= 0 || o.y >= c || o.x >= s || o.x + o.width <= 0) return A$10;
 		let l = o.y >= 36 ? o.y - 36 : o.y + o.height + 2;
-		if (l + 34 > c) return A$11;
-		let u = Math.min(s - 140, Math.max(0, o.x + o.width - 140)), d = this.#$i(`studio.shell/canvas-edit-block`, { label: this.#Be(a) }), f = this.#$i(`studio.shell/duplicate`), p = this.#$i(`studio.shell/delete`);
+		if (l + 34 > c) return A$10;
+		let u = Math.min(s - 140, Math.max(0, o.x + o.width - 140)), d = this.#ea(`studio.shell/canvas-edit-block`, { label: this.#Ve(a) }), f = this.#ea(`studio.shell/duplicate`), p = this.#ea(`studio.shell/delete`);
 		return b$15`<svg class="canvas-tool-layer" width=${String(s)} height=${String(c)}>
       <foreignObject x=${String(u)} y=${String(l)} width="140" height="34">
         <div
           class="canvas-tools"
           role="group"
-          aria-label=${this.#$i(`studio.shell/selection-actions`)}
+          aria-label=${this.#ea(`studio.shell/selection-actions`)}
         >
           <button
             type="button"
             title=${d}
-            aria-label=${this.#$i(`studio.shell/outline-edit`)}
-            @click=${() => this.#Fr(t)}
+            aria-label=${this.#ea(`studio.shell/outline-edit`)}
+            @click=${() => this.#Ir(t)}
           >
             ${builderIcon(`edit`)}
           </button>
@@ -29867,7 +29876,7 @@ var KumweStudioElement = class extends i$26 {
           >
             ${builderIcon(`duplicate`)}
           </button>
-          ${this.#Bn(`canvas-insert-after`, this.#$i(`studio.shell/selection-add-after`), this.#Ce(afterDestination(r, t)))}
+          ${this.#Vn(`canvas-insert-after`, this.#ea(`studio.shell/selection-add-after`), this.#Ce(afterDestination(r, t)))}
           <button
             type="button"
             title=${p}
@@ -29881,8 +29890,8 @@ var KumweStudioElement = class extends i$26 {
       </foreignObject>
     </svg>`;
 	}
-	#or(e) {
-		return !this.#Mi() && this.canvasDirectManipulation !== !0 ? A$11 : this.#Ee().flatMap(({ destination: t, node: n, slot: r }) => {
+	#sr(e) {
+		return !this.#Ni() && this.canvasDirectManipulation !== !0 ? A$10 : this.#Ee().flatMap(({ destination: t, node: n, slot: r }) => {
 			let i = Z(e.measurements[n.id] ?? []), o = this.#ue(n), s = o?.ports.length === 0 ? o.slots : [], c = s.findIndex((e) => e.id === r);
 			if (i === void 0 || c < 0) return [];
 			let { height: l, width: u, x: d, y: f } = emptySlotBand(i, c, s.length), p = () => {
@@ -29890,37 +29899,37 @@ var KumweStudioElement = class extends i$26 {
 			}, m = () => {
 				this.hoveredNodeId === n.id && (this.hoveredNodeId = void 0);
 			}, h = (e) => {
-				e.button === 0 && e.pointerId !== this.#gi && this.#j?.active !== !0 && this.#M?.active !== !0 && this.#ki(t);
+				e.button === 0 && e.pointerId !== this.#_i && this.#j?.active !== !0 && this.#M?.active !== !0 && this.#Ai(t);
 			}, g = String(d + u / 2), _ = String(f + l / 2);
 			return [w$15`<g class="preview-canvas-add-zone" data-parent-id=${n.id} data-slot=${r}><rect x=${String(d)} y=${String(f)} width=${String(u)} height=${String(l)}></rect><circle cx=${g} cy=${_} r="16" @pointerenter=${p} @pointerleave=${m} @pointerup=${h}></circle><text x=${g} y=${_}>+</text></g>`];
 		});
 	}
-	#sr() {
-		let e = this.#Ee(), t = this.#$i(`studio.shell/canvas-add-zones`);
-		return e.length === 0 ? A$11 : b$15`<div class="canvas-add-zones" role="group" aria-label=${t}>
-          <span>${t}</span>${e.map(({ destination: e, node: t, slot: n }) => this.#Bn(`canvas-add-into`, this.#$i(`studio.shell/canvas-add-into`, {
-			parent: `${this.#Be(t)} (${t.id})`,
+	#cr() {
+		let e = this.#Ee(), t = this.#ea(`studio.shell/canvas-add-zones`);
+		return e.length === 0 ? A$10 : b$15`<div class="canvas-add-zones" role="group" aria-label=${t}>
+          <span>${t}</span>${e.map(({ destination: e, node: t, slot: n }) => this.#Vn(`canvas-add-into`, this.#ea(`studio.shell/canvas-add-into`, {
+			parent: `${this.#Ve(t)} (${t.id})`,
 			slot: this.#je(t, n)
 		}), e, n, t.id))}
         </div>`;
 	}
-	#cr() {
+	#lr() {
 		let e = this.localCanvasContext?.renderContext?.editingRegion;
-		return this.#$i(e === `header` ? `studio.shell/region-add-header` : e === `footer` ? `studio.shell/region-add-footer` : `studio.shell/add-to-page`);
+		return this.#ea(e === `header` ? `studio.shell/region-add-header` : e === `footer` ? `studio.shell/region-add-footer` : `studio.shell/add-to-page`);
 	}
-	#lr(e) {
-		let t = this.#Hr(), r = e === `footer` ? CORE_PRODUCTION_BLOCK_TYPES.richText : CORE_PRODUCTION_BLOCK_TYPES.heading, a = this.#ce().find((e) => e.type === r), o = this.#ce().find((e) => e.type === CORE_PRODUCTION_BLOCK_TYPES.callToAction), s = t?.stack.slots.find((e) => e.id === `items`)?.accepts.types, c = this.configuration?.session.limits;
-		if (!t || !a || !o || !s?.includes(r) || !s.includes(o.type) || !this.#mt(`studio.command/batch`) || !this.#ge(t.columns) || c && (c.maxCommandBatch < 5 || c.maxChildrenPerSlot < 2)) return A$11;
-		let l = this.#$i(e === `footer` ? `studio.shell/region-footer-starter` : `studio.shell/region-header-starter`);
+	#ur(e) {
+		let t = this.#Ur(), r = e === `footer` ? CORE_PRODUCTION_BLOCK_TYPES.richText : CORE_PRODUCTION_BLOCK_TYPES.heading, a = this.#ce().find((e) => e.type === r), o = this.#ce().find((e) => e.type === CORE_PRODUCTION_BLOCK_TYPES.callToAction), s = t?.stack.slots.find((e) => e.id === `items`)?.accepts.types, c = this.configuration?.session.limits;
+		if (!t || !a || !o || !s?.includes(r) || !s.includes(o.type) || !this.#ht(`studio.command/batch`) || !this.#ge(t.columns) || c && (c.maxCommandBatch < 5 || c.maxChildrenPerSlot < 2)) return A$10;
+		let l = this.#ea(e === `footer` ? `studio.shell/region-footer-starter` : `studio.shell/region-header-starter`);
 		return b$15`<button type="button" data-region-starter=${e} @click=${() => {
-			if (!this.document || this.document.roots.length || !this.#R || !this.#mt(`studio.command/batch`) || !this.#ge(t.columns)) return;
+			if (!this.document || this.document.roots.length || !this.#R || !this.#ht(`studio.command/batch`) || !this.#ge(t.columns)) return;
 			let n = /* @__PURE__ */ new Set(), i = { position: 0 }, s = planColumnsInsertion({
 				allocateId: (e) => this.#De(e, n),
 				count: 2,
 				destination: i,
 				stackVersion: t.stack.version,
 				version: t.columns.version
-			}), c = this.#$i(`studio.shell/region-site-name`), d = {
+			}), c = this.#ea(`studio.shell/region-site-name`), d = {
 				type: `doc`,
 				content: [{
 					type: `paragraph`,
@@ -29931,7 +29940,7 @@ var KumweStudioElement = class extends i$26 {
 				}]
 			}, f = s.command.payload.operations;
 			for (let [t, i] of s.stackNodeIds.entries()) {
-				let s = t === 1, l = s ? CORE_PRODUCTION_BLOCK_TYPES.callToAction : r, m = s ? `label` : e === `footer` ? `content` : `text`, h = s ? this.#$i(`studio.shell/region-home`) : e === `footer` ? d : c;
+				let s = t === 1, l = s ? CORE_PRODUCTION_BLOCK_TYPES.callToAction : r, m = s ? `label` : e === `footer` ? `content` : `text`, h = s ? this.#ea(`studio.shell/region-home`) : e === `footer` ? d : c;
 				f.push({
 					type: `studio.command/insert-node`,
 					payload: {
@@ -29963,10 +29972,10 @@ var KumweStudioElement = class extends i$26 {
 					}
 				});
 			}
-			this.#Vr({
-				...this.#Br(t.columns, i),
+			this.#Hr({
+				...this.#Vr(t.columns, i),
 				operations: structuredClone(f)
-			}, l) && this.#Jr({
+			}, l) && this.#Yr({
 				...this.#$(this.document, this.#R),
 				...s.command
 			}) && this.#me(s.columnsNodeId, l);
@@ -29974,47 +29983,47 @@ var KumweStudioElement = class extends i$26 {
       ${renderPatternPreview(`studio.pattern/document-header`)}${l}
     </button>`;
 	}
-	#ur() {
-		let e = this.#Hr(), t = this.#we(), r = t !== void 0 && e !== void 0 && this.#ge(e.columns), a = this.localCanvasContext?.renderContext?.editingRegion, o = a || t === void 0 ? [] : this.#le().filter((e) => [`studio.pattern/hero`, `studio.pattern/feature-grid`].includes(e.id) && this.#ot(e) !== void 0);
+	#dr() {
+		let e = this.#Ur(), t = this.#we(), r = t !== void 0 && e !== void 0 && this.#ge(e.columns), a = this.localCanvasContext?.renderContext?.editingRegion, o = a || t === void 0 ? [] : this.#le().filter((e) => [`studio.pattern/hero`, `studio.pattern/feature-grid`].includes(e.id) && this.#st(e) !== void 0);
 		return b$15`<div class="canvas-add-zone">
-      ${o.length === 0 && !r ? A$11 : b$15` <h2>${this.#$i(`studio.shell/canvas-start`)}</h2>
+      ${o.length === 0 && !r ? A$10 : b$15` <h2>${this.#ea(`studio.shell/canvas-start`)}</h2>
               <div class="canvas-starters">
-                ${a ? this.#lr(a) : A$11}
+                ${a ? this.#ur(a) : A$10}
                 ${o.map((e) => b$15`<button
                       type="button"
-                      aria-label=${this.#$i(`studio.shell/canvas-start-with`, { label: Q(e.label) })}
-                      @click=${() => this.#it(e)}
+                      aria-label=${this.#ea(`studio.shell/canvas-start-with`, { label: Q(e.label) })}
+                      @click=${() => this.#at(e)}
                     >
                       ${renderPatternPreview(e.id)}${Q(e.label)}
                     </button>`)}
-                ${r ? (a ? [1, ...$] : [2]).filter((e) => !a || this.#mt(`studio.command/batch`) && e < (this.configuration?.session.limits.maxCommandBatch ?? 100) && e <= (this.configuration?.session.limits.maxChildrenPerSlot ?? 1e3)).map((e) => {
-			let t = e === 1 ? this.#$i(`studio.shell/region-one`) : this.#$i(`studio.shell/add-columns`, { count: String(e) });
+                ${r ? (a ? [1, ...$] : [2]).filter((e) => !a || this.#ht(`studio.command/batch`) && e < (this.configuration?.session.limits.maxCommandBatch ?? 100) && e <= (this.configuration?.session.limits.maxChildrenPerSlot ?? 1e3)).map((e) => {
+			let t = e === 1 ? this.#ea(`studio.shell/region-one`) : this.#ea(`studio.shell/add-columns`, { count: String(e) });
 			return b$15`<button
                             type="button"
-                            data-region-columns=${a ? e : A$11}
-                            aria-label=${this.#$i(`studio.shell/canvas-start-with`, { label: t })}
-                            @click=${() => this.#Ur(e)}
+                            data-region-columns=${a ? e : A$10}
+                            aria-label=${this.#ea(`studio.shell/canvas-start-with`, { label: t })}
+                            @click=${() => this.#Wr(e)}
                           >
                             ${renderColumnsPreview(e)}${t}
                           </button>`;
-		}) : A$11}
+		}) : A$10}
               </div>`}
-      <p>${this.#$i(`studio.shell/canvas-empty`)}</p>
-      ${this.#Bn(`canvas-add-page`, this.#cr(), t)}
+      <p>${this.#ea(`studio.shell/canvas-empty`)}</p>
+      ${this.#Vn(`canvas-add-page`, this.#lr(), t)}
     </div>`;
 	}
-	#dr() {
+	#fr() {
 		let e = this.pendingInsertDestination, t = e === void 0 ? void 0 : this.#Ae(e);
-		return t === void 0 ? A$11 : b$15`<p class="library-destination" id="library-destination">
-          ${this.#$i(`studio.shell/add-destination`, { destination: t })}
+		return t === void 0 ? A$10 : b$15`<p class="library-destination" id="library-destination">
+          ${this.#ea(`studio.shell/add-destination`, { destination: t })}
         </p>`;
 	}
-	#fr() {
-		let e = this.#Hr();
-		if (e === void 0) return A$11;
+	#pr() {
+		let e = this.#Ur();
+		if (e === void 0) return A$10;
 		let t = !this.#ge(e.columns);
 		return $.flatMap((r) => {
-			let i = this.#$i(`studio.shell/add-columns`, { count: String(r) });
+			let i = this.#ea(`studio.shell/add-columns`, { count: String(r) });
 			return this.#U(i) ? [b$15`<li>
               <button
                 type="button"
@@ -30022,10 +30031,10 @@ var KumweStudioElement = class extends i$26 {
                 data-columns=${String(r)}
                 ?disabled=${t}
                 @click=${() => {
-				this.#Rr() || this.#Ur(r);
+				this.#zr() || this.#Wr(r);
 			}}
                 @pointerdown=${(t) => {
-				this.#Or(t, e.columns, {
+				this.#kr(t, e.columns, {
 					kind: `columns`,
 					count: r
 				});
@@ -30036,9 +30045,9 @@ var KumweStudioElement = class extends i$26 {
             </li>`] : [];
 		});
 	}
-	#pr() {
+	#mr() {
 		let e = this.#j ?? this.#M;
-		if (!e?.active || `cancelled` in e && e.cancelled || !this.#N) return A$11;
+		if (!e?.active || `cancelled` in e && e.cancelled || !this.#N) return A$10;
 		let { x: t, y: r } = this.#N;
 		return b$15`<svg aria-hidden="true" class="carry-label" width="100%" height="100%">
       <svg x=${String(t)} y=${String(r)} width="148" height="32">
@@ -30047,45 +30056,45 @@ var KumweStudioElement = class extends i$26 {
       </svg>
     </svg>`;
 	}
-	#mr(e) {
+	#hr(e) {
 		let t = this.shadowRoot?.querySelector(`.workspace`)?.getBoundingClientRect();
 		t !== void 0 && (this.#N = {
 			x: Math.max(0, Math.min(t.width - 148, e.clientX - t.left + 14)),
 			y: Math.max(0, Math.min(t.height - 32, e.clientY - t.top + 18))
 		});
 	}
-	#hr() {
+	#gr() {
 		let e = this.#j;
 		if (e?.active === !0 && e.target !== void 0) return b$15`
         <p class="preview-canvas-status">
-          ${this.#$i(`studio.shell/visual-drop-target`, {
+          ${this.#ea(`studio.shell/visual-drop-target`, {
 			destination: e.target.label,
 			label: e.label
 		})}
         </p>
       `;
 		let t = this.#M;
-		return t?.active !== !0 || t.cancelled || t.target === void 0 ? A$11 : b$15`
+		return t?.active !== !0 || t.cancelled || t.target === void 0 ? A$10 : b$15`
       <p class="preview-canvas-status">
-        ${this.#$i(`studio.shell/visual-insert-target`, {
+        ${this.#ea(`studio.shell/visual-insert-target`, {
 			destination: t.target.label,
 			label: t.label
 		})}
       </p>
     `;
 	}
-	#gr(e, t) {
+	#_r(e, t) {
 		if (this.canvasDirectManipulation !== !0 || e.button !== 0 || this.#j !== void 0) return;
 		let n = this.document, r = n === void 0 ? void 0 : findOutlineLocation(n.roots, t)?.node;
 		if (r === void 0) return;
 		if (this.#Fe(r).length === 0) {
-			this.#Xr(t);
+			this.#Zr(t);
 			return;
 		}
-		this.#Yr(t, { revealOnCanvas: !1 });
+		this.#Xr(t, { revealOnCanvas: !1 });
 		let i = {
 			active: !1,
-			label: this.#Be(r),
+			label: this.#Ve(r),
 			nodeId: t,
 			originX: e.clientX,
 			originY: e.clientY,
@@ -30099,36 +30108,36 @@ var KumweStudioElement = class extends i$26 {
 		}
 		this.#j = i;
 	}
-	#_r(e) {
+	#vr(e) {
 		let t = this.#j;
 		if (t?.pointerId !== e.pointerId || !t.active && Math.hypot(e.clientX - t.originX, e.clientY - t.originY) < 4) return;
-		t.active = !0, this.#mr(e);
-		let n = this.#xr(e), r = this.document, i = r === void 0 ? void 0 : findOutlineLocation(r.roots, t.nodeId)?.node;
+		t.active = !0, this.#hr(e);
+		let n = this.#Sr(e), r = this.document, i = r === void 0 ? void 0 : findOutlineLocation(r.roots, t.nodeId)?.node;
 		if (n !== void 0 && i !== void 0) {
-			let e = this.#Sr(i, n.x, n.y);
+			let e = this.#Cr(i, n.x, n.y);
 			e === void 0 ? delete t.target : t.target = e;
 		}
 		this.requestUpdate();
 	}
-	#vr(e) {
+	#yr(e) {
 		let t = this.#j;
 		if (t?.pointerId !== e.pointerId) return;
-		if (this.#j = void 0, this.#br(t), this.requestUpdate(), !t.active) {
-			this.#Xr(t.nodeId);
+		if (this.#j = void 0, this.#xr(t), this.requestUpdate(), !t.active) {
+			this.#Zr(t.nodeId);
 			return;
 		}
 		let n = this.document, r = n === void 0 ? void 0 : findOutlineLocation(n.roots, t.nodeId)?.node;
 		r === void 0 || t.target === void 0 ? this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }) : this.#Re(r, t.target);
 	}
-	#yr(e) {
+	#br(e) {
 		this.#j?.pointerId === e.pointerId && this.#X();
 	}
-	#br(e) {
+	#xr(e) {
 		try {
 			e.capture?.hasPointerCapture(e.pointerId) === !0 && e.capture.releasePointerCapture(e.pointerId);
 		} catch {}
 	}
-	#xr(e) {
+	#Sr(e) {
 		let t = this.canvasGeometry, n = e.currentTarget;
 		if (t === void 0 || !(n instanceof SVGElement)) return;
 		let r = n instanceof SVGSVGElement ? n : n.ownerSVGElement;
@@ -30142,10 +30151,10 @@ var KumweStudioElement = class extends i$26 {
 			y: (e.clientY - i.top) / i.height * t.viewport.height
 		};
 	}
-	#Sr(e, t, n) {
-		return this.#Cr(this.#wr(e), t, n);
-	}
 	#Cr(e, t, n) {
+		return this.#wr(this.#Tr(e), t, n);
+	}
+	#wr(e, t, n) {
 		let r, i = 1 / 0;
 		for (let a of e) {
 			let e = Math.hypot(a.distanceX - t, a.distanceY - n);
@@ -30153,16 +30162,16 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return r;
 	}
-	#wr(e) {
-		return this.#Dr(this.#Fe(e), this.#Ie(e), e.type, e.id);
-	}
 	#Tr(e) {
+		return this.#Or(this.#Fe(e), this.#Ie(e), e.type, e.id);
+	}
+	#Er(e) {
 		let t = this.document;
-		if (t === void 0 || !this.#mt(`studio.command/insert-node`)) return [];
+		if (t === void 0 || !this.#ht(`studio.command/insert-node`)) return [];
 		let n = this.#R?.mode === `hybrid`, r = [];
 		n || r.push({
 			collection: t.roots,
-			label: this.#$i(`studio.shell/document-roots`),
+			label: this.#ea(`studio.shell/document-roots`),
 			specificity: 0
 		});
 		let i = t.roots.map((e) => ({
@@ -30179,8 +30188,8 @@ var KumweStudioElement = class extends i$26 {
 			})));
 			for (let t of o?.slots ?? []) this.#xe(n, t, e) && r.push({
 				collection: n.slots[t.id] ?? [],
-				label: this.#$i(`studio.shell/move-slot-collection`, {
-					parent: `${this.#Be(n)} (${n.id})`,
+				label: this.#ea(`studio.shell/move-slot-collection`, {
+					parent: `${this.#Ve(n)} (${n.id})`,
 					slot: Q(t.label)
 				}),
 				parentNodeId: n.id,
@@ -30190,9 +30199,9 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return r;
 	}
-	#Er({ definition: e, item: t }) {
-		let n = this.#Tr(e), r = [];
-		for (let e of n) if (t.kind !== `pattern` || e.parentNodeId === void 0 || e.slot === void 0 || this.#st(t.pattern, {
+	#Dr({ definition: e, item: t }) {
+		let n = this.#Er(e), r = [];
+		for (let e of n) if (t.kind !== `pattern` || e.parentNodeId === void 0 || e.slot === void 0 || this.#ct(t.pattern, {
 			parentNodeId: e.parentNodeId,
 			position: 0,
 			slot: e.slot
@@ -30201,16 +30210,16 @@ var KumweStudioElement = class extends i$26 {
 			e.parentNodeId !== void 0 && e.slot !== void 0 && (n.parentNodeId = e.parentNodeId, n.slot = e.slot), r.push({
 				destination: n,
 				id: `${e.parentNodeId ?? `document`}--${e.slot ?? `roots`}--${t}`,
-				label: this.#$i(`studio.shell/move-destination-option`, {
+				label: this.#ea(`studio.shell/move-destination-option`, {
 					collection: e.label,
 					count: String(e.collection.length + 1),
 					position: String(t + 1)
 				})
 			});
 		}
-		return this.#Dr(r, n, e.type, void 0);
+		return this.#Or(r, n, e.type, void 0);
 	}
-	#Dr(e, t, n, r) {
+	#Or(e, t, n, r) {
 		let i = this.canvasGeometry, a = this.document;
 		if (i === void 0 || a === void 0) return [];
 		let o = [];
@@ -30219,7 +30228,7 @@ var KumweStudioElement = class extends i$26 {
 			if (e === void 0) continue;
 			let c = e.collection.filter((e) => e.id !== r), l = c.map((e) => Z(i.measurements[e.id] ?? []));
 			if (l.every((e) => e !== void 0) && l.length > 0) {
-				let t = Xe(l, s.destination.position);
+				let t = ri(l, s.destination.position);
 				o.push({
 					...s,
 					distanceX: t.x + t.width / 2,
@@ -30260,15 +30269,15 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return o;
 	}
-	#Or(e, t, n = { kind: `block` }) {
-		if (e.button !== 0 || t === void 0 || this.document === void 0 || e.currentTarget instanceof HTMLButtonElement && e.currentTarget.disabled || this.#j !== void 0 || this.#M !== void 0 && !this.#M.cancelled || this.canvasGeometry === void 0 || !this.#mt(`studio.command/insert-node`)) return;
+	#kr(e, t, n = { kind: `block` }) {
+		if (e.button !== 0 || t === void 0 || this.document === void 0 || e.currentTarget instanceof HTMLButtonElement && e.currentTarget.disabled || this.#j !== void 0 || this.#M !== void 0 && !this.#M.cancelled || this.canvasGeometry === void 0 || !this.#ht(`studio.command/insert-node`)) return;
 		let r = {
 			active: !1,
 			cancelled: !1,
 			definition: t,
 			document: this.document,
 			item: n,
-			label: n.kind === `columns` ? this.#$i(`studio.shell/add-columns`, { count: String(n.count) }) : Q(n.kind === `pattern` ? n.pattern.label : t.label),
+			label: n.kind === `columns` ? this.#ea(`studio.shell/add-columns`, { count: String(n.count) }) : Q(n.kind === `pattern` ? n.pattern.label : t.label),
 			originX: e.clientX,
 			originY: e.clientY,
 			pointerId: e.pointerId
@@ -30278,33 +30287,33 @@ var KumweStudioElement = class extends i$26 {
 		} catch {}
 		this.#M = r;
 	}
-	#kr(e) {
-		let t = this.#M;
-		if (t?.pointerId !== e.pointerId || t.cancelled || !t.active && Math.hypot(e.clientX - t.originX, e.clientY - t.originY) < 4) return;
-		t.active = !0, this.#mr(e);
-		let n = this.#Pr(e), r = n === void 0 ? void 0 : this.#Cr(this.#Er(t), n.x, n.y);
-		r === void 0 ? delete t.target : t.target = r, this.requestUpdate();
-	}
 	#Ar(e) {
 		let t = this.#M;
-		if (t?.pointerId !== e.pointerId || (this.#M = void 0, this.#Nr(t), this.requestUpdate(), !t.active && !t.cancelled) || (this.#Mr(), t.cancelled)) return;
-		let n = t.target?.destination, { definition: r, item: i } = t;
-		n === void 0 || this.#Pr(e) === void 0 || this.document !== t.document || !this.#ce().includes(r) || !this.#ye(r, n) || i.kind === `pattern` && !this.#le().includes(i.pattern) ? this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }) : i.kind === `pattern` ? this.#it(i.pattern, n) : i.kind === `columns` ? this.#Ur(i.count, n) : this.#pe(r, n);
+		if (t?.pointerId !== e.pointerId || t.cancelled || !t.active && Math.hypot(e.clientX - t.originX, e.clientY - t.originY) < 4) return;
+		t.active = !0, this.#hr(e);
+		let n = this.#Fr(e), r = n === void 0 ? void 0 : this.#wr(this.#Dr(t), n.x, n.y);
+		r === void 0 ? delete t.target : t.target = r, this.requestUpdate();
 	}
 	#jr(e) {
+		let t = this.#M;
+		if (t?.pointerId !== e.pointerId || (this.#M = void 0, this.#Pr(t), this.requestUpdate(), !t.active && !t.cancelled) || (this.#Nr(), t.cancelled)) return;
+		let n = t.target?.destination, { definition: r, item: i } = t;
+		n === void 0 || this.#Fr(e) === void 0 || this.document !== t.document || !this.#ce().includes(r) || !this.#ye(r, n) || i.kind === `pattern` && !this.#le().includes(i.pattern) ? this.#K(`studio.shell/announce-drag-cancelled`, { label: t.label }) : i.kind === `pattern` ? this.#at(i.pattern, n) : i.kind === `columns` ? this.#Wr(i.count, n) : this.#pe(r, n);
+	}
+	#Mr(e) {
 		this.#M?.pointerId === e.pointerId && this.#X();
 	}
-	#Mr() {
+	#Nr() {
 		this.#P = !0, this.ownerDocument.defaultView?.setTimeout(() => {
 			this.#P = !1;
 		}, 0);
 	}
-	#Nr(e) {
+	#Pr(e) {
 		try {
 			e.capture?.hasPointerCapture(e.pointerId) === !0 && e.capture.releasePointerCapture(e.pointerId);
 		} catch {}
 	}
-	#Pr(e) {
+	#Fr(e) {
 		let t = this.canvasGeometry, n = this.shadowRoot?.querySelector(`.preview-canvas-overlay`);
 		if (t === void 0 || n == null) return;
 		let r = n.getBoundingClientRect();
@@ -30317,18 +30326,18 @@ var KumweStudioElement = class extends i$26 {
 			y: (e.clientY - r.top) / r.height * t.viewport.height
 		};
 	}
-	#Fr(e) {
-		this.document !== void 0 && findOutlineLocation(this.document.roots, e) !== void 0 && (this.#Yr(e, { smooth: this.#di() }), this.activePane = `inspector`, this.#yi(e, { focus: `control` }));
-	}
 	#Ir(e) {
-		(e.key === `Enter` || e.key === `F2`) && e.currentTarget === e.target && this.selectedNodeId !== void 0 && (e.preventDefault(), this.#Fr(this.selectedNodeId));
+		this.document !== void 0 && findOutlineLocation(this.document.roots, e) !== void 0 && (this.#Xr(e, { smooth: this.#fi() }), this.activePane = `inspector`, this.#bi(e, { focus: `control` }));
 	}
-	#Lr() {
-		let e = this.#$e();
-		if (e.length === 0) return A$11;
+	#Lr(e) {
+		(e.key === `Enter` || e.key === `F2`) && e.currentTarget === e.target && this.selectedNodeId !== void 0 && (e.preventDefault(), this.#Ir(this.selectedNodeId));
+	}
+	#Rr() {
+		let e = this.#et();
+		if (e.length === 0) return A$10;
 		let t = this.activeViewport;
 		return b$15`
-      <section class="viewport-switcher" aria-label=${this.#$i(`studio.shell/viewport-label`)}>
+      <section class="viewport-switcher" aria-label=${this.#ea(`studio.shell/viewport-label`)}>
         ${e.map((e) => b$15`
             <button
               type="button"
@@ -30337,7 +30346,7 @@ var KumweStudioElement = class extends i$26 {
               data-viewport-id=${e.id}
               aria-pressed=${t?.id === e.id ? `true` : `false`}
               @click=${() => {
-			this.#ji(e);
+			this.#Mi(e);
 		}}
             >
               ${builderIcon(e.previewWidth < 600 ? `mobile` : e.previewWidth < 960 ? `tablet` : e.previewWidth < 1360 ? `laptop` : `desktop`)}
@@ -30347,16 +30356,16 @@ var KumweStudioElement = class extends i$26 {
       </section>
     `;
 	}
-	#Rr() {
+	#zr() {
 		let e = this.#P;
 		return this.#P = !1, e;
 	}
-	#zr(e) {
-		if (this.#Rr()) return;
+	#Br(e) {
+		if (this.#zr()) return;
 		let t = this.#Se(e);
-		t !== void 0 && (this.#Vr(this.#Br(e, t), Q(e.label)) && this.#pe(e, t), this.#Oe());
+		t !== void 0 && (this.#Hr(this.#Vr(e, t), Q(e.label)) && this.#pe(e, t), this.#Oe());
 	}
-	#Br(e, t) {
+	#Vr(e, t) {
 		let n = {
 			definition: e,
 			parentId: t.parentNodeId ?? null,
@@ -30364,7 +30373,7 @@ var KumweStudioElement = class extends i$26 {
 		};
 		return t.slot !== void 0 && (n.slot = t.slot), n;
 	}
-	#Vr(e, t) {
+	#Hr(e, t) {
 		let n = this.#R, r = n?.stateVersion, i = collectDocumentIds(this.document?.roots ?? []), a = new CustomEvent(`studio-insert-request`, {
 			bubbles: !0,
 			cancelable: !0,
@@ -30378,15 +30387,15 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return !a.defaultPrevented && this.#R === n && n?.stateVersion === r;
 	}
-	#Hr() {
+	#Ur() {
 		let e = this.#ce(), t = e.find((e) => e.type === CORE_LAYOUT_BLOCK_TYPES.columns), n = e.find((e) => e.type === CORE_LAYOUT_BLOCK_TYPES.stack);
 		if (t !== void 0 && n !== void 0 && t.slots.find((e) => e.id === `items`)?.accepts.types.includes(n.type) === !0) return {
 			columns: t,
 			stack: n
 		};
 	}
-	#Ur(e, t) {
-		let n = this.#Hr(), r = this.#R, i = this.document, a = n === void 0 ? void 0 : t ?? this.#Se(n.columns);
+	#Wr(e, t) {
+		let n = this.#Ur(), r = this.#R, i = this.document, a = n === void 0 ? void 0 : t ?? this.#Se(n.columns);
 		if (n === void 0 || a === void 0 || r === void 0 || i === void 0) return;
 		let o = collectDocumentIds(i.roots), s = planColumnsInsertion({
 			allocateId: (e) => this.#De(e, o),
@@ -30395,19 +30404,19 @@ var KumweStudioElement = class extends i$26 {
 			stackVersion: n.stack.version,
 			version: n.columns.version
 		}), c = {
-			...this.#Br(n.columns, a),
+			...this.#Vr(n.columns, a),
 			operations: structuredClone(s.command.payload.operations)
-		}, l = this.#$i(`studio.shell/add-columns`, { count: String(e) });
-		if (t !== void 0 || this.#Vr(c, l)) {
+		}, l = this.#ea(`studio.shell/add-columns`, { count: String(e) });
+		if (t !== void 0 || this.#Hr(c, l)) {
 			let e = {
 				...this.#$(i, r),
 				...s.command
 			};
-			this.#Jr(e) && this.#me(s.columnsNodeId, l);
+			this.#Yr(e) && this.#me(s.columnsNodeId, l);
 		}
 		this.#Oe();
 	}
-	#Wr(e, t) {
+	#Gr(e, t) {
 		let n = [...this.shadowRoot?.querySelectorAll(`button.canvas-chip`) ?? []].filter((e) => {
 			let n = e.dataset.nodeId;
 			return n !== void 0 && t.order.includes(n);
@@ -30427,7 +30436,7 @@ var KumweStudioElement = class extends i$26 {
 			if (e !== void 0 && t.order.includes(e)) return t.order.indexOf(e);
 		}
 	}
-	#Gr() {
+	#Kr() {
 		if (this.document === void 0) {
 			this.#h = [], this.#f = void 0;
 			return;
@@ -30435,22 +30444,22 @@ var KumweStudioElement = class extends i$26 {
 		let e = this.#I ?? new BlockRegistry(), t = validateBlueprint(this.document, e);
 		this.#f = this.contentModel === void 0 ? void 0 : projectBlueprintFieldBindings(this.document, this.contentModel, this.#ce()), this.#h = [...t.diagnostics, ...this.#f?.diagnostics ?? []].sort((e, t) => G[e.severity] - G[t.severity]);
 	}
-	#Kr(e) {
-		this.#Yr(e), this.#C = e, this.requestUpdate();
-	}
 	#qr(e) {
+		this.#Xr(e), this.#C = e, this.requestUpdate();
+	}
+	#Jr(e) {
 		if (e.disabled) return;
 		let t = this.#S;
 		this.#Q(!1), e.run(), this.#C === void 0 && t?.isConnected === !0 && t.focus();
 	}
-	#Jr(e) {
+	#Yr(e) {
 		try {
 			return this.execute(e), this.hoveredNodeId = void 0, !0;
 		} catch {
 			return !1;
 		}
 	}
-	#Yr(e, t = {}) {
+	#Xr(e, t = {}) {
 		let { notifyPreview: n = !0, revealOnCanvas: r = !0, revealEntry: i = !1 } = t, a = this.#R;
 		if (a !== void 0) {
 			try {
@@ -30459,18 +30468,18 @@ var KumweStudioElement = class extends i$26 {
 				return;
 			}
 			e !== this.selectedNodeId && this.#Oe(), this.selectedNodeId = e, n && this.#A?.selectNode(e), r && this.#t?.reveal(e, t.smooth), i && this.updateComplete.then(() => {
-				this.#Zr(e);
+				this.#Qr(e);
 			});
 		}
 	}
-	#Xr(e, t = {}) {
-		this.#Yr(e, {
+	#Zr(e, t = {}) {
+		this.#Xr(e, {
 			notifyPreview: t.notifyPreview ?? !0,
 			revealOnCanvas: !1,
 			revealEntry: !0
-		}), this.#yi(e, { focus: `none` });
+		}), this.#bi(e, { focus: `none` });
 	}
-	#Zr(e) {
+	#Qr(e) {
 		let t = this.shadowRoot?.querySelectorAll(`button.outline-entry`);
 		if (t !== void 0) {
 			for (let n of t) if (n.dataset.nodeId === e) {
@@ -30479,7 +30488,7 @@ var KumweStudioElement = class extends i$26 {
 			}
 		}
 	}
-	#Qr(e, t) {
+	#$r(e, t) {
 		let n = this.canvasGeometry;
 		if (n === void 0) return;
 		let r = this.shadowRoot?.querySelector(`.preview-canvas-overlay`)?.getBoundingClientRect(), i = r !== void 0 && r.width > 0 && r.height > 0, a = i ? (e - r.left) / r.width * n.viewport.width : e, o = i ? (t - r.top) / r.height * n.viewport.height : t, s = this.document?.roots ?? [], c, l = -1;
@@ -30490,27 +30499,27 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return c;
 	}
-	#$r(e) {
+	#ei(e) {
 		if (this.canvasDirectManipulation === !0) return;
-		let t = this.#Qr(e.clientX, e.clientY);
+		let t = this.#$r(e.clientX, e.clientY);
 		t !== this.hoveredNodeId && (this.hoveredNodeId = t);
 	}
-	#ei() {
+	#ti() {
 		this.canvasDirectManipulation !== !0 && (this.hoveredNodeId = void 0);
 	}
-	#ti() {
-		let e = this.#ii();
+	#ni() {
+		let e = this.#ai();
 		return e !== null && this.shadowRoot?.querySelector(`aside.library`)?.contains(e) === !0;
 	}
-	#ni() {
-		let e = this.#ii();
+	#ri() {
+		let e = this.#ai();
 		return e !== null && this.shadowRoot?.querySelector(`aside.outline`)?.contains(e) === !0;
 	}
-	#ri() {
-		let e = this.#ii();
+	#ii() {
+		let e = this.#ai();
 		return e !== null && this.shadowRoot?.querySelector(`aside.inspector`)?.contains(e) === !0;
 	}
-	#ii() {
+	#ai() {
 		let e = this.shadowRoot;
 		if (e === null || !this.isConnected) return null;
 		try {
@@ -30519,7 +30528,7 @@ var KumweStudioElement = class extends i$26 {
 			return null;
 		}
 	}
-	#ai(e) {
+	#oi(e) {
 		let t = this.document?.roots;
 		if (t === void 0) return;
 		let n = findOutlineLocation(t, e)?.node;
@@ -30527,33 +30536,33 @@ var KumweStudioElement = class extends i$26 {
 			if (this.panelScopeId !== e || this.panelView !== `structure`) return;
 			let t = this.shadowRoot?.querySelector(`aside.outline`);
 			(t?.querySelector(`button.outline-entry`) ?? t?.querySelector(`button.panel-back`) ?? null)?.focus();
-		}), this.#xi(`structure`, e));
+		}), this.#Si(`structure`, e));
 	}
-	#oi() {
+	#si() {
 		let e = this.panelScopeId, t = this.document?.roots;
 		if (e === void 0 || t === void 0) return;
 		let n = parentScopeOf(t, e);
-		this.#li = !0, this.panelScopeId = n, this.#C = e, this.#xi(`structure`, n);
+		this.#ui = !0, this.panelScopeId = n, this.#C = e, this.#Si(`structure`, n);
 	}
-	#si() {
-		this.#li = !0;
+	#ci() {
+		this.#ui = !0;
 		let e = this.panelScopeId;
-		this.panelScopeId = void 0, this.#C = e, this.#xi(`structure`, void 0);
+		this.panelScopeId = void 0, this.#C = e, this.#Si(`structure`, void 0);
 	}
-	#ci = [];
-	#li = !1;
-	#ui = [];
-	#di() {
+	#li = [];
+	#ui = !1;
+	#di = [];
+	#fi() {
 		return this.ownerDocument.defaultView?.matchMedia?.(`(prefers-reduced-motion: no-preference)`).matches === !0;
 	}
-	#fi(e) {
-		let t = this.#li;
-		if (this.#li = !1, e.has(`configuration`) || e.has(`commandSession`)) return;
-		let n = this.panelView === `details`, r = e.has(`activePane`) && this.#Ai();
-		if (r && this.activePane === `canvas` && this.#Pi(), !e.has(`panelView`) && !e.has(`siteView`) && !e.has(`panelScopeId`) && !e.has(`inspectorMode`) && !(n && e.has(`selectedNodeId`)) && !r) return;
+	#pi(e) {
+		let t = this.#ui;
+		if (this.#ui = !1, e.has(`configuration`) || e.has(`commandSession`)) return;
+		let n = this.panelView === `details`, r = e.has(`activePane`) && this.#ji();
+		if (r && this.activePane === `canvas` && this.#Fi(), !e.has(`panelView`) && !e.has(`siteView`) && !e.has(`panelScopeId`) && !e.has(`inspectorMode`) && !(n && e.has(`selectedNodeId`)) && !r) return;
 		let i = r ? this.activePane : n ? `inspector` : `outline`, a = this.shadowRoot?.querySelector(`aside.${i}`);
-		for (let e of this.#ui) e.cancel();
-		if (this.#ui = [], !a || (i === `inspector` && !t && (a.scrollTop = 0), !this.#di() || !a.animate)) return;
+		for (let e of this.#di) e.cancel();
+		if (this.#di = [], !a || (i === `inspector` && !t && (a.scrollTop = 0), !this.#fi() || !a.animate)) return;
 		let o = (t || e.get(`panelView`) === `details` && !n) === (getComputedStyle(a).direction === `rtl`) ? 12 : -12;
 		for (let e of a.querySelectorAll(`:scope > :not(.panel-header, [hidden])`)) {
 			let t = e.animate([{
@@ -30566,56 +30575,56 @@ var KumweStudioElement = class extends i$26 {
 				duration: 200,
 				easing: `cubic-bezier(.2,.75,.3,1)`
 			});
-			t.finished.catch(() => void 0), this.#ui.push(t);
+			t.finished.catch(() => void 0), this.#di.push(t);
 		}
 	}
-	#pi = !1;
 	#mi = !1;
 	#hi = !1;
-	#gi;
-	#_i(e) {
+	#gi = !1;
+	#_i;
+	#vi(e) {
 		let t = this.selectedNodeId;
 		if (t === void 0) return;
-		let n = this.#ci, r = this.shadowRoot?.querySelector(`aside.inspector`)?.scrollTop ?? 0;
-		this.#Fr(e), this.selectedNodeId === e && (this.#ci = [...n, {
+		let n = this.#li, r = this.shadowRoot?.querySelector(`aside.inspector`)?.scrollTop ?? 0;
+		this.#Ir(e), this.selectedNodeId === e && (this.#li = [...n, {
 			parent: t,
 			child: e,
 			scrollTop: r
 		}]);
 	}
-	#vi() {
-		let e = this.#ci.at(-1);
+	#yi() {
+		let e = this.#li.at(-1);
 		if (e === void 0 || e.child !== this.selectedNodeId) return;
 		let t = this.document?.roots ?? [], n = findOutlineLocation(t, e.parent)?.node, r = findOutlineLocation(t, e.child)?.parentNodeId;
 		if (r === e.parent || n?.type === CORE_PRODUCTION_BLOCK_TYPES.section && n.slots.content?.some((e) => e.type === CORE_PRODUCTION_BLOCK_TYPES.columns && e.id === r)) return n;
 	}
-	#yi(e, t) {
-		this.siteView = void 0, this.#ci = [], this.#pi = !1, this.#Un = void 0, this.#wt = `content`, this.requestUpdate(), this.selectedNodeId !== e && this.#Yr(e);
-		let n = this.#Ei();
+	#bi(e, t) {
+		this.siteView = void 0, this.#li = [], this.#mi = !1, this.#Wn = void 0, this.#Tt = `content`, this.requestUpdate(), this.selectedNodeId !== e && this.#Xr(e);
+		let n = this.#Di();
 		this.panelView = `details`, this.activePane === `outline` && (this.activePane = `inspector`), this.updateComplete.then(() => {
 			if (this.panelView === `details`) {
 				if (t.focus === `control`) {
 					if (this.selectedNodeId !== e) return;
-					let t = this.#wi();
-					t?.focus(), t !== null && this.#Ti(t) || this.#Di();
-				} else n && this.#Di();
+					let t = this.#Ti();
+					t?.focus(), t !== null && this.#Ei(t) || this.#Oi();
+				} else n && this.#Oi();
 			}
-		}), this.#xi(`details`, e);
+		}), this.#Si(`details`, e);
 	}
-	#bi() {
+	#xi() {
 		if (this.inspectorMode === `content` || this.inspectorMode === `model`) return;
 		if (this.siteView) {
-			this.#$t();
+			this.#en();
 			return;
 		}
-		let e = this.#vi();
+		let e = this.#yi();
 		if (e !== void 0) {
-			this.#li = !0;
-			let t = this.#ci.at(-1)?.scrollTop ?? 0, n = this.#ci.slice(0, -1), r = this.selectedNodeId;
-			this.#yi(e.id, { focus: `none` }), this.#ci = n, this.updateComplete.then(() => {
+			this.#ui = !0;
+			let t = this.#li.at(-1)?.scrollTop ?? 0, n = this.#li.slice(0, -1), r = this.selectedNodeId;
+			this.#bi(e.id, { focus: `none` }), this.#li = n, this.updateComplete.then(() => {
 				if (this.selectedNodeId !== e.id || this.panelView !== `details`) return;
 				let n = this.shadowRoot?.querySelectorAll(`button.inspector-item`), i = Array.from(n ?? []).find((e) => e.dataset.nodeId === r);
-				if (i === void 0) this.#Di();
+				if (i === void 0) this.#Oi();
 				else {
 					let e = i.closest(`aside.inspector`);
 					e && (e.scrollTop = t), i.focus({ preventScroll: !0 });
@@ -30623,24 +30632,24 @@ var KumweStudioElement = class extends i$26 {
 			});
 			return;
 		}
-		let t = this.document?.roots ?? [], n = this.#ii(), r = n !== null && this.shadowRoot?.querySelector(`aside.inspector`)?.contains(n) === !0;
+		let t = this.document?.roots ?? [], n = this.#ai(), r = n !== null && this.shadowRoot?.querySelector(`aside.inspector`)?.contains(n) === !0;
 		this.panelView = `structure`, this.activePane === `inspector` && (this.activePane = `outline`);
 		let i = this.panelScopeId === void 0 && this.selectedNodeId ? listedAncestorOf(t, void 0, this.selectedNodeId) : this.selectedNodeId;
-		i !== void 0 && findOutlineLocation(t, i) !== void 0 ? (isNodeListed(t, this.panelScopeId, i) || (this.panelScopeId = listingScopeFor(t, i)), this.#Wn = i, this.#C = i) : r && this.updateComplete.then(() => {
+		i !== void 0 && findOutlineLocation(t, i) !== void 0 ? (isNodeListed(t, this.panelScopeId, i) || (this.panelScopeId = listingScopeFor(t, i)), this.#Gn = i, this.#C = i) : r && this.updateComplete.then(() => {
 			this.panelView === `structure` && this.shadowRoot?.querySelector(`aside.outline`)?.focus();
-		}), this.#xi(`structure`, this.panelScopeId);
+		}), this.#Si(`structure`, this.panelScopeId);
 	}
-	#xi(e, t) {
+	#Si(e, t) {
 		let n = `${e}:${t ?? ``}`;
 		if (n === this.#b) return;
 		this.#b = n;
 		let r = t === void 0 || this.document === void 0 ? void 0 : findOutlineLocation(this.document.roots, t)?.node;
 		this.#K(`studio.shell/announce-panel-layer`, {
-			label: r === void 0 ? this.#$i(`studio.shell/panel-page`) : this.#Be(r),
-			layer: this.#$i(e === `structure` ? `studio.shell/outline-heading` : `studio.shell/inspector-heading`)
+			label: r === void 0 ? this.#ea(`studio.shell/panel-page`) : this.#Ve(r),
+			layer: this.#ea(e === `structure` ? `studio.shell/outline-heading` : `studio.shell/inspector-heading`)
 		});
 	}
-	#Si() {
+	#Ci() {
 		let e = this.document?.roots;
 		if (e === void 0) return;
 		let t = this.panelScopeId;
@@ -30648,12 +30657,12 @@ var KumweStudioElement = class extends i$26 {
 		else if (t !== void 0 && scopeChildren(e, t).length === 0) {
 			this.panelScopeId = parentScopeOf(e, t), this.#b = void 0;
 			let n = this.#C;
-			(n === void 0 || findOutlineLocation(e, n) === void 0) && this.#ni() && (this.#C = t);
+			(n === void 0 || findOutlineLocation(e, n) === void 0) && this.#ri() && (this.#C = t);
 		}
 		let n = this.#C;
 		n !== void 0 && findOutlineLocation(e, n) !== void 0 && (this.panelScopeId === void 0 ? this.#C = listedAncestorOf(e, void 0, n) : isNodeListed(e, this.panelScopeId, n) || (this.panelScopeId = listingScopeFor(e, n), this.#b = void 0), this.inspectorMode !== `content` && this.inspectorMode !== `model` && this.panelView !== `structure` && (this.panelView = `structure`, this.activePane === `inspector` && (this.activePane = `outline`), this.#b = void 0));
 	}
-	#Ci(e) {
+	#wi(e) {
 		let t = e.composedPath()[0], n = this.shadowRoot;
 		if (!(t instanceof Element) || n === null) return null;
 		let r = n.querySelector(`aside.outline`), i = n.querySelector(`aside.inspector`);
@@ -30672,67 +30681,67 @@ var KumweStudioElement = class extends i$26 {
 		}
 		return t;
 	}
-	#wi() {
+	#Ti() {
 		let e = `:is(input, select, textarea):not(:disabled, [hidden] *, details:not([open]) *)`, t = this.shadowRoot?.querySelector(`.inspector-default:not([hidden]) .inspector-sections > details[open]`);
 		return t?.querySelector(`.scalar-control ${e}`) ?? t?.querySelector(`.studio-rich-text-strict-blocks [contenteditable="true"]`) ?? this.querySelector(`[slot="contextual-inspector"] ${e}`) ?? t?.querySelector(e) ?? t?.querySelector(`.inspector-item, .inspector-item-add`) ?? t?.querySelector(`summary`) ?? null;
 	}
-	#Ti(e) {
+	#Ei(e) {
 		let t = e.getRootNode();
 		return (t instanceof Document || t instanceof ShadowRoot ? t.activeElement : null) === e;
 	}
-	#Ei() {
-		let e = this.#ii();
+	#Di() {
+		let e = this.#ai();
 		if (e === null) return !1;
 		let t = this.shadowRoot;
 		return t?.querySelector(`aside.outline`)?.contains(e) === !0 || t?.querySelector(`aside.library`)?.contains(e) === !0;
 	}
-	#Di() {
+	#Oi() {
 		let e = this.shadowRoot?.querySelector(`aside.inspector`);
 		(e?.querySelector(`button.panel-back`) ?? e)?.focus();
 	}
-	#Oi() {
-		this.libraryOpen && this.activePane !== `library` && this.#Ai() ? this.activePane = `library` : (this.libraryOpen && this.#ti() && this.shadowRoot?.querySelector(`button.add-blocks-toggle`)?.focus(), this.libraryOpen = !this.libraryOpen, this.libraryOpen ? this.activePane = `library` : (this.#Oe(), this.activePane === `library` && (this.activePane = `outline`)));
+	#ki() {
+		this.libraryOpen && this.activePane !== `library` && this.#ji() ? this.activePane = `library` : (this.libraryOpen && this.#ni() && this.shadowRoot?.querySelector(`button.add-blocks-toggle`)?.focus(), this.libraryOpen = !this.libraryOpen, this.libraryOpen ? this.activePane = `library` : (this.#Oe(), this.activePane === `library` && (this.activePane = `outline`)));
 	}
-	#ki(e) {
-		this.libraryQuery = ``, this.#H(`all`), this.#pi = !1, this.#hi = !this.libraryOpen, this.#mi = !this.#Ai(), this.pendingInsertDestination = e, this.#w = destinationEntries(this.document?.roots ?? [], e), this.panelView !== `structure` && (this.panelView = `structure`, this.activePane === `inspector` && (this.activePane = `outline`), this.#xi(`structure`, this.panelScopeId)), (!this.libraryOpen || this.#Ai() && this.activePane !== `library`) && this.#Oi(), this.updateComplete.then(() => {
+	#Ai(e) {
+		this.libraryQuery = ``, this.#H(`all`), this.#mi = !1, this.#gi = !this.libraryOpen, this.#hi = !this.#ji(), this.pendingInsertDestination = e, this.#w = destinationEntries(this.document?.roots ?? [], e), this.panelView !== `structure` && (this.panelView = `structure`, this.activePane === `inspector` && (this.activePane = `outline`), this.#Si(`structure`, this.panelScopeId)), (!this.libraryOpen || this.#ji() && this.activePane !== `library`) && this.#ki(), this.updateComplete.then(() => {
 			this.pendingInsertDestination === e && this.shadowRoot?.querySelector(`aside.library input`)?.focus();
 		});
 	}
-	#Ai() {
+	#ji() {
 		let e = this.shadowRoot?.querySelector(`nav.pane-switcher`);
 		return e != null && e.getBoundingClientRect().height > 0;
 	}
-	#ji(e) {
+	#Mi(e) {
 		this.activeViewport?.id !== e.id && (this.#i = e.id, this.dispatchEvent(new CustomEvent(`studio-viewport-change`, {
 			bubbles: !0,
 			composed: !0,
 			detail: { viewport: e }
-		})), this.#K(`studio.shell/announce-viewport-changed`, { label: Q(e.label) }), this.#zi(), this.requestUpdate());
-	}
-	#Mi() {
-		return this.localCanvasContext !== void 0 && this.previewBinding === void 0 && this.configuration?.session.preview.enabled !== !0;
+		})), this.#K(`studio.shell/announce-viewport-changed`, { label: Q(e.label) }), this.#Bi(), this.requestUpdate());
 	}
 	#Ni() {
-		if (this.#he() || !this.document?.roots.length || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`) return A$11;
-		let e = this.selectedNodeId === void 0 ? void 0 : findOutlineLocation(this.document.roots, this.selectedNodeId)?.node;
-		return b$15`<div class="page-actions">
-      ${e === void 0 ? b$15`<span class="page-guide">${this.#$i(`studio.shell/canvas-edit-guide`)}</span>` : b$15`<button
-              class="canvas-edit-block"
-              type="button"
-              @click=${() => this.#Fr(e.id)}
-            >
-              ${this.#$i(`studio.shell/canvas-edit-block`, { label: this.#Be(e) })}
-            </button>`}
-      ${this.#Bn(`canvas-add-end`, this.#cr(), this.#we())}
-    </div>`;
+		return this.localCanvasContext !== void 0 && this.previewBinding === void 0 && this.configuration?.session.preview.enabled !== !0;
 	}
 	#Pi() {
-		if (this.#zt) return;
+		if (this.#he() || !this.document?.roots.length || this.inspectorMode !== void 0 && this.inspectorMode !== `blueprint`) return A$10;
+		let e = this.selectedNodeId === void 0 ? void 0 : findOutlineLocation(this.document.roots, this.selectedNodeId)?.node;
+		return b$15`<div class="page-actions">
+      ${e === void 0 ? b$15`<span class="page-guide">${this.#ea(`studio.shell/canvas-edit-guide`)}</span>` : b$15`<button
+              class="canvas-edit-block"
+              type="button"
+              @click=${() => this.#Ir(e.id)}
+            >
+              ${this.#ea(`studio.shell/canvas-edit-block`, { label: this.#Ve(e) })}
+            </button>`}
+      ${this.#Vn(`canvas-add-end`, this.#lr(), this.#we())}
+    </div>`;
+	}
+	#Fi() {
+		if (this.#Bt) return;
 		let e = this.siteView === `footerStyle` ? `footer` : this.siteView === `headerStyle` ? `header` : void 0;
 		e && this.#t?.revealRegion(e);
 	}
-	#Fi() {
-		let e = this.document?.roots.length === 0, t = e ? this.#Yt() : void 0, r = this.localCanvasContext?.renderContext?.editingRegion, a = e && r && !t?.[r] && (!t?.menu?.length || (t.menuPosition ?? `header`) !== r && t.menuPosition !== `both`) && !t?.modules?.some((e) => e.position === r || e.position === `both`) && this.siteView !== `headerStyle` && this.siteView !== `footerStyle`, o = !!t && !r && [
+	#Ii() {
+		let e = this.document?.roots.length === 0, t = e ? this.#Xt() : void 0, r = this.localCanvasContext?.renderContext?.editingRegion, a = e && r && !t?.[r] && (!t?.menu?.length || (t.menuPosition ?? `header`) !== r && t.menuPosition !== `both`) && !t?.modules?.some((e) => e.position === r || e.position === `both`) && this.siteView !== `headerStyle` && this.siteView !== `footerStyle`, o = !!t && !r && [
 			t.header,
 			t.footer,
 			t.headerBlocks?.length,
@@ -30743,53 +30752,57 @@ var KumweStudioElement = class extends i$26 {
 		return b$15`
       <section
         class="preview-region local-canvas-region"
-        ?data-shared=${this.#Ht()}
+        ?data-shared=${this.#Ut()}
         data-local-canvas-state=${s}
-        aria-label=${this.#$i(`studio.shell/local-canvas-label`)}
+        aria-label=${this.#ea(`studio.shell/local-canvas-label`)}
       >
-        <h2 class="assistive">${this.#$i(`studio.shell/local-canvas-label`)}</h2>
+        <h2 class="assistive">${this.#ea(`studio.shell/local-canvas-label`)}</h2>
         <div class="preview-status">
-          ${this.#$i(s === `unavailable` ? `studio.shell/local-canvas-unavailable` : `studio.shell/local-canvas-description`)}
-          ${this.#Ni()}
+          ${this.#ea(s === `unavailable` ? `studio.shell/local-canvas-unavailable` : `studio.shell/local-canvas-description`)}
+          ${this.#Pi()}
         </div>
         <div
           class="preview-stage"
           ?hidden=${a}
           role="group"
-          aria-label=${this.#$i(`studio.shell/local-canvas-label`)}
+          aria-label=${this.#ea(`studio.shell/local-canvas-label`)}
           tabindex="0"
           @keydown=${(e) => {
-			this.#Ir(e);
+			this.#Lr(e);
 		}}
         >
-          <div class="local-canvas-host" ?data-edit-bars=${this.#Ht()}>
-            ${o ? this.#ur() : A$11}
+          <div class="local-canvas-host" ?data-edit-bars=${this.#Ut()}>
+            ${o ? this.#dr() : A$10}
           </div>
-          ${e && !o && !r ? this.#ur() : A$11}
-          ${this.#ir()}
+          ${e && !o && !r ? this.#dr() : A$10}
+          ${this.#ar()}
         </div>
-        ${e && r ? this.#ur() : A$11}
-        ${this.#hr()}
+        ${e && r ? this.#dr() : A$10}
+        ${this.#gr()}
       </section>
     `;
 	}
-	#Ii(e) {
-		if (this.#zt) {
-			this.#Rt = void 0;
+	#Li(e) {
+		if (this.#Bt) {
+			this.#zt = void 0;
 			return;
 		}
-		let t = this.#Mi() ? this.shadowRoot?.querySelector(`.local-canvas-host`) : void 0, n = this.document, r = this.localCanvasContext;
+		let t = this.#Ni() ? this.shadowRoot?.querySelector(`.local-canvas-host`) : void 0, n = this.document, r = this.localCanvasContext;
 		if (t == null || n === void 0 || r === void 0) {
-			this.#Li();
+			this.#Ri();
 			return;
 		}
 		let i = !1;
-		(this.#n !== t || this.#t === void 0) && (this.#Li(), this.#n = t, this.#t = new StudioLocalCanvas(t, {
+		(this.#n !== t || this.#t === void 0) && (this.#Ri(), this.#n = t, this.#t = new StudioLocalCanvas(t, {
+			fieldLabel: (e) => {
+				let t = this.#ee(e);
+				return t && this.#Be(t);
+			},
 			onActivated: (e) => {
-				this.#Xr(e, { notifyPreview: !1 });
+				this.#Zr(e, { notifyPreview: !1 });
 			},
 			onRegion: (e) => {
-				this.#Ht() && this.#Ut(e);
+				this.#Ut() && this.#Wt(e);
 			},
 			onGeometry: (e) => {
 				this.canvasGeometry = e, e === void 0 && (this.hoveredNodeId = void 0, this.#X());
@@ -30798,9 +30811,9 @@ var KumweStudioElement = class extends i$26 {
 				this.localCanvasState = e;
 			}
 		}), this.canvasDirectManipulation = !0, i = !0);
-		let a = this.activeViewport, o = this.#Yt(), s = JSON.stringify(o);
-		if (i || this.#Rt !== s || e.has(`document`) || e.has(`localCanvasContext`) || this.#r !== a?.id) {
-			this.#r = a?.id, this.#Rt = s;
+		let a = this.activeViewport, o = this.#Xt(), s = JSON.stringify(o);
+		if (i || this.#zt !== s || e.has(`document`) || e.has(`localCanvasContext`) || e.has(`contentModel`) || this.#r !== a?.id) {
+			this.#r = a?.id, this.#zt = s;
 			let e = this.#C;
 			this.#t.update(n, o ? {
 				...r,
@@ -30809,26 +30822,26 @@ var KumweStudioElement = class extends i$26 {
 					siteStyle: o
 				}
 			} : r, a?.previewWidth ?? 1440).then(() => {
-				e && e === this.selectedNodeId && this.activePane === `canvas` && this.#Ai() ? this.#t?.reveal(e) : this.#Pi();
+				e && e === this.selectedNodeId && this.activePane === `canvas` && this.#ji() ? this.#t?.reveal(e) : this.#Fi();
 			});
 		}
 	}
-	#Li() {
+	#Ri() {
 		this.#t?.dispose(), this.#t = void 0, this.#n = void 0, this.#r = void 0;
 	}
-	#Ri() {
+	#zi() {
 		let e = this.configuration?.session;
 		return e?.preview.enabled === !0 && e.hostCapabilities.ports.some((e) => e.id === `studio.port/preview` && e.operations.includes(`studio.operation/preview.render`) && e.operations.includes(`studio.operation/preview.cancel`));
 	}
-	#zi() {
+	#Bi() {
 		let e = this.#A, t = this.document;
 		e !== void 0 && t !== void 0 && e.update(t, this.activeViewport?.id ?? this.configuration?.session.preview.initialViewport);
 	}
-	#Bi() {
+	#Vi() {
 		let e = this.previewBinding, t = this.configuration?.session.sessionGeneration;
-		!this.#Ri() || e === void 0 || t === void 0 ? (this.#A !== void 0 && this.#A.teardown(`studio.preview/capability-revoked`), this.#A = void 0, this.#O = void 0, this.#k = void 0, this.previewState = `unavailable`, this.canvasGeometry = void 0) : (this.#A === void 0 || this.#O !== e || this.#k !== t) && (this.#A?.teardown(`studio.preview/session-replaced`), this.#O = e, this.#k = t, this.#A = new StudioPreviewSurface(e, {
+		!this.#zi() || e === void 0 || t === void 0 ? (this.#A !== void 0 && this.#A.teardown(`studio.preview/capability-revoked`), this.#A = void 0, this.#O = void 0, this.#k = void 0, this.previewState = `unavailable`, this.canvasGeometry = void 0) : (this.#A === void 0 || this.#O !== e || this.#k !== t) && (this.#A?.teardown(`studio.preview/session-replaced`), this.#O = e, this.#k = t, this.#A = new StudioPreviewSurface(e, {
 			onActivated: (e) => {
-				this.#Xr(e, { notifyPreview: !1 });
+				this.#Zr(e, { notifyPreview: !1 });
 			},
 			onGeometry: (e) => {
 				this.canvasGeometry = e, e === void 0 && (this.hoveredNodeId = void 0, this.#j !== void 0 && this.#X());
@@ -30841,27 +30854,27 @@ var KumweStudioElement = class extends i$26 {
 			}
 		}));
 	}
-	#Vi(e, t, n) {
+	#Hi(e, t, n) {
 		let r = n === void 0 ? e.properties[t] : e.responsive?.[t]?.[n.id];
 		return r === void 0 ? `` : JSON.stringify(r);
 	}
-	#Hi(e) {
+	#Ui(e) {
 		let t = this.contentModel?.fields, n;
 		for (let r of e) {
-			if (n = t?.find((e) => e.id === r), n === void 0) return;
+			if ((n = t?.find((e) => e.id === r)) === void 0) return;
 			t = n.fields;
 		}
 		return n;
 	}
-	#Ui() {
+	#Wi() {
 		return this.configuration?.session.hostCapabilities.ports.some((e) => e.id === `studio.port/model`) ?? !1;
 	}
-	#Wi() {
+	#Gi() {
 		return this.configuration?.session.hostCapabilities.ports.some((e) => e.id === `studio.port/resource` && e.operations.includes(`studio.operation/resource.search`)) ?? !1;
 	}
-	#Gi(e, t, n) {
+	#Ki(e, t, n) {
 		let r = this.#R, i = this.document;
-		if (r === void 0 || i === void 0 || !this.#mt(`studio.command/set-binding`)) return;
+		if (r === void 0 || i === void 0 || !this.#ht(`studio.command/set-binding`)) return;
 		let a = e.bindings[t], o = a?.source.kind === `entry-field` ? {
 			...a,
 			source: {
@@ -30885,14 +30898,14 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/set-binding`
 		};
-		this.#Jr(s) && this.#K(`studio.shell/announce-field-bound`, {
+		this.#Yr(s) && this.#K(`studio.shell/announce-field-bound`, {
 			field: n.fieldPath.join(`.`),
 			port: t
 		});
 	}
-	#Ki(e) {
+	#qi(e) {
 		let t = this.#R, n = this.document, r = this.shadowRoot?.querySelector(`input.inspector-binding-port`) ?? null, i = this.shadowRoot?.querySelector(`input.inspector-binding-value-input`) ?? null;
-		if (t === void 0 || n === void 0 || !this.#mt(`studio.command/set-binding`) || r === null || i === null) return;
+		if (t === void 0 || n === void 0 || !this.#ht(`studio.command/set-binding`) || r === null || i === null) return;
 		let a = r.value.trim();
 		if (a.length === 0) {
 			this.#K(`studio.shell/announce-name-required`);
@@ -30902,7 +30915,7 @@ var KumweStudioElement = class extends i$26 {
 			this.#K(`studio.shell/announce-invalid-value`, { label: a });
 			return;
 		}
-		let o = this.#ut(i.value, a);
+		let o = this.#dt(i.value, a);
 		if (o === void 0) return;
 		let s = o.value;
 		if (typeof s != `object` || !s || Array.isArray(s)) {
@@ -30918,11 +30931,11 @@ var KumweStudioElement = class extends i$26 {
 			},
 			type: `studio.command/set-binding`
 		};
-		this.#Jr(c) && (r.value = ``, i.value = ``, this.#K(`studio.shell/announce-binding-set`, { port: a }));
+		this.#Yr(c) && (r.value = ``, i.value = ``, this.#K(`studio.shell/announce-binding-set`, { port: a }));
 	}
-	#qi(e, t, n, r) {
+	#Ji(e, t, n, r) {
 		let i = this.#R, a = this.document;
-		if (i === void 0 || a === void 0 || !this.#mt(`studio.command/set-property`)) return !1;
+		if (i === void 0 || a === void 0 || !this.#ht(`studio.command/set-property`)) return !1;
 		let o = {
 			nodeId: e.id,
 			property: t,
@@ -30934,15 +30947,15 @@ var KumweStudioElement = class extends i$26 {
 			payload: o,
 			type: `studio.command/set-property`
 		};
-		return this.#Jr(s) ? (r === void 0 ? this.#K(`studio.shell/announce-property-set`, { property: t }) : this.#K(`studio.shell/announce-override-set`, {
+		return this.#Yr(s) ? (r === void 0 ? this.#K(`studio.shell/announce-property-set`, { property: t }) : this.#K(`studio.shell/announce-override-set`, {
 			property: t,
 			viewport: Q(r.label)
 		}), !0) : !1;
 	}
-	#Ji(e, t, n) {
+	#Yi(e, t, n) {
 		let r = this.#R, i = this.document;
-		if (r === void 0 || i === void 0 || !this.#mt(`studio.command/set-size-role`)) return !1;
-		let a = this.#Yi(), o = {
+		if (r === void 0 || i === void 0 || !this.#ht(`studio.command/set-size-role`)) return !1;
+		let a = this.#Xi(), o = {
 			axis: t,
 			nodeId: e.id,
 			role: n
@@ -30953,7 +30966,7 @@ var KumweStudioElement = class extends i$26 {
 			payload: o,
 			type: `studio.command/set-size-role`
 		};
-		return this.#Jr(s) ? (a === void 0 ? this.#K(`studio.shell/announce-size-role-set`, {
+		return this.#Yr(s) ? (a === void 0 ? this.#K(`studio.shell/announce-size-role-set`, {
 			axis: this.#Y(t),
 			role: n
 		}) : this.#K(`studio.shell/announce-size-role-set-viewport`, {
@@ -30962,22 +30975,22 @@ var KumweStudioElement = class extends i$26 {
 			viewport: Q(a.label)
 		}), !0) : !1;
 	}
-	#Yi() {
+	#Xi() {
 		let e = this.activeViewport;
 		return e === void 0 || e.base ? void 0 : e;
 	}
-	#Xi() {
-		let e = this.#et();
+	#Zi() {
+		let e = this.#tt();
 		if (e === void 0) return;
 		let t = [], n = /* @__PURE__ */ new Set();
 		for (let r of e) if (r.kind === `size-role`) for (let e of r.choices) n.has(e.id) || (n.add(e.id), t.push(e));
 		return t;
 	}
-	#Zi(e, t) {
+	#Qi(e, t) {
 		let n = this.#ue(e)?.slots.find((e) => e.id === t);
-		return this.#$i(`studio.shell/outline-slot`, { slot: n === void 0 ? t : Q(n.label) });
+		return this.#ea(`studio.shell/outline-slot`, { slot: n === void 0 ? t : Q(n.label) });
 	}
-	#Qi() {
+	#$i() {
 		let e = this.#R?.dirty ?? !1;
 		e !== this.#v && (this.#v = e, this.dispatchEvent(new CustomEvent(`studio-dirty-changed`, {
 			bubbles: !0,
@@ -30985,10 +30998,10 @@ var KumweStudioElement = class extends i$26 {
 			detail: { dirty: e }
 		})));
 	}
-	#$i(e, t) {
+	#ea(e, t) {
 		return messageText(e, this.messages, t);
 	}
-	#ea(e) {
+	#ta(e) {
 		if (this.paletteOpen === !0) {
 			this.#Q(!0);
 			return;
@@ -30996,9 +31009,9 @@ var KumweStudioElement = class extends i$26 {
 		let t = e?.composedPath()[0];
 		this.#S = t instanceof HTMLElement ? t : void 0, this.paletteOpen = !0, this.paletteFilter = ``, this.#T = !0;
 	}
-	#ta(e, t, n) {
+	#na(e, t, n) {
 		let r = this.#R, i = this.document;
-		if (r === void 0 || i === void 0 || !this.#mt(`studio.command/unset-property`)) return;
+		if (r === void 0 || i === void 0 || !this.#ht(`studio.command/unset-property`)) return;
 		let a = {
 			nodeId: e.id,
 			property: t
@@ -31009,15 +31022,15 @@ var KumweStudioElement = class extends i$26 {
 			payload: a,
 			type: `studio.command/unset-property`
 		};
-		this.#Jr(o) && (n === void 0 ? this.#K(`studio.shell/announce-property-unset`, { property: t }) : this.#K(`studio.shell/announce-override-removed`, {
+		this.#Yr(o) && (n === void 0 ? this.#K(`studio.shell/announce-property-unset`, { property: t }) : this.#K(`studio.shell/announce-override-removed`, {
 			property: t,
 			viewport: Q(n.label)
 		}));
 	}
-	#na(e, t) {
+	#ra(e, t) {
 		let n = this.#R, r = this.document;
-		if (n === void 0 || r === void 0 || !this.#mt(`studio.command/unset-size-role`)) return;
-		let i = this.#Yi(), a = {
+		if (n === void 0 || r === void 0 || !this.#ht(`studio.command/unset-size-role`)) return;
+		let i = this.#Xi(), a = {
 			axis: t,
 			nodeId: e.id
 		};
@@ -31027,30 +31040,30 @@ var KumweStudioElement = class extends i$26 {
 			payload: a,
 			type: `studio.command/unset-size-role`
 		};
-		this.#Jr(o) && (i === void 0 ? this.#K(`studio.shell/announce-size-role-removed`, { axis: this.#Y(t) }) : this.#K(`studio.shell/announce-size-role-removed-viewport`, {
+		this.#Yr(o) && (i === void 0 ? this.#K(`studio.shell/announce-size-role-removed`, { axis: this.#Y(t) }) : this.#K(`studio.shell/announce-size-role-removed-viewport`, {
 			axis: this.#Y(t),
 			viewport: Q(i.label)
 		}));
 	}
 };
 e = KumweStudioElement;
-var He = /* @__PURE__ */ new Set([
+var sr = /* @__PURE__ */ new Set([
 	`read-only-session`,
 	`stale-generation`,
 	`stale-state`
 ]);
-var Ue = {
+var cr = {
 	block: `studio.shell/inspector-layout-axis-block`,
 	inline: `studio.shell/inspector-layout-axis-inline`
 };
-var We = [`inline`, `block`];
-var Ge = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
-var Ke = /* @__PURE__ */ new Set([
+var lr = [`inline`, `block`];
+var ur = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
+var dr = /* @__PURE__ */ new Set([
 	`__proto__`,
 	`constructor`,
 	`prototype`
 ]);
-var qe = {
+var ei = {
 	blocking: `studio.shell/severity-blocking`,
 	error: `studio.shell/severity-error`,
 	information: `studio.shell/severity-information`,
@@ -31062,9 +31075,9 @@ var G = {
 	information: 3,
 	warning: 2
 };
-var Je = new Set(Object.values(STUDIO_AUTHORING_CONTROL_IDS));
+var ti = new Set(Object.values(STUDIO_AUTHORING_CONTROL_IDS));
 function K(e) {
-	return Je.has(e);
+	return ti.has(e);
 }
 function q(e) {
 	switch (e) {
@@ -31147,7 +31160,7 @@ function X(e, t = 0) {
 	}
 	return i;
 }
-function Ye(e) {
+function ni(e) {
 	let t = Q(e.message);
 	if (e.parameters === void 0) return t;
 	let n = t;
@@ -31166,7 +31179,7 @@ function Z(e) {
 		y: i
 	};
 }
-function Xe(e, t) {
+function ri(e, t) {
 	let n = e[0], r = e.at(-1);
 	if (n === void 0 || r === void 0) return {
 		height: 4,
@@ -31192,8 +31205,8 @@ function Xe(e, t) {
 		y: l - 2
 	};
 }
-function Ze(e) {
-	return e.length > 0 && e.length <= 100 && Ge.test(e) && !Ke.has(e);
+function ii(e) {
+	return e.length > 0 && e.length <= 100 && ur.test(e) && !dr.has(e);
 }
 function Q(e) {
 	return e.defaultMessage ?? e.key;
@@ -31203,7 +31216,7 @@ var $ = [
 	3,
 	4
 ];
-var Qe = {
+var ai = {
 	canvas: `studio.shell/canvas-pane`,
 	library: `studio.shell/palette-heading`,
 	outline: `studio.shell/outline-heading`,
@@ -31609,7 +31622,7 @@ async function setupStudioComposition() {
 	if (shell === null) return;
 	try {
 		const boot = JSON.parse(encoded.textContent ?? "");
-		if (boot.release !== "0.1.0-beta.22") throw new Error("Studio release binding mismatch.");
+		if (boot.release !== "0.1.0-beta.25") throw new Error("Studio release binding mismatch.");
 		const opened = await openHostSession(boot);
 		const advertised = new Set(opened.hostCapabilities);
 		const adapter = createStudioHttpHostAdapter(boot.endpoints.ports, {

@@ -106,6 +106,7 @@ use Kumwe\App\Administrator\Http\Handler\AdministratorStudioPreviewStylesheetHan
 use Kumwe\App\Administrator\Http\Handler\AdministratorStudioMediaUploadHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorStudioCompositionHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorStudioSessionHandler;
+use Kumwe\App\Administrator\Http\Handler\AdministratorStudioWebsiteHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorTransitionContentHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorTrashContentHandler;
 use Kumwe\App\Administrator\Http\Handler\AdministratorWordingHandler;
@@ -398,6 +399,10 @@ use Kumwe\App\Studio\Application\Composition\StudioBuiltInThemeRelease;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedCompositionGuard;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedContentRenderer;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedEnhancementRuntime;
+use Kumwe\App\Studio\Application\Website\StudioWebsite;
+use Kumwe\App\Studio\Application\Website\StudioWebsiteMachine;
+use Kumwe\App\Studio\Application\Website\StudioWebsiteRenderer;
+use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineStudioWebsite;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedTheme;
 use Kumwe\App\Studio\Application\Host\StudioHostSessionAuthority;
 use Kumwe\App\Studio\Application\Host\StudioHostSessionRepository;
@@ -418,6 +423,7 @@ use Kumwe\App\Studio\Application\Host\StudioResourceHostPort;
 use Kumwe\App\Studio\Presentation\Preview\CanonicalStudioPreviewRenderer;
 use Kumwe\App\Studio\Application\Preview\ContentStudioPreviewBindingSource;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewActivityRecorder;
+use Kumwe\App\Studio\Application\Preview\StudioContentCollection;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingResolver;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingSource;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewDraftSource;
@@ -591,6 +597,7 @@ use Kumwe\App\Delivery\Console\Command\BusinessSchemaEvidenceCommand;
 use Kumwe\App\Delivery\Console\Command\StudioBlueprintCommand;
 use Kumwe\App\Delivery\Console\Command\StudioCompositionCommand;
 use Kumwe\App\Delivery\Console\Command\StudioAuthoringCommand;
+use Kumwe\App\Delivery\Console\Command\StudioWebsiteCommand;
 use Kumwe\App\Delivery\Console\Output;
 use Kumwe\App\Delivery\Console\StreamOutput;
 use Kumwe\App\Delivery\Http\Api\Idempotency\RequireIdempotencyKeyMiddleware;
@@ -617,6 +624,7 @@ use Kumwe\App\Delivery\Http\Api\Navigation\NavigationApiResponder;
 use Kumwe\App\Delivery\Http\Api\Plan\PlanPreviewHandler;
 use Kumwe\App\Delivery\Http\Api\Plan\SafePlanFactory;
 use Kumwe\App\Delivery\Http\Api\Site\SiteSettingsApiHandler;
+use Kumwe\App\Delivery\Http\Api\Site\StudioWebsiteApiHandler;
 use Kumwe\App\Delivery\Http\Api\Diagnostics\OperatorDiagnosticsApiHandler;
 use Kumwe\App\Delivery\Http\Api\ProblemDetailsResponseFactory;
 use Kumwe\App\Delivery\Http\Mcp\McpHttpHandler;
@@ -779,6 +787,7 @@ use Kumwe\App\Infrastructure\Persistence\Migration\StudioAuthoringIdentityMigrat
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioFieldBlockRevisionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioItemCompositionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioLayoutBlockRevisionMigration;
+use Kumwe\App\Infrastructure\Persistence\Migration\StudioMixedLayoutMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioArtifactRecoveryMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioHostSessionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioPreviewGrantMigration;
@@ -2441,11 +2450,18 @@ final class ContainerFactory
         // The one App-wide item-composition policy (App ADR 0025); every reader of item layouts shares it.
         $container->share(StudioItemCompositionPolicy::class, static fn (): StudioItemCompositionPolicy =>
             new StudioItemCompositionPolicy(), true);
+        $container->share(StudioContentCollection::class, static fn (
+            Container $container,
+        ): StudioContentCollection => new StudioContentCollection(
+            self::service($container, ContentRepository::class),
+            self::service($container, ClockInterface::class),
+        ), true);
         $container->share(StudioPreviewBindingResolver::class, static fn (
             Container $container,
         ): StudioPreviewBindingResolver => new StudioPreviewBindingResolver(
             self::service($container, MediaStorage::class),
             self::service($container, StudioMediaAssetProjector::class),
+            self::service($container, StudioContentCollection::class),
         ), true);
         $container->share(StudioContentFieldBlockRenderer::class, new StudioContentFieldBlockRenderer(), true);
         $container->share(StudioBlockRendererRuntime::class, static fn (
@@ -2477,6 +2493,7 @@ final class ContainerFactory
             self::service($container, StudioBlockRendererRuntime::class),
             self::service($container, StudioPreviewBindingResolver::class),
             self::service($container, StudioItemCompositionPolicy::class),
+            self::service($container, StudioWebsite::class),
         ), true);
         $container->alias(StudioPublishedContentRenderer::class, CanonicalStudioPublishedContentRenderer::class);
         $container->share(StudioPreviewActivityRecorder::class, static fn (
@@ -2492,6 +2509,7 @@ final class ContainerFactory
             self::service($container, StudioPreviewBindingResolver::class),
             self::service($container, StudioPublishedTheme::class),
             $configuration->publicSite,
+            self::service($container, StudioWebsite::class),
         ), true);
         $container->share(StudioPreviewTransportGuard::class, static fn (
             Container $container,
@@ -2713,6 +2731,32 @@ final class ContainerFactory
                 self::service($container, AdministratorSessionStore::class),
                 self::service($container, CanonicalEncoder::class),
             ), true);
+        $container->share(StudioWebsiteRenderer::class, static fn (
+            Container $container,
+        ): StudioWebsiteRenderer => new StudioWebsiteRenderer(
+            SiteContext::fromString($configuration->publicSite),
+            self::service($container, StudioCoreCatalog::class),
+            self::service($container, StudioPreviewBindingResolver::class),
+            self::service($container, StudioPublishedEnhancementRuntime::class),
+        ), true);
+        $container->share(StudioWebsiteMachine::class, static fn (
+            Container $container,
+        ): StudioWebsiteMachine => new StudioWebsiteMachine(self::service($container, StudioWebsite::class)), true);
+        $container->share(StudioWebsite::class, static fn (
+            Container $container,
+        ): StudioWebsite => new DoctrineStudioWebsite(
+            self::service($container, Connection::class),
+            self::service($container, TableNames::class),
+            self::service($container, TransactionManager::class),
+            self::service($container, AuditRecorder::class),
+            self::service($container, ClockInterface::class),
+            self::service($container, AuthorizationGateway::class),
+            SiteContext::fromString($configuration->publicSite),
+            self::service($container, ContentService::class),
+            self::service($container, StudioDocumentSchemaRegistry::class),
+            self::service($container, StudioCoreCatalog::class),
+            self::service($container, StudioWebsiteRenderer::class),
+        ), true);
         $container->share(DoctrineSiteSettings::class, static fn (
             Container $container,
         ): DoctrineSiteSettings => new DoctrineSiteSettings(
@@ -2869,6 +2913,7 @@ final class ContainerFactory
                     new StudioItemCompositionMigration(self::service($container, TableNames::class)),
                     new StudioLayoutBlockRevisionMigration(self::service($container, TableNames::class)),
                     new ProjectionHistoryMigration(self::service($container, TableNames::class)),
+                    new StudioMixedLayoutMigration(self::service($container, TableNames::class)),
                 ],
                 self::acceptedHistoricalChecksums(),
             ), true);
@@ -3076,6 +3121,8 @@ final class ContainerFactory
         ): ContentPageRenderService => new ContentPageRenderService(
             self::service($container, SiteSettings::class),
             self::service($container, SiteRenderer::class),
+            self::service($container, StudioWebsite::class),
+            self::service($container, StudioWebsiteRenderer::class),
         ), true);
         $container->share(RecoveryAdministratorRenderer::class, static fn (
             Container $container,
@@ -4472,6 +4519,7 @@ final class ContainerFactory
                 self::service($container, TokenDelegationPreauthorizer::class),
                 self::service($container, TokenRotationPreauthorizer::class),
                 self::service($container, ContentModelRepository::class),
+                self::service($container, StudioWebsiteMachine::class),
             ),
         ), true);
         $container->share(SecretOnceIdempotencyMiddleware::class, static fn (
@@ -4487,6 +4535,7 @@ final class ContainerFactory
                 self::service($container, TokenDelegationPreauthorizer::class),
                 self::service($container, TokenRotationPreauthorizer::class),
                 self::service($container, ContentModelRepository::class),
+                self::service($container, StudioWebsiteMachine::class),
             ),
             self::service($container, TransactionManager::class),
         ), true);
@@ -4827,6 +4876,11 @@ final class ContainerFactory
             self::service($container, DashboardPreferenceFormDecoder::class),
             self::service($container, DashboardPreferenceQueryDecoder::class),
             self::service($container, AdministratorRenderer::class),
+        ), true);
+        $container->share(AdministratorStudioWebsiteHandler::class, static fn (
+            Container $container,
+        ): AdministratorStudioWebsiteHandler => new AdministratorStudioWebsiteHandler(
+            self::service($container, StudioWebsite::class),
         ), true);
         $container->share(AdministratorStudioSessionHandler::class, static fn (
             Container $container,
@@ -5298,6 +5352,12 @@ final class ContainerFactory
             self::service($container, AdministratorIdentityGateway::class),
             self::service($container, ProblemDetailsResponseFactory::class),
         ), true);
+        $container->share(StudioWebsiteApiHandler::class, static fn (
+            Container $container,
+        ): StudioWebsiteApiHandler => new StudioWebsiteApiHandler(
+            self::service($container, StudioWebsiteMachine::class),
+            self::service($container, ProblemDetailsResponseFactory::class),
+        ), true);
         $container->share(SiteSettingsApiHandler::class, static fn (
             Container $container,
         ): SiteSettingsApiHandler => new SiteSettingsApiHandler(
@@ -5598,6 +5658,16 @@ final class ContainerFactory
             [AdministratorCsrfMiddleware::class, AdministratorDashboardPreferencesHandler::class],
             'administrator.dashboard.preferences',
         ), 'administrator.access');
+        self::administratorRoute($application->get(
+            '/administrator/studio/website',
+            AdministratorStudioWebsiteHandler::class,
+            'administrator.studio.website',
+        ), 'administrator.access');
+        self::administratorRoute($application->post(
+            '/administrator/studio/website',
+            [AdministratorCsrfMiddleware::class, AdministratorStudioWebsiteHandler::class],
+            'administrator.studio.website.update',
+        ), 'settings.manage');
         self::administratorRoute($application->post(
             '/administrator/studio/session',
             [AdministratorCsrfMiddleware::class, AdministratorStudioSessionHandler::class],
@@ -6593,6 +6663,20 @@ final class ContainerFactory
             'api.v1.business-security.read',
         ), 'business.security.manage');
         self::apiRoute($application->get(
+            '/api/v1/settings/website',
+            StudioWebsiteApiHandler::class,
+            'api.v1.settings.website.read',
+        ), 'settings.manage');
+        self::apiRoute($application->put(
+            '/api/v1/settings/website',
+            [
+                RequireIdempotencyKeyMiddleware::class,
+                PersistentIdempotencyMiddleware::class,
+                StudioWebsiteApiHandler::class,
+            ],
+            'api.v1.settings.website.update',
+        ), 'settings.manage');
+        self::apiRoute($application->get(
             '/api/v1/settings',
             SiteSettingsApiHandler::class,
             'api.v1.settings.read',
@@ -7290,6 +7374,11 @@ final class ContainerFactory
             self::service($container, NavigationService::class),
             self::service($container, ConsoleAuthorizer::class),
         ), true);
+        $container->share(StudioWebsiteCommand::class, static fn (Container $container): StudioWebsiteCommand =>
+            new StudioWebsiteCommand(
+                self::service($container, StudioWebsiteMachine::class),
+                self::service($container, ConsoleAuthorizer::class),
+            ), true);
         $container->share(ManageSettingsCommand::class, static fn (Container $container): ManageSettingsCommand =>
             new ManageSettingsCommand(
                 self::service($container, SiteSettings::class),
@@ -7433,6 +7522,7 @@ final class ContainerFactory
                 self::service($container, ManagePostingPeriodsCommand::class),
                 self::service($container, ManageNavigationCommand::class),
                 self::service($container, ManageSettingsCommand::class),
+                self::service($container, StudioWebsiteCommand::class),
                 self::service($container, ManageAccessCommand::class),
                 self::service($container, ManageTrustStoreCommand::class),
                 self::service($container, VerifyAuditTrailCommand::class),
@@ -7530,6 +7620,7 @@ final class ContainerFactory
                 compositions: self::service($container, StudioContentCompositionService::class),
                 blueprints: self::service($container, StudioMachineCompositionGateway::class),
                 diagnostics: self::service($container, OperatorDiagnosticsMcpHandlers::class),
+                website: self::service($container, StudioWebsiteMachine::class),
             ), true);
         $container->share(KumweMcpServerFactory::class, static fn (Container $container): KumweMcpServerFactory =>
             new KumweMcpServerFactory(
@@ -7711,11 +7802,11 @@ final class ContainerFactory
     private static function studioContextualAuthoringQualification(): StudioContextualAuthoringQualification
     {
         return new StudioContextualAuthoringQualification(
-            '0.1.0-beta.22',
-            'e919d45649cf3d154cad7b2fd22fbf62bd85b39dd8904ee15aaa2740131a01b3',
-            '6df2c0d3bf6d3a79c3c3fe17c1a8019b340d853fecf26eba129cb4c3fd2a358d',
-            'cff9adf15b6a1c470d44286ad17246cbf777e9850d32bbc5526dcaefda98c7fd',
-            'sha256-E9RM+cjZC223S6JKNHdJPM58huzoRTI+nMYQnaAaPjM=',
+            '0.1.0-beta.25',
+            '66e37127c77c848aba678ad0b5ebbf582d64257d8ecb0936cb82086938e6b6f1',
+            'e3db8beac1b849592d13861afa2b551dfa7a06aaa9e5d3ed284e84c191d3cae4',
+            '7d487bff819f186848091c17b1cf59cd14f1c9e388744231b6a7a9a65dcf5b4a',
+            'sha256-FYpHJNitnHsvobjClCOdNoCV+BKoDwufyHvlX+/OUNo=',
         );
     }
 

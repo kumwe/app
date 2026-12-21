@@ -32,3 +32,12 @@ test("unresolved npm workspace links and incomplete distribution pins fail inven
     assert.throws(() => lockedComponents({ packages: [] }, { packages: { "node_modules/test": entry } }));
   }
 });
+
+test("font permissions apply only to the exact reviewed npm package and version", () => {
+  const font = { "bom-ref": "npm:node_modules/@fontsource-variable/inter", version: "5.3.2",
+    licenses: [{ license: { id: "OFL-1.1" } }] };
+  const decision = (component) => evaluate({ bomFormat: "CycloneDX", components: [component] }, policy)[0].result;
+  assert.equal(decision(font), "allowed");
+  assert.equal(decision({ ...font, version: "5.3.3" }), "denied");
+  assert.equal(decision({ ...font, "bom-ref": "npm:node_modules/other" }), "denied");
+});

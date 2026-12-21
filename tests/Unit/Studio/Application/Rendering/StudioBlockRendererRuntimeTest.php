@@ -332,10 +332,10 @@ final class StudioBlockRendererRuntimeTest extends TestCase
 
         $this->expectException(RenderException::class);
         $this->expectExceptionMessage('The pinned Studio enhancement runtime does not implement motion.');
-        StudioRenderResultAdmission::assertSupported(new RenderResult(
+        StudioRenderResultAdmission::forPage(new RenderResult(
             '<div>Safe baseline</div>',
             '[data-studio-block]{display:block}',
-            [new Enhancement('motion', 'node-one', 's6e6f64652d6f6e65')],
+            [new Enhancement('motion', 'node-one', 's6e6f64652d6f6e65', ['animation' => 'fade'])],
         ));
     }
 

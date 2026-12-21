@@ -90,7 +90,9 @@ export function evaluate(bom, policy) {
     assert.ok(component["bom-ref"] && !refs.has(component["bom-ref"]), "Missing or duplicate component identity.");
     refs.add(component["bom-ref"]);
     const licenses = (component.licenses ?? []).map((entry) => entry.license?.id ?? entry.expression ?? "UNKNOWN");
-    const accepted = licenses.length > 0 && licenses.every((id) => policy.allowed.includes(id));
+    const coordinate = `${component["bom-ref"]}@${component.version}`;
+    const accepted = licenses.length > 0 && licenses.every((id) =>
+      policy.allowed.includes(id) || (Object.hasOwn(policy.scoped ?? {}, id) && policy.scoped[id].includes(coordinate)));
     return { component: component["bom-ref"], licenses, result: accepted ? "allowed" : "denied" };
   });
 }

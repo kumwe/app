@@ -31,7 +31,8 @@ export default defineConfig({
       output: {
         entryFileNames: 'js/[name]-[hash].js',
         chunkFileNames: 'js/[name]-[hash].js',
-        assetFileNames: 'css/[name]-[hash][extname]',
+        assetFileNames: (asset) => asset.names.some((name) => name.endsWith('.woff2'))
+          ? 'fonts/[name]-[hash][extname]' : 'css/[name]-[hash][extname]',
       },
     },
   },

@@ -66,6 +66,8 @@ final class McpCapabilityCatalog
         'kumwe_menu_item_delete' => [McpRiskClass::Destructive, self::VIA_NAVIGATION],
         'kumwe_settings_get' => [McpRiskClass::Read, self::VIA_SETTINGS],
         'kumwe_settings_update' => [McpRiskClass::ScopedWrite, self::VIA_SETTINGS],
+        'kumwe_website_get' => [McpRiskClass::Read, self::VIA_WEBSITE],
+        'kumwe_website_update' => [McpRiskClass::ScopedWrite, self::VIA_WEBSITE],
         'kumwe_user_list' => [McpRiskClass::Read, self::VIA_IDENTITY],
         'kumwe_user_update' => [McpRiskClass::InstallationGlobal, self::VIA_IDENTITY],
         'kumwe_role_list' => [McpRiskClass::Read, self::VIA_IDENTITY],
@@ -283,6 +285,14 @@ final class McpCapabilityCatalog
     private const string VIA_SETTINGS = 'Administrator console: Settings, or bin/kumwe settings.';
 
     /**
+     * Alternate path for authorized Studio Website operators.
+     *
+     * @var    string
+     * @since  2.0.0
+     */
+    private const string VIA_WEBSITE = 'Administrator Studio Website panel, or bin/kumwe studio-website.';
+
+    /**
      * Non-MCP route for the user and role tools.
      *
      * @var    string
@@ -418,6 +428,11 @@ final class McpCapabilityCatalog
     private function declarations(): array
     {
         $object = ['type' => 'object', 'additionalProperties' => true];
+        $website = [
+            'revision' => ['type' => 'integer', 'minimum' => 0, 'maximum' => 2147483647],
+            'styleJson' => ['type' => 'string', 'minLength' => 2, 'maxLength' => 524288],
+        ];
+        $profile = $this->closedObject($website, ['revision', 'styleJson']);
 
         return [
             $this->tool(
@@ -672,6 +687,31 @@ final class McpCapabilityCatalog
                     'operationId', 'siteName', 'homepageContentId', 'defaultLocale', 'timezone',
                     'searchIndexingEnabled', 'presentation',
                 ]
+            ),
+            $this->tool(
+                'kumwe_website_get',
+                'Read Studio Website',
+                'Read the shared site design, including header, footer and navigation, as revision and styleJson.',
+                'getStudioWebsite',
+                'settings.manage',
+                true,
+                false,
+                true,
+                [],
+                $profile
+            ),
+            $this->tool(
+                'kumwe_website_update',
+                'Publish Studio Website',
+                'Replace the public design with a Studio siteStyle JSON string at the revision previously read.',
+                'updateStudioWebsite',
+                'settings.manage',
+                false,
+                false,
+                true,
+                ['operationId' => $this->operationId()] + $website,
+                $profile,
+                ['operationId', 'revision', 'styleJson']
             ),
             $this->tool(
                 'kumwe_user_list',

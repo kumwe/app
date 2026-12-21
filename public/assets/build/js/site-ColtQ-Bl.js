@@ -1,5 +1,5 @@
 import { n as shouldCheckSiteEditAccess, t as rememberSiteEditAccess } from "./site-edit-links-Dnr2q6cn.js";
-import { n as setupCopyValues, t as setupValidationReveal } from "./reveal-validation-ZX834UuX.js";
+import { n as setupCopyValues, t as setupValidationReveal } from "./reveal-validation-D6Ok7_Mn.js";
 // assets/site/edit-page.ts
 /** Keep session state and administrator controls out of the public page cache and embedded previews. */
 function setupEditPage() {

@@ -2424,6 +2424,21 @@ button[disabled], button[aria-disabled="true"] { cursor: not-allowed; opacity: .
   display: none;
 }
 
+/* At creation the only decisions are the starting point and the optional form.
+   Keep publication, preview and status available once a document is open. */
+[data-kis-surface]:has(.studio-authoring-mount:not([hidden]) > kumwe-studio-hosted-start) [data-studio-form-sections],
+.studio-authoring-region:has(.studio-authoring-mount:not([hidden]) > kumwe-studio-hosted-start) .studio-authoring-preview {
+  display: none;
+}
+
+.studio-authoring-region:has(.studio-authoring-mount:not([hidden]) > kumwe-studio-hosted-start) :is([data-studio-launch-state='ready'], #studio-authoring-title) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 /* The inline shell grows toward the viewport, less roughly the height of the shell's own header, mode tabs and
    footer (App ADR 0024). The value inherits into the shell; its maximized and fullscreen presentations size
    the workspace themselves, which takes precedence over it. */
@@ -2441,13 +2456,13 @@ button[disabled], button[aria-disabled="true"] { cursor: not-allowed; opacity: .
 
 /* Give the inline page editor the room normally reserved for the administrator and panel gutters. */
 @media (max-width: 48rem) {
-  .studio-authoring-region:has(.studio-authoring-mount[data-studio-site-page]:not([hidden])) {
+  .studio-authoring-region:has(.studio-authoring-mount[data-studio-workspace]:not([hidden])) {
     margin-inline: -1rem;
     padding-inline: 0;
     border-inline: 0;
   }
 
-  .studio-authoring-region:has(.studio-authoring-mount[data-studio-site-page]) > :is(.studio-authoring-toolbar, .studio-authoring-status, .studio-authoring-preview) {
+  .studio-authoring-region:has(.studio-authoring-mount[data-studio-workspace]) > :is(.studio-authoring-toolbar, .studio-authoring-status, .studio-authoring-preview) {
     margin-inline: 1rem;
   }
 }

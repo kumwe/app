@@ -63,4 +63,4 @@ async function computePreviewDraftDigest(e, t = {}) {
 	let n = t.subtle ?? globalThis.crypto.subtle, r = t.maximumDepth === void 0 ? {} : { maximumDepth: t.maximumDepth }, i = Uint8Array.from(canonicalPreviewDraftBytes(e, r)), a = await n.digest(`SHA-256`, i);
 	return [...new Uint8Array(a)].map((e) => e.toString(16).padStart(2, `0`)).join(``);
 }
-export { canonicalStringify as n, utf8ByteLength as r, computePreviewDraftDigest as t };
+export { utf8ByteLength as i, canonicalStringify as n, canonicalUtf8Bytes as r, computePreviewDraftDigest as t };

@@ -7,6 +7,7 @@ import {
   expectOperableControl,
   signInAdministrator,
 } from './support/locale-qualification';
+import { revealContentControls } from './support/studio-authoring';
 
 /**
  * Two `P7-E` archetype task journeys completed in a language other than the source (V2-LNG-010, PL-G).
@@ -107,6 +108,7 @@ test.describe('German content authoring', () => {
     await expectOperableControl(createDraft, 'create draft');
     await createDraft.click();
     await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
+    await revealContentControls(page);
     await page.locator('[data-studio-surface-toggle]').click();
     await expect(page.locator('main input[name="title"]')).toHaveValue(title);
     await expect(page.getByRole('status').filter({

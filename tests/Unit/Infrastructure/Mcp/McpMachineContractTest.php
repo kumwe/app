@@ -40,7 +40,7 @@ final class McpMachineContractTest extends TestCase
             file_get_contents($fixture),
         );
         self::assertSame(
-            ['tools' => 125, 'resources' => 1, 'prompts' => 1],
+            ['tools' => 127, 'resources' => 1, 'prompts' => 1],
             $document['inventory'],
         );
         self::assertSame(
@@ -51,7 +51,7 @@ final class McpMachineContractTest extends TestCase
             $document['contract_sha256'],
         );
         self::assertSame('retained', $document['generation']['status']);
-        self::assertSame('mcp-v2', $document['generation']['id']);
+        self::assertSame('mcp-v3', $document['generation']['id']);
     }
 
     /**
@@ -77,7 +77,7 @@ final class McpMachineContractTest extends TestCase
         );
         self::assertIsArray($live);
         self::assertIsArray($retained);
-        self::assertSame(['mcp-v1'], McpMachineContract::RETAINED_GENERATIONS);
+        self::assertSame(['mcp-v1', 'mcp-v2'], McpMachineContract::RETAINED_GENERATIONS);
         self::assertSame(75, $retained['inventory']['tools']);
         $liveTools = array_column($live['surface']['tools'], null, 'name');
         foreach ($retained['surface']['tools'] as $tool) {

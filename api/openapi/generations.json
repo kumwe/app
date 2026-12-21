@@ -1,5 +1,5 @@
 {
-    "current": "1.1.0",
+    "current": "1.2.0",
     "format": "kumwe-rest-machine-contract-generations-v1",
     "generations": [
         {
@@ -26,6 +26,20 @@
             "core_sha256": "3858c94b24c449d48d0aab4835b9b4171e6766591c80b95970ca956386f42d0d",
             "generation": "1.1.0",
             "problem_registry": "api/problem-details/generations/1.1.0.json",
+            "problem_registry_sha256": "e546386cdb0a2be6cfa4b1f0c809bc8e61619243b1baede53a4b51315b19a50a",
+            "route_exclusions": "api/openapi/route-exclusions.json",
+            "route_exclusions_sha256": "59ac6b7a4f3e038918982a16c22d4d6869e76ab041a6a0d516be959ef3563f16"
+        },
+        {
+            "artifact": "api/openapi/generations/1.2.0/openapi.json",
+            "artifact_sha256": "49700efa1371c85a1b6fab47585c741a0c6b48369af1acdb0abe35de5f514b11",
+            "compatibility_fixture": "api/openapi/generations/1.2.0/compatibility.json",
+            "compatibility_fixture_sha256": "205166e8db5cdeea6da76040a133cd50fc2e966e868519897fb47eb8ecddc1ee",
+            "compiler_generation_sha256": "2f901982a510a5403bf10ec80781ceee7f86dc05c9345a6b00f43917d7389624",
+            "core": "api/openapi/generations/1.2.0/core.json",
+            "core_sha256": "c4998d453e8a5dec1707ae4a05cc46ae9ccbe32df62ca51005794b2da764cf83",
+            "generation": "1.2.0",
+            "problem_registry": "api/problem-details/generations/1.2.0.json",
             "problem_registry_sha256": "e546386cdb0a2be6cfa4b1f0c809bc8e61619243b1baede53a4b51315b19a50a",
             "route_exclusions": "api/openapi/route-exclusions.json",
             "route_exclusions_sha256": "59ac6b7a4f3e038918982a16c22d4d6869e76ab041a6a0d516be959ef3563f16"

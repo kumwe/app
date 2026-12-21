@@ -1,4 +1,505 @@
-import { t as computePreviewDraftDigest } from "./preview-identity-Cq_snQSX.js";
+import { t as computePreviewDraftDigest } from "./preview-identity-DsVOpjQX.js";
+import { h as i, m as S } from "./reveal-validation-D6Ok7_Mn.js";
+// assets/administrator/components/studio-workspace-styles.ts
+var workspaceStyles = i`
+/* Adapted from kumwe/studio-playground public/workspace.css (f3fd9e6) for hosted Studio. */
+/* The host supplies typography and frame controls. Studio owns the outline,
+   library, inspector and responsive panel widths in every builder. */
+:host {
+  --studio-border: #e0e2e6;
+  --studio-panel: #fff;
+  --studio-primary: #0967bd;
+  --studio-muted: #59626b;
+  color: #30363c;
+  color-scheme: light;
+  font:
+    400 0.875rem/1.45 Inter,
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+  accent-color: var(--studio-primary);
+  scrollbar-color: #b6bbc1 transparent;
+}
+
+:host([presentation='fullscreen']),
+.contextual-workspace,
+.statusbar,
+.canvas-toolbar,
+.pane-switcher,
+.preview-canvas-status {
+  background: var(--studio-panel);
+  border-color: var(--studio-border);
+}
+
+.contextual-workspace:not([data-presentation='fullscreen']) {
+  border-radius: 0.2rem;
+}
+
+.contextual-header {
+  align-items: center;
+  border-radius: inherit;
+  background: var(--studio-panel);
+  padding: 0.55rem 0.85rem;
+  gap: 0.5rem;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 56rem);
+}
+
+.contextual-identity h1 {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+/* Keep the long machine coordinates available to assistive technology. */
+.contextual-identity p {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.contextual-actions {
+  justify-content: end;
+}
+
+.contextual-mode-tabs,
+.pane-switcher {
+  padding: 0.45rem 0.7rem;
+  gap: 0.375rem;
+}
+
+.contextual-mode-tabs button {
+  min-inline-size: 0;
+  padding-inline: 1.1rem;
+}
+
+.contextual-status {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem;
+}
+
+:where(.contextual-workspace) :is(button, input[type='file']) {
+  box-sizing: border-box;
+  min-block-size: 2.15rem;
+  max-inline-size: 100%;
+  background: white;
+  color: inherit;
+  border: 1px solid var(--studio-border);
+  border-radius: 0.1875rem;
+  padding: 0.36rem 0.62rem;
+  font-size: 0.815rem;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+
+:where(.contextual-workspace) button:enabled:hover {
+  color: var(--studio-primary);
+  background: #f2f6fa;
+}
+
+.contextual-mode-tabs button,
+.contextual-presentations button,
+.pane-switcher button {
+  background: transparent;
+  border-color: transparent;
+  border-radius: 0;
+  border-block-end-width: 2px;
+}
+
+.contextual-mode-tabs button[aria-selected='true'],
+.contextual-presentations button[aria-pressed='true'],
+.pane-switcher button[aria-pressed='true'],
+.canvas-toolbar button[aria-pressed='true'] {
+  color: var(--studio-primary);
+  border-color: transparent;
+  border-block-end: 2px solid currentColor;
+  box-shadow: none;
+}
+
+.model-field-add {
+  color: white;
+  background: var(--studio-primary);
+  border-color: transparent;
+  font-weight: 550;
+}
+
+.model-field-add:enabled:hover {
+  background: #07579e;
+  color: white;
+}
+
+:where(.contextual-workspace)
+  :is(input:not([type='file']), select, textarea, [contenteditable='true']) {
+  background: white;
+  color: inherit;
+  border-color: #adb3bb;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+::placeholder {
+  color: var(--studio-muted);
+}
+
+:is(button, input, select, textarea, summary, [contenteditable]):focus-visible {
+  outline: 0.16rem solid var(--studio-primary);
+  outline-offset: 0.1rem;
+}
+
+.model-panel,
+.content-panel {
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  padding: 0.875rem;
+  gap: 0.875rem;
+}
+
+.entry-field-list,
+.model-field-form {
+  gap: 0.9rem;
+  margin-block-start: 1rem;
+}
+
+.model-field-list li {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  padding: 0.65rem 0.1rem;
+  gap: 0.3rem;
+}
+
+.contextual-status p {
+  margin: 0;
+}
+
+.contextual-status,
+.model-field-list,
+.entry-field-control,
+.form-control,
+.checkbox-control {
+  font-size: 0.86rem;
+}
+
+.canvas-toolbar button {
+  border-radius: 0;
+  border-block-end-width: 2px;
+}
+
+.canvas-toolbar {
+  gap: 0.4rem;
+  padding: 0.4rem 0.65rem;
+}
+
+.contextual-presentations {
+  gap: 0.1rem;
+}
+
+.entry-advanced-holder :is(button, select) {
+  font-size: 0.78rem;
+  min-block-size: 1.95rem;
+  margin-block-end: 0.25rem;
+  margin-inline-end: 0.25rem;
+}
+
+@media (max-width: 54rem) {
+  .contextual-actions {
+    justify-content: start;
+  }
+  .contextual-actions button,
+  .pane-switcher button,
+  .contextual-mode-tabs button,
+  .canvas-toolbar button {
+    font-size: 0.78rem;
+    padding: 0.4rem 0.48rem;
+  }
+  .contextual-mode-tabs button {
+    flex: 1 1 auto;
+  }
+  .contextual-status {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .model-panel,
+  .content-panel,
+  .field-builder,
+  .field-values,
+  .model-fields {
+    padding: 0.6rem;
+  }
+}
+
+/* On a wide workspace, share the first grid row between the title, mode
+   switcher and presentation controls. Keep the tablist and keyboard order intact. */
+.contextual-workspace {
+  container: studio-frame / inline-size;
+}
+@container studio-frame (width >= 71rem) {
+  .contextual-header {
+    grid-area: 1 / 1;
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 4fr);
+    column-gap: 19rem;
+    border-radius: 0.2rem 0.2rem 0 0;
+  }
+  .contextual-body:not([hidden]) {
+    display: contents;
+  }
+  .contextual-mode-tabs {
+    grid-area: 1 / 1;
+    place-self: center start;
+    margin-inline-start: calc((100% - 19rem) / 5 + 0.8rem);
+    max-inline-size: 19rem;
+    box-sizing: border-box;
+    border: 0;
+    padding: 0;
+    z-index: 1;
+  }
+  .contextual-mode-tabs button {
+    padding-inline: 0.85rem;
+  }
+  .contextual-body > .contextual-panel {
+    grid-area: 2 / 1;
+  }
+  .contextual-status {
+    grid-area: 3 / 1;
+  }
+}
+
+/* On phones, group Return with the title and give the save actions their own row. */
+@container studio-frame (width < 39rem) {
+  .contextual-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+    min-inline-size: 0;
+    gap: 0.2rem 0.4rem;
+    padding: 0.28rem 0.45rem;
+  }
+  .contextual-actions {
+    display: contents;
+  }
+  .contextual-presentations {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+  .contextual-presentations button,
+  .pane-switcher button {
+    flex: 1 1 auto;
+  }
+  .contextual-save-actions {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    justify-content: center;
+  }
+  .contextual-identity h1 {
+    font-size: 0.85rem;
+  }
+  .contextual-actions button,
+  .contextual-mode-tabs button {
+    min-block-size: 2rem;
+    padding: 0.28rem 0.2rem;
+  }
+  .contextual-save-actions button {
+    padding-inline: 0.45rem;
+  }
+  .contextual-mode-tabs {
+    padding: 0.32rem 0.55rem;
+  }
+}
+@container studio-workspace (width < 29rem) {
+  .pane-switcher,
+  .canvas-toolbar {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0.27rem;
+    padding: 0.32rem 0.45rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .canvas-toolbar button,
+  .pane-switcher button {
+    min-block-size: 2rem;
+    padding: 0.26rem 0.42rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .canvas-toolbar {
+    flex-wrap: wrap;
+    padding-inline: 0.25rem;
+  }
+  .canvas-toolbar button {
+    padding-inline: 0.26rem;
+  }
+  .canvas-toolbar .toolbar,
+  .canvas-toolbar .viewport-switcher,
+  .canvas-toolbar .command-palette-toggle {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+  .preview-status {
+    font-size: 0.6875rem;
+    padding-block: 0.2rem;
+  }
+}
+@container studio-workspace (width < 22rem) {
+  .canvas-toolbar .viewport-switcher {
+    flex-basis: 100%;
+  }
+  .canvas-toolbar .viewport-switcher button {
+    flex: 1 1 auto;
+  }
+}
+`;
+/** Studio owns type lookup, selection and starting the session. Give the chooser the same frame. */
+var chooserStyles = i`
+  :host {
+    color-scheme: light;
+    color: #13233a;
+    font: 400 .9375rem/1.45 Inter, ui-sans-serif, system-ui, sans-serif;
+    accent-color: #0967bd;
+  }
+  .start-surface { border: 0; gap: 1.25rem; padding: clamp(.75rem, 2vw, 1.5rem); }
+  .start-surface h1 { font-size: 1.2rem; }
+  .start-surface header p, .choice:not(:has(input[value="blank"])) small, .choices legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .type-search { align-items: center; }
+  button, input[type="search"] {
+    box-sizing: border-box;
+    max-inline-size: 100%;
+    background: #fff;
+    border: 1px solid #a1b2c5;
+    border-radius: .4rem;
+    padding-inline: .85rem;
+    color: inherit;
+  }
+  .choices {
+    min-inline-size: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: .75rem;
+  }
+  .choice {
+    align-content: center;
+    align-items: center;
+    min-inline-size: 0;
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 1rem;
+    border-radius: .5rem;
+    min-block-size: 3.25rem;
+    overflow-wrap: anywhere;
+  }
+  .choice input { min-block-size: 1.15rem; inline-size: 1.15rem; margin: 0; margin-inline-end: .25rem; }
+  .choice strong { font-weight: 600; }
+  .choice:hover, .choice:has(:checked) { background: #f1f8ff; border-color: #0967bd; }
+  .choice:has(:checked) { box-shadow: inset 0 0 0 1px #0967bd; }
+  .primary { background: #0967bd; border-color: #0967bd; color: #fff; font-weight: 600; }
+  .primary:enabled:hover { background: #07579e; }
+  .choice:focus-within, button:focus-visible, input[type="search"]:focus-visible {
+    outline: .15rem solid #0967bd;
+    outline-offset: .15rem;
+  }
+`;
+// assets/administrator/components/studio-workspace.ts
+/** Website design has its own permissions, revision, history and save action, independent of item saves. */
+async function loadWebsite(runtime, csrf, navigate, onSaved) {
+	const endpoint = "/administrator/studio/website";
+	const request = {
+		credentials: "same-origin",
+		cache: "no-store",
+		mode: "same-origin",
+		redirect: "error"
+	};
+	const response = await fetch(endpoint, request);
+	if (!response.ok) throw new Error("Could not open the website design.");
+	const workspace = await response.json();
+	const { style } = workspace;
+	if (workspace.canEdit !== true) return { style };
+	let revision = workspace.revision;
+	const pages = workspace.pages.filter(({ id }) => /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(id) && window.location.pathname !== `/administrator/content/${id}/edit`);
+	return {
+		style,
+		design: new runtime.StudioSiteDesign({
+			style,
+			baseFont: "inter",
+			baseColors: {
+				heading: "#13233a",
+				body: "#13233a"
+			},
+			pages,
+			openPage(id) {
+				if (!pages.some((page) => page.id === id)) return;
+				const destination = new URL(`/administrator/content/${id}/edit`, window.location.origin);
+				const locale = new URLSearchParams(window.location.search).get("locale");
+				if (locale !== null) destination.searchParams.set("locale", locale);
+				navigate(destination.href);
+			},
+			async save(draft) {
+				const result = await fetch(endpoint, {
+					...request,
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+						[csrf.headerName]: csrf.token
+					},
+					body: JSON.stringify({
+						revision,
+						style: draft
+					})
+				});
+				if (!result.ok) throw new Error(`Website save refused (${String(result.status)}).`);
+				const accepted = await result.json();
+				revision = accepted.revision;
+				onSaved();
+				return accepted.style;
+			}
+		})
+	};
+}
+function styleChooser(mount) {
+	const chooser = mount.querySelector("kumwe-studio-hosted-start");
+	if (!chooser?.shadowRoot) return;
+	const styles = chooser.constructor.elementStyles;
+	S(chooser.shadowRoot, [...styles, chooserStyles]);
+}
+/** Apply the playground's workspace to each live Studio editor. No project can inject CSS. */
+function connectWorkspace(shell, style) {
+	if (style && !shell.siteDesign && shell.localCanvasContext) {
+		const context = shell.localCanvasContext;
+		shell.localCanvasContext = {
+			...context,
+			renderContext: {
+				...context.renderContext,
+				siteStyle: style
+			}
+		};
+	}
+	const seen = /* @__PURE__ */ new WeakSet();
+	const connect = (component, update) => {
+		if (!component.shadowRoot || seen.has(component)) return;
+		seen.add(component);
+		const styles = component.constructor.elementStyles;
+		S(component.shadowRoot, [...styles, workspaceStyles]);
+		if (update) {
+			component.addController({ hostUpdated: update });
+			update();
+		}
+	};
+	connect(shell, () => {
+		const page = shell.blueprintElement;
+		if (!page) return;
+		connect(page, () => {
+			const region = page.shadowRoot?.querySelector("kumwe-studio[data-site-region]");
+			if (region) connect(region);
+		});
+	});
+}
 // assets/administrator/components/studio-field-controls.ts
 var MULTILINE = "kumwe.app/multiline";
 /** PHP selects the target's signed declarations. Studio narrows these controls again at session start. */
@@ -58,7 +559,7 @@ var PREVIEW_EXTENSION = "kumwe.app/preview";
 /** Prefix of a Blueprint that exists only in the browser session and cannot be previewed yet. */
 var DRAFT_BLUEPRINT_PREFIX = "content-blueprint:draft/";
 function isStudioBrowserModule(candidate) {
-	return typeof candidate === "object" && candidate !== null && typeof candidate.mountStudio === "function" && typeof candidate.parseStudioDeploymentConfiguration === "function" && typeof candidate.StudioAuthoringControlRegistry === "function";
+	return typeof candidate === "object" && candidate !== null && "StudioSiteDesign" in candidate && typeof candidate.StudioSiteDesign === "function" && typeof candidate.mountStudio === "function" && typeof candidate.parseStudioDeploymentConfiguration === "function" && typeof candidate.StudioAuthoringControlRegistry === "function";
 }
 function returnPathOf(detail) {
 	const extension = detail?.result?.session?.extensions?.["kumwe.app/return"];
@@ -374,7 +875,6 @@ async function setupStudioLaunch() {
 	const toggle = region?.querySelector("[data-studio-surface-toggle]") ?? null;
 	if (mount === null || region === null || formShell === null || status === null || toggle === null) return;
 	const moduleUrl = mount.dataset.studioModuleUrl ?? "";
-	const sitePage = mount.hasAttribute("data-studio-site-page");
 	const returnPath = mount.dataset.studioReturnPath ?? "/administrator/content";
 	let savedReturnPath;
 	let client;
@@ -419,6 +919,7 @@ async function setupStudioLaunch() {
 	const attached = new MutationObserver(() => {
 		if (mount.querySelector(STUDIO_ELEMENT_SELECTOR) === null) return;
 		attached.disconnect();
+		styleChooser(mount);
 		reveal();
 	});
 	const fail = (error) => {
@@ -457,40 +958,50 @@ async function setupStudioLaunch() {
 				strictContentSecurityPolicy: true,
 				extensionControls: studioFieldControls(configuration)
 			});
-			const messages = client === void 0 ? void 0 : await shellMessages(client).catch((error) => {
+			const [messages, website] = await Promise.all([client && shellMessages(client).catch((error) => {
 				console.error("Studio message catalogue unavailable; built-in labels remain.", error);
-			});
+			}), authentication.kind === "same-origin-session" ? loadWebsite(imported, authentication.csrf, leaveStudio, () => preview.markStale()).catch((error) => {
+				console.error("Website design unavailable. Item editing remains available.", error);
+			}) : void 0]);
 			attached.observe(mount, { childList: true });
 			const handle = await imported.mountStudio(mount, configuration, {
 				root: region,
 				hosted: () => ({
 					authoringControlRegistry: registry,
-					messages
+					messages,
+					siteDesign: website?.design
 				})
 			});
 			attached.disconnect();
 			shell = handle.element;
 			if (client !== void 0) setupCanvasMedia(shell, client);
+			connectWorkspace(shell, website?.style);
+			mount.setAttribute("data-studio-workspace", "");
 			bindPresentation(mount, shell);
-			if (shell.currentPresentation === "maximized") {
+			const deepLink = window.location.hash !== "" && window.location.hash !== "#administrator-content";
+			if (surface === "studio" && !deepLink && shell.currentPresentation === "maximized") {
 				const presentations = shell.snapshot?.capabilities.presentationStates;
 				if (window.matchMedia("(max-width: 50rem)").matches) {
 					if (presentations?.includes("inline")) shell.setPresentation("inline");
-					if (sitePage && !window.location.hash && window.scrollY === 0 && focusedElement() === null) mount.scrollIntoView({
+					if (focusedElement() === null) mount.scrollIntoView({
 						block: "start",
 						behavior: "instant"
 					});
-				} else if (sitePage && !window.location.hash && presentations?.includes("fullscreen")) shell.setPresentation("fullscreen");
+				} else if (presentations?.includes("fullscreen")) shell.setPresentation("fullscreen");
 			}
-			if (focusInMount && focusedElement() === null) focusRegionHeading(region);
+			if (shell.currentPresentation === "fullscreen") {
+				await shell.updateComplete;
+				shell.shadowRoot?.querySelector(".contextual-return-button")?.focus({ preventScroll: true });
+			} else if (focusInMount && focusedElement() === null) focusRegionHeading(region);
 			if (client !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(client.session));
 			reveal();
 		} catch (error) {
 			fail(error);
 		}
 	};
+	const hasDraft = () => shell?.dirty === true || shell?.siteDesign?.dirty === true;
 	const leaveStudio = (destination) => {
-		if (shell?.dirty === true && !window.confirm(status.dataset.messageDiscard ?? "Discard unsaved changes and return?")) return false;
+		if (hasDraft() && !window.confirm(status.dataset.messageDiscard ?? "Discard unsaved changes and return?")) return false;
 		leaving = true;
 		window.location.assign(destination);
 		return true;
@@ -532,7 +1043,7 @@ async function setupStudioLaunch() {
 		openForm(link.hash);
 	});
 	mount.addEventListener("studio-contextual-return-request", (event) => {
-		if (sitePage && shell?.currentPresentation === "fullscreen" && shell.snapshot?.capabilities.presentationStates.includes("maximized")) {
+		if (shell?.currentPresentation === "fullscreen" && shell.snapshot?.capabilities.presentationStates.includes("maximized")) {
 			event.preventDefault();
 			shell.setPresentation("maximized");
 			focusRegionHeading(region);
@@ -553,12 +1064,15 @@ async function setupStudioLaunch() {
 		preview.markStale();
 	});
 	mount.addEventListener("studio-host-error", (event) => {
-		const detail = event.detail;
-		status.textContent = detail?.error?.message?.defaultMessage ?? labels.failed;
+		const error = event.detail?.error;
+		const violations = error?.category === "validation-failed" ? error.diagnostics?.filter(({ code, severity }) => severity === "error" && (code === "studio.authoring/invalid-values" || code === "studio.authoring/invalid-identity")).map(({ message }) => message.defaultMessage?.replace(/^\$\.([a-z0-9_]+)/iu, (_, key) => shell?.snapshot?.state.model.fields.find(({ id }) => id === `data_${key}` || id === key)?.label.defaultMessage ?? key)).filter(Boolean).slice(0, 3).join(" · ") : void 0;
+		const alert = mount.querySelector("[data-studio-host-error]");
+		if (alert && violations) alert.textContent = violations;
+		status.textContent = violations || error?.message?.defaultMessage || labels.failed;
 		status.dataset.studioLaunchState = "error";
 	});
 	window.addEventListener("beforeunload", (event) => {
-		if (!leaving && shell?.dirty === true) event.preventDefault();
+		if (!leaving && hasDraft()) event.preventDefault();
 		leaving = false;
 	});
 	if (surface === "form") {

@@ -6,6 +6,7 @@ namespace Kumwe\App\Studio\Application\Authoring;
 
 use Kumwe\App\Studio\Application\Composition\StudioCompositionContributionCatalog;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionThemeMismatch;
+use Kumwe\App\Studio\Application\Composition\StudioContentCompositionService;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedBlueprintMismatch;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedCompositionGuard;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedModelMismatch;
@@ -95,7 +96,7 @@ final readonly class ContentStudioAuthoringCatalog
     {
         $locks = $this->sessionLocks($this->projection()->blockLocks);
         if ($sitePage) {
-            // Native sections take the production palette. Hosted sections instead accept App field blocks.
+            // Native pages keep their original layout locks. Hosted layouts also accept App field blocks.
             foreach ($this->core->productionDefinitions as $type => $block) {
                 $locks[$type] = (object) [
                     'type' => $type, 'version' => $block->version, 'revision' => $block->revision,
@@ -216,6 +217,35 @@ final readonly class ContentStudioAuthoringCatalog
     }
 
     /**
+     * Studio checks newly inserted nodes against the open Blueprint. Give that editing copy the
+     * full authorized palette, including after a save, while retaining narrow persisted locks.
+     * Never obscure a missing, mismatched or withdrawn coordinate with a live replacement.
+     *
+     * @param   stdClass      $blueprint    Layout handed to the session.
+     * @param   list<string>  $permissions  Current session permissions.
+     *
+     * @return  stdClass  Session copy or the original when the layout cannot be edited.
+     *
+     * @since   2.0.0
+     */
+    public function editingBlueprint(stdClass $blueprint, array $permissions): stdClass
+    {
+        $lock = $blueprint->dependencyLock ?? null;
+        if (
+            !$lock instanceof stdClass
+            || !in_array(ContentStudioAuthoringService::EDIT_BLUEPRINT, $permissions, true)
+            || $this->blockIssues($blueprint) !== []
+        ) {
+            return $blueprint;
+        }
+        $copy = clone $blueprint;
+        $copy->dependencyLock = clone $lock;
+        $copy->dependencyLock->blocks = $this->blockLocks(StudioContentCompositionService::sitePage($blueprint));
+
+        return $copy;
+    }
+
+    /**
      * Explain saved locks the live deployment cannot reproduce, without offering a replacement.
      *
      * Check the whole dependency lock, including unused members that Studio also requires at start.
@@ -238,7 +268,7 @@ final readonly class ContentStudioAuthoringCatalog
             throw new LogicException('The saved Blueprint block locks are unavailable.');
         }
         $projection = $this->projection();
-        $sitePage = \Kumwe\App\Studio\Application\Composition\StudioContentCompositionService::sitePage($blueprint);
+        $sitePage = StudioContentCompositionService::sitePage($blueprint);
         $session = array_column($this->blockLocks($sitePage), null, 'type');
         $renderable = array_column($this->renderableBlockLocks($sitePage), null, 'type');
         $issues = [];
@@ -352,12 +382,43 @@ final readonly class ContentStudioAuthoringCatalog
                 'required' => true,
             ];
         }
+        // Studio builds the starter trees from the pinned browser module.
+        // Admit their exact versions without duplicating them in deployment JSON.
+        foreach ($this->patterns($sitePage) as $pattern) {
+            $dependencies[] = (object) [
+                'kind' => 'pattern',
+                'id' => $pattern->id,
+                'versions' => $pattern->version,
+                'required' => true,
+            ];
+        }
 
         if (array_diff(StudioContentFieldBlockRenderer::BLOCK_TYPES, $blockTypes) !== []) {
             throw new LogicException('A Studio layout child is unavailable as a required block definition.');
         }
 
         return $dependencies;
+    }
+
+    /**
+     * Match each production pattern to the selected layout family.
+     *
+     * @param   bool  $sitePage  Use the original native layout coordinates.
+     *
+     * @return  list<stdClass>  Exact pattern coordinates.
+     *
+     * @since   2.0.0
+     */
+    private function patterns(bool $sitePage): array
+    {
+        $patterns = [];
+        foreach ($this->core->patterns as $native) {
+            $id = $native->id;
+            $pattern = !$sitePage && is_string($id) ? $this->core->hostedPatterns[$id] ?? $native : $native;
+            $patterns[] = (object) ['id' => $id, 'version' => $pattern->version, 'revision' => $pattern->revision];
+        }
+
+        return $patterns;
     }
 
     /**
@@ -375,6 +436,7 @@ final readonly class ContentStudioAuthoringCatalog
         return 'contributions-' . substr(hash('sha256', CanonicalJson::stringify((object) [
             'blocks' => $this->blockLocks($sitePage),
             'coreLayout' => $sitePage ? null : $this->core->coreLayout,
+            'patterns' => $this->patterns($sitePage),
             'payloads' => $this->contributionPayloads($binding, $sitePage),
             'release' => $this->core->release,
         ])), 0, 24);

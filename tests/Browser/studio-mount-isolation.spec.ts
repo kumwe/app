@@ -5,15 +5,19 @@ import type { KumweStudioStandaloneElement } from '@kumwe/studio';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
 import { message } from './support/interface-catalogue';
 import { signInAdministrator } from './support/locale-qualification';
-import { readAcceptedPreview } from './support/studio-authoring';
+import { publishContentDraft, readAcceptedPreview, revealContentControls } from './support/studio-authoring';
 import { insertBoundField, openStudioPanel } from './support/studio-navigation';
 
 const root = resolve(import.meta.dirname, '../..');
 const appRoot = process.env.KUMWE_BROWSER_APP_ROOT ?? root;
 const manifest = JSON.parse(readFileSync(resolve(appRoot, 'public/assets/build/.vite/manifest.json'), 'utf8')) as
-  Record<string, { file: string }>;
+  Record<string, { file: string; css?: string[]; assets?: string[] }>;
 const launch = manifest['assets/administrator/main.ts'];
 if (launch === undefined) throw new Error('The production Studio launch chunk is missing.');
+const workspace = manifest['assets/administrator/components/studio-launch.ts'];
+if (!workspace?.css?.length || !workspace.assets?.length) throw new Error('Missing Studio workspace styles or fonts.');
+const stylesheets = new Set(workspace.css.map((file) => `/assets/build/${file}`));
+const fonts = new Set(workspace.assets.filter((file) => file.endsWith('.woff2')).map((file) => `/assets/build/${file}`));
 const browserRoot = resolve(root, 'node_modules/@kumwe/studio/dist/browser');
 const browserManifest = JSON.parse(readFileSync(resolve(browserRoot, 'studio-assets.json'), 'utf8')) as {
   assets: Array<{ path: string; integrity: string }>;
@@ -24,9 +28,10 @@ const modulePath = '/studio-official.js';
 const moduleIntegrity = browserManifest.assets.find(({ path }) => path === browserManifest.module.entryPoint)?.integrity;
 if (moduleIntegrity === undefined) throw new Error('The Studio browser module has no integrity digest.');
 const portPath = '/administrator/studio/ports/';
+const websitePath = '/administrator/studio/website';
 const policy = [
   "default-src 'none'", "script-src 'self'", "style-src 'self'", "style-src-attr 'none'", "connect-src 'self'",
-  "base-uri 'none'", "object-src 'none'",
+  "font-src 'self'", "base-uri 'none'", "object-src 'none'",
 ].join('; ');
 
 /** Serve the committed App launcher and official package bytes beside either PHP or an explicit refusal. */
@@ -69,6 +74,15 @@ async function openMountDocument(
       await route.fulfill({ path: resolve(browserRoot, browserManifest.module.entryPoint), contentType: 'text/javascript' });
     } else if (path.startsWith('/assets/build/js/') && /^\/assets\/build\/js\/[\w.-]+\.js$/u.test(path)) {
       await route.fulfill({ path: resolve(appRoot, `public${path}`), contentType: 'text/javascript' });
+    } else if (stylesheets.has(path) || fonts.has(path)) {
+      expect(url.origin).toBe(new URL(page.url()).origin);
+      expect(route.request().method()).toBe('GET');
+      await route.fulfill({ path: resolve(appRoot, `public${path}`), contentType: fonts.has(path) ? 'font/woff2' : 'text/css' });
+    } else if (path === websitePath) {
+      expect(url.origin).toBe(new URL(page.url()).origin);
+      expect(route.request().method()).toBe('GET');
+      if (host === 'php') await route.continue();
+      else await route.fulfill({ status: host });
     } else if (host === 'php' && path.startsWith(portPath)) {
       expect(url.origin).toBe(new URL(page.url()).origin);
       expect(route.request().method()).toBe('POST');
@@ -90,6 +104,8 @@ async function openMountDocument(
   await page.goto('/studio-mount.html?surface=studio');
   await expect(page.locator('[data-studio-launch-status]'))
     .toHaveAttribute('data-studio-launch-state', host === 'php' ? 'ready' : 'failed');
+  // Complete the hosted workspace's font loads before measuring standalone network isolation.
+  await page.evaluate(async () => { await document.fonts.ready; });
   return requests;
 }
 
@@ -211,7 +227,7 @@ for (const kind of ['missing', 'standalone', 'other-target'] as const) {
     await expect(page.locator('[data-studio-launch-status]')).toHaveAttribute('data-studio-launch-state', 'failed');
     await expect(page.locator('[data-studio-authoring-fallback-form]')).toBeVisible();
     await expect(page.locator('kumwe-studio-standalone, kumwe-studio-contextual')).toHaveCount(0);
-    expect(requests.filter((path) => path.startsWith('/host/'))).toEqual([]);
+    expect(requests.filter((path) => path.startsWith('/host/') || path === websitePath)).toEqual([]);
   });
 }
 
@@ -302,6 +318,7 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
 
   // Follow the saved item's own PHP return path and read a new session, without the static harness.
   await page.unrouteAll({ behavior: 'wait' });
+  await revealContentControls(page);
   await shell.locator('.contextual-return-button').click();
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
   const moduleUrl = await page.locator('#kumwe-studio-content').getAttribute('data-studio-module-url');
@@ -313,6 +330,7 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
     await expect(reopened.getByRole('textbox', { name, exact: true })).toHaveValue(value);
   }
   // The new edit session has the unmodified PHP operation map and can render the saved revision.
+  await revealContentControls(page);
   await page.locator('[data-studio-preview-region] > summary').click();
   const render = page.waitForResponse((response) => response.url().endsWith(`${portPath}preview/render`));
   await page.locator('[data-studio-preview-action]').click();
@@ -327,11 +345,7 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
 
   const editPath = new URL(page.url()).pathname;
   await page.goto(`${editPath}?surface=form`);
-  for (const state of ['Review', 'Published']) {
-    const name = message('en-GB', 'core.administrator.content_form.move_to', { to: state });
-    await page.getByRole('button', { name }).click();
-    await expect(page.locator('.workflow-state h2')).toHaveText(state);
-  }
+  await publishContentDraft(page, (to) => message('en-GB', 'core.administrator.content_form.move_to', { to }));
 
   // An anonymous visitor receives the published content without Studio or its preview metadata.
   await page.context().clearCookies();

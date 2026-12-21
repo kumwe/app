@@ -30,6 +30,7 @@ use Kumwe\Producer\Render\BlockRendererRegistry;
 use Kumwe\Producer\Schema\SchemaAdmissionException;
 use Kumwe\Producer\Schema\SchemaPropertyProfile;
 use Kumwe\Producer\Schema\SchemaPropertyValidator;
+use Kumwe\Producer\Schema\StudioDocumentSchemaRegistry;
 use stdClass;
 
 /**
@@ -187,7 +188,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
         $validators = [];
         $fieldPaths = $this->fieldPaths($definition, $sitePage);
         foreach ($roots as $root) {
-            $this->assertNode($root, $locks, $definitions, $fieldPaths, $identifiers, $validators);
+            self::assertNode($root, $locks, $definitions, $fieldPaths, $identifiers, $validators);
         }
 
         return $definition;
@@ -275,17 +276,58 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
     }
 
     /**
+     * Admit a shared header or footer against the native catalog of this Studio release.
+     *
+     * Unlike a page, a shared region has neither an entry nor a separate lock document. Its implicit
+     * locks come only from the release, never from a request or the host's layout overrides.
+     *
+     * @param   StudioCoreCatalog             $catalog  Release-pinned native block definitions.
+     * @param   StudioDocumentSchemaRegistry  $schemas  Native Website URL policy.
+     * @param   mixed                         $roots    Nodes admitted by Studio's siteRegion schema.
+     *
+     * @return  void
+     *
+     * @throws  StudioPublishedBlueprintMismatch  On an invalid shared tree or reference.
+     * @throws  StudioPublishedBlockRendererUnavailable  For an unknown block or version.
+     *
+     * @since   2.0.0
+     */
+    public static function assertSharedRegion(
+        StudioCoreCatalog $catalog,
+        StudioDocumentSchemaRegistry $schemas,
+        mixed $roots,
+    ): void {
+        if (!is_array($roots) || !array_is_list($roots)) {
+            throw new StudioPublishedBlueprintMismatch();
+        }
+        $locks = $definitions = $identifiers = $validators = [];
+        foreach ($catalog->productionDefinitions as $type => $document) {
+            if (!is_string($document->version ?? null) || !is_string($document->revision ?? null)) {
+                throw new StudioPublishedBlueprintMismatch();
+            }
+            $key = $type . "\0" . $document->version;
+            $locks[$key] = new BlockCoordinate($type, $document->version, $document->revision);
+            $definitions[$key] = ['document' => $document];
+        }
+        $shared = new StudioWebsiteRegionGuard($catalog, $schemas);
+        foreach ($roots as $root) {
+            self::assertNode($root, $locks, $definitions, [], $identifiers, $validators, $shared);
+        }
+    }
+
+    /**
      * Prove one node and every descendant resolve through their exact immutable lock.
      *
      * @param   mixed                                                        $candidate    Candidate Blueprint node.
      * @param   array<string, BlockCoordinate>                               $locks        Exact live lock map.
-     * @param   array<string, array{document: stdClass, integrity: string}>  $definitions  Live exact definitions.
+     * @param   array<string, array{document: stdClass, integrity?: string}>  $definitions  Live exact definitions.
      * @param   array<string, mixed>                                         $fieldPaths   Exact projected Content
      *          field paths.
      * @param   array<string, true>                                          $identifiers  Node identities already
      *          encountered in this tree.
      * @param   array<string, SchemaPropertyValidator>                       $validators   Per-definition property
      *          validators compiled during this decision.
+     * @param   ?StudioWebsiteRegionGuard  $shared  Additional rules for native website regions.
      *
      * @return  void
      *
@@ -294,13 +336,14 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
      *
      * @since   2.0.0
      */
-    private function assertNode(
+    private static function assertNode(
         mixed $candidate,
         array $locks,
         array $definitions,
         array $fieldPaths,
         array &$identifiers,
         array &$validators,
+        ?StudioWebsiteRegionGuard $shared = null,
     ): void {
         $identifier = $candidate instanceof stdClass ? $candidate->id ?? null : null;
         $type = $candidate instanceof stdClass ? $candidate->type ?? null : null;
@@ -345,13 +388,19 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
             );
         }
 
-        $this->assertProperties($properties, $candidate->responsive ?? null, $definition, $key, $validators);
+        if ($shared !== null) {
+            if (count($identifiers) > 5000 || count(get_object_vars($nodeSlots)) > 20) {
+                throw new StudioPublishedBlueprintMismatch();
+            }
+            $shared->assertNode($candidate, $definition);
+        }
+        self::assertProperties($properties, $candidate->responsive ?? null, $definition, $key, $validators);
         self::assertBindings($bindings, $fieldPaths);
         $slots = self::slots($definition);
         $slotMembers = get_object_vars($nodeSlots);
         foreach ($slotMembers as $slotName => $members) {
             $slot = $slots[$slotName] ?? null;
-            if (!is_array($members) || !$slot instanceof stdClass) {
+            if (!is_array($members) || !$slot instanceof stdClass || ($shared !== null && count($members) > 1000)) {
                 throw new StudioPublishedBlueprintMismatch();
             }
             $maximum = $slot->maximum ?? null;
@@ -363,7 +412,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
                 if (!$member instanceof stdClass || !in_array($member->type ?? null, $accepted, true)) {
                     throw new StudioPublishedBlueprintMismatch();
                 }
-                $this->assertNode($member, $locks, $definitions, $fieldPaths, $identifiers, $validators);
+                self::assertNode($member, $locks, $definitions, $fieldPaths, $identifiers, $validators, $shared);
             }
         }
         foreach ($slots as $slot) {
@@ -474,7 +523,7 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
      *
      * @since   2.0.0
      */
-    private function assertProperties(
+    private static function assertProperties(
         stdClass $properties,
         mixed $responsive,
         stdClass $definition,

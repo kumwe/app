@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Kumwe\App\Delivery\Http\Api\Idempotency;
 
 use InvalidArgumentException;
+use Kumwe\App\Studio\Application\Website\StudioWebsiteMachine;
 use JsonException;
 use Kumwe\Access\AuthorizationGateway;
 use Kumwe\Access\AuthorizationResource;
@@ -54,6 +55,7 @@ final readonly class HttpMutationPreauthorizer
      * @param  ?ContentModelRepository       $models           Resolves a content type or workflow handle to
      *         its stored id; when null, or when nothing matches, the path segment is authorized as the
      *         resource identifier instead.
+     * @param  ?StudioWebsiteMachine  $website  Authorizes the configured public site before a replay.
      *
      * @since  2.0.0
      */
@@ -65,6 +67,7 @@ final readonly class HttpMutationPreauthorizer
         private TokenDelegationPreauthorizer $tokenDelegation,
         private TokenRotationPreauthorizer $tokenRotation,
         private ?ContentModelRepository $models = null,
+        private ?StudioWebsiteMachine $website = null,
     ) {
     }
 
@@ -195,6 +198,13 @@ final readonly class HttpMutationPreauthorizer
                 'navigation.manage',
                 AuthorizationResource::item('menu_item', rawurldecode($match[1])),
             );
+            return;
+        }
+        if ($method === 'PUT' && $path === '/api/v1/settings/website') {
+            if ($this->website === null) {
+                throw new \LogicException('The Studio website authority is unavailable.');
+            }
+            $this->website->authorize($context);
             return;
         }
         if ($method === 'PUT' && $path === '/api/v1/settings') {

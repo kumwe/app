@@ -255,6 +255,7 @@ final class AuditMetadataWriterPolicyTest extends TestCase
             'src/Studio/Application/Composition/StudioContentCompositionService.php',
             'src/Studio/Application/Host/StudioProducerMutationBoundary.php',
             'src/Studio/Application/Media/StudioMediaService.php',
+            'src/Studio/Infrastructure/Persistence/DoctrineStudioWebsite.php',
         ];
     }
 }

@@ -11,7 +11,7 @@
     {
       "id": "capability-surface-risk",
       "guides": ["docs/architecture/capability-index.md", "docs/machine-contract/README.md"],
-      "runtime": ["composer.lock", "src/Delivery/Console/Contract", "docs/machine-contract/mcp-v2.json", "docs/machine-contract/browser-machine-parity.json"]
+      "runtime": ["composer.lock", "src/Delivery/Console/Contract", "docs/machine-contract/mcp-v3.json", "docs/machine-contract/browser-machine-parity.json"]
     },
     {
       "id": "openapi-routes-and-security",
@@ -21,7 +21,7 @@
     {
       "id": "console-and-machine-tools",
       "guides": ["docs/mcp.md", "docs/machine-contract/README.md"],
-      "runtime": ["src/Delivery/Console/Contract", "docs/machine-contract/mcp-v2.json", "api/openapi/route-exclusions.json"]
+      "runtime": ["src/Delivery/Console/Contract", "docs/machine-contract/mcp-v3.json", "api/openapi/route-exclusions.json"]
     },
     {
       "id": "interface-patterns",

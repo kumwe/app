@@ -47,7 +47,15 @@ final class StudioStoredDocumentPolicy
             return;
         }
         foreach (get_object_vars($value) as $name => $item) {
-            if (self::unsafeMember($name)) {
+            // Studio uses the literal "style" for its closed divider and typography choices.
+            $styleChoice = $name === 'style' && (
+                ($memberName === 'properties' && in_array($item, ['solid', 'dashed', 'dotted'], true))
+                || (
+                    in_array($memberName, ['body', 'heading', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'], true)
+                    && in_array($item, ['normal', 'italic'], true)
+                )
+            );
+            if (!$styleChoice && self::unsafeMember($name)) {
                 throw new UnsafeStudioStoredDocument(StudioStoredDocumentRejection::UnsafeMember);
             }
             self::assertSafe($item, $name);
@@ -84,7 +92,7 @@ final class StudioStoredDocumentPolicy
         if (preg_match('#^(?:https?:)?//#iu', $value) !== 1) {
             return;
         }
-        if ($memberName === null || preg_match('/(?:url|uri|href|src)$/iu', $memberName) !== 1) {
+        if ($memberName === null || preg_match('/(?:url|uri|href|src|^action)$/iu', $memberName) !== 1) {
             throw new UnsafeStudioStoredDocument(StudioStoredDocumentRejection::OutOfSchemaUrl);
         }
         if (preg_match('#^https://#iu', $value) !== 1) {

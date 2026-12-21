@@ -9,6 +9,7 @@ use Kumwe\App\Infrastructure\Persistence\Migration\RepeatableMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioArtifactRecoveryMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioItemCompositionMigration;
 use Kumwe\App\Infrastructure\Persistence\Migration\StudioLayoutBlockRevisionMigration;
+use Kumwe\App\Infrastructure\Persistence\Migration\StudioMixedLayoutMigration;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
 use Kumwe\App\Studio\Application\Host\StudioArtifactAdmission;
 use Kumwe\App\Studio\Application\Release\StudioCoreCatalog;
@@ -21,11 +22,12 @@ use PHPUnit\Framework\TestCase;
 use stdClass;
 
 /**
- * Proves the first App hosted layout upgrade moves only exact, known locks in heads and history.
+ * Proves each App hosted layout upgrade moves only exact, known locks in heads and history.
  *
  * @since  2.0.0
  */
 #[CoversClass(StudioLayoutBlockRevisionMigration::class)]
+#[CoversClass(StudioMixedLayoutMigration::class)]
 final class StudioLayoutBlockRevisionMigrationTest extends TestCase
 {
     /**
@@ -42,28 +44,45 @@ final class StudioLayoutBlockRevisionMigrationTest extends TestCase
     ];
 
     /**
+     * Exact digests at the boundary between the two migrations.
+     *
+     * @var    array<string, string>
+     * @since  2.0.0
+     */
+    private const array FIELD_ONLY = [
+        'section' => 'sha256-FtPVw0mC9U0x4bFtUQAKZMKktqc/jX2/E0Z3y2fOf/8=',
+        'stack' => 'sha256-amUu5kv2fFhkYsBY9kAJU1jPf2m96f4xhBem/M5kOac=',
+        'grid' => 'sha256-0bBwiTqN4FrubeL57Xj2mcOF/JG3lBTkEaty3dCa1Is=',
+        'columns' => 'sha256-bMbWWnBHQohphN0/nEmXTt3WaLKiBCj7PwENAT4ZcAY=',
+    ];
+
+    /**
      * Both stored columns match fresh host admission at the package-generated coordinates after replay.
      *
      * @param   string  $scenario  Kind of historical references in the Blueprint.
+     * @param   bool    $mixed     Test the mixed layout migration on already upgraded installations.
      *
      * @return  void
      *
      * @since   2.0.0
      */
     #[DataProvider('scenarios')]
-    public function testExactLayoutUpgradeIsRepeatable(string $scenario): void
+    public function testExactLayoutUpgradeIsRepeatable(string $scenario, bool $mixed): void
     {
         $database = DriverManager::getConnection(['driver' => 'pdo_sqlite', 'memory' => true]);
         $tables = new TableNames($database, 'layout_');
         (new StudioArtifactRecoveryMigration($tables))->up($database);
-        $migration = new StudioLayoutBlockRevisionMigration($tables);
+        $migration = $mixed ? new StudioMixedLayoutMigration($tables) : new StudioLayoutBlockRevisionMigration($tables);
         self::assertInstanceOf(RepeatableMigration::class, $migration);
-        self::assertGreaterThan(StudioItemCompositionMigration::ID, $migration->id());
+        self::assertGreaterThan(
+            $mixed ? StudioLayoutBlockRevisionMigration::ID : StudioItemCompositionMigration::ID,
+            $migration->id(),
+        );
         self::assertMatchesRegularExpression('/^[a-f0-9]{64}$/D', $migration->checksum());
 
         $admission = new StudioArtifactAdmission(StudioDocumentSchemaRegistry::fromVendoredCorpus());
-        $before = $admission->admit('default', self::blueprint($scenario, false));
-        $expected = $admission->admit('default', self::blueprint($scenario, true));
+        $before = $admission->admit('default', self::blueprint($scenario, $mixed, false));
+        $expected = $admission->admit('default', self::blueprint($scenario, $mixed, true));
         $row = [
             'site_identifier' => $before->siteIdentifier,
             'artifact_id' => $before->id,
@@ -94,56 +113,65 @@ final class StudioLayoutBlockRevisionMigrationTest extends TestCase
     /**
      * Cover the plain and integrity-bearing locks and identities that must remain unchanged.
      *
-     * @return  iterable<string, array{string}>  Historical lock scenarios.
+     * @return  iterable<string, array{string, bool}>  Historical lock scenarios.
      *
      * @since   2.0.0
      */
     public static function scenarios(): iterable
     {
         foreach (['plain', 'verified', 'unknown integrity', 'different version', 'different revision'] as $scenario) {
-            yield $scenario => [$scenario];
+            yield 'first hosted layout ' . $scenario => [$scenario, false];
+            yield 'mixed layout ' . $scenario => [$scenario, true];
         }
+        yield 'native website locks remain native' => ['native website', true];
     }
 
     /**
      * Preserve user data, including strings and third-party locks that happen to carry a former revision.
      *
      * @param   string  $scenario  Kind of historical reference.
+     * @param   bool    $mixed     Start from the first hosted family.
      * @param   bool    $migrated  Whether to expect the package's hosted coordinates.
      *
      * @return  stdClass  Draft or published Blueprint, independently admitted by the host in the test.
      *
      * @since   2.0.0
      */
-    private static function blueprint(string $scenario, bool $migrated): stdClass
+    private static function blueprint(string $scenario, bool $mixed, bool $migrated): stdClass
     {
         $document = CanonicalJson::decode(
             StudioContractResources::testkitBytes('fixtures/blueprint.product.example.json'),
         );
         self::assertInstanceOf(stdClass::class, $document);
         $document->status = $scenario === 'plain' ? 'draft' : 'published';
-        $document->label->defaultMessage = 'layout-section-r1';
+        $previous = $mixed ? 'h3214719410e0f7ed' : 'r1';
+        $document->label->defaultMessage = 'layout-section-' . $previous;
         $document->dependencyLock->blocks = [(object) [
             'type' => 'org.example.catalog/price',
             'version' => '1.0.0',
-            'revision' => 'layout-grid-r1',
+            'revision' => 'layout-grid-' . $previous,
         ]];
         $definitions = StudioCoreCatalog::bundled()->layoutDefinitions;
-        foreach (self::PREVIOUS as $local => $digest) {
+        foreach ($mixed ? self::FIELD_ONLY : self::PREVIOUS as $local => $digest) {
             $type = 'studio.core/' . $local;
             $definition = $definitions[$type];
             $upgrade = $migrated && in_array($scenario, ['plain', 'verified'], true);
+            $prefix = 'layout-' . $local . '-';
+            $next = $mixed ? $definition->revision : $prefix . 'h3214719410e0f7ed';
             $block = (object) [
                 'type' => $type,
                 'version' => $scenario === 'different version' ? '2.0.0' : '1.0.0',
-                'revision' => $upgrade ? $definition->revision : 'layout-' . $local . '-r1',
+                'revision' => $upgrade ? $next : $prefix . $previous,
             ];
             if ($scenario === 'verified') {
-                $block->integrity = $upgrade ? CanonicalJson::digest($definition) : $digest;
+                $integrity = $mixed ? CanonicalJson::digest($definition) : self::FIELD_ONLY[$local];
+                $block->integrity = $upgrade ? $integrity : $digest;
             } elseif ($scenario === 'unknown integrity') {
                 $block->integrity = CanonicalJson::digest('unknown');
             } elseif ($scenario === 'different revision') {
-                $block->revision = 'layout-section-r1' === $block->revision ? 'layout-grid-r1' : 'layout-section-r1';
+                $block->revision = ($local === 'section' ? 'layout-grid-' : 'layout-section-') . $previous;
+            } elseif ($scenario === 'native website') {
+                $block->revision = $prefix . 'r1';
             }
             $document->dependencyLock->blocks[] = $block;
         }

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { message, rightToLeftInterfaceLocales, type InterfaceLocale } from './support/interface-catalogue';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import { signInAdministrator } from './support/locale-qualification';
-import { awaitStudioLaunchSettled, focusStop, tabStops, tabUntil, type FocusStop } from './support/studio-authoring';
+import { awaitStudioLaunchSettled, focusStop, studioHeaderStops, tabUntil } from './support/studio-authoring';
 import { openStudioPanel } from './support/studio-navigation';
 
 /**
@@ -57,7 +57,6 @@ test('the contextual Studio shell runs right-to-left with localized names and ke
 
   // The chooser is reached and operated from the surface toggle with the keyboard alone.
   const toggle = message(locale, 'core.administrator.content_form.use_the_structured_form');
-  const isToggle = (stop: FocusStop): boolean => stop.role === 'button' && stop.name === toggle;
   await page.getByRole('button', { name: toggle }).focus();
   const radio = (await tabUntil(page, (stop) => stop.role === 'radio', 4)).at(-1);
   await expect(radio?.locator ?? chooser).toHaveAttribute('value', 'blank');
@@ -67,14 +66,10 @@ test('the contextual Studio shell runs right-to-left with localized names and ke
   const shell = page.locator('#kumwe-studio-content kumwe-studio-contextual');
   await expect(shell).toBeVisible();
   await expect(shell.locator('.contextual-workspace')).toHaveCSS('direction', 'rtl');
-  await expect.poll(() => page.evaluate(() => document.activeElement?.id ?? '')).toBe('studio-authoring-title');
-  expect((await focusStop(page)).name)
-    .toBe(message(locale, 'core.administrator.content_form.compose_this_item_visually'));
 
   // The shell header is announced in this language and laid out from the right: wherever two consecutive
   // stops share a row, the earlier one in reading order sits to the right of the later one.
-  await tabUntil(page, isToggle, 3);
-  const header = await tabStops(page, 9);
+  const header = await studioHeaderStops(page, toggle, message(locale, 'core.administrator.content_form.compose_this_item_visually'));
   expect(header.slice(0, 8).map(({ name }) => name)).toEqual([
     studio('return', { destination: message(locale, 'core.administrator.content_form.studio_return_destination') }),
     studio('presentation-inline'),

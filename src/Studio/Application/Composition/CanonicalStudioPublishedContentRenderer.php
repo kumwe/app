@@ -13,6 +13,7 @@ use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Application\Projection\StudioProjectionRejected;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
 use Kumwe\App\Studio\Application\Rendering\StudioRenderResultAdmission;
+use Kumwe\App\Studio\Application\Website\StudioWebsite;
 use Kumwe\App\Studio\Domain\Projection\ContentBlueprintBinding;
 use Kumwe\Context\Value\SiteContext;
 use Kumwe\Producer\Render\CompositionRenderer;
@@ -44,6 +45,7 @@ final readonly class CanonicalStudioPublishedContentRenderer implements StudioPu
      * @param  StudioBlockRendererRuntime          $blocks           Fresh live Producer registry authority.
      * @param  StudioPreviewBindingResolver        $resolver         Host-owned Content binding evaluator.
      * @param  StudioItemCompositionPolicy         $itemComposition  The App-wide item-composition policy.
+     * @param  ?StudioWebsite                      $website          Shared website defaults for native blocks.
      *
      * @since  2.0.0
      */
@@ -55,6 +57,7 @@ final readonly class CanonicalStudioPublishedContentRenderer implements StudioPu
         private StudioBlockRendererRuntime $blocks,
         private StudioPreviewBindingResolver $resolver,
         private StudioItemCompositionPolicy $itemComposition = new StudioItemCompositionPolicy(),
+        private ?StudioWebsite $website = null,
     ) {
     }
 
@@ -248,7 +251,7 @@ final readonly class CanonicalStudioPublishedContentRenderer implements StudioPu
         try {
             $result = (new CompositionRenderer($this->blocks->registry()))->renderDocument(
                 $document,
-                $this->resolver->renderContext($site, $bindingValues),
+                $this->resolver->renderContext($site, $bindingValues, siteStyle: $this->website?->current()->style),
             );
         } catch (Throwable) {
             throw new \Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable(
@@ -258,7 +261,7 @@ final readonly class CanonicalStudioPublishedContentRenderer implements StudioPu
             );
         }
         try {
-            StudioRenderResultAdmission::assertSupported($result);
+            $result = StudioRenderResultAdmission::forPage($result);
         } catch (\Kumwe\Producer\Render\RenderException) {
             throw new \Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable(
                 'enhancement',

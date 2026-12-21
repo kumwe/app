@@ -1,7 +1,9 @@
 {
   "kind": "studio-core-catalog",
-  "release": "0.1.0-beta.22",
+  "release": "0.1.0-beta.25",
   "coreLayout": {
+    "includeProductionContent": true,
+    "includeProductionPresentation": true,
     "acceptedChildTypes": [
       "core/field-boolean",
       "core/field-date",
@@ -73,6 +75,10 @@
         {
           "control": "studio.control/layout-visibility",
           "property": "visibility"
+        },
+        {
+          "control": "studio.control/presentation",
+          "property": "design"
         }
       ],
       "propertySchema": {
@@ -99,6 +105,119 @@
               "hidden",
               "visible"
             ]
+          },
+          "design": {
+            "type": "object",
+            "maxProperties": 12,
+            "additionalProperties": false,
+            "properties": {
+              "align": {
+                "enum": [
+                  "center",
+                  "end",
+                  "start",
+                  "stretch"
+                ]
+              },
+              "animation": {
+                "enum": [
+                  "fade",
+                  "none",
+                  "parallax",
+                  "scale",
+                  "slide"
+                ]
+              },
+              "height": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full",
+                  "viewport"
+                ]
+              },
+              "inverse": {
+                "type": "boolean"
+              },
+              "margin": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "marker": {
+                "enum": [
+                  "check",
+                  "decimal",
+                  "disc",
+                  "none"
+                ]
+              },
+              "padding": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "flow",
+                  "relative",
+                  "sticky"
+                ]
+              },
+              "print": {
+                "enum": [
+                  "hide",
+                  "only",
+                  "show"
+                ]
+              },
+              "scrolling": {
+                "enum": [
+                  "auto",
+                  "clip",
+                  "snap",
+                  "visible"
+                ]
+              },
+              "visibility": {
+                "type": "object",
+                "maxProperties": 3,
+                "additionalProperties": false,
+                "properties": {
+                  "compact": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "expanded": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "medium": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  }
+                }
+              },
+              "width": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full"
+                ]
+              }
+            }
           }
         },
         "type": "object"
@@ -115,7 +234,7 @@
           "versions": "^1.0.0"
         }
       ],
-      "revision": "layout-section-h3214719410e0f7ed",
+      "revision": "layout-section-h5a72b2ae4096e349",
       "slots": [
         {
           "accepts": {
@@ -129,10 +248,47 @@
               "core/field-resource",
               "core/field-rich-text",
               "core/field-text",
+              "studio.core/accordion",
+              "studio.core/article",
+              "studio.core/attachment",
+              "studio.core/audio",
+              "studio.core/badge",
+              "studio.core/call-to-action",
+              "studio.core/callout",
+              "studio.core/card",
+              "studio.core/chart",
+              "studio.core/code",
               "studio.core/columns",
+              "studio.core/content-collection",
+              "studio.core/content-reference",
+              "studio.core/countdown",
+              "studio.core/cover",
+              "studio.core/description-list",
+              "studio.core/diagram",
+              "studio.core/dialog",
+              "studio.core/divider",
+              "studio.core/drawing",
+              "studio.core/embed",
+              "studio.core/gallery",
               "studio.core/grid",
+              "studio.core/heading",
+              "studio.core/icon",
+              "studio.core/image",
+              "studio.core/label",
+              "studio.core/math",
+              "studio.core/money",
+              "studio.core/navigation",
+              "studio.core/notice",
+              "studio.core/popover",
+              "studio.core/progress",
+              "studio.core/rich-text",
+              "studio.core/search",
               "studio.core/section",
-              "studio.core/stack"
+              "studio.core/spinner",
+              "studio.core/stack",
+              "studio.core/table",
+              "studio.core/tabs",
+              "studio.core/video"
             ]
           },
           "id": "content",
@@ -203,6 +359,10 @@
         {
           "control": "studio.control/layout-direction",
           "property": "direction"
+        },
+        {
+          "control": "studio.control/presentation",
+          "property": "design"
         }
       ],
       "propertySchema": {
@@ -235,6 +395,119 @@
               "block",
               "inline"
             ]
+          },
+          "design": {
+            "type": "object",
+            "maxProperties": 12,
+            "additionalProperties": false,
+            "properties": {
+              "align": {
+                "enum": [
+                  "center",
+                  "end",
+                  "start",
+                  "stretch"
+                ]
+              },
+              "animation": {
+                "enum": [
+                  "fade",
+                  "none",
+                  "parallax",
+                  "scale",
+                  "slide"
+                ]
+              },
+              "height": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full",
+                  "viewport"
+                ]
+              },
+              "inverse": {
+                "type": "boolean"
+              },
+              "margin": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "marker": {
+                "enum": [
+                  "check",
+                  "decimal",
+                  "disc",
+                  "none"
+                ]
+              },
+              "padding": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "flow",
+                  "relative",
+                  "sticky"
+                ]
+              },
+              "print": {
+                "enum": [
+                  "hide",
+                  "only",
+                  "show"
+                ]
+              },
+              "scrolling": {
+                "enum": [
+                  "auto",
+                  "clip",
+                  "snap",
+                  "visible"
+                ]
+              },
+              "visibility": {
+                "type": "object",
+                "maxProperties": 3,
+                "additionalProperties": false,
+                "properties": {
+                  "compact": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "expanded": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "medium": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  }
+                }
+              },
+              "width": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full"
+                ]
+              }
+            }
           }
         },
         "type": "object"
@@ -251,7 +524,7 @@
           "versions": "^1.0.0"
         }
       ],
-      "revision": "layout-stack-h3214719410e0f7ed",
+      "revision": "layout-stack-h5a72b2ae4096e349",
       "slots": [
         {
           "accepts": {
@@ -265,10 +538,47 @@
               "core/field-resource",
               "core/field-rich-text",
               "core/field-text",
+              "studio.core/accordion",
+              "studio.core/article",
+              "studio.core/attachment",
+              "studio.core/audio",
+              "studio.core/badge",
+              "studio.core/call-to-action",
+              "studio.core/callout",
+              "studio.core/card",
+              "studio.core/chart",
+              "studio.core/code",
               "studio.core/columns",
+              "studio.core/content-collection",
+              "studio.core/content-reference",
+              "studio.core/countdown",
+              "studio.core/cover",
+              "studio.core/description-list",
+              "studio.core/diagram",
+              "studio.core/dialog",
+              "studio.core/divider",
+              "studio.core/drawing",
+              "studio.core/embed",
+              "studio.core/gallery",
               "studio.core/grid",
+              "studio.core/heading",
+              "studio.core/icon",
+              "studio.core/image",
+              "studio.core/label",
+              "studio.core/math",
+              "studio.core/money",
+              "studio.core/navigation",
+              "studio.core/notice",
+              "studio.core/popover",
+              "studio.core/progress",
+              "studio.core/rich-text",
+              "studio.core/search",
               "studio.core/section",
-              "studio.core/stack"
+              "studio.core/spinner",
+              "studio.core/stack",
+              "studio.core/table",
+              "studio.core/tabs",
+              "studio.core/video"
             ]
           },
           "id": "items",
@@ -340,6 +650,10 @@
         {
           "control": "studio.control/layout-collapse",
           "property": "collapse"
+        },
+        {
+          "control": "studio.control/presentation",
+          "property": "design"
         }
       ],
       "propertySchema": {
@@ -378,6 +692,119 @@
             "maximum": 12,
             "minimum": 1,
             "type": "integer"
+          },
+          "design": {
+            "type": "object",
+            "maxProperties": 12,
+            "additionalProperties": false,
+            "properties": {
+              "align": {
+                "enum": [
+                  "center",
+                  "end",
+                  "start",
+                  "stretch"
+                ]
+              },
+              "animation": {
+                "enum": [
+                  "fade",
+                  "none",
+                  "parallax",
+                  "scale",
+                  "slide"
+                ]
+              },
+              "height": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full",
+                  "viewport"
+                ]
+              },
+              "inverse": {
+                "type": "boolean"
+              },
+              "margin": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "marker": {
+                "enum": [
+                  "check",
+                  "decimal",
+                  "disc",
+                  "none"
+                ]
+              },
+              "padding": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "flow",
+                  "relative",
+                  "sticky"
+                ]
+              },
+              "print": {
+                "enum": [
+                  "hide",
+                  "only",
+                  "show"
+                ]
+              },
+              "scrolling": {
+                "enum": [
+                  "auto",
+                  "clip",
+                  "snap",
+                  "visible"
+                ]
+              },
+              "visibility": {
+                "type": "object",
+                "maxProperties": 3,
+                "additionalProperties": false,
+                "properties": {
+                  "compact": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "expanded": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "medium": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  }
+                }
+              },
+              "width": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full"
+                ]
+              }
+            }
           }
         },
         "type": "object"
@@ -394,7 +821,7 @@
           "versions": "^1.0.0"
         }
       ],
-      "revision": "layout-grid-h3214719410e0f7ed",
+      "revision": "layout-grid-h5a72b2ae4096e349",
       "slots": [
         {
           "accepts": {
@@ -408,10 +835,47 @@
               "core/field-resource",
               "core/field-rich-text",
               "core/field-text",
+              "studio.core/accordion",
+              "studio.core/article",
+              "studio.core/attachment",
+              "studio.core/audio",
+              "studio.core/badge",
+              "studio.core/call-to-action",
+              "studio.core/callout",
+              "studio.core/card",
+              "studio.core/chart",
+              "studio.core/code",
               "studio.core/columns",
+              "studio.core/content-collection",
+              "studio.core/content-reference",
+              "studio.core/countdown",
+              "studio.core/cover",
+              "studio.core/description-list",
+              "studio.core/diagram",
+              "studio.core/dialog",
+              "studio.core/divider",
+              "studio.core/drawing",
+              "studio.core/embed",
+              "studio.core/gallery",
               "studio.core/grid",
+              "studio.core/heading",
+              "studio.core/icon",
+              "studio.core/image",
+              "studio.core/label",
+              "studio.core/math",
+              "studio.core/money",
+              "studio.core/navigation",
+              "studio.core/notice",
+              "studio.core/popover",
+              "studio.core/progress",
+              "studio.core/rich-text",
+              "studio.core/search",
               "studio.core/section",
-              "studio.core/stack"
+              "studio.core/spinner",
+              "studio.core/stack",
+              "studio.core/table",
+              "studio.core/tabs",
+              "studio.core/video"
             ]
           },
           "id": "items",
@@ -483,6 +947,10 @@
         {
           "control": "studio.control/layout-collapse",
           "property": "collapse"
+        },
+        {
+          "control": "studio.control/presentation",
+          "property": "design"
         }
       ],
       "propertySchema": {
@@ -521,6 +989,119 @@
             "maximum": 12,
             "minimum": 1,
             "type": "integer"
+          },
+          "design": {
+            "type": "object",
+            "maxProperties": 12,
+            "additionalProperties": false,
+            "properties": {
+              "align": {
+                "enum": [
+                  "center",
+                  "end",
+                  "start",
+                  "stretch"
+                ]
+              },
+              "animation": {
+                "enum": [
+                  "fade",
+                  "none",
+                  "parallax",
+                  "scale",
+                  "slide"
+                ]
+              },
+              "height": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full",
+                  "viewport"
+                ]
+              },
+              "inverse": {
+                "type": "boolean"
+              },
+              "margin": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "marker": {
+                "enum": [
+                  "check",
+                  "decimal",
+                  "disc",
+                  "none"
+                ]
+              },
+              "padding": {
+                "enum": [
+                  "comfortable",
+                  "compact",
+                  "none",
+                  "spacious"
+                ]
+              },
+              "position": {
+                "enum": [
+                  "flow",
+                  "relative",
+                  "sticky"
+                ]
+              },
+              "print": {
+                "enum": [
+                  "hide",
+                  "only",
+                  "show"
+                ]
+              },
+              "scrolling": {
+                "enum": [
+                  "auto",
+                  "clip",
+                  "snap",
+                  "visible"
+                ]
+              },
+              "visibility": {
+                "type": "object",
+                "maxProperties": 3,
+                "additionalProperties": false,
+                "properties": {
+                  "compact": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "expanded": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  },
+                  "medium": {
+                    "enum": [
+                      "hidden",
+                      "visible"
+                    ]
+                  }
+                }
+              },
+              "width": {
+                "enum": [
+                  "auto",
+                  "content",
+                  "full"
+                ]
+              }
+            }
           }
         },
         "type": "object"
@@ -537,7 +1118,7 @@
           "versions": "^1.0.0"
         }
       ],
-      "revision": "layout-columns-h3214719410e0f7ed",
+      "revision": "layout-columns-h5a72b2ae4096e349",
       "slots": [
         {
           "accepts": {
@@ -551,10 +1132,47 @@
               "core/field-resource",
               "core/field-rich-text",
               "core/field-text",
+              "studio.core/accordion",
+              "studio.core/article",
+              "studio.core/attachment",
+              "studio.core/audio",
+              "studio.core/badge",
+              "studio.core/call-to-action",
+              "studio.core/callout",
+              "studio.core/card",
+              "studio.core/chart",
+              "studio.core/code",
               "studio.core/columns",
+              "studio.core/content-collection",
+              "studio.core/content-reference",
+              "studio.core/countdown",
+              "studio.core/cover",
+              "studio.core/description-list",
+              "studio.core/diagram",
+              "studio.core/dialog",
+              "studio.core/divider",
+              "studio.core/drawing",
+              "studio.core/embed",
+              "studio.core/gallery",
               "studio.core/grid",
+              "studio.core/heading",
+              "studio.core/icon",
+              "studio.core/image",
+              "studio.core/label",
+              "studio.core/math",
+              "studio.core/money",
+              "studio.core/navigation",
+              "studio.core/notice",
+              "studio.core/popover",
+              "studio.core/progress",
+              "studio.core/rich-text",
+              "studio.core/search",
               "studio.core/section",
-              "studio.core/stack"
+              "studio.core/spinner",
+              "studio.core/stack",
+              "studio.core/table",
+              "studio.core/tabs",
+              "studio.core/video"
             ]
           },
           "id": "items",
@@ -10736,7 +11354,7 @@
     {
       "type": "studio.core/columns",
       "version": "1.0.0",
-      "revision": "layout-columns-h3214719410e0f7ed"
+      "revision": "layout-columns-h5a72b2ae4096e349"
     },
     {
       "type": "studio.core/content-collection",
@@ -10801,7 +11419,7 @@
     {
       "type": "studio.core/grid",
       "version": "1.0.0",
-      "revision": "layout-grid-h3214719410e0f7ed"
+      "revision": "layout-grid-h5a72b2ae4096e349"
     },
     {
       "type": "studio.core/heading",
@@ -10871,7 +11489,7 @@
     {
       "type": "studio.core/section",
       "version": "1.0.0",
-      "revision": "layout-section-h3214719410e0f7ed"
+      "revision": "layout-section-h5a72b2ae4096e349"
     },
     {
       "type": "studio.core/spinner",
@@ -10881,7 +11499,7 @@
     {
       "type": "studio.core/stack",
       "version": "1.0.0",
-      "revision": "layout-stack-h3214719410e0f7ed"
+      "revision": "layout-stack-h5a72b2ae4096e349"
     },
     {
       "type": "studio.core/tab",
@@ -10906,9 +11524,34 @@
   ],
   "patterns": [
     {
+      "id": "studio.pattern/article",
+      "version": "1.0.0",
+      "revision": "production-pattern-article-r1"
+    },
+    {
+      "id": "studio.pattern/collection-index",
+      "version": "1.0.0",
+      "revision": "production-pattern-collection-index-r1"
+    },
+    {
+      "id": "studio.pattern/document-header",
+      "version": "1.0.0",
+      "revision": "production-pattern-document-header-r1"
+    },
+    {
       "id": "studio.pattern/faq",
       "version": "1.0.0",
       "revision": "production-pattern-faq-r1"
+    },
+    {
+      "id": "studio.pattern/feature-grid",
+      "version": "1.0.0",
+      "revision": "production-pattern-feature-grid-r1"
+    },
+    {
+      "id": "studio.pattern/hero",
+      "version": "1.0.0",
+      "revision": "production-pattern-hero-r1"
     },
     {
       "id": "studio.pattern/media-gallery",
@@ -10921,9 +11564,793 @@
       "revision": "production-pattern-pricing-r1"
     },
     {
+      "id": "studio.pattern/product",
+      "version": "1.0.0",
+      "revision": "production-pattern-product-r1"
+    },
+    {
       "id": "studio.pattern/tabbed-content",
       "version": "1.0.0",
       "revision": "production-pattern-tabbed-content-r1"
+    }
+  ],
+  "patternRootTypes": {
+    "studio.pattern/article": [
+      "studio.core/stack"
+    ],
+    "studio.pattern/collection-index": [
+      "studio.core/section"
+    ],
+    "studio.pattern/document-header": [
+      "studio.core/columns"
+    ],
+    "studio.pattern/faq": [
+      "studio.core/accordion"
+    ],
+    "studio.pattern/feature-grid": [
+      "studio.core/grid"
+    ],
+    "studio.pattern/hero": [
+      "studio.core/section"
+    ],
+    "studio.pattern/media-gallery": [
+      "studio.core/gallery"
+    ],
+    "studio.pattern/pricing": [
+      "studio.core/card"
+    ],
+    "studio.pattern/product": [
+      "studio.core/columns"
+    ],
+    "studio.pattern/tabbed-content": [
+      "studio.core/tabs"
+    ]
+  },
+  "hostedPatterns": [
+    {
+      "blockDependencies": [
+        {
+          "revision": "production-heading-r1",
+          "type": "studio.core/heading",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-rich-text-r1",
+          "type": "studio.core/rich-text",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "layout-stack-h5a72b2ae4096e349",
+          "type": "studio.core/stack",
+          "version": "1.0.0"
+        }
+      ],
+      "contractVersion": "0.1-draft",
+      "id": "studio.pattern/article",
+      "kind": "pattern",
+      "label": {
+        "defaultMessage": "Article",
+        "key": "studio.blocks/pattern-article"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "revision": "production-pattern-article-r1-h5a72b2ae4096e349",
+      "roots": [
+        {
+          "authoring": {
+            "mode": "structural"
+          },
+          "bindings": {},
+          "id": "article",
+          "properties": {
+            "direction": "block"
+          },
+          "slots": {
+            "items": [
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "text": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": "Article title"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "article-title",
+                "properties": {
+                  "level": 2
+                },
+                "slots": {},
+                "type": "studio.core/heading",
+                "version": "1.0.0"
+              },
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "content": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": {
+                        "content": [
+                          {
+                            "content": [
+                              {
+                                "text": "Start writing…",
+                                "type": "text"
+                              }
+                            ],
+                            "type": "paragraph"
+                          }
+                        ],
+                        "type": "doc"
+                      }
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "article-body",
+                "properties": {},
+                "slots": {},
+                "type": "studio.core/rich-text",
+                "version": "1.0.0"
+              }
+            ]
+          },
+          "type": "studio.core/stack",
+          "version": "1.0.0"
+        }
+      ],
+      "version": "1.0.0-layout.h5a72b2ae4096e349"
+    },
+    {
+      "blockDependencies": [
+        {
+          "revision": "production-content-collection-r1",
+          "type": "studio.core/content-collection",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-heading-r1",
+          "type": "studio.core/heading",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "layout-section-h5a72b2ae4096e349",
+          "type": "studio.core/section",
+          "version": "1.0.0"
+        }
+      ],
+      "contractVersion": "0.1-draft",
+      "id": "studio.pattern/collection-index",
+      "kind": "pattern",
+      "label": {
+        "defaultMessage": "Collection index",
+        "key": "studio.blocks/pattern-collection-index"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "revision": "production-pattern-collection-index-r1-h5a72b2ae4096e349",
+      "roots": [
+        {
+          "authoring": {
+            "mode": "structural"
+          },
+          "bindings": {},
+          "id": "collection-index",
+          "properties": {},
+          "slots": {
+            "content": [
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "text": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": "Latest content"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "collection-heading",
+                "properties": {
+                  "level": 2
+                },
+                "slots": {},
+                "type": "studio.core/heading",
+                "version": "1.0.0"
+              },
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "items": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "query-reference",
+                      "parameters": {},
+                      "query": "studio.query/content",
+                      "version": "1.0.0"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "collection",
+                "properties": {
+                  "limit": 12,
+                  "presentation": "cards"
+                },
+                "slots": {},
+                "type": "studio.core/content-collection",
+                "version": "1.0.0"
+              }
+            ]
+          },
+          "type": "studio.core/section",
+          "version": "1.0.0"
+        }
+      ],
+      "version": "1.0.0-layout.h5a72b2ae4096e349"
+    },
+    {
+      "blockDependencies": [
+        {
+          "revision": "layout-columns-h5a72b2ae4096e349",
+          "type": "studio.core/columns",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-heading-r1",
+          "type": "studio.core/heading",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-image-r1",
+          "type": "studio.core/image",
+          "version": "1.0.0"
+        }
+      ],
+      "contractVersion": "0.1-draft",
+      "id": "studio.pattern/document-header",
+      "kind": "pattern",
+      "label": {
+        "defaultMessage": "Document header",
+        "key": "studio.blocks/pattern-document-header"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "revision": "production-pattern-document-header-r1-h5a72b2ae4096e349",
+      "roots": [
+        {
+          "authoring": {
+            "mode": "structural"
+          },
+          "bindings": {},
+          "id": "document-header",
+          "properties": {
+            "collapse": "stack",
+            "columns": 1
+          },
+          "slots": {
+            "items": [
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {},
+                "id": "document-logo",
+                "properties": {
+                  "fit": "cover",
+                  "loading": "lazy"
+                },
+                "slots": {},
+                "type": "studio.core/image",
+                "version": "1.0.0"
+              },
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "text": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": "Document title"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "document-title",
+                "properties": {
+                  "level": 2
+                },
+                "slots": {},
+                "type": "studio.core/heading",
+                "version": "1.0.0"
+              }
+            ]
+          },
+          "type": "studio.core/columns",
+          "version": "1.0.0"
+        }
+      ],
+      "version": "1.0.0-layout.h5a72b2ae4096e349"
+    },
+    {
+      "blockDependencies": [
+        {
+          "revision": "production-card-r1",
+          "type": "studio.core/card",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "layout-grid-h5a72b2ae4096e349",
+          "type": "studio.core/grid",
+          "version": "1.0.0"
+        }
+      ],
+      "contractVersion": "0.1-draft",
+      "id": "studio.pattern/feature-grid",
+      "kind": "pattern",
+      "label": {
+        "defaultMessage": "Feature grid",
+        "key": "studio.blocks/pattern-feature-grid"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "revision": "production-pattern-feature-grid-r1-h5a72b2ae4096e349",
+      "roots": [
+        {
+          "authoring": {
+            "mode": "structural"
+          },
+          "bindings": {},
+          "id": "features",
+          "properties": {
+            "collapse": "stack",
+            "columns": 1
+          },
+          "slots": {
+            "items": [
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "title": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": "Feature one"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "feature-one",
+                "properties": {
+                  "appearance": "plain"
+                },
+                "slots": {},
+                "type": "studio.core/card",
+                "version": "1.0.0"
+              },
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "title": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": "Feature two"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "feature-two",
+                "properties": {
+                  "appearance": "plain"
+                },
+                "slots": {},
+                "type": "studio.core/card",
+                "version": "1.0.0"
+              },
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {
+                  "title": {
+                    "onError": "error",
+                    "onNull": "empty",
+                    "source": {
+                      "kind": "static-value",
+                      "value": "Feature three"
+                    },
+                    "transforms": []
+                  }
+                },
+                "id": "feature-three",
+                "properties": {
+                  "appearance": "plain"
+                },
+                "slots": {},
+                "type": "studio.core/card",
+                "version": "1.0.0"
+              }
+            ]
+          },
+          "type": "studio.core/grid",
+          "version": "1.0.0",
+          "responsive": {
+            "columns": {
+              "expanded": 4,
+              "medium": 2
+            }
+          }
+        }
+      ],
+      "version": "1.0.0-layout.h5a72b2ae4096e349"
+    },
+    {
+      "blockDependencies": [
+        {
+          "revision": "production-call-to-action-r1",
+          "type": "studio.core/call-to-action",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-heading-r1",
+          "type": "studio.core/heading",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-rich-text-r1",
+          "type": "studio.core/rich-text",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "layout-section-h5a72b2ae4096e349",
+          "type": "studio.core/section",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "layout-stack-h5a72b2ae4096e349",
+          "type": "studio.core/stack",
+          "version": "1.0.0"
+        }
+      ],
+      "contractVersion": "0.1-draft",
+      "id": "studio.pattern/hero",
+      "kind": "pattern",
+      "label": {
+        "defaultMessage": "Hero",
+        "key": "studio.blocks/pattern-hero"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "revision": "production-pattern-hero-r1-h5a72b2ae4096e349",
+      "roots": [
+        {
+          "authoring": {
+            "mode": "structural"
+          },
+          "bindings": {},
+          "id": "hero",
+          "properties": {},
+          "slots": {
+            "content": [
+              {
+                "authoring": {
+                  "mode": "structural"
+                },
+                "bindings": {},
+                "id": "hero-stack",
+                "properties": {
+                  "direction": "block"
+                },
+                "slots": {
+                  "items": [
+                    {
+                      "authoring": {
+                        "mode": "content"
+                      },
+                      "bindings": {
+                        "text": {
+                          "onError": "error",
+                          "onNull": "empty",
+                          "source": {
+                            "kind": "static-value",
+                            "value": "Build something meaningful"
+                          },
+                          "transforms": []
+                        }
+                      },
+                      "id": "hero-title",
+                      "properties": {
+                        "level": 2
+                      },
+                      "slots": {},
+                      "type": "studio.core/heading",
+                      "version": "1.0.0"
+                    },
+                    {
+                      "authoring": {
+                        "mode": "content"
+                      },
+                      "bindings": {
+                        "content": {
+                          "onError": "error",
+                          "onNull": "empty",
+                          "source": {
+                            "kind": "static-value",
+                            "value": {
+                              "content": [
+                                {
+                                  "content": [
+                                    {
+                                      "text": "A portable Studio page.",
+                                      "type": "text"
+                                    }
+                                  ],
+                                  "type": "paragraph"
+                                }
+                              ],
+                              "type": "doc"
+                            }
+                          },
+                          "transforms": []
+                        }
+                      },
+                      "id": "hero-copy",
+                      "properties": {},
+                      "slots": {},
+                      "type": "studio.core/rich-text",
+                      "version": "1.0.0"
+                    },
+                    {
+                      "authoring": {
+                        "mode": "content"
+                      },
+                      "bindings": {
+                        "label": {
+                          "onError": "error",
+                          "onNull": "empty",
+                          "source": {
+                            "kind": "static-value",
+                            "value": "Get started"
+                          },
+                          "transforms": []
+                        }
+                      },
+                      "id": "hero-action",
+                      "properties": {
+                        "appearance": "primary",
+                        "href": ""
+                      },
+                      "slots": {},
+                      "type": "studio.core/call-to-action",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "type": "studio.core/stack",
+                "version": "1.0.0"
+              }
+            ]
+          },
+          "type": "studio.core/section",
+          "version": "1.0.0"
+        }
+      ],
+      "version": "1.0.0-layout.h5a72b2ae4096e349"
+    },
+    {
+      "blockDependencies": [
+        {
+          "revision": "layout-columns-h5a72b2ae4096e349",
+          "type": "studio.core/columns",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-gallery-r1",
+          "type": "studio.core/gallery",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-heading-r1",
+          "type": "studio.core/heading",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-money-r1",
+          "type": "studio.core/money",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "production-rich-text-r1",
+          "type": "studio.core/rich-text",
+          "version": "1.0.0"
+        },
+        {
+          "revision": "layout-stack-h5a72b2ae4096e349",
+          "type": "studio.core/stack",
+          "version": "1.0.0"
+        }
+      ],
+      "contractVersion": "0.1-draft",
+      "id": "studio.pattern/product",
+      "kind": "pattern",
+      "label": {
+        "defaultMessage": "Product",
+        "key": "studio.blocks/pattern-product"
+      },
+      "owner": {
+        "id": "studio.core/blocks",
+        "version": "1.0.0"
+      },
+      "revision": "production-pattern-product-r1-h5a72b2ae4096e349",
+      "roots": [
+        {
+          "authoring": {
+            "mode": "structural"
+          },
+          "bindings": {},
+          "id": "product",
+          "properties": {
+            "collapse": "stack",
+            "columns": 1
+          },
+          "slots": {
+            "items": [
+              {
+                "authoring": {
+                  "mode": "content"
+                },
+                "bindings": {},
+                "id": "product-media",
+                "properties": {
+                  "autoplay": false,
+                  "columns": 4,
+                  "lightbox": false,
+                  "presentation": "grid"
+                },
+                "slots": {},
+                "type": "studio.core/gallery",
+                "version": "1.0.0"
+              },
+              {
+                "authoring": {
+                  "mode": "structural"
+                },
+                "bindings": {},
+                "id": "product-copy",
+                "properties": {
+                  "direction": "block"
+                },
+                "slots": {
+                  "items": [
+                    {
+                      "authoring": {
+                        "mode": "content"
+                      },
+                      "bindings": {
+                        "text": {
+                          "onError": "error",
+                          "onNull": "empty",
+                          "source": {
+                            "kind": "static-value",
+                            "value": "Product"
+                          },
+                          "transforms": []
+                        }
+                      },
+                      "id": "product-title",
+                      "properties": {
+                        "level": 2
+                      },
+                      "slots": {},
+                      "type": "studio.core/heading",
+                      "version": "1.0.0"
+                    },
+                    {
+                      "authoring": {
+                        "mode": "content"
+                      },
+                      "bindings": {
+                        "content": {
+                          "onError": "error",
+                          "onNull": "empty",
+                          "source": {
+                            "kind": "static-value",
+                            "value": {
+                              "content": [
+                                {
+                                  "content": [
+                                    {
+                                      "text": "Product description",
+                                      "type": "text"
+                                    }
+                                  ],
+                                  "type": "paragraph"
+                                }
+                              ],
+                              "type": "doc"
+                            }
+                          },
+                          "transforms": []
+                        }
+                      },
+                      "id": "product-description",
+                      "properties": {},
+                      "slots": {},
+                      "type": "studio.core/rich-text",
+                      "version": "1.0.0"
+                    },
+                    {
+                      "authoring": {
+                        "mode": "content"
+                      },
+                      "bindings": {
+                        "amount": {
+                          "onError": "error",
+                          "onNull": "empty",
+                          "source": {
+                            "id": "catalog/product-price",
+                            "kind": "resource-reference",
+                            "resourceType": "studio.resource/money"
+                          },
+                          "transforms": []
+                        }
+                      },
+                      "id": "product-price",
+                      "properties": {},
+                      "slots": {},
+                      "type": "studio.core/money",
+                      "version": "1.0.0"
+                    }
+                  ]
+                },
+                "type": "studio.core/stack",
+                "version": "1.0.0"
+              }
+            ]
+          },
+          "type": "studio.core/columns",
+          "version": "1.0.0"
+        }
+      ],
+      "version": "1.0.0-layout.h5a72b2ae4096e349"
     }
   ]
 }

@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { expect, request as apiRequest, test, type Page } from '@playwright/test';
 import { gotoAfterRuntimeConvergence } from './support/runtime-convergence';
+import { publishContentDraft, revealContentControls } from './support/studio-authoring';
 
 /**
  * Installable site-theme lifecycle: the shipped Horizon example is installed through the signed demo
@@ -98,8 +99,8 @@ async function ensurePublishedPage(page: Page, title: string, slug: string): Pro
   await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(`Published ${title}`);
   await page.getByRole('button', { name: 'Create draft' }).click();
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
-  await page.getByRole('button', { name: 'Move to Review' }).click();
-  await page.getByRole('button', { name: 'Move to Published' }).click();
+  await revealContentControls(page);
+  await publishContentDraft(page);
   await expect(page.getByRole('link', { name: 'View page' })).toBeVisible();
 }
 
