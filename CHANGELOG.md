@@ -23,14 +23,16 @@ the exact commit and packages in each candidate.
 
 ### Security
 
+- Require Laminas Authentication 2.21.1 and Twig 3.32.1 or later in their respective major
+  versions to address the December security advisories.
 - Require Laminas Diactoros 3.10.1 or later in the 3.x series to address
   [PKSA-yzqp-9p72-qzk2](https://github.com/laminas/laminas-diactoros/security/advisories/GHSA-j3w3-jvjp-wgcf).
   Preserve IPv6 brackets in public URLs and Host headers behind trusted proxies.
 
 ### Deployment, data continuity and machine access
 
-- Preserve saved RC1, RC2 and RC3 Studio Blueprints across binary-only upgrades and the reviewed
-  Vite 8.4.2 rebuild of the built-in theme. Keep the same site presentation and reopen Studio after upgrading.
+- Preserve Studio Blueprints saved on RC1, RC2, RC3 and the Vite 8.4.2 build across the reviewed
+  Vite 8.4.4 rebuild of the built-in theme. Keep the same site presentation and reopen Studio after upgrading.
 - Start the dedicated exports worker with the automation profile. Forward the selected business
   profile and Studio browser origin. Preserve existing key rings during upgrades.
 - Count a scheduled backup as successful after verification and configured offsite transfer.

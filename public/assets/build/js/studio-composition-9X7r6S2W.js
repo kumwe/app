@@ -1,6 +1,6 @@
-import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-DBDc_V2_.js";
+import { c as A$9, d as b$14, f as w$13, l as D$10, p as i$18, s as i$19, u as E$11 } from "./reveal-validation-B0iOReFC.js";
 import { a as CORE_LAYOUT_THEME_CONTROLS, c as isCoreLayoutBlockType, d as STUDIO_WIRE_PROTOCOL_VERSION, f as cloneContractValue, i as CORE_LAYOUT_BLOCK_TYPES, l as STUDIO_CONTRACT_VERSION, n as computePreviewDraftDigest, o as buildCoreLayoutFamily, p as canonicalStringify, r as planColumnsInsertion, s as coreLayoutInitialProperties, t as insertStudioBlock } from "./studio-insertion-DBKTa8Yi.js";
-import { t as __vitePreload } from "./administrator-DwDl7_gH.js";
+import { t as __vitePreload } from "./administrator-Cny86Dow.js";
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
 	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], d = cloneContractValue(o.model), f = t$14(o, c, u), m = /* @__PURE__ */ new Map();
@@ -15469,7 +15469,7 @@ function s$5() {
 var c$3 = class {
 	async mount(e) {
 		let t = new (await (__vitePreload(async () => {
-			const { default: __vite_default__ } = await import("./editorjs-D6Cu97qt.js");
+			const { default: __vite_default__ } = await import("./editorjs-1vUt7uLT.js");
 			return { default: __vite_default__ };
 		}, []))).default({
 			data: l$3(e.initialValue),
@@ -16403,7 +16403,7 @@ async function ae(e, t) {
 	return `<figure><img data-studio-part="media" src="${escapeAttribute(n.src)}" alt="${escapeAttribute(n.altText)}" loading="${e.properties.loading === `eager` ? `eager` : `lazy`}"${r}>${i}</figure>`;
 }
 async function oe(e, t, n) {
-	let r = await P(e, `items`, n), i = Array.isArray(r) ? r : [], a = (await Promise.all(i.map((e) => F(e, n)))).filter((e) => e !== void 0), o = e.properties.presentation === `slideshow` ? `slideshow` : `grid`, s = e.properties.lightbox === !0, c = e.properties.autoplay === !0, d = J$1(e.properties.columns, 1, 12, 4);
+	let r = await P(e, `items`, n), a = (await Promise.all((Array.isArray(r) ? r : []).map((e) => F(e, n)))).filter((e) => e !== void 0), o = e.properties.presentation === `slideshow` ? `slideshow` : `grid`, s = e.properties.lightbox === !0, c = e.properties.autoplay === !0, d = J$1(e.properties.columns, 1, 12, 4);
 	n.css.push(`[data-studio-scope=${t}]{--studio-gallery-columns:${d}}`), o === `slideshow` && a.length > 0 && n.enhancements.push({
 		autoplay: c,
 		kind: `slideshow`,

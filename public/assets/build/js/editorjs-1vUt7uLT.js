@@ -9212,7 +9212,7 @@ var Be = class Be extends E {
 		}
 		if (!p) return;
 		let g = o - 1, f;
-		for (e > this.stackOfSelected[o - 1] ? f = () => e > this.stackOfSelected[g] : f = () => e < this.stackOfSelected[g]; f();) this.rectCrossesBlocks && this.Editor.BlockSelection.unSelectBlockByIndex(this.stackOfSelected[g]), this.stackOfSelected.pop(), g--;
+		for (e > this.stackOfSelected[o - 1] ? f = () => e > this.stackOfSelected[g] : f = (() => e < this.stackOfSelected[g]); f();) this.rectCrossesBlocks && this.Editor.BlockSelection.unSelectBlockByIndex(this.stackOfSelected[g]), this.stackOfSelected.pop(), g--;
 	}
 };
 var ga = class extends E {
