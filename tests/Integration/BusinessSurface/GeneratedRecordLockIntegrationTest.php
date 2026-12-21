@@ -66,7 +66,9 @@ final class GeneratedRecordLockIntegrationTest extends TestCase
         self::assertInstanceOf(GeneratedBusinessBrowserController::class, $browser);
         $suffix = strtolower(substr(str_replace('-', '', Uuid::uuid7()->toString()), -10));
         $handle = $this->install($container, $context, $suffix);
-        $base = (new DateTimeImmutable('4100-01-01T00:00:00Z'))
+        // Site-wide closures from CorrectionAfterPeriodCloseIntegrationTest can reach 4684.
+        // Reserve separate millennia for these two ranges of up to 250,000 days each.
+        $base = (new DateTimeImmutable('5000-01-01T00:00:00Z'))
             ->modify('+' . ((int) hexdec(substr($suffix, 0, 8)) % 250_000) . ' days');
         $period = 'lock-' . $suffix;
 
@@ -208,7 +210,7 @@ final class GeneratedRecordLockIntegrationTest extends TestCase
         $plainDocument = NeutralBusinessFixture::relationTargetDocument('p' . $suffix, Uuid::uuid7()->toString());
         $plainDocument['handle'] = 'site.default.undated_lock_' . $suffix;
         $plain = NeutralBusinessFixture::install($container, $context, $plainDocument)->handle;
-        $base = (new DateTimeImmutable('4300-01-01T00:00:00Z'))
+        $base = (new DateTimeImmutable('6000-01-01T00:00:00Z'))
             ->modify('+' . ((int) hexdec(substr($suffix, 0, 8)) % 250_000) . ' days');
         $period = 'zoned-' . $suffix;
         $create = function (string $handle, array $values, string $key) use ($records, $context): string {
