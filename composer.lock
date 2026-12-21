@@ -1005,12 +1005,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/extension-sdk.git",
-                "reference": "da8a68698bade6f9b4a8061a399af5550d91ba6d"
+                "reference": "57f8f783de39c8e506f9b9e205301e130342fb39"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/da8a68698bade6f9b4a8061a399af5550d91ba6d",
-                "reference": "da8a68698bade6f9b4a8061a399af5550d91ba6d",
+                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/57f8f783de39c8e506f9b9e205301e130342fb39",
+                "reference": "57f8f783de39c8e506f9b9e205301e130342fb39",
                 "shasum": ""
             },
             "require": {
@@ -1057,12 +1057,7 @@
                     "Kumwe\\Extension\\": "src/"
                 }
             },
-            "archive": {
-                "exclude": [
-                    "/evidence",
-                    "/evidence/**"
-                ]
-            },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -1072,7 +1067,8 @@
                 "issues": "https://github.com/kumwe/extension-sdk/issues",
                 "source": "https://github.com/kumwe/extension-sdk"
             },
-            "time": "2026-12-21T16:13:07+00:00"
+            "time": "2026-12-21T17:29:01+00:00",
+            "published-time": "2026-12-21T17:31:09+00:00"
         },
         {
             "name": "kumwe/idempotency",
@@ -1344,12 +1340,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/producer.git",
-                "reference": "a0a21d534650344e2d0dfc63be0e0f0f219b6620"
+                "reference": "61ffb69090fd37c5b5e42801bcc052058d4ccb02"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/producer/zipball/a0a21d534650344e2d0dfc63be0e0f0f219b6620",
-                "reference": "a0a21d534650344e2d0dfc63be0e0f0f219b6620",
+                "url": "https://api.github.com/repos/kumwe/producer/zipball/61ffb69090fd37c5b5e42801bcc052058d4ccb02",
+                "reference": "61ffb69090fd37c5b5e42801bcc052058d4ccb02",
                 "shasum": ""
             },
             "require": {
@@ -1367,6 +1363,7 @@
                     "Kumwe\\Producer\\": "src/"
                 }
             },
+            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -1376,7 +1373,8 @@
                 "issues": "https://github.com/kumwe/producer/issues",
                 "source": "https://github.com/kumwe/producer"
             },
-            "time": "2026-12-21T16:11:31+00:00"
+            "time": "2026-12-21T17:23:14+00:00",
+            "published-time": "2026-12-21T17:24:39+00:00"
         },
         {
             "name": "kumwe/record-model",

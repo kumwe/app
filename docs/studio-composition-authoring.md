@@ -41,9 +41,9 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 
 App pins Studio `0.1.0-beta.22` across all eight packages in
 [`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json).
-The Composer lock selects the coordinated Producer `0.10.0` and Extension SDK `0.4.3` candidates
-by commit. Use `composer install` for this integration branch. Refresh those two entries from the
-published packages before distributing the bundle.
+The Composer lock selects the published [Producer 0.10.0](https://github.com/kumwe/producer/releases/tag/v0.10.0)
+and [Extension SDK 0.4.3](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.3) packages.
+Run `composer install` to install the matching PHP renderer and extension contracts.
 
 ### Editing the bundled website
 
