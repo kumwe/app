@@ -70,7 +70,10 @@ Never edit immutable Blueprint rows or override the application release to force
 In the database matrix, CI checks out the pinned `v2.0.0-rc.1` source and installs its locked dependencies.
 Each engine gets an isolated database with the complete RC1 migration ledger, encrypted business records,
 relationships, audit data, approvals, sessions and scheduled work. The drill also compares both signed
-Studio grids, an immutable Blueprint and two Content revisions. The candidate runs the migration twice,
+Studio grids, the Blueprint head and its stored revision, and two Content revisions. The RC1 fixture
+predicts the four hosted layout revision changes in the block lock and dependency list. The comparison
+uses the candidate's stored bytes directly and requires every other byte to match.
+The candidate runs the migration twice,
 compares the retained state with the original manifest and exercises the upgraded application, including
 a typed update and scheduled job. The rehearsal uses a distinct test release label. Run your own rehearsal
 against a verified backup with the actual target artifacts, keys, extensions and site data before cutover.
