@@ -13,6 +13,7 @@ use Kumwe\App\Studio\Application\Composition\StudioContentCompositionService;
 use Kumwe\App\Studio\Application\Host\StudioArtifactRepository;
 use Kumwe\App\Tests\Support\BrowserStudioFixture;
 use Kumwe\App\Tests\Support\TestKernelFactory;
+use Kumwe\Producer\Canonical\CanonicalJson;
 
 // Run the same external driver against each checkout's own application, dependencies and fixtures.
 $mode = $argv[1] ?? '';
@@ -90,7 +91,33 @@ if (
     throw new RuntimeException('The Studio entry, revision trail or immutable Blueprint is incomplete.');
 }
 
-// Compare the same persisted coordinates and bytes across releases without reprovisioning the new side.
+// Build the expected bytes on RC1 only. The candidate must supply them directly from storage,
+// including both sets of layout locks. Never call the migration to compute its own expectation.
+$documentBytes = $head->canonicalDocument;
+$dependencyBytes = $head->canonicalDependencies;
+if ($mode === 'seed') {
+    $document = $head->document();
+    $dependencies = $head->dependencies();
+    foreach (['type' => $document->dependencyLock->blocks, 'id' => $dependencies] as $key => $references) {
+        foreach (['section', 'stack', 'grid', 'columns'] as $layout) {
+            $matches = array_filter(
+                $references,
+                static fn (stdClass $ref): bool => $ref->{$key} === 'studio.core/' . $layout,
+            );
+            $reference = reset($matches);
+            if (
+                count($matches) !== 1 || $reference->version !== '1.0.0'
+                || $reference->revision !== 'layout-' . $layout . '-h3214719410e0f7ed'
+            ) {
+                throw new RuntimeException('Unexpected RC1 layout reference for ' . $layout);
+            }
+            $reference->revision = 'layout-' . $layout . '-h5a72b2ae4096e349';
+        }
+    }
+    $documentBytes = CanonicalJson::stringify($document);
+    $dependencyBytes = CanonicalJson::stringify($dependencies);
+}
+
 echo hash('sha256', json_encode([
     $grids,
     $type->id,
@@ -99,6 +126,6 @@ echo hash('sha256', json_encode([
     $history,
     $composition->binding->revision,
     $head->revision,
-    $head->canonicalDocument,
-    $head->canonicalDependencies,
+    $documentBytes,
+    $dependencyBytes,
 ], JSON_THROW_ON_ERROR)) . "\n";
