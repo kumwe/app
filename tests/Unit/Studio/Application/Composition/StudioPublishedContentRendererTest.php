@@ -569,6 +569,68 @@ final class StudioPublishedContentRendererTest extends TestCase
     }
 
     /**
+     * The native and hosted layout contracts share a type and version, but never a revision.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testNativeWebsiteLayoutsResolveOnlyProjectedSchemaPathsAndExactProductionRevisions(): void
+    {
+        $catalog = StudioCoreCatalog::bundled();
+        $theme = $this->theme();
+        $models = self::createStub(ContentModelRepository::class);
+        $row = ['type' => 'object', 'properties' => ['body' => ['type' => 'string']]];
+        $definition = $this->definition([
+            'features' => ['type' => 'array', 'maxItems' => 2, 'items' => $row],
+            'highlight' => ['type' => 'object', 'properties' => ['heading' => ['type' => 'string']]],
+            'highlights' => ['type' => 'array', 'items' => ['type' => 'string']],
+        ]);
+        $models->method('contentType')->willReturn($definition);
+        $guard = $this->guard($theme, models: $models, catalog: $catalog);
+        $document = $this->coreGridBlueprint($theme, 1);
+        $document->extensions = (object) ['kumwe.app/item-composition' => (object) ['sitePage' => true]];
+        $block = $document->roots[0]->slots->items[0];
+        $block->type = 'studio.core/rich-text';
+        $block->bindings = (object) ['content' => $block->bindings->value];
+        $source = $block->bindings->content->source;
+        $document->dependencyLock->blocks = [];
+        foreach (['studio.core/grid', 'studio.core/rich-text'] as $type) {
+            $document->dependencyLock->blocks[] = (object) [
+                'type' => $type,
+                'version' => '1.0.0',
+                'revision' => $catalog->productionDefinitions[$type]->revision,
+            ];
+        }
+        $source->fieldPath = ['data_features', 'item-1', 'body'];
+        self::assertSame($definition, $guard->assertCompatible(SiteContext::default(), $document));
+        $source->fieldPath = ['data_highlights', 'item-1'];
+        self::assertSame($definition, $guard->assertCompatible(SiteContext::default(), $document));
+        $invalidPaths = [
+            ['data_features', 'item-0', 'body'],
+            ['data_features', 'item-3', 'body'],
+            ['data_features', 'item-1', 'missing'],
+            ['data_features', 'body'],
+            ['data_highlights', 'item-1001'],
+            ['data_highlights', 'item-1', 'body'],
+            ['title', 'body'],
+        ];
+        foreach ($invalidPaths as $invalid) {
+            $source->fieldPath = $invalid;
+            $this->assertPublicationDiagnostic($guard, $document, 'studio.artifact/blueprint-incompatible');
+        }
+
+        unset($document->extensions);
+        $source->fieldPath = ['data_highlight', 'heading'];
+        $this->assertPublicationDiagnostic($guard, $document, 'studio.artifact/block-renderer-unavailable');
+        $document->roots = [$block];
+        array_shift($document->dependencyLock->blocks);
+        self::assertSame($definition, $guard->assertCompatible(SiteContext::default(), $document));
+        $source->fieldPath = ['data_features', 'item-1', 'body'];
+        $this->assertPublicationDiagnostic($guard, $document, 'studio.artifact/blueprint-incompatible');
+    }
+
+    /**
      * A signed extension block keeps its required property, child-type, integrity, and withdrawal contract.
      *
      * @return  void
@@ -1159,6 +1221,7 @@ final class StudioPublishedContentRendererTest extends TestCase
      * @param   ExtensionContributionRegistrySet|null    $registries  Live canonical contribution override.
      * @param   ContentModelRepository|null              $models      Content model authority override.
      * @param   ContentProjectionBindingRepository|null  $bindings    Exact host field identity mapping.
+     * @param   StudioCoreCatalog|null                   $catalog     Production definitions for native sessions.
      *
      * @return  StudioPublishedCompositionGuard  Production guard around deterministic repositories.
      *
@@ -1170,6 +1233,7 @@ final class StudioPublishedContentRendererTest extends TestCase
         ?ExtensionContributionRegistrySet $registries = null,
         ?ContentModelRepository $models = null,
         ?ContentProjectionBindingRepository $bindings = null,
+        ?StudioCoreCatalog $catalog = null,
     ): StudioPublishedCompositionGuard {
         if ($models === null) {
             $models = $this->createStub(ContentModelRepository::class);
@@ -1185,9 +1249,10 @@ final class StudioPublishedContentRendererTest extends TestCase
             self::admission(),
             $models,
             $theme,
-            $blocks ?? new StudioBlockRendererRuntime($registries, new StudioContentFieldBlockRenderer()),
+            $blocks ?? new StudioBlockRendererRuntime($registries, new StudioContentFieldBlockRenderer(), $catalog),
             $registries,
             $bindings ?? $this->createStub(ContentProjectionBindingRepository::class),
+            $catalog,
         );
     }
 
@@ -1312,11 +1377,13 @@ final class StudioPublishedContentRendererTest extends TestCase
     /**
      * Build the exact published definition pinned by the record and Blueprint.
      *
-     * @return  ContentTypeDefinition  Closed body-only Content schema.
+     * @param   array<string, mixed>  $extra  Additional field schemas.
+     *
+     * @return  ContentTypeDefinition  Closed Content schema.
      *
      * @since   2.0.0
      */
-    private function definition(): ContentTypeDefinition
+    private function definition(array $extra = []): ContentTypeDefinition
     {
         return new ContentTypeDefinition(
             self::TYPE_ID,
@@ -1328,7 +1395,7 @@ final class StudioPublishedContentRendererTest extends TestCase
             [
                 'type' => 'object',
                 'additionalProperties' => false,
-                'properties' => ['body' => ['type' => 'string']],
+                'properties' => ['body' => ['type' => 'string']] + $extra,
                 'required' => ['body'],
             ],
             4,

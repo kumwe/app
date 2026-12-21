@@ -22,7 +22,7 @@ export async function openStudioPanel(
   if (!await navigation.isVisible()) {
     const inspector = shell.locator('aside.inspector');
     if (panel === 'inspector') {
-      if (!await inspector.isVisible()) await shell.locator('button.outline-edit').click();
+      if (!await inspector.isVisible()) await shell.locator('button.outline-entry[aria-pressed="true"]').click();
       await expect(inspector).toBeVisible();
     } else if (panel === 'outline' || panel === 'blocks') {
       if (await inspector.isVisible()) await inspector.locator('button.panel-back').click();
@@ -49,6 +49,14 @@ export async function openStudioPanel(
   await expect(button).toHaveAttribute('aria-pressed', 'true');
 }
 
+/** Space opens the selected row's actions on both layouts. Clicking the row opens its inspector. */
+export async function openStudioBlockActions(shell: Locator, nodeId: string, locale = 'en-GB'): Promise<void> {
+  await openStudioPanel(shell, 'outline', locale);
+  const row = shell.locator(`aside.outline .map-row[data-node-id="${nodeId}"]`);
+  await row.locator('button.outline-entry').press('Space');
+  await expect(row.locator('+ .outline-controls')).toBeVisible();
+}
+
 /** Preset cards share the list with definitions, so the DOM position is not a catalogue index. */
 export async function blockPaletteButton(shell: Locator, type: string, locale = 'en-GB'): Promise<Locator> {
   await openStudioPanel(shell, 'blocks', locale);
@@ -71,24 +79,29 @@ export async function insertStudioRoot(shell: Locator, type: string, locale = 'e
 /** Bind a new page-level block to an existing Entry field through the Inspector's picker. */
 export async function insertBoundField(shell: Locator, type: string, field: string, locale = 'en-GB'): Promise<void> {
   await insertStudioRoot(shell, type, locale);
-  await openStudioAdvanced(shell, locale);
+  await openStudioPanel(shell, 'inspector', locale);
   const inspector = shell.getByRole('complementary', {
     name: message(studioLocale(locale), 'core.studio.shell.inspector-heading'),
   });
+  await inspector.locator('button.inspector-dynamic').click();
   const path = JSON.stringify([field]);
-  const binding = inspector.locator('select', { has: shell.page().locator(`option[value='${path}']`) });
+  const binding = inspector.locator('select.inspector-binding-field', {
+    has: shell.page().locator(`option[value='${path}']`),
+  });
   await binding.selectOption(path);
   await expect(binding).toHaveValue(path);
+  await openInspectorSection(inspector.locator('details.inspector-content'));
 }
 
-/** Advanced JSON editing is an explicit disclosure inside the Inspector. */
+async function openInspectorSection(section: Locator): Promise<void> {
+  if (await section.getAttribute('open') === null) await section.locator(':scope > summary').click();
+  await expect(section).toHaveAttribute('open', '');
+}
+
+/** JSON properties live in Block details and code, separate from the dynamic field picker. */
 export async function openStudioAdvanced(shell: Locator, locale = 'en-GB'): Promise<void> {
   await openStudioPanel(shell, 'inspector', locale);
   const advanced = shell.locator('details.inspector-advanced');
-  if (await advanced.getAttribute('open') === null) {
-    await advanced.locator('summary').getByText(
-      message(studioLocale(locale), 'core.studio.shell.inspector-advanced'), { exact: true },
-    ).click();
-  }
-  await expect(advanced).toHaveAttribute('open', '');
+  await openInspectorSection(advanced);
+  await openInspectorSection(advanced.locator('details.inspector-technical:has(.inspector-properties)'));
 }

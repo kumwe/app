@@ -4,11 +4,17 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Studio\Application\Preview;
 
-use stdClass;
+use Kumwe\App\Media\Application\MediaStorage;
+use Kumwe\App\Studio\Application\Media\StudioMediaAssetProjector;
+use Kumwe\Context\Value\SiteContext;
 use Kumwe\Producer\Render\BindingResolution;
+use Kumwe\Producer\Render\RenderContext;
+use Kumwe\Producer\Render\RenderPolicy;
+use Kumwe\Producer\Render\ResolvedMedia;
+use stdClass;
 
 /**
- * Closed evaluator for the safe binding sources AP-6 can resolve without taking Content authority.
+ * One binding policy for both authenticated previews and the public Studio renderer.
  *
  * Entry fields and registered context values come only from {@see StudioPreviewBindingValues}; static
  * values are already part of the schema-admitted Blueprint. Resource/query sources and contributed
@@ -19,7 +25,46 @@ use Kumwe\Producer\Render\BindingResolution;
 final readonly class StudioPreviewBindingResolver
 {
     /**
-     * Resolve the canonical `value` port used by the core App field block set.
+     * Bind media references to the site's Media library and its revision authority.
+     *
+     * @param  ?MediaStorage              $media      Site-aware storage, absent on text-only hosts.
+     * @param  StudioMediaAssetProjector  $projector  Canonical asset digest and metadata.
+     *
+     * @since  2.0.0
+     */
+    public function __construct(
+        private ?MediaStorage $media = null,
+        private StudioMediaAssetProjector $projector = new StudioMediaAssetProjector(),
+    ) {
+    }
+
+    /**
+     * Both surfaces must use the same renderer profile, exact dependencies and authorized values.
+     *
+     * @param   SiteContext                 $site     Trusted owning site.
+     * @param   StudioPreviewBindingValues  $values   Authorized entry and context values.
+     * @param   array<string, string>|null  $markers  Exact marker to node inventory for a preview.
+     *
+     * @return  RenderContext  Producer settings and callbacks for this document only.
+     *
+     * @since   2.0.0
+     */
+    public function renderContext(
+        SiteContext $site,
+        StudioPreviewBindingValues $values,
+        ?array $markers = null,
+    ): RenderContext {
+        return new RenderContext(
+            resolveBinding: fn (stdClass $node, string $port) => $this->resolve($node, $port, $values),
+            resolveMedia: fn (stdClass $reference) => $this->media($site, $reference, $values),
+            previewMarkerMap: $markers,
+            policy: RenderPolicy::RequireRegistered,
+            visualStyles: true,
+        );
+    }
+
+    /**
+     * Resolve the exact port the registered renderer requested, including native Studio blocks.
      *
      * @param   stdClass                    $node    Schema-admitted Blueprint node.
      * @param   string                      $port    Exact port requested by the Producer renderer.
@@ -34,11 +79,8 @@ final readonly class StudioPreviewBindingResolver
         string $port,
         StudioPreviewBindingValues $values,
     ): BindingResolution {
-        if ($port !== 'value') {
-            return BindingResolution::unavailable();
-        }
         $bindings = $node->bindings ?? null;
-        $binding = $bindings instanceof stdClass ? $bindings->value ?? null : null;
+        $binding = $bindings instanceof stdClass ? $bindings->{$port} ?? null : null;
         if (!$binding instanceof stdClass) {
             return BindingResolution::unavailable();
         }
@@ -66,6 +108,67 @@ final readonly class StudioPreviewBindingResolver
         }
 
         return BindingResolution::available($value);
+    }
+
+    /**
+     * Only the owning site's validated storage record supplies the public asset path. A stored
+     * revision, when present, must match those exact bytes. Bound descriptions read from the same
+     * disclosed entry snapshot as every other port.
+     *
+     * @param   SiteContext                 $site       Trusted owning site.
+     * @param   stdClass                    $reference  Canonical Studio media reference.
+     * @param   StudioPreviewBindingValues  $values     Authorized entry and context values.
+     *
+     * @return  ?ResolvedMedia  Verified asset URL and description, or null for an unresolved reference.
+     *
+     * @since   2.0.0
+     */
+    private function media(
+        SiteContext $site,
+        stdClass $reference,
+        StudioPreviewBindingValues $values,
+    ): ?ResolvedMedia {
+        $id = $reference->assetId ?? null;
+        $description = $reference->accessibility ?? null;
+        if (!is_string($id) || !$description instanceof stdClass) {
+            return null;
+        }
+        $asset = $this->media?->find($site, $id);
+        if ($asset === null || $asset->id !== $id) {
+            return null;
+        }
+        if (
+            property_exists($reference, 'assetRevision')
+            && $reference->assetRevision !== $this->projector->accepted($asset)->revision
+        ) {
+            return null;
+        }
+
+        $caption = null;
+        switch ($description->mode ?? null) {
+            case 'informative':
+                $alt = $description->altText ?? null;
+                $caption = $description->caption ?? null;
+                break;
+            case 'decorative':
+                $alt = '';
+                break;
+            case 'bound':
+                $entry = $values->entry();
+                [, $alt] = self::entryField((object) ['fieldPath' => $description->altFieldPath ?? null], $entry);
+                if (isset($description->captionFieldPath)) {
+                    [, $caption] = self::entryField((object) ['fieldPath' => $description->captionFieldPath], $entry);
+                }
+                break;
+            default:
+                return null;
+        }
+        $url = $asset->toArray()['url'];
+        if (!is_string($url) || !is_string($alt) || ($description->mode !== 'decorative' && trim($alt) === '')) {
+            return null;
+        }
+
+        return new ResolvedMedia($url, $alt, is_string($caption) ? $caption : null, $asset->mimeType);
     }
 
     /**

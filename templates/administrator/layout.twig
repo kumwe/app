@@ -30,7 +30,7 @@
   </svg>
 
   {% if csrf is defined %}
-    <div class="administrator-shell" data-administrator-shell>
+    <div class="administrator-shell" data-administrator-shell{% if capabilities['content.read'] is defined and capabilities['content.update'] is defined %} data-site-edit-links{% endif %}>
       <aside class="administrator-sidebar" aria-label="{{ t('core.administrator.layout.navigation_label') }}">
         <a class="administrator-brand" href="/administrator">
           <span class="brand-mark"><img src="/media/00000000-0000-7000-8000-000000000901/kumwe-symbol.svg" alt="" width="38" height="38"></span>

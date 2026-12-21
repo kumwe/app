@@ -19,6 +19,15 @@
         <target>Skip to content</target>
       </segment>
     </unit>
+    <unit id="core.site.layout.edit_page">
+      <notes>
+        <note category="context">Link on a published page that opens that page in Studio for an authorized editor.</note>
+      </notes>
+      <segment>
+        <source>Edit Page</source>
+        <target>Edit Page</target>
+      </segment>
+    </unit>
     <unit id="core.site.layout.open_navigation">
       <notes>
         <note category="context">Accessible name of the small-screen navigation button.</note>
@@ -21208,11 +21217,11 @@
     </unit>
     <unit id="core.studio.shell.canvas-empty">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/canvas-empty.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-empty.</note>
       </notes>
       <segment>
-        <source>Choose a block to begin composing.</source>
-        <target>Choose a block to begin composing.</target>
+        <source>Or choose a block to start from scratch.</source>
+        <target>Or choose a block to start from scratch.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.canvas-label">
@@ -21541,20 +21550,20 @@
     </unit>
     <unit id="core.studio.shell.inspector-binding-no-compatible-fields">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/inspector-binding-no-compatible-fields.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-binding-no-compatible-fields.</note>
       </notes>
       <segment>
-        <source>No compatible model fields</source>
-        <target>No compatible model fields</target>
+        <source>No matching fields available</source>
+        <target>No matching fields available</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.inspector-binding-non-field-source">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/inspector-binding-non-field-source.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-binding-non-field-source.</note>
       </notes>
       <segment>
-        <source>This port uses a non-field source. Choosing a model field replaces that source explicitly.</source>
-        <target>This port uses a non-field source. Choosing a model field replaces that source explicitly.</target>
+        <source>Choosing a field replaces the current content source.</source>
+        <target>Choosing a field replaces the current content source.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.inspector-binding-port-label">
@@ -21703,11 +21712,11 @@
     </unit>
     <unit id="core.studio.shell.inspector-layout-fallback-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.3 authoring message studio.shell/inspector-layout-fallback-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-layout-fallback-hint.</note>
       </notes>
       <segment>
-        <source>No theme size-role vocabulary is available. Enter a lower-case role identifier; Enter applies it, Escape cancels.</source>
-        <target>No theme size-role vocabulary is available. Enter a lower-case role identifier; Enter applies it, Escape cancels.</target>
+        <source>This theme lists no size options. Only enter a size name if your site defines it. Press Enter to apply or Escape to cancel.</source>
+        <target>This theme lists no size options. Only enter a size name if your site defines it. Press Enter to apply or Escape to cancel.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.inspector-layout-heading">
@@ -22063,11 +22072,11 @@
     </unit>
     <unit id="core.studio.shell.outline-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.11 authoring message studio.shell/outline-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/outline-hint.</note>
       </notes>
       <segment>
-        <source>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container, or a block&apos;s details. Arrow Left, Back or Escape returns.</source>
-        <target>Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container, or a block&apos;s details. Arrow Left, Back or Escape returns.</target>
+        <source>Enter edits the block. Space selects it. Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container or block details. Arrow Left, Back or Escape returns.</source>
+        <target>Enter edits the block. Space selects it. Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container or block details. Arrow Left, Back or Escape returns.</target>
       </segment>
     </unit>
     <unit id="core.studio.shell.outline-slot">
@@ -22698,6 +22707,2571 @@
       <segment>
         <source>Page</source>
         <target>Page</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation.</note>
+      </notes>
+      <segment>
+        <source>Animation</source>
+        <target>Animation</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-fade">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-fade.</note>
+      </notes>
+      <segment>
+        <source>Fade</source>
+        <target>Fade</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-none">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-none.</note>
+      </notes>
+      <segment>
+        <source>None</source>
+        <target>None</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-parallax">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-parallax.</note>
+      </notes>
+      <segment>
+        <source>Parallax</source>
+        <target>Parallax</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-scale">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-scale.</note>
+      </notes>
+      <segment>
+        <source>Scale</source>
+        <target>Scale</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.block-animation-slide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/block-animation-slide.</note>
+      </notes>
+      <segment>
+        <source>Slide</source>
+        <target>Slide</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-edit-block">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-edit-block.</note>
+      </notes>
+      <segment>
+        <source>Edit {label}</source>
+        <target>Edit {label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-edit-guide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-edit-guide.</note>
+      </notes>
+      <segment>
+        <source>Select a block to edit it. Drag to move it.</source>
+        <target>Select a block to edit it. Drag to move it.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-start">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-start.</note>
+      </notes>
+      <segment>
+        <source>Start with a layout</source>
+        <target>Start with a layout</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.canvas-start-with">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/canvas-start-with.</note>
+      </notes>
+      <segment>
+        <source>Start with {label}</source>
+        <target>Start with {label}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-arrow">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-arrow.</note>
+      </notes>
+      <segment>
+        <source>Arrow</source>
+        <target>Arrow</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-boxes">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-boxes.</note>
+      </notes>
+      <segment>
+        <source>Boxes</source>
+        <target>Boxes</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-check">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-check.</note>
+      </notes>
+      <segment>
+        <source>Check</source>
+        <target>Check</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-code">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-code.</note>
+      </notes>
+      <segment>
+        <source>Code</source>
+        <target>Code</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-cube">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-cube.</note>
+      </notes>
+      <segment>
+        <source>Cube</source>
+        <target>Cube</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-globe">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-globe.</note>
+      </notes>
+      <segment>
+        <source>Globe</source>
+        <target>Globe</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-heart">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-heart.</note>
+      </notes>
+      <segment>
+        <source>Heart</source>
+        <target>Heart</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-no-icon">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-no-icon.</note>
+      </notes>
+      <segment>
+        <source>No icon</source>
+        <target>No icon</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-puzzle">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-puzzle.</note>
+      </notes>
+      <segment>
+        <source>Puzzle</source>
+        <target>Puzzle</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.card-star">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/card-star.</note>
+      </notes>
+      <segment>
+        <source>Star</source>
+        <target>Star</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-basic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-basic.</note>
+      </notes>
+      <segment>
+        <source>Content</source>
+        <target>Content</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-close">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-close.</note>
+      </notes>
+      <segment>
+        <source>Close block chooser</source>
+        <target>Close block chooser</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-common">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-common.</note>
+      </notes>
+      <segment>
+        <source>Essentials</source>
+        <target>Essentials</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-count">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-count.</note>
+      </notes>
+      <segment>
+        <source>{count} results</source>
+        <target>{count} results</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-dock">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-dock.</note>
+      </notes>
+      <segment>
+        <source>Dock in sidebar</source>
+        <target>Dock in sidebar</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-expand">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-expand.</note>
+      </notes>
+      <segment>
+        <source>Browse all blocks</source>
+        <target>Browse all blocks</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-groups">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-groups.</note>
+      </notes>
+      <segment>
+        <source>Collections</source>
+        <target>Collections</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.chooser-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/chooser-page.</note>
+      </notes>
+      <segment>
+        <source>the page</source>
+        <target>the page</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-add">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-add.</note>
+      </notes>
+      <segment>
+        <source>Add column</source>
+        <target>Add column</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-cell">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-cell.</note>
+      </notes>
+      <segment>
+        <source>Column {number}</source>
+        <target>Column {number}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-changed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-changed.</note>
+      </notes>
+      <segment>
+        <source>Layout updated to fit {count} across.</source>
+        <target>Layout updated to fit {count} across.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-first">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-first.</note>
+      </notes>
+      <segment>
+        <source>Choose up to 12 columns. Existing blocks stay together in the first column.</source>
+        <target>Choose up to 12 columns. Existing blocks stay together in the first column.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-full">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-full.</note>
+      </notes>
+      <segment>
+        <source>This section has too many blocks to wrap in a single edit. Group some blocks first.</source>
+        <target>This section has too many blocks to wrap in a single edit. Group some blocks first.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-group">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-group.</note>
+      </notes>
+      <segment>
+        <source>Column group {number}</source>
+        <target>Column group {number}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-per-row">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-per-row.</note>
+      </notes>
+      <segment>
+        <source>Columns per row</source>
+        <target>Columns per row</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.columns-wrap">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/columns-wrap.</note>
+      </notes>
+      <segment>
+        <source>Up to 12 across. Fewer columns move the extra items to the next row.</source>
+        <target>Up to 12 across. Fewer columns move the extra items to the next row.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.fields-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/fields-help.</note>
+      </notes>
+      <segment>
+        <source>Link a field to show its value from Kumwe. Changes to the source will follow automatically.</source>
+        <target>Link a field to show its value from Kumwe. Changes to the source will follow automatically.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.grid-across">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/grid-across.</note>
+      </notes>
+      <segment>
+        <source>Items per row</source>
+        <target>Items per row</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.grid-arrange">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/grid-arrange.</note>
+      </notes>
+      <segment>
+        <source>Arrange items</source>
+        <target>Arrange items</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.heading-level">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/heading-level.</note>
+      </notes>
+      <segment>
+        <source>Heading level</source>
+        <target>Heading level</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-add-action">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-add-action.</note>
+      </notes>
+      <segment>
+        <source>Add action</source>
+        <target>Add action</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-add-item">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-add-item.</note>
+      </notes>
+      <segment>
+        <source>Add item</source>
+        <target>Add item</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-advanced-short">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-advanced-short.</note>
+      </notes>
+      <segment>
+        <source>Advanced</source>
+        <target>Advanced</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-binding-static">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-binding-static.</note>
+      </notes>
+      <segment>
+        <source>Linking replaces the current value.</source>
+        <target>Linking replaces the current value.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-clear-label">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-clear-label.</note>
+      </notes>
+      <segment>
+        <source>Clear content for {port}</source>
+        <target>Clear content for {port}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-clear-value">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-clear-value.</note>
+      </notes>
+      <segment>
+        <source>Clear content</source>
+        <target>Clear content</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-content">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-content.</note>
+      </notes>
+      <segment>
+        <source>Content</source>
+        <target>Content</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-devices">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-devices.</note>
+      </notes>
+      <segment>
+        <source>Screen size overrides</source>
+        <target>Screen size overrides</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-devices-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-devices-help.</note>
+      </notes>
+      <segment>
+        <source>Change a setting for this screen size only. Remove an override to use the default again.</source>
+        <target>Change a setting for this screen size only. Remove an override to use the default again.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-dynamic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-dynamic.</note>
+      </notes>
+      <segment>
+        <source>Dynamic content</source>
+        <target>Dynamic content</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-field-details">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-field-details.</note>
+      </notes>
+      <segment>
+        <source>Field details</source>
+        <target>Field details</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-items">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-items.</note>
+      </notes>
+      <segment>
+        <source>Items</source>
+        <target>Items</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-settings">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-settings.</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>Settings</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-technical">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-technical.</note>
+      </notes>
+      <segment>
+        <source>Block details and code</source>
+        <target>Block details and code</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-unlink">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-unlink.</note>
+      </notes>
+      <segment>
+        <source>Unlink field</source>
+        <target>Unlink field</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.inspector-unlink-label">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/inspector-unlink-label.</note>
+      </notes>
+      <segment>
+        <source>Unlink field for {port}</source>
+        <target>Unlink field for {port}</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-all">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-all.</note>
+      </notes>
+      <segment>
+        <source>All</source>
+        <target>All</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-button-keywords">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-button-keywords.</note>
+      </notes>
+      <segment>
+        <source>button link</source>
+        <target>button link</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-filter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-filter.</note>
+      </notes>
+      <segment>
+        <source>Filter the library</source>
+        <target>Filter the library</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-hide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-hide.</note>
+      </notes>
+      <segment>
+        <source>Hide blocks</source>
+        <target>Hide blocks</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-hint.</note>
+      </notes>
+      <segment>
+        <source>Drag onto the page or click to add.</source>
+        <target>Drag onto the page or click to add.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-hint-small">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-hint-small.</note>
+      </notes>
+      <segment>
+        <source>Choose a card to add it to the page.</source>
+        <target>Choose a card to add it to the page.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-image-keywords">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-image-keywords.</note>
+      </notes>
+      <segment>
+        <source>photo picture</source>
+        <target>photo picture</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-layout">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-layout.</note>
+      </notes>
+      <segment>
+        <source>Layout</source>
+        <target>Layout</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-media">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-media.</note>
+      </notes>
+      <segment>
+        <source>Media</source>
+        <target>Media</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-no-results">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-no-results.</note>
+      </notes>
+      <segment>
+        <source>No matches. Try another word or clear the search.</source>
+        <target>No matches. Try another word or clear the search.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-reset">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-reset.</note>
+      </notes>
+      <segment>
+        <source>Show all</source>
+        <target>Show all</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.library-rich-text-keywords">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/library-rich-text-keywords.</note>
+      </notes>
+      <segment>
+        <source>paragraph body copy</source>
+        <target>paragraph body copy</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.map-drag">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/map-drag.</note>
+      </notes>
+      <segment>
+        <source>Drag to move</source>
+        <target>Drag to move</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.map-linked">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/map-linked.</note>
+      </notes>
+      <segment>
+        <source>Uses dynamic content</source>
+        <target>Uses dynamic content</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.media-service-required">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/media-service-required.</note>
+      </notes>
+      <segment>
+        <source>To choose media, open Studio with a connected media library.</source>
+        <target>To choose media, open Studio with a connected media library.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.missing-content">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/missing-content.</note>
+      </notes>
+      <segment>
+        <source>{block} needs a value for “{field}”.</source>
+        <target>{block} needs a value for “{field}”.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-delay">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-delay.</note>
+      </notes>
+      <segment>
+        <source>Start delay (ms)</source>
+        <target>Start delay (ms)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-direction">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-direction.</note>
+      </notes>
+      <segment>
+        <source>Move toward</source>
+        <target>Move toward</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-distance">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-distance.</note>
+      </notes>
+      <segment>
+        <source>Distance (px)</source>
+        <target>Distance (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-duration">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-duration.</note>
+      </notes>
+      <segment>
+        <source>Duration (ms)</source>
+        <target>Duration (ms)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-ease">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-ease.</note>
+      </notes>
+      <segment>
+        <source>Smooth</source>
+        <target>Smooth</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-easing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-easing.</note>
+      </notes>
+      <segment>
+        <source>Speed curve</source>
+        <target>Speed curve</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-in">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-in.</note>
+      </notes>
+      <segment>
+        <source>Start slowly</source>
+        <target>Start slowly</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-in-out">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-in-out.</note>
+      </notes>
+      <segment>
+        <source>Start and finish slowly</source>
+        <target>Start and finish slowly</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-linear">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-linear.</note>
+      </notes>
+      <segment>
+        <source>Constant speed</source>
+        <target>Constant speed</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-movement">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-movement.</note>
+      </notes>
+      <segment>
+        <source>Movement</source>
+        <target>Movement</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-out">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-out.</note>
+      </notes>
+      <segment>
+        <source>Finish slowly</source>
+        <target>Finish slowly</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-reduced">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-reduced.</note>
+      </notes>
+      <segment>
+        <source>Your device is set to reduce motion.</source>
+        <target>Your device is set to reduce motion.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-replay">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-replay.</note>
+      </notes>
+      <segment>
+        <source>Replay animation</source>
+        <target>Replay animation</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-scroll">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-scroll.</note>
+      </notes>
+      <segment>
+        <source>Parallax follows the page as you scroll. Replay previews the movement.</source>
+        <target>Parallax follows the page as you scroll. Replay previews the movement.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-timing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-timing.</note>
+      </notes>
+      <segment>
+        <source>Timing</source>
+        <target>Timing</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.motion-updated">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/motion-updated.</note>
+      </notes>
+      <segment>
+        <source>Animation updated.</source>
+        <target>Animation updated.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-downward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-downward.</note>
+      </notes>
+      <segment>
+        <source>Down</source>
+        <target>Down</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-leftward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-leftward.</note>
+      </notes>
+      <segment>
+        <source>Left</source>
+        <target>Left</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-rightward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-rightward.</note>
+      </notes>
+      <segment>
+        <source>Right</source>
+        <target>Right</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.move-upward">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/move-upward.</note>
+      </notes>
+      <segment>
+        <source>Up</source>
+        <target>Up</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.outline-keys">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/outline-keys.</note>
+      </notes>
+      <segment>
+        <source>Keyboard shortcuts</source>
+        <target>Keyboard shortcuts</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-only">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-only.</note>
+      </notes>
+      <segment>
+        <source>This page only</source>
+        <target>This page only</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-style-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-style-help.</note>
+      </notes>
+      <segment>
+        <source>Applies to this page, including new blocks. Styles set on individual blocks take priority.</source>
+        <target>Applies to this page, including new blocks. Styles set on individual blocks take priority.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-styles">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-styles.</note>
+      </notes>
+      <segment>
+        <source>Typography</source>
+        <target>Typography</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.page-styles-updated">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/page-styles-updated.</note>
+      </notes>
+      <segment>
+        <source>Page typography updated.</source>
+        <target>Page typography updated.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-add-footer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-add-footer.</note>
+      </notes>
+      <segment>
+        <source>Add to footer</source>
+        <target>Add to footer</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-add-header">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-add-header.</note>
+      </notes>
+      <segment>
+        <source>Add to header</source>
+        <target>Add to header</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-discard">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-discard.</note>
+      </notes>
+      <segment>
+        <source>Leave without the last edit</source>
+        <target>Leave without the last edit</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-done">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-done.</note>
+      </notes>
+      <segment>
+        <source>Back to page</source>
+        <target>Back to page</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-empty">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-empty.</note>
+      </notes>
+      <segment>
+        <source>Choose a layout on the canvas or add your first block here.</source>
+        <target>Choose a layout on the canvas or add your first block here.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-footer-starter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-footer-starter.</note>
+      </notes>
+      <segment>
+        <source>Copyright and link</source>
+        <target>Copyright and link</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-guide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-guide.</note>
+      </notes>
+      <segment>
+        <source>Shared across all pages</source>
+        <target>Shared across all pages</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-header-starter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-header-starter.</note>
+      </notes>
+      <segment>
+        <source>Site title and link</source>
+        <target>Site title and link</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-home">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-home.</note>
+      </notes>
+      <segment>
+        <source>Home</source>
+        <target>Home</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-invalid.</note>
+      </notes>
+      <segment>
+        <source>This edit could not be added to the website. Undo it or correct the block before leaving.</source>
+        <target>This edit could not be added to the website. Undo it or correct the block before leaving.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-one">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-one.</note>
+      </notes>
+      <segment>
+        <source>1 column</source>
+        <target>1 column</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-site-name">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-site-name.</note>
+      </notes>
+      <segment>
+        <source>Site name</source>
+        <target>Site name</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.region-unsupported">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/region-unsupported.</note>
+      </notes>
+      <segment>
+        <source>This website design requires a host that supports shared layouts.</source>
+        <target>This website design requires a host that supports shared layouts.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.selection-actions">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/selection-actions.</note>
+      </notes>
+      <segment>
+        <source>Edit selected block</source>
+        <target>Edit selected block</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.selection-add-after">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/selection-add-after.</note>
+      </notes>
+      <segment>
+        <source>Add after</source>
+        <target>Add after</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.selection-add-before">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/selection-add-before.</note>
+      </notes>
+      <segment>
+        <source>Add before</source>
+        <target>Add before</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.side-hide">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/side-hide.</note>
+      </notes>
+      <segment>
+        <source>Hide sidebar</source>
+        <target>Hide sidebar</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.side-show">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/side-show.</note>
+      </notes>
+      <segment>
+        <source>Show sidebar</source>
+        <target>Show sidebar</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-all">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-all.</note>
+      </notes>
+      <segment>
+        <source>Defaults for every page. Local choices take priority.</source>
+        <target>Defaults for every page. Local choices take priority.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-build-footer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-build-footer.</note>
+      </notes>
+      <segment>
+        <source>Build footer</source>
+        <target>Build footer</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-build-header">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-build-header.</note>
+      </notes>
+      <segment>
+        <source>Build header</source>
+        <target>Build header</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-builder">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-builder.</note>
+      </notes>
+      <segment>
+        <source>Builder</source>
+        <target>Builder</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-buttons">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-buttons.</note>
+      </notes>
+      <segment>
+        <source>Buttons</source>
+        <target>Buttons</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-cards">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-cards.</note>
+      </notes>
+      <segment>
+        <source>Cards</source>
+        <target>Cards</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-changed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-changed.</note>
+      </notes>
+      <segment>
+        <source>Website design changed</source>
+        <target>Website design changed</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-components">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-components.</note>
+      </notes>
+      <segment>
+        <source>Components</source>
+        <target>Components</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-add">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-add.</note>
+      </notes>
+      <segment>
+        <source>Add link</source>
+        <target>Add link</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-addresses">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-addresses.</note>
+      </notes>
+      <segment>
+        <source>Use a path like /news, a section like #contact or a full HTTPS address.</source>
+        <target>Use a path like /news, a section like #contact or a full HTTPS address.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-advanced">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-advanced.</note>
+      </notes>
+      <segment>
+        <source>Text and alignment</source>
+        <target>Text and alignment</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-align">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-align.</note>
+      </notes>
+      <segment>
+        <source>Alignment</source>
+        <target>Alignment</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-auto">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-auto.</note>
+      </notes>
+      <segment>
+        <source>Auto</source>
+        <target>Auto</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-background">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-background.</note>
+      </notes>
+      <segment>
+        <source>Background</source>
+        <target>Background</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-border">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-border.</note>
+      </notes>
+      <segment>
+        <source>Border color</source>
+        <target>Border color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-border-style">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-border-style.</note>
+      </notes>
+      <segment>
+        <source>Border style</source>
+        <target>Border style</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-both">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-both.</note>
+      </notes>
+      <segment>
+        <source>Both</source>
+        <target>Both</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-bottom">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-bottom.</note>
+      </notes>
+      <segment>
+        <source>Footer</source>
+        <target>Footer</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-button">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-button.</note>
+      </notes>
+      <segment>
+        <source>Button</source>
+        <target>Button</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-capitalize">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-capitalize.</note>
+      </notes>
+      <segment>
+        <source>Capitalize words</source>
+        <target>Capitalize words</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-case">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-case.</note>
+      </notes>
+      <segment>
+        <source>Text case</source>
+        <target>Text case</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-center">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-center.</note>
+      </notes>
+      <segment>
+        <source>Center</source>
+        <target>Center</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-chrome">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-chrome.</note>
+      </notes>
+      <segment>
+        <source>Appearance</source>
+        <target>Appearance</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-collapse">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-collapse.</note>
+      </notes>
+      <segment>
+        <source>Collapse</source>
+        <target>Collapse</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-colors">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-colors.</note>
+      </notes>
+      <segment>
+        <source>Colors</source>
+        <target>Colors</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-corners">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-corners.</note>
+      </notes>
+      <segment>
+        <source>Corner radius (px)</source>
+        <target>Corner radius (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-dashed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-dashed.</note>
+      </notes>
+      <segment>
+        <source>Dashed</source>
+        <target>Dashed</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-divider">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-divider.</note>
+      </notes>
+      <segment>
+        <source>Divider</source>
+        <target>Divider</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-dotted">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-dotted.</note>
+      </notes>
+      <segment>
+        <source>Dotted</source>
+        <target>Dotted</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-edges">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-edges.</note>
+      </notes>
+      <segment>
+        <source>Borders and shadow</source>
+        <target>Borders and shadow</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-end">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-end.</note>
+      </notes>
+      <segment>
+        <source>End</source>
+        <target>End</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-footer">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-footer.</note>
+      </notes>
+      <segment>
+        <source>Text above footer blocks</source>
+        <target>Text above footer blocks</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-gap-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-gap-help.</note>
+      </notes>
+      <segment>
+        <source>The gap separates columns, grid items and stacked blocks.</source>
+        <target>The gap separates columns, grid items and stacked blocks.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-header">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-header.</note>
+      </notes>
+      <segment>
+        <source>Text above header blocks</source>
+        <target>Text above header blocks</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-heading">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-heading.</note>
+      </notes>
+      <segment>
+        <source>Heading</source>
+        <target>Heading</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-invalid.</note>
+      </notes>
+      <segment>
+        <source>Enter plain text without angle brackets.</source>
+        <target>Enter plain text without angle brackets.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-label">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-label.</note>
+      </notes>
+      <segment>
+        <source>Link text</source>
+        <target>Link text</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-limit">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-limit.</note>
+      </notes>
+      <segment>
+        <source>You can add up to 32 items.</source>
+        <target>You can add up to 32 items.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-link">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-link.</note>
+      </notes>
+      <segment>
+        <source>Link</source>
+        <target>Link</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-links">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-links.</note>
+      </notes>
+      <segment>
+        <source>Link color</source>
+        <target>Link color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-lower">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-lower.</note>
+      </notes>
+      <segment>
+        <source>Lowercase</source>
+        <target>Lowercase</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-menu">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-menu.</note>
+      </notes>
+      <segment>
+        <source>Menu location</source>
+        <target>Menu location</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-mobile">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-mobile.</note>
+      </notes>
+      <segment>
+        <source>Mobile menu</source>
+        <target>Mobile menu</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-module-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-module-help.</note>
+      </notes>
+      <segment>
+        <source>Changes to an item shown in both places affect the header and footer. Use blocks for new content.</source>
+        <target>Changes to an item shown in both places affect the header and footer. Use blocks for new content.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-motion">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-motion.</note>
+      </notes>
+      <segment>
+        <source>These settings apply to blocks with an animation. Only slide and parallax use movement.</source>
+        <target>These settings apply to blocks with an animation. Only slide and parallax use movement.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-no-menu">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-no-menu.</note>
+      </notes>
+      <segment>
+        <source>Add a link to choose where the menu appears.</source>
+        <target>Add a link to choose where the menu appears.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-padding">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-padding.</note>
+      </notes>
+      <segment>
+        <source>Inner spacing (px)</source>
+        <target>Inner spacing (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-position">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-position.</note>
+      </notes>
+      <segment>
+        <source>Show in</source>
+        <target>Show in</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-shadow">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-shadow.</note>
+      </notes>
+      <segment>
+        <source>Shadow</source>
+        <target>Shadow</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-soft">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-soft.</note>
+      </notes>
+      <segment>
+        <source>Soft</source>
+        <target>Soft</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-solid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-solid.</note>
+      </notes>
+      <segment>
+        <source>Solid</source>
+        <target>Solid</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-spacing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-spacing.</note>
+      </notes>
+      <segment>
+        <source>Layout gap (px)</source>
+        <target>Layout gap (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-spacing-title">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-spacing-title.</note>
+      </notes>
+      <segment>
+        <source>Spacing</source>
+        <target>Spacing</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-start">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-start.</note>
+      </notes>
+      <segment>
+        <source>Start</source>
+        <target>Start</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-strong">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-strong.</note>
+      </notes>
+      <segment>
+        <source>Strong</source>
+        <target>Strong</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-text">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-text.</note>
+      </notes>
+      <segment>
+        <source>Text</source>
+        <target>Text</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-thickness">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-thickness.</note>
+      </notes>
+      <segment>
+        <source>Border width (px)</source>
+        <target>Border width (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-top">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-top.</note>
+      </notes>
+      <segment>
+        <source>Header</source>
+        <target>Header</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-tracking">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-tracking.</note>
+      </notes>
+      <segment>
+        <source>Letter spacing (px)</source>
+        <target>Letter spacing (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-upper">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-upper.</note>
+      </notes>
+      <segment>
+        <source>Uppercase</source>
+        <target>Uppercase</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-url">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-url.</note>
+      </notes>
+      <segment>
+        <source>Destination</source>
+        <target>Destination</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-width">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-width.</note>
+      </notes>
+      <segment>
+        <source>Max width (px)</source>
+        <target>Max width (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-control-wrap">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-control-wrap.</note>
+      </notes>
+      <segment>
+        <source>Wrap links</source>
+        <target>Wrap links</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-current">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-current.</note>
+      </notes>
+      <segment>
+        <source>Edit current page</source>
+        <target>Edit current page</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-current-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-current-hint.</note>
+      </notes>
+      <segment>
+        <source>Typography for this page</source>
+        <target>Typography for this page</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-design-file">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-design-file.</note>
+      </notes>
+      <segment>
+        <source>Website design file</source>
+        <target>Website design file</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-download">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-download.</note>
+      </notes>
+      <segment>
+        <source>Download website design</source>
+        <target>Download website design</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-draft">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-draft.</note>
+      </notes>
+      <segment>
+        <source>Unsaved website changes</source>
+        <target>Unsaved website changes</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-failed">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-failed.</note>
+      </notes>
+      <segment>
+        <source>Save failed. Your website changes are still in this draft.</source>
+        <target>Save failed. Your website changes are still in this draft.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-forms">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-forms.</note>
+      </notes>
+      <segment>
+        <source>Forms</source>
+        <target>Forms</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-general">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-general.</note>
+      </notes>
+      <segment>
+        <source>General</source>
+        <target>General</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-global">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-global.</note>
+      </notes>
+      <segment>
+        <source>Global colors and spacing</source>
+        <target>Global colors and spacing</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-import">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-import.</note>
+      </notes>
+      <segment>
+        <source>Import website design</source>
+        <target>Import website design</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-invalid.</note>
+      </notes>
+      <segment>
+        <source>Could not open this design. Choose a valid Studio site style JSON file.</source>
+        <target>Could not open this design. Choose a valid Studio site style JSON file.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-layout">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-layout.</note>
+      </notes>
+      <segment>
+        <source>Layout</source>
+        <target>Layout</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-layout-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-layout-hint.</note>
+      </notes>
+      <segment>
+        <source>Header, footer and width</source>
+        <target>Header, footer and width</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-loaded">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-loaded.</note>
+      </notes>
+      <segment>
+        <source>Website design imported.</source>
+        <target>Website design imported.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-menus">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-menus.</note>
+      </notes>
+      <segment>
+        <source>Menus</source>
+        <target>Menus</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-menus-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-menus-hint.</note>
+      </notes>
+      <segment>
+        <source>Manage navigation links</source>
+        <target>Manage navigation links</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-motion">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-motion.</note>
+      </notes>
+      <segment>
+        <source>Animations</source>
+        <target>Animations</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-navigation">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-navigation.</note>
+      </notes>
+      <segment>
+        <source>Navigation</source>
+        <target>Navigation</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-no-pages">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-no-pages.</note>
+      </notes>
+      <segment>
+        <source>No pages found. Try another name.</source>
+        <target>No pages found. Try another name.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-pages">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-pages.</note>
+      </notes>
+      <segment>
+        <source>Pages</source>
+        <target>Pages</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-pages-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-pages-hint.</note>
+      </notes>
+      <segment>
+        <source>Switch pages</source>
+        <target>Switch pages</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-redo">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-redo.</note>
+      </notes>
+      <segment>
+        <source>Redo website change</source>
+        <target>Redo website change</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-region-info">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-region-info.</note>
+      </notes>
+      <segment>
+        <source>Arrange sections, columns and blocks once for every page.</source>
+        <target>Arrange sections, columns and blocks once for every page.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-reset">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-reset.</note>
+      </notes>
+      <segment>
+        <source>Reset website design</source>
+        <target>Reset website design</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-reset-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-reset-hint.</note>
+      </notes>
+      <segment>
+        <source>Remove shared styles, header, footer and menus. Page content stays in place.</source>
+        <target>Remove shared styles, header, footer and menus. Page content stays in place.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-save">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-save.</note>
+      </notes>
+      <segment>
+        <source>Save website design</source>
+        <target>Save website design</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-saved">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-saved.</note>
+      </notes>
+      <segment>
+        <source>Website design up to date</source>
+        <target>Website design up to date</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-saving">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-saving.</note>
+      </notes>
+      <segment>
+        <source>Saving website design…</source>
+        <target>Saving website design…</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-search">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-search.</note>
+      </notes>
+      <segment>
+        <source>Search pages</source>
+        <target>Search pages</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-settings">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-settings.</note>
+      </notes>
+      <segment>
+        <source>Settings</source>
+        <target>Settings</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-settings-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-settings-hint.</note>
+      </notes>
+      <segment>
+        <source>Import, export or reset</source>
+        <target>Import, export or reset</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-shared-items">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-shared-items.</note>
+      </notes>
+      <segment>
+        <source>Shared items</source>
+        <target>Shared items</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-style">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-style.</note>
+      </notes>
+      <segment>
+        <source>Style</source>
+        <target>Style</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-style-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-style-hint.</note>
+      </notes>
+      <segment>
+        <source>Fonts, colors and effects</source>
+        <target>Fonts, colors and effects</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-templates">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-templates.</note>
+      </notes>
+      <segment>
+        <source>Templates</source>
+        <target>Templates</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-templates-hint">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-templates-hint.</note>
+      </notes>
+      <segment>
+        <source>Insert a ready-made layout</source>
+        <target>Insert a ready-made layout</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-typography">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-typography.</note>
+      </notes>
+      <segment>
+        <source>Typography</source>
+        <target>Typography</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-undo">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-undo.</note>
+      </notes>
+      <segment>
+        <source>Undo website change</source>
+        <target>Undo website change</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.site-website">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/site-website.</note>
+      </notes>
+      <segment>
+        <source>Website</source>
+        <target>Website</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.size-roles">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/size-roles.</note>
+      </notes>
+      <segment>
+        <source>Theme size roles</source>
+        <target>Theme size roles</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.stack-block">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/stack-block.</note>
+      </notes>
+      <segment>
+        <source>One below another</source>
+        <target>One below another</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.stack-flow">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/stack-flow.</note>
+      </notes>
+      <segment>
+        <source>Arrange blocks</source>
+        <target>Arrange blocks</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.stack-inline">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/stack-inline.</note>
+      </notes>
+      <segment>
+        <source>Side by side</source>
+        <target>Side by side</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.style-headings">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/style-headings.</note>
+      </notes>
+      <segment>
+        <source>Headings</source>
+        <target>Headings</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.style-other-text">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/style-other-text.</note>
+      </notes>
+      <segment>
+        <source>Other text</source>
+        <target>Other text</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.style-page">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/style-page.</note>
+      </notes>
+      <segment>
+        <source>Page</source>
+        <target>Page</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-body">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-body.</note>
+      </notes>
+      <segment>
+        <source>Body</source>
+        <target>Body</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-bold">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-bold.</note>
+      </notes>
+      <segment>
+        <source>Bold</source>
+        <target>Bold</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-classic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-classic.</note>
+      </notes>
+      <segment>
+        <source>Times New Roman</source>
+        <target>Times New Roman</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-clear">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-clear.</note>
+      </notes>
+      <segment>
+        <source>Use theme color</source>
+        <target>Use theme color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-color.</note>
+      </notes>
+      <segment>
+        <source>Text color</source>
+        <target>Text color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-decoration">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-decoration.</note>
+      </notes>
+      <segment>
+        <source>Decoration</source>
+        <target>Decoration</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-font">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-font.</note>
+      </notes>
+      <segment>
+        <source>Font</source>
+        <target>Font</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-heading">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-heading.</note>
+      </notes>
+      <segment>
+        <source>Text style</source>
+        <target>Text style</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-hex">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-hex.</note>
+      </notes>
+      <segment>
+        <source>Hex color</source>
+        <target>Hex color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-invalid">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-invalid.</note>
+      </notes>
+      <segment>
+        <source>Use a hex color such as #2670CA.</source>
+        <target>Use a hex color such as #2670CA.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-italic">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-italic.</note>
+      </notes>
+      <segment>
+        <source>Italic</source>
+        <target>Italic</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-link">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-link.</note>
+      </notes>
+      <segment>
+        <source>Font, color &amp; decoration</source>
+        <target>Font, color &amp; decoration</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-medium">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-medium.</note>
+      </notes>
+      <segment>
+        <source>Medium</source>
+        <target>Medium</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-mono">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-mono.</note>
+      </notes>
+      <segment>
+        <source>Monospace</source>
+        <target>Monospace</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-none">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-none.</note>
+      </notes>
+      <segment>
+        <source>None</source>
+        <target>None</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-normal">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-normal.</note>
+      </notes>
+      <segment>
+        <source>Normal</source>
+        <target>Normal</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-overline">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-overline.</note>
+      </notes>
+      <segment>
+        <source>Overline</source>
+        <target>Overline</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-regular">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-regular.</note>
+      </notes>
+      <segment>
+        <source>Regular</source>
+        <target>Regular</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-reset">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-reset.</note>
+      </notes>
+      <segment>
+        <source>Reset</source>
+        <target>Reset</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-sans">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-sans.</note>
+      </notes>
+      <segment>
+        <source>Arial</source>
+        <target>Arial</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-serif">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-serif.</note>
+      </notes>
+      <segment>
+        <source>Georgia</source>
+        <target>Georgia</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-strike">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-strike.</note>
+      </notes>
+      <segment>
+        <source>Strikethrough</source>
+        <target>Strikethrough</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-style">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-style.</note>
+      </notes>
+      <segment>
+        <source>Style</source>
+        <target>Style</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-summary">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-summary.</note>
+      </notes>
+      <segment>
+        <source>Summary</source>
+        <target>Summary</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-system">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-system.</note>
+      </notes>
+      <segment>
+        <source>System UI</source>
+        <target>System UI</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-theme">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-theme.</note>
+      </notes>
+      <segment>
+        <source>Theme</source>
+        <target>Theme</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-title">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-title.</note>
+      </notes>
+      <segment>
+        <source>Title</source>
+        <target>Title</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-underline">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-underline.</note>
+      </notes>
+      <segment>
+        <source>Underline</source>
+        <target>Underline</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-updated">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-updated.</note>
+      </notes>
+      <segment>
+        <source>Text style updated.</source>
+        <target>Text style updated.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.text-style-weight">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/text-style-weight.</note>
+      </notes>
+      <segment>
+        <source>Weight</source>
+        <target>Weight</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-appearance">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-appearance.</note>
+      </notes>
+      <segment>
+        <source>Size and weight</source>
+        <target>Size and weight</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-base">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-base.</note>
+      </notes>
+      <segment>
+        <source>Base style</source>
+        <target>Base style</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-browse">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-browse.</note>
+      </notes>
+      <segment>
+        <source>Browse fonts</source>
+        <target>Browse fonts</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-bullet">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-bullet.</note>
+      </notes>
+      <segment>
+        <source>Bullet</source>
+        <target>Bullet</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-custom">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-custom.</note>
+      </notes>
+      <segment>
+        <source>Custom</source>
+        <target>Custom</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-custom-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-custom-color.</note>
+      </notes>
+      <segment>
+        <source>Custom color</source>
+        <target>Custom color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-default">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-default.</note>
+      </notes>
+      <segment>
+        <source>Default</source>
+        <target>Default</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-edit">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-edit.</note>
+      </notes>
+      <segment>
+        <source>Edit global typography</source>
+        <target>Edit global typography</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-empty">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-empty.</note>
+      </notes>
+      <segment>
+        <source>No matching fonts.</source>
+        <target>No matching fonts.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-faces">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-faces.</note>
+      </notes>
+      <segment>
+        <source>Fonts must be installed or supplied by your site. The preview uses the same fallback as the page.</source>
+        <target>Fonts must be installed or supplied by your site. The preview uses the same fallback as the page.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-gap">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-gap.</note>
+      </notes>
+      <segment>
+        <source>Gap (px)</source>
+        <target>Gap (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-height">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-height.</note>
+      </notes>
+      <segment>
+        <source>Line height</source>
+        <target>Line height</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-length">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-length.</note>
+      </notes>
+      <segment>
+        <source>Length (%)</source>
+        <target>Length (%)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-letter">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-letter.</note>
+      </notes>
+      <segment>
+        <source>Letter spacing (px)</source>
+        <target>Letter spacing (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-level">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-level.</note>
+      </notes>
+      <segment>
+        <source>Text level</source>
+        <target>Text level</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-levels">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-levels.</note>
+      </notes>
+      <segment>
+        <source>Each heading level</source>
+        <target>Each heading level</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-line">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-line.</note>
+      </notes>
+      <segment>
+        <source>Line</source>
+        <target>Line</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-mobile">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-mobile.</note>
+      </notes>
+      <segment>
+        <source>Mobile (px)</source>
+        <target>Mobile (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-reset-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-reset-color.</note>
+      </notes>
+      <segment>
+        <source>Clear color override</source>
+        <target>Clear color override</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-roles">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-roles.</note>
+      </notes>
+      <segment>
+        <source>Default applies across the site. Choose Secondary or Tertiary on individual blocks.</source>
+        <target>Default applies across the site. Choose Secondary or Tertiary on individual blocks.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-rule">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-rule.</note>
+      </notes>
+      <segment>
+        <source>Line and bullet</source>
+        <target>Line and bullet</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-rule-color">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-rule-color.</note>
+      </notes>
+      <segment>
+        <source>Line color</source>
+        <target>Line color</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-rule-help">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-rule-help.</note>
+      </notes>
+      <segment>
+        <source>Line fills the space beside the text. Center the text for a line on both sides. Bullet adds a vertical bar.</source>
+        <target>Line fills the space beside the text. Center the text for a line on both sides. Bullet adds a vertical bar.</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-search">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-search.</note>
+      </notes>
+      <segment>
+        <source>Search fonts</source>
+        <target>Search fonts</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-secondary">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-secondary.</note>
+      </notes>
+      <segment>
+        <source>Secondary</source>
+        <target>Secondary</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-site">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-site.</note>
+      </notes>
+      <segment>
+        <source>Site</source>
+        <target>Site</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-size">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-size.</note>
+      </notes>
+      <segment>
+        <source>Size (px)</source>
+        <target>Size (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-spacing">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-spacing.</note>
+      </notes>
+      <segment>
+        <source>Spacing and screen sizes</source>
+        <target>Spacing and screen sizes</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-tablet">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-tablet.</note>
+      </notes>
+      <segment>
+        <source>Tablet (px)</source>
+        <target>Tablet (px)</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-tertiary">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-tertiary.</note>
+      </notes>
+      <segment>
+        <source>Tertiary</source>
+        <target>Tertiary</target>
+      </segment>
+    </unit>
+    <unit id="core.studio.shell.type-width">
+      <notes>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.22 authoring message studio.shell/type-width.</note>
+      </notes>
+      <segment>
+        <source>Thickness (px)</source>
+        <target>Thickness (px)</target>
       </segment>
     </unit>
   </file>

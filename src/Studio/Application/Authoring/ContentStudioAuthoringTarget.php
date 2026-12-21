@@ -46,6 +46,7 @@ final readonly class ContentStudioAuthoringTarget
      * @param  ?string                $modelRevision  Exact projected Content Model revision, when selected.
      * @param  ?string                $entryId        Exact projected Entry ID while editing.
      * @param  ?string                $entryRevision  Exact projected Entry revision while editing.
+     * @param  bool                   $sitePage      True for an attached native page layout.
      * @param  string                 $returnPath     Server-derived path back to the originating editor.
      *
      * @since  2.0.0
@@ -58,6 +59,7 @@ final readonly class ContentStudioAuthoringTarget
         public ?string $entryId,
         public ?string $entryRevision,
         public string $returnPath,
+        public bool $sitePage = false,
     ) {
     }
 

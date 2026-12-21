@@ -1,4 +1,5 @@
 import './styles.css';
+import { setupEditPage } from './edit-page';
 import '../interface-standard/kis-tabs';
 import '../interface-standard/kis-master-detail';
 import '../interface-standard/kis-drawer';
@@ -54,3 +55,4 @@ if (documentNav && documentSections.length > 0 && 'IntersectionObserver' in wind
 
 setupCopyValues();
 setupValidationReveal();
+setupEditPage();

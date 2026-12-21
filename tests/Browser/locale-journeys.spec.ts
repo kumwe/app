@@ -7,7 +7,6 @@ import {
   expectOperableControl,
   signInAdministrator,
 } from './support/locale-qualification';
-import { preferStructuredContentForm } from './support/studio-authoring';
 
 /**
  * Two `P7-E` archetype task journeys completed in a language other than the source (V2-LNG-010, PL-G).
@@ -78,12 +77,11 @@ async function expectAlignedLabels(page: Page, root: string): Promise<void> {
 test.describe('German content authoring', () => {
   test.use({ locale: browserLocales.de, extraHTTPHeaders: { 'Accept-Language': 'de' } });
 
-  test('an editor drafts and finds content entirely in German', async ({ page, context }, testInfo) => {
+  test('an editor drafts and finds content entirely in German', async ({ page }, testInfo) => {
     test.setTimeout(120_000);
-    await preferStructuredContentForm(context);
     await signInAdministrator(page, 'de');
 
-    await page.goto('/administrator/content/new');
+    await page.goto('/administrator/content/new?surface=form');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
     await expect(page.getByRole('heading', { level: 1, name: message('de', 'core.administrator.content_form.create_content') }))
       .toBeVisible();
@@ -109,6 +107,7 @@ test.describe('German content authoring', () => {
     await expectOperableControl(createDraft, 'create draft');
     await createDraft.click();
     await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
+    await page.locator('[data-studio-surface-toggle]').click();
     await expect(page.locator('main input[name="title"]')).toHaveValue(title);
     await expect(page.getByRole('status').filter({
       hasText: message('de', 'core.administrator.content_form.changes_are_saved_when_you_submit'),

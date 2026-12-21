@@ -18,8 +18,10 @@ the exact commit and packages in each candidate.
 
 - Guarantee an upgrade path from stable `2.0.0`. Earlier builds remain best effort and may
   require a fresh installation. Keep testing migrations on populated sites.
-- Continue Studio usability work upstream. Keep the current App integration in place until
-  the product owner selects the next editor release.
+- Open Studio beta.22 by default from Content New and Edit. Authorized editors can also open
+  the current item with Edit Page on the public site.
+- Install editable Studio layouts for the 28 documentation pages, including their nested Content
+  fields, media, links and section anchors. Render the accepted design in preview and on the website.
 
 ### Security
 

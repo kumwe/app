@@ -61,6 +61,7 @@ const catalog = {
   release: release.release,
   coreLayout,
   layoutDefinitions,
+  productionDefinitions: createCoreProductionBlockDefinitions(),
   blocks: [
     ...createCoreProductionBlockDefinitions().filter(({ type }) => !isCoreLayoutBlockType(type)),
     ...layoutDefinitions,

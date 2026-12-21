@@ -304,9 +304,11 @@ final class ContentStudioAuthoringCatalogTest extends TestCase
         foreach ($record['blocks'] as $index => $block) {
             if (($block['type'] ?? null) === 'studio.core/section') {
                 $record['blocks'][$index]['version'] = '9.9.9';
-                foreach ($record['layoutDefinitions'] as $position => $definition) {
-                    if ($definition['type'] === 'studio.core/section') {
-                        $record['layoutDefinitions'][$position]['version'] = '9.9.9';
+                foreach (['layoutDefinitions', 'productionDefinitions'] as $family) {
+                    foreach ($record[$family] as $position => $definition) {
+                        if ($definition['type'] === 'studio.core/section') {
+                            $record[$family][$position]['version'] = '9.9.9';
+                        }
                     }
                 }
                 $drifted = true;

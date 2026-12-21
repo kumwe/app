@@ -19,9 +19,11 @@ import '../interface-standard/kis-drawer';
 import { setupCopyValues } from '../interface-standard/copy-value';
 import { setupValidationReveal } from '../interface-standard/reveal-validation';
 import { setupAppearance } from '../interface-standard/appearance';
+import { rememberSiteEditAccess } from '../interface-standard/site-edit-links';
 
 document.documentElement.classList.add('js');
 setupAppearance();
+rememberSiteEditAccess(document.querySelector('[data-administrator-shell][data-site-edit-links]') !== null);
 
 const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 

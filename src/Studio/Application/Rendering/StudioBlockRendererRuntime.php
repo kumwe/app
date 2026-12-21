@@ -252,14 +252,27 @@ final readonly class StudioBlockRendererRuntime
                 new FragmentStudioPreviewBlockRenderer($implementation, $viewport ?? 'expanded'),
             );
         }
-        foreach ($this->catalog?->blockCoordinates() ?? [] as $coordinate) {
+        // The native website palette and the hosted Content-field palette give the four layout
+        // types different slot contracts. Register both at their exact, distinct revisions.
+        $coordinates = $this->catalog?->blockCoordinates() ?? [];
+        foreach (StudioLayoutBlockRenderer::BLOCK_TYPES as $type) {
+            $definition = $this->catalog?->productionDefinitions[$type] ?? null;
+            if ($definition !== null && is_string($definition->version) && is_string($definition->revision)) {
+                $coordinates[] = new BlockCoordinate($type, $definition->version, $definition->revision);
+            }
+        }
+        foreach ($coordinates as $coordinate) {
             if ($registry->supports($coordinate)) {
                 continue;
             }
             $renderer = $registry->draftRendererFor($coordinate->type, $coordinate->version);
-            if ($renderer !== null) {
-                $registry->register($coordinate, $renderer);
+            if ($renderer === null) {
+                continue;
             }
+            if (StudioPageBlockRenderer::supports($coordinate->type)) {
+                $renderer = new StudioPageBlockRenderer($renderer);
+            }
+            $registry->register($coordinate, $renderer);
         }
 
         return $registry;

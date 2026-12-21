@@ -83,15 +83,27 @@ final readonly class ContentStudioAuthoringCatalog
     /**
      * Every exact block lock a contextual session offers, in type order.
      *
+     * @param   bool  $sitePage  Use Studio's production sections and their native child blocks.
+     *
      * @return  list<stdClass>  `{type, version, revision}` locks.
      *
      * @throws  LogicException  When an App block reuses a first-party type at another coordinate.
      *
      * @since   2.0.0
      */
-    public function blockLocks(): array
+    public function blockLocks(bool $sitePage = false): array
     {
-        return array_values($this->sessionLocks($this->projection()->blockLocks));
+        $locks = $this->sessionLocks($this->projection()->blockLocks);
+        if ($sitePage) {
+            // Native sections take the production palette. Hosted sections instead accept App field blocks.
+            foreach ($this->core->productionDefinitions as $type => $block) {
+                $locks[$type] = (object) [
+                    'type' => $type, 'version' => $block->version, 'revision' => $block->revision,
+                ];
+            }
+        }
+
+        return array_values($locks);
     }
 
     /**
@@ -144,13 +156,25 @@ final readonly class ContentStudioAuthoringCatalog
      * reusable type's stored Blueprint may only compose blocks the App's trusted renderer runtime renders:
      * a published composition is refused rather than silently degraded when a block has no renderer.
      *
+     * @param   bool  $sitePage  Check the locks for a native website layout.
+     *
      * @return  list<stdClass>  Exact `{type, version, revision}` locks with a live renderer.
      *
      * @since   2.0.0
      */
-    public function renderableBlockLocks(): array
+    public function renderableBlockLocks(bool $sitePage = false): array
     {
-        return $this->projection()->blockLocks;
+        $registry = $this->runtime->registry();
+
+        return array_values(array_filter(
+            $this->blockLocks($sitePage),
+            static fn (stdClass $lock): bool => is_string($lock->type)
+                && is_string($lock->version)
+                && is_string($lock->revision)
+                && $registry->supports(
+                    new \Kumwe\Producer\Render\BlockCoordinate($lock->type, $lock->version, $lock->revision),
+                ),
+        ));
     }
 
     /**
@@ -214,7 +238,9 @@ final readonly class ContentStudioAuthoringCatalog
             throw new LogicException('The saved Blueprint block locks are unavailable.');
         }
         $projection = $this->projection();
-        $session = $this->sessionLocks($projection->blockLocks);
+        $sitePage = \Kumwe\App\Studio\Application\Composition\StudioContentCompositionService::sitePage($blueprint);
+        $session = array_column($this->blockLocks($sitePage), null, 'type');
+        $renderable = array_column($this->renderableBlockLocks($sitePage), null, 'type');
         $issues = [];
         foreach ($blocks as $lock) {
             if (
@@ -234,7 +260,7 @@ final readonly class ContentStudioAuthoringCatalog
                 $known === null => 'unavailable',
                 $version !== $known->version => 'version',
                 $revision !== $known->revision => 'revision',
-                !isset($projection->blockRenderers[$type]) => 'renderer',
+                !isset($renderable[$type]) => 'renderer',
                 ($lock->integrity ?? null) !== ($session[$type]->integrity ?? null) => 'integrity',
                 default => null,
             };
@@ -259,11 +285,14 @@ final readonly class ContentStudioAuthoringCatalog
      * contribution's labels by their default text, so the App's own field blocks and pattern are shipped with
      * that text in the interface locale; extension documents keep the text their owner declared.
      *
+     * @param   ?ContentStudioTargetBinding  $binding   Admitted field adapters for this target.
+     * @param   bool                         $sitePage  Omit patterns that require hosted section locks.
+     *
      * @return  list<stdClass>  Canonical block definitions, patterns and admitted adapters in identity order.
      *
      * @since   2.0.0
      */
-    public function contributionPayloads(?ContentStudioTargetBinding $binding = null): array
+    public function contributionPayloads(?ContentStudioTargetBinding $binding = null, bool $sitePage = false): array
     {
         $payloads = [];
         foreach ($binding->fieldAdapters ?? [] as $adapter) {
@@ -278,7 +307,7 @@ final readonly class ContentStudioAuthoringCatalog
                 }
                 continue;
             }
-            if ($kind === 'pattern') {
+            if ($kind === 'pattern' && !$sitePage) {
                 $id = $document->id ?? null;
                 if (is_string($id) && !$this->core->hasPattern($id)) {
                     $payloads['pattern' . "\0" . $id] = $this->localized($document);
@@ -293,17 +322,20 @@ final readonly class ContentStudioAuthoringCatalog
     /**
      * The exact contribution dependencies the Content authoring target declares.
      *
+     * @param   ?ContentStudioTargetBinding  $binding   Admitted extension owner or null for core.
+     * @param   bool                         $sitePage  Require only the payloads used by native pages.
+     *
      * @return  list<stdClass>  Schema-valid contribution dependencies, all required.
      *
      * @throws  LogicException  When a child type named by the layout options cannot be resolved.
      *
      * @since   2.0.0
      */
-    public function contributionDependencies(?ContentStudioTargetBinding $binding = null): array
+    public function contributionDependencies(?ContentStudioTargetBinding $binding = null, bool $sitePage = false): array
     {
         $dependencies = [];
         $blockTypes = [];
-        foreach ($this->contributionPayloads($binding) as $payload) {
+        foreach ($this->contributionPayloads($binding, $sitePage) as $payload) {
             $kind = $payload->kind;
             $id = $kind === 'block-definition' ? $payload->type : $payload->id;
             $version = $payload->version ?? null;
@@ -331,16 +363,19 @@ final readonly class ContentStudioAuthoringCatalog
     /**
      * The immutable generation label binding the bundle and locks the session was opened with.
      *
+     * @param   ?ContentStudioTargetBinding  $binding   Owner whose adapters enter the generation.
+     * @param   bool                         $sitePage  Bind the generation to the native page catalogue.
+     *
      * @return  string  Stable label that changes whenever a lock or payload changes.
      *
      * @since   2.0.0
      */
-    public function contributionGeneration(?ContentStudioTargetBinding $binding = null): string
+    public function contributionGeneration(?ContentStudioTargetBinding $binding = null, bool $sitePage = false): string
     {
         return 'contributions-' . substr(hash('sha256', CanonicalJson::stringify((object) [
-            'blocks' => $this->blockLocks(),
-            'coreLayout' => $this->core->coreLayout,
-            'payloads' => $this->contributionPayloads($binding),
+            'blocks' => $this->blockLocks($sitePage),
+            'coreLayout' => $sitePage ? null : $this->core->coreLayout,
+            'payloads' => $this->contributionPayloads($binding, $sitePage),
             'release' => $this->core->release,
         ])), 0, 24);
     }
@@ -348,17 +383,24 @@ final readonly class ContentStudioAuthoringCatalog
     /**
      * The Content authoring target declaration bound to this catalog.
      *
-     * @param   ?ContentStudioTargetBinding  $binding  Admitted owner or null for core.
+     * @param   ?ContentStudioTargetBinding  $binding   Admitted owner or null for core.
+     * @param   bool                         $sitePage  Limit this page's layout and values to item saves.
      *
      * @return  stdClass  Schema-valid `authoring-target` declaration.
      *
      * @since   2.0.0
      */
-    public function declaration(?ContentStudioTargetBinding $binding = null): stdClass
+    public function declaration(?ContentStudioTargetBinding $binding = null, bool $sitePage = false): stdClass
     {
         $target = $binding?->declaration() ?? ContentStudioAuthoringDocuments::declaration();
-        $target->contributionDependencies = $this->contributionDependencies($binding);
-        $target->coreLayout = $this->core->coreLayout;
+        $target->contributionDependencies = $this->contributionDependencies($binding, $sitePage);
+        if ($sitePage) {
+            // The row-specific fields describe this entry only. Never publish them as a shared Content type.
+            $target->modes = ['blueprint', 'content'];
+            $target->saveOutcomes = ['save-item'];
+        } else {
+            $target->coreLayout = $this->core->coreLayout;
+        }
 
         return $target;
     }

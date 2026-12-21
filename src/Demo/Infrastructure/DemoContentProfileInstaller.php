@@ -45,6 +45,7 @@ final readonly class DemoContentProfileInstaller
      * @param  SiteSettings        $settings      Canonical settings document service.
      * @param  DemoProfileLedger   $ledger        Stable fixture mapping and divergence baseline.
      * @param  TransactionManager  $transactions  Atomic service-mutation and provenance boundary.
+     * @param  ?DemoStudioPage     $studio        Per-entry visual layout installer when Studio is available.
      *
      * @since  2.0.0
      */
@@ -54,6 +55,7 @@ final readonly class DemoContentProfileInstaller
         private SiteSettings $settings,
         private DemoProfileLedger $ledger,
         private TransactionManager $transactions,
+        private ?DemoStudioPage $studio = null,
     ) {
     }
 
@@ -74,9 +76,13 @@ final readonly class DemoContentProfileInstaller
         $pages = $this->pageIndex($manifest);
         $baselinePages = $this->pageIndex($placeholder);
         $pageIds = [];
+        $layouts = [];
         foreach ($pages as $fixtureKey => $page) {
             $result = $this->reconcilePage($context, $fixtureKey, $page, $baselinePages[$fixtureKey] ?? null);
             $pageIds[$fixtureKey] = $result['record']->entry->id();
+            if (!$result['preserved'] && ($manifest['profile'] ?? null) === 'documentation') {
+                $layouts[] = $result['record'];
+            }
             if ($result['preserved']) {
                 $messages[] = sprintf('Preserved customized demo page %s.', $fixtureKey);
             }
@@ -98,6 +104,10 @@ final readonly class DemoContentProfileInstaller
             throw new RuntimeException('A site-content profile must retain the managed primary menu.');
         }
         $this->reconcileSettings($context, $manifest, $placeholder, $pageIds, $messages);
+        // Resolve the theme lock against the installed settings, including palette and navigation.
+        foreach ($layouts as $record) {
+            $this->studio?->install($context, $record);
+        }
 
         return $messages;
     }

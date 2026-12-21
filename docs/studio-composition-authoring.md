@@ -39,9 +39,39 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 
 ## Current App truth
 
-App uses Studio `0.1.0-beta.14`, Producer `0.9.0` and Extension SDK `0.4.2`.
-[`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json) records the exact packages.
-The block revisions, schemas and stored layouts did not change in the upgrade from beta.11.
+App pins Studio `0.1.0-beta.22` across all eight packages in
+[`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json).
+The Composer lock selects the coordinated Producer `0.10.0` and Extension SDK `0.4.3` candidates
+by commit. Use `composer install` for this integration branch. Refresh those two entries from the
+published packages before distributing the bundle.
+
+### Editing the bundled website
+
+The documentation profile installs 28 managed pages across seven Content types. Each untouched entry
+receives its own editable Studio Blueprint after the theme settings are applied. Reconciliation preserves
+a customized record or an existing layout. The App resolves the exact item and its permissions on every
+launch, including launches from **Edit Page** on the public website. A browser hint after administrator
+sign-in lets ordinary visitors skip the private lookup. The server rechecks the current session, site,
+published path, language and Content update permission. Public HTML remains cacheable.
+
+**Blueprint** edits the individual page design. **Content** edits the underlying entry, including nested
+questions, answers, guide steps and button destinations. **Save item** writes the authorized revision.
+A layout change on a published page asks for confirmation. Return to Content for the saved PHP preview
+and the existing publication workflow. Content type design stays separate on these pages because the
+named fields for repeated rows belong to one entry. Reusable and extension types retain their own
+authorized Studio modes and save outcomes.
+
+Native page layouts use Studio's production catalog. Hosted field layouts use the separate section,
+stack, grid and columns revisions that accept Kumwe fields. The page projection preserves existing
+Markdown, using literal Markdown links in the editor and clickable links in preview and on the public
+page. Formatting without a lossless Content representation is refused on save.
+
+On an installed documentation profile, set `KUMWE_BROWSER_BASE_URL`, `KUMWE_BROWSER_ADMIN_EMAIL` and
+`KUMWE_BROWSER_ADMIN_PASSWORD`. Run `node tools/verify-studio-pages.mjs` to check every front-end link and
+compare block identities in Studio and the public page. Add `--edit-disposable` only on a disposable
+loopback installation. This option changes and saves the homepage and FAQ.
+
+### Host operations
 
 Content New and Content Edit mount the pinned, compiled Studio browser module in place for the exact PHP-resolved
 target. PHP opens an opaque authoring context and a hybrid host session per mount, emits one Producer-proven
@@ -62,10 +92,11 @@ closed capability projection and return context, and answers every operation thr
   editor, records the start. Contexts expire with the administrator session, so no data migration is needed;
 - a successor type version keeps its reusable type's Blueprint identity with a new revision, and a stored
   reusable Blueprint locks exactly the blocks it composes, each of which must have a live renderer;
-- inline, minimized, maximized and fullscreen presentation of the same session, and a deterministic return to
-  the accepted item's edit context. PHP records a maximized start. At widths up to 50rem the launcher
-  selects inline once, when authorized, so the wrapping toolbar and status leave room for the editing panels.
-  Studio preserves subsequent presentation choices across saves.
+- inline, minimized, maximized and fullscreen presentation of the same session. PHP records a maximized start.
+  On wider screens managed website pages open fullscreen. Return restores the surrounding Content editor
+  without losing the Studio draft. A section link such as Workflow opens in the surrounding editor.
+  At widths up to 50rem the launcher selects inline once so the wrapping toolbar and status leave room
+  for the editing panels. Studio authorizes these presentations and preserves later choices across saves.
 - a default composition for a Content type version with no authored layout
   ([ADR 0024](roadmap/decisions/0024-default-composition-from-the-content-model.md), proposed). It is one section
   holding a Content-field block bound to the title and to each top-level scalar field (text, integer, decimal,
@@ -76,8 +107,9 @@ closed capability projection and return context, and answers every operation thr
   stores an empty draft, so the public page keeps its structured template and the next load derives the default
   again from the saved model; an authored layout, including an authored draft, publishes on a type save as
   before. The transitional composition route opens the stored artifact and does not substitute;
-- explicit insertion before, after or inside an existing block. Both editors use the same host-assigned
-  identifiers. Selecting a columns preset creates the columns and their child stacks in one undo step.
+- explicit insertion before, after or inside an existing block. Contextual Studio assigns node identities
+  and applies each block's initial properties. The standalone composition editor assigns its own identities.
+  Selecting a columns preset creates the columns and their child stacks in one undo step.
   An unavailable destination cannot redirect an insertion to a different parent.
 - shared host layout definitions generated by `@kumwe/studio-core` for sections, stacks, grids and columns.
   The target declares nine Content-field child types and the web and preview renderer requirements.
@@ -120,8 +152,8 @@ closed capability projection and return context, and answers every operation thr
   replay-resistant preview port, resolving the saved item's own values behind the opaque context and
   rendering the same default composition the shell was handed, and trusted public rendering through PHP
   and Twig once the workflow publishes the item;
-- the structured form as the explicitly labelled `STUDIO-PROD-014` fallback, remembered per editor and used
-  when the runtime or configuration is unavailable.
+- the structured form as the explicitly labelled `STUDIO-PROD-014` fallback when the runtime or configuration
+  is unavailable, when the author requests `?surface=form`, or when a rejected form submission needs correction.
 
 The Content launcher uses Studio's public `parseStudioDeploymentConfiguration()` and
 `mountStudio(target, configuration)` APIs for its exact element. It requires an HTTP deployment and scopes selector
@@ -164,6 +196,25 @@ results; the inventory is not an additional release gate. Acceptance follows
 [ADR 0021](roadmap/decisions/0021-automated-acceptance-and-sampled-capacity.md): the maintainer's merge after every
 automated check is green is the acceptance, and no separate human qualification run exists.
 
+### Editing from the website
+
+Sign in to Administrator, then open a published page in the same browser. **Edit Page** in the
+site header opens that item in Studio. On a translated homepage it opens the language being viewed.
+The link needs JavaScript and permission to read and update the item. A private request under
+`/administrator` checks those permissions, so the administrator cookie stays on its existing path
+and cached public HTML contains no editor links.
+
+To check a running installation of the `documentation` profile, set `KUMWE_BROWSER_ADMIN_EMAIL`
+and `KUMWE_BROWSER_ADMIN_PASSWORD`. Set `KUMWE_BROWSER_BASE_URL` if the site is served somewhere
+other than `http://127.0.0.1:8080`. Run `node tools/verify-studio-pages.mjs` with Playwright
+Chromium installed. It opens every published fixture through **Edit Page** and checks the item
+and ordered canvas blocks against the public page without saving any changes.
+
+On a **fresh disposable local database only**, `node tools/verify-studio-pages.mjs --edit-disposable`
+also changes the homepage heading and block order, then edits the first FAQ question and rich-text
+answer. It checks both saves in the authenticated preview, in Studio after reloading and on the
+published site. These two edits stay in that database. This option requires a loopback URL.
+
 ### Editing on the canvas and returning to the form
 
 The Blueprint canvas displays current values of bound Content fields, including unsaved changes.
@@ -171,8 +222,10 @@ It shows text for rich content and available labels or identifiers for media and
 The local renderer does not fetch those resources or run authored markup. Use the authenticated
 preview after saving to inspect the actual PHP rendering of the accepted revision.
 
-After saving in Studio, **Use the structured form** opens the accepted item's edit page. Section
-links such as **Workflow** open the corresponding section with the current version and actions.
+New and Edit always start in Studio. Authors with layout permission see the Blueprint canvas first.
+Open the Content tab to edit field values. **Use the structured form** applies to the current visit.
+After a Studio save it reloads the accepted item to avoid submitting stale values or duplicating a draft.
+**Workflow** is available alongside Studio and retrieves the latest version and actions after a save.
 If Studio still holds unsaved edits, cancel the discard prompt to keep working on them. For example,
 saving a reusable type leaves an item's draft values unsaved.
 

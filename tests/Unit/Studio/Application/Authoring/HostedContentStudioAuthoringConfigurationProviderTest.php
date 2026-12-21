@@ -136,7 +136,7 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         self::assertInstanceOf(ContentStudioAuthoringContextBinding::class, $contexts->find($host->resourceId));
         self::assertSame($target->toArray(), $contexts->find($host->resourceId)?->target->toArray());
         self::assertSame(ContentStudioAuthoringDocuments::draftEntryId($key), $session->resourceContext->resource->id);
-        self::assertSame('content', $session->mode);
+        self::assertSame('blueprint', $session->mode);
         self::assertSame('hybrid', $session->composite);
         self::assertFalse($session->preview->enabled);
         self::assertContains('studio.permission/save', $session->permissions);

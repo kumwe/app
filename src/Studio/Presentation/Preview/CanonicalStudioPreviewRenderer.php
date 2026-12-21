@@ -21,8 +21,6 @@ use Kumwe\App\Studio\Domain\Preview\StudioPreviewIdentity;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewRenderedDocument;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewRenderRequest;
 use Kumwe\Producer\Render\CompositionRenderer;
-use Kumwe\Producer\Render\RenderContext;
-use Kumwe\Producer\Render\RenderPolicy;
 use stdClass;
 
 /**
@@ -79,28 +77,27 @@ final readonly class CanonicalStudioPreviewRenderer implements StudioPreviewRend
         $document = $draft->document();
         $dependencyLock = $document->dependencyLock ?? null;
         $lockedTheme = $dependencyLock instanceof stdClass ? $dependencyLock->theme ?? null : null;
-        $currentTheme = $this->theme->reference(SiteContext::fromString($snapshot->session->siteId));
+        $site = SiteContext::fromString($snapshot->session->siteId);
+        $currentTheme = $this->theme->reference($site);
         if (!$currentTheme->matches($lockedTheme)) {
             throw new StudioCompositionThemeMismatch();
         }
         $identity = StudioPreviewIdentity::forDraft($document);
+        if (\Kumwe\App\Studio\Application\Composition\StudioContentCompositionService::sitePage($document)) {
+            \Kumwe\App\Studio\Application\Projection\StudioPageLinks::present($document, $values->entry());
+        }
         $labelReference = $document->label ?? null;
         $label = $labelReference instanceof \stdClass ? $labelReference->defaultMessage ?? null : null;
-        $title = is_string($label) && $label !== '' ? $label : $draft->artifactId();
+        $entryTitle = $values->entry()->title ?? null;
+        $title = is_string($entryTitle) && $entryTitle !== ''
+            ? $entryTitle
+            : (is_string($label) && $label !== '' ? $label : $draft->artifactId());
         $viewport = in_array($request->viewport, ['compact', 'medium', 'expanded'], true)
             ? $request->viewport
             : 'expanded';
         $result = (new CompositionRenderer($this->blocks->registry($viewport)))->renderDocument(
             $document,
-            new RenderContext(
-                resolveBinding: fn (stdClass $node, string $port) => $this->bindings->resolve(
-                    $node,
-                    $port,
-                    $values,
-                ),
-                previewMarkerMap: $identity['markerMap'],
-                policy: RenderPolicy::RequireRegistered,
-            ),
+            $this->bindings->renderContext($site, $values, $identity['markerMap']),
         );
         StudioRenderResultAdmission::assertSupported($result);
         $path = '/administrator/studio/preview';

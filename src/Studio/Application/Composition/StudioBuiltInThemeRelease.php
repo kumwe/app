@@ -15,45 +15,27 @@ use RuntimeException;
 final readonly class StudioBuiltInThemeRelease
 {
     /**
-     * Exact renderer tree shared by RC1 and RC2, the supported v1 lock sources.
+     * Reviewed Studio page build. Any change to a public asset, template or renderer requires review.
      *
      * @var    string
      * @since  2.0.0
      */
-    private const string RC_RENDERER = 'd74cff74f2a403327098d3578c7e37e6e82f95de6a7e4a4d6f58af0260ee9272';
+    private const string REVIEWED_REVISION = '036fbd8b21b0f78bf5634a3b3de45c85e83886ab5a2080f2fbca3b899d5ef9c8';
 
     /**
-     * Built-in revisions from the three release candidates, before applying site settings.
+     * Earlier stock builds of the hosted layouts, before applying site settings. Studio pages
+     * have their own layout coordinates and template branch. A custom deployment cannot inherit
+     * these locks just by matching an earlier release label or asset list.
      *
      * @var    list<string>
      * @since  2.0.0
      */
-    private const array RC_REVISIONS = [
+    private const array HOSTED_REVISIONS = [
         'fa55d4af1f95e9cd063910584933402452ac96aed355bc7a6fa88845dbbb396c', // RC1, v1
         'b46f9947eebef408c23fe1e4566f565528bfb098dd1967cfd506992883f484f2', // RC2, v1
         'e7861fdaa948ae4e01a9f655bf9a4a8224a3fb8d91daf2345b648f2d77102227', // RC3, v2
-    ];
-
-    /**
-     * Prior built-in theme used for Blueprints saved after the first Vite rebuild.
-     *
-     * @since  2.0.0
-     */
-    private const string VITE_842_REVISION = '8526494c5b2d9e4169f69b2feaa97c7001ef4e14a270c830871dbf5e06ef6e4b';
-
-    /**
-     * Earlier locks accepted by each exact deployment. Vite 8.4.4 changed only a generated comment
-     * and the corresponding site import path since 8.4.2. Any other asset or renderer needs review.
-     *
-     * @var    array<string, list<string>>
-     * @since  2.0.0
-     */
-    private const array REVIEWED_REBUILDS = [
-        self::VITE_842_REVISION => self::RC_REVISIONS,
-        '828b726895e88d596a258969348ea40658873954572bba91e95036e07e5789ed' => [
-            ...self::RC_REVISIONS,
-            self::VITE_842_REVISION,
-        ],
+        '8526494c5b2d9e4169f69b2feaa97c7001ef4e14a270c830871dbf5e06ef6e4b', // Vite 8.4.2
+        '828b726895e88d596a258969348ea40658873954572bba91e95036e07e5789ed', // Vite 8.4.4
     ];
 
     /**
@@ -81,8 +63,6 @@ final readonly class StudioBuiltInThemeRelease
      * The site entry follows its closed file, CSS, asset, static-import, and dynamic-import graph.
      * Administrator and portal assets do not invalidate a public-theme lock. A manifest-less deployment
      * binds the fallback stylesheet instead. The renderer digest covers code outside those trees.
-     * RC1 and RC2 used the binary release as a proxy for renderer identity. Outside a reviewed
-     * rebuild, reconstruct their locks only for the original renderer with identical assets and templates.
      *
      * @param   string                   $root      Absolute App repository/deployment root.
      * @param   string                   $release   Immutable configured application release.
@@ -105,6 +85,9 @@ final readonly class StudioBuiltInThemeRelease
             $digester->digest($root . '/src/Studio/Presentation/Preview'),
             self::fileDigest($root . '/src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php'),
             self::fileDigest($root . '/src/Studio/Application/Projection/ContentStudioProjector.php'),
+            self::fileDigest($root . '/src/Studio/Application/Projection/StudioPageLinks.php'),
+            self::fileDigest($root . '/src/Studio/Application/Projection/StudioPageProjection.php'),
+            self::fileDigest($root . '/src/Studio/Application/Projection/StudioPageValues.php'),
             self::fileDigest($root . '/src/Studio/Application/Preview/StudioPreviewBindingResolver.php'),
             self::fileDigest($root . '/resources/studio-contract/studio-release.json'),
         ]));
@@ -117,16 +100,7 @@ final readonly class StudioBuiltInThemeRelease
             'renderer' => $renderer,
             ...$payload,
         ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
-        $legacy = self::REVIEWED_REBUILDS[$revision] ?? [];
-        if ($legacy === [] && hash_equals(self::RC_RENDERER, $renderer)) {
-            foreach (['2.0.0-rc.1', '2.0.0-rc.2'] as $previous) {
-                $legacy[] = hash('sha256', json_encode([
-                    'contract' => 'kumwe.app/built-in-site-theme-v1',
-                    'release' => $previous,
-                    ...$payload,
-                ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES));
-            }
-        }
+        $legacy = hash_equals(self::REVIEWED_REVISION, $revision) ? self::HOSTED_REVISIONS : [];
 
         return new self($revision, $release, $legacy);
     }

@@ -35,7 +35,7 @@ function allocateId(): string {
 }
 
 /**
- * Both editors use the same host identities and the same insertion destination. Studio's command
+ * The standalone Blueprint administrator supplies its own identities and revision. Studio's command
  * session validates the result and records a single undo step, including for a whole columns preset.
  */
 export function insertStudioBlock(

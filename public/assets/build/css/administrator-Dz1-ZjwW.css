@@ -2429,6 +2429,7 @@ button[disabled], button[aria-disabled="true"] { cursor: not-allowed; opacity: .
    the workspace themselves, which takes precedence over it. */
 .studio-authoring-mount {
   --studio-workspace-height: max(32rem, calc(100vh - 14rem));
+  scroll-margin-block-start: var(--kumwe-topbar-height);
   min-block-size: 24rem;
   max-inline-size: 100%;
   min-inline-size: 0;
@@ -2438,12 +2439,85 @@ button[disabled], button[aria-disabled="true"] { cursor: not-allowed; opacity: .
   background: var(--color-surface, #fff);
 }
 
+/* Give the inline page editor the room normally reserved for the administrator and panel gutters. */
+@media (max-width: 48rem) {
+  .studio-authoring-region:has(.studio-authoring-mount[data-studio-site-page]:not([hidden])) {
+    margin-inline: -1rem;
+    padding-inline: 0;
+    border-inline: 0;
+  }
+
+  .studio-authoring-region:has(.studio-authoring-mount[data-studio-site-page]) > :is(.studio-authoring-toolbar, .studio-authoring-status, .studio-authoring-preview) {
+    margin-inline: 1rem;
+  }
+}
+
 /* A custom property keeps its last declaration even where the value cannot be used, so the dynamic viewport
    unit replaces the static one only where it is supported. */
 @supports (block-size: 100dvh) {
   .studio-authoring-mount {
     --studio-workspace-height: max(32rem, calc(100dvh - 14rem));
   }
+}
+
+/* Studio sizes its fullscreen workspace. Pin the entire mount so its sibling save and error
+   surfaces travel with the canvas, above the administrator header and sidebar. */
+html:has(.studio-authoring-mount[data-studio-fullscreen]:not([hidden])) {
+  overflow: hidden;
+}
+
+.studio-authoring-mount[data-studio-fullscreen] {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  min-block-size: 0;
+  border: 0;
+  border-radius: 0;
+  overscroll-behavior: contain;
+}
+
+.studio-authoring-mount [data-studio-save-confirmation]:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483002;
+  margin: auto;
+  inline-size: min(32rem, 100% - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100% - 2rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 1.5rem;
+  border: 1px solid var(--kumwe-border);
+  border-radius: var(--kumwe-radius-md);
+  color: var(--kumwe-text);
+  background: var(--kumwe-surface);
+  box-shadow: 0 1rem 4rem #08152a40, 0 0 0 100vmax #08152a80;
+}
+
+.studio-authoring-mount:has([data-studio-save-confirmation]:not([hidden])) > kumwe-studio-contextual {
+  pointer-events: none;
+}
+
+.studio-save-confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-block-start: 1rem;
+}
+
+.studio-authoring-mount[data-studio-fullscreen] [data-studio-host-error]:not([hidden]) {
+  position: fixed;
+  z-index: 2147483001;
+  inset-block-end: .5rem;
+  inset-inline: 1rem;
+  margin: auto;
+  max-inline-size: 48rem;
+  padding: .75rem 1rem;
+  border-radius: var(--kumwe-radius-md);
+  color: var(--kumwe-danger-strong);
+  background: var(--kumwe-danger-soft);
+  pointer-events: none;
 }
 
 .studio-block-issues {

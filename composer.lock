@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "fdcd8bb42dc61a0d100c36e03a198afa",
+    "content-hash": "9964dd0f82426342d7d4d5c7737647d0",
     "packages": [
         {
             "name": "brick/math",
@@ -1001,16 +1001,16 @@
         },
         {
             "name": "kumwe/extension-sdk",
-            "version": "v0.4.2",
+            "version": "v0.4.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/extension-sdk.git",
-                "reference": "e610051c04655e61762bbc279e9f8d9ca74f77e3"
+                "reference": "da8a68698bade6f9b4a8061a399af5550d91ba6d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/e610051c04655e61762bbc279e9f8d9ca74f77e3",
-                "reference": "e610051c04655e61762bbc279e9f8d9ca74f77e3",
+                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/da8a68698bade6f9b4a8061a399af5550d91ba6d",
+                "reference": "da8a68698bade6f9b4a8061a399af5550d91ba6d",
                 "shasum": ""
             },
             "require": {
@@ -1030,7 +1030,7 @@
                 "kumwe/idempotency": "0.1.3",
                 "kumwe/integration": "0.2.4",
                 "kumwe/portal-contract": "0.2.2",
-                "kumwe/producer": "0.9.0",
+                "kumwe/producer": "0.10.0",
                 "kumwe/record-model": "0.1.4",
                 "kumwe/record-query": "0.1.4",
                 "kumwe/record-values": "0.1.4",
@@ -1057,7 +1057,12 @@
                     "Kumwe\\Extension\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
+            "archive": {
+                "exclude": [
+                    "/evidence",
+                    "/evidence/**"
+                ]
+            },
             "license": [
                 "Apache-2.0"
             ],
@@ -1067,8 +1072,7 @@
                 "issues": "https://github.com/kumwe/extension-sdk/issues",
                 "source": "https://github.com/kumwe/extension-sdk"
             },
-            "time": "2026-12-12T16:06:11+00:00",
-            "published-time": "2026-12-12T16:08:00+00:00"
+            "time": "2026-12-21T16:13:07+00:00"
         },
         {
             "name": "kumwe/idempotency",
@@ -1336,16 +1340,16 @@
         },
         {
             "name": "kumwe/producer",
-            "version": "v0.9.0",
+            "version": "v0.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/producer.git",
-                "reference": "c304b2befbb2c694a00b6fdab8a0cb36aa724ed1"
+                "reference": "a0a21d534650344e2d0dfc63be0e0f0f219b6620"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/producer/zipball/c304b2befbb2c694a00b6fdab8a0cb36aa724ed1",
-                "reference": "c304b2befbb2c694a00b6fdab8a0cb36aa724ed1",
+                "url": "https://api.github.com/repos/kumwe/producer/zipball/a0a21d534650344e2d0dfc63be0e0f0f219b6620",
+                "reference": "a0a21d534650344e2d0dfc63be0e0f0f219b6620",
                 "shasum": ""
             },
             "require": {
@@ -1363,7 +1367,6 @@
                     "Kumwe\\Producer\\": "src/"
                 }
             },
-            "notification-url": "https://packagist.org/downloads/",
             "license": [
                 "Apache-2.0"
             ],
@@ -1373,8 +1376,7 @@
                 "issues": "https://github.com/kumwe/producer/issues",
                 "source": "https://github.com/kumwe/producer"
             },
-            "time": "2026-12-12T15:57:28+00:00",
-            "published-time": "2026-12-12T16:02:26+00:00"
+            "time": "2026-12-21T16:11:31+00:00"
         },
         {
             "name": "kumwe/record-model",

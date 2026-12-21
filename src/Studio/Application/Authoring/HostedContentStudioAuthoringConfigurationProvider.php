@@ -312,7 +312,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         string $csrfToken,
     ): stdClass {
         $resourceContext = $session->resourceContext();
-        $payloads = $this->catalog->contributionPayloads($session->binding);
+        $payloads = $this->catalog->contributionPayloads($session->binding, $session->target->sitePage);
         $document = (object) [
             'contractVersion' => ContentStudioAuthoringDocuments::CONTRACT_VERSION,
             'kind' => 'studio-deployment',
@@ -331,7 +331,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         ];
         if ($payloads !== []) {
             $document->contributions = (object) [
-                'generation' => $this->catalog->contributionGeneration($session->binding),
+                'generation' => $this->catalog->contributionGeneration($session->binding, $session->target->sitePage),
                 'payloads' => $payloads,
             ];
         }
@@ -377,7 +377,14 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
         foreach (self::PORTS as $id => $operations) {
             $ports[] = (object) ['id' => $id, 'version' => '1.0.0', 'operations' => $operations];
         }
-        $capabilities = [];
+        $capabilities = [
+            (object) ['id' => 'studio.renderer/motion', 'version' => '1.0.0'],
+            (object) ['id' => 'studio.renderer/typography', 'version' => '1.0.0'],
+            (object) ['id' => 'studio.renderer/page-typography', 'version' => '1.0.0'],
+        ];
+        if ($session->target->sitePage) {
+            $capabilities[] = (object) ['id' => 'studio.renderer/semantic-web', 'version' => '1.0.0'];
+        }
         if (
             ($session->binding->fieldAdapters ?? []) !== []
             && in_array('studio.permission/edit-content', $session->permissions, true)
@@ -390,7 +397,9 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             'protocolVersion' => RequestEnvelope::WIRE_PROTOCOL_VERSION,
             'sessionId' => $session->sessionId(),
             'sessionGeneration' => $session->generation,
-            'mode' => 'content',
+            'mode' => in_array(ContentStudioAuthoringService::EDIT_BLUEPRINT, $session->permissions, true)
+                ? 'blueprint'
+                : 'content',
             'composite' => 'hybrid',
             'sessionState' => 'editable',
             'actor' => (object) [
@@ -418,7 +427,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             'artifacts' => (object) [
                 'theme' => (object) ['id' => $theme->id, 'version' => $theme->version, 'revision' => $theme->revision],
             ],
-            'blocks' => $this->catalog->blockLocks(),
+            'blocks' => $this->catalog->blockLocks($session->target->sitePage),
             'plugins' => [],
             'hostCapabilities' => (object) [
                 'contractVersion' => ContentStudioAuthoringDocuments::CONTRACT_VERSION,
