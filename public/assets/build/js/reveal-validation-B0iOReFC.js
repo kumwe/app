@@ -648,7 +648,7 @@ function n(t) {
 		attribute: !1
 	});
 }
-// \0@oxc-project+runtime@0.161.0/helpers/esm/decorate.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/decorate.js
 function __decorate(decorators, target, key, desc) {
 	var c = arguments.length, r = c < 3 ? target : desc === null ? desc = Object.getOwnPropertyDescriptor(target, key) : desc, d;
 	if (typeof Reflect === "object" && typeof Reflect.decorate === "function") r = Reflect.decorate(decorators, target, key, desc);

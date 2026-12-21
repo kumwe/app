@@ -23,19 +23,36 @@ final readonly class StudioBuiltInThemeRelease
     private const string RC_RENDERER = 'd74cff74f2a403327098d3578c7e37e6e82f95de6a7e4a4d6f58af0260ee9272';
 
     /**
-     * Prior built-in revisions accepted by one exact replacement theme, before applying site settings.
+     * Built-in revisions from the three release candidates, before applying site settings.
      *
-     * Vite 8.4.2 repackaged the site entry and shared validation chunk. The renderer, templates and
-     * CSS stayed identical. Pin the complete target digest so a further change requires review.
+     * @var    list<string>
+     * @since  2.0.0
+     */
+    private const array RC_REVISIONS = [
+        'fa55d4af1f95e9cd063910584933402452ac96aed355bc7a6fa88845dbbb396c', // RC1, v1
+        'b46f9947eebef408c23fe1e4566f565528bfb098dd1967cfd506992883f484f2', // RC2, v1
+        'e7861fdaa948ae4e01a9f655bf9a4a8224a3fb8d91daf2345b648f2d77102227', // RC3, v2
+    ];
+
+    /**
+     * Prior built-in theme used for Blueprints saved after the first Vite rebuild.
+     *
+     * @since  2.0.0
+     */
+    private const string VITE_842_REVISION = '8526494c5b2d9e4169f69b2feaa97c7001ef4e14a270c830871dbf5e06ef6e4b';
+
+    /**
+     * Earlier locks accepted by each exact deployment. Vite 8.4.4 changed only a generated comment
+     * and the corresponding site import path since 8.4.2. Any other asset or renderer needs review.
      *
      * @var    array<string, list<string>>
      * @since  2.0.0
      */
     private const array REVIEWED_REBUILDS = [
-        '8526494c5b2d9e4169f69b2feaa97c7001ef4e14a270c830871dbf5e06ef6e4b' => [
-            'fa55d4af1f95e9cd063910584933402452ac96aed355bc7a6fa88845dbbb396c', // RC1, v1
-            'b46f9947eebef408c23fe1e4566f565528bfb098dd1967cfd506992883f484f2', // RC2, v1
-            'e7861fdaa948ae4e01a9f655bf9a4a8224a3fb8d91daf2345b648f2d77102227', // RC3, v2
+        self::VITE_842_REVISION => self::RC_REVISIONS,
+        '828b726895e88d596a258969348ea40658873954572bba91e95036e07e5789ed' => [
+            ...self::RC_REVISIONS,
+            self::VITE_842_REVISION,
         ],
     ];
 

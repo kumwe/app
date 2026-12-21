@@ -3,8 +3,8 @@
     "file": "js/appearance-iEBP8yYc.js",
     "name": "appearance"
   },
-  "_reveal-validation-DBDc_V2_.js": {
-    "file": "js/reveal-validation-DBDc_V2_.js",
+  "_reveal-validation-B0iOReFC.js": {
+    "file": "js/reveal-validation-B0iOReFC.js",
     "name": "reveal-validation"
   },
   "_studio-insertion-DBKTa8Yi.js": {
@@ -12,12 +12,12 @@
     "name": "studio-insertion"
   },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-DTXIPuKr.js",
+    "file": "js/studio-composition-9X7r6S2W.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_reveal-validation-DBDc_V2_.js",
+      "_reveal-validation-B0iOReFC.js",
       "_studio-insertion-DBKTa8Yi.js",
       "assets/administrator/main.ts"
     ],
@@ -35,12 +35,12 @@
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-DwDl7_gH.js",
+    "file": "js/administrator-Cny86Dow.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,
     "imports": [
-      "_reveal-validation-DBDc_V2_.js",
+      "_reveal-validation-B0iOReFC.js",
       "_appearance-iEBP8yYc.js"
     ],
     "dynamicImports": [
@@ -52,12 +52,12 @@
     ]
   },
   "assets/portal/main.ts": {
-    "file": "js/portal-D8Hv8VJX.js",
+    "file": "js/portal-B_sllSjN.js",
     "name": "portal",
     "src": "assets/portal/main.ts",
     "isEntry": true,
     "imports": [
-      "_reveal-validation-DBDc_V2_.js",
+      "_reveal-validation-B0iOReFC.js",
       "_appearance-iEBP8yYc.js"
     ],
     "css": [
@@ -65,19 +65,19 @@
     ]
   },
   "assets/site/main.ts": {
-    "file": "js/site-BMfo0a0i.js",
+    "file": "js/site-7tL9eCZ_.js",
     "name": "site",
     "src": "assets/site/main.ts",
     "isEntry": true,
     "imports": [
-      "_reveal-validation-DBDc_V2_.js"
+      "_reveal-validation-B0iOReFC.js"
     ],
     "css": [
       "css/site-D2Fo-CDu.css"
     ]
   },
   "node_modules/@editorjs/editorjs/dist/editorjs.mjs": {
-    "file": "js/editorjs-D6Cu97qt.js",
+    "file": "js/editorjs-1vUt7uLT.js",
     "name": "editorjs",
     "src": "node_modules/@editorjs/editorjs/dist/editorjs.mjs",
     "isDynamicEntry": true
