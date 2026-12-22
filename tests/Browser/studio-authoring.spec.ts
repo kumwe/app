@@ -910,8 +910,8 @@ test('the contextual shell is operable by keyboard alone with named controls in 
   await expect(shell).toBeVisible();
   await expect(shell.locator('.contextual-workspace')).toHaveAttribute('data-start', 'blank');
 
-  // Replacing the chooser puts focus on Return in fullscreen and the region heading in inline mode.
-  const header = await studioHeaderStops(page, toggle, text('core.administrator.content_form.compose_this_item_visually'));
+  // Opening Studio focuses Return in both presentations.
+  const header = await studioHeaderStops(page);
   expect(header.slice(0, 8).map(({ name }) => name)).toEqual([
     studio('return', { destination: text('core.administrator.content_form.studio_return_destination') }),
     studio('presentation-inline'),

@@ -582,6 +582,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame('save-item', $saved->outcome);
         self::assertEquals($snapshot->start, $saved->session->start);
         self::assertSame($createdType->id, $saved->session->type->id);
+        self::assertEquals($result->session->state->blueprint, $saved->session->state->blueprint);
         $returnPath = $saved->session->extensions->{'kumwe.app/return'}->path;
         self::assertMatchesRegularExpression('#^/administrator/content/[0-9a-f-]{36}/edit$#', $returnPath);
         $entryId = substr($returnPath, strlen('/administrator/content/'), 36);
