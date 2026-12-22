@@ -72,7 +72,8 @@ also opens authored templates and an existing item's own saved design. Select a 
   own data definitions and allow item edits only.
 
 **Dynamic content** in the Studio toolbar opens the item's values, including those that have no
-block yet. **Eyebrow** is optional short text above a heading. **Back to design** returns to the
+block yet. Dates with a time use the browser's local clock and save as UTC. For an image,
+use **Edit value** to choose or replace the linked asset in Media. **Eyebrow** is optional short text above a heading. **Back to design** returns to the
 block inspector without saving or discarding any edits.
 
 For example, in **Document**, add a heading with a sample invoice number. Choose **Add field**,

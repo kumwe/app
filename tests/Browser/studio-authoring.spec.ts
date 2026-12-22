@@ -1446,3 +1446,59 @@ test('a Document connects two blocks to a new dynamic value and saves the item s
   await shell.locator('[data-dynamic-content]').click();
   await expect(shell.getByRole('textbox', { name: 'Invoice number', exact: true })).toHaveValue('INV-102');
 });
+
+test('a Guide saves nested values, decimal amounts and local times from Studio', async ({ page }) => {
+  test.slow();
+  await signInToAdministrator(page);
+  await openEditor(page, '/administrator/content/new');
+  const chooser = page.locator('kumwe-studio-hosted-start');
+  await chooser.locator('label.choice', { hasText: /\bGuide\b/u }).locator('input').check();
+  await chooser.locator('button.primary').click();
+  const name = 'Timed guide ' + Date.now().toString(36);
+  await page.locator('[data-item-title]').fill(name);
+  await page.locator('[data-open-studio]').click();
+  const shell = shellOf(page);
+  const source = shell.locator('[data-dynamic-source]').first();
+  const amount = shell.locator('[data-field-path="amount"] input');
+  const time = shell.locator('[data-field-path="starts"] input');
+  await insertStudioRoot(shell, 'studio.core/heading', journeyLocale);
+  await openStudioPanel(shell, 'inspector', journeyLocale);
+  await source.selectOption('["data_outcome","body"]');
+  const heading = shell.locator('[data-scalar-key="port:text"] input');
+  await heading.fill('Ready');
+  await heading.blur();
+  await shell.locator('[data-dynamic-content]').click();
+  await expect(shell.locator('[data-field-path="data_outcome.body"] input')).toHaveValue('Ready');
+  await shell.locator('[data-field-path="data_outcome.heading"] input').fill('Outcome');
+  await shell.locator('[data-dynamic-back]').click();
+
+  for (const [kind, label] of [['decimal', 'Amount'], ['date-time', 'Starts'], ['media', 'Cover']] as const) {
+    await insertStudioRoot(shell, 'core/field-' + kind, journeyLocale);
+    await openStudioPanel(shell, 'inspector', journeyLocale);
+    await source.selectOption('new');
+    const input = shell.locator('[data-dynamic-sources] form input');
+    await input.fill(label);
+    await input.press('Enter');
+    await shell.locator('[data-edit-value]').click();
+    if (kind === 'decimal') await amount.fill('4.75');
+    if (kind === 'date-time') await time.fill('2027-02-18T14:45');
+    if (kind === 'media') {
+      await expect(shell.locator('[data-field-path="cover"] .studio-media-control button').first()).toBeEnabled();
+    }
+    await shell.locator('[data-dynamic-back]').click();
+  }
+  await revealContentControls(page);
+  await page.locator('#item-tab-options').click();
+  await page.locator('[data-template-name]').fill(name);
+  await page.locator('button[data-save-template]').click();
+  await page.locator('[data-studio-save-confirmation-action="confirm"]').click();
+  await expect(page.locator('[data-studio-launch-state="saved"]')).toBeAttached({ timeout: 20_000 });
+  await page.locator('[data-item-save]').click();
+  await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u, { timeout: 20_000 });
+  await page.locator('[data-open-studio]').click();
+  await shell.locator('[data-dynamic-content]').click();
+  await expect(amount).toHaveValue('4.75');
+  await expect(time).toHaveValue('2027-02-18T14:45');
+  await expect(shell.locator('[data-field-path="data_outcome.body"] input')).toHaveValue('Ready');
+  await expect(shell.locator('[data-field-path="data_outcome.heading"] input')).toHaveValue('Outcome');
+});
