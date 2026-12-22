@@ -34,7 +34,8 @@ use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Application\Projection\StudioPageProjection;
 use Kumwe\App\Studio\Application\Projection\StudioPageLinks;
-use Kumwe\App\Media\Application\MediaStorage;
+use Kumwe\App\Media\Application\MediaService;
+use Kumwe\App\Studio\Application\Projection\StudioBlockValue;
 use Kumwe\App\Studio\Application\Projection\StudioProjectionRejected;
 use Kumwe\App\Studio\Domain\Artifact\StoredStudioArtifact;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
@@ -197,7 +198,7 @@ final readonly class ContentStudioAuthoringService
      *         for its own labels and save consequences.
      * @param  StudioItemCompositionPolicy             $itemComposition  The App-wide item-composition policy the
      *         reusable type declares and every item layout read, plan and save obeys (App ADR 0025).
-     * @param  ?MediaStorage                           $media            Site media for page image references.
+     * @param  ?MediaService                           $media            Authorized media for page and block references.
      *
      * @since  2.0.0
      */
@@ -213,7 +214,7 @@ final readonly class ContentStudioAuthoringService
         private ContentStudioAuthoringCatalog $catalog,
         private Translator $translator,
         private StudioItemCompositionPolicy $itemComposition = new StudioItemCompositionPolicy(),
-        private ?MediaStorage $media = null,
+        private ?MediaService $media = null,
     ) {
     }
 
@@ -451,7 +452,14 @@ final readonly class ContentStudioAuthoringService
         }
         $this->handed($context, $session, $state);
 
-        return $this->snapshot($session, $state, $source, $presentation, $session->returnContext($this->returnLabel()));
+        return $this->snapshot(
+            $context,
+            $session,
+            $state,
+            $source,
+            $presentation,
+            $session->returnContext($this->returnLabel()),
+        );
     }
 
     /**
@@ -582,13 +590,13 @@ final readonly class ContentStudioAuthoringService
             if ($page && ($draft->itemBlueprint ?? null) instanceof stdClass) {
                 StudioPageLinks::reconcile($state->blueprint, $draft->itemBlueprint, $entry);
             }
-            [$title, $slug, $data] = $this->contentValues($entry, $state->model);
+            [$title, $slug, $data] = $this->contentValues($context, $entry, $state->model);
             if ($page) {
                 $data = StudioPageProjection::restore(
                     $data,
                     $state->record->entry->data(),
                     function (string $id) use ($context): ?string {
-                        $url = $this->media?->find($context->site(), $id)?->toArray()['url'] ?? null;
+                        $url = $this->media?->get($context, $id)?->toArray()['url'] ?? null;
 
                         return is_string($url) ? $url : null;
                     },
@@ -1607,7 +1615,7 @@ final readonly class ContentStudioAuthoringService
             StudioProducerError::refuse('conflict', 'studio.authoring/start-required');
         }
         $this->handed($context, $session, $state);
-        $snapshot = $this->snapshot($session, $state, $start, $presentation, $successorContext);
+        $snapshot = $this->snapshot($context, $session, $state, $start, $presentation, $successorContext);
 
         return $this->validated('authoring-save', 'saveResult', (object) [
             'contractVersion' => ContentStudioAuthoringDocuments::CONTRACT_VERSION,
@@ -1625,6 +1633,7 @@ final readonly class ContentStudioAuthoringService
     /**
      * Assemble one session snapshot document.
      *
+     * @param   ExecutionContext               $context        Authenticated editor and site.
      * @param   ContentStudioAuthoringSession  $session        Trusted session.
      * @param   ContentStudioAuthoringState    $state          Coordinated projection.
      * @param   stdClass                       $start          Start source Studio requested.
@@ -1636,6 +1645,7 @@ final readonly class ContentStudioAuthoringService
      * @since   2.0.0
      */
     private function snapshot(
+        ExecutionContext $context,
         ContentStudioAuthoringSession $session,
         ContentStudioAuthoringState $state,
         stdClass $start,
@@ -1654,9 +1664,21 @@ final readonly class ContentStudioAuthoringService
         if ($state->type !== null) {
             $document->type = $state->type;
         }
+        $reusable = $session->binding === null && !$session->target->sitePage;
+        $model = $state->model;
+        if (
+            $reusable && $state->definition !== null
+            && in_array(self::EDIT_BLUEPRINT, $session->permissions, true)
+            && $this->models->mayUpdateContentType($context, $state->definition)
+        ) {
+            // Studio adds fields only to drafts. Keep the published coordinates for the Entry and Blueprint
+            // and let only a confirmed type save persist the editor's changes to this working copy.
+            $model = clone $model;
+            $model->status = 'draft';
+        }
         $document->state = (object) [
             'coordinates' => $state->coordinates,
-            'model' => $state->model,
+            'model' => $model,
             'blueprint' => $this->catalog->editingBlueprint($state->blueprint, $session->permissions),
             'entry' => $state->entry,
             'dirty' => $state->pendingMigration ? ['blueprint'] : [],
@@ -1665,9 +1687,7 @@ final readonly class ContentStudioAuthoringService
         $document->capabilities = (object) [
             'modes' => $session->target->sitePage ? ['blueprint', 'content'] : ['model', 'blueprint', 'content'],
             'presentationStates' => self::PRESENTATIONS,
-            'saveOutcomes' => $session->binding === null && !$session->target->sitePage
-                ? self::saveOutcomes()
-                : ['save-item'],
+            'saveOutcomes' => $reusable ? self::saveOutcomes() : ['save-item'],
         ];
         $document->presentation = (object) ['current' => $presentation, 'returnContext' => $returnContext];
         $document->contributionGeneration = $this->catalog->contributionGeneration(
@@ -1677,6 +1697,17 @@ final readonly class ContentStudioAuthoringService
         $document->extensions = (object) [
             'kumwe.app/return' => (object) ['path' => $session->target->returnPath],
         ];
+        // Promoting an item's design moves its host layout pin. Studio requires Entry values and all
+        // Entry extensions to stay identical across a type save, so carry the pin on the session.
+        $extensions = $state->entry->extensions ?? null;
+        $pin = 'kumwe.app/composition-override';
+        if ($reusable && $extensions instanceof stdClass && isset($extensions->{$pin})) {
+            $entry = clone $state->entry;
+            $entry->extensions = clone $extensions;
+            $document->extensions->{$pin} = $extensions->{$pin};
+            unset($entry->extensions->{$pin});
+            $document->state->entry = $entry;
+        }
 
         return $this->validated('authoring-session', 'snapshot', $document);
     }
@@ -2360,22 +2391,36 @@ final readonly class ContentStudioAuthoringService
     /**
      * Map a Studio entry document back onto Content identity and data.
      *
-     * @param   stdClass  $entry  Entry document.
-     * @param   stdClass  $model  Type the values must satisfy.
+     * @param   ExecutionContext  $context  Authenticated actor and site for Media.
+     * @param   stdClass          $entry    Entry document.
+     * @param   stdClass          $model    Type the values must satisfy.
      *
      * @return  array{0: string, 1: string, 2: array<string, mixed>}  Title, slug and data.
      *
      * @since   2.0.0
      */
-    private function contentValues(stdClass $entry, stdClass $model): array
+    private function contentValues(ExecutionContext $context, stdClass $entry, stdClass $model): array
     {
         $values = $entry->values ?? null;
         if (!$values instanceof stdClass) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/invalid-values');
         }
         $known = [];
+        $structured = [];
         foreach ($this->dataFields($model) as $key => $field) {
-            $known[self::fieldIdentity($field)] = $key;
+            $id = self::fieldIdentity($field);
+            $known[$id] = $key;
+            // Existing page controls can expose Markdown and URL strings as native Studio objects.
+            // Their original schema distinguishes them from a newly created structured field.
+            $extensions = $field->extensions ?? null;
+            $source = $extensions instanceof stdClass ? ($extensions->{'kumwe.app/source-field'} ?? null) : null;
+            $schema = $source instanceof stdClass ? ($source->schema ?? null) : null;
+            if (
+                $schema instanceof stdClass && ($schema->type ?? null) === 'object'
+                && is_string($field->kind ?? null) && StudioBlockValue::property($field) !== null
+            ) {
+                $structured[$id] = $field->kind;
+            }
         }
         $title = $values->title ?? '';
         $slug = $values->slug ?? '';
@@ -2389,6 +2434,13 @@ final readonly class ContentStudioAuthoringService
             }
             if (!isset($known[$member])) {
                 StudioProducerError::refuse('validation-failed', 'studio.authoring/unknown-field');
+            }
+            if (isset($structured[$member])) {
+                $value = StudioBlockValue::store(
+                    $structured[$member],
+                    $value,
+                    fn (string $id) => $this->media?->get($context, $id),
+                );
             }
             $encoded = json_encode($value, JSON_THROW_ON_ERROR);
             $data[$known[$member]] = json_decode($encoded, true, 64, JSON_THROW_ON_ERROR);
@@ -2522,6 +2574,10 @@ final readonly class ContentStudioAuthoringService
         }
         $kind = $field->kind ?? null;
         $cardinality = $field->cardinality ?? 'one';
+        $structured = StudioBlockValue::property($field);
+        if ($structured !== null) {
+            return $this->titled($structured, $field);
+        }
         $schema = match ($kind) {
             'string', 'rich-text' => ['type' => 'string'],
             'integer' => ['type' => 'integer'],

@@ -1,8 +1,9 @@
 import type { KumweStudioContextualElement } from '@kumwe/studio';
 import type { AuthoringSaveIntent } from '@kumwe/studio-protocol';
+import { connectDynamicContent } from './studio-dynamic-content';
 import { suggestAlias } from './content-slug';
 
-type Tab = 'content' | 'fields' | 'publishing' | 'options';
+type Tab = 'content' | 'publishing' | 'options';
 type View = Tab | 'builder' | 'advanced';
 
 interface EditorHost {
@@ -55,6 +56,10 @@ export function connectContentEditor(host: EditorHost) {
   const canSave = () => shell.snapshot?.capabilities.saveOutcomes.includes('save-item') === true
     && shell.snapshot.type !== undefined;
 
+  const labels = control('[data-dynamic-labels]').dataset;
+  const pendingVersion = () => shell.dirtyState.model && shell.session?.type !== undefined
+    && shell.session?.capabilities.saveOutcomes.includes('save-new-type-version') === true;
+
   function updateDirty(): void {
     const changed = dirty();
     control('[data-item-changed]').hidden = !changed;
@@ -80,15 +85,15 @@ export function connectContentEditor(host: EditorHost) {
     control('[data-item-blank]').hidden = !createType;
     control('[data-item-type]').textContent = state.type?.label.defaultMessage ?? state.state.model.label.defaultMessage ?? '';
     control('[data-item-start-tip]').hidden = state.state.blueprint.roots.length > 0;
-    control('[data-item-eyebrow]').hidden = !fields.some((field) => field.id === 'data_eyebrow');
     control('[data-template-label]').hidden = !templates;
     control('[data-save-template]').hidden = !templates;
     control('[data-open-advanced]').hidden = !state.capabilities.modes.includes('blueprint');
     control('[data-open-studio]').hidden = !state.capabilities.modes.includes('blueprint');
-    control('#item-tab-fields').hidden = !state.capabilities.modes.includes('content');
     save.hidden = !canSave() && !createType;
-    close.hidden = !canSave();
-    save.textContent = createType ? control('[data-save-template]').textContent : save.dataset.label ?? '';
+    control('[data-type-notice]').hidden = !shell.dirtyState.model;
+    close.hidden = !canSave() || shell.dirtyState.model;
+    save.textContent = pendingVersion() ? labels.saveVersion ?? ''
+      : createType ? control('[data-save-template]').textContent : save.dataset.label ?? '';
     control('[data-item-preview]').hidden = render.hidden;
     updateDirty();
   }
@@ -98,14 +103,8 @@ export function connectContentEditor(host: EditorHost) {
     region.dataset.editorView = tab;
     desk.hidden = false;
     shell.removeAttribute('data-item-builder');
-    shell.toggleAttribute('data-item-fields', tab === 'fields');
-    shell.blueprintElement?.toggleAttribute('data-item-fields', tab === 'fields');
     if (shell.currentPresentation === 'fullscreen' || shell.currentPresentation === 'minimized') {
       shell.setPresentation('maximized');
-    }
-    if (tab === 'fields') {
-      shell.setPresentation('inline');
-      shell.setMode('content');
     }
     if (workflow) workflow.hidden = tab !== 'publishing' || savedItem !== undefined;
     for (const button of tabs) {
@@ -125,8 +124,6 @@ export function connectContentEditor(host: EditorHost) {
     region.dataset.editorView = view;
     desk.hidden = true;
     if (workflow) workflow.hidden = true;
-    shell.removeAttribute('data-item-fields');
-    shell.blueprintElement?.removeAttribute('data-item-fields');
     shell.toggleAttribute('data-item-builder', !advanced);
     if (shell.snapshot?.capabilities.modes.includes('blueprint')) shell.setMode('blueprint');
     const preferred = window.matchMedia('(max-width: 50rem)').matches ? 'inline' : 'fullscreen';
@@ -196,6 +193,7 @@ export function connectContentEditor(host: EditorHost) {
   control('[data-save-template]').addEventListener('click', saveTemplate);
   save.dataset.label = save.textContent ?? '';
   save.addEventListener('click', () => {
+    if (pendingVersion()) return shell.requestSave('save-new-type-version');
     if (!canSave()) return saveTemplate();
     closeOnSave = false;
     shell.requestSave('save-item');
@@ -253,9 +251,9 @@ export function connectContentEditor(host: EditorHost) {
 
   const fromHash = (): Tab => {
     if (location.hash === '#content-publication' || location.hash === '#content-workflow') return 'publishing';
-    if (location.hash === '#content-fields' && initial?.capabilities.modes.includes('content')) return 'fields';
     return 'content';
   };
+  connectDynamicContent(shell, labels, saveTemplate);
   showTab(fromHash());
   if (existing && new URL(location.href).searchParams.get('surface') === 'studio' && !location.hash) {
     openBuilder(false);

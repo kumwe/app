@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for de, carrying 2974 messages.
+ * Compiled interface message catalogue for de, carrying 2979 messages.
  *
  * Generated from de.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Ein anderer Speichervorgang hat dieses Element geändert, nachdem Sie es geöffnet hatten; daher wurde nichts von Ihrer Eingabe gespeichert, und die neuere Version bleibt unverändert. Sie haben dieses Formular anhand von Version {expected_version} erstellt; das gespeicherte Element befindet sich jetzt in Version {current_version}.',
     'core.administrator.content_form.authoring' => 'Bearbeitung',
     'core.administrator.content_form.back_to_content' => 'Zurück zu den Inhalten',
+    'core.administrator.content_form.back_to_design' => 'Zurück zum Design',
     'core.administrator.content_form.blank_explain' => 'Speichern Sie das Design zuerst als wiederverwendbaren Typ und dann den Inhalt.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Änderungen werden gespeichert, wenn Sie dieses Formular absenden.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Das Ändern des Typs ändert die für dieses Element verfügbaren Felder.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'Inhalt erstellen',
     'core.administrator.content_form.create_draft' => 'Entwurf erstellen',
     'core.administrator.content_form.design_help' => 'Mit einem Abschnitt, einem Block oder einer fertigen Vorlage beginnen.',
+    'core.administrator.content_form.direct_value' => 'Direkter Wert',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Nicht gespeicherte Studio-Änderungen verwerfen und zurückkehren?',
+    'core.administrator.content_form.dynamic_save_help' => 'Speichern Sie das neue Feld und das Layout zuerst als wiederverwendbaren Typ oder als neue Typversion. Speichern Sie dann dieses Element und seine Werte.',
     'core.administrator.content_form.edit_content' => 'Inhalt bearbeiten',
     'core.administrator.content_form.edit_title' => '{title} bearbeiten',
+    'core.administrator.content_form.edit_value' => 'Wert bearbeiten',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow ist eine optionale kurze Zeile über der Hauptüberschrift.',
     'core.administrator.content_form.filter_media' => 'Medien filtern',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Lassen Sie diese Felder leer, um sofort zu veröffentlichen, sobald der Workflow einen öffentlichen Status erreicht.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'Seiteneditor verwenden',
     'core.administrator.content_form.use_the_structured_form' => 'Strukturiertes Formular verwenden',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'Wird als /{value} verwendet, bis ein Menüpfad kanonisch wird.',
+    'core.administrator.content_form.value_source' => 'Inhaltsquelle',
     'core.administrator.content_form.view_page' => 'Seite ansehen',
     'core.administrator.content_form.workflow_state' => 'Workflow-Status',
     'core.administrator.content_list.active' => 'Aktiv',

@@ -100,9 +100,9 @@ final readonly class ContentStudioProjector
      * them explicitly and prefixes schema-owned fields with `data_`. The prefix makes the mapping
      * reversible even when a content type itself declares fields called title or slug.
      *
-     * @param   ExecutionContext          $context     Authorized actor and site.
-     * @param   ContentTypeDefinition     $definition  Exact published Content definition version.
-     * @param   ?ContentBlueprintBinding  $binding     Optional Blueprint selected for that exact version.
+     * @param   ExecutionContext                             $context        Authorized actor and site.
+     * @param   ContentTypeDefinition                        $definition     Exact published Content definition version.
+     * @param ?ContentBlueprintBinding $binding Optional Blueprint selected for that exact version.
      * @param   array<string, CanonicalCompositionDocument>  $fieldAdapters  Admitted controls by source field.
      *
      * @return  stdClass  Schema-valid Studio `content-model` document.
@@ -704,7 +704,7 @@ final readonly class ContentStudioProjector
      *
      * @param   ContentTypeDefinition     $definition  Exact schema pinned by the record.
      * @param   array<string, mixed>      $data        Stored Content payload.
-     * @param   ?ContentBlueprintBinding  $binding    Pinned field identity mapping.
+     * @param   ?ContentBlueprintBinding  $binding     Pinned field identity mapping.
      * @param   ?stdClass                 $blueprint   Admitted item or type layout.
      *
      * @return  void
@@ -881,7 +881,8 @@ final readonly class ContentStudioProjector
             }
         }
 
-        $kind = $this->kind($schema, $pointer);
+        $structured = StudioBlockValue::kind($schema);
+        $kind = $structured ?? $this->kind($schema, $pointer);
         $title = is_string($schema['title'] ?? null) && trim($schema['title']) !== ''
             ? trim($schema['title'])
             : self::humanize($sourceKey);
@@ -893,7 +894,11 @@ final readonly class ContentStudioProjector
             'localized' => true,
             'cardinality' => $type === 'array' ? 'many' : 'one',
             'authoring' => (object) [
-                'control' => $this->control($schema, $kind),
+                'control' => match ($structured) {
+                    'rich-text' => 'studio.control/rich-text',
+                    'media' => 'studio.control/media-reference',
+                    default => $this->control($schema, $kind),
+                },
                 'group' => 'content',
                 'order' => $order,
                 'width' => $type === 'boolean' ? 'half' : 'full',
@@ -924,7 +929,7 @@ final readonly class ContentStudioProjector
         if ($kind === 'enum') {
             $field->enumValues = $this->enumValues($schema, $path, $pointer);
         }
-        if ($type === 'object') {
+        if ($type === 'object' && $structured === null) {
             $field->fields = $this->nestedFields($schema, $path, $pointer);
         }
         if ($type === 'array') {
@@ -1171,6 +1176,10 @@ final readonly class ContentStudioProjector
      */
     private function value(mixed $value, array $schema, string $pointer): mixed
     {
+        $structured = StudioBlockValue::kind($schema);
+        if ($structured !== null) {
+            return StudioBlockValue::present($structured, self::genericJson($value), $pointer);
+        }
         foreach (['allOf', 'anyOf', 'oneOf'] as $union) {
             if (array_key_exists($union, $schema)) {
                 throw new StudioProjectionRejected(StudioProjectionRejection::UnsupportedField, $pointer);

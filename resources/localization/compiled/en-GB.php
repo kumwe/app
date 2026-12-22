@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for en-GB, carrying 2974 messages.
+ * Compiled interface message catalogue for en-GB, carrying 2979 messages.
  *
  * Generated from en-GB.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Another save changed this item after you opened it, so nothing you submitted was written and the newer version is untouched. You composed this form against version {expected_version}; the stored item is now at version {current_version}.',
     'core.administrator.content_form.authoring' => 'Authoring',
     'core.administrator.content_form.back_to_content' => 'Back to content',
+    'core.administrator.content_form.back_to_design' => 'Back to design',
     'core.administrator.content_form.blank_explain' => 'Save the design as a reusable type first. Then save your item.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Changes are saved when you submit this form.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Changing the type changes the fields available for this item.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'Create content',
     'core.administrator.content_form.create_draft' => 'Create draft',
     'core.administrator.content_form.design_help' => 'Start with a section, a block or a ready-made layout.',
+    'core.administrator.content_form.direct_value' => 'Direct value',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Discard unsaved Studio changes and return?',
+    'core.administrator.content_form.dynamic_save_help' => 'Save the new field and layout as a reusable type or version first. Then save this item and its values.',
     'core.administrator.content_form.edit_content' => 'Edit content',
     'core.administrator.content_form.edit_title' => 'Edit {title}',
+    'core.administrator.content_form.edit_value' => 'Edit value',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow is an optional short line above the main heading.',
     'core.administrator.content_form.filter_media' => 'Filter media',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Leave these fields empty to publish immediately when the workflow reaches a public state.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'Use the page builder',
     'core.administrator.content_form.use_the_structured_form' => 'Use the structured form',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'Used as /{value} until a menu path becomes canonical.',
+    'core.administrator.content_form.value_source' => 'Content source',
     'core.administrator.content_form.view_page' => 'View page',
     'core.administrator.content_form.workflow_state' => 'Workflow state',
     'core.administrator.content_list.active' => 'Active',

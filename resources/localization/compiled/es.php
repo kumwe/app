@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for es, carrying 2974 messages.
+ * Compiled interface message catalogue for es, carrying 2979 messages.
  *
  * Generated from es.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Otro guardado cambió este elemento después de que lo abrieras, así que no se escribió nada de lo que enviaste y la versión más reciente permanece intacta. Completaste este formulario con la versión {expected_version}; el elemento guardado está ahora en la versión {current_version}.',
     'core.administrator.content_form.authoring' => 'Creación',
     'core.administrator.content_form.back_to_content' => 'Volver al contenido',
+    'core.administrator.content_form.back_to_design' => 'Volver al diseño',
     'core.administrator.content_form.blank_explain' => 'Guarda primero el diseño como tipo reutilizable y después el contenido.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Los cambios se guardan al enviar este formulario.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Cambiar el tipo cambia los campos disponibles para este elemento.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'Crear contenido',
     'core.administrator.content_form.create_draft' => 'Crear borrador',
     'core.administrator.content_form.design_help' => 'Empieza con una sección, un bloque o un diseño preparado.',
+    'core.administrator.content_form.direct_value' => 'Valor directo',
     'core.administrator.content_form.discard_unsaved_studio_changes' => '¿Descartar los cambios sin guardar de Studio y volver?',
+    'core.administrator.content_form.dynamic_save_help' => 'Guarda primero el campo nuevo y el diseño como tipo reutilizable o como nueva versión del tipo. Después, guarda este elemento y sus valores.',
     'core.administrator.content_form.edit_content' => 'Editar contenido',
     'core.administrator.content_form.edit_title' => 'Editar {title}',
+    'core.administrator.content_form.edit_value' => 'Editar valor',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow es una línea breve opcional sobre el título principal.',
     'core.administrator.content_form.filter_media' => 'Filtrar contenido multimedia',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Deja estos campos vacíos para publicar de inmediato cuando el flujo de trabajo llegue a un estado público.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'Usar el constructor de páginas',
     'core.administrator.content_form.use_the_structured_form' => 'Usar el formulario estructurado',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'Se usa como /{value} hasta que una ruta de menú se convierta en canónica.',
+    'core.administrator.content_form.value_source' => 'Fuente del contenido',
     'core.administrator.content_form.view_page' => 'Ver página',
     'core.administrator.content_form.workflow_state' => 'Estado del flujo de trabajo',
     'core.administrator.content_list.active' => 'Activo',

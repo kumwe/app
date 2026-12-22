@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for zh-Hans, carrying 2974 messages.
+ * Compiled interface message catalogue for zh-Hans, carrying 2979 messages.
  *
  * Generated from zh-Hans.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => '您打开此项内容后，另一次保存已对其进行了更改，因此您提交的内容未被写入，较新的版本也未受影响。您是基于版本 {expected_version} 编写此表单的；当前存储的条目已是版本 {current_version}。',
     'core.administrator.content_form.authoring' => '创作',
     'core.administrator.content_form.back_to_content' => '返回内容列表',
+    'core.administrator.content_form.back_to_design' => '返回设计',
     'core.administrator.content_form.blank_explain' => '先将设计保存为可重复使用的类型，然后保存内容。',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => '提交此表单后更改才会保存。',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => '更改类型会改变此项内容可用的字段。',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => '创建内容',
     'core.administrator.content_form.create_draft' => '创建草稿',
     'core.administrator.content_form.design_help' => '从分区、区块或现成布局开始。',
+    'core.administrator.content_form.direct_value' => '直接值',
     'core.administrator.content_form.discard_unsaved_studio_changes' => '放弃未保存的 Studio 更改并返回？',
+    'core.administrator.content_form.dynamic_save_help' => '请先将新字段和布局保存为可重复使用的类型或该类型的新版本，然后保存此条目及其各项值。',
     'core.administrator.content_form.edit_content' => '编辑内容',
     'core.administrator.content_form.edit_title' => '编辑 {title}',
+    'core.administrator.content_form.edit_value' => '编辑值',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow 是主标题上方的可选短文本。',
     'core.administrator.content_form.filter_media' => '筛选媒体',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => '将这些字段留空，即可在工作流进入公开状态时立即发布。',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => '使用页面构建器',
     'core.administrator.content_form.use_the_structured_form' => '使用结构化表单',
     'core.administrator.content_form.used_as_until_a_menu_path' => '在菜单路径成为规范路径之前，用作 /{value}。',
+    'core.administrator.content_form.value_source' => '内容来源',
     'core.administrator.content_form.view_page' => '查看页面',
     'core.administrator.content_form.workflow_state' => '工作流状态',
     'core.administrator.content_list.active' => '已启用',

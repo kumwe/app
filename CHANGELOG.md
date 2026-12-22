@@ -16,8 +16,11 @@ the exact commit and packages in each candidate.
 
 ### Studio workspace in Content
 
-- Manage Title and Alias above Content, Fields, Publishing and Options for every content type.
+- Manage Title and Alias above Content, Publishing and Options for every content type.
   **Open Studio** designs the item in the same draft. **Edit Page** still opens its canvas directly.
+- Replace the Fields tab with a Studio content source picker. Use direct values, connect
+  compatible fields or add a reusable field from a block. Change linked values in Studio.
+  Confirm type changes separately from the item's values.
 - Start with an empty canvas or a reusable layout. Keep existing designs and add field bindings
   where needed. A visual layout can supply the body without requiring unused template fields.
 - Use the editable Invoice pattern under Document and print the saved preview without site navigation.

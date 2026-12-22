@@ -9,7 +9,7 @@ import { chromium, expect } from '@playwright/test';
 const profile = new URL('../resources/demo/content/documentation.json', import.meta.url);
 const { content } = JSON.parse(readFileSync(profile, 'utf8'));
 const paths = new Set(content.map((item) => item.canonical_path));
-assert.ok(paths.size > 0 && paths.has('/') && paths.size === content.length, 'Expected distinct documentation pages.');
+assert.ok(paths.size >= 28 && paths.has('/') && paths.size === content.length, 'Expected all 28 distinct documentation pages.');
 
 const baseURL = process.env.KUMWE_BROWSER_BASE_URL ?? 'http://127.0.0.1:8080';
 const editDisposable = process.argv.includes('--edit-disposable');
@@ -24,9 +24,13 @@ async function workspace(page) {
   await expect(page.locator('[data-studio-launch-status]')).toHaveAttribute(
     'data-studio-launch-state', 'ready', { timeout: 30_000 },
   );
+  await expect(page.locator('#item-tab-fields, #item-fields')).toHaveCount(0);
+  const open = page.locator('[data-open-studio]');
+  if (await open.isVisible()) await open.click();
   const editor = page.locator('[data-studio-fullscreen] kumwe-studio-contextual .contextual-workspace');
   await expect(editor).toHaveAttribute('data-start', 'existing');
   await expect(editor).toHaveAttribute('data-presentation', 'fullscreen');
+  await expect(editor.locator('[data-dynamic-content]')).toBeVisible();
   await expect(editor.locator('.canvas-page [data-studio-node]').first()).toBeVisible();
   return editor;
 }
@@ -38,33 +42,39 @@ async function editAndVerify(page, { slug, canonical_path: path, data }) {
   const answer = 'You can edit this answer in Studio.';
   const shell = page.locator('kumwe-studio-contextual');
   const design = page.url();
-  await shell.locator('.contextual-return-button').click();
-  await page.locator('#item-tab-fields').click();
-  const field = home ? 'data_heading' : 'data_items.item-1.question';
-  const input = shell.locator(`[data-field-path="${field}"] input`).first();
-  await expect(input).toHaveValue(home ? data.heading : data.items[0].question);
-  await input.fill(title);
-  await input.blur();
   if (home) {
+    const heading = shell.locator('aside.outline .map-row[data-node-id="page/heading/data_heading"] button.outline-entry');
+    await heading.press('Space');
+    await shell.locator('aside.outline button.outline-move-up').click();
+    await heading.click();
+    const text = shell.locator('aside.inspector [data-scalar-key="port:text"] input');
+    await expect(text).toHaveValue(data.heading);
+    await text.fill(title);
+    await text.blur();
+  }
+
+  await shell.locator('[data-dynamic-content]').click();
+  if (home) {
+    // A linked block and Studio's value controls must share one unsaved entry.
+    await expect(shell.locator('[data-field-path="data_heading"] input').first()).toHaveValue(title);
     const destination = shell.locator('[data-field-path="data_primary_action.url"] input').first();
     await expect(destination).toHaveValue(data.primary_action.url);
     await destination.fill('/start-here/faq');
     await destination.blur();
   } else {
+    const question = shell.locator('[data-field-path="data_items.item-1.question"] input').first();
+    await expect(question).toHaveValue(data.items[0].question);
+    await question.fill(title);
+    await question.blur();
     const prose = shell.locator('[data-field-path="data_items.item-1.body"] [contenteditable=true]').first();
     await prose.press('Home');
     await page.keyboard.type(answer + ' ');
     await prose.blur();
   }
-  await page.locator('#item-tab-content').click();
-  await page.locator('[data-open-studio]').click();
+  await shell.locator('[data-dynamic-back]').click();
+  await expect(page.locator('[data-studio-fullscreen] [data-dynamic-content]')).toBeVisible();
   const canvas = shell.locator('.canvas-page');
   await expect(canvas).toContainText(title);
-  if (home) {
-    const heading = shell.locator('aside.outline .map-row[data-node-id="page/heading/data_heading"]');
-    await heading.locator('button.outline-entry').press('Space');
-    await shell.locator('aside.outline button.outline-move-up').click();
-  }
 
   await shell.getByRole('button', { name: 'Save item', exact: true }).click();
   const saved = page.locator('[data-studio-launch-state="saved"]');

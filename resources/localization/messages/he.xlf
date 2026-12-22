@@ -13409,6 +13409,51 @@
         <target>אפשר להתחיל במקטע, בבלוק או בפריסה מוכנה.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.back_to_design">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Back to design</source>
+        <target>חזרה לעיצוב</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.direct_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Direct value</source>
+        <target>ערך ישיר</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.value_source">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Content source</source>
+        <target>מקור התוכן</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.edit_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit value</source>
+        <target>עריכת ערך</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.dynamic_save_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the new field and layout as a reusable type or version first. Then save this item and its values.</source>
+        <target>תחילה יש לשמור את השדה החדש ואת הפריסה כסוג לשימוש חוזר או כגרסה חדשה של הסוג. לאחר מכן יש לשמור את הפריט הזה ואת ערכיו.</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.studio_pattern_invoice">
       <notes>
         <note category="context">Kumwe Content editor and Studio workspace.</note>

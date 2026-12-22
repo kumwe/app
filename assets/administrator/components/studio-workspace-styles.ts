@@ -1,40 +1,55 @@
 import { css, type CSSResult } from 'lit';
 
 export const workspaceStyles: CSSResult = css`
-:host([data-item-fields]) :is(.contextual-header, .contextual-mode-tabs, .contextual-status,
-  .model-fields, .field-values > .field-help, #studio-contextual-values-heading,
-  .entry-field-control[data-field-path='title'], .entry-field-control[data-field-path='slug']),
-:host([data-item-builder]) :is(.contextual-mode-tabs, .contextual-save-button:not([data-outcome='save-item']), .dirty-summary small) {
+:host([data-item-builder]) :is(.contextual-mode-tabs, .dirty-summary small, .content-panel .model-fields,
+  .field-values > .field-help, #studio-contextual-values-heading),
+:host([data-item-builder]:not([data-type-version])) .contextual-save-button:not([data-outcome='save-item']),
+:host([data-item-builder][data-type-version]) .contextual-save-button:not([data-outcome='save-new-type-version']),
+:host(:not([data-item-builder])) :is([data-dynamic-tools], [data-dynamic-sources], [data-item-eyebrow]),
+:host([data-app-source]) .inspector-content .inspector-dynamic,
+:host([data-item-builder]) .entry-field-list:has([data-current-value-editor])
+  > :not([data-current-value-editor], [data-current-value-editor] + [data-item-eyebrow]),
+[data-dynamic-sources][hidden] {
   display: none;
 }
-:host([data-item-fields]) .contextual-workspace,
-:host([data-item-fields]) .contextual-body,
-:host([data-item-fields]) .content-panel:not([hidden]) {
+:host([data-item-builder]) .content-panel:not([hidden]) {
   display: block;
-  padding: 0;
-  border: 0;
-  min-block-size: 0;
+  min-inline-size: 0;
+  padding: .35rem .6rem;
 }
-:host([data-item-fields]) .field-values { padding: 0; border: 0; }
-:host([data-item-fields]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
-/* The Content fields live in the native Studio inspector slot. Give the slot the full
-   panel, including on phones where the canvas can otherwise cover the inspector. */
-:host([data-item-fields]) .workspace > :not(.inspector),
-:host([data-item-fields]) .workspace > .inspector > :not(.inspector-slot) {
-  display: none;
+:host([data-item-builder]) .field-values { padding: 0; border: 0; }
+:host([data-item-builder]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
+[data-dynamic-tools] { display: contents; }
+[data-dynamic-tools] button { color: var(--studio-primary); }
+[data-dynamic-sources] {
+  display: grid;
+  gap: .65rem;
+  padding: .8rem .85rem;
+  border-block-end: 1px solid var(--studio-border);
+  background: var(--studio-panel);
+  font-size: .875rem;
 }
-:host([data-item-fields]) .workspace,
-:host([data-item-fields]) .workspace[data-contextual='true'] > .inspector {
-  display: block;
+.dynamic-port label, .dynamic-port form {
+  display: grid;
+  min-inline-size: 0;
+  gap: .4rem;
+}
+.dynamic-port form {
+  grid-template-columns: 1fr 1fr;
+  margin-block-start: .65rem;
+}
+.dynamic-port form :is(label, small) { grid-column: 1 / -1; }
+.dynamic-port select, .dynamic-port input {
   inline-size: 100%;
-  block-size: auto;
-  min-block-size: 0;
-  max-block-size: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  min-block-size: 2.25rem;
+  padding: .35rem;
+  border: 1px solid var(--studio-border);
+  border-radius: .25rem;
+  font: inherit;
 }
+.dynamic-port .model-field-add { background: var(--studio-primary); color: white; }
+.dynamic-port small, [data-item-eyebrow] { line-height: 1.45; color: var(--studio-muted); }
+.dynamic-port [data-edit-value] { padding-inline: 0; color: var(--studio-primary); border: 0; }
 @container studio-frame (width >= 39rem) {
   :host([data-item-builder]) .contextual-header {
     grid-template-columns: minmax(6rem, 1fr) auto;

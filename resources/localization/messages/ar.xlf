@@ -13409,6 +13409,51 @@
         <target>ابدأ بقسم أو كتلة أو تخطيط جاهز.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.back_to_design">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Back to design</source>
+        <target>العودة إلى التصميم</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.direct_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Direct value</source>
+        <target>قيمة مباشرة</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.value_source">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Content source</source>
+        <target>مصدر المحتوى</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.edit_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit value</source>
+        <target>تعديل القيمة</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.dynamic_save_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the new field and layout as a reusable type or version first. Then save this item and its values.</source>
+        <target>احفظ الحقل الجديد والتخطيط أولًا كنوع أو إصدار قابل لإعادة الاستخدام. ثم احفظ هذا العنصر وقيمه.</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.studio_pattern_invoice">
       <notes>
         <note category="context">Kumwe Content editor and Studio workspace.</note>

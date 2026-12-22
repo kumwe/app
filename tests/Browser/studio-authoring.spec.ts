@@ -1046,12 +1046,15 @@ test('a new Article mixes fields, visual patterns and media across save and prev
   await alias.fill(slug);
   await name.fill(title);
   await expect(alias).toHaveValue(slug);
-  await page.locator('#item-tab-fields').click();
-  await expect(page.locator('[data-item-eyebrow]')).toBeVisible();
+  await expect(page.locator('#item-tab-fields, #item-fields')).toHaveCount(0);
+  await page.locator('[data-open-studio]').click();
+  await shell.locator('[data-dynamic-content]').click();
+  await expect(shell.locator('[data-item-eyebrow]')).toBeVisible();
   const eyebrow = shell.getByRole('textbox', { name: 'Eyebrow', exact: true });
   await eyebrow.fill('News');
   await eyebrow.press('Tab');
   await expectAccessible(page);
+  await revealContentControls(page);
   const date = '2032-01-15T09:00';
   await page.locator('#item-tab-publishing').click();
   await page.locator('[data-item-start]').fill(date);
@@ -1060,7 +1063,20 @@ test('a new Article mixes fields, visual patterns and media across save and prev
   await expectStudioWorkspace(page);
   await expect(shell.locator('.contextual-mode-tabs')).toBeHidden();
   expect(await rootTypes(shell)).toEqual([]);
-  await insertBoundField(shell, 'core/field-text', 'title', journeyLocale);
+  await insertStudioRoot(shell, 'studio.core/heading', journeyLocale);
+  await openStudioPanel(shell, 'inspector', journeyLocale);
+  const source = shell.locator('[data-dynamic-source]').first();
+  await source.selectOption('["data_eyebrow"]');
+  await shell.locator('[data-edit-value]').click();
+  await expect(eyebrow).toBeFocused();
+  await expect(eyebrow).toHaveValue('News');
+  await eyebrow.fill('Kumwe news');
+  await shell.locator('[data-dynamic-back]').click();
+  await openStudioPanel(shell, 'inspector', journeyLocale);
+  await source.selectOption('');
+  await expect(shell.locator('[data-scalar-key="port:text"] input')).toHaveValue('Kumwe news');
+  await source.selectOption('["title"]');
+  await expectAccessible(page);
   await openStudioPanel(shell, 'outline', journeyLocale);
   await shell.locator('button.outline-add-page').click();
   await openStudioPanel(shell, 'blocks', journeyLocale);
@@ -1069,7 +1085,7 @@ test('a new Article mixes fields, visual patterns and media across save and prev
 
   const assertLayout = async (): Promise<void> => {
     await openStudioPanel(shell, 'canvas', journeyLocale);
-    await expect.poll(() => rootTypes(shell)).toEqual(['core/field-text', 'studio.core/section', 'studio.core/image']);
+    await expect.poll(() => rootTypes(shell)).toEqual(['studio.core/heading', 'studio.core/section', 'studio.core/image']);
     await expect(shell.locator('.canvas-page')).toContainText(title);
     await expect(shell.locator('.canvas-page')).toContainText('A portable Studio page.');
     expect(await shell.evaluate((element) =>
@@ -1080,10 +1096,11 @@ test('a new Article mixes fields, visual patterns and media across save and prev
   await revealContentControls(page);
   await expect(name).toHaveValue(title);
   await expect(alias).toHaveValue(slug);
-  await page.locator('#item-tab-fields').click();
-  await expect(eyebrow).toHaveValue('News');
   await page.locator('#item-tab-content').click();
   await page.locator('[data-open-studio]').click();
+  await shell.locator('[data-dynamic-content]').click();
+  await expect(eyebrow).toHaveValue('Kumwe news');
+  await shell.locator('[data-dynamic-back]').click();
   await assertLayout();
   await revealContentControls(page);
   await page.locator('[data-item-save]').click();
@@ -1094,10 +1111,11 @@ test('a new Article mixes fields, visual patterns and media across save and prev
   await expect(name).toHaveValue(title);
   await page.locator('#item-tab-publishing').click();
   await expect(page.locator('[data-item-start]')).toHaveValue(date);
-  await page.locator('#item-tab-fields').click();
-  await expect(eyebrow).toHaveValue('News');
   await page.locator('#item-tab-content').click();
   await page.locator('[data-open-studio]').click();
+  await shell.locator('[data-dynamic-content]').click();
+  await expect(eyebrow).toHaveValue('Kumwe news');
+  await shell.locator('[data-dynamic-back]').click();
   await assertLayout();
   await revealContentControls(page);
   await page.locator('[data-item-preview]').click();
@@ -1368,3 +1386,63 @@ async function verifyPackagedUpgrade(
   await expect(summary).toHaveValue('');
   await expect(shell.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
 }
+
+/** The normal builder can create reusable data without writing to a shared built-in type. */
+test('a Document connects two blocks to a new dynamic value and saves the item separately', async ({ page }) => {
+  test.slow();
+  await signInToAdministrator(page);
+  await openEditor(page, '/administrator/content/new');
+  const chooser = page.locator('kumwe-studio-hosted-start');
+  await chooser.locator('label.choice', { hasText: /\bDocument\b/u }).locator('input').check();
+  await chooser.locator('button.primary').click();
+  await expect(page.locator('#item-tab-fields, #item-fields')).toHaveCount(0);
+  const name = 'Invoice ' + Date.now().toString(36);
+  await page.locator('[data-item-title]').fill(name);
+  await page.locator('[data-open-studio]').click();
+  const shell = shellOf(page);
+  const source = shell.locator('[data-dynamic-source]').first();
+  const value = shell.locator('[data-scalar-key="port:text"] input');
+  const create = async (label: string, initial: string): Promise<void> => {
+    await insertStudioRoot(shell, 'studio.core/heading', journeyLocale);
+    await openStudioPanel(shell, 'inspector', journeyLocale);
+    await value.fill(initial);
+    await value.blur();
+    await source.selectOption('new');
+    const field = shell.locator('[data-dynamic-sources] form input');
+    await expect(field).toBeFocused();
+    await field.fill(label);
+    await field.press('Enter');
+    await expect(source.locator('option:checked')).toHaveText(label);
+    await expect(value).toHaveValue(initial);
+    await expect(shell.locator('[data-outcome="save-item"]')).toBeHidden();
+  };
+  await create('Invoice number', 'INV-101');
+  await expectAccessible(page);
+  await revealContentControls(page);
+  await page.locator('#item-tab-options').click();
+  await page.locator('[data-template-name]').fill(name);
+  await page.locator('button[data-save-template]').click();
+  const confirm = page.locator('[data-studio-save-confirmation-action="confirm"]');
+  await confirm.click();
+  await expect(page.locator('[data-studio-launch-state="saved"]')).toBeAttached({ timeout: 20_000 });
+  await page.locator('#item-tab-content').click();
+  await page.locator('[data-open-studio]').click();
+  await create('Customer name', 'Acme');
+  await insertStudioRoot(shell, 'studio.core/heading', journeyLocale);
+  await openStudioPanel(shell, 'inspector', journeyLocale);
+  await source.selectOption({ label: 'Invoice number' });
+  await expect(value).toHaveValue('INV-101');
+  await value.fill('INV-102');
+  await value.blur();
+  await save(page, 'save-new-type-version', ['kumwe.app/dependent-entries-remain'], true);
+  await save(page, 'save-item');
+  await revealContentControls(page);
+  await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
+  await expect(page.locator('[data-item-title]')).toHaveValue(name);
+  await page.locator('[data-open-studio]').click();
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  await expect(shell.locator('.canvas-page')).toContainText('Acme');
+  await expect(shell.locator('.canvas-page').getByText('INV-102', { exact: true })).toHaveCount(2);
+  await shell.locator('[data-dynamic-content]').click();
+  await expect(shell.getByRole('textbox', { name: 'Invoice number', exact: true })).toHaveValue('INV-102');
+});

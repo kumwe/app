@@ -1,5 +1,19 @@
 {# Identity and publishing belong to Kumwe. The hosted session owns the single editable item. #}
 <div class="content-desk" data-content-desk hidden>
+  <template data-dynamic-labels
+    data-dynamic="{{ t('core.studio.shell.inspector-dynamic') }}"
+    data-back="{{ t('core.administrator.content_form.back_to_design') }}"
+    data-direct="{{ t('core.administrator.content_form.direct_value') }}"
+    data-source="{{ t('core.administrator.content_form.value_source') }}"
+    data-edit="{{ t('core.administrator.content_form.edit_value') }}"
+    data-add="{{ t('core.studio.contextual.add-field') }}"
+    data-name="{{ t('core.studio.contextual.field-label') }}"
+    data-help="{{ t('core.administrator.content_form.dynamic_save_help') }}"
+    data-save-version="{{ t('core.studio.contextual.save-new-type-version') }}"
+    data-template="{{ t('core.studio.contextual.save-as-new-type') }}"
+    data-cancel="{{ t('core.administrator.access_control.cancel') }}"
+    data-eyebrow="{{ t('core.administrator.content_form.eyebrow_help') }}"
+  ></template>
   <div class="content-actions">
     <button type="button" class="primary" data-item-save>{{ t('core.administrator.navigation.save') }}</button>
     <button type="button" class="button" data-item-save-close>{{ t('core.administrator.content_form.save_close') }}</button>
@@ -8,6 +22,7 @@
     <button type="button" class="button" data-item-print hidden>{{ t('core.administrator.content_form.print') }}</button>
     <span class="content-changed" data-item-changed hidden>{{ t('core.administrator.content_form.unsaved') }}</span>
   </div>
+  <p class="field-help" data-type-notice hidden>{{ t('core.administrator.content_form.dynamic_save_help') }}</p>
   <div class="content-identity">
     <label>{{ t('core.administrator.content_form.title') }}
       <input type="text" maxlength="255" required data-item-title>
@@ -18,7 +33,6 @@
   </div>
   <div class="content-tabs" role="tablist" aria-label="{{ t('core.administrator.content_form.content_editor_sections') }}">
     <button type="button" role="tab" id="item-tab-content" aria-controls="item-content" aria-selected="true">{{ t('core.administrator.content_list.content') }}</button>
-    <button type="button" role="tab" id="item-tab-fields" aria-controls="item-fields" aria-selected="false" tabindex="-1">{{ t('core.administrator.business_definitions.fields') }}</button>
     <button type="button" role="tab" id="item-tab-publishing" aria-controls="item-publishing" aria-selected="false" tabindex="-1">{{ t('core.administrator.content_list.publishing') }}</button>
     <button type="button" role="tab" id="item-tab-options" aria-controls="item-options" aria-selected="false" tabindex="-1">{{ t('core.administrator.content_form.options') }}</button>
   </div>
@@ -42,9 +56,6 @@
       </dl>
       <p data-item-blank hidden>{{ t('core.administrator.content_form.blank_explain') }}</p>
     </aside>
-  </div>
-  <div id="item-fields" role="tabpanel" aria-labelledby="item-tab-fields" hidden>
-    <p class="field-help" data-item-eyebrow hidden>{{ t('core.administrator.content_form.eyebrow_help') }}</p>
   </div>
   <div id="item-publishing" role="tabpanel" aria-labelledby="item-tab-publishing" hidden>
     <div class="content-identity">

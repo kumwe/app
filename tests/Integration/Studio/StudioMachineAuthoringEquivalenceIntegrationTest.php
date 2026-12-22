@@ -306,6 +306,28 @@ final class StudioMachineAuthoringEquivalenceIntegrationTest extends TestCase
             ['forbidden', ['studio.authoring/context-refused']],
             $outcome(static fn () => $gateway->open($readOnly, StudioAuthoringIntent::Create)),
         );
+
+        // Permission to create an item does not let its author draft fields on a reusable type.
+        $creator = $context(['content.read', 'content.create', 'studio.mode.hybrid']);
+        $session = $gateway->open(
+            $creator,
+            StudioAuthoringIntent::Create,
+            contentTypeId: ContentService::CORE_PAGE_TYPE_ID,
+        )->toDocument();
+        $snapshot = $gateway->perform(
+            $creator,
+            StudioMachineAuthoringOperation::Start,
+            $session->session,
+            $session->sessionGeneration,
+            (object) [
+                'targetId' => $session->targetId,
+                'resourceContext' => $session->resourceContext,
+                'source' => (object) ['kind' => 'from-type', 'type' => $session->type],
+                'presentation' => 'inline',
+            ],
+            self::key('service', 'create-only'),
+        )->value();
+        self::assertSame('published', $snapshot->state->model->status);
     }
 
     /**

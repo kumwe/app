@@ -55,6 +55,8 @@ use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingSource;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewHostPort;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewTransportGuard;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
+use Kumwe\App\Media\Application\MediaService;
+use Kumwe\App\Studio\Application\Media\StudioMediaAssetProjector;
 use Kumwe\App\Studio\Application\Projection\StudioContentProjectionService;
 use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
@@ -155,6 +157,8 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         foreach (['article', 'document', 'faq', 'guide', 'landing', 'page', 'reference'] as $handle) {
             $type = $models->contentType($context, $handle);
             [$create, $send] = self::mounted($container, $context, $targets->create($context, $type));
+            self::assertSame('draft', $create->state->model->status, $handle);
+            self::assertEquals($create->type->model, $create->state->blueprint->model, $handle);
             $layout = self::clone($create->state->blueprint);
             self::assertSame([], $layout->roots, $handle);
             $text = 'Designed in Studio for ' . $type->name;
@@ -180,6 +184,11 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
                 'unpublish_at' => '2099-10-25T12:45',
             ]];
             $saved = self::saved($send, $create->sessionId, $create->state->coordinates, $draft);
+            self::assertEquals($create->state->model, $saved->session->state->model, $handle);
+            self::assertEquals($create->type, $saved->session->type, $handle);
+            $published = $projection->model($context, $create->state->model->id);
+            self::assertSame('published', $published->status, $handle);
+            self::assertSame($create->state->model->revision, $published->revision, $handle);
             $entryId = $saved->session->state->entry->id;
             $id = ContentStudioProjector::contentEntryId($entryId);
             self::assertIsString($id);
@@ -187,8 +196,13 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame([], $entry->data());
             self::assertSame('2020-01-01T07:15', $entry->publicationWindow()->startsAt()?->format('Y-m-d\TH:i'));
             self::assertSame('2099-10-25T12:45', $entry->publicationWindow()->endsAt()?->format('Y-m-d\TH:i'));
-            self::assertEquals($saved->session->state->entry, $projection->entry($context, $entryId));
+            $projected = $projection->entry($context, $entryId);
+            $pin = 'kumwe.app/composition-override';
+            self::assertEquals($projected->extensions->{$pin}, $saved->session->extensions->{$pin});
+            unset($projected->extensions->{$pin});
+            self::assertEquals($projected, $saved->session->state->entry);
             [$edit, $revise] = self::mounted($container, $context, self::editTarget($container, $context, $id));
+            self::assertEquals($create->state->model, $edit->state->model, $handle);
             self::assertEquals($layout->roots, $edit->state->blueprint->roots);
             $metadata = self::itemDraft($edit);
             $metadata->entry->values->title .= ' edited';
@@ -537,7 +551,11 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame($name, $createdType->label->defaultMessage);
         self::assertSame('published', $createdType->status);
         self::assertNotSame($snapshot->state->model->id, $result->session->state->model->id);
-        self::assertSame('published', $result->session->state->model->status);
+        self::assertSame('draft', $result->session->state->model->status);
+        $published = self::service($container, StudioContentProjectionService::class)
+            ->model($context, $result->session->state->model->id);
+        self::assertSame('published', $published->status);
+        self::assertSame($createdType->model->revision, $published->revision);
         self::assertSame(
             ['title', 'slug', 'summary.detail', 'summary'],
             array_column($result->session->state->model->fields, 'id')
@@ -2073,6 +2091,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame($namespace . '/product-editor', $created->resourceContext->surface);
             self::assertSame($namespace . '/product', $created->resourceContext->resource->type);
             self::assertSame(['save-item'], $created->capabilities->saveOutcomes);
+            self::assertSame('published', $created->state->model->status);
             self::assertEquals($core->target->coreLayout, $created->target->coreLayout);
             self::assertSame([], $created->state->blueprint->roots);
             self::assertContains($adapter, array_column($deployment->contributions->payloads, 'id'));
@@ -2151,6 +2170,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $fields = array_column($edit->state->model->fields, null, 'id');
             self::assertSame($control, $fields['summary']->authoring->control);
             self::assertSame(['save-item'], $edit->capabilities->saveOutcomes);
+            self::assertSame('published', $edit->state->model->status);
             $intent = (object) [
                 'contractVersion' => '0.1-draft',
                 'kind' => 'authoring-save-intent',
@@ -3207,10 +3227,21 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             'model' => self::clone($own->state->model),
             'blueprint' => self::clone($own->state->blueprint),
         ];
-        self::assertContains(
-            ContentStudioAuthoringService::ITEM_LAYOUT_PROMOTED,
-            self::codes(self::plannedSave($dispatch, $own, $draft)),
-        );
+        // Add and place a field in Studio without host-supplied storage annotations.
+        self::assertSame('draft', $draft->model->status);
+        $field = self::dataField('invoice-number', 'Invoice number');
+        $field->id = 'invoice_number';
+        unset($field->extensions);
+        $draft->model->fields[] = $field;
+        $block = self::clone($draft->blueprint->roots[0]->slots->content[0]);
+        $block->id = 'item/field/invoice-number';
+        $block->bindings->value->source->fieldPath = [$field->id];
+        $draft->blueprint->roots[0]->slots->content[] = $block;
+        $order = [...self::MOVED_ORDER, $block->id];
+        $plan = self::plannedSave($dispatch, $own, $draft);
+        self::assertTrue($plan->confirmationRequired);
+        self::assertContains(ContentStudioAuthoringService::ITEM_LAYOUT_PROMOTED, self::codes($plan));
+        self::assertSame(1, $content->get($context, $a)->contentTypeVersion);
         $promoted = self::saved($dispatch, $own->sessionId, $own->state->coordinates, $draft);
 
         $second = $compositions->find($context, $typeId, 2);
@@ -3221,20 +3252,38 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame('published', $second->blueprint->status);
         self::assertSame('kumwe.app/content-blueprint', $document->label->key);
         self::assertFalse(isset($document->extensions->{StudioContentCompositionService::ITEM_EXTENSION}));
-        self::assertSame(self::MOVED_ORDER, self::contentIds($document));
+        self::assertSame($order, self::contentIds($document));
         self::assertNull($bindings->overrides($site, $a)?->itemBlueprintRevision);
         self::assertSame(['kept', 'promoted'], array_column(self::layoutEvents($container, $a), 'reason'));
         self::assertSame($second->binding->blueprintId, $promoted->session->state->coordinates->blueprint->id);
         self::assertSame($second->blueprint->revision, $promoted->session->type->blueprint->revision);
         self::assertSame(2, $content->get($context, $a)->contentTypeVersion);
+        $next = $promoted->session;
+        self::assertSame('draft', $next->state->model->status);
+        self::assertEquals($next->type->model, $next->state->entry->model);
+        self::assertEquals($next->type->model, $next->state->blueprint->model);
+        self::assertSame('invoice_number', self::sourcedFieldId($next->state->model, 'invoice_number'));
+        self::assertEquals($own->state->entry->values, $next->state->entry->values);
+        self::assertEquals($own->state->entry->extensions, $next->state->entry->extensions);
+        self::assertEquals($own->state->entry->compositionOverrides, $next->state->entry->compositionOverrides);
+        $item = self::itemDraft($next);
+        $item->entry->values->invoice_number = 'INV-9084';
+        self::saved($dispatch, $next->sessionId, $next->state->coordinates, $item);
+        [$reopened] = self::mounted($container, $context, self::editTarget($container, $context, $a));
+        self::assertSame('INV-9084', $reopened->state->entry->values->invoice_number);
+        self::assertSame('Promoted summary', $reopened->state->entry->values->summary);
+        self::published($content, $context, $a);
+        self::assertStringContainsString('INV-9084', self::publicHtml($container, $a));
 
         // Re-pinned outside Studio, B keeps its own layout but follows the version it now pins.
         $stored = $content->get($context, $b);
+        self::assertSame(1, $stored->contentTypeVersion);
+        self::assertArrayNotHasKey('invoice_number', $stored->entry->data());
         $content->adoptContentType($context, $b, $stored->entry->version(), $typeId, 2);
         [$detached] = self::mounted($container, $context, self::editTarget($container, $context, $b));
         self::assertSame($second->binding->blueprintId, $detached->state->coordinates->blueprint->id);
         self::assertSame($second->blueprint->revision, $detached->state->coordinates->blueprint->revision);
-        self::assertSame(self::MOVED_ORDER, self::contentIds($detached->state->blueprint));
+        self::assertSame($order, self::contentIds($detached->state->blueprint));
         self::assertCount(1, $detached->state->diagnostics);
         self::assertSame(ContentStudioAuthoringService::ITEM_LAYOUT_DETACHED, $detached->state->diagnostics[0]->code);
         self::assertSame('warning', $detached->state->diagnostics[0]->severity);
@@ -3400,6 +3449,95 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame($overrides?->revision, $bindings->overrides($site, $a)?->revision);
         self::assertSame(1, self::historyRows($denied, $itemId));
         self::assertSame(['kept'], array_column(self::layoutEvents($denied, $a), 'reason'));
+    }
+
+    /**
+     * Save native document and asset values, reopen them and reject invalid documents and stale references.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testStudioBlockDocumentsRoundTripThroughTheContentModel(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $context = self::administratorContext($container);
+        $targets = self::service($container, ContentStudioAuthoringTargetResolver::class);
+        [$blank, $send] = self::started($container, $context, $targets->create($context), 'blank');
+        $model = self::clone($blank->state->model);
+        $layout = self::clone($blank->state->blueprint);
+        $layout->roots = [];
+        $bindings = [
+            ['rich-text', 'prose', 'rich-text', 'rich-text', 'content'],
+            ['media', 'photo', 'media-reference', 'image', 'asset'],
+        ];
+        foreach ($bindings as [$kind, $name, $control, $block, $port]) {
+            $field = self::field($kind, $name, ['authoring' => (object) ['control' => 'studio.control/' . $control]]);
+            unset($field->extensions);
+            $model->fields[] = $field;
+            $layout->roots[] = (object) [
+                'id' => 'custom-' . $name,
+                'type' => 'studio.core/' . $block,
+                'version' => '1.0.0',
+                'authoring' => (object) ['mode' => 'content'],
+                'properties' => new stdClass(),
+                'slots' => new stdClass(),
+                'bindings' => (object) [$port => (object) [
+                    'onError' => 'error', 'onNull' => 'empty', 'transforms' => [],
+                    'source' => (object) ['kind' => 'entry-field', 'fieldPath' => [$field->id]],
+                ]],
+            ];
+        }
+        $created = self::saved($send, $blank->sessionId, $blank->state->coordinates, (object) [
+            'outcome' => 'save-as-new-type',
+            'label' => (object) [
+                'key' => 'kumwe.app/journey-native', 'defaultMessage' => 'Native ' . bin2hex(random_bytes(4)),
+            ],
+            'authoringPolicy' => (object) [
+                'modes' => ['model', 'blueprint', 'content'], 'itemComposition' => 'overrides',
+            ],
+            'model' => $model,
+            'blueprint' => $layout,
+        ]);
+        $session = $created->session;
+        $fields = array_column($session->state->model->fields, null, 'id');
+        self::assertSame('studio.control/rich-text', $fields['data_prose']->authoring->control);
+        self::assertSame('studio.control/media-reference', $fields['data_photo']->authoring->control);
+        $asset = self::service($container, MediaService::class)->browse($context, kind: 'image')->items[0];
+        $draft = self::itemDraft($session);
+        $values = $draft->entry->values;
+        $values->title = 'A document with an illustration';
+        $values->slug = 'illustrated-' . bin2hex(random_bytes(5));
+        $values->data_prose = (object) ['type' => 'doc', 'content' => [(object) [
+            'type' => 'paragraph', 'content' => [(object) [
+                'type' => 'text', 'text' => 'Strong words', 'marks' => [(object) ['type' => 'bold']],
+            ]],
+        ]]];
+        $values->data_photo = (object) [
+            'contractVersion' => '0.1-draft', 'kind' => 'media-reference', 'assetId' => $asset->id,
+            'assetRevision' => (new StudioMediaAssetProjector())->accepted($asset)->revision,
+            'usage' => 'studio.media/content',
+            'accessibility' => (object) ['mode' => 'informative', 'altText' => 'Site logo'],
+            'focalPoint' => (object) ['x' => 0.2, 'y' => 0.8],
+        ];
+        $invalid = self::clone($draft);
+        $invalid->entry->values->data_prose->content[0]->type = 'untrusted';
+        $stale = self::clone($draft);
+        $stale->entry->values->data_photo->assetRevision = 'sha256-' . str_repeat('0', 64);
+        foreach ([$invalid, $stale] as $refused) {
+            $response = self::refusedSave($container, $context, $blank, $created, $refused);
+            self::assertSame('validation-failed', $response->refusalCategory, $response->body);
+        }
+        $saved = self::saved($send, $session->sessionId, $session->state->coordinates, $draft);
+        $id = ContentStudioProjector::contentEntryId($saved->session->state->entry->id);
+        self::assertIsString($id);
+        [$edit] = self::mounted($container, $context, self::editTarget($container, $context, $id));
+        self::assertEquals($values, $edit->state->entry->values);
+        self::assertEquals($layout->roots, $edit->state->blueprint->roots);
+        self::published(self::service($container, ContentService::class), $context, $id);
+        $html = self::publicHtml($container, $id);
+        self::assertStringContainsString('<strong>Strong words</strong>', $html);
+        self::assertStringContainsString('alt="Site logo"', $html);
     }
 
     /**

@@ -7,7 +7,7 @@
 [data-editor-view]:not([data-editor-view='advanced'], [data-editor-view='builder']) > .studio-authoring-toolbar,
 [data-editor-view='builder'] > .studio-authoring-toolbar,
 [data-editor-view]:not([data-editor-view='content']) .studio-authoring-preview,
-[data-editor-view]:not([data-editor-view='advanced'], [data-editor-view='builder'], [data-editor-view='fields']) .studio-authoring-mount > kumwe-studio-contextual,
+[data-editor-view]:not([data-editor-view='advanced'], [data-editor-view='builder']) .studio-authoring-mount > kumwe-studio-contextual,
 [data-editor-view]:not([data-editor-view='advanced']) [data-studio-launch-state='ready'] {
   display: none;
 }
@@ -113,5 +113,4 @@
   .content-actions > * { max-inline-size: 100%; }
   .content-summary dl { grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; }
   .content-summary dd { margin-block-end: .4rem; }
-  .studio-authoring-region[data-editor-view='fields'] .studio-authoring-mount { padding-inline: 1rem; }
 }

@@ -2323,7 +2323,7 @@ final class ContainerFactory
             self::service($container, ContentStudioAuthoringCatalog::class),
             self::service($container, Translator::class),
             self::service($container, StudioItemCompositionPolicy::class),
-            self::service($container, MediaStorage::class),
+            self::service($container, MediaService::class),
         ), true);
         $container->share(StudioAuthoringHostPort::class, static fn (
             Container $container,
