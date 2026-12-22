@@ -16,7 +16,7 @@
     "name": "site-edit-links"
   },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-kqzYgGxq.js",
+    "file": "js/studio-composition-Dxra6HFo.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
@@ -30,7 +30,7 @@
     ]
   },
   "assets/administrator/components/studio-launch.ts": {
-    "file": "js/studio-launch-DHhaCLVV.js",
+    "file": "js/studio-launch-OgMbuyR4.js",
     "name": "studio-launch",
     "src": "assets/administrator/components/studio-launch.ts",
     "isDynamicEntry": true,
@@ -98,7 +98,7 @@
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-B7BFdq1A.js",
+    "file": "js/administrator-e9xqk5Wy.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,
@@ -112,7 +112,7 @@
       "assets/administrator/components/studio-launch.ts"
     ],
     "css": [
-      "css/administrator-CK7uVf3i.css"
+      "css/administrator-QDbGaB-Q.css"
     ]
   },
   "assets/portal/main.ts": {

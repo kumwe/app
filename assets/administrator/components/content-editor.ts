@@ -99,6 +99,7 @@ export function connectContentEditor(host: EditorHost) {
     desk.hidden = false;
     shell.removeAttribute('data-item-builder');
     shell.toggleAttribute('data-item-fields', tab === 'fields');
+    shell.blueprintElement?.toggleAttribute('data-item-fields', tab === 'fields');
     if (shell.currentPresentation === 'fullscreen' || shell.currentPresentation === 'minimized') {
       shell.setPresentation('maximized');
     }
@@ -125,6 +126,7 @@ export function connectContentEditor(host: EditorHost) {
     desk.hidden = true;
     if (workflow) workflow.hidden = true;
     shell.removeAttribute('data-item-fields');
+    shell.blueprintElement?.removeAttribute('data-item-fields');
     shell.toggleAttribute('data-item-builder', !advanced);
     if (shell.snapshot?.capabilities.modes.includes('blueprint')) shell.setMode('blueprint');
     const preferred = window.matchMedia('(max-width: 50rem)').matches ? 'inline' : 'fullscreen';
@@ -132,7 +134,7 @@ export function connectContentEditor(host: EditorHost) {
     void shell.updateComplete.then(() => {
       if (!builder()) return;
       shell.shadowRoot?.querySelector<HTMLButtonElement>('.contextual-return-button')?.focus({ preventScroll: true });
-      if (preferred === 'inline') shell.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (preferred === 'inline') control('.studio-authoring-mount').scrollIntoView({ block: 'start', behavior: 'instant' });
     });
   }
 

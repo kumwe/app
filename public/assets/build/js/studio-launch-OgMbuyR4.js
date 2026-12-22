@@ -1,6 +1,6 @@
 import { t as computePreviewDraftDigest } from "./preview-identity-DsVOpjQX.js";
 import { h as i, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-B7BFdq1A.js";
+import { n as suggestAlias } from "./administrator-e9xqk5Wy.js";
 // assets/administrator/components/studio-workspace-styles.ts
 var workspaceStyles = i`
 :host([data-item-fields]) :is(.contextual-header, .contextual-mode-tabs, .contextual-status,
@@ -19,7 +19,30 @@ var workspaceStyles = i`
 }
 :host([data-item-fields]) .field-values { padding: 0; border: 0; }
 :host([data-item-fields]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
-:host([data-item-builder]) .contextual-header { grid-template-columns: 1fr auto; }
+/* The Content fields live in the native Studio inspector slot. Give the slot the full
+   panel, including on phones where the canvas can otherwise cover the inspector. */
+:host([data-item-fields]) .workspace > :not(.inspector),
+:host([data-item-fields]) .workspace > .inspector > :not(.inspector-slot) {
+  display: none;
+}
+:host([data-item-fields]) .workspace,
+:host([data-item-fields]) .workspace[data-contextual='true'] > .inspector {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+@container studio-frame (width >= 39rem) {
+  :host([data-item-builder]) .contextual-header {
+    grid-template-columns: minmax(6rem, 1fr) auto;
+    column-gap: .5rem;
+  }
+}
 
 /* Adapted from kumwe/studio-playground public/workspace.css (f3fd9e6) for hosted Studio. */
 /* The host supplies typography and frame controls. Studio owns the outline,
@@ -606,6 +629,7 @@ function connectContentEditor(host) {
 		desk.hidden = false;
 		shell.removeAttribute("data-item-builder");
 		shell.toggleAttribute("data-item-fields", tab === "fields");
+		shell.blueprintElement?.toggleAttribute("data-item-fields", tab === "fields");
 		if (shell.currentPresentation === "fullscreen" || shell.currentPresentation === "minimized") shell.setPresentation("maximized");
 		if (tab === "fields") {
 			shell.setPresentation("inline");
@@ -629,6 +653,7 @@ function connectContentEditor(host) {
 		desk.hidden = true;
 		if (workflow) workflow.hidden = true;
 		shell.removeAttribute("data-item-fields");
+		shell.blueprintElement?.removeAttribute("data-item-fields");
 		shell.toggleAttribute("data-item-builder", !advanced);
 		if (shell.snapshot?.capabilities.modes.includes("blueprint")) shell.setMode("blueprint");
 		const preferred = window.matchMedia("(max-width: 50rem)").matches ? "inline" : "fullscreen";
@@ -636,7 +661,7 @@ function connectContentEditor(host) {
 		shell.updateComplete.then(() => {
 			if (!builder()) return;
 			shell.shadowRoot?.querySelector(".contextual-return-button")?.focus({ preventScroll: true });
-			if (preferred === "inline") shell.scrollIntoView({
+			if (preferred === "inline") control(".studio-authoring-mount").scrollIntoView({
 				block: "start",
 				behavior: "instant"
 			});

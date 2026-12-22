@@ -85,6 +85,12 @@
   text-align: center;
   gap: 1rem;
 }
+.content-desk button.primary {
+  background: var(--kumwe-blue-700);
+  border-color: var(--kumwe-blue-700);
+  color: white;
+}
+.content-desk button.primary:hover { background: var(--kumwe-accent-strong); }
 .content-canvas-entry .primary { padding: .8rem 1.7rem; font-size: 1rem; }
 .content-canvas-entry p { color: #465972; font-size: .925rem; margin: 0; }
 .content-summary { min-inline-size: 0; overflow-wrap: anywhere; }

@@ -17,7 +17,30 @@ export const workspaceStyles: CSSResult = css`
 }
 :host([data-item-fields]) .field-values { padding: 0; border: 0; }
 :host([data-item-fields]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
-:host([data-item-builder]) .contextual-header { grid-template-columns: 1fr auto; }
+/* The Content fields live in the native Studio inspector slot. Give the slot the full
+   panel, including on phones where the canvas can otherwise cover the inspector. */
+:host([data-item-fields]) .workspace > :not(.inspector),
+:host([data-item-fields]) .workspace > .inspector > :not(.inspector-slot) {
+  display: none;
+}
+:host([data-item-fields]) .workspace,
+:host([data-item-fields]) .workspace[data-contextual='true'] > .inspector {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 0;
+  max-block-size: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+@container studio-frame (width >= 39rem) {
+  :host([data-item-builder]) .contextual-header {
+    grid-template-columns: minmax(6rem, 1fr) auto;
+    column-gap: .5rem;
+  }
+}
 
 /* Adapted from kumwe/studio-playground public/workspace.css (f3fd9e6) for hosted Studio. */
 /* The host supplies typography and frame controls. Studio owns the outline,

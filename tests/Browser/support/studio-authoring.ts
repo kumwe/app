@@ -226,8 +226,8 @@ export async function tabStops(page: Page, count: number, key: 'Tab' | 'Shift+Ta
   return stops;
 }
 
-/** Follow the focus handed off by the chooser, including the first control inside fullscreen Studio. */
-export async function studioHeaderStops(page: Page, _toggle: string, _heading: string): Promise<FocusStop[]> {
+/** Follow keyboard focus from Return through the Studio toolbar and onto the active mode. */
+export async function studioHeaderStops(page: Page): Promise<FocusStop[]> {
   await expectStudioWorkspace(page);
   await expect(page.locator('[data-studio-authoring-region] .contextual-return-button')).toBeFocused();
   return [await focusStop(page), ...await tabStops(page, 8)];

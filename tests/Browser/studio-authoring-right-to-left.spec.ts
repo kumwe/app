@@ -72,7 +72,7 @@ test('the contextual Studio shell runs right-to-left with localized names and ke
 
   // The shell header is announced in this language and laid out from the right: wherever two consecutive
   // stops share a row, the earlier one in reading order sits to the right of the later one.
-  const header = await studioHeaderStops(page, toggle, message(locale, 'core.administrator.content_form.compose_this_item_visually'));
+  const header = await studioHeaderStops(page);
   expect(header.slice(0, 8).map(({ name }) => name)).toEqual([
     studio('return', { destination: message(locale, 'core.administrator.content_form.studio_return_destination') }),
     studio('presentation-inline'),

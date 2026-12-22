@@ -925,13 +925,30 @@ final readonly class ContentStudioAuthoringService
      */
     private function recordedStart(ExecutionContext $context, ContentStudioAuthoringSession $session): stdClass
     {
-        $recorded = $this->held(fn (): ?array => $this->contexts->startOf($context, $session->host->resourceId));
-        $start = $recorded === null ? null : json_decode($recorded['source'], false, 16, JSON_THROW_ON_ERROR);
-        if (!$start instanceof stdClass) {
+        $start = $this->chosenStart($context, $session);
+        if ($start === null) {
             StudioProducerError::refuse('conflict', 'studio.authoring/start-required');
         }
 
         return $start;
+    }
+
+    /**
+     * Read the launch source, which is absent while projecting the very first snapshot.
+     *
+     * @param   ExecutionContext               $context  Authenticated administrator request.
+     * @param   ContentStudioAuthoringSession  $session  Trusted session.
+     *
+     * @return  ?stdClass  Original start, independent of later changes to the edit target.
+     *
+     * @since   2.0.0
+     */
+    private function chosenStart(ExecutionContext $context, ContentStudioAuthoringSession $session): ?stdClass
+    {
+        $recorded = $this->held(fn (): ?array => $this->contexts->startOf($context, $session->host->resourceId));
+        $start = $recorded === null ? null : json_decode($recorded['source'], false, 16, JSON_THROW_ON_ERROR);
+
+        return $start instanceof stdClass ? $start : null;
     }
 
     /**
@@ -1088,11 +1105,18 @@ final readonly class ContentStudioAuthoringService
             StudioProducerError::refuse('forbidden', 'studio.authoring/item-refused');
         }
         $typeReference = self::compositionReference($composition);
+        // An item save advances the target to Edit, but the open session must keep its exact
+        // reusable Blueprint. Only a fresh Edit launch can derive blocks for a structured item.
+        $creating = $record === null || in_array(
+            $this->chosenStart($context, $session)?->kind,
+            ['blank', 'from-type'],
+            true,
+        );
         $typeBlueprint = StudioContentDefaultComposition::presented(
             $composition->blueprint->document(),
             $model,
             $this->catalog->renderableBlockLocks(),
-            $record === null,
+            $creating,
         );
         $blueprint = $typeBlueprint;
         $blueprintReference = $typeReference;
