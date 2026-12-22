@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for af, carrying 2961 messages.
+ * Compiled interface message catalogue for af, carrying 2974 messages.
  *
  * Generated from af.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => 'Wysig model en sjablone',
+    'core.administrator.content_form.alias' => 'URL-alias',
     'core.administrator.content_form.another_save_changed_this_item_after' => '’n Ander stoorbewerking het hierdie item verander nadat jy dit geopen het, dus is niks wat jy ingedien het geskryf nie en die nuwer weergawe bly ongeraak. Jy het hierdie vorm teen weergawe {expected_version} saamgestel; die gestoorde item is nou by weergawe {current_version}.',
     'core.administrator.content_form.authoring' => 'Opstelling',
     'core.administrator.content_form.back_to_content' => 'Terug na inhoud',
+    'core.administrator.content_form.blank_explain' => 'Stoor die ontwerp eers as ’n herbruikbare tipe. Stoor dan jou item.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Veranderinge word gestoor wanneer jy hierdie vorm indien.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Om die tipe te verander, verander die velde wat vir hierdie item beskikbaar is.',
     'core.administrator.content_form.choose_a_file' => 'Kies ’n lêer',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => 'Inhoudweergawe {version}',
     'core.administrator.content_form.create_content' => 'Skep inhoud',
     'core.administrator.content_form.create_draft' => 'Skep konsep',
+    'core.administrator.content_form.design_help' => 'Begin met ’n afdeling, ’n blok of ’n klaargemaakte uitleg.',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Verwerp ongestoorde Studio-veranderinge en keer terug?',
     'core.administrator.content_form.edit_content' => 'Wysig inhoud',
     'core.administrator.content_form.edit_title' => 'Wysig {title}',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow is ’n opsionele kort reël bo die hoofopskrif.',
     'core.administrator.content_form.filter_media' => 'Filtreer media',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Laat hierdie velde leeg om onmiddellik te publiseer wanneer die werkvloei ’n openbare status bereik.',
     'core.administrator.content_form.manage_content_model' => 'Bestuur inhoudmodel',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => 'Skuif na {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => 'Noem die item en kies die stabiele openbare adres wat redigeerders sal herken.',
     'core.administrator.content_form.no_workflow_action_is_available_for' => 'Geen werkvloei-aksie is vir jou toestemmings en die huidige status beskikbaar nie.',
+    'core.administrator.content_form.open_studio' => 'Maak Studio oop',
+    'core.administrator.content_form.options' => 'Opsies',
     'core.administrator.content_form.preview_this_item' => 'Voorskou hierdie item',
+    'core.administrator.content_form.print' => 'Druk dokument',
     'core.administrator.content_form.publication_timing' => 'Publikasietydsberekening',
     'core.administrator.content_form.publish_at' => 'Publiseer om',
     'core.administrator.content_form.reload_version' => 'Herlaai weergawe {current_version}',
+    'core.administrator.content_form.save_before' => 'Stoor jou veranderinge voordat jy die publikasiestatus verander.',
     'core.administrator.content_form.save_changes_again_to_apply_your' => 'Stoor veranderinge weer om jou inskrywings bo-op weergawe {current_version} toe te pas.',
+    'core.administrator.content_form.save_close' => 'Stoor en sluit',
     'core.administrator.content_form.search_file_names' => 'Soek lêername',
     'core.administrator.content_form.structured_editor_fallback' => 'Gestruktureerde redigeerder-terugvalopsie',
     'core.administrator.content_form.studio_block_date' => 'Datum',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => 'Die bladsybouer laai wanneer jy daarheen oorskakel.',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => 'Die Studio-bladsybouer is nie vir hierdie inhoudkonteks beskikbaar nie. Gebruik die gestruktureerde redigeerder hieronder; Kumwe sal die presiese inhoudtipe en weergawe behou wanneer jy stoor.',
     'core.administrator.content_form.studio_pattern_empty_section' => 'Leë afdeling',
+    'core.administrator.content_form.studio_pattern_invoice' => 'Faktuur',
     'core.administrator.content_form.studio_preview' => 'Geverifieerde voorskou',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => 'Die voorskou kon nie vertoon word nie.',
     'core.administrator.content_form.studio_preview_frame' => 'Geverifieerde voorskou van hierdie item',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => 'Stoor die item voordat jy dit voorskou; die voorskou wys slegs aanvaarde hersienings.',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => 'Die voorskou vertoon hierdie item se laaste gestoorde samestelling deur dieselfde sjabloon- en temapad wat die gepubliseerde bladsy gebruik.',
     'core.administrator.content_form.studio_return_destination' => 'die inhoudredigeerder',
+    'core.administrator.content_form.template_name' => 'Sjabloonnaam',
     'core.administrator.content_form.the_content_model_refused_these_values' => 'Die inhoudmodel het hierdie waardes geweier. Alles wat jy getik het, is steeds hieronder; regstel die velde wat hier genoem word en stoor weer.',
     'core.administrator.content_form.the_item_could_not_be_saved' => 'Die item kon nie gestoor word nie',
     'core.administrator.content_form.title' => 'Titel',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} topvlak-velde · modelweergawe {version}',
     'core.administrator.content_form.unpublish_at' => 'Ontpubliseer om',
+    'core.administrator.content_form.unsaved' => 'Ongestoorde veranderinge',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => 'Werk velde, publikasietydsberekening en werkvloeistatus by.',
     'core.administrator.content_form.url_slug' => 'URL-slug',
     'core.administrator.content_form.use_selected_type' => 'Gebruik gekose tipe',

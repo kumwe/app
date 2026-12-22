@@ -28,8 +28,8 @@ use stdClass;
  * contextual Content authoring session names an opaque authoring context instead of a resource; the
  * context authority re-resolves and re-authorizes the exact create or edit target behind it on every
  * render, so a preview shows the stored item's own values (or no values for an item that is not created
- * yet) and never a substituted entry. Such a session is handed the derived default composition in place of
- * a stored empty draft (App ADR 0024), so its preview is presented that same document. An entry that keeps
+ * yet) and never a substituted entry. An unauthored type draft appears empty when creating an item
+ * and presents its derived field section when editing a structured item. An entry that keeps
  * its own layout (App ADR 0025) previews that exact item layout, accepted only for that entry and only while
  * the item-composition policy allows item layouts.
  *
@@ -125,7 +125,7 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
      * @param   StudioHostSessionSnapshot  $snapshot  Live resource and permission binding.
      * @param   StudioPreviewDraft         $draft     Stored Blueprint revision the request names.
      *
-     * @return  StudioPreviewDraft  A draft carrying the derived default composition, or `$draft` itself.
+     * @return  StudioPreviewDraft  A draft with the same presentation as the authorized session.
      *
      * @since   2.0.0
      */
@@ -138,7 +138,7 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
             return $draft;
         }
         try {
-            [$model, $values] = $this->authoring($context, $snapshot->session->resourceId);
+            [$model, $values, , $creating] = $this->authoring($context, $snapshot->session->resourceId);
         } catch (StudioProjectionRejected | StudioPreviewRefused) {
             return $draft;
         }
@@ -158,6 +158,7 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
                 $document,
                 $model,
                 $this->catalog->renderableBlockLocks(),
+                $creating,
             );
         }
 
@@ -178,8 +179,8 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
      * @param   ExecutionContext  $context     Authenticated App request authority.
      * @param   string            $contextKey  Opaque authoring context key the host session is bound to.
      *
-     * @return  array{0: stdClass, 1: stdClass, 2: ?stdClass}  Projected model, the stored entry values or no
-     *          values, and the entry's pinned item layout reference or null.
+     * @return  array{0: stdClass, 1: stdClass, 2: ?stdClass, 3: bool}  Projected model, the entry values or no
+     *          values, the pinned item layout reference or null and whether this is a new item.
      *
      * @throws  StudioPreviewRefused  When the context is refused or names no persisted type.
      * @throws  StudioProjectionRejected  When Content refuses or cannot project the target.
@@ -196,10 +197,10 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
             throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
         }
         if ($target->entryId !== null) {
-            return $this->entry($context, $target->entryId);
+            return [...$this->entry($context, $target->entryId), false];
         }
 
-        return [$this->targetModel($context, $target), new stdClass(), null];
+        return [$this->targetModel($context, $target), new stdClass(), null, true];
     }
 
     /**

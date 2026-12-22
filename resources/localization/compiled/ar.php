@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for ar, carrying 2961 messages.
+ * Compiled interface message catalogue for ar, carrying 2974 messages.
  *
  * Generated from ar.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => 'تعديل النموذج والقوالب',
+    'core.administrator.content_form.alias' => 'الاسم المستعار',
     'core.administrator.content_form.another_save_changed_this_item_after' => 'غيّر حفظ آخر هذا العنصر بعد أن فتحته، لذا لم يُكتب أي شيء أرسلته وبقي الإصدار الأحدث دون مساس. لقد أنشأت هذا النموذج استنادًا إلى الإصدار {expected_version}؛ والعنصر المحفوظ الآن في الإصدار {current_version}.',
     'core.administrator.content_form.authoring' => 'التأليف',
     'core.administrator.content_form.back_to_content' => 'العودة إلى المحتوى',
+    'core.administrator.content_form.blank_explain' => 'احفظ التصميم أولًا كنوع قابل لإعادة الاستخدام، ثم احفظ العنصر.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'تُحفظ التغييرات عند إرسال هذا النموذج.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'يؤدي تغيير النوع إلى تغيير الحقول المتاحة لهذا العنصر.',
     'core.administrator.content_form.choose_a_file' => 'اختيار ملف',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => 'إصدار المحتوى {version}',
     'core.administrator.content_form.create_content' => 'إنشاء محتوى',
     'core.administrator.content_form.create_draft' => 'إنشاء مسودة',
+    'core.administrator.content_form.design_help' => 'ابدأ بقسم أو كتلة أو تخطيط جاهز.',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'هل تريد تجاهل تغييرات Studio غير المحفوظة والعودة؟',
     'core.administrator.content_form.edit_content' => 'تعديل المحتوى',
     'core.administrator.content_form.edit_title' => 'تعديل {title}',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow هو سطر قصير اختياري فوق العنوان الرئيسي.',
     'core.administrator.content_form.filter_media' => 'تصفية الوسائط',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'اترك هذه الحقول فارغة للنشر فورًا عندما يصل سير العمل إلى حالة عامة.',
     'core.administrator.content_form.manage_content_model' => 'إدارة نموذج المحتوى',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => 'النقل إلى {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => 'سمِّ العنصر واختر العنوان العام الثابت الذي سيتعرف عليه المحررون.',
     'core.administrator.content_form.no_workflow_action_is_available_for' => 'لا يتوفر أي إجراء سير عمل لصلاحياتك والحالة الحالية.',
+    'core.administrator.content_form.open_studio' => 'فتح Studio',
+    'core.administrator.content_form.options' => 'خيارات',
     'core.administrator.content_form.preview_this_item' => 'معاينة هذا العنصر',
+    'core.administrator.content_form.print' => 'طباعة المستند',
     'core.administrator.content_form.publication_timing' => 'توقيت النشر',
     'core.administrator.content_form.publish_at' => 'النشر في',
     'core.administrator.content_form.reload_version' => 'إعادة تحميل الإصدار {current_version}',
+    'core.administrator.content_form.save_before' => 'احفظ التغييرات قبل تغيير حالة النشر.',
     'core.administrator.content_form.save_changes_again_to_apply_your' => 'احفظ التغييرات مرة أخرى لتطبيق إدخالاتك فوق الإصدار {current_version}.',
+    'core.administrator.content_form.save_close' => 'حفظ وإغلاق',
     'core.administrator.content_form.search_file_names' => 'البحث في أسماء الملفات',
     'core.administrator.content_form.structured_editor_fallback' => 'المحرر المهيكل الاحتياطي',
     'core.administrator.content_form.studio_block_date' => 'التاريخ',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => 'يُحمَّل منشئ الصفحات عند التبديل إليه.',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => 'منشئ صفحات Studio غير متاح لسياق المحتوى هذا. استخدم المحرر المهيكل أدناه؛ سيحافظ Kumwe على نوع المحتوى والإصدار بالتحديد عند الحفظ.',
     'core.administrator.content_form.studio_pattern_empty_section' => 'قسم فارغ',
+    'core.administrator.content_form.studio_pattern_invoice' => 'فاتورة',
     'core.administrator.content_form.studio_preview' => 'معاينة موثّقة',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => 'تعذّر عرض المعاينة.',
     'core.administrator.content_form.studio_preview_frame' => 'معاينة موثّقة لهذا العنصر',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => 'احفظ العنصر قبل معاينته؛ لا تعرض المعاينة إلا المراجعات المقبولة.',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => 'تعرض المعاينة آخر تأليف محفوظ لهذا العنصر عبر مسار القالب والسمة نفسه الذي تستخدمه الصفحة المنشورة.',
     'core.administrator.content_form.studio_return_destination' => 'محرر المحتوى',
+    'core.administrator.content_form.template_name' => 'اسم القالب',
     'core.administrator.content_form.the_content_model_refused_these_values' => 'رفض نموذج المحتوى هذه القيم. كل ما كتبته لا يزال أدناه؛ صحّح الحقول المذكورة هنا واحفظ مرة أخرى.',
     'core.administrator.content_form.the_item_could_not_be_saved' => 'تعذّر حفظ العنصر',
     'core.administrator.content_form.title' => 'العنوان',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} حقل رئيسي · إصدار النموذج {version}',
     'core.administrator.content_form.unpublish_at' => 'إلغاء النشر في',
+    'core.administrator.content_form.unsaved' => 'تغييرات غير محفوظة',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => 'حدّث الحقول وتوقيت النشر وحالة سير العمل.',
     'core.administrator.content_form.url_slug' => 'معرّف الرابط (Slug)',
     'core.administrator.content_form.use_selected_type' => 'استخدام النوع المحدد',

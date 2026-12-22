@@ -1,3 +1,4 @@
+import { suggestAlias } from './components/content-slug';
 import './styles.css';
 import './components/command-palette';
 import './components/field-builder';
@@ -87,13 +88,7 @@ function setupSlugSuggestion(): void {
   slug.addEventListener('input', () => { userEdited = slug.value.trim() !== ''; });
   title.addEventListener('input', () => {
     if (userEdited) return;
-    slug.value = title.value
-      .normalize('NFKD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 160);
+    slug.value = suggestAlias(title.value);
   });
 }
 

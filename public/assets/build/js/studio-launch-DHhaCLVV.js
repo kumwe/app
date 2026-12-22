@@ -1,7 +1,26 @@
 import { t as computePreviewDraftDigest } from "./preview-identity-DsVOpjQX.js";
 import { h as i, m as S } from "./reveal-validation-D6Ok7_Mn.js";
+import { n as suggestAlias } from "./administrator-B7BFdq1A.js";
 // assets/administrator/components/studio-workspace-styles.ts
 var workspaceStyles = i`
+:host([data-item-fields]) :is(.contextual-header, .contextual-mode-tabs, .contextual-status,
+  .model-fields, .field-values > .field-help, #studio-contextual-values-heading,
+  .entry-field-control[data-field-path='title'], .entry-field-control[data-field-path='slug']),
+:host([data-item-builder]) :is(.contextual-mode-tabs, .contextual-save-button:not([data-outcome='save-item']), .dirty-summary small) {
+  display: none;
+}
+:host([data-item-fields]) .contextual-workspace,
+:host([data-item-fields]) .contextual-body,
+:host([data-item-fields]) .content-panel:not([hidden]) {
+  display: block;
+  padding: 0;
+  border: 0;
+  min-block-size: 0;
+}
+:host([data-item-fields]) .field-values { padding: 0; border: 0; }
+:host([data-item-fields]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
+:host([data-item-builder]) .contextual-header { grid-template-columns: 1fr auto; }
+
 /* Adapted from kumwe/studio-playground public/workspace.css (f3fd9e6) for hosted Studio. */
 /* The host supplies typography and frame controls. Studio owns the outline,
    library, inspector and responsive panel widths in every builder. */
@@ -470,6 +489,11 @@ function styleChooser(mount) {
 }
 /** Apply the playground's workspace to each live Studio editor. No project can inject CSS. */
 function connectWorkspace(shell, style) {
+	const modelId = shell.snapshot?.state.model.id;
+	shell.patterns = shell.patterns?.filter((pattern) => {
+		const target = pattern.extensions?.["kumwe.app/content-model"];
+		return target === void 0 || target === modelId;
+	});
 	if (style && !shell.siteDesign && shell.localCanvasContext) {
 		const context = shell.localCanvasContext;
 		shell.localCanvasContext = {
@@ -499,6 +523,274 @@ function connectWorkspace(shell, style) {
 			if (region) connect(region);
 		});
 	});
+}
+// assets/administrator/components/content-editor.ts
+/**
+* One hosted session owns all entry values and layout commands. The host adds the CMS
+* controls around it. Moving between panels never remounts Studio or serializes a form.
+*/
+function connectContentEditor(host) {
+	const { region, shell } = host;
+	const control = (selector) => {
+		const element = region.querySelector(selector);
+		if (!element) throw new Error(`Missing Content control ${selector}`);
+		return element;
+	};
+	const desk = control("[data-content-desk]");
+	const title = control("[data-item-title]");
+	const alias = control("[data-item-alias]");
+	const start = control("[data-item-start]");
+	const end = control("[data-item-end]");
+	const template = control("[data-template-name]");
+	const save = control("[data-item-save]");
+	const close = control("[data-item-save-close]");
+	const preview = control("[data-studio-preview-region]");
+	const render = control("[data-studio-preview-action]");
+	const frame = control("[data-studio-contextual-preview]");
+	const print = control("[data-item-print]");
+	const tabs = [...desk.querySelectorAll("[role=tab]")];
+	const workflow = document.getElementById("content-workflow");
+	const initial = shell.snapshot;
+	if (!initial) throw new Error("No authoring snapshot.");
+	const existing = initial.start.kind === "existing";
+	let view = "content";
+	let returnTo = "content";
+	let closeOnSave = false;
+	let savedItem;
+	let manualAlias = existing;
+	let baselineStart = start.value;
+	let baselineEnd = end.value;
+	let pendingDates;
+	const timingChanged = () => start.value !== baselineStart || end.value !== baselineEnd;
+	const dirty = () => Boolean(shell.dirty || shell.siteDesign?.dirty || timingChanged());
+	const builder = () => view === "builder" || view === "advanced";
+	const canSave = () => shell.snapshot?.capabilities.saveOutcomes.includes("save-item") === true && shell.snapshot.type !== void 0;
+	function updateDirty() {
+		const changed = dirty();
+		control("[data-item-changed]").hidden = !changed;
+		control("[data-item-save-before]").hidden = !changed && workflow !== null;
+		if (workflow) workflow.inert = changed;
+		if (changed) print.hidden = true;
+	}
+	function sync() {
+		const state = shell.snapshot;
+		if (!state) return;
+		const { values } = state.state.entry;
+		const fields = state.state.model.fields;
+		title.value = typeof values.title === "string" ? values.title : "";
+		alias.value = typeof values.slug === "string" ? values.slug : "";
+		for (const [id, field] of [["title", title], ["slug", alias]]) {
+			const descriptor = fields.find((item) => item.id === id);
+			field.disabled = !descriptor || !state.capabilities.modes.includes("content") || descriptor.authoring?.readOnly === true;
+		}
+		const createType = state.type === void 0 && state.start.kind === "blank";
+		const templates = state.capabilities.saveOutcomes.includes("save-as-new-type");
+		control("[data-item-blank]").hidden = !createType;
+		control("[data-item-type]").textContent = state.type?.label.defaultMessage ?? state.state.model.label.defaultMessage ?? "";
+		control("[data-item-start-tip]").hidden = state.state.blueprint.roots.length > 0;
+		control("[data-item-eyebrow]").hidden = !fields.some((field) => field.id === "data_eyebrow");
+		control("[data-template-label]").hidden = !templates;
+		control("[data-save-template]").hidden = !templates;
+		control("[data-open-advanced]").hidden = !state.capabilities.modes.includes("blueprint");
+		control("[data-open-studio]").hidden = !state.capabilities.modes.includes("blueprint");
+		control("#item-tab-fields").hidden = !state.capabilities.modes.includes("content");
+		save.hidden = !canSave() && !createType;
+		close.hidden = !canSave();
+		save.textContent = createType ? control("[data-save-template]").textContent : save.dataset.label ?? "";
+		control("[data-item-preview]").hidden = render.hidden;
+		updateDirty();
+	}
+	const showTab = (tab, focus = false) => {
+		view = tab;
+		region.dataset.editorView = tab;
+		desk.hidden = false;
+		shell.removeAttribute("data-item-builder");
+		shell.toggleAttribute("data-item-fields", tab === "fields");
+		if (shell.currentPresentation === "fullscreen" || shell.currentPresentation === "minimized") shell.setPresentation("maximized");
+		if (tab === "fields") {
+			shell.setPresentation("inline");
+			shell.setMode("content");
+		}
+		if (workflow) workflow.hidden = tab !== "publishing" || savedItem !== void 0;
+		for (const button of tabs) {
+			const id = button.getAttribute("aria-controls") ?? "";
+			const selected = id === `item-${tab}`;
+			control("#" + id).hidden = !selected;
+			button.setAttribute("aria-selected", String(selected));
+			button.tabIndex = selected ? 0 : -1;
+			if (selected && focus) button.focus();
+		}
+		sync();
+	};
+	function openBuilder(advanced) {
+		if (!builder()) returnTo = view;
+		view = advanced ? "advanced" : "builder";
+		region.dataset.editorView = view;
+		desk.hidden = true;
+		if (workflow) workflow.hidden = true;
+		shell.removeAttribute("data-item-fields");
+		shell.toggleAttribute("data-item-builder", !advanced);
+		if (shell.snapshot?.capabilities.modes.includes("blueprint")) shell.setMode("blueprint");
+		const preferred = window.matchMedia("(max-width: 50rem)").matches ? "inline" : "fullscreen";
+		if (shell.snapshot?.capabilities.presentationStates.includes(preferred)) shell.setPresentation(preferred);
+		shell.updateComplete.then(() => {
+			if (!builder()) return;
+			shell.shadowRoot?.querySelector(".contextual-return-button")?.focus({ preventScroll: true });
+			if (preferred === "inline") shell.scrollIntoView({
+				block: "start",
+				behavior: "instant"
+			});
+		});
+	}
+	const navigate = (tab) => {
+		if (savedItem && !dirty()) {
+			host.refresh(savedItem, tab === "publishing" ? "#content-workflow" : "");
+			return;
+		}
+		showTab(tab, true);
+	};
+	for (const button of tabs) {
+		button.addEventListener("click", () => navigate(button.id.slice(9)));
+		button.addEventListener("keydown", (event) => {
+			const available = tabs.filter((tab) => !tab.hidden);
+			const step = getComputedStyle(button).direction === "rtl" ? -1 : 1;
+			const move = event.key === "ArrowRight" ? step : event.key === "ArrowLeft" ? -step : 0;
+			const index = event.key === "Home" ? 0 : event.key === "End" ? available.length - 1 : move ? (available.indexOf(button) + move + available.length) % available.length : -1;
+			if (index < 0) return;
+			event.preventDefault();
+			available[index]?.click();
+		});
+	}
+	function write(key, value) {
+		if (shell.snapshot?.state.entry.values[key] !== value) shell.setEntryValue([key], value);
+	}
+	title.addEventListener("input", () => {
+		write("title", title.value);
+		if (!manualAlias && !alias.disabled) {
+			alias.value = suggestAlias(title.value);
+			write("slug", alias.value);
+		}
+	});
+	alias.addEventListener("input", () => {
+		manualAlias = alias.value.trim() !== "";
+		write("slug", alias.value);
+	});
+	for (const input of [start, end]) input.addEventListener("input", updateDirty);
+	shell.addEventListener("studio-contextual-change", () => {
+		updateDirty();
+		host.markStale();
+	});
+	control("[data-open-studio]").addEventListener("click", () => openBuilder(false));
+	control("[data-open-advanced]").addEventListener("click", () => openBuilder(true));
+	control("[data-open-structured]").addEventListener("click", host.openStructured);
+	function saveTemplate() {
+		if (!template.value.trim()) {
+			showTab("options");
+			template.required = true;
+			template.focus();
+			template.reportValidity();
+			return;
+		}
+		shell.requestSave("save-as-new-type");
+	}
+	control("[data-save-template]").addEventListener("click", saveTemplate);
+	save.dataset.label = save.textContent ?? "";
+	save.addEventListener("click", () => {
+		if (!canSave()) return saveTemplate();
+		closeOnSave = false;
+		shell.requestSave("save-item");
+	});
+	close.addEventListener("click", () => {
+		closeOnSave = true;
+		shell.requestSave("save-item");
+	});
+	shell.addEventListener("studio-contextual-save-request", (event) => {
+		const { draft } = event.detail.intent;
+		if (draft.outcome === "save-as-new-type" && template.value.trim()) draft.label.defaultMessage = template.value.trim();
+		if (draft.outcome !== "save-item") return;
+		if (builder()) closeOnSave = false;
+		if (!builder() && (!title.reportValidity() || !alias.reportValidity())) {
+			event.stopImmediatePropagation();
+			event.preventDefault();
+			return;
+		}
+		pendingDates = timingChanged() ? {
+			publish_at: start.value,
+			unpublish_at: end.value
+		} : void 0;
+	}, true);
+	function transport(input, init) {
+		if (pendingDates && typeof init?.body === "string") {
+			const envelope = JSON.parse(init.body);
+			const draft = (envelope.arguments?.intent ?? envelope.arguments?.request)?.draft;
+			if (draft?.outcome === "save-item") {
+				draft.entry.extensions = {
+					...draft.entry.extensions,
+					"kumwe.app/publication": pendingDates
+				};
+				return fetch(input, {
+					...init,
+					body: JSON.stringify(envelope)
+				});
+			}
+		}
+		return fetch(input, init);
+	}
+	const showPreview = () => {
+		showTab("content");
+		preview.open = true;
+		if (frame.hidden) render.click();
+		preview.scrollIntoView({ block: "nearest" });
+	};
+	control("[data-item-preview]").addEventListener("click", showPreview);
+	frame.addEventListener("load", () => {
+		print.hidden = !frame.contentDocument?.body.hasAttribute("data-studio-document") || dirty();
+	});
+	print.addEventListener("click", () => {
+		if (!dirty() && !frame.hidden) frame.contentWindow?.print();
+	});
+	const fromHash = () => {
+		if (location.hash === "#content-publication" || location.hash === "#content-workflow") return "publishing";
+		if (location.hash === "#content-fields" && initial?.capabilities.modes.includes("content")) return "fields";
+		return "content";
+	};
+	showTab(fromHash());
+	if (existing && new URL(location.href).searchParams.get("surface") === "studio" && !location.hash) openBuilder(false);
+	else if (existing && !render.hidden && view === "content" && initial.state.blueprint.roots.length > 0) {
+		preview.open = true;
+		render.click();
+	} else if (!existing) title.focus();
+	return {
+		transport,
+		timingChanged,
+		returnToContent() {
+			if (!builder()) return;
+			if (savedItem && !dirty()) {
+				host.refresh(savedItem, "");
+				return;
+			}
+			showTab(returnTo);
+			control(returnTo === "options" ? "[data-open-advanced]" : "[data-open-studio]").focus();
+		},
+		saved(path) {
+			if (path && /^\/administrator\/content\/[a-f0-9-]{36}\/edit$/u.test(new URL(path, location.origin).pathname)) {
+				savedItem = path;
+				if (pendingDates) {
+					baselineStart = pendingDates.publish_at;
+					baselineEnd = pendingDates.unpublish_at;
+					pendingDates = void 0;
+				}
+				if (!builder() && !dirty()) {
+					host.refresh(closeOnSave ? "/administrator/content" : path, view === "publishing" ? "#content-workflow" : "");
+					return;
+				}
+			}
+			sync();
+		},
+		resume() {
+			showTab("content");
+		}
+	};
 }
 // assets/administrator/components/studio-field-controls.ts
 var MULTILINE = "kumwe.app/multiline";
@@ -826,26 +1118,6 @@ function loadPreviewDocument(frame, url, requestId, markerCount) {
 		frame.src = url.toString();
 	});
 }
-/** The element holding keyboard focus, followed into open shadow roots, or null when focus is on the document. */
-function focusedElement() {
-	let element = document.activeElement;
-	while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
-	return element === null || element === document.body || element === document.documentElement ? null : element;
-}
-/**
-* Return keyboard focus to the Studio region's heading.
-*
-* Studio replaces its create-source chooser with the contextual shell once a start is chosen, and the
-* control that held focus leaves the document with the chooser. Focus would otherwise fall back to the
-* top of the page; the region's heading names what just changed and makes the shell the next stops.
-*/
-function focusRegionHeading(region) {
-	const id = region.getAttribute("aria-labelledby");
-	const heading = id === null ? null : document.getElementById(id);
-	if (heading === null) return;
-	heading.tabIndex = -1;
-	heading.focus();
-}
 /** Keep the administrator behind fullscreen Studio out of the tab order, preserving any pre-existing inert state. */
 function bindPresentation(mount, shell) {
 	const background = /* @__PURE__ */ new Set();
@@ -877,6 +1149,7 @@ async function setupStudioLaunch() {
 	const moduleUrl = mount.dataset.studioModuleUrl ?? "";
 	const returnPath = mount.dataset.studioReturnPath ?? "/administrator/content";
 	let savedReturnPath;
+	let editorControls;
 	let client;
 	let shell;
 	let preview = { markStale: () => void 0 };
@@ -892,8 +1165,8 @@ async function setupStudioLaunch() {
 	const editor = region.closest("[data-kis-surface]");
 	const typeSelector = editor?.querySelector("[data-content-type-selector]")?.closest("form");
 	const workflow = editor?.querySelector("#content-workflow");
-	const workflowLink = editor?.querySelector("[data-studio-form-sections] a[href=\"#content-workflow\"]");
-	const sections = editor?.querySelectorAll("[data-studio-form-sections] a[href^=\"#\"]");
+	const sections = editor?.querySelector("[data-studio-form-sections]");
+	const desk = region.querySelector("[data-content-desk]");
 	let surface = new URL(window.location.href).searchParams.get("surface") === "form" || form?.hasAttribute("data-retained-input") ? "form" : "studio";
 	const show = (next) => {
 		surface = next;
@@ -901,7 +1174,15 @@ async function setupStudioLaunch() {
 		mount.hidden = next !== "studio";
 		formShell.hidden = next !== "form";
 		if (typeSelector) typeSelector.hidden = formShell.hidden;
-		for (const link of sections ?? []) if (link.hash === "#content-details" || link.hash === "#content-fields") link.hidden = formShell.hidden;
+		if (sections) sections.hidden = next === "studio";
+		if (next === "form") {
+			if (workflow) workflow.hidden = false;
+			if (desk) desk.hidden = true;
+			delete region.dataset.editorView;
+		} else {
+			if (workflow) workflow.hidden = true;
+			editorControls?.resume();
+		}
 		toggle.textContent = next === "studio" ? labels.showForm : labels.showStudio;
 		toggle.setAttribute("aria-pressed", next === "form" ? "true" : "false");
 	};
@@ -930,10 +1211,6 @@ async function setupStudioLaunch() {
 		toggle.hidden = true;
 		console.error("Studio page builder failed to mount.", error);
 	};
-	let focusInMount = false;
-	document.addEventListener("focusin", (event) => {
-		focusInMount = event.target instanceof Node && mount.contains(event.target);
-	});
 	let launched = false;
 	const launch = async () => {
 		if (launched) return;
@@ -967,8 +1244,12 @@ async function setupStudioLaunch() {
 			const handle = await imported.mountStudio(mount, configuration, {
 				root: region,
 				hosted: () => ({
+					adapter: { fetchImplementation: (input, init) => editorControls?.transport(input, init) ?? fetch(input, init) },
 					authoringControlRegistry: registry,
-					messages,
+					messages: {
+						...messages,
+						"studio.contextual/start": { defaultMessage: region.dataset.next ?? "Next" }
+					},
 					siteDesign: website?.design
 				})
 			});
@@ -978,28 +1259,31 @@ async function setupStudioLaunch() {
 			connectWorkspace(shell, website?.style);
 			mount.setAttribute("data-studio-workspace", "");
 			bindPresentation(mount, shell);
-			const deepLink = window.location.hash !== "" && window.location.hash !== "#administrator-content";
-			if (surface === "studio" && !deepLink && shell.currentPresentation === "maximized") {
-				const presentations = shell.snapshot?.capabilities.presentationStates;
-				if (window.matchMedia("(max-width: 50rem)").matches) {
-					if (presentations?.includes("inline")) shell.setPresentation("inline");
-					if (focusedElement() === null) mount.scrollIntoView({
-						block: "start",
-						behavior: "instant"
-					});
-				} else if (presentations?.includes("fullscreen")) shell.setPresentation("fullscreen");
-			}
-			if (shell.currentPresentation === "fullscreen") {
-				await shell.updateComplete;
-				shell.shadowRoot?.querySelector(".contextual-return-button")?.focus({ preventScroll: true });
-			} else if (focusInMount && focusedElement() === null) focusRegionHeading(region);
 			if (client !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(client.session));
 			reveal();
+			editorControls = connectContentEditor({
+				region,
+				shell,
+				markStale: () => preview.markStale(),
+				openStructured: () => toggle.click(),
+				refresh(path, hash) {
+					const url = new URL(path, location.origin);
+					const locale = new URLSearchParams(location.search).get("locale");
+					if (locale) url.searchParams.set("locale", locale);
+					url.hash = hash;
+					leaving = true;
+					if (url.pathname === location.pathname && url.search === location.search) {
+						history.replaceState(history.state, "", url);
+						location.reload();
+					} else location.assign(url);
+				}
+			});
+			if (surface === "form") show("form");
 		} catch (error) {
 			fail(error);
 		}
 	};
-	const hasDraft = () => shell?.dirty === true || shell?.siteDesign?.dirty === true;
+	const hasDraft = () => shell?.dirty === true || shell?.siteDesign?.dirty === true || editorControls?.timingChanged() === true;
 	const leaveStudio = (destination) => {
 		if (hasDraft() && !window.confirm(status.dataset.messageDiscard ?? "Discard unsaved changes and return?")) return false;
 		leaving = true;
@@ -1014,51 +1298,41 @@ async function setupStudioLaunch() {
 		}
 		show(next);
 	};
-	const openForm = (section = "") => {
-		if (savedReturnPath === void 0) {
+	toggle.addEventListener("click", () => {
+		if (surface === "studio") {
+			const selected = shell?.snapshot?.type?.id.replace(/^content-type:/u, "");
+			const current = typeSelector?.querySelector("select")?.value;
+			const changeType = selected && current && selected !== current;
+			if (savedReturnPath || hasDraft() || changeType) {
+				const url = new URL(savedReturnPath ?? location.href, location.origin);
+				if (!savedReturnPath && changeType) url.searchParams.set("content_type", selected);
+				url.searchParams.set("surface", "form");
+				leaveStudio(url.href);
+				return;
+			}
 			switchSurface("form");
 			return;
 		}
-		const destination = new URL(savedReturnPath, window.location.origin);
-		if (section === "#content-workflow") {
-			if (!new URL(window.location.href).searchParams.has("surface")) destination.searchParams.set("surface", "studio");
-		} else destination.searchParams.set("surface", "form");
-		const locale = new URL(window.location.href).searchParams.get("locale");
-		if (locale !== null) destination.searchParams.set("locale", locale);
-		destination.hash = section;
-		leaveStudio(destination.href);
-	};
-	toggle.addEventListener("click", () => {
-		if (surface === "studio") {
-			openForm();
-			return;
+		if (form?.closest("kumwe-dirty-form")?.hasAttribute("data-dirty")) {
+			if (!window.confirm(status.dataset.messageDiscard)) return;
+			form.closest("kumwe-dirty-form")?.removeAttribute("data-dirty");
+			if (form instanceof HTMLFormElement) form.reset();
 		}
 		switchSurface("studio");
 		launch();
 	});
-	for (const link of sections ?? []) link.addEventListener("click", (event) => {
-		if (surface !== "studio" || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-		if (link.hash === "#content-workflow" && savedReturnPath === void 0) return;
-		if (savedReturnPath !== void 0) event.preventDefault();
-		openForm(link.hash);
-	});
 	mount.addEventListener("studio-contextual-return-request", (event) => {
-		if (shell?.currentPresentation === "fullscreen" && shell.snapshot?.capabilities.presentationStates.includes("maximized")) {
-			event.preventDefault();
-			shell.setPresentation("maximized");
-			focusRegionHeading(region);
+		event.preventDefault();
+		if (editorControls) {
+			editorControls.returnToContent();
 			return;
 		}
-		if (event.detail?.returnContext !== void 0 && !leaveStudio(savedReturnPath ?? returnPath)) event.preventDefault();
+		if (event.detail?.returnContext !== void 0) leaveStudio(returnPath);
 	});
 	mount.addEventListener("studio-contextual-save-complete", (event) => {
 		const next = returnPathOf(event.detail);
-		if (next !== void 0) {
-			savedReturnPath = next;
-			if (workflow) workflow.hidden = true;
-			if (workflowLink) workflowLink.hidden = !new URL(next, window.location.origin).pathname.endsWith("/edit");
-			if (surface === "form") switchSurface("studio");
-		}
+		if (next !== void 0) savedReturnPath = next;
+		editorControls?.saved(next);
 		status.textContent = status.dataset.messageSaved ?? "Saved.";
 		status.dataset.studioLaunchState = "saved";
 		preview.markStale();

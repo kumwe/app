@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Studio\Application\Authoring;
 
+use DateTimeImmutable;
 use InvalidArgumentException;
 use Kumwe\Access\AuthorizationDenied;
 use Kumwe\Content\Application\ContentModelNotFound;
@@ -14,6 +15,7 @@ use Kumwe\App\Content\Application\ContentService;
 use Kumwe\Content\Application\IncompatibleDefinition;
 use Kumwe\Content\Domain\ContentTypeDefinition;
 use Kumwe\Content\Domain\InvalidContentData;
+use Kumwe\Content\Domain\PublicationWindow;
 use Kumwe\Content\Domain\VersionConflict;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionLockMismatch;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionThemeMismatch;
@@ -563,6 +565,18 @@ final readonly class ContentStudioAuthoringService
         if ($definition === null) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/type-required');
         }
+        $window = self::publicationWindow($entry, $state->record?->entry->publicationWindow());
+        // Values-only saves keep the active design. Reverting to the type checks its template again.
+        $document = match ($layout['kind'] ?? null) {
+            'kept', 'unchanged' => $layout['layout']?->document(),
+            'inherit' => $state->typeBlueprint,
+            default => $state->blueprint,
+        };
+        $selection = ContentStudioProjector::layout(
+            $definition,
+            $this->bindings->blueprint($context->site(), $definition->id, $definition->version),
+            $document,
+        );
         try {
             $page = $state->record !== null && StudioContentCompositionService::sitePage($state->blueprint);
             if ($page && ($draft->itemBlueprint ?? null) instanceof stdClass) {
@@ -586,11 +600,12 @@ final readonly class ContentStudioAuthoringService
                     $title,
                     $slug,
                     $data,
-                    null,
+                    $window,
                     $definition->id,
                     ContentStudioProjector::contentEntryId(
                         ContentStudioAuthoringDocuments::draftEntryId($session->key()),
                     ),
+                    $selection,
                 );
             } else {
                 $record = $this->content->update(
@@ -600,6 +615,8 @@ final readonly class ContentStudioAuthoringService
                     $title,
                     $slug,
                     $data,
+                    $window,
+                    $selection,
                 );
             }
         } catch (VersionConflict) {
@@ -1008,9 +1025,9 @@ final readonly class ContentStudioAuthoringService
     /**
      * Project one type-bound state, provisioning the type's composition when it has none yet.
      *
-     * A stored composition that is still a draft with no roots is handed to the session as the default
-     * composition derived from the projected model (App ADR 0024); its coordinates are the stored ones and
-     * nothing is written until a type save. A persisted item that keeps its own layout is handed that layout
+     * Without an authored design, a new item starts empty and an existing structured item uses
+     * the default composition derived from the projected model. Both keep the stored coordinates
+     * without rewriting the type. A persisted item that keeps its own layout is handed that layout
      * exactly as stored, never a derived default, and the coordinated Blueprint is the item's while the
      * reusable type still names the type's (App ADR 0025). A layout made for another type version, or locked to
      * a theme that is no longer published, is kept but not used: the type's layout is handed with the
@@ -1046,6 +1063,14 @@ final readonly class ContentStudioAuthoringService
                 $session->binding->fieldAdapters ?? [],
             );
             $overrides = $record === null ? null : $this->bindings->overrides($context->site(), $record->entry->id());
+            if ($overrides !== null && $this->itemComposition->allowsItemLayouts()) {
+                $itemLayout = $this->compositions->itemLayout(
+                    $context,
+                    $definition->id,
+                    $definition->version,
+                    $overrides,
+                );
+            }
             $entry = $record === null
                 ? $this->draftEntry($session, ContentStudioAuthoringDocuments::modelReference($definition))
                 : $this->projector->entry(
@@ -1055,15 +1080,8 @@ final readonly class ContentStudioAuthoringService
                     $workflow,
                     $overrides,
                     $composition->binding,
+                    ($itemLayout ?? $composition->blueprint)->document(),
                 );
-            if ($overrides !== null && $this->itemComposition->allowsItemLayouts()) {
-                $itemLayout = $this->compositions->itemLayout(
-                    $context,
-                    $definition->id,
-                    $definition->version,
-                    $overrides,
-                );
-            }
         } catch (StudioProjectionRejected) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/projection-rejected');
         } catch (AuthorizationDenied) {
@@ -1074,6 +1092,7 @@ final readonly class ContentStudioAuthoringService
             $composition->blueprint->document(),
             $model,
             $this->catalog->renderableBlockLocks(),
+            $record === null,
         );
         $blueprint = $typeBlueprint;
         $blueprintReference = $typeReference;
@@ -1724,12 +1743,18 @@ final readonly class ContentStudioAuthoringService
             );
         } else {
             try {
+                $adopted = $this->compositions->find($context, $successor->id, $successor->version);
                 $record = $this->content->adoptContentType(
                     $context,
                     $state->record->entry->id(),
                     $state->record->entry->version(),
                     $successor->id,
                     $successor->version,
+                    ContentStudioProjector::layout(
+                        $successor,
+                        $adopted?->binding,
+                        $adopted?->blueprint->document(),
+                    ),
                 );
             } catch (VersionConflict) {
                 StudioProducerError::refuse('conflict', 'studio.authoring/entry-conflict', $state->entryRevision());
@@ -1868,7 +1893,7 @@ final readonly class ContentStudioAuthoringService
             StudioProducerError::refuse('validation-failed', 'studio.authoring/invalid-draft');
         }
         // The derived default layout saved without change (App ADR 0024) is stored as an empty draft, not as
-        // its roots: the default is then derived again from the current model on every load, so a later
+        // its roots. The default is derived again when editing a structured item, so a later
         // model-only save never publishes a layout no author touched, and a removed field is never persisted
         // as a binding.
         // An item that keeps its own layout was handed that layout, so the type's own handed layout decides.
@@ -2262,6 +2287,70 @@ final readonly class ContentStudioAuthoringService
             'version' => $model->version ?? null,
             'revision' => $model->revision ?? null,
         ]);
+    }
+
+    /**
+     * Apply publication edits through the same versioned item save. The extension is part of the
+     * reviewed plan digest. Omitting it leaves dates untouched, and empty fields explicitly clear dates.
+     *
+     * @param   stdClass            $entry     Reviewed draft entry.
+     * @param   ?PublicationWindow  $previous  Existing schedule, if any.
+     *
+     * @return  ?PublicationWindow  Replacement schedule, or null to keep the existing one.
+     *
+     * @since   2.0.0
+     */
+    private static function publicationWindow(stdClass $entry, ?PublicationWindow $previous): ?PublicationWindow
+    {
+        $extensions = $entry->extensions ?? null;
+        if (!$extensions instanceof stdClass || !property_exists($extensions, 'kumwe.app/publication')) {
+            return null;
+        }
+        $input = $extensions->{'kumwe.app/publication'};
+        try {
+            if (!$input instanceof stdClass || count(get_object_vars($input)) !== 2) {
+                throw new InvalidArgumentException('A publication schedule requires both date controls.');
+            }
+
+            return new PublicationWindow(
+                self::publicationDate($input->publish_at ?? null, $previous?->startsAt()),
+                self::publicationDate($input->unpublish_at ?? null, $previous?->endsAt()),
+            );
+        } catch (InvalidArgumentException $error) {
+            StudioProducerError::refuse(
+                'validation-failed',
+                'studio.authoring/invalid-publication',
+                details: [$error->getMessage()],
+            );
+        }
+    }
+
+    /**
+     * Read a datetime-local minute without normalizing invalid dates or rounding unchanged endpoints.
+     *
+     * @param   mixed               $value     Editor input or an empty string for an unbounded endpoint.
+     * @param   ?DateTimeImmutable  $previous  Stored endpoint, potentially with sub-minute precision.
+     *
+     * @return  ?DateTimeImmutable  Validated publication instant.
+     *
+     * @throws  InvalidArgumentException  When the value is malformed.
+     *
+     * @since   2.0.0
+     */
+    private static function publicationDate(mixed $value, ?DateTimeImmutable $previous): ?DateTimeImmutable
+    {
+        if ($value === '') {
+            return null;
+        }
+        $format = 'Y-m-d\TH:i';
+        $date = is_string($value) && strlen($value) === 16 && !str_contains($value, "\0")
+            ? DateTimeImmutable::createFromFormat('!' . $format, $value)
+            : false;
+        if ($date === false || $date->format($format) !== $value) {
+            throw new InvalidArgumentException('Use a valid publication date and time.');
+        }
+
+        return $previous?->format($format) === $value ? $previous : $date;
     }
 
     /**

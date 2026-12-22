@@ -343,6 +343,7 @@ final readonly class ContentService
      * @param   ?string                  $entryId                Pre-allocated UUID for the new entry, or null to
      *          mint one; a caller that promised an identity before persisting (the contextual Studio session)
      *          keeps that promise here.
+     * @param   ?ContentLayout           $layout                 Admitted visual layout, if used instead of a template.
      *
      * @return  ContentRecord  The stored record at version one, definition versions pinned.
      *
@@ -361,6 +362,7 @@ final readonly class ContentService
         ?PublicationWindow $window = null,
         string $contentTypeIdentifier = self::CORE_PAGE_TYPE_ID,
         ?string $entryId = null,
+        ?ContentLayout $layout = null,
     ): ContentRecord {
         $this->authorization->assertAllowed(
             $context,
@@ -382,7 +384,8 @@ final readonly class ContentService
             throw new ContentModelNotFound('workflow', $type->workflowId, $type->workflowVersion);
         }
         if ($type !== null) {
-            ($this->schemas ?? new JsonSchemaValidator())->assertValid($type->schema(), $data);
+            $schema = $layout?->schema($type) ?? $type->schema();
+            ($this->schemas ?? new JsonSchemaValidator())->assertValid($schema, $data);
         }
         $now = $this->clock->now();
         $entry = ContentEntry::create(
@@ -433,6 +436,7 @@ final readonly class ContentService
      * @param   string                   $slug             Replacement route segment.
      * @param   array<array-key, mixed>  $data             Replacement body, checked against the pinned schema.
      * @param   ?PublicationWindow       $window           New visibility period, or null to keep the current one.
+     * @param   ?ContentLayout           $layout           Layout this revision will render, if authored visually.
      *
      * @return  ContentRecord  The stored record, one version higher.
      *
@@ -453,6 +457,7 @@ final readonly class ContentService
         string $slug,
         array $data,
         ?PublicationWindow $window = null,
+        ?ContentLayout $layout = null,
     ): ContentRecord {
         $this->authorize($context, 'content.update', $id);
         $this->assertPublicSlug($slug);
@@ -464,7 +469,8 @@ final readonly class ContentService
             throw new ContentModelNotFound('content type', $stored->contentTypeId, $stored->contentTypeVersion);
         }
         if ($type !== null) {
-            ($this->schemas ?? new JsonSchemaValidator())->assertValid($type->schema(), $data);
+            $schema = $layout?->schema($type) ?? $type->schema();
+            ($this->schemas ?? new JsonSchemaValidator())->assertValid($schema, $data);
         }
         $expected = new ExpectedVersion($expectedVersion);
         $entry = $stored->entry->revise($expected, $title, $slug, $data, $window);
@@ -502,6 +508,7 @@ final readonly class ContentService
      * @param   int               $expectedVersion     Version the editor loaded and believes it is changing.
      * @param   string            $contentTypeId       UUID of the content type to adopt.
      * @param   int               $contentTypeVersion  Exact published version of that type to adopt.
+     * @param   ?ContentLayout    $layout              Published layout of the adopted version, if any.
      *
      * @return  ContentRecord  The stored record, pinned to the adopted type and workflow versions.
      *
@@ -520,6 +527,7 @@ final readonly class ContentService
         int $expectedVersion,
         string $contentTypeId,
         int $contentTypeVersion,
+        ?ContentLayout $layout = null,
     ): ContentRecord {
         $this->authorize($context, 'content.update', $id);
         $stored = $this->get($context, $id);
@@ -530,7 +538,10 @@ final readonly class ContentService
         if ($type->workflowId !== $stored->workflowId) {
             throw new InvalidArgumentException('The adopted content type version follows a different workflow.');
         }
-        ($this->schemas ?? new JsonSchemaValidator())->assertValid($type->schema(), $stored->entry->data());
+        ($this->schemas ?? new JsonSchemaValidator())->assertValid(
+            $layout?->schema($type) ?? $type->schema(),
+            $stored->entry->data(),
+        );
         (new ExpectedVersion($expectedVersion))->assertMatches($stored->entry->version());
         $now = $this->clock->now();
         $adopted = new ContentRecord(

@@ -37,7 +37,9 @@ async function editAndVerify(page, { slug, canonical_path: path, data }) {
   const title = home ? 'Welcome from Studio' : 'What can I edit in Studio?';
   const answer = 'You can edit this answer in Studio.';
   const shell = page.locator('kumwe-studio-contextual');
-  await shell.getByRole('tab', { name: 'Content', exact: true }).click();
+  const design = page.url();
+  await shell.locator('.contextual-return-button').click();
+  await page.locator('#item-tab-fields').click();
   const field = home ? 'data_heading' : 'data_items.item-1.question';
   const input = shell.locator(`[data-field-path="${field}"] input`).first();
   await expect(input).toHaveValue(home ? data.heading : data.items[0].question);
@@ -54,7 +56,8 @@ async function editAndVerify(page, { slug, canonical_path: path, data }) {
     await page.keyboard.type(answer + ' ');
     await prose.blur();
   }
-  await shell.getByRole('tab', { name: 'Blueprint', exact: true }).click();
+  await page.locator('#item-tab-content').click();
+  await page.locator('[data-open-studio]').click();
   const canvas = shell.locator('.canvas-page');
   await expect(canvas).toContainText(title);
   if (home) {
@@ -82,15 +85,14 @@ async function editAndVerify(page, { slug, canonical_path: path, data }) {
   }
 
   await shell.locator('.contextual-return-button').click();
-  await page.locator('[data-studio-preview-region] > summary').click();
-  await page.locator('[data-studio-preview-action]').click();
+  await page.locator('[data-item-preview]').click();
   await expect(page.locator('[data-studio-preview-status]')).toHaveAttribute(
     'data-studio-preview-state', 'ready', { timeout: 20_000 },
   );
   const preview = page.frameLocator('iframe[data-studio-contextual-preview]');
   await expect(preview.locator('script[type="module"], [data-site-edit-page]')).toHaveCount(0);
   await verifyChanges(preview.locator('body'));
-  await page.reload();
+  await page.goto(design);
   await verifyChanges((await workspace(page)).locator('.canvas-page'));
   await page.goto(path);
   await verifyChanges(page.locator('main'));

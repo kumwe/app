@@ -76,6 +76,13 @@ export function connectWorkspace(
   shell: KumweStudioContextualElement,
   style?: StudioSiteStyle,
 ): void {
+  // The contribution bundle precedes the content-type chooser. Only offer the admitted
+  // stationery for this model. Ordinary Studio patterns remain available everywhere.
+  const modelId = shell.snapshot?.state.model.id;
+  shell.patterns = shell.patterns?.filter((pattern) => {
+    const target = pattern.extensions?.['kumwe.app/content-model'];
+    return target === undefined || target === modelId;
+  });
   if (style && !shell.siteDesign && shell.localCanvasContext) {
     const context = shell.localCanvasContext;
     shell.localCanvasContext = { ...context, renderContext: { ...context.renderContext, siteStyle: style } };

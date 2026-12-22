@@ -159,7 +159,7 @@ test.describe('P7-E archetype task journeys', () => {
       await create.click();
       await page.locator('[data-studio-surface-toggle]').click();
       await expect(page.getByText('JSON', { exact: true })).toHaveCount(0);
-      await page.getByLabel('Title').fill(title);
+      await page.locator('[data-studio-authoring-fallback-form]').getByLabel('Title').fill(title);
       await page.getByLabel('URL slug').fill(slug);
       await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(`Opening hours for ${title}.`);
       await page.getByRole('button', { name: 'Create draft' }).click();

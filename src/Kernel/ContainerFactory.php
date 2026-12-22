@@ -2189,6 +2189,7 @@ final class ContainerFactory
             self::service($container, ContentService::class),
             self::service($container, ContentProjectionBindingRepository::class),
             self::service($container, ContentStudioProjector::class),
+            self::service($container, StudioArtifactRepository::class),
         ), true);
         $container->share(StudioContentCompositionService::class, static fn (
             Container $container,

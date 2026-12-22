@@ -37,21 +37,35 @@ export async function expectStudioWorkspace(page: Page): Promise<'inline' | 'ful
   return presentation;
 }
 
-/** Return once to reach the host form, workflow or preview while keeping the Studio session open. */
-export async function revealContentControls(page: Page): Promise<void> {
-  if (await expectStudioWorkspace(page) === 'inline') return;
-  const shell = page.locator('[data-studio-fullscreen] kumwe-studio-contextual');
-  await shell.locator('.contextual-return-button').click();
-  await expect(page.locator('[data-studio-fullscreen]')).toHaveCount(0);
-  await expect(page.locator(CONTENT_WORKSPACE)).toHaveAttribute('data-presentation', 'maximized');
+/** Advanced authoring remains available under Options for reusable models and templates. */
+export async function openAdvancedStudio(page: Page): Promise<void> {
+  await page.locator('#item-tab-options').click();
+  await page.locator('[data-open-advanced]').click();
+  await expectStudioWorkspace(page);
 }
 
-/** Each transition redirects to a fresh Edit page. Return to the workflow after each Studio launch. */
+/** Switch from either builder presentation to the item, including after an accepted save. */
+export async function revealContentControls(page: Page): Promise<void> {
+  const desk = page.locator('[data-content-desk]');
+  const back = page.locator('[data-studio-authoring-region] .contextual-return-button');
+  await expect(desk.locator('input[data-item-title]:visible').or(back.filter({ visible: true })).first()).toBeVisible({ timeout: 30_000 });
+  if (await back.isVisible()) await back.click();
+  await expect(desk).toBeVisible({ timeout: 30_000 });
+}
+
+export async function openStructuredEditor(page: Page): Promise<void> {
+  await revealContentControls(page);
+  await page.locator('#item-tab-options').click();
+  await page.locator('[data-open-structured]').click();
+}
+
+/** Each transition redirects to a fresh Edit page. Open the new revision's publishing panel. */
 export async function publishContentDraft(
   page: Page,
   moveTo: (state: string) => string = (state) => `Move to ${state}`,
 ): Promise<void> {
   for (const state of ['Review', 'Published']) {
+    await page.locator('#item-tab-publishing').click();
     await page.getByRole('button', { name: moveTo(state) }).click();
     await expect(page.locator('.workflow-state h2')).toHaveText(state);
     await revealContentControls(page);
@@ -213,17 +227,10 @@ export async function tabStops(page: Page, count: number, key: 'Tab' | 'Shift+Ta
 }
 
 /** Follow the focus handed off by the chooser, including the first control inside fullscreen Studio. */
-export async function studioHeaderStops(page: Page, toggle: string, heading: string): Promise<FocusStop[]> {
-  if (await expectStudioWorkspace(page) === 'fullscreen') {
-    await expect(page.locator('[data-studio-fullscreen] .contextual-return-button')).toBeFocused();
-    return [await focusStop(page), ...await tabStops(page, 8)];
-  }
-  await expect(page.locator('#studio-authoring-title')).toBeFocused();
-  const first = await focusStop(page);
-  expect(first.role).toBe('heading');
-  expect(first.name).toBe(heading);
-  await tabUntil(page, (stop) => stop.role === 'button' && stop.name === toggle, 3);
-  return tabStops(page, 9);
+export async function studioHeaderStops(page: Page, _toggle: string, _heading: string): Promise<FocusStop[]> {
+  await expectStudioWorkspace(page);
+  await expect(page.locator('[data-studio-authoring-region] .contextual-return-button')).toBeFocused();
+  return [await focusStop(page), ...await tabStops(page, 8)];
 }
 
 /**

@@ -18,7 +18,7 @@ implemented.
 Studio is Kumwe's contextual page builder and content editor. People should think about the content they are
 creating, not about opening or operating a separate product.
 
-- Creating or editing managed content opens Studio for that exact item.
+- Opening Studio from the Content editor always targets the current item.
 - An author starts from a blank canvas or an authorized reusable Kumwe content type.
 - Layout, blocks, typed fields, field bindings, and entry values are created in one continuous workspace.
 - A Kumwe content type presents a reusable choice while retaining separately versioned content-model, Blueprint,
@@ -47,13 +47,25 @@ Run `composer install` to install the matching PHP renderer and extension contra
 
 ### Creating and editing content in Studio
 
-Select **Content → Create content** and choose a type or a blank start. Kumwe opens the same
-Studio builder used in the playground, with its outline, block and pattern library, inspector,
-responsive canvas, undo history and the modes this account can use. The browser uses the
-installation's pinned module and locally served fonts. Each launch edits real Kumwe content.
-On desktop the workspace fills the window. On a narrow screen the panels scroll with the page.
-**Return to the content editor** brings the current draft back alongside preview and publishing
-controls. A direct link to a workflow section keeps that section visible.
+Select **Content → Create content** and choose a type or a blank start. The Content editor
+keeps **Title** and **Alias** above the tabs. Alias is the editable URL slug. Choosing a type
+makes its fields available to the design. An Article, Document, Guide, Landing page, Page,
+Questions and answers, Reference or custom type uses the same editor.
+
+- **Content** opens the item preview and **Open Studio** launches the full builder.
+- **Fields** edits the item's structured values. **Eyebrow** is optional short text above a heading.
+- **Publishing** holds scheduling and the workflow actions available to the current user.
+- **Options** gives authorized authors access to the model and reusable template controls.
+
+From **Open Studio**, start with an empty canvas, add a block, or insert a pattern. The builder
+also opens authored templates and an existing item's own saved design. Use Content field blocks
+to show dynamic values where the design needs them. For example, an invoice under **Document**
+can use a custom layout without filling in a second article body or a list of document sections.
+Designing a document in Content does not create a business record or post a transaction.
+
+The builder uses the installation's pinned Studio module and locally served fonts. The outline,
+block and pattern library, inspector, responsive canvas and undo history belong to the same
+session. **Return to the content editor** restores the draft and its publishing controls.
 
 Editors with **settings.manage** can use **Website** for shared typography, colours, navigation,
 header and footer blocks. The Pages panel opens other editable items. Saving a website change
@@ -109,21 +121,25 @@ closed capability projection and return context, and answers every operation thr
   editor, records the start. Contexts expire with the administrator session, so no data migration is needed;
 - a successor type version keeps its reusable type's Blueprint identity with a new revision, and a stored
   reusable Blueprint locks exactly the blocks it composes, each of which must have a live renderer;
-- inline, minimized, maximized and fullscreen presentation of the same session. PHP records a maximized start.
-  On wider screens Content launches open fullscreen after the type choice or on edit. Return restores the surrounding Content editor
-  without losing the Studio draft. A section link such as Workflow opens in the surrounding editor.
-  At widths up to 50rem the launcher selects inline once so the wrapping toolbar and status leave room
-  for the editing panels. Studio authorizes these presentations and preserves later choices across saves.
-- a default composition for a Content type version with no authored layout
-  ([ADR 0024](roadmap/decisions/0024-default-composition-from-the-content-model.md), proposed). It is one section
-  holding a Content-field block bound to the title and to each top-level scalar field (text, integer, decimal,
-  yes-or-no, date, date and time, media), in the model's authoring order, using the blocks the type's lock
-  carries; a draft that a type save stored with an empty layout locks no block, so it is handed the default under
-  the deployment's renderable block locks. New types are provisioned with it from every provisioning surface. A
-  stored empty draft is handed this default at load without being written. A type save that leaves it unchanged
-  stores an empty draft, so the public page keeps its structured template and the next load derives the default
-  again from the saved model; an authored layout, including an authored draft, publishes on a type save as
-  before. The transitional composition route opens the stored artifact and does not substitute;
+- inline, minimized, maximized and fullscreen presentation of the same session. The Content editor
+  opens first. **Open Studio** uses the wider workspace on desktop and a responsive layout on
+  smaller screens. Returning keeps the current Studio draft.
+- a clean create canvas at the type's exact stored coordinates when the type has no authored
+  layout. Both empty drafts and untouched, initially generated sections open empty. Preview and
+  preflight apply the same rule. A persisted structured item with no authored layout still
+  presents its derived field section so authors can see its current values. Saving the type
+  without changing that generated section preserves structured rendering.
+- a validated item design or a published reusable template determines which top-level structured
+  fields the visual layout needs. Required fields bound anywhere in the layout stay required.
+  Saving a design made entirely of static Studio blocks needs no placeholder data. Supplied
+  values, nested constraints and structured form submissions still use their declared rules.
+  Missing layouts, mismatched model revisions and empty drafts never authorize a visual-only save.
+- publication dates can travel on both the plan and save in
+  `draft.entry.extensions["kumwe.app/publication"]`. Both `publish_at` and `unpublish_at` are
+  datetime-local minutes. An empty string clears an endpoint. Omitting the extension preserves
+  the stored schedule. The host verifies the reviewed draft and saves dates, identity, field
+  values and layout in the existing item transaction. Workflow changes retain their independent
+  capability checks.
 - explicit insertion before, after or inside an existing block. Contextual Studio assigns node identities
   and applies each block's initial properties. The standalone composition editor assigns its own identities.
   Selecting a columns preset creates the columns and their child stacks in one undo step.
@@ -217,7 +233,7 @@ automated check is green is the acceptance, and no separate human qualification 
 ### Editing from the website
 
 Sign in to Administrator, then open a published page in the same browser. **Edit Page** in the
-site header opens that item in Studio. On a translated homepage it opens the language being viewed.
+site header opens the editor for that item. Select **Open Studio** to work on its design. On a translated homepage it opens the language being viewed.
 The link needs JavaScript and permission to read and update the item. A private request under
 `/administrator` checks those permissions, so the administrator cookie stays on its existing path
 and cached public HTML contains no editor links.
@@ -240,12 +256,9 @@ It shows text for rich content and available labels or identifiers for media and
 The local renderer does not fetch those resources or run authored markup. Use the authenticated
 preview after saving to inspect the actual PHP rendering of the accepted revision.
 
-New and Edit always start in Studio. Authors with layout permission see the Blueprint canvas first.
-Open the Content tab to edit field values. **Use the structured form** applies to the current visit.
-After a Studio save it reloads the accepted item to avoid submitting stale values or duplicating a draft.
-**Workflow** is available alongside Studio and retrieves the latest version and actions after a save.
-If Studio still holds unsaved edits, cancel the discard prompt to keep working on them. For example,
-saving a reusable type leaves an item's draft values unsaved.
+Return from Studio to the same item to edit fields and publishing settings. Preview uses the
+last saved item revision. Saving a reusable design leaves the item's values in its draft, so save
+the item before previewing those changes or submitting it for review.
 
 ### When a saved layout depends on an unavailable block
 

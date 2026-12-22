@@ -16,8 +16,12 @@ the exact commit and packages in each candidate.
 
 ### Studio workspace in Content
 
-- Open the full Studio workspace after choosing a content type, editing an item or using **Edit Page**.
-  Return to the same draft for preview and publication.
+- Manage Title and Alias above Content, Fields, Publishing and Options for every content type.
+  **Open Studio** designs the item in the same draft. **Edit Page** still opens its canvas directly.
+- Start with an empty canvas or a reusable layout. Keep existing designs and add field bindings
+  where needed. A visual layout can supply the body without requiring unused template fields.
+- Use the editable Invoice pattern under Document and print the saved preview without site navigation.
+  The pattern supplies layout only. Invoice calculations and record lookup stay in the business application.
 - Mix Studio blocks, patterns and Kumwe fields in one layout. Existing managed pages keep their own
   Blueprints. Site managers can design shared headers, footers, menus and styles in Studio.
 - Pin Studio beta.25, Producer 0.11.0 and Extension SDK 0.4.4. Rebuild the browser assets and run

@@ -7,6 +7,7 @@ namespace Kumwe\App\Studio\Application\Projection;
 use InvalidArgumentException;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Content\Application\ContentRecord;
+use Kumwe\App\Content\Application\ContentLayout;
 use Kumwe\App\Content\Application\ContentService;
 use Kumwe\Content\Domain\ContentStatus;
 use Kumwe\Content\Domain\ContentTypeDefinition;
@@ -223,6 +224,7 @@ final readonly class ContentStudioProjector
      * @param   ?WorkflowDefinition         $workflow    Exact custom workflow version, null for the built-in one.
      * @param   ?EntryCompositionOverrides  $overrides   Optional host-owned composition overrides.
      * @param   ?ContentBlueprintBinding    $binding     Exact type-version field identity mapping.
+     * @param   ?stdClass                   $blueprint   Server-selected item or type layout.
      *
      * @return  stdClass  Schema-valid Studio `entry` document.
      *
@@ -237,6 +239,7 @@ final readonly class ContentStudioProjector
         ?WorkflowDefinition $workflow = null,
         ?EntryCompositionOverrides $overrides = null,
         ?ContentBlueprintBinding $binding = null,
+        ?stdClass $blueprint = null,
     ): stdClass {
         if (
             $record->siteIdentifier !== $context->site()->identifier()
@@ -262,9 +265,9 @@ final readonly class ContentStudioProjector
         }
 
         $entry = $record->entry;
-        $this->assertValidData($definition, $entry->data());
+        $this->assertValidData($definition, $entry->data(), $binding, $blueprint);
         $this->contentModel($context, $definition);
-        $values = $this->values($record, $definition, $context, false, $binding);
+        $values = $this->values($record, $definition, $context, $binding);
         $document = new stdClass();
         $document->contractVersion = self::CONTRACT_VERSION;
         $document->kind = 'entry';
@@ -336,6 +339,7 @@ final readonly class ContentStudioProjector
      * @param   ContentRecord             $record      Published record selected by the public Content boundary.
      * @param   ContentTypeDefinition     $definition  Exact definition version pinned by that record.
      * @param   ?ContentBlueprintBinding  $binding     Exact type-version field identity mapping.
+     * @param   ?stdClass                 $blueprint   Server-selected item or type layout.
      *
      * @return  stdClass  Complete Studio field-value object for safe public composition rendering.
      *
@@ -347,6 +351,7 @@ final readonly class ContentStudioProjector
         ContentRecord $record,
         ContentTypeDefinition $definition,
         ?ContentBlueprintBinding $binding = null,
+        ?stdClass $blueprint = null,
     ): stdClass {
         if (
             $record->siteIdentifier !== $definition->site->identifier()
@@ -358,7 +363,9 @@ final readonly class ContentStudioProjector
             throw new StudioProjectionRejected(StudioProjectionRejection::InvalidDocument, '/model');
         }
 
-        return $this->values($record, $definition, null, true, $binding);
+        $this->assertValidData($definition, $record->entry->data(), $binding, $blueprint);
+
+        return $this->values($record, $definition, null, $binding);
     }
 
     /**
@@ -506,7 +513,6 @@ final readonly class ContentStudioProjector
      * @param   ContentRecord             $record      Record whose values are projected.
      * @param   ContentTypeDefinition     $definition  Exact schema pinned by the record.
      * @param   ?ExecutionContext         $context     Authorized actor, or null for public publication.
-     * @param   bool                      $validate    Whether to validate raw data before mapping it.
      * @param   ?ContentBlueprintBinding  $binding     Exact type-version field identity mapping.
      *
      * @return  stdClass  Losslessly normalized Studio field values.
@@ -519,15 +525,11 @@ final readonly class ContentStudioProjector
         ContentRecord $record,
         ContentTypeDefinition $definition,
         ?ExecutionContext $context,
-        bool $validate,
         ?ContentBlueprintBinding $binding,
     ): stdClass {
         $this->assertBinding($definition, $binding);
         $entry = $record->entry;
         $data = $entry->data();
-        if ($validate) {
-            $this->assertValidData($definition, $data);
-        }
 
         $values = new stdClass();
         if (
@@ -614,10 +616,96 @@ final readonly class ContentStudioProjector
     }
 
     /**
+     * Project a previously admitted, published layout to its Content storage keys. A draft, a
+     * generated placeholder or a different model cannot replace the structured template's rules.
+     *
+     * @param   ContentTypeDefinition     $definition  Type version used to admit this design.
+     * @param   ?ContentBlueprintBinding  $binding     Stable authored field identities for the type.
+     * @param   ?stdClass                 $blueprint   Trusted stored or freshly admitted document.
+     *
+     * @return  ?ContentLayout  Bound keys or null to require the complete structured schema.
+     *
+     * @since   2.0.0
+     */
+    public static function layout(
+        ContentTypeDefinition $definition,
+        ?ContentBlueprintBinding $binding,
+        ?stdClass $blueprint,
+    ): ?ContentLayout {
+        $model = $blueprint->model ?? null;
+        $roots = $blueprint->roots ?? null;
+        if (
+            ($blueprint->status ?? null) !== 'published' || !is_array($roots) || $roots === []
+            || !$model instanceof stdClass
+            || ($model->id ?? null) !== self::modelId($definition->id)
+            || ($model->version ?? null) !== self::modelVersion($definition->version)
+            || ($model->revision ?? null) !== self::modelRevision($definition->version)
+        ) {
+            return null;
+        }
+
+        $required = $definition->schema()['required'] ?? null;
+        if (!is_array($required) || $required === []) {
+            return null;
+        }
+
+        $referenced = [];
+        self::collectReferences($roots, $referenced);
+        $keys = [];
+        foreach ($required as $key) {
+            if (!is_string($key)) {
+                return null;
+            }
+            if (isset($referenced[$binding?->fieldId($key) ?? 'data_' . $key])) {
+                $keys[] = $key;
+            }
+        }
+
+        return new ContentLayout($definition, $keys);
+    }
+
+    /**
+     * Any bound descendant requires its top-level field, including bindings inside nested slots.
+     *
+     * @param   array<mixed>         $nodes       Nodes from an admitted layout.
+     * @param   array<string, true>  $referenced  Projected entry fields in use, collected recursively.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    private static function collectReferences(array $nodes, array &$referenced): void
+    {
+        foreach ($nodes as $node) {
+            if (!$node instanceof stdClass) {
+                continue;
+            }
+            foreach ((array) ($node->bindings ?? []) as $binding) {
+                $source = $binding instanceof stdClass ? $binding->source ?? null : null;
+                if (!$source instanceof stdClass || ($source->kind ?? null) !== 'entry-field') {
+                    continue;
+                }
+                $path = $source->fieldPath ?? null;
+                $field = is_array($path) ? $path[0] ?? null : null;
+                if (is_string($field)) {
+                    $referenced[$field] = true;
+                }
+            }
+            foreach ((array) ($node->slots ?? []) as $children) {
+                if (is_array($children)) {
+                    self::collectReferences($children, $referenced);
+                }
+            }
+        }
+    }
+
+    /**
      * Validate raw Content data before either model or value projection changes the refusal location.
      *
-     * @param   ContentTypeDefinition  $definition  Exact schema pinned by the record.
-     * @param   array<string, mixed>   $data        Stored Content payload.
+     * @param   ContentTypeDefinition     $definition  Exact schema pinned by the record.
+     * @param   array<string, mixed>      $data        Stored Content payload.
+     * @param   ?ContentBlueprintBinding  $binding    Pinned field identity mapping.
+     * @param   ?stdClass                 $blueprint   Admitted item or type layout.
      *
      * @return  void
      *
@@ -625,10 +713,15 @@ final readonly class ContentStudioProjector
      *
      * @since   2.0.0
      */
-    private function assertValidData(ContentTypeDefinition $definition, array $data): void
-    {
+    private function assertValidData(
+        ContentTypeDefinition $definition,
+        array $data,
+        ?ContentBlueprintBinding $binding,
+        ?stdClass $blueprint,
+    ): void {
         try {
-            $this->contentSchema->assertValid($definition->schema(), $data);
+            $layout = self::layout($definition, $binding, $blueprint);
+            $this->contentSchema->assertValid($layout?->schema($definition) ?? $definition->schema(), $data);
         } catch (InvalidContentData) {
             throw new StudioProjectionRejected(StudioProjectionRejection::LossyValue, '/data');
         } catch (InvalidArgumentException) {

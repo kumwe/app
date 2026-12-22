@@ -9,6 +9,7 @@ use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Context\Value\SiteContext;
 use Kumwe\App\Application\Authorization\SystemIdentity;
 use Kumwe\Content\Application\ContentRecord;
+use Kumwe\App\Content\Application\ContentLayout;
 use Kumwe\App\Content\Application\ContentService;
 use Kumwe\Content\Domain\ContentEntry;
 use Kumwe\Content\Domain\ContentStatus;
@@ -35,6 +36,7 @@ use stdClass;
  * @since  2.0.0
  */
 #[CoversClass(ContentStudioProjector::class)]
+#[CoversClass(ContentLayout::class)]
 #[CoversClass(StudioProjectionRejected::class)]
 #[UsesClass(ContentBlueprintBinding::class)]
 #[UsesClass(EntryCompositionOverrides::class)]
@@ -840,6 +842,61 @@ final class ContentStudioProjectorTest extends TestCase
             '/data/problem',
             'Studio JSON array bound',
         );
+    }
+
+    /**
+     * A saved design can replace an unused required field, while bound and supplied values keep their rules.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testOnlyAnAdmittedDesignCanReplaceUnusedStructuredFields(): void
+    {
+        $type = $this->definition([
+            'body' => ['type' => 'string', 'minLength' => 2],
+            'person' => [
+                'type' => 'object',
+                'properties' => ['name' => ['type' => 'string']],
+                'additionalProperties' => false,
+                'required' => ['name'],
+            ],
+        ], ['body', 'person']);
+        $layout = (object) [
+            'model' => (object) [
+                'id' => ContentStudioProjector::modelId(self::TYPE_ID),
+                'version' => ContentStudioProjector::modelVersion(4),
+                'revision' => ContentStudioProjector::modelRevision(4),
+            ],
+            'status' => 'published',
+            'roots' => [(object) ['slots' => (object) ['content' => [(object) [
+                'bindings' => (object) ['value' => (object) [
+                    'source' => (object) ['kind' => 'entry-field', 'fieldPath' => ['data_person', 'name']],
+                ]],
+            ]]]]],
+        ];
+        $person = ['person' => ['name' => 'Alex']];
+        $projector = $this->projector();
+        $project = fn (array $data): stdClass => $projector->publishedValues(
+            $this->record($data),
+            $type,
+            blueprint: $layout,
+        );
+        self::assertSame('Alex', $project($person)->data_person->name);
+        self::assertSame(['body', 'person'], $type->schema()['required']);
+        foreach ([[], ['person' => []], $person + ['body' => 'x']] as $invalid) {
+            $this->assertProjectionRefusal(
+                fn (): stdClass => $project($invalid),
+                StudioProjectionRejection::LossyValue,
+                '/data',
+                'incomplete visual fields',
+            );
+        }
+        $layout->status = 'draft';
+        self::assertNull(ContentStudioProjector::layout($type, null, $layout));
+        $layout->status = 'published';
+        $layout->model->revision = ContentStudioProjector::modelRevision(5);
+        self::assertNull(ContentStudioProjector::layout($type, null, $layout));
     }
 
     /**

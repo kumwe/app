@@ -282,6 +282,23 @@
   .studio-page a[data-studio-part="action"]:hover { text-decoration: underline; }
   .studio-page pre, .studio-page table { max-inline-size: 100%; overflow: auto; }
   .studio-page table { display: block; }
+  /* Document tables remain editable Studio tables. Let long values wrap on a narrow screen or sheet. */
+  [data-studio-document] table[data-studio-table] {
+    display: table;
+    width: 100%;
+    border-collapse: collapse;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
+  [data-studio-document] table[data-studio-table] :is(th, td, caption) {
+    padding: .52em clamp(.25rem, 1vw, .85rem);
+    text-align: start;
+    vertical-align: top;
+    border-block-end: 1px solid var(--site-border);
+  }
+  [data-studio-document] table[data-studio-table] :is(th, td):last-child { text-align: end; }
+  [data-studio-document] table[data-studio-table] th { background: var(--site-accent-soft); }
+  [data-studio-document] table[data-studio-table] caption { font-weight: 700; padding-inline: 0; }
   .studio-page pre { margin: 0; padding: 1rem; border-radius: .65rem; background: #07182d; color: #e8f0f8; }
   .studio-page [data-studio-block="accordion-item"] {
     margin-block-end: .75rem;
@@ -475,6 +492,27 @@
   }
   @media print {
     .document-nav { position: static; max-height: none; }
+    body[data-studio-document] {
+      --site-border: #aab3be;
+      --site-accent-soft: #eef2f6;
+      --site-navy-950: #111;
+      color-scheme: light;
+      color: #111;
+      background: white;
+      min-height: 0;
+      min-width: 0;
+      font-size: 10pt;
+      line-height: 1.4;
+    }
+    [data-studio-document] .site-main { min-height: 0; }
+    [data-studio-document] .studio-page { width: 100%; padding-block: 0; gap: 1rem; }
+    [data-studio-document] .studio-page h1 { font-size: 24pt; }
+    [data-studio-document] .studio-page h2 { font-size: 16pt; }
+    [data-studio-document] .studio-page h3 { font-size: 12pt; }
+    [data-studio-document] .studio-page :is(h1, h2, h3, caption) { break-after: avoid; }
+    [data-studio-document] .studio-page :is(tr, figure) { break-inside: avoid; }
+    [data-studio-document] .studio-page table { overflow: visible; }
+    [data-studio-document] .studio-page thead { display: table-header-group; }
   }
   @media (max-width: 46rem) {
     .site-header-inner { min-height: 4.5rem; }

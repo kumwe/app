@@ -5,7 +5,7 @@ import type { KumweStudioStandaloneElement } from '@kumwe/studio';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
 import { message } from './support/interface-catalogue';
 import { signInAdministrator } from './support/locale-qualification';
-import { publishContentDraft, readAcceptedPreview, revealContentControls } from './support/studio-authoring';
+import { openAdvancedStudio, publishContentDraft, readAcceptedPreview, revealContentControls } from './support/studio-authoring';
 import { insertBoundField, openStudioPanel } from './support/studio-navigation';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -40,6 +40,10 @@ async function openMountDocument(
 ): Promise<string[]> {
   const requests: string[] = [];
   const deployment = JSON.stringify(configuration).replaceAll('<', '\\u003c');
+  // Reuse the authenticated editor's controls without borrowing its mount or its operation map.
+  const editor = host === 'php'
+    ? await page.locator('[data-content-desk]').evaluate((element) => element.outerHTML)
+    : '';
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     const path = url.pathname;
@@ -55,6 +59,7 @@ async function openMountDocument(
           <h1 id="studio-title">Content authoring</h1>
           <p data-studio-launch-status data-studio-launch-state="pending">Loading</p>
           <button data-studio-surface-toggle hidden>Use the structured form</button>
+          ${editor}
           <div id="hosted" data-kumwe-studio="host-config" data-studio-module-url="${modulePath}"></div>
           <script id="host-config" type="application/json">${deployment}</script>
           <details data-studio-preview-region open>
@@ -265,7 +270,9 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
   const project = await exerciseLocalStudio(page, requests);
 
   await blank.check();
-  await hosted.getByRole('button', { name: 'Start Studio' }).click();
+  await hosted.locator('button.primary').click();
+  await expect(page.locator('[data-item-title]')).toBeVisible();
+  await openAdvancedStudio(page);
   const shell = hosted.locator('kumwe-studio-contextual');
   await expect(shell).toBeVisible();
   await expect(page.locator('[data-studio-preview-region]')).toHaveAttribute('hidden', '');
@@ -318,22 +325,15 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
 
   // Follow the saved item's own PHP return path and read a new session, without the static harness.
   await page.unrouteAll({ behavior: 'wait' });
-  await revealContentControls(page);
+  const render = page.waitForResponse((response) => response.url().endsWith(`${portPath}preview/render`));
   await shell.locator('.contextual-return-button').click();
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
   const moduleUrl = await page.locator('#kumwe-studio-content').getAttribute('data-studio-module-url');
   expect(moduleUrl).toContain(browserManifest.module.entryPoint);
   await expect(page.locator(`link[rel="modulepreload"][href="${moduleUrl}"]`)).toHaveAttribute('integrity', moduleIntegrity);
-  const reopened = page.locator('#kumwe-studio-content kumwe-studio-contextual');
-  await reopened.getByRole('tab', { name: label('mode-content') }).click();
-  for (const [name, value] of Object.entries(values)) {
-    await expect(reopened.getByRole('textbox', { name, exact: true })).toHaveValue(value);
-  }
-  // The new edit session has the unmodified PHP operation map and can render the saved revision.
-  await revealContentControls(page);
-  await page.locator('[data-studio-preview-region] > summary').click();
-  const render = page.waitForResponse((response) => response.url().endsWith(`${portPath}preview/render`));
-  await page.locator('[data-studio-preview-action]').click();
+  // The new session has the full PHP operation map and previews the accepted revision on load.
+  await expect(page.locator('#item-tab-content')).toHaveAttribute('aria-selected', 'true');
+  await expect(page.locator('[data-studio-preview-region]')).toHaveJSProperty('open', true);
   const preview = await render;
   expect(preview.status()).toBe(200);
   expect(preview.request().headers()['x-kumwe-studio-preview-channel']).toMatch(/^channels\/preview-/u);
@@ -343,8 +343,14 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
   expect(frame.markers).toBe(1);
   expect(frame.text).toEqual([values.Summary]);
 
-  const editPath = new URL(page.url()).pathname;
-  await page.goto(`${editPath}?surface=form`);
+  await openAdvancedStudio(page);
+  const reopened = page.locator('#kumwe-studio-content kumwe-studio-contextual');
+  await reopened.getByRole('tab', { name: label('mode-content') }).click();
+  for (const [name, value] of Object.entries(values)) {
+    await expect(reopened.getByRole('textbox', { name, exact: true })).toHaveValue(value);
+  }
+
+  await revealContentControls(page);
   await publishContentDraft(page, (to) => message('en-GB', 'core.administrator.content_form.move_to', { to }));
 
   // An anonymous visitor receives the published content without Studio or its preview metadata.

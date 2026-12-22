@@ -14,7 +14,9 @@ use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingResolver;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingValues;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewRenderer;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewStylesheet;
+use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Application\Rendering\StudioBlockRendererRuntime;
+use Kumwe\App\Studio\Application\Rendering\StudioPageView;
 use Kumwe\App\Studio\Application\Rendering\StudioRenderResultAdmission;
 use Kumwe\App\Studio\Application\Website\StudioWebsite;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewDraft;
@@ -109,13 +111,15 @@ final readonly class CanonicalStudioPreviewRenderer implements StudioPreviewRend
         );
         $result = StudioRenderResultAdmission::forPage($result);
         $path = '/administrator/studio/preview';
+        $model = $document->model ?? null;
+        $modelId = $model instanceof stdClass ? $model->id ?? null : null;
         $page = $this->pages->renderPreview(
             'page',
-            [
-                'title' => $title,
-                'data' => [],
-                'body_html' => $result->html,
-            ],
+            StudioPageView::entry(
+                $title,
+                $result->html,
+                is_string($modelId) ? ContentStudioProjector::contentTypeId($modelId) : null,
+            ),
             $path,
             $path,
             null,

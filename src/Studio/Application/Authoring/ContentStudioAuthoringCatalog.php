@@ -325,6 +325,15 @@ final readonly class ContentStudioAuthoringCatalog
     public function contributionPayloads(?ContentStudioTargetBinding $binding = null, bool $sitePage = false): array
     {
         $payloads = [];
+        if ($binding === null) {
+            // Creation resolves the concrete type after deployment. Studio admits the exact pattern
+            // dependencies here and the Content workspace offers it on the matching model only.
+            $payloads['pattern' . "\0" . 'core/pattern-invoice'] = StudioInvoicePattern::create(
+                $this->core,
+                $sitePage,
+                $this->translator->translate('core.administrator.content_form.studio_pattern_invoice'),
+            );
+        }
         foreach ($binding->fieldAdapters ?? [] as $adapter) {
             $payloads['field-adapter' . "\0" . $adapter->identity()] = $adapter->document();
         }

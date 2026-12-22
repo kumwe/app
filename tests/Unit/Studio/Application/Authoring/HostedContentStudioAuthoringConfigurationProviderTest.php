@@ -198,6 +198,7 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
 
         self::assertSame($catalog->contributionGeneration(), $document->contributions->generation);
         self::assertEquals($catalog->contributionPayloads(), $document->contributions->payloads);
+        self::assertContains('core/pattern-invoice', array_column($document->contributions->payloads, 'id'));
         // All ten first-party patterns ship with the pinned browser and need only target dependencies.
         self::assertCount(count($document->contributions->payloads) + 10, $catalog->contributionDependencies());
         self::assertEquals($catalog->declaration(), ContentStudioAuthoringDocuments::declaration(
@@ -270,7 +271,8 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         self::assertTrue($registry->validateDefinition('authoring-target', 'declaration', $declaration)->valid());
         self::assertSame($launch->targetId, $declaration->id);
         self::assertSame(['save-item'], $declaration->saveOutcomes);
-        self::assertEquals($catalog->contributionDependencies(), $declaration->contributionDependencies);
+        self::assertEquals($catalog->contributionDependencies($binding), $declaration->contributionDependencies);
+        self::assertNotContains('core/pattern-invoice', array_column($declaration->contributionDependencies, 'id'));
         self::assertEquals(StudioCoreCatalog::bundled()->coreLayout, $declaration->coreLayout);
     }
 

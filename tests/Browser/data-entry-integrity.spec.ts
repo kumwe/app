@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
-import { revealContentControls } from './support/studio-authoring';
+import { openStructuredEditor } from './support/studio-authoring';
 
 const administratorEmail = process.env.KUMWE_BROWSER_ADMIN_EMAIL ?? 'browser-administrator@kumwe.test';
 const administratorPassword = process.env.KUMWE_BROWSER_ADMIN_PASSWORD ?? 'browser administrator password';
@@ -207,14 +207,13 @@ test.describe('data-entry integrity', () => {
     const slug = `retention-content-${suffix}`;
 
     await page.goto('/administrator/content/new?surface=form');
-    await page.getByLabel('Title').fill(title);
+    await page.locator('[data-studio-authoring-fallback-form]').getByLabel('Title').fill(title);
     await page.getByLabel('URL slug').fill(slug);
     await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(`First body ${suffix}`);
     await page.getByRole('button', { name: 'Create draft' }).click();
     await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]+\/edit$/u);
     const editorPath = new URL(page.url()).pathname;
-    await revealContentControls(page);
-    await page.locator('[data-studio-surface-toggle]').click();
+    await openStructuredEditor(page);
     const form = page.locator('[data-studio-authoring-fallback-form]');
 
     // The editor rewrites the item at length.
@@ -226,7 +225,7 @@ test.describe('data-entry integrity', () => {
     // Another actor saves the same item from a second tab.
     const other = await context.newPage();
     await other.goto(editorPath + '?surface=form');
-    await other.getByLabel('Title').fill(`${title} moved by someone else`);
+    await other.locator('[data-studio-authoring-fallback-form]').getByLabel('Title').fill(`${title} moved by someone else`);
     await other.getByRole('button', { name: 'Save changes' }).click();
     await expect(other).toHaveURL(new RegExp(`${editorPath}$`, 'u'));
     await other.close();

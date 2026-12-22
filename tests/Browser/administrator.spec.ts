@@ -1222,7 +1222,7 @@ test.describe('authenticated administrator', () => {
     const slug = `browser-about-${suffix}`;
 
     await page.goto('/administrator/content/new?surface=form');
-    await page.getByLabel('Title').fill(title);
+    await page.locator('[data-studio-authoring-fallback-form]').getByLabel('Title').fill(title);
     await page.getByLabel('URL slug').fill(slug);
     await page.getByRole('textbox', { name: 'Rich text editor' }).first().fill(`Published ${title}`);
     await page.getByRole('button', { name: 'Create draft' }).click();

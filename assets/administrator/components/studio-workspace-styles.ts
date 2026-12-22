@@ -1,6 +1,24 @@
 import { css, type CSSResult } from 'lit';
 
 export const workspaceStyles: CSSResult = css`
+:host([data-item-fields]) :is(.contextual-header, .contextual-mode-tabs, .contextual-status,
+  .model-fields, .field-values > .field-help, #studio-contextual-values-heading,
+  .entry-field-control[data-field-path='title'], .entry-field-control[data-field-path='slug']),
+:host([data-item-builder]) :is(.contextual-mode-tabs, .contextual-save-button:not([data-outcome='save-item']), .dirty-summary small) {
+  display: none;
+}
+:host([data-item-fields]) .contextual-workspace,
+:host([data-item-fields]) .contextual-body,
+:host([data-item-fields]) .content-panel:not([hidden]) {
+  display: block;
+  padding: 0;
+  border: 0;
+  min-block-size: 0;
+}
+:host([data-item-fields]) .field-values { padding: 0; border: 0; }
+:host([data-item-fields]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
+:host([data-item-builder]) .contextual-header { grid-template-columns: 1fr auto; }
+
 /* Adapted from kumwe/studio-playground public/workspace.css (f3fd9e6) for hosted Studio. */
 /* The host supplies typography and frame controls. Studio owns the outline,
    library, inspector and responsive panel widths in every builder. */

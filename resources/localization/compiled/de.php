@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for de, carrying 2961 messages.
+ * Compiled interface message catalogue for de, carrying 2974 messages.
  *
  * Generated from de.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => 'Modell und Vorlagen bearbeiten',
+    'core.administrator.content_form.alias' => 'URL-Alias',
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Ein anderer Speichervorgang hat dieses Element geändert, nachdem Sie es geöffnet hatten; daher wurde nichts von Ihrer Eingabe gespeichert, und die neuere Version bleibt unverändert. Sie haben dieses Formular anhand von Version {expected_version} erstellt; das gespeicherte Element befindet sich jetzt in Version {current_version}.',
     'core.administrator.content_form.authoring' => 'Bearbeitung',
     'core.administrator.content_form.back_to_content' => 'Zurück zu den Inhalten',
+    'core.administrator.content_form.blank_explain' => 'Speichern Sie das Design zuerst als wiederverwendbaren Typ und dann den Inhalt.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Änderungen werden gespeichert, wenn Sie dieses Formular absenden.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Das Ändern des Typs ändert die für dieses Element verfügbaren Felder.',
     'core.administrator.content_form.choose_a_file' => 'Datei auswählen',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => 'Inhaltsversion {version}',
     'core.administrator.content_form.create_content' => 'Inhalt erstellen',
     'core.administrator.content_form.create_draft' => 'Entwurf erstellen',
+    'core.administrator.content_form.design_help' => 'Mit einem Abschnitt, einem Block oder einer fertigen Vorlage beginnen.',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Nicht gespeicherte Studio-Änderungen verwerfen und zurückkehren?',
     'core.administrator.content_form.edit_content' => 'Inhalt bearbeiten',
     'core.administrator.content_form.edit_title' => '{title} bearbeiten',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow ist eine optionale kurze Zeile über der Hauptüberschrift.',
     'core.administrator.content_form.filter_media' => 'Medien filtern',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Lassen Sie diese Felder leer, um sofort zu veröffentlichen, sobald der Workflow einen öffentlichen Status erreicht.',
     'core.administrator.content_form.manage_content_model' => 'Inhaltsmodell verwalten',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => 'Verschieben nach {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => 'Benennen Sie das Element und wählen Sie die stabile öffentliche Adresse, die Bearbeiter wiedererkennen.',
     'core.administrator.content_form.no_workflow_action_is_available_for' => 'Für Ihre Berechtigungen und den aktuellen Status ist keine Workflow-Aktion verfügbar.',
+    'core.administrator.content_form.open_studio' => 'Studio öffnen',
+    'core.administrator.content_form.options' => 'Optionen',
     'core.administrator.content_form.preview_this_item' => 'Vorschau dieses Elements anzeigen',
+    'core.administrator.content_form.print' => 'Dokument drucken',
     'core.administrator.content_form.publication_timing' => 'Veröffentlichungszeitpunkt',
     'core.administrator.content_form.publish_at' => 'Veröffentlichen am',
     'core.administrator.content_form.reload_version' => 'Version {current_version} neu laden',
+    'core.administrator.content_form.save_before' => 'Speichern Sie Ihre Änderungen, bevor Sie den Veröffentlichungsstatus ändern.',
     'core.administrator.content_form.save_changes_again_to_apply_your' => 'Speichern Sie die Änderungen erneut, um Ihre Eingaben auf Version {current_version} anzuwenden.',
+    'core.administrator.content_form.save_close' => 'Speichern und schließen',
     'core.administrator.content_form.search_file_names' => 'Dateinamen durchsuchen',
     'core.administrator.content_form.structured_editor_fallback' => 'Strukturierter Editor (Rückfalloption)',
     'core.administrator.content_form.studio_block_date' => 'Datum',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => 'Der Seiteneditor wird geladen, sobald Sie zu ihm wechseln.',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => 'Der Studio-Seiteneditor ist für diesen Inhaltskontext nicht verfügbar. Verwenden Sie den strukturierten Editor unten; Kumwe behält beim Speichern den genauen Inhaltstyp und die Version bei.',
     'core.administrator.content_form.studio_pattern_empty_section' => 'Leerer Abschnitt',
+    'core.administrator.content_form.studio_pattern_invoice' => 'Rechnung',
     'core.administrator.content_form.studio_preview' => 'Authentifizierte Vorschau',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => 'Die Vorschau konnte nicht dargestellt werden.',
     'core.administrator.content_form.studio_preview_frame' => 'Authentifizierte Vorschau dieses Elements',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => 'Speichern Sie das Element, bevor Sie eine Vorschau anzeigen; die Vorschau zeigt nur angenommene Revisionen.',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => 'Die Vorschau stellt die zuletzt gespeicherte Komposition dieses Elements über denselben Vorlagen- und Theme-Pfad dar, den die veröffentlichte Seite verwendet.',
     'core.administrator.content_form.studio_return_destination' => 'dem Inhaltseditor',
+    'core.administrator.content_form.template_name' => 'Vorlagenname',
     'core.administrator.content_form.the_content_model_refused_these_values' => 'Das Inhaltsmodell hat diese Werte abgelehnt. Alles, was Sie eingegeben haben, steht weiterhin unten; korrigieren Sie die hier genannten Felder und speichern Sie erneut.',
     'core.administrator.content_form.the_item_could_not_be_saved' => 'Das Element konnte nicht gespeichert werden',
     'core.administrator.content_form.title' => 'Titel',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} Felder oberster Ebene · Modellversion {version}',
     'core.administrator.content_form.unpublish_at' => 'Veröffentlichung beenden am',
+    'core.administrator.content_form.unsaved' => 'Ungespeicherte Änderungen',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => 'Felder, Veröffentlichungszeitpunkt und Workflow-Status aktualisieren.',
     'core.administrator.content_form.url_slug' => 'URL-Slug',
     'core.administrator.content_form.use_selected_type' => 'Ausgewählten Typ verwenden',

@@ -80,6 +80,7 @@ final class StudioPublishedThemeTest extends TestCase
             'src/Studio/Application/Website/StudioWebsiteStylesheet.php',
             'src/Studio/Application/Preview/StudioContentCollection.php',
             'src/Studio/Application/Preview/StudioContentCollectionReader.php',
+            'src/Content/Application/ContentLayout.php',
             'src/Presentation/ContentPageRenderService.php',
             'src/Studio/Application/Website/StudioWebsiteView.php',
             'src/Studio/Application/Preview/StudioPreviewBindingResolver.php',

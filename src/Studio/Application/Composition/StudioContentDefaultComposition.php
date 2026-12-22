@@ -11,7 +11,8 @@ use stdClass;
 /**
  * Derives the layout an authoring session shows for a Content type version that has no authored layout.
  *
- * The layout is one core section holding one App Content-field block per scalar field the projected
+ * Newly created items open empty. The fallback for an existing structured item is one core
+ * section holding one App Content-field block per scalar field the projected
  * Content model exposes, bound to that field, in the model's authoring order: the entry title, then the
  * type's own top-level fields. Only block types present in the given lock are composed, so the result is
  * always admissible against it. Objects, collections, enumerations and the slug are left for the author to
@@ -147,8 +148,9 @@ final readonly class StudioContentDefaultComposition
     /**
      * Return the Blueprint an authoring session is handed for one stored type composition.
      *
-     * A stored draft with no roots is answered with a copy carrying the derived default roots; its identity,
-     * version, revision and model are unchanged and nothing is persisted. Its stored lock wins for every block
+     * A new item gets an empty canvas when its type has only a generated draft. A structured item
+     * already saved under an empty draft gets derived roots for editing. Both keep the same identity,
+     * version, revision and model without persisting any change. The stored lock wins for every block
      * type it names. A draft a type save stored with an empty layout locks no block at all, so the default is
      * derived against the deployment's renderable locks as well, and the copy's lock gains exactly the
      * renderable lock of each composed block type the stored lock does not name. A generated default
@@ -158,27 +160,35 @@ final readonly class StudioContentDefaultComposition
      * @param   stdClass        $blueprint        Stored Blueprint document of the type version.
      * @param   stdClass        $model            Content-model projection handed to the session beside it.
      * @param   list<stdClass>  $renderableLocks  Exact `{type, version, revision}` locks the deployment renders.
+     * @param   bool            $creating        Leave a new item's canvas clear for the author's first block.
      *
-     * @return  stdClass  The stored document itself, or a copy carrying the derived default roots.
+     * @return  stdClass  The original document or its session-only presentation.
      *
      * @since   2.0.0
      */
-    public static function presented(stdClass $blueprint, stdClass $model, array $renderableLocks): stdClass
-    {
+    public static function presented(
+        stdClass $blueprint,
+        stdClass $model,
+        array $renderableLocks,
+        bool $creating = false,
+    ): stdClass {
         if (($blueprint->status ?? null) !== 'draft' || !is_array($blueprint->roots ?? null)) {
             return $blueprint;
         }
         $stored = self::blockLocks($blueprint);
         $roots = $blueprint->roots;
         $locks = $stored;
-        if ($roots === []) {
+        // A newly provisioned type may have persisted the generated field list. Only suppress that
+        // exact, unedited draft. Real templates (including published field layouts) are never cleared.
+        $initial = is_string($blueprint->revision ?? null) && str_starts_with($blueprint->revision, 'initial-');
+        $generated = $initial && ($roots === [] || self::untouched($blueprint, $model, $roots));
+        if ($creating && $generated) {
+            $roots = [];
+        } elseif (!$creating && $roots === []) {
             $roots = self::roots($model, [...$stored, ...$renderableLocks]);
             $locks = [...$stored, ...self::missingLocks($stored, $renderableLocks, $roots)];
         }
-        if (
-            is_string($blueprint->revision ?? null) && str_starts_with($blueprint->revision, 'initial-')
-            && ($blueprint->roots === [] || self::untouched($blueprint, $model, $roots))
-        ) {
+        if ($generated) {
             // The derived layout uses only the section and field types. Never replace a lock the
             // layout uses, an explicit integrity pin or any authored revision.
             $used = self::composedTypes($roots);
@@ -225,8 +235,8 @@ final readonly class StudioContentDefaultComposition
     /**
      * Decide whether a type save carries the derived default layout exactly as the session was handed it.
      *
-     * A type save stores an untouched derived default as an empty draft, re-derived on every load (App ADR
-     * 0024); an authored draft layout, including one kept as a draft on the composition screen, publishes.
+     * A type save stores an untouched derived default as an empty draft, re-derived when editing an
+     * existing structured item. A type save publishes an authored draft layout.
      *
      * @param   stdClass      $handed         Blueprint the session was handed.
      * @param   stdClass      $model          Content-model projection handed beside it.
