@@ -1,6 +1,6 @@
 import { t as computePreviewDraftDigest } from "./preview-identity-DsVOpjQX.js";
 import { h as i, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-e9xqk5Wy.js";
+import { n as suggestAlias } from "./administrator-DAPgTvoj.js";
 // assets/administrator/components/studio-workspace-styles.ts
 var workspaceStyles = i`
 :host([data-item-fields]) :is(.contextual-header, .contextual-mode-tabs, .contextual-status,
@@ -661,7 +661,7 @@ function connectContentEditor(host) {
 		shell.updateComplete.then(() => {
 			if (!builder()) return;
 			shell.shadowRoot?.querySelector(".contextual-return-button")?.focus({ preventScroll: true });
-			if (preferred === "inline") control(".studio-authoring-mount").scrollIntoView({
+			if (preferred === "inline") shell.parentElement?.scrollIntoView({
 				block: "start",
 				behavior: "instant"
 			});

@@ -134,7 +134,7 @@ export function connectContentEditor(host: EditorHost) {
     void shell.updateComplete.then(() => {
       if (!builder()) return;
       shell.shadowRoot?.querySelector<HTMLButtonElement>('.contextual-return-button')?.focus({ preventScroll: true });
-      if (preferred === 'inline') control('.studio-authoring-mount').scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (preferred === 'inline') shell.parentElement?.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
   }
 
