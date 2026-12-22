@@ -834,8 +834,11 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   // The structured editor must update the accepted sibling, never submit another create request.
   await openStructuredEditor(page);
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
-  expect(await awaitStudioLaunchSettled(page)).toBe('deferred');
+  // Return has already opened the saved sibling. Switching to its form keeps that session mounted.
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
+  await expect(page.locator('[data-studio-authoring-region]')).toHaveAttribute('data-studio-surface', 'form');
   const form = page.locator('[data-studio-authoring-fallback-form]');
+  await expect(form).toBeVisible();
   await expect(form).toHaveAttribute('action', new URL(page.url()).pathname.replace(/\/edit$/u, ''));
   await expect(form.locator('[data-title-input]')).toHaveValue('Studio sibling item');
   await page.locator('[data-studio-surface-toggle]').click();
