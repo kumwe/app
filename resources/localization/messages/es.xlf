@@ -13346,6 +13346,123 @@
         <target>Nombra el elemento y elige la dirección pública estable que reconocerán los editores.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.alias">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Alias</source>
+        <target>Alias de URL</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.save_close">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save and close</source>
+        <target>Guardar y cerrar</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.options">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Options</source>
+        <target>Opciones</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.open_studio">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Open Studio</source>
+        <target>Abrir Studio</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.advanced">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit model and templates</source>
+        <target>Editar modelo y plantillas</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.eyebrow_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Eyebrow is an optional short line above the main heading.</source>
+        <target>Eyebrow es una línea breve opcional sobre el título principal.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.design_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Start with a section, a block or a ready-made layout.</source>
+        <target>Empieza con una sección, un bloque o un diseño preparado.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_pattern_invoice">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Invoice</source>
+        <target>Factura</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.template_name">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Template name</source>
+        <target>Nombre de la plantilla</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.blank_explain">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the design as a reusable type first. Then save your item.</source>
+        <target>Guarda primero el diseño como tipo reutilizable y después el contenido.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.save_before">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save your changes before changing the publication status.</source>
+        <target>Guarda los cambios antes de modificar el estado de publicación.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.unsaved">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Unsaved changes</source>
+        <target>Cambios sin guardar</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.print">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Print document</source>
+        <target>Imprimir documento</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.title">
       <notes>
         <note category="context">Record surface text on templates/administrator/content-form.twig, templates/administrator/navigation.twig.</note>

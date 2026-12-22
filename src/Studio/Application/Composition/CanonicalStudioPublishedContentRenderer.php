@@ -239,7 +239,7 @@ final readonly class CanonicalStudioPublishedContentRenderer implements StudioPu
             throw new StudioPublishedModelMismatch();
         }
         try {
-            $values = $this->projector->publishedValues($record, $definition, $binding);
+            $values = $this->projector->publishedValues($record, $definition, $binding, $document);
         } catch (StudioProjectionRejected) {
             throw new StudioPublishedModelMismatch();
         }

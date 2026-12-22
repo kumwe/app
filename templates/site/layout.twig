@@ -48,7 +48,7 @@
   data-presentation-scheme="{{ presentation.active_scheme|default('corporate') }}"
   data-button-style="{{ presentation.button_style|default('solid') }}"
   data-button-shape="{{ presentation.button_shape|default('rounded') }}"
-  data-header-style="{{ presentation.header_style|default('glass') }}"
+  data-header-style="{{ presentation.header_style|default('glass') }}"{% if studio_page|default(false) and entry.print_document|default(false) %} data-studio-document{% endif %}
 >
   {% import '_navigation.twig' as navigation_tree %}
   <a class="sr-only" href="#site-content">{{ t('core.site.layout.skip_to_content') }}</a>

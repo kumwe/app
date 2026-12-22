@@ -11821,6 +11821,110 @@
         <source>Name the item and choose the stable public address editors will recognize.</source>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.alias">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Alias</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.save_close">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save and close</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.options">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Options</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.open_studio">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Open Studio</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.advanced">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit model and templates</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.eyebrow_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Eyebrow is an optional short line above the main heading.</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.design_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Start with a section, a block or a ready-made layout.</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_pattern_invoice">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Invoice</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.template_name">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Template name</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.blank_explain">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the design as a reusable type first. Then save your item.</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.save_before">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save your changes before changing the publication status.</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.unsaved">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Unsaved changes</source>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.print">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Print document</source>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.title">
       <notes>
         <note category="context">Record surface text on templates/administrator/content-form.twig, templates/administrator/navigation.twig.</note>

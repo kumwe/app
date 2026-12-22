@@ -15,6 +15,7 @@ use Kumwe\App\Studio\Application\Composition\StudioPublishedContentRenderer;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedEnhancementRuntime;
 use Kumwe\App\Studio\Application\Composition\StudioPublishedStylesheet;
 use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
+use Kumwe\App\Studio\Application\Rendering\StudioPageView;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Laminas\Diactoros\Response\HtmlResponse;
 use Psr\Http\Message\ResponseInterface;
@@ -112,11 +113,7 @@ final readonly class HomePageHandler implements RequestHandlerInterface
             ? null
             : ($studioBody === null
                 ? $this->presenter->present($record)
-                : [
-                    'title' => $record->entry->title(),
-                    'data' => [],
-                    'body_html' => $studioBody,
-                ]);
+                : StudioPageView::entry($record->entry->title(), $studioBody, $record->contentTypeId));
         $languages = $record === null
             ? ['alternates' => [], 'default_href' => null]
             : $this->languages->alternates($record, '/');

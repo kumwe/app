@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for he, carrying 2961 messages.
+ * Compiled interface message catalogue for he, carrying 2974 messages.
  *
  * Generated from he.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => 'עריכת מודל ותבניות',
+    'core.administrator.content_form.alias' => 'כינוי',
     'core.administrator.content_form.another_save_changed_this_item_after' => 'שמירה אחרת שינתה פריט זה לאחר שפתחתם אותו, ולכן דבר ממה ששלחתם לא נכתב והגרסה החדשה יותר לא נגעה בה. מילאתם טופס זה מול גרסה {expected_version}; הפריט השמור נמצא כעת בגרסה {current_version}.',
     'core.administrator.content_form.authoring' => 'כתיבה',
     'core.administrator.content_form.back_to_content' => 'חזרה לתוכן',
+    'core.administrator.content_form.blank_explain' => 'תחילה יש לשמור את העיצוב כסוג לשימוש חוזר, ולאחר מכן לשמור את הפריט.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'השינויים נשמרים כאשר תשלחו טופס זה.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'שינוי הסוג משנה את השדות הזמינים לפריט זה.',
     'core.administrator.content_form.choose_a_file' => 'בחירת קובץ',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => 'גרסת תוכן {version}',
     'core.administrator.content_form.create_content' => 'יצירת תוכן',
     'core.administrator.content_form.create_draft' => 'יצירת טיוטה',
+    'core.administrator.content_form.design_help' => 'אפשר להתחיל במקטע, בבלוק או בפריסה מוכנה.',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'לבטל שינויים שלא נשמרו ב-Studio ולחזור?',
     'core.administrator.content_form.edit_content' => 'עריכת תוכן',
     'core.administrator.content_form.edit_title' => 'עריכת {title}',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow היא שורה קצרה לבחירה מעל לכותרת הראשית.',
     'core.administrator.content_form.filter_media' => 'סינון מדיה',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'השאירו שדות אלה ריקים כדי לפרסם מיד כשתהליך העבודה מגיע למצב ציבורי.',
     'core.administrator.content_form.manage_content_model' => 'ניהול מודל התוכן',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => 'מעבר אל {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => 'תנו שם לפריט ובחרו את הכתובת הציבורית היציבה שעורכים יזהו.',
     'core.administrator.content_form.no_workflow_action_is_available_for' => 'אין פעולת תהליך עבודה זמינה עבור ההרשאות שלכם והמצב הנוכחי.',
+    'core.administrator.content_form.open_studio' => 'פתיחת Studio',
+    'core.administrator.content_form.options' => 'אפשרויות',
     'core.administrator.content_form.preview_this_item' => 'תצוגה מקדימה של פריט זה',
+    'core.administrator.content_form.print' => 'הדפסת מסמך',
     'core.administrator.content_form.publication_timing' => 'תזמון פרסום',
     'core.administrator.content_form.publish_at' => 'פרסום בתאריך',
     'core.administrator.content_form.reload_version' => 'טעינה מחדש של גרסה {current_version}',
+    'core.administrator.content_form.save_before' => 'יש לשמור את השינויים לפני שינוי מצב הפרסום.',
     'core.administrator.content_form.save_changes_again_to_apply_your' => 'שמרו שוב את השינויים כדי להחיל את הנתונים שהזנתם על גבי גרסה {current_version}.',
+    'core.administrator.content_form.save_close' => 'שמירה וסגירה',
     'core.administrator.content_form.search_file_names' => 'חיפוש שמות קבצים',
     'core.administrator.content_form.structured_editor_fallback' => 'עורך מובנה חלופי',
     'core.administrator.content_form.studio_block_date' => 'תאריך',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => 'בונה העמודים ייטען כשתעברו אליו.',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => 'בונה העמודים של Studio אינו זמין להקשר תוכן זה. השתמשו בעורך המובנה שלהלן; Kumwe ישמר את סוג התוכן והגרסה המדויקים בעת השמירה.',
     'core.administrator.content_form.studio_pattern_empty_section' => 'מקטע ריק',
+    'core.administrator.content_form.studio_pattern_invoice' => 'חשבונית',
     'core.administrator.content_form.studio_preview' => 'תצוגה מקדימה מאומתת',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => 'לא ניתן היה להציג את התצוגה המקדימה.',
     'core.administrator.content_form.studio_preview_frame' => 'תצוגה מקדימה מאומתת של פריט זה',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => 'שמרו את הפריט לפני הצגתו בתצוגה מקדימה; התצוגה המקדימה מציגה רק גרסאות שהתקבלו.',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => 'התצוגה המקדימה מציגה את ההרכבה השמורה האחרונה של פריט זה דרך אותו נתיב תבנית וערכת נושא שבו משתמש הדף המפורסם.',
     'core.administrator.content_form.studio_return_destination' => 'עורך התוכן',
+    'core.administrator.content_form.template_name' => 'שם התבנית',
     'core.administrator.content_form.the_content_model_refused_these_values' => 'מודל התוכן דחה ערכים אלה. כל מה שהקלדתם עדיין נמצא למטה; תקנו את השדות המצוינים כאן ושמרו שוב.',
     'core.administrator.content_form.the_item_could_not_be_saved' => 'לא ניתן היה לשמור את הפריט',
     'core.administrator.content_form.title' => 'כותרת',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} שדות ברמה העליונה · גרסת מודל {version}',
     'core.administrator.content_form.unpublish_at' => 'ביטול פרסום בתאריך',
+    'core.administrator.content_form.unsaved' => 'שינויים שלא נשמרו',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => 'עדכון שדות, תזמון פרסום ומצב תהליך העבודה.',
     'core.administrator.content_form.url_slug' => 'כתובת URL (slug)',
     'core.administrator.content_form.use_selected_type' => 'שימוש בסוג שנבחר',

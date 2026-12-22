@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for pt-BR, carrying 2961 messages.
+ * Compiled interface message catalogue for pt-BR, carrying 2974 messages.
  *
  * Generated from pt-BR.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => 'Editar modelo e modelos de layout',
+    'core.administrator.content_form.alias' => 'Alias da URL',
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Outro salvamento alterou este item depois que você o abriu; portanto, nada do que você enviou foi gravado e a versão mais recente permanece intocada. Você preencheu este formulário com base na versão {expected_version}; o item armazenado está agora na versão {current_version}.',
     'core.administrator.content_form.authoring' => 'Autoria',
     'core.administrator.content_form.back_to_content' => 'Voltar ao conteúdo',
+    'core.administrator.content_form.blank_explain' => 'Salve o design como tipo reutilizável e depois salve o item.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'As alterações são salvas quando você envia este formulário.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Alterar o tipo altera os campos disponíveis para este item.',
     'core.administrator.content_form.choose_a_file' => 'Escolher um arquivo',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => 'Versão {version} do conteúdo',
     'core.administrator.content_form.create_content' => 'Criar conteúdo',
     'core.administrator.content_form.create_draft' => 'Criar rascunho',
+    'core.administrator.content_form.design_help' => 'Comece com uma seção, um bloco ou um layout pronto.',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Descartar as alterações não salvas do Studio e voltar?',
     'core.administrator.content_form.edit_content' => 'Editar conteúdo',
     'core.administrator.content_form.edit_title' => 'Editar {title}',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow é uma linha curta opcional acima do título principal.',
     'core.administrator.content_form.filter_media' => 'Filtrar mídia',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Deixe estes campos vazios para publicar imediatamente quando o fluxo de trabalho atingir um estado público.',
     'core.administrator.content_form.manage_content_model' => 'Gerenciar modelo de conteúdo',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => 'Mover para {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => 'Nomeie o item e escolha o endereço público estável que os editores reconhecerão.',
     'core.administrator.content_form.no_workflow_action_is_available_for' => 'Nenhuma ação de fluxo de trabalho está disponível para suas permissões e o estado atual.',
+    'core.administrator.content_form.open_studio' => 'Abrir Studio',
+    'core.administrator.content_form.options' => 'Opções',
     'core.administrator.content_form.preview_this_item' => 'Visualizar a prévia deste item',
+    'core.administrator.content_form.print' => 'Imprimir documento',
     'core.administrator.content_form.publication_timing' => 'Temporização de publicação',
     'core.administrator.content_form.publish_at' => 'Publicar em',
     'core.administrator.content_form.reload_version' => 'Recarregar a versão {current_version}',
+    'core.administrator.content_form.save_before' => 'Salve as alterações antes de mudar o status da publicação.',
     'core.administrator.content_form.save_changes_again_to_apply_your' => 'Salve as alterações novamente para aplicar suas entradas sobre a versão {current_version}.',
+    'core.administrator.content_form.save_close' => 'Salvar e fechar',
     'core.administrator.content_form.search_file_names' => 'Pesquisar nomes de arquivo',
     'core.administrator.content_form.structured_editor_fallback' => 'Editor estruturado alternativo',
     'core.administrator.content_form.studio_block_date' => 'Data',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => 'O construtor de páginas carrega quando você alterna para ele.',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => 'O construtor de páginas do Studio não está disponível para este contexto de conteúdo. Use o editor estruturado abaixo; o Kumwe preservará o tipo e a versão exatos do conteúdo ao salvar.',
     'core.administrator.content_form.studio_pattern_empty_section' => 'Seção vazia',
+    'core.administrator.content_form.studio_pattern_invoice' => 'Fatura',
     'core.administrator.content_form.studio_preview' => 'Prévia autenticada',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => 'Não foi possível renderizar a prévia.',
     'core.administrator.content_form.studio_preview_frame' => 'Prévia autenticada deste item',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => 'Salve o item antes de visualizar a prévia; a prévia mostra apenas revisões aceitas.',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => 'A prévia renderiza a última composição salva deste item pelo mesmo caminho de modelo e tema usado pela página publicada.',
     'core.administrator.content_form.studio_return_destination' => 'o editor de conteúdo',
+    'core.administrator.content_form.template_name' => 'Nome do modelo',
     'core.administrator.content_form.the_content_model_refused_these_values' => 'O modelo de conteúdo recusou estes valores. Tudo o que você digitou ainda está abaixo; corrija os campos indicados aqui e salve novamente.',
     'core.administrator.content_form.the_item_could_not_be_saved' => 'Não foi possível salvar o item',
     'core.administrator.content_form.title' => 'Título',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} campos de nível superior · versão do modelo {version}',
     'core.administrator.content_form.unpublish_at' => 'Despublicar em',
+    'core.administrator.content_form.unsaved' => 'Alterações não salvas',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => 'Atualize campos, temporização de publicação e estado do fluxo de trabalho.',
     'core.administrator.content_form.url_slug' => 'Slug de URL',
     'core.administrator.content_form.use_selected_type' => 'Usar tipo selecionado',

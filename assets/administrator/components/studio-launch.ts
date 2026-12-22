@@ -36,6 +36,7 @@ import type {
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
 import { connectWorkspace, loadWebsite, styleChooser } from './studio-workspace';
+import { connectContentEditor } from './content-editor';
 import { studioFieldControls } from './studio-field-controls';
 
 const MOUNT_SELECTOR = '[data-kumwe-studio][data-studio-module-url]';
@@ -406,28 +407,6 @@ function loadPreviewDocument(frame: HTMLIFrameElement, url: URL, requestId: stri
   });
 }
 
-/** The element holding keyboard focus, followed into open shadow roots, or null when focus is on the document. */
-function focusedElement(): Element | null {
-  let element: Element | null = document.activeElement;
-  while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement;
-  return element === null || element === document.body || element === document.documentElement ? null : element;
-}
-
-/**
- * Return keyboard focus to the Studio region's heading.
- *
- * Studio replaces its create-source chooser with the contextual shell once a start is chosen, and the
- * control that held focus leaves the document with the chooser. Focus would otherwise fall back to the
- * top of the page; the region's heading names what just changed and makes the shell the next stops.
- */
-function focusRegionHeading(region: HTMLElement): void {
-  const id = region.getAttribute('aria-labelledby');
-  const heading = id === null ? null : document.getElementById(id);
-  if (heading === null) return;
-  heading.tabIndex = -1;
-  heading.focus();
-}
-
 /** Keep the administrator behind fullscreen Studio out of the tab order, preserving any pre-existing inert state. */
 function bindPresentation(mount: HTMLElement, shell: KumweStudioContextualElement): void {
   const background = new Set<HTMLElement>();
@@ -463,6 +442,7 @@ export async function setupStudioLaunch(): Promise<void> {
   const moduleUrl = mount.dataset.studioModuleUrl ?? '';
   const returnPath = mount.dataset.studioReturnPath ?? '/administrator/content';
   let savedReturnPath: string | undefined;
+  let editorControls: ReturnType<typeof connectContentEditor> | undefined;
   let client: HostPortClient | undefined;
   let shell: KumweStudioContextualElement | undefined;
   let preview: { markStale(): void } = { markStale: () => undefined };
@@ -480,8 +460,8 @@ export async function setupStudioLaunch(): Promise<void> {
   const editor = region.closest('[data-kis-surface]');
   const typeSelector = editor?.querySelector<HTMLElement>('[data-content-type-selector]')?.closest('form');
   const workflow = editor?.querySelector<HTMLElement>('#content-workflow');
-  const workflowLink = editor?.querySelector<HTMLAnchorElement>('[data-studio-form-sections] a[href="#content-workflow"]');
-  const sections = editor?.querySelectorAll<HTMLAnchorElement>('[data-studio-form-sections] a[href^="#"]');
+  const sections = editor?.querySelector<HTMLElement>('[data-studio-form-sections]');
+  const desk = region.querySelector<HTMLElement>('[data-content-desk]');
   const explicitForm = new URL(window.location.href).searchParams.get('surface') === 'form';
   let surface: Surface = explicitForm || form?.hasAttribute('data-retained-input') ? 'form' : 'studio';
 
@@ -491,9 +471,14 @@ export async function setupStudioLaunch(): Promise<void> {
     mount.hidden = next !== 'studio';
     formShell.hidden = next !== 'form';
     if (typeSelector) typeSelector.hidden = formShell.hidden;
-    // The canvas and Content tab own the title, slug and fields. Keep scheduling and workflow reachable.
-    for (const link of sections ?? []) {
-      if (link.hash === '#content-details' || link.hash === '#content-fields') link.hidden = formShell.hidden;
+    if (sections) sections.hidden = next === 'studio';
+    if (next === 'form') {
+      if (workflow) workflow.hidden = false;
+      if (desk) desk.hidden = true;
+      delete region.dataset.editorView;
+    } else {
+      if (workflow) workflow.hidden = true;
+      editorControls?.resume();
     }
     toggle.textContent = next === 'studio' ? labels.showForm : labels.showStudio;
     toggle.setAttribute('aria-pressed', next === 'form' ? 'true' : 'false');
@@ -526,12 +511,6 @@ export async function setupStudioLaunch(): Promise<void> {
     toggle.hidden = true;
     console.error('Studio page builder failed to mount.', error);
   };
-
-  // Whether keyboard focus was last inside the mount, which is where Studio's create-source chooser lives.
-  let focusInMount = false;
-  document.addEventListener('focusin', (event) => {
-    focusInMount = event.target instanceof Node && mount.contains(event.target);
-  });
 
   let launched = false;
   const launch = async (): Promise<void> => {
@@ -583,7 +562,14 @@ export async function setupStudioLaunch(): Promise<void> {
       // Studio owns insertion, including block-specific defaults, slot destinations and grouped undo.
       const handle = await imported.mountStudio(mount, configuration, {
         root: region,
-        hosted: () => ({ authoringControlRegistry: registry, messages, siteDesign: website?.design }),
+        hosted: () => ({
+          adapter: {
+            fetchImplementation: (input, init) => editorControls?.transport(input, init) ?? fetch(input, init),
+          },
+          authoringControlRegistry: registry,
+          messages: { ...messages, 'studio.contextual/start': { defaultMessage: region.dataset.next ?? 'Next' } },
+          siteDesign: website?.design,
+        }),
       });
       attached.disconnect();
       shell = handle.element as KumweStudioContextualElement;
@@ -591,39 +577,35 @@ export async function setupStudioLaunch(): Promise<void> {
       connectWorkspace(shell, website?.style);
       mount.setAttribute('data-studio-workspace', '');
       bindPresentation(mount, shell);
-      // At Studio's narrow-header breakpoint the wrapped controls and mode tabs can leave less
-      // room than the workspace minimum in a maximized shell. Inline lets the page grow around
-      // the panels. Choose it once, keeping the authorized start and later user choices intact.
-      const deepLink = window.location.hash !== '' && window.location.hash !== '#administrator-content';
-      if (surface === 'studio' && !deepLink && shell.currentPresentation === 'maximized') {
-        const presentations = shell.snapshot?.capabilities.presentationStates;
-        if (window.matchMedia('(max-width: 50rem)').matches) {
-          if (presentations?.includes('inline')) shell.setPresentation('inline');
-          if (focusedElement() === null) {
-            // On a phone, the surrounding page title and actions alone can fill the first screen.
-            mount.scrollIntoView({ block: 'start', behavior: 'instant' });
-          }
-        } else if (presentations?.includes('fullscreen')) {
-          // A page canvas needs the full viewport. A deep link to Workflow or Publication must remain reachable.
-          shell.setPresentation('fullscreen');
-        }
-      }
-      if (shell.currentPresentation === 'fullscreen') {
-        await shell.updateComplete;
-        shell.shadowRoot?.querySelector<HTMLButtonElement>('.contextual-return-button')?.focus({ preventScroll: true });
-      } else if (focusInMount && focusedElement() === null) {
-        focusRegionHeading(region);
-      }
       if (client !== undefined) {
         preview = setupPreview(region, shell, client, previewChannelOf(client.session));
       }
       reveal();
+      editorControls = connectContentEditor({
+        region, shell,
+        markStale: () => preview.markStale(),
+        openStructured: () => toggle.click(),
+        refresh(path, hash) {
+          const url = new URL(path, location.origin);
+          const locale = new URLSearchParams(location.search).get('locale');
+          if (locale) url.searchParams.set('locale', locale);
+          url.hash = hash;
+          leaving = true;
+          if (url.pathname === location.pathname && url.search === location.search) {
+            history.replaceState(history.state, '', url);
+            location.reload();
+          } else {
+            location.assign(url);
+          }
+        },
+      });
+      if (surface === 'form') show('form');
     } catch (error) {
       fail(error);
     }
   };
 
-  const hasDraft = (): boolean => shell?.dirty === true || shell?.siteDesign?.dirty === true;
+  const hasDraft = (): boolean => shell?.dirty === true || shell?.siteDesign?.dirty === true || editorControls?.timingChanged() === true;
   const leaveStudio = (destination: string): boolean => {
     if (hasDraft() && !window.confirm(status.dataset.messageDiscard ?? 'Discard unsaved changes and return?')) {
       return false;
@@ -644,68 +626,46 @@ export async function setupStudioLaunch(): Promise<void> {
     show(next);
   };
 
-  // The original form can still create a second item or submit a superseded revision after a Studio save.
-  // Ask PHP for the accepted target's fields, workflow actions and version together.
-  const openForm = (section = ''): void => {
-    if (savedReturnPath === undefined) {
+  // A fallback form is a separate server-rendered editor. Never silently discard a
+  // pending draft or post its original version after the hosted session has saved.
+  toggle.addEventListener('click', () => {
+    if (surface === 'studio') {
+      const selected = shell?.snapshot?.type?.id.replace(/^content-type:/u, '');
+      const current = typeSelector?.querySelector<HTMLSelectElement>('select')?.value;
+      const changeType = selected && current && selected !== current;
+      if (savedReturnPath || hasDraft() || changeType) {
+        const url = new URL(savedReturnPath ?? location.href, location.origin);
+        if (!savedReturnPath && changeType) url.searchParams.set('content_type', selected);
+        url.searchParams.set('surface', 'form');
+        leaveStudio(url.href);
+        return;
+      }
       switchSurface('form');
       return;
     }
-    const destination = new URL(savedReturnPath, window.location.origin);
-    // A bare fragment on the same edit URL would expose stale actions without a fresh PHP request.
-    if (section === '#content-workflow') {
-      if (!new URL(window.location.href).searchParams.has('surface')) destination.searchParams.set('surface', 'studio');
-    } else {
-      destination.searchParams.set('surface', 'form');
-    }
-    const locale = new URL(window.location.href).searchParams.get('locale');
-    if (locale !== null) destination.searchParams.set('locale', locale);
-    destination.hash = section;
-    leaveStudio(destination.href);
-  };
-
-  toggle.addEventListener('click', () => {
-    if (surface === 'studio') {
-      openForm();
-      return;
+    if (form?.closest('kumwe-dirty-form')?.hasAttribute('data-dirty')) {
+      if (!window.confirm(status.dataset.messageDiscard)) return;
+      form.closest('kumwe-dirty-form')?.removeAttribute('data-dirty');
+      if (form instanceof HTMLFormElement) form.reset();
     }
     switchSurface('studio');
     void launch();
   });
 
-  for (const link of sections ?? []) {
-    link.addEventListener('click', (event) => {
-      if (surface !== 'studio' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      // Workflow is next to Studio. Only a save makes its original revision and actions stale.
-      if (link.hash === '#content-workflow' && savedReturnPath === undefined) return;
-      // A same-page anchor scrolls normally once the form is visible. A fresh page needs the fragment instead.
-      if (savedReturnPath !== undefined) event.preventDefault();
-      openForm(link.hash);
-    });
-  }
-
   mount.addEventListener('studio-contextual-return-request', (event) => {
-    // Return to the surrounding Content editor without re-opening fullscreen or losing a draft.
-    if (shell?.currentPresentation === 'fullscreen'
-      && shell.snapshot?.capabilities.presentationStates.includes('maximized')) {
-      event.preventDefault();
-      shell.setPresentation('maximized');
-      focusRegionHeading(region);
+    event.preventDefault();
+    if (editorControls) {
+      editorControls.returnToContent();
       return;
     }
     const detail = (event as CustomEvent<ReturnRequestDetail>).detail;
-    if (detail?.returnContext !== undefined && !leaveStudio(savedReturnPath ?? returnPath)) event.preventDefault();
+    if (detail?.returnContext !== undefined) leaveStudio(returnPath);
   });
 
   mount.addEventListener('studio-contextual-save-complete', (event) => {
     const next = returnPathOf((event as CustomEvent<SaveCompleteDetail>).detail);
-    if (next !== undefined) {
-      savedReturnPath = next;
-      if (workflow) workflow.hidden = true;
-      if (workflowLink) workflowLink.hidden = !new URL(next, window.location.origin).pathname.endsWith('/edit');
-      // A save may have finished while the editor was switching surfaces.
-      if (surface === 'form') switchSurface('studio');
-    }
+    if (next !== undefined) savedReturnPath = next;
+    editorControls?.saved(next);
     status.textContent = status.dataset.messageSaved ?? 'Saved.';
     status.dataset.studioLaunchState = 'saved';
     preview.markStale();

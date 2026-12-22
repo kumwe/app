@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Kumwe\App\Studio\Application\Projection;
 
 use Kumwe\Access\AuthorizationDenied;
+use Kumwe\App\Studio\Application\Composition\StudioContentCompositionService;
+use Kumwe\App\Studio\Application\Host\StudioArtifactRepository;
 use Kumwe\Content\Application\ContentModelNotFound;
 use Kumwe\App\Content\Application\ContentModelService;
 use Kumwe\Content\Application\ContentNotFound;
@@ -32,6 +34,7 @@ final readonly class StudioContentProjectionService
      * @param  ContentService                      $content    Authorized Content entry service.
      * @param  ContentProjectionBindingRepository  $bindings   Blueprint and override read boundary.
      * @param  ContentStudioProjector              $projector  Exact schema-validated mapping rules.
+     * @param  ?StudioArtifactRepository           $artifacts  Admitted designs for layout-dependent fields.
      *
      * @since  2.0.0
      */
@@ -40,6 +43,7 @@ final readonly class StudioContentProjectionService
         private ContentService $content,
         private ContentProjectionBindingRepository $bindings,
         private ContentStudioProjector $projector,
+        private ?StudioArtifactRepository $artifacts = null,
     ) {
     }
 
@@ -146,13 +150,39 @@ final readonly class StudioContentProjectionService
             throw new StudioProjectionRejected(StudioProjectionRejection::Unavailable);
         }
 
+        $overrides = $this->bindings->overrides($context->site(), $contentEntryId);
+        $binding = $this->bindings->blueprint($context->site(), $definition->id, $definition->version);
+        $artifact = null;
+        $required = $definition->schema()['required'] ?? null;
+        // Only sparse entries need an artifact lookup. Use the item pin or the exact type binding
+        // selected for the authorized record. A missing layout leaves all schema requirements in force.
+        if (
+            $binding !== null && $this->artifacts !== null && is_array($required)
+            && array_any(
+                $required,
+                static fn (mixed $key): bool => is_string($key) && !array_key_exists($key, $record->entry->data()),
+            )
+        ) {
+            $site = $context->site()->identifier();
+            $item = $overrides?->itemBlueprintId();
+            $id = $item ?? $binding->blueprintId;
+            $version = $item === null
+                ? $binding->blueprintVersion
+                : StudioContentCompositionService::ITEM_BLUEPRINT_VERSION;
+            $revision = $item === null ? $binding->blueprintRevision : $overrides?->itemBlueprintRevision;
+            $artifact = $revision === null
+                ? $this->artifacts->current($site, $id, $version)
+                : $this->artifacts->revision($site, $id, $version, $revision);
+        }
+
         return $this->projector->entry(
             $context,
             $record,
             $definition,
             $workflow,
-            $this->bindings->overrides($context->site(), $contentEntryId),
-            $this->bindings->blueprint($context->site(), $definition->id, $definition->version),
+            $overrides,
+            $binding,
+            $artifact?->document(),
         );
     }
 }

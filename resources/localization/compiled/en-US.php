@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for en-US, carrying 2961 messages.
+ * Compiled interface message catalogue for en-US, carrying 2974 messages.
  *
  * Generated from en-US.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => 'Edit model and templates',
+    'core.administrator.content_form.alias' => 'Alias',
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Another save changed this item after you opened it, so nothing you submitted was written and the newer version is untouched. You composed this form against version {expected_version}; the stored item is now at version {current_version}.',
     'core.administrator.content_form.authoring' => 'Authoring',
     'core.administrator.content_form.back_to_content' => 'Back to content',
+    'core.administrator.content_form.blank_explain' => 'Save the design as a reusable type first. Then save your item.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Changes are saved when you submit this form.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Changing the type changes the fields available for this item.',
     'core.administrator.content_form.choose_a_file' => 'Choose a file',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => 'Content version {version}',
     'core.administrator.content_form.create_content' => 'Create content',
     'core.administrator.content_form.create_draft' => 'Create draft',
+    'core.administrator.content_form.design_help' => 'Start with a section, a block or a ready-made layout.',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Discard unsaved Studio changes and return?',
     'core.administrator.content_form.edit_content' => 'Edit content',
     'core.administrator.content_form.edit_title' => 'Edit {title}',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow is an optional short line above the main heading.',
     'core.administrator.content_form.filter_media' => 'Filter media',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Leave these fields empty to publish immediately when the workflow reaches a public state.',
     'core.administrator.content_form.manage_content_model' => 'Manage content model',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => 'Move to {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => 'Name the item and choose the stable public address editors will recognize.',
     'core.administrator.content_form.no_workflow_action_is_available_for' => 'No workflow action is available for your permissions and the current state.',
+    'core.administrator.content_form.open_studio' => 'Open Studio',
+    'core.administrator.content_form.options' => 'Options',
     'core.administrator.content_form.preview_this_item' => 'Preview this item',
+    'core.administrator.content_form.print' => 'Print document',
     'core.administrator.content_form.publication_timing' => 'Publication timing',
     'core.administrator.content_form.publish_at' => 'Publish at',
     'core.administrator.content_form.reload_version' => 'Reload version {current_version}',
+    'core.administrator.content_form.save_before' => 'Save your changes before changing the publication status.',
     'core.administrator.content_form.save_changes_again_to_apply_your' => 'Save changes again to apply your entries on top of version {current_version}.',
+    'core.administrator.content_form.save_close' => 'Save and close',
     'core.administrator.content_form.search_file_names' => 'Search file names',
     'core.administrator.content_form.structured_editor_fallback' => 'Structured editor fallback',
     'core.administrator.content_form.studio_block_date' => 'Date',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => 'The page builder loads when you switch to it.',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => 'The Studio page builder is not available for this content context. Use the structured editor below; Kumwe will preserve the exact content type and version when you save.',
     'core.administrator.content_form.studio_pattern_empty_section' => 'Empty section',
+    'core.administrator.content_form.studio_pattern_invoice' => 'Invoice',
     'core.administrator.content_form.studio_preview' => 'Authenticated preview',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => 'The preview could not be rendered.',
     'core.administrator.content_form.studio_preview_frame' => 'Authenticated preview of this item',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => 'Save the item before previewing it; the preview shows accepted revisions only.',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => 'The preview renders this item\'s last saved composition through the same template and theme path the published page uses.',
     'core.administrator.content_form.studio_return_destination' => 'the content editor',
+    'core.administrator.content_form.template_name' => 'Template name',
     'core.administrator.content_form.the_content_model_refused_these_values' => 'The content model refused these values. Everything you typed is still below; correct the fields named here and save again.',
     'core.administrator.content_form.the_item_could_not_be_saved' => 'The item could not be saved',
     'core.administrator.content_form.title' => 'Title',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} top-level fields · model version {version}',
     'core.administrator.content_form.unpublish_at' => 'Unpublish at',
+    'core.administrator.content_form.unsaved' => 'Unsaved changes',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => 'Update fields, publication timing and workflow state.',
     'core.administrator.content_form.url_slug' => 'URL slug',
     'core.administrator.content_form.use_selected_type' => 'Use selected type',

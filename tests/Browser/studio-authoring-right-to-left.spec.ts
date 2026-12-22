@@ -64,6 +64,9 @@ test('the contextual Studio shell runs right-to-left with localized names and ke
   await page.keyboard.press('Tab');
   await page.keyboard.press('Enter');
   const shell = page.locator('#kumwe-studio-content kumwe-studio-contextual');
+  await expect(page.locator('[data-item-title]')).toBeFocused();
+  await page.locator('#item-tab-options').press('Enter');
+  await page.locator('[data-open-advanced]').press('Enter');
   await expect(shell).toBeVisible();
   await expect(shell.locator('.contextual-workspace')).toHaveCSS('direction', 'rtl');
 

@@ -13346,6 +13346,123 @@
         <target>سمِّ العنصر واختر العنوان العام الثابت الذي سيتعرف عليه المحررون.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.alias">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Alias</source>
+        <target>الاسم المستعار</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.save_close">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save and close</source>
+        <target>حفظ وإغلاق</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.options">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Options</source>
+        <target>خيارات</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.open_studio">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Open Studio</source>
+        <target>فتح Studio</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.advanced">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit model and templates</source>
+        <target>تعديل النموذج والقوالب</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.eyebrow_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Eyebrow is an optional short line above the main heading.</source>
+        <target>Eyebrow هو سطر قصير اختياري فوق العنوان الرئيسي.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.design_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Start with a section, a block or a ready-made layout.</source>
+        <target>ابدأ بقسم أو كتلة أو تخطيط جاهز.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.studio_pattern_invoice">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Invoice</source>
+        <target>فاتورة</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.template_name">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Template name</source>
+        <target>اسم القالب</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.blank_explain">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the design as a reusable type first. Then save your item.</source>
+        <target>احفظ التصميم أولًا كنوع قابل لإعادة الاستخدام، ثم احفظ العنصر.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.save_before">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save your changes before changing the publication status.</source>
+        <target>احفظ التغييرات قبل تغيير حالة النشر.</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.unsaved">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Unsaved changes</source>
+        <target>تغييرات غير محفوظة</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.print">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Print document</source>
+        <target>طباعة المستند</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.title">
       <notes>
         <note category="context">Record surface text on templates/administrator/content-form.twig, templates/administrator/navigation.twig.</note>

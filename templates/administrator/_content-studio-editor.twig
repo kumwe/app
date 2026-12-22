@@ -1,0 +1,72 @@
+{# Identity and publishing belong to Kumwe. The hosted session owns the single editable item. #}
+<div class="content-desk" data-content-desk hidden>
+  <div class="content-actions">
+    <button type="button" class="primary" data-item-save>{{ t('core.administrator.navigation.save') }}</button>
+    <button type="button" class="button" data-item-save-close>{{ t('core.administrator.content_form.save_close') }}</button>
+    <a class="button" href="/administrator/content">{{ t('core.administrator.content_form.close') }}</a>
+    <button type="button" class="button" data-item-preview>{{ t('core.studio.shell.preview-heading') }}</button>
+    <button type="button" class="button" data-item-print hidden>{{ t('core.administrator.content_form.print') }}</button>
+    <span class="content-changed" data-item-changed hidden>{{ t('core.administrator.content_form.unsaved') }}</span>
+  </div>
+  <div class="content-identity">
+    <label>{{ t('core.administrator.content_form.title') }}
+      <input type="text" maxlength="255" required data-item-title>
+    </label>
+    <label>{{ t('core.administrator.content_form.alias') }}
+      <input type="text" maxlength="160" required dir="ltr" spellcheck="false" data-item-alias>
+    </label>
+  </div>
+  <div class="content-tabs" role="tablist" aria-label="{{ t('core.administrator.content_form.content_editor_sections') }}">
+    <button type="button" role="tab" id="item-tab-content" aria-controls="item-content" aria-selected="true">{{ t('core.administrator.content_list.content') }}</button>
+    <button type="button" role="tab" id="item-tab-fields" aria-controls="item-fields" aria-selected="false" tabindex="-1">{{ t('core.administrator.business_definitions.fields') }}</button>
+    <button type="button" role="tab" id="item-tab-publishing" aria-controls="item-publishing" aria-selected="false" tabindex="-1">{{ t('core.administrator.content_list.publishing') }}</button>
+    <button type="button" role="tab" id="item-tab-options" aria-controls="item-options" aria-selected="false" tabindex="-1">{{ t('core.administrator.content_form.options') }}</button>
+  </div>
+  <div id="item-content" role="tabpanel" aria-labelledby="item-tab-content" class="content-overview">
+    <div class="content-canvas-entry">
+      <svg aria-hidden="true" width="68" height="52" viewBox="0 0 68 52" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="2" width="64" height="48" rx="5"/>
+        <path d="M2 12h64M9 7h2m3 0h2m3 0h2M21 12v38M8 21h7m-7 6h7m-7 6h7"/>
+        <rect x="28" y="19" width="31" height="10" rx="2" fill="currentColor" opacity=".22"/>
+        <path d="M28 35h31m-31 6h19"/>
+      </svg>
+      <button type="button" class="primary" data-open-studio>{{ t('core.administrator.content_form.open_studio') }}</button>
+      <p class="text-muted" data-item-start-tip>{{ t('core.administrator.content_form.design_help') }}</p>
+    </div>
+    <aside class="content-summary">
+      <dl>
+        <dt>{{ t('core.administrator.access_control.content_type') }}</dt>
+        <dd data-item-type></dd>
+        <dt>{{ t('core.administrator.access_control.status') }}</dt>
+        <dd>{{ entry ? entry.status|replace({'_': ' '})|title : t('core.administrator.interface_standard.draft') }}</dd>
+      </dl>
+      <p data-item-blank hidden>{{ t('core.administrator.content_form.blank_explain') }}</p>
+    </aside>
+  </div>
+  <div id="item-fields" role="tabpanel" aria-labelledby="item-tab-fields" hidden>
+    <p class="field-help" data-item-eyebrow hidden>{{ t('core.administrator.content_form.eyebrow_help') }}</p>
+  </div>
+  <div id="item-publishing" role="tabpanel" aria-labelledby="item-tab-publishing" hidden>
+    <div class="content-identity">
+      <label>{{ t('core.administrator.content_form.publish_at') }}
+        <input type="datetime-local" data-item-start value="{{ entry.publication_window.starts_at|default('') ? entry.publication_window.starts_at|date('Y-m-d\\TH:i') : '' }}">
+      </label>
+      <label>{{ t('core.administrator.content_form.unpublish_at') }}
+        <input type="datetime-local" data-item-end value="{{ entry.publication_window.ends_at|default('') ? entry.publication_window.ends_at|date('Y-m-d\\TH:i') : '' }}">
+      </label>
+    </div>
+    <p class="field-help">{{ t('core.administrator.content_form.leave_these_fields_empty_to_publish') }}</p>
+    <p role="status" data-item-save-before hidden>{{ t('core.administrator.content_form.save_before') }}</p>
+  </div>
+  <div id="item-options" role="tabpanel" aria-labelledby="item-tab-options" class="stack" hidden>
+    <label data-template-label>{{ t('core.administrator.content_form.template_name') }}
+      <input type="text" maxlength="255" data-template-name>
+    </label>
+    <div class="content-actions">
+      <button type="button" class="button" data-open-advanced>{{ t('core.administrator.content_form.advanced') }}</button>
+      <button type="button" class="button" data-save-template>{{ t('core.studio.contextual.save-as-new-type') }}</button>
+      {% if capabilities['content.update'] is defined %}<a class="button" href="/administrator/content-models">{{ t('core.administrator.content_form.manage_content_model') }}</a>{% endif %}
+      <button type="button" class="button" data-open-structured>{{ t('core.administrator.content_form.use_the_structured_form') }}</button>
+    </div>
+  </div>
+</div>

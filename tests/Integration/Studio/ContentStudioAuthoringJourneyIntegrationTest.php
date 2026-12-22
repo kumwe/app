@@ -17,6 +17,7 @@ use InvalidArgumentException;
 use Kumwe\Access\AuthorizationDenied;
 use Kumwe\App\Content\Application\ContentModelService;
 use Kumwe\Producer\Error\HostRefusal;
+use Kumwe\App\Content\Application\ContentLayout;
 use Kumwe\App\Content\Application\ContentService;
 use Kumwe\App\Content\Infrastructure\Persistence\DoctrineContentRepository;
 use Kumwe\App\Identity\Application\Administration\AdministratorIdentityGateway;
@@ -112,6 +113,7 @@ use stdClass;
 #[CoversClass(StudioPreviewHostPort::class)]
 #[CoversClass(StudioPreviewTransportGuard::class)]
 #[CoversClass(ContentService::class)]
+#[CoversClass(ContentLayout::class)]
 #[CoversClass(DoctrineContentRepository::class)]
 #[CoversClass(ContainerFactory::class)]
 #[CoversClass(StudioContentCompositionService::class)]
@@ -133,6 +135,70 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
      * @since  2.0.0
      */
     private const array MOVED_ORDER = ['default/field/summary', 'default/field/title', 'default/field/teaser'];
+
+    /**
+     * The layout takes the place of the built-in structured template. Do not invent placeholder field values
+     * or lose a pending publication window when an author revisits the item and edits only its metadata.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testAllCoreTypesCanSaveAndPublishABlockWithoutUnrelatedFields(): void
+    {
+        $container = TestKernelFactory::create(Environment::fromGlobals());
+        $context = self::administratorContext($container);
+        $models = self::service($container, ContentModelService::class);
+        $content = self::service($container, ContentService::class);
+        $targets = self::service($container, ContentStudioAuthoringTargetResolver::class);
+        $projection = self::service($container, StudioContentProjectionService::class);
+        foreach (['article', 'document', 'faq', 'guide', 'landing', 'page', 'reference'] as $handle) {
+            $type = $models->contentType($context, $handle);
+            [$create, $send] = self::mounted($container, $context, $targets->create($context, $type));
+            $layout = self::clone($create->state->blueprint);
+            self::assertSame([], $layout->roots, $handle);
+            $text = 'Designed in Studio for ' . $type->name;
+            $layout->roots = [(object) [
+                'id' => 'custom-heading',
+                'type' => 'studio.core/heading',
+                'version' => '1.0.0',
+                'authoring' => (object) ['mode' => 'content'],
+                'properties' => (object) ['level' => 2],
+                'slots' => new stdClass(),
+                'bindings' => (object) ['text' => (object) [
+                    'onError' => 'error',
+                    'onNull' => 'empty',
+                    'source' => (object) ['kind' => 'static-value', 'value' => $text],
+                    'transforms' => [],
+                ]],
+            ]];
+            $draft = self::itemDraft($create, $layout);
+            $draft->entry->values->title = 'Studio ' . $type->name;
+            $draft->entry->values->slug = $handle . '-' . bin2hex(random_bytes(5));
+            $draft->entry->extensions = (object) ['kumwe.app/publication' => (object) [
+                'publish_at' => '2020-01-01T07:15',
+                'unpublish_at' => '2099-10-25T12:45',
+            ]];
+            $saved = self::saved($send, $create->sessionId, $create->state->coordinates, $draft);
+            $entryId = $saved->session->state->entry->id;
+            $id = ContentStudioProjector::contentEntryId($entryId);
+            self::assertIsString($id);
+            $entry = $content->get($context, $id)->entry;
+            self::assertSame([], $entry->data());
+            self::assertSame('2020-01-01T07:15', $entry->publicationWindow()->startsAt()?->format('Y-m-d\TH:i'));
+            self::assertSame('2099-10-25T12:45', $entry->publicationWindow()->endsAt()?->format('Y-m-d\TH:i'));
+            self::assertEquals($saved->session->state->entry, $projection->entry($context, $entryId));
+            [$edit, $revise] = self::mounted($container, $context, self::editTarget($container, $context, $id));
+            self::assertEquals($layout->roots, $edit->state->blueprint->roots);
+            $metadata = self::itemDraft($edit);
+            $metadata->entry->values->title .= ' edited';
+            self::saved($revise, $edit->sessionId, $edit->state->coordinates, $metadata);
+            self::assertEquals($entry->publicationWindow(), $content->get($context, $id)->entry->publicationWindow());
+            self::published($content, $context, $id);
+            self::assertStringContainsString($text, self::publicHtml($container, $id));
+        }
+    }
+
     /**
      * Create, resolve, start from a reusable type, plan and save one item end to end.
      *
@@ -1186,6 +1252,23 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $refused('authoring/save-item', 'request', $movedSave, true, 'conflict', 'plan-mismatch');
         $unplanned = $saveItem($plan, $itemDraft, ['kumwe.app/never-planned']);
         $refused('authoring/save-item', 'request', $unplanned, true, $invalid, 'unknown-consequence');
+        // Echoing an empty create canvas does not admit a visual design or remove the Page body requirement.
+        $empty = self::clone($composed);
+        unset($empty->entry->values->data_body);
+        $emptyPlan = $dispatch('authoring/plan-save', 'intent', $intent(['draft' => $empty]), false);
+        $emptySave = $saveItem($emptyPlan, $empty, self::codes($emptyPlan));
+        $refused('authoring/save-item', 'request', $emptySave, true, $invalid, 'invalid-values');
+        foreach ([['2026-02-30T07:15', ''], ['2026-04-02T07:15', '2026-04-01T07:15']] as [$startAt, $endAt]) {
+            $scheduled = self::clone($itemDraft);
+            $scheduled->entry->extensions = (object) ['kumwe.app/publication' => (object) [
+                'publish_at' => $startAt,
+                'unpublish_at' => $endAt,
+            ]];
+            $datedPlan = $dispatch('authoring/plan-save', 'intent', $intent(['draft' => $scheduled]), false);
+            self::assertNotSame($plan->id, $datedPlan->id, 'The review covers the exact publication window.');
+            $datedSave = $saveItem($datedPlan, $scheduled, self::codes($datedPlan));
+            $refused('authoring/save-item', 'request', $datedSave, true, $invalid, 'invalid-publication');
+        }
         foreach (
             [
                 ['slug', 'administrator', 'invalid-identity'],
@@ -1549,18 +1632,14 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
     }
 
     /**
-     * A type whose stored layout is an empty draft opens with the default derived from its model, previews that
-     * default, stores an empty draft on every type save that leaves it untouched, and publishes a changed layout.
-     *
-     * App ADR 0024: the default is handed in place of the stored empty draft at the stored coordinates and is
-     * derived again from the current model on every load; the public site keeps the structured template until an
-     * author changes the layout.
+     * Create starts keep the canvas clear until the author deliberately adds a section or template.
+     * Saving the model alone must not turn its fields into content blocks.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testAnEmptyLayoutOpensWithTheDerivedDefaultStaysADraftAndPreviews(): void
+    public function testATypeWithoutAnAuthoredLayoutStartsEmptyAndCanPublishAnExplicitDesign(): void
     {
         $container = TestKernelFactory::create(Environment::fromGlobals());
         $context = self::administratorContext($container);
@@ -1603,7 +1682,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame('draft', $stored->blueprint->status);
         self::assertSame([], $stored->blueprint->document()->roots);
 
-        // 2. Opening the type hands the derived default at the stored coordinates, without writing it.
+        // 2. Opening the type keeps the canvas empty, without changing the stored coordinates.
         $definition = $models->contentType($context, $definitionId, 1);
         $configuration = $provider->forMount($context, $targets->create($context, $definition), 'integration-csrf');
         self::assertInstanceOf(StudioHostedDeploymentConfiguration::class, $configuration);
@@ -1632,24 +1711,13 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertSame($stored->blueprint->id, $handed->id);
         self::assertSame($stored->blueprint->revision, $handed->revision);
         self::assertSame($stored->blueprint->revision, $snapshot->state->coordinates->blueprint->revision);
-        self::assertSame(['studio.core/section'], self::rootTypes($handed));
-        self::assertSame(StudioContentDefaultComposition::SECTION_ID, $handed->roots[0]->id);
-        self::assertSame(
-            ['default/field/title', 'default/field/summary'],
-            array_column($handed->roots[0]->slots->content, 'id'),
-        );
-        self::assertSame(
-            [['title'], ['summary']],
-            array_map(
-                static fn (stdClass $node): array => $node->bindings->value->source->fieldPath,
-                $handed->roots[0]->slots->content,
-            ),
-        );
+        self::assertSame([], self::rootTypes($handed));
+        self::assertContains('core/field-text', array_column($handed->dependencyLock->blocks, 'type'));
         $unwritten = $compositions->find($context, $definitionId, 1);
         self::assertNotNull($unwritten);
         self::assertSame($stored->blueprint->canonicalDocument, $unwritten->blueprint->canonicalDocument);
 
-        // 3. The session previews the default it was handed, under the digest of that document.
+        // 3. The editor previews this exact empty layout, with the authorized palette included in the digest.
         $host = $sessions->find($key);
         self::assertNotNull($host);
         $preview = $deployment->session->extensions->{'kumwe.app/preview'};
@@ -1663,7 +1731,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertNotSame(
             hash('sha256', $stored->blueprint->canonicalDocument),
             $payload->draftDigest,
-            'The handed default is not the stored empty draft.',
+            'The full authoring palette is available on the empty draft.',
         );
         $evidence = new StudioPreviewTransport($preview->origin, $preview->channelId, $preview->sourceId, 0);
         $rendered = self::respond(
@@ -1681,7 +1749,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $value = json_decode($rendered->body, false, 64, JSON_THROW_ON_ERROR);
         self::assertInstanceOf(stdClass::class, $value);
         self::assertSame($payload->draftDigest, $value->value->draftDigest);
-        self::assertCount(3, $value->value->markers, 'One marker per node: the section and its two fields.');
+        self::assertSame([], $value->value->markers, 'No markers are invented for absent blocks.');
         self::assertNotNull($claimer->claimDocument(
             $context,
             $authority->resolve($context, $key),
@@ -1689,8 +1757,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             new StudioPreviewTransport($preview->origin, $preview->channelId, $preview->sourceId, 0),
         ));
 
-        // 4. A type save that leaves the handed default untouched stores an empty draft, not the default's roots,
-        //    so the successor session is handed the default derived again from the saved model.
+        // 4. Model-only changes keep the stored and presented type layouts empty.
         $successorModel = self::clone($snapshot->state->model);
         $successorModel->fields[] = self::dataField('teaser', 'Teaser');
         $untouched = self::saved($dispatch, $snapshot->sessionId, $snapshot->state->coordinates, (object) [
@@ -1706,16 +1773,10 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $rehanded = $untouched->session->state->blueprint;
         self::assertSame('draft', $rehanded->status);
         self::assertSame($second->blueprint->revision, $rehanded->revision);
-        $teaser = self::sourcedFieldId($untouched->session->state->model, 'teaser');
-        self::assertSame(
-            [['title'], ['summary'], [$teaser]],
-            array_map(
-                static fn (stdClass $node): array => $node->bindings->value->source->fieldPath,
-                $rehanded->roots[0]->slots->content,
-            ),
-        );
+        self::assertSame([], $rehanded->roots);
+        self::assertSame('data_teaser', self::sourcedFieldId($untouched->session->state->model, 'teaser'));
 
-        // 5. A second model-only save of the re-handed default also stays an empty draft.
+        // 5. A second model-only save also stays an empty draft.
         $closingModel = self::clone($untouched->session->state->model);
         $closingModel->fields[] = self::dataField('closing', 'Closing');
         $again = self::saved($dispatch, $snapshot->sessionId, $untouched->session->state->coordinates, (object) [
@@ -1728,10 +1789,10 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         self::assertNotNull($third);
         self::assertSame('draft', $third->blueprint->status);
         self::assertSame([], $third->blueprint->document()->roots);
-        self::assertCount(4, $again->session->state->blueprint->roots[0]->slots->content);
+        self::assertSame([], $again->session->state->blueprint->roots);
 
-        // 6. A changed layout publishes, as any authored layout did before.
-        $changed = self::clone($again->session->state->blueprint);
+        // 6. Explicitly add a section with three dynamic fields and publish it.
+        $changed = self::withFields($again->session);
         array_pop($changed->roots[0]->slots->content);
         $fourthModel = self::clone($again->session->state->model);
         $fourthModel->fields[] = self::dataField('footnote', 'Footnote');
@@ -2009,7 +2070,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame($namespace . '/product', $created->resourceContext->resource->type);
             self::assertSame(['save-item'], $created->capabilities->saveOutcomes);
             self::assertEquals($core->target->coreLayout, $created->target->coreLayout);
-            self::assertSame(self::DEFAULT_ORDER, self::contentIds($created->state->blueprint));
+            self::assertSame([], $created->state->blueprint->roots);
             self::assertContains($adapter, array_column($deployment->contributions->payloads, 'id'));
             self::assertContains(
                 'kumwe.app/multiline',
@@ -2737,7 +2798,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $draft = (object) [
             'outcome' => 'save-item',
             'entry' => $entry,
-            'itemBlueprint' => self::reordered($create->state->blueprint, [2, 0, 1]),
+            'itemBlueprint' => self::reordered(self::withFields($create), [2, 0, 1]),
         ];
         $created = self::saved($createDispatch, $create->sessionId, $create->state->coordinates, $draft);
         $createdId = ContentStudioProjector::contentEntryId($created->session->state->coordinates->entry->id);
@@ -3026,7 +3087,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $createDraft = (object) [
             'outcome' => 'save-item',
             'entry' => $entry,
-            'itemBlueprint' => self::reordered($create->state->blueprint, [2, 0, 1]),
+            'itemBlueprint' => self::reordered(self::withFields($create), [2, 0, 1]),
         ];
         $createPlan = self::plannedSave($createDispatch, $create, $createDraft);
         self::assertContains(ContentStudioAuthoringService::ITEM_LAYOUT_KEPT, self::codes($createPlan));
@@ -3477,6 +3538,27 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         }
 
         return $draft;
+    }
+
+    /**
+     * Insert a complete dynamic section from the new session's authorized model and palette.
+     *
+     * @param   stdClass  $session  Session for a new entry without a template.
+     *
+     * @return  stdClass  Composed layout offered to the item or reusable type save.
+     *
+     * @since   2.0.0
+     */
+    private static function withFields(stdClass $session): stdClass
+    {
+        $layout = self::clone($session->state->blueprint);
+        self::assertSame([], $layout->roots);
+        $layout->roots = StudioContentDefaultComposition::roots(
+            $session->state->model,
+            $layout->dependencyLock->blocks,
+        );
+
+        return $layout;
     }
 
     /**

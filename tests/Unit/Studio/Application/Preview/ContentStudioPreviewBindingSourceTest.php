@@ -239,7 +239,7 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
     /**
      * A contextual preview must match the draft handed to the current reader or editor.
      *
-     * An empty draft gains the derived default (App ADR 0024). Authored roots survive verbatim and only an
+     * A new item has no generated blocks. Authored roots survive verbatim and only an
      * editor receives the full session palette. A Blueprint session, a refused context, and a model lock
      * the target does not project all get the stored draft back unchanged.
      *
@@ -247,7 +247,7 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
      *
      * @since  2.0.0
      */
-    public function testAContextualSessionIsPresentedTheDerivedDefaultOfAnEmptyDraft(): void
+    public function testANewContentSessionPreviewsAnEmptyCanvasOrItsAuthoredTemplate(): void
     {
         $administrator = AuthorizationContext::principal(['content.create', 'content.read'])->context(
             SiteContext::default(),
@@ -320,22 +320,13 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
         self::assertSame($stored->siteIdentifier, $presented->siteIdentifier);
         self::assertSame($stored->artifactId(), $presented->artifactId());
         self::assertSame($stored->revision(), $presented->revision());
-        self::assertNotSame($stored->digest(), $presented->digest());
+        self::assertSame($stored->digest(), $presented->digest());
         $document = $presented->document();
         $original = $stored->document();
         foreach (['version', 'status', 'model', 'dependencyLock'] as $member) {
             self::assertEquals($original->{$member}, $document->{$member}, $member . ' is kept.');
         }
-        self::assertEquals(
-            StudioContentDefaultComposition::roots($model, $original->dependencyLock->blocks),
-            $document->roots,
-        );
-        self::assertCount(1, $document->roots);
-        self::assertSame(StudioContentDefaultComposition::SECTION_ID, $document->roots[0]->id);
-        self::assertSame(
-            ['default/field/title', 'default/field/data:body'],
-            array_column($document->roots[0]->slots->content, 'id'),
-        );
+        self::assertSame([], $document->roots);
 
         self::assertSame(
             $stored,
@@ -360,6 +351,7 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
             $source->present($administrator, $contextual, $foreign),
             'a model lock the target does not project',
         );
+        $document->roots = StudioContentDefaultComposition::roots($model, $original->dependencyLock->blocks);
         $document->roots[0]->id = 'authored/section';
         $composed = self::lockedDraft($lock, $document->roots);
         self::assertSame(
@@ -386,24 +378,11 @@ final class ContentStudioPreviewBindingSourceTest extends TestCase
         $unlockedDocument->dependencyLock->blocks = [];
         $unlocked = new StudioPreviewDraft('default', $unlockedDocument);
         $widened = $source->present($administrator, $contextual, $unlocked)->document();
-        $renderable = $catalog->renderableBlockLocks();
-        self::assertEquals(StudioContentDefaultComposition::roots($model, $renderable), $widened->roots);
-        self::assertSame(
-            ['default/field/title', 'default/field/data:body'],
-            array_column($widened->roots[0]->slots->content, 'id'),
-        );
-        self::assertEquals(
-            array_values(array_filter(
-                $renderable,
-                static fn (stdClass $lock): bool => in_array(
-                    $lock->type,
-                    ['studio.core/section', 'core/field-text'],
-                    true,
-                ),
-            )),
-            $widened->dependencyLock->blocks,
-            'Exactly the renderable locks of the composed types, in deployment order.',
-        );
+        self::assertSame([], $widened->roots);
+        self::assertSame([], $widened->dependencyLock->blocks, 'A reader retains only the stored locks.');
+        $palette = $source->present($administrator, $editor, $unlocked)->document();
+        self::assertSame([], $palette->roots);
+        self::assertEquals($catalog->blockLocks(), $palette->dependencyLock->blocks);
         self::assertSame([], $unlocked->document()->dependencyLock->blocks, 'The stored document is unchanged.');
     }
 

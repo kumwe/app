@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for zh-Hans, carrying 2961 messages.
+ * Compiled interface message catalogue for zh-Hans, carrying 2974 messages.
  *
  * Generated from zh-Hans.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1249,9 +1249,12 @@ return [
     'core.administrator.common.date' => '{value, date, ::yMMMd}',
     'core.administrator.common.date_time' => '{value, date, ::yMMMdjmm}',
     'core.administrator.common.date_time_seconds' => '{value, date, ::yMMMdjmmss}',
+    'core.administrator.content_form.advanced' => '编辑模型和模板',
+    'core.administrator.content_form.alias' => '别名',
     'core.administrator.content_form.another_save_changed_this_item_after' => '您打开此项内容后，另一次保存已对其进行了更改，因此您提交的内容未被写入，较新的版本也未受影响。您是基于版本 {expected_version} 编写此表单的；当前存储的条目已是版本 {current_version}。',
     'core.administrator.content_form.authoring' => '创作',
     'core.administrator.content_form.back_to_content' => '返回内容列表',
+    'core.administrator.content_form.blank_explain' => '先将设计保存为可重复使用的类型，然后保存内容。',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => '提交此表单后更改才会保存。',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => '更改类型会改变此项内容可用的字段。',
     'core.administrator.content_form.choose_a_file' => '选择文件',
@@ -1267,9 +1270,11 @@ return [
     'core.administrator.content_form.content_version' => '内容版本 {version}',
     'core.administrator.content_form.create_content' => '创建内容',
     'core.administrator.content_form.create_draft' => '创建草稿',
+    'core.administrator.content_form.design_help' => '从分区、区块或现成布局开始。',
     'core.administrator.content_form.discard_unsaved_studio_changes' => '放弃未保存的 Studio 更改并返回？',
     'core.administrator.content_form.edit_content' => '编辑内容',
     'core.administrator.content_form.edit_title' => '编辑 {title}',
+    'core.administrator.content_form.eyebrow_help' => 'Eyebrow 是主标题上方的可选短文本。',
     'core.administrator.content_form.filter_media' => '筛选媒体',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => '将这些字段留空，即可在工作流进入公开状态时立即发布。',
     'core.administrator.content_form.manage_content_model' => '管理内容模型',
@@ -1277,11 +1282,16 @@ return [
     'core.administrator.content_form.move_to' => '移至 {to}',
     'core.administrator.content_form.name_the_item_and_choose_the' => '为此条目命名，并选择编辑者可识别的稳定公开地址。',
     'core.administrator.content_form.no_workflow_action_is_available_for' => '您的权限和当前状态下没有可用的工作流操作。',
+    'core.administrator.content_form.open_studio' => '打开 Studio',
+    'core.administrator.content_form.options' => '选项',
     'core.administrator.content_form.preview_this_item' => '预览此项内容',
+    'core.administrator.content_form.print' => '打印文档',
     'core.administrator.content_form.publication_timing' => '发布时间',
     'core.administrator.content_form.publish_at' => '发布时间',
     'core.administrator.content_form.reload_version' => '重新加载版本 {current_version}',
+    'core.administrator.content_form.save_before' => '请先保存更改，再更改发布状态。',
     'core.administrator.content_form.save_changes_again_to_apply_your' => '再次保存更改，将您的输入应用到版本 {current_version} 之上。',
+    'core.administrator.content_form.save_close' => '保存并关闭',
     'core.administrator.content_form.search_file_names' => '搜索文件名',
     'core.administrator.content_form.structured_editor_fallback' => '结构化编辑器（备用）',
     'core.administrator.content_form.studio_block_date' => '日期',
@@ -1323,6 +1333,7 @@ return [
     'core.administrator.content_form.studio_page_builder_loads_when_you_switch' => '切换到页面构建器时才会加载。',
     'core.administrator.content_form.studio_page_builder_unavailable_use_the' => '此内容上下文不支持 Studio 页面构建器。请使用下方的结构化编辑器；保存时 Kumwe 会保留确切的内容类型和版本。',
     'core.administrator.content_form.studio_pattern_empty_section' => '空白区块',
+    'core.administrator.content_form.studio_pattern_invoice' => '发票',
     'core.administrator.content_form.studio_preview' => '已验证的预览',
     'core.administrator.content_form.studio_preview_could_not_be_rendered' => '无法渲染预览。',
     'core.administrator.content_form.studio_preview_frame' => '此项内容的已验证预览',
@@ -1332,11 +1343,13 @@ return [
     'core.administrator.content_form.studio_preview_needs_a_saved_item' => '预览前请先保存此项内容；预览仅显示已接受的修订版本。',
     'core.administrator.content_form.studio_preview_shows_the_last_saved' => '预览通过与已发布页面相同的模板和主题路径渲染此项内容最近保存的编排。',
     'core.administrator.content_form.studio_return_destination' => '内容编辑器',
+    'core.administrator.content_form.template_name' => '模板名称',
     'core.administrator.content_form.the_content_model_refused_these_values' => '内容模型拒绝了这些值。您输入的所有内容仍保留在下方；请更正此处列出的字段后重新保存。',
     'core.administrator.content_form.the_item_could_not_be_saved' => '该条目无法保存',
     'core.administrator.content_form.title' => '标题',
     'core.administrator.content_form.top_level_fields_model_version' => '{fields} 个顶层字段 · 模型版本 {version}',
     'core.administrator.content_form.unpublish_at' => '下线时间',
+    'core.administrator.content_form.unsaved' => '更改未保存',
     'core.administrator.content_form.update_fields_publication_timing_and_workflow' => '更新字段、发布时间和工作流状态。',
     'core.administrator.content_form.url_slug' => 'URL 别名',
     'core.administrator.content_form.use_selected_type' => '使用所选类型',

@@ -87,6 +87,7 @@ final readonly class ContentStudioAuthoringPreflight
                 $type->blueprint->document(),
                 $type->model,
                 $renderableLocks,
+                $entryId === null,
             );
         } catch (AuthorizationDenied | RuntimeException $error) {
             throw new ContentStudioAuthoringContextRefused('Saved composition is unavailable.', 0, $error);
