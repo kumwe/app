@@ -1538,6 +1538,9 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         ], true);
         $blueprint = $saved->session->state->blueprint;
 
+        // The first item save must preserve the launch canvas for the authenticated preview.
+        self::assertEquals($snapshot->state->blueprint, $blueprint);
+
         // The values behind the opaque context are the stored item's own, never a substituted entry.
         $resolved = $authority->resolve($context, $key);
         $values = $bindings->resolve($context, $resolved, new StudioPreviewDraft($host->siteId, $blueprint));

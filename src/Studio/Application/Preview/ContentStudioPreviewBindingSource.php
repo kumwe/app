@@ -138,8 +138,10 @@ final readonly class ContentStudioPreviewBindingSource implements StudioPreviewB
             return $draft;
         }
         try {
-            [$model, $values, , $creating] = $this->authoring($context, $snapshot->session->resourceId);
-        } catch (StudioProjectionRejected | StudioPreviewRefused) {
+            $key = $snapshot->session->resourceId;
+            [$model, $values, , $new] = $this->authoring($context, $key);
+            $creating = $new || $this->contexts->startedCreation($context, $key);
+        } catch (ContentStudioAuthoringContextRefused | StudioProjectionRejected | StudioPreviewRefused) {
             return $draft;
         }
         $document = $draft->document();

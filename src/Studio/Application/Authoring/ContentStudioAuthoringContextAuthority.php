@@ -17,6 +17,7 @@ use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
 use Kumwe\Context\Value\ExecutionContext;
 use Psr\Clock\ClockInterface;
+use stdClass;
 
 /**
  * Owns opaque, session-bound contexts for exact Content create and edit targets.
@@ -187,6 +188,43 @@ final readonly class ContentStudioAuthoringContextAuthority
         $this->assertHeld($context, $contextKey);
 
         return $this->contexts->start($contextKey);
+    }
+
+    /**
+     * Return the original start, independent of any subsequent change to the session's target.
+     *
+     * @param   ExecutionContext  $context     Current authenticated administrator request.
+     * @param   string            $contextKey  Opaque server-issued context key.
+     *
+     * @return  ?stdClass  Canonical launch source, or null before the initial snapshot is handed over.
+     *
+     * @throws  ContentStudioAuthoringContextRefused  When the binding is absent, foreign or expired.
+     *
+     * @since   2.0.0
+     */
+    public function startSource(ExecutionContext $context, string $contextKey): ?stdClass
+    {
+        $recorded = $this->startOf($context, $contextKey);
+        $start = $recorded === null ? null : json_decode($recorded['source'], false, 16, JSON_THROW_ON_ERROR);
+
+        return $start instanceof stdClass ? $start : null;
+    }
+
+    /**
+     * Both editing and preview must keep the creation canvas after the first save advances the target.
+     *
+     * @param   ExecutionContext  $context     Current authenticated administrator request.
+     * @param   string            $contextKey  Opaque server-issued context key.
+     *
+     * @return  bool  Whether the session began by creating a new item.
+     *
+     * @throws  ContentStudioAuthoringContextRefused  When the binding is absent, foreign or expired.
+     *
+     * @since   2.0.0
+     */
+    public function startedCreation(ExecutionContext $context, string $contextKey): bool
+    {
+        return in_array($this->startSource($context, $contextKey)?->kind, ['blank', 'from-type'], true);
     }
 
     /**
