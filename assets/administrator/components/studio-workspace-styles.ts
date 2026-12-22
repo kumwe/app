@@ -6,6 +6,7 @@ export const workspaceStyles: CSSResult = css`
 :host([data-item-builder]:not([data-type-version])) .contextual-save-button:not([data-outcome='save-item']),
 :host([data-item-builder][data-type-version]) .contextual-save-button:not([data-outcome='save-new-type-version']),
 :host(:not([data-item-builder])) :is([data-dynamic-tools], [data-dynamic-sources], [data-item-eyebrow]),
+.entry-field-control:has(> [data-optional-media]) > .field-help,
 :host([data-app-source]) .inspector-content .inspector-dynamic,
 :host([data-item-builder]) .entry-field-list:has([data-current-value-editor])
   > :not([data-current-value-editor], [data-current-value-editor] + [data-item-eyebrow]),

@@ -1,3 +1,4 @@
+import { connectEntryControls } from './studio-entry-controls';
 import type { KumweStudioContextualElement, KumweStudioElement } from '@kumwe/studio';
 import {
   permittedCommandTypes, projectBlueprintFieldBindings, type FieldBindingPortProjection,
@@ -77,6 +78,7 @@ export function connectDynamicContent(
   labels: DOMStringMap,
   saveTemplate: () => void,
 ): void {
+  connectEntryControls(shell);
   const toolbar = document.createElement('div');
   toolbar.dataset.dynamicTools = '';
   const panel = document.createElement('div');

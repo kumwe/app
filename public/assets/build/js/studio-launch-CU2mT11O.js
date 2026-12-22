@@ -1,6 +1,6 @@
 import { K as projectBlueprintFieldBindings, i as permittedCommandTypes, t as computePreviewDraftDigest } from "./preview-identity-B6Y_yJD5.js";
 import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-BtIi3TpE.js";
+import { n as suggestAlias } from "./administrator-CmWMPq0s.js";
 // assets/administrator/components/studio-workspace-styles.ts
 var workspaceStyles = i`
 :host([data-item-builder]) :is(.contextual-mode-tabs, .dirty-summary small, .content-panel .model-fields,
@@ -8,6 +8,7 @@ var workspaceStyles = i`
 :host([data-item-builder]:not([data-type-version])) .contextual-save-button:not([data-outcome='save-item']),
 :host([data-item-builder][data-type-version]) .contextual-save-button:not([data-outcome='save-new-type-version']),
 :host(:not([data-item-builder])) :is([data-dynamic-tools], [data-dynamic-sources], [data-item-eyebrow]),
+.entry-field-control:has(> [data-optional-media]) > .field-help,
 :host([data-app-source]) .inspector-content .inspector-dynamic,
 :host([data-item-builder]) .entry-field-list:has([data-current-value-editor])
   > :not([data-current-value-editor], [data-current-value-editor] + [data-item-eyebrow]),
@@ -562,6 +563,137 @@ function connectWorkspace(shell, style) {
 		});
 	});
 }
+// assets/administrator/components/studio-entry-controls.ts
+/** A datetime-local input displays the browser's local clock. Content persists an explicit instant. */
+function localClock(instant) {
+	const date = new Date(instant);
+	if (!Number.isFinite(date.getTime())) return "";
+	return (/* @__PURE__ */ new Date(date.getTime() - date.getTimezoneOffset() * 6e4)).toISOString().slice(0, 19);
+}
+/**
+* Studio beta.25 sends strings for both controls and mounts its media editor only once a
+* reference exists. Keep the normal Entry commands, adding the missing conversion and picker.
+*/
+function connectEntryControls(shell) {
+	const inputs = /* @__PURE__ */ new Map();
+	let installed;
+	function ensureParents(path) {
+		if (path.length < 2) return;
+		const canvas = shell.blueprintElement;
+		let fields = canvas?.contentModel?.fields;
+		for (let i = 0; i < path.length - 1; i++) {
+			const parent = fields?.find(({ id }) => id === path[i]);
+			if (!parent || parent.kind !== "object" || parent.cardinality !== "one" || parent.authoring?.hidden || parent.authoring?.readOnly) return;
+			const prefix = path.slice(0, i + 1);
+			if (canvas?.entryValues?.read(prefix) === void 0) shell.setEntryValue(prefix, {});
+			fields = parent.fields;
+		}
+	}
+	const pickers = /* @__PURE__ */ new Map();
+	shell.shadowRoot?.addEventListener("change", (event) => {
+		const input = event.target;
+		if (!(input instanceof HTMLInputElement || input instanceof HTMLTextAreaElement || input instanceof HTMLSelectElement) || input.disabled) return;
+		const target = inputs.get(input);
+		if (!target) return;
+		const { field, path } = target;
+		ensureParents(path);
+		if (!(input instanceof HTMLInputElement) || input.readOnly || !input.value || !input.validity.valid || field.kind !== "decimal" && field.kind !== "date-time") return;
+		const value = field.kind === "decimal" ? input.valueAsNumber : new Date(input.value).toISOString().replace(".000Z", "Z");
+		event.stopPropagation();
+		shell.setEntryValue(path, value);
+	}, true);
+	function mountPicker(container, path) {
+		const registry = shell.authoringControlRegistry;
+		if (!registry || pickers.has(container)) return;
+		const holder = document.createElement("div");
+		holder.dataset.optionalMedia = "";
+		container.append(holder);
+		pickers.set(container, void 0);
+		registry.mount("studio.control/media-reference", {
+			holder,
+			usage: "studio.entry/value",
+			value: void 0,
+			onChange(change) {
+				if (change.valid && change.value && holder.isConnected && pickers.has(container)) {
+					ensureParents(path);
+					shell.setEntryValue(path, structuredClone(change.value));
+				}
+			}
+		}).then((handle) => {
+			if (holder.isConnected && pickers.has(container)) pickers.set(container, handle);
+			else handle.destroy();
+		}).catch(() => {
+			holder.remove();
+		});
+	}
+	function release(container) {
+		pickers.get(container)?.destroy();
+		pickers.delete(container);
+		container.querySelector("[data-optional-media]")?.remove();
+	}
+	function update() {
+		inputs.clear();
+		const canvas = shell.blueprintElement;
+		const adapter = canvas?.entryValues;
+		if (canvas && adapter && installed !== adapter) {
+			installed = {
+				read: (path) => adapter.read(path),
+				write(path, value) {
+					ensureParents(path);
+					adapter.write(path, value);
+				}
+			};
+			canvas.entryValues = installed;
+		}
+		const editable = shell.currentMode === "content" && canvas?.configuration?.session.sessionState !== "read-only";
+		const active = /* @__PURE__ */ new Set();
+		function visit(fields, parent) {
+			for (const field of fields) {
+				if (field.cardinality !== "one" || field.authoring?.readOnly || field.authoring?.hidden) continue;
+				const path = [...parent, field.id];
+				if (field.kind === "object" && field.fields?.length) {
+					visit(field.fields, path);
+					continue;
+				}
+				if (path.length === 1 && field.kind !== "decimal" && field.kind !== "date-time" && field.authoring?.control !== "studio.control/media-reference") continue;
+				const selector = ".entry-field-control[data-field-path=\"" + CSS.escape(path.join(".")) + "\"]";
+				const container = shell.shadowRoot?.querySelector(selector);
+				if (!container) continue;
+				const current = canvas?.entryValues?.read(path);
+				if (field.authoring?.control === "studio.control/media-reference" && current === void 0) {
+					active.add(container);
+					mountPicker(container, path);
+				}
+				const input = container.querySelector(":scope > :is(input, textarea, select)");
+				if (!input) continue;
+				inputs.set(input, {
+					field,
+					path
+				});
+				if (!(input instanceof HTMLInputElement)) continue;
+				if (field.kind === "decimal") {
+					input.type = "number";
+					input.step = "any";
+				} else if (field.kind === "date-time") {
+					input.step = "1";
+					if (typeof current === "string" && !input.value) input.value = localClock(current);
+				}
+			}
+		}
+		if (editable && canvas?.contentModel) visit(canvas.contentModel.fields, []);
+		for (const container of pickers.keys()) if (!active.has(container)) release(container);
+	}
+	shell.addEventListener("studio-contextual-mode-change", () => {
+		if (shell.currentMode !== "content") shell.requestUpdate("authoringControlRegistry", void 0);
+	});
+	shell.addController({
+		hostUpdated: update,
+		hostDisconnected() {
+			for (const container of pickers.keys()) release(container);
+		}
+	});
+	update();
+}
 // assets/administrator/components/studio-dynamic-content.ts
 var fieldKinds = /* @__PURE__ */ new Map([
 	["text", "string"],
@@ -668,6 +800,7 @@ function bind(canvas, generation, nodeId, port, path) {
 }
 /** Attach App controls to Studio's inspector slot. All value controls remain Studio's own. */
 function connectDynamicContent(shell, labels, saveTemplate) {
+	connectEntryControls(shell);
 	const toolbar = document.createElement("div");
 	toolbar.dataset.dynamicTools = "";
 	const panel = document.createElement("div");
