@@ -20,7 +20,7 @@ final readonly class StudioBuiltInThemeRelease
      * @var    string
      * @since  2.0.0
      */
-    private const string REVIEWED_REVISION = '5e213ee01e63b99505af07d1c9a0d9bcfaed6576149f426569404fe69938d3b9';
+    private const string REVIEWED_REVISION = 'a630a8c373024c20e71225c55b304e2ea4d3e1deba4fef3d3e6a5cc73e6fd5a6';
 
     /**
      * Earlier stock builds of the hosted layouts, before applying site settings. Studio pages
@@ -31,6 +31,7 @@ final readonly class StudioBuiltInThemeRelease
      * @since  2.0.0
      */
     private const array HOSTED_REVISIONS = [
+        '5e213ee01e63b99505af07d1c9a0d9bcfaed6576149f426569404fe69938d3b9', // Content workspace
         'be35481e9bf7836e4e793bc56c6c035696ea2f93d4da292cea67dcf552694d0c', // Studio beta.25
         '036fbd8b21b0f78bf5634a3b3de45c85e83886ab5a2080f2fbca3b899d5ef9c8', // Studio beta.22
         'fa55d4af1f95e9cd063910584933402452ac96aed355bc7a6fa88845dbbb396c', // RC1, v1
@@ -94,6 +95,7 @@ final readonly class StudioBuiltInThemeRelease
             $digester->digest($root . '/src/Studio/Presentation/Preview'),
             self::fileDigest($root . '/src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php'),
             self::fileDigest($root . '/src/Studio/Application/Projection/ContentStudioProjector.php'),
+            self::fileDigest($root . '/src/Studio/Application/Projection/StudioBlockValue.php'),
             self::fileDigest($root . '/src/Studio/Application/Projection/StudioPageLinks.php'),
             self::fileDigest($root . '/src/Studio/Application/Projection/StudioPageProjection.php'),
             self::fileDigest($root . '/src/Studio/Application/Projection/StudioPageValues.php'),

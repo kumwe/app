@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for af, carrying 2974 messages.
+ * Compiled interface message catalogue for af, carrying 2979 messages.
  *
  * Generated from af.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => '’n Ander stoorbewerking het hierdie item verander nadat jy dit geopen het, dus is niks wat jy ingedien het geskryf nie en die nuwer weergawe bly ongeraak. Jy het hierdie vorm teen weergawe {expected_version} saamgestel; die gestoorde item is nou by weergawe {current_version}.',
     'core.administrator.content_form.authoring' => 'Opstelling',
     'core.administrator.content_form.back_to_content' => 'Terug na inhoud',
+    'core.administrator.content_form.back_to_design' => 'Terug na ontwerp',
     'core.administrator.content_form.blank_explain' => 'Stoor die ontwerp eers as ’n herbruikbare tipe. Stoor dan jou item.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'Veranderinge word gestoor wanneer jy hierdie vorm indien.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Om die tipe te verander, verander die velde wat vir hierdie item beskikbaar is.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'Skep inhoud',
     'core.administrator.content_form.create_draft' => 'Skep konsep',
     'core.administrator.content_form.design_help' => 'Begin met ’n afdeling, ’n blok of ’n klaargemaakte uitleg.',
+    'core.administrator.content_form.direct_value' => 'Direkte waarde',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Verwerp ongestoorde Studio-veranderinge en keer terug?',
+    'core.administrator.content_form.dynamic_save_help' => 'Stoor die nuwe veld en uitleg eers as ’n herbruikbare tipe of weergawe. Stoor dan hierdie item en sy waardes.',
     'core.administrator.content_form.edit_content' => 'Wysig inhoud',
     'core.administrator.content_form.edit_title' => 'Wysig {title}',
+    'core.administrator.content_form.edit_value' => 'Wysig waarde',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow is ’n opsionele kort reël bo die hoofopskrif.',
     'core.administrator.content_form.filter_media' => 'Filtreer media',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Laat hierdie velde leeg om onmiddellik te publiseer wanneer die werkvloei ’n openbare status bereik.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'Gebruik die bladsybouer',
     'core.administrator.content_form.use_the_structured_form' => 'Gebruik die gestruktureerde vorm',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'Gebruik as /{value} totdat ’n kieslyspad kanonies word.',
+    'core.administrator.content_form.value_source' => 'Inhoudsbron',
     'core.administrator.content_form.view_page' => 'Bekyk bladsy',
     'core.administrator.content_form.workflow_state' => 'Werkvloeistatus',
     'core.administrator.content_list.active' => 'Aktief',

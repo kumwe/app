@@ -1,42 +1,57 @@
-import { t as computePreviewDraftDigest } from "./preview-identity-DsVOpjQX.js";
-import { h as i, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-DAPgTvoj.js";
+import { K as projectBlueprintFieldBindings, i as permittedCommandTypes, t as computePreviewDraftDigest } from "./preview-identity-B6Y_yJD5.js";
+import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-D6Ok7_Mn.js";
+import { n as suggestAlias } from "./administrator-BtIi3TpE.js";
 // assets/administrator/components/studio-workspace-styles.ts
 var workspaceStyles = i`
-:host([data-item-fields]) :is(.contextual-header, .contextual-mode-tabs, .contextual-status,
-  .model-fields, .field-values > .field-help, #studio-contextual-values-heading,
-  .entry-field-control[data-field-path='title'], .entry-field-control[data-field-path='slug']),
-:host([data-item-builder]) :is(.contextual-mode-tabs, .contextual-save-button:not([data-outcome='save-item']), .dirty-summary small) {
+:host([data-item-builder]) :is(.contextual-mode-tabs, .dirty-summary small, .content-panel .model-fields,
+  .field-values > .field-help, #studio-contextual-values-heading),
+:host([data-item-builder]:not([data-type-version])) .contextual-save-button:not([data-outcome='save-item']),
+:host([data-item-builder][data-type-version]) .contextual-save-button:not([data-outcome='save-new-type-version']),
+:host(:not([data-item-builder])) :is([data-dynamic-tools], [data-dynamic-sources], [data-item-eyebrow]),
+:host([data-app-source]) .inspector-content .inspector-dynamic,
+:host([data-item-builder]) .entry-field-list:has([data-current-value-editor])
+  > :not([data-current-value-editor], [data-current-value-editor] + [data-item-eyebrow]),
+[data-dynamic-sources][hidden] {
   display: none;
 }
-:host([data-item-fields]) .contextual-workspace,
-:host([data-item-fields]) .contextual-body,
-:host([data-item-fields]) .content-panel:not([hidden]) {
+:host([data-item-builder]) .content-panel:not([hidden]) {
   display: block;
-  padding: 0;
-  border: 0;
-  min-block-size: 0;
+  min-inline-size: 0;
+  padding: .35rem .6rem;
 }
-:host([data-item-fields]) .field-values { padding: 0; border: 0; }
-:host([data-item-fields]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
-/* The Content fields live in the native Studio inspector slot. Give the slot the full
-   panel, including on phones where the canvas can otherwise cover the inspector. */
-:host([data-item-fields]) .workspace > :not(.inspector),
-:host([data-item-fields]) .workspace > .inspector > :not(.inspector-slot) {
-  display: none;
+:host([data-item-builder]) .field-values { padding: 0; border: 0; }
+:host([data-item-builder]) .entry-field-list { grid-template-columns: minmax(0, 1fr); }
+[data-dynamic-tools] { display: contents; }
+[data-dynamic-tools] button { color: var(--studio-primary); }
+[data-dynamic-sources] {
+  display: grid;
+  gap: .65rem;
+  padding: .8rem .85rem;
+  border-block-end: 1px solid var(--studio-border);
+  background: var(--studio-panel);
+  font-size: .875rem;
 }
-:host([data-item-fields]) .workspace,
-:host([data-item-fields]) .workspace[data-contextual='true'] > .inspector {
-  display: block;
+.dynamic-port label, .dynamic-port form {
+  display: grid;
+  min-inline-size: 0;
+  gap: .4rem;
+}
+.dynamic-port form {
+  grid-template-columns: 1fr 1fr;
+  margin-block-start: .65rem;
+}
+.dynamic-port form :is(label, small) { grid-column: 1 / -1; }
+.dynamic-port select, .dynamic-port input {
   inline-size: 100%;
-  block-size: auto;
-  min-block-size: 0;
-  max-block-size: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  min-block-size: 2.25rem;
+  padding: .35rem;
+  border: 1px solid var(--studio-border);
+  border-radius: .25rem;
+  font: inherit;
 }
+.dynamic-port .model-field-add { background: var(--studio-primary); color: white; }
+.dynamic-port small, [data-item-eyebrow] { line-height: 1.45; color: var(--studio-muted); }
+.dynamic-port [data-edit-value] { padding-inline: 0; color: var(--studio-primary); border: 0; }
 @container studio-frame (width >= 39rem) {
   :host([data-item-builder]) .contextual-header {
     grid-template-columns: minmax(6rem, 1fr) auto;
@@ -547,6 +562,263 @@ function connectWorkspace(shell, style) {
 		});
 	});
 }
+// assets/administrator/components/studio-dynamic-content.ts
+var fieldKinds = /* @__PURE__ */ new Map([
+	["text", "string"],
+	["string", "string"],
+	["rich-text", "rich-text"],
+	["media", "media"],
+	["integer", "integer"],
+	["decimal", "decimal"],
+	["boolean", "boolean"],
+	["date", "date"],
+	["date-time", "date-time"]
+]);
+function newField(label, kind, fields) {
+	const taken = /* @__PURE__ */ new Set([
+		"title",
+		"slug",
+		"constructor",
+		"prototype"
+	]);
+	for (const field of fields) {
+		taken.add(field.id);
+		const source = field.extensions?.["kumwe.app/source-field"];
+		if (source && typeof source === "object" && !Array.isArray(source) && typeof source.key === "string") taken.add(source.key);
+	}
+	const stem = suggestAlias(label).replaceAll("-", "_").slice(0, 50).replace(/_$/u, "");
+	const base = /^[a-z]/u.test(stem) ? stem : "field_" + (stem || "value");
+	let id = base;
+	for (let i = 2; taken.has(id); i++) id = base + "_" + String(i);
+	return {
+		id,
+		label: {
+			key: `studio.field/${id.replaceAll("_", "-")}`,
+			defaultMessage: label
+		},
+		kind,
+		cardinality: "one",
+		required: false,
+		localized: true,
+		...kind === "rich-text" ? { authoring: { control: "studio.control/rich-text" } } : {},
+		...kind === "media" ? { authoring: { control: "studio.control/media-reference" } } : {}
+	};
+}
+function pathLabel(fields, path) {
+	return path.map((id) => {
+		const field = fields.find((candidate) => candidate.id === id);
+		fields = field?.fields ?? [];
+		return field?.label.defaultMessage ?? id;
+	}).join(" › ");
+}
+function bind(canvas, generation, nodeId, port, path) {
+	const page = canvas.document;
+	if (!page || canvas.selection[0] !== nodeId) return;
+	const envelope = {
+		artifactId: page.id,
+		baseStateVersion: canvas.stateVersion,
+		contractVersion: page.contractVersion,
+		id: "commands/bind-" + crypto.randomUUID(),
+		kind: "command",
+		sessionGeneration: generation
+	};
+	const target = {
+		nodeId,
+		port: port.port
+	};
+	const defaults = {
+		onError: "error",
+		onNull: "empty",
+		transforms: []
+	};
+	let binding;
+	if (path) binding = {
+		...port.binding?.source.kind === "entry-field" ? port.binding : defaults,
+		source: {
+			kind: "entry-field",
+			fieldPath: path
+		}
+	};
+	else {
+		const value = port.boundFieldPath && canvas.entryValues?.read(port.boundFieldPath);
+		if (value === void 0) {
+			canvas.execute({
+				...envelope,
+				type: "studio.command/remove-binding",
+				payload: target
+			});
+			return;
+		}
+		binding = {
+			...defaults,
+			source: {
+				kind: "static-value",
+				value
+			}
+		};
+	}
+	canvas.execute({
+		...envelope,
+		type: "studio.command/set-binding",
+		payload: {
+			...target,
+			binding
+		}
+	});
+}
+/** Attach App controls to Studio's inspector slot. All value controls remain Studio's own. */
+function connectDynamicContent(shell, labels, saveTemplate) {
+	const toolbar = document.createElement("div");
+	toolbar.dataset.dynamicTools = "";
+	const panel = document.createElement("div");
+	panel.slot = "contextual-inspector";
+	panel.dataset.dynamicSources = "";
+	const help = document.createElement("small");
+	help.id = "dynamic-eyebrow-help";
+	help.dataset.itemEyebrow = "";
+	help.textContent = labels.eyebrow ?? "";
+	let connected;
+	let adding;
+	let selection;
+	let cached;
+	async function editValues(path) {
+		shell.setMode("content");
+		await shell.updateComplete;
+		const canvas = shell.blueprintElement;
+		await canvas?.updateComplete;
+		await shell.authoringReady;
+		if (shell.currentMode !== "content" || !shell.hasAttribute("data-item-builder")) return;
+		canvas?.revealInspector();
+		const list = shell.shadowRoot?.querySelector(".entry-field-list");
+		const field = path ? list?.querySelector("[data-field-path=\"" + CSS.escape(path.join(".")) + "\"]") : list;
+		list?.querySelector("[data-current-value-editor]")?.removeAttribute("data-current-value-editor");
+		if (path) field?.setAttribute("data-current-value-editor", "");
+		(field?.querySelector("input:enabled, textarea:enabled, select:enabled, [contenteditable=true], button:enabled") ?? toolbar.querySelector("button"))?.focus({ preventScroll: true });
+		(path ? field : list)?.scrollIntoView({ block: "nearest" });
+	}
+	function draw() {
+		const canvas = shell.blueprintElement;
+		const session = shell.session;
+		const model = canvas?.contentModel;
+		const page = canvas?.document;
+		const nodeId = canvas?.selection[0];
+		const config = canvas?.configuration;
+		if (!(shell.hasAttribute("data-item-builder") && shell.currentMode === "blueprint" && canvas?.sessionMode && permittedCommandTypes(canvas.sessionMode).has("studio.command/set-binding") && config?.session.sessionState !== "read-only" && !canvas.shadowRoot?.querySelector("[data-site-panel]")) || !canvas || !page || !config || !nodeId || !model || !session) {
+			panel.hidden = true;
+			canvas?.removeAttribute("data-app-source");
+			adding = selection = void 0;
+			return;
+		}
+		if (selection !== nodeId) adding = void 0;
+		selection = nodeId;
+		if (cached?.document !== page || cached.model !== model || cached.configuration !== config) cached = {
+			document: page,
+			model,
+			configuration: config,
+			projection: projectBlueprintFieldBindings(page, model, config.blockDefinitions ?? [])
+		};
+		const ports = cached.projection.nodes.find((node) => node.nodeId === nodeId)?.ports ?? [];
+		const create = model.status === "draft" && session.capabilities.modes.includes("model") && (session.capabilities.saveOutcomes.includes("save-new-type-version") || !session.type && session.capabilities.saveOutcomes.includes("save-as-new-type"));
+		const controls = ports.map((port) => {
+			const kind = create && !port.multiple ? fieldKinds.get(port.valueType ?? "") : void 0;
+			const source = port.binding?.source;
+			const candidates = port.candidates.filter(({ control }) => control !== "kumwe.app/media-reference");
+			if (source && source.kind !== "static-value" && source.kind !== "entry-field" || !candidates.length && !kind || port.status === "invalid") return A;
+			const selected = port.boundFieldPath ? JSON.stringify(port.boundFieldPath) : "";
+			if (selected && !candidates.some(({ fieldPath }) => JSON.stringify(fieldPath) === selected)) return A;
+			const choose = (event) => {
+				const select = event.currentTarget;
+				const next = select.value;
+				if (next === "new") {
+					select.value = selected;
+					adding = port.port;
+					draw();
+					panel.querySelector("input")?.focus();
+					return;
+				}
+				const field = candidates.find(({ fieldPath }) => JSON.stringify(fieldPath) === next);
+				if (next && !field) return;
+				adding = void 0;
+				bind(canvas, session.sessionGeneration, nodeId, port, field ? [...field.fieldPath] : void 0);
+			};
+			const add = (event) => {
+				event.preventDefault();
+				const input = event.currentTarget.querySelector("input");
+				if (!input || !kind || canvas.selection[0] !== nodeId) return;
+				const label = input.value.trim();
+				if (!label) {
+					input.value = "";
+					input.reportValidity();
+					return;
+				}
+				const field = newField(label, kind, model.fields);
+				shell.addField(field);
+				if (source?.kind === "static-value" && source.value !== null) shell.setEntryValue([field.id], source.value);
+				adding = void 0;
+				bind(canvas, session.sessionGeneration, nodeId, port, [field.id]);
+				canvas.updateComplete.then(() => panel.querySelector("select")?.focus());
+			};
+			return b`
+        <div class="dynamic-port" data-port=${port.port}>
+          <label>${labels.source}${ports.length > 1 ? " · " + port.port : A}
+            <select data-dynamic-source @change=${choose}>
+              <option value="" .selected=${!selected}>${labels.direct}</option>
+              ${candidates.map(({ fieldPath }) => b`
+                <option value=${JSON.stringify(fieldPath)} .selected=${selected === JSON.stringify(fieldPath)}>
+                  ${pathLabel(model.fields, fieldPath)}
+                </option>`)}
+              ${kind ? b`<option value="new">＋ ${labels.add}</option>` : A}
+            </select>
+          </label>
+          ${adding === port.port ? b`
+            <form @submit=${add}>
+              <label>${labels.name}<input type="text" required maxlength="200"></label>
+              <small>${labels.help}</small>
+              <button type="submit" class="model-field-add">${labels.add}</button>
+              <button type="button" @click=${() => {
+				adding = void 0;
+				draw();
+				panel.querySelector("select")?.focus();
+			}}>${labels.cancel}</button>
+            </form>` : port.boundFieldPath ? b`
+            <button type="button" data-edit-value @click=${() => editValues(port.boundFieldPath)}>${labels.edit}</button>
+          ` : A}
+        </div>`;
+		});
+		panel.hidden = controls.every((item) => item === A);
+		canvas.toggleAttribute("data-app-source", !panel.hidden);
+		D(controls, panel);
+	}
+	function refresh() {
+		const canvas = shell.blueprintElement;
+		const actions = shell.shadowRoot?.querySelector(".contextual-save-actions");
+		if (!canvas || !actions || !shell.session?.capabilities.modes.includes("content")) return;
+		if (toolbar.parentElement !== actions) actions.prepend(toolbar);
+		if (connected !== canvas) {
+			connected = canvas;
+			canvas.prepend(panel);
+			canvas.addController({ hostUpdated: draw });
+		}
+		const content = shell.currentMode === "content";
+		const version = shell.dirtyState.model && shell.session.type !== void 0 && shell.session.capabilities.saveOutcomes.includes("save-new-type-version");
+		shell.toggleAttribute("data-type-version", version);
+		const eyebrow = shell.shadowRoot?.querySelector("[data-field-path=\"data_eyebrow\"].entry-field-control");
+		if (eyebrow && eyebrow.nextElementSibling !== help) {
+			eyebrow.after(help);
+			eyebrow.querySelector("input")?.setAttribute("aria-describedby", help.id);
+		}
+		D(b`
+      ${content ? b`<button type="button" data-dynamic-back @click=${() => {
+			shell.setMode("blueprint");
+			shell.updateComplete.then(() => toolbar.querySelector("button")?.focus());
+		}}>${labels.back}</button>` : b`<button type="button" data-dynamic-content @click=${() => editValues()}>${labels.dynamic}</button>`}
+      ${!shell.session.type && shell.dirtyState.model ? b`<button type="button" @click=${saveTemplate}>${labels.template}</button>` : A}
+    `, toolbar);
+		draw();
+	}
+	shell.addController({ hostUpdated: refresh });
+	refresh();
+}
 // assets/administrator/components/content-editor.ts
 /**
 * One hosted session owns all entry values and layout commands. The host adds the CMS
@@ -588,6 +860,8 @@ function connectContentEditor(host) {
 	const dirty = () => Boolean(shell.dirty || shell.siteDesign?.dirty || timingChanged());
 	const builder = () => view === "builder" || view === "advanced";
 	const canSave = () => shell.snapshot?.capabilities.saveOutcomes.includes("save-item") === true && shell.snapshot.type !== void 0;
+	const labels = control("[data-dynamic-labels]").dataset;
+	const pendingVersion = () => shell.dirtyState.model && shell.session?.type !== void 0 && shell.session?.capabilities.saveOutcomes.includes("save-new-type-version") === true;
 	function updateDirty() {
 		const changed = dirty();
 		control("[data-item-changed]").hidden = !changed;
@@ -611,15 +885,14 @@ function connectContentEditor(host) {
 		control("[data-item-blank]").hidden = !createType;
 		control("[data-item-type]").textContent = state.type?.label.defaultMessage ?? state.state.model.label.defaultMessage ?? "";
 		control("[data-item-start-tip]").hidden = state.state.blueprint.roots.length > 0;
-		control("[data-item-eyebrow]").hidden = !fields.some((field) => field.id === "data_eyebrow");
 		control("[data-template-label]").hidden = !templates;
 		control("[data-save-template]").hidden = !templates;
 		control("[data-open-advanced]").hidden = !state.capabilities.modes.includes("blueprint");
 		control("[data-open-studio]").hidden = !state.capabilities.modes.includes("blueprint");
-		control("#item-tab-fields").hidden = !state.capabilities.modes.includes("content");
 		save.hidden = !canSave() && !createType;
-		close.hidden = !canSave();
-		save.textContent = createType ? control("[data-save-template]").textContent : save.dataset.label ?? "";
+		control("[data-type-notice]").hidden = !shell.dirtyState.model;
+		close.hidden = !canSave() || shell.dirtyState.model;
+		save.textContent = pendingVersion() ? labels.saveVersion ?? "" : createType ? control("[data-save-template]").textContent : save.dataset.label ?? "";
 		control("[data-item-preview]").hidden = render.hidden;
 		updateDirty();
 	}
@@ -628,13 +901,7 @@ function connectContentEditor(host) {
 		region.dataset.editorView = tab;
 		desk.hidden = false;
 		shell.removeAttribute("data-item-builder");
-		shell.toggleAttribute("data-item-fields", tab === "fields");
-		shell.blueprintElement?.toggleAttribute("data-item-fields", tab === "fields");
 		if (shell.currentPresentation === "fullscreen" || shell.currentPresentation === "minimized") shell.setPresentation("maximized");
-		if (tab === "fields") {
-			shell.setPresentation("inline");
-			shell.setMode("content");
-		}
 		if (workflow) workflow.hidden = tab !== "publishing" || savedItem !== void 0;
 		for (const button of tabs) {
 			const id = button.getAttribute("aria-controls") ?? "";
@@ -652,8 +919,6 @@ function connectContentEditor(host) {
 		region.dataset.editorView = view;
 		desk.hidden = true;
 		if (workflow) workflow.hidden = true;
-		shell.removeAttribute("data-item-fields");
-		shell.blueprintElement?.removeAttribute("data-item-fields");
 		shell.toggleAttribute("data-item-builder", !advanced);
 		if (shell.snapshot?.capabilities.modes.includes("blueprint")) shell.setMode("blueprint");
 		const preferred = window.matchMedia("(max-width: 50rem)").matches ? "inline" : "fullscreen";
@@ -721,6 +986,7 @@ function connectContentEditor(host) {
 	control("[data-save-template]").addEventListener("click", saveTemplate);
 	save.dataset.label = save.textContent ?? "";
 	save.addEventListener("click", () => {
+		if (pendingVersion()) return shell.requestSave("save-new-type-version");
 		if (!canSave()) return saveTemplate();
 		closeOnSave = false;
 		shell.requestSave("save-item");
@@ -776,9 +1042,9 @@ function connectContentEditor(host) {
 	});
 	const fromHash = () => {
 		if (location.hash === "#content-publication" || location.hash === "#content-workflow") return "publishing";
-		if (location.hash === "#content-fields" && initial?.capabilities.modes.includes("content")) return "fields";
 		return "content";
 	};
+	connectDynamicContent(shell, labels, saveTemplate);
 	showTab(fromHash());
 	if (existing && new URL(location.href).searchParams.get("surface") === "studio" && !location.hash) openBuilder(false);
 	else if (existing && !render.hidden && view === "content" && initial.state.blueprint.roots.length > 0) {
@@ -1265,6 +1531,7 @@ async function setupStudioLaunch() {
 			}), authentication.kind === "same-origin-session" ? loadWebsite(imported, authentication.csrf, leaveStudio, () => preview.markStale()).catch((error) => {
 				console.error("Website design unavailable. Item editing remains available.", error);
 			}) : void 0]);
+			if (messages?.["studio.shell/inspector-advanced-short"]) messages["studio.shell/inspector-advanced"] = messages["studio.shell/inspector-advanced-short"];
 			attached.observe(mount, { childList: true });
 			const handle = await imported.mountStudio(mount, configuration, {
 				root: region,

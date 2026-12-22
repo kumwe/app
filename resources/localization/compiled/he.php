@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for he, carrying 2974 messages.
+ * Compiled interface message catalogue for he, carrying 2979 messages.
  *
  * Generated from he.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => 'שמירה אחרת שינתה פריט זה לאחר שפתחתם אותו, ולכן דבר ממה ששלחתם לא נכתב והגרסה החדשה יותר לא נגעה בה. מילאתם טופס זה מול גרסה {expected_version}; הפריט השמור נמצא כעת בגרסה {current_version}.',
     'core.administrator.content_form.authoring' => 'כתיבה',
     'core.administrator.content_form.back_to_content' => 'חזרה לתוכן',
+    'core.administrator.content_form.back_to_design' => 'חזרה לעיצוב',
     'core.administrator.content_form.blank_explain' => 'תחילה יש לשמור את העיצוב כסוג לשימוש חוזר, ולאחר מכן לשמור את הפריט.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'השינויים נשמרים כאשר תשלחו טופס זה.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'שינוי הסוג משנה את השדות הזמינים לפריט זה.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'יצירת תוכן',
     'core.administrator.content_form.create_draft' => 'יצירת טיוטה',
     'core.administrator.content_form.design_help' => 'אפשר להתחיל במקטע, בבלוק או בפריסה מוכנה.',
+    'core.administrator.content_form.direct_value' => 'ערך ישיר',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'לבטל שינויים שלא נשמרו ב-Studio ולחזור?',
+    'core.administrator.content_form.dynamic_save_help' => 'תחילה יש לשמור את השדה החדש ואת הפריסה כסוג לשימוש חוזר או כגרסה חדשה של הסוג. לאחר מכן יש לשמור את הפריט הזה ואת ערכיו.',
     'core.administrator.content_form.edit_content' => 'עריכת תוכן',
     'core.administrator.content_form.edit_title' => 'עריכת {title}',
+    'core.administrator.content_form.edit_value' => 'עריכת ערך',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow היא שורה קצרה לבחירה מעל לכותרת הראשית.',
     'core.administrator.content_form.filter_media' => 'סינון מדיה',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'השאירו שדות אלה ריקים כדי לפרסם מיד כשתהליך העבודה מגיע למצב ציבורי.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'שימוש בבונה העמודים',
     'core.administrator.content_form.use_the_structured_form' => 'שימוש בטופס המובנה',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'משמש כ-/{value} עד שנתיב תפריט הופך לקנוני.',
+    'core.administrator.content_form.value_source' => 'מקור התוכן',
     'core.administrator.content_form.view_page' => 'צפייה בעמוד',
     'core.administrator.content_form.workflow_state' => 'מצב תהליך עבודה',
     'core.administrator.content_list.active' => 'פעיל',

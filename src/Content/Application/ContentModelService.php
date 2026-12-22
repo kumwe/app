@@ -126,6 +126,28 @@ final readonly class ContentModelService
     }
 
     /**
+     * Check whether an editor can draft changes to this exact site's content type.
+     *
+     * Publication always checks the live authority and expected version again in updateContentType().
+     *
+     * @param   ExecutionContext       $context     Acting editor and site.
+     * @param   ContentTypeDefinition  $definition  Type loaded for the current item.
+     *
+     * @return  bool  Whether the editor may propose a successor.
+     *
+     * @since   2.0.0
+     */
+    public function mayUpdateContentType(ExecutionContext $context, ContentTypeDefinition $definition): bool
+    {
+        return $definition->site->identifier() === $context->site()->identifier()
+            && $this->authorization->decide(
+                $context,
+                Capability::fromString('content.update'),
+                AuthorizationResource::item('content_type', $definition->id),
+            )->allowed;
+    }
+
+    /**
      * Publish a brand new content type at version one and bind it to the acting site.
      *
      * The named workflow is resolved first and its head version pinned into the definition, so the

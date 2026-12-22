@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for pt-BR, carrying 2974 messages.
+ * Compiled interface message catalogue for pt-BR, carrying 2979 messages.
  *
  * Generated from pt-BR.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => 'Outro salvamento alterou este item depois que você o abriu; portanto, nada do que você enviou foi gravado e a versão mais recente permanece intocada. Você preencheu este formulário com base na versão {expected_version}; o item armazenado está agora na versão {current_version}.',
     'core.administrator.content_form.authoring' => 'Autoria',
     'core.administrator.content_form.back_to_content' => 'Voltar ao conteúdo',
+    'core.administrator.content_form.back_to_design' => 'Voltar ao design',
     'core.administrator.content_form.blank_explain' => 'Salve o design como tipo reutilizável e depois salve o item.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'As alterações são salvas quando você envia este formulário.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'Alterar o tipo altera os campos disponíveis para este item.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'Criar conteúdo',
     'core.administrator.content_form.create_draft' => 'Criar rascunho',
     'core.administrator.content_form.design_help' => 'Comece com uma seção, um bloco ou um layout pronto.',
+    'core.administrator.content_form.direct_value' => 'Valor direto',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'Descartar as alterações não salvas do Studio e voltar?',
+    'core.administrator.content_form.dynamic_save_help' => 'Salve primeiro o novo campo e o layout como um tipo reutilizável ou uma nova versão do tipo. Depois, salve este item e seus valores.',
     'core.administrator.content_form.edit_content' => 'Editar conteúdo',
     'core.administrator.content_form.edit_title' => 'Editar {title}',
+    'core.administrator.content_form.edit_value' => 'Editar valor',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow é uma linha curta opcional acima do título principal.',
     'core.administrator.content_form.filter_media' => 'Filtrar mídia',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'Deixe estes campos vazios para publicar imediatamente quando o fluxo de trabalho atingir um estado público.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'Usar o construtor de páginas',
     'core.administrator.content_form.use_the_structured_form' => 'Usar o formulário estruturado',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'Usado como /{value} até que um caminho de menu se torne canônico.',
+    'core.administrator.content_form.value_source' => 'Fonte do conteúdo',
     'core.administrator.content_form.view_page' => 'Ver página',
     'core.administrator.content_form.workflow_state' => 'Estado do fluxo de trabalho',
     'core.administrator.content_list.active' => 'Ativo',

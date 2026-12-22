@@ -3,8 +3,8 @@
     "file": "js/appearance-iEBP8yYc.js",
     "name": "appearance"
   },
-  "_preview-identity-DsVOpjQX.js": {
-    "file": "js/preview-identity-DsVOpjQX.js",
+  "_preview-identity-B6Y_yJD5.js": {
+    "file": "js/preview-identity-B6Y_yJD5.js",
     "name": "preview-identity"
   },
   "_reveal-validation-D6Ok7_Mn.js": {
@@ -16,13 +16,13 @@
     "name": "site-edit-links"
   },
   "assets/administrator/components/studio-composition.ts": {
-    "file": "js/studio-composition-CvMsgOn2.js",
+    "file": "js/studio-composition-DPWeEzPV.js",
     "name": "studio-composition",
     "src": "assets/administrator/components/studio-composition.ts",
     "isDynamicEntry": true,
     "imports": [
       "_reveal-validation-D6Ok7_Mn.js",
-      "_preview-identity-DsVOpjQX.js",
+      "_preview-identity-B6Y_yJD5.js",
       "assets/administrator/main.ts"
     ],
     "dynamicImports": [
@@ -30,12 +30,12 @@
     ]
   },
   "assets/administrator/components/studio-launch.ts": {
-    "file": "js/studio-launch-B6iGWkrv.js",
+    "file": "js/studio-launch-C5cynNr1.js",
     "name": "studio-launch",
     "src": "assets/administrator/components/studio-launch.ts",
     "isDynamicEntry": true,
     "imports": [
-      "_preview-identity-DsVOpjQX.js",
+      "_preview-identity-B6Y_yJD5.js",
       "_reveal-validation-D6Ok7_Mn.js",
       "assets/administrator/main.ts"
     ],
@@ -98,7 +98,7 @@
     ]
   },
   "assets/administrator/main.ts": {
-    "file": "js/administrator-DAPgTvoj.js",
+    "file": "js/administrator-BtIi3TpE.js",
     "name": "administrator",
     "src": "assets/administrator/main.ts",
     "isEntry": true,
@@ -112,7 +112,7 @@
       "assets/administrator/components/studio-launch.ts"
     ],
     "css": [
-      "css/administrator-QDbGaB-Q.css"
+      "css/administrator-CUw61oGM.css"
     ]
   },
   "assets/portal/main.ts": {

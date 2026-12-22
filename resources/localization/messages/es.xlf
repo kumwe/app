@@ -13409,6 +13409,51 @@
         <target>Empieza con una sección, un bloque o un diseño preparado.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.back_to_design">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Back to design</source>
+        <target>Volver al diseño</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.direct_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Direct value</source>
+        <target>Valor directo</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.value_source">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Content source</source>
+        <target>Fuente del contenido</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.edit_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit value</source>
+        <target>Editar valor</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.dynamic_save_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the new field and layout as a reusable type or version first. Then save this item and its values.</source>
+        <target>Guarda primero el campo nuevo y el diseño como tipo reutilizable o como nueva versión del tipo. Después, guarda este elemento y sus valores.</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.studio_pattern_invoice">
       <notes>
         <note category="context">Kumwe Content editor and Studio workspace.</note>

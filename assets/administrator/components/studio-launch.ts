@@ -556,6 +556,10 @@ export async function setupStudioLaunch(): Promise<void> {
           })
           : undefined,
       ]);
+      // Use Studio's compact inspector tab caption in the narrow block sidebar.
+      if (messages?.['studio.shell/inspector-advanced-short']) {
+        messages['studio.shell/inspector-advanced'] = messages['studio.shell/inspector-advanced-short'];
+      }
       attached.observe(mount, { childList: true });
       // The public mount API checks that configuration.mount resolves to this exact element. A document-wide
       // discovery pass would also claim neighboring local/hosted instances and couple their failures and handles.

@@ -53,15 +53,31 @@ makes its fields available to the design. An Article, Document, Guide, Landing p
 Questions and answers, Reference or custom type uses the same editor.
 
 - **Content** opens the item preview and **Open Studio** launches the full builder.
-- **Fields** edits the item's structured values. **Eyebrow** is optional short text above a heading.
 - **Publishing** holds scheduling and the workflow actions available to the current user.
 - **Options** gives authorized authors access to the model and reusable template controls.
 
 From **Open Studio**, start with an empty canvas, add a block, or insert a pattern. The builder
-also opens authored templates and an existing item's own saved design. Use Content field blocks
-to show dynamic values where the design needs them. For example, an invoice under **Document**
-can use a custom layout without filling in a second article body or a list of document sections.
-Designing a document in Content does not create a business record or post a transaction.
+also opens authored templates and an existing item's own saved design. Select a block and use
+**Content source** in its inspector.
+
+- **Direct value** keeps the value in this block. Switching back to it copies the current linked value.
+- Select an existing compatible field to reuse the item's value. Editing that value updates every
+  block linked to it. **Edit value** opens the selected value's editor next to the canvas.
+- When you can change the type, **Add field** names a new field for this block and starts it
+  with the block's direct value. Studio chooses the field kind from the block input.
+  **Save new type version** asks for confirmation before updating the reusable layout and fields.
+  Other items stay on their existing version. To create a separate type instead, return to
+  **Options**, enter a template name and choose **Save as new type**. Then **Save item**
+  to store this item's values. Managed website pages and signed extension targets keep their
+  own data definitions and allow item edits only.
+
+**Dynamic content** in the Studio toolbar opens the item's values, including those that have no
+block yet. **Eyebrow** is optional short text above a heading. **Back to design** returns to the
+block inspector without saving or discarding any edits.
+
+For example, in **Document**, add a heading with a sample invoice number. Choose **Add field**,
+name it **Invoice number** and link a second heading to the same field. Both headings follow
+the same value. Designing a document in Content does not create a business record or post a transaction.
 
 The builder uses the installation's pinned Studio module and locally served fonts. The outline,
 block and pattern library, inspector, responsive canvas and undo history belong to the same
@@ -256,7 +272,7 @@ It shows text for rich content and available labels or identifiers for media and
 The local renderer does not fetch those resources or run authored markup. Use the authenticated
 preview after saving to inspect the actual PHP rendering of the accepted revision.
 
-Return from Studio to the same item to edit fields and publishing settings. Preview uses the
+Return from Studio to the same item for its title, alias and publishing settings. Preview uses the
 last saved item revision. Saving a reusable design leaves the item's values in its draft, so save
 the item before previewing those changes or submitting it for review.
 

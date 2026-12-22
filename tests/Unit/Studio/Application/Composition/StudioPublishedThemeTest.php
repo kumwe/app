@@ -73,6 +73,7 @@ final class StudioPublishedThemeTest extends TestCase
         $sources = [
             'src/Studio/Application/Composition/CanonicalStudioPublishedContentRenderer.php',
             'src/Studio/Application/Projection/ContentStudioProjector.php',
+            'src/Studio/Application/Projection/StudioBlockValue.php',
             'src/Studio/Application/Projection/StudioPageLinks.php',
             'src/Studio/Application/Projection/StudioPageProjection.php',
             'src/Studio/Application/Projection/StudioPageValues.php',
@@ -276,6 +277,7 @@ final class StudioPublishedThemeTest extends TestCase
         $renderers = [
             'Rendering/StudioLayoutBlockRenderer.php',
             'Rendering/StudioPageBlockRenderer.php',
+            'Projection/StudioBlockValue.php',
             'Projection/StudioPageLinks.php',
             'Projection/StudioPageProjection.php',
             'Projection/StudioPageValues.php',
@@ -324,13 +326,14 @@ final class StudioPublishedThemeTest extends TestCase
         $presentation['active_scheme'] = 'ocean';
         $otherPalette = $candidate->reference($site);
 
-        // Default-site locks from RC1, RC2, RC3 and the subsequent Vite 8.4.2 and 8.4.4 builds.
+        // Default-site locks from RC1–3, Vite 8.4.2 and 8.4.4, and the first Content workspace.
         $revisions = [
             'published-1b642d5ac2dba2bb23fcffb88b61952afc9802ba5da90c4848d3b3d57c0450f6',
             'published-fbaddf99e46367c82183313775ebfb0784102cf1d2012dbce5f5740f7f3d5ac2',
             'published-e3f32105c6e75b7647c4bdb9d8b0045d7ae06bb3bcfff94afbd1b89fcd4992c3',
             'published-c99177467f5eea99c0703fa2264bafcfcf582168034b9051463640b46921e32b',
             'published-8b4b09574173487b89bb3b2d67d5d34be650e03d0989ea903b27b2c37ba7433c',
+            'published-eb5e757d892d4e91348f3e4f6df38da1b049811ecea3686ef493a2a719653eb6',
         ];
         foreach ($revisions as $revision) {
             $lock = (object) ['id' => 'core.theme/site', 'version' => '1.0.0', 'revision' => $revision];

@@ -99,7 +99,12 @@ semantic versions, member limits, depth, forbidden property names, and canonical
 enter a projection. A binding appears in the model extension. Override values appear only in
 `entry.compositionOverrides`, and their host revision appears separately in the entry extension
 `kumwe.app/composition-override`, which also carries the pinned item layout's `blueprint` reference
-(`id`, `version`, `revision`) when one is set.
+(`id`, `version`, `revision`) when one is set. For reusable-type editing, the session carries
+this pin in its own extensions so promoting a layout can advance the pin independently of entry values.
+Authorized type editors work on a draft copy of the model at the same coordinates. Only a confirmed
+type save writes a successor. A single native rich-text document or media reference added in Studio
+uses a closed Content object schema. Media references are resolved against the current site, and
+the stored schema distinguishes structured values from existing Markdown and URL strings.
 
 This repository port deliberately contains reads only because AP-2 introduced projection rather than an authorized
 Content mutation use case. It must stay read-only. The contextual-authoring work adds purpose-specific PHP

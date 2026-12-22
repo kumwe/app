@@ -13409,6 +13409,51 @@
         <target>Comece com uma seção, um bloco ou um layout pronto.</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.back_to_design">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Back to design</source>
+        <target>Voltar ao design</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.direct_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Direct value</source>
+        <target>Valor direto</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.value_source">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Content source</source>
+        <target>Fonte do conteúdo</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.edit_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit value</source>
+        <target>Editar valor</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.dynamic_save_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the new field and layout as a reusable type or version first. Then save this item and its values.</source>
+        <target>Salve primeiro o novo campo e o layout como um tipo reutilizável ou uma nova versão do tipo. Depois, salve este item e seus valores.</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.studio_pattern_invoice">
       <notes>
         <note category="context">Kumwe Content editor and Studio workspace.</note>

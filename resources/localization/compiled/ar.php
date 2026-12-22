@@ -1,7 +1,7 @@
 <?php
 
 /**
- * Compiled interface message catalogue for ar, carrying 2974 messages.
+ * Compiled interface message catalogue for ar, carrying 2979 messages.
  *
  * Generated from ar.xlf by `composer translation:compile`. Do not edit: the build
  * compares these bytes against a fresh compilation and fails when they differ. Author the
@@ -1254,6 +1254,7 @@ return [
     'core.administrator.content_form.another_save_changed_this_item_after' => 'غيّر حفظ آخر هذا العنصر بعد أن فتحته، لذا لم يُكتب أي شيء أرسلته وبقي الإصدار الأحدث دون مساس. لقد أنشأت هذا النموذج استنادًا إلى الإصدار {expected_version}؛ والعنصر المحفوظ الآن في الإصدار {current_version}.',
     'core.administrator.content_form.authoring' => 'التأليف',
     'core.administrator.content_form.back_to_content' => 'العودة إلى المحتوى',
+    'core.administrator.content_form.back_to_design' => 'العودة إلى التصميم',
     'core.administrator.content_form.blank_explain' => 'احفظ التصميم أولًا كنوع قابل لإعادة الاستخدام، ثم احفظ العنصر.',
     'core.administrator.content_form.changes_are_saved_when_you_submit' => 'تُحفظ التغييرات عند إرسال هذا النموذج.',
     'core.administrator.content_form.changing_the_type_changes_the_fields' => 'يؤدي تغيير النوع إلى تغيير الحقول المتاحة لهذا العنصر.',
@@ -1271,9 +1272,12 @@ return [
     'core.administrator.content_form.create_content' => 'إنشاء محتوى',
     'core.administrator.content_form.create_draft' => 'إنشاء مسودة',
     'core.administrator.content_form.design_help' => 'ابدأ بقسم أو كتلة أو تخطيط جاهز.',
+    'core.administrator.content_form.direct_value' => 'قيمة مباشرة',
     'core.administrator.content_form.discard_unsaved_studio_changes' => 'هل تريد تجاهل تغييرات Studio غير المحفوظة والعودة؟',
+    'core.administrator.content_form.dynamic_save_help' => 'احفظ الحقل الجديد والتخطيط أولًا كنوع أو إصدار قابل لإعادة الاستخدام. ثم احفظ هذا العنصر وقيمه.',
     'core.administrator.content_form.edit_content' => 'تعديل المحتوى',
     'core.administrator.content_form.edit_title' => 'تعديل {title}',
+    'core.administrator.content_form.edit_value' => 'تعديل القيمة',
     'core.administrator.content_form.eyebrow_help' => 'Eyebrow هو سطر قصير اختياري فوق العنوان الرئيسي.',
     'core.administrator.content_form.filter_media' => 'تصفية الوسائط',
     'core.administrator.content_form.leave_these_fields_empty_to_publish' => 'اترك هذه الحقول فارغة للنشر فورًا عندما يصل سير العمل إلى حالة عامة.',
@@ -1356,6 +1360,7 @@ return [
     'core.administrator.content_form.use_the_page_builder' => 'استخدام منشئ الصفحات',
     'core.administrator.content_form.use_the_structured_form' => 'استخدام النموذج المهيكل',
     'core.administrator.content_form.used_as_until_a_menu_path' => 'يُستخدم كـ ‎/{value}‎ إلى أن يصبح مسار قائمة هو المسار القياسي.',
+    'core.administrator.content_form.value_source' => 'مصدر المحتوى',
     'core.administrator.content_form.view_page' => 'عرض الصفحة',
     'core.administrator.content_form.workflow_state' => 'حالة سير العمل',
     'core.administrator.content_list.active' => 'نشط',

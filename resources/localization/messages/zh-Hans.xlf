@@ -13409,6 +13409,51 @@
         <target>从分区、区块或现成布局开始。</target>
       </segment>
     </unit>
+    <unit id="core.administrator.content_form.back_to_design">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Back to design</source>
+        <target>返回设计</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.direct_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Direct value</source>
+        <target>直接值</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.value_source">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Content source</source>
+        <target>内容来源</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.edit_value">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Edit value</source>
+        <target>编辑值</target>
+      </segment>
+    </unit>
+    <unit id="core.administrator.content_form.dynamic_save_help">
+      <notes>
+        <note category="context">Kumwe Content editor and Studio workspace.</note>
+      </notes>
+      <segment>
+        <source>Save the new field and layout as a reusable type or version first. Then save this item and its values.</source>
+        <target>请先将新字段和布局保存为可重复使用的类型或该类型的新版本，然后保存此条目及其各项值。</target>
+      </segment>
+    </unit>
     <unit id="core.administrator.content_form.studio_pattern_invoice">
       <notes>
         <note category="context">Kumwe Content editor and Studio workspace.</note>
