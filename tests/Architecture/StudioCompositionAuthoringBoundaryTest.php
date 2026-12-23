@@ -113,6 +113,8 @@ final class StudioCompositionAuthoringBoundaryTest extends TestCase
     {
         $main = $this->contents('assets/administrator/main.ts');
         $surface = $this->contents('assets/administrator/components/studio-composition.ts');
+        $canvas = $this->contents('assets/administrator/components/studio-canvas.ts');
+        $frame = $this->contents('assets/administrator/components/studio-preview-frame.ts');
         $adapter = $this->contents('assets/administrator/components/studio-host-adapter.ts');
         $contributions = $this->contents('assets/administrator/components/studio-contributions.ts');
         $template = $this->contents('templates/administrator/studio-composition.twig');
@@ -127,9 +129,14 @@ final class StudioCompositionAuthoringBoundaryTest extends TestCase
         self::assertStringContainsString('shell.markSaved(accepted.revision, acceptedStateVersion)', $surface);
         self::assertStringContainsString('await shell.updateComplete', $surface);
         self::assertStringContainsString('if (handle.session.dirty)', $surface);
-        self::assertStringContainsString('location.pathname !== url.pathname', $surface);
+        foreach ([$surface, $canvas] as $editor) {
+            self::assertStringContainsString("from './studio-preview-frame'", $editor);
+            self::assertStringContainsString('await loadPreviewFrame(', $editor);
+            self::assertStringContainsString('measurePreviewFrame(', $editor);
+        }
+        self::assertStringContainsString('location.pathname !== url.pathname', $frame);
         self::assertStringContainsString('shell.refreshPreviewGeometry()', $surface);
-        self::assertStringContainsString('element.getClientRects()', $surface);
+        self::assertStringContainsString('element.getClientRects()', $frame);
         self::assertStringContainsString('const sequence = documentSequence;', $surface);
         self::assertStringContainsString('createStagingPreviewFrame(activeFrame)', $surface);
         self::assertStringContainsString('const attempts = new Set<PreviewRenderAttempt>()', $surface);
