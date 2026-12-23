@@ -50,8 +50,8 @@ stops the boot, because a typo must not silently select a default.
 
 Retain the migration ledger and data. The reset above applies only to unsupported pre-alpha snapshots.
 Reopen Studio after cutover because live sessions are bound to the application release. The built-in
-theme keeps saved Blueprints usable across binary-only upgrades. The reviewed Studio beta.25 build
-recognises stock theme locks from RC1, RC2, RC3, Vite 8.4.2, Vite 8.4.4 and Studio beta.22.
+theme keeps saved Blueprints usable across binary-only upgrades. The reviewed Studio beta.26 build
+recognises stock theme locks from RC1, RC2, RC3, Vite 8.4.2, Vite 8.4.4 and the Studio beta.22 and beta.25 builds.
 This requires the same site presentation and the reviewed renderer, page projections, templates and
 public assets. Custom builds cannot inherit an earlier lock by reusing its release label. Signed
 extension themes still require their exact trusted package coordinate.

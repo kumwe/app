@@ -242,8 +242,8 @@ export function connectContentEditor(host: EditorHost) {
     preview.scrollIntoView({ block: 'nearest' });
   };
   control('[data-item-preview]').addEventListener('click', showPreview);
-  frame.addEventListener('load', () => {
-    print.hidden = !frame.contentDocument?.body.hasAttribute('data-studio-document') || dirty();
+  frame.addEventListener('studio-preview-state', () => {
+    print.hidden = frame.hidden || !frame.contentDocument?.body.hasAttribute('data-studio-document') || dirty();
   });
   print.addEventListener('click', () => {
     if (!dirty() && !frame.hidden) frame.contentWindow?.print();

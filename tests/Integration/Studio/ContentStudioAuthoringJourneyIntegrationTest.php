@@ -53,6 +53,7 @@ use Kumwe\App\Studio\Application\Host\StudioProducerRequestAuthority;
 use Kumwe\App\Studio\Application\Preview\ContentStudioPreviewBindingSource;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingSource;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewHostPort;
+use Kumwe\App\Studio\Application\Preview\StudioPreviewRefused;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewTransportGuard;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
 use Kumwe\App\Media\Application\MediaService;
@@ -154,9 +155,11 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         $content = self::service($container, ContentService::class);
         $targets = self::service($container, ContentStudioAuthoringTargetResolver::class);
         $projection = self::service($container, StudioContentProjectionService::class);
+        $authoring = self::service($container, ContentStudioAuthoringService::class);
+        $sessions = self::service($container, StudioHostSessionAuthority::class);
         foreach (['article', 'document', 'faq', 'guide', 'landing', 'page', 'reference'] as $handle) {
             $type = $models->contentType($context, $handle);
-            [$create, $send] = self::mounted($container, $context, $targets->create($context, $type));
+            [$create, $send, $key] = self::mounted($container, $context, $targets->create($context, $type));
             self::assertSame('draft', $create->state->model->status, $handle);
             self::assertEquals($create->type->model, $create->state->blueprint->model, $handle);
             $layout = self::clone($create->state->blueprint);
@@ -178,6 +181,12 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             ]];
             $draft = self::itemDraft($create, $layout);
             $draft->entry->values->title = 'Studio ' . $type->name;
+            $canvas = $authoring->previewDraft($context, $sessions->resolve($context, $key), (object) [
+                'model' => $create->state->model, 'blueprint' => $layout, 'entry' => $draft->entry,
+            ]);
+            self::assertNull($canvas->record, $handle);
+            self::assertEquals($layout, $canvas->draft->document(), $handle);
+            self::assertSame($draft->entry->values->title, $canvas->values->entry()->title, $handle);
             $draft->entry->values->slug = $handle . '-' . bin2hex(random_bytes(5));
             $draft->entry->extensions = (object) ['kumwe.app/publication' => (object) [
                 'publish_at' => '2020-01-01T07:15',
@@ -427,6 +436,13 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $snapshot->capabilities->saveOutcomes,
         );
         self::assertSame('draft', $snapshot->state->model->status);
+        $blank = self::service($container, ContentStudioAuthoringService::class)->previewDraft(
+            $context,
+            self::service($container, StudioHostSessionAuthority::class)->resolve($context, $resourceContext->key),
+            self::canvasDraft($snapshot),
+        );
+        self::assertNull($blank->record);
+        self::assertEquals($snapshot->state->blueprint, $blank->draft->document());
         $blankItem = self::respond(
             $hosts,
             $context,
@@ -1508,7 +1524,7 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             '/administrator/studio/ports/preview/render',
             $deployment->transport->routing->endpoints->{'preview/render'},
         );
-        self::assertFalse($deployment->session->preview->enabled);
+        self::assertTrue($deployment->session->preview->enabled);
 
         $dispatch = self::dispatcher($hosts, $context, $key, $generation);
         $resourceContext = $deployment->session->resourceContext;
@@ -1562,6 +1578,47 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         // The values behind the opaque context are the stored item's own, never a substituted entry.
         $resolved = $authority->resolve($context, $key);
         $values = $bindings->resolve($context, $resolved, new StudioPreviewDraft($host->siteId, $blueprint));
+        $authoring = self::service($container, ContentStudioAuthoringService::class);
+        $working = self::canvasDraft($saved->session);
+        $working->entry->values->title = 'An unsaved heading';
+        $canvas = $authoring->previewDraft($context, $resolved, $working);
+        self::assertSame('An unsaved heading', $canvas->values->entry()->title);
+        self::assertSame('Preview journey page', $canvas->record?->entry->title());
+        foreach (['studio.permission/read', 'studio.permission/edit-content'] as $permission) {
+            $restricted = new StudioHostSessionSnapshot(
+                $resolved->session,
+                array_values(array_diff($resolved->permissions, [$permission])),
+                $resolved->generation,
+                $resolved->modeAllowed,
+                $resolved->canPublish,
+                $resolved->canUnpublish,
+            );
+            try {
+                $authoring->previewDraft($context, $restricted, $working);
+                self::fail('Rendering unsaved values requires ' . $permission);
+            } catch (StudioPreviewRefused $failure) {
+                self::assertSame('forbidden', $failure->category);
+            }
+        }
+        $foreign = self::clone($working);
+        $foreign->entry->id = 'content-entry:xxxxxxxx';
+        $missing = self::clone($working);
+        $missing->entry->values->undisclosed = 'Other value';
+        $untrusted = self::clone($working);
+        $untrusted->blueprint->dependencyLock->theme->revision = 'another-theme';
+        foreach ([$foreign, $missing, $untrusted] as $refused) {
+            try {
+                $authoring->previewDraft($context, $resolved, $refused);
+                self::fail('A cross-item, unknown field or substituted theme draft must be refused.');
+            } catch (StudioPreviewRefused $failure) {
+                self::assertContains($failure->category, ['conflict', 'validation-failed']);
+            }
+        }
+        self::assertSame('Preview journey page', $bindings->resolve(
+            $context,
+            $resolved,
+            new StudioPreviewDraft($host->siteId, $blueprint),
+        )->entry()->title);
         self::assertSame('Preview journey page', $values->entry()->title ?? null);
         self::assertSame(
             'Rendered through the authenticated preview channel.',
@@ -2092,6 +2149,12 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             self::assertSame($namespace . '/product', $created->resourceContext->resource->type);
             self::assertSame(['save-item'], $created->capabilities->saveOutcomes);
             self::assertSame('published', $created->state->model->status);
+            $canvas = self::service($active, ContentStudioAuthoringService::class)->previewDraft(
+                $context,
+                self::service($active, StudioHostSessionAuthority::class)->resolve($context, $key),
+                self::canvasDraft($created),
+            );
+            self::assertEquals($created->state->blueprint, $canvas->draft->document());
             self::assertEquals($core->target->coreLayout, $created->target->coreLayout);
             self::assertSame([], $created->state->blueprint->roots);
             self::assertContains($adapter, array_column($deployment->contributions->payloads, 'id'));
@@ -3488,6 +3551,15 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
                 ]],
             ];
         }
+        $authoring = self::service($container, ContentStudioAuthoringService::class);
+        $authority = self::service($container, StudioHostSessionAuthority::class);
+        $key = $blank->resourceContext->key;
+        $working = self::canvasDraft($blank);
+        $working->model = $model;
+        $working->blueprint = $layout;
+        $working->entry->values->data_photo = null;
+        $pending = $authoring->previewDraft($context, $authority->resolve($context, $key), $working);
+        self::assertEquals($layout, $pending->draft->document());
         $created = self::saved($send, $blank->sessionId, $blank->state->coordinates, (object) [
             'outcome' => 'save-as-new-type',
             'label' => (object) [
@@ -3520,11 +3592,22 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             'accessibility' => (object) ['mode' => 'informative', 'altText' => 'Site logo'],
             'focalPoint' => (object) ['x' => 0.2, 'y' => 0.8],
         ];
+        $advanced = $authority->resolve($context, $key);
+        $working = self::canvasDraft($session);
+        $working->entry = $draft->entry;
+        self::assertEquals($values, $authoring->previewDraft($context, $advanced, $working)->values->entry());
         $invalid = self::clone($draft);
         $invalid->entry->values->data_prose->content[0]->type = 'untrusted';
         $stale = self::clone($draft);
         $stale->entry->values->data_photo->assetRevision = 'sha256-' . str_repeat('0', 64);
         foreach ([$invalid, $stale] as $refused) {
+            $working->entry = $refused->entry;
+            try {
+                $authoring->previewDraft($context, $advanced, $working);
+                self::fail('A malformed document or stale asset must not reach the canvas.');
+            } catch (StudioPreviewRefused $failure) {
+                self::assertSame('validation-failed', $failure->category);
+            }
             $response = self::refusedSave($container, $context, $blank, $created, $refused);
             self::assertSame('validation-failed', $response->refusalCategory, $response->body);
         }
@@ -3637,6 +3720,24 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
         ], true);
 
         return [$snapshot, $dispatch, $key, $generation, $deployment, $resolution];
+    }
+
+    /**
+     * Copy only the three editor documents that may contribute to a live render.
+     *
+     * @param   stdClass  $session  Latest contextual authoring session.
+     *
+     * @return  stdClass  Detached working copy.
+     *
+     * @since   2.0.0
+     */
+    private static function canvasDraft(stdClass $session): stdClass
+    {
+        return self::clone((object) [
+            'blueprint' => $session->state->blueprint,
+            'model' => $session->state->model,
+            'entry' => $session->state->entry,
+        ]);
     }
 
     /**

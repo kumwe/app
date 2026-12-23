@@ -138,10 +138,10 @@ final class HostedContentStudioAuthoringConfigurationProviderTest extends TestCa
         self::assertSame(ContentStudioAuthoringDocuments::draftEntryId($key), $session->resourceContext->resource->id);
         self::assertSame('blueprint', $session->mode);
         self::assertSame('hybrid', $session->composite);
-        self::assertFalse($session->preview->enabled);
+        self::assertTrue($session->preview->enabled);
         self::assertContains('studio.permission/save', $session->permissions);
         // The host-owned preview surface addresses the origin-pinned channel through the session's own
-        // qualified extension; the in-shell preview stays disabled for the pinned hosted runtime.
+        // qualified extension. Both render surfaces use the same ordered channel.
         $guard = new StudioPreviewTransportGuard(
             'https://kumwe.test',
             $this->createStub(StudioPreviewSequenceRepository::class),

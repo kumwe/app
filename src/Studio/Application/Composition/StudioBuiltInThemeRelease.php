@@ -20,7 +20,7 @@ final readonly class StudioBuiltInThemeRelease
      * @var    string
      * @since  2.0.0
      */
-    private const string REVIEWED_REVISION = 'a630a8c373024c20e71225c55b304e2ea4d3e1deba4fef3d3e6a5cc73e6fd5a6';
+    private const string REVIEWED_REVISION = '0903de82a73d7c08438544dd50fb334d35e46c57a65f3b83d9e8a881ac0462a7';
 
     /**
      * Earlier stock builds of the hosted layouts, before applying site settings. Studio pages
@@ -31,6 +31,7 @@ final readonly class StudioBuiltInThemeRelease
      * @since  2.0.0
      */
     private const array HOSTED_REVISIONS = [
+        'a630a8c373024c20e71225c55b304e2ea4d3e1deba4fef3d3e6a5cc73e6fd5a6', // Dynamic content
         '5e213ee01e63b99505af07d1c9a0d9bcfaed6576149f426569404fe69938d3b9', // Content workspace
         'be35481e9bf7836e4e793bc56c6c035696ea2f93d4da292cea67dcf552694d0c', // Studio beta.25
         '036fbd8b21b0f78bf5634a3b3de45c85e83886ab5a2080f2fbca3b899d5ef9c8', // Studio beta.22

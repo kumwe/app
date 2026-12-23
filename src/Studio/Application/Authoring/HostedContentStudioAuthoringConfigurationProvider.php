@@ -86,10 +86,8 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
      *
      * The contextual shell needs the seven authoring operations; resource search, media browsing and
      * the localized message catalogue are read-only services the same session already authorizes. The
-     * authenticated preview channel is advertised for the host-owned preview surface beside the shell:
-     * the pinned Studio hosted runtime refuses an enabled in-shell preview until its preview port can
-     * stage the complete draft, so `session.preview.enabled` stays false while the two preview
-     * operations remain routed. Media upload, external import, recovery and the artifact lifecycle stay
+     * preview port serves the contextual draft canvas and saved item preview on the same
+     * ordered channel. Media upload, external import, recovery and the artifact lifecycle stay
      * unadvertised: Studio requires precompiled grant transfers or feature flags for them that a hosted
      * mount does not supply.
      *
@@ -444,7 +442,7 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             'limits' => (object) self::LIMITS,
             'features' => (object) self::FEATURES,
             'preview' => (object) [
-                'enabled' => false,
+                'enabled' => true,
                 'sameOriginRequired' => true,
                 'allowApproximateRenderer' => false,
             ],

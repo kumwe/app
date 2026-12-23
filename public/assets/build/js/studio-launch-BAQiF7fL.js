@@ -1,6 +1,331 @@
-import { K as projectBlueprintFieldBindings, i as permittedCommandTypes, t as computePreviewDraftDigest } from "./preview-identity-B6Y_yJD5.js";
+import { a as previewMarkerElement, c as PreviewHost, f as permittedCommandTypes, i as measurePreviewFrame, l as PreviewClient, n as loadPreviewFrame, o as throwIfAborted, r as localPreviewBridge, s as computePreviewDraftDigest, tt as projectBlueprintFieldBindings } from "./studio-preview-frame-BE8cs7lo.js";
 import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-CmWMPq0s.js";
+import { n as suggestAlias } from "./administrator-3onsqjWH.js";
+// assets/administrator/components/studio-canvas.ts
+/**
+* Both Content and Studio use the same authenticated session and two monotonic sequences.
+* Complete each render and its one-use navigation together. Dropping an in-flight navigation
+* could otherwise leave a gap in the server's document sequence or supersede a saved preview.
+*/
+var ContentPreviewChannel = class {
+	session;
+	channel;
+	sequence = 0;
+	documentSequence = 0;
+	tail = Promise.resolve();
+	attachments = /* @__PURE__ */ new Map();
+	constructor(session, channel) {
+		this.session = session;
+		this.channel = channel;
+	}
+	headers() {
+		return {
+			"X-Kumwe-Studio-Preview-Channel": this.channel.channelId,
+			"X-Kumwe-Studio-Preview-Source": this.channel.sourceId,
+			"X-Kumwe-Studio-Preview-Sequence": String(this.sequence++)
+		};
+	}
+	ordered(operation) {
+		const result = this.tail.then(operation);
+		this.tail = result.then(() => void 0, () => void 0);
+		return result;
+	}
+	documentUrl(requestId) {
+		const url = new URL(this.channel.documentPath, this.channel.origin);
+		url.search = new URLSearchParams({
+			channel: this.channel.channelId,
+			context: this.session.resourceContext.key,
+			generation: this.session.sessionGeneration,
+			render: requestId,
+			sequence: String(this.documentSequence++),
+			source: this.channel.sourceId
+		}).toString();
+		return url;
+	}
+	/** Augment only the exact preview call issued through Studio's configured HTTP adapter. */
+	transport(input, init) {
+		if (typeof init?.body !== "string" || !this.attachments.size) return void 0;
+		const request = JSON.parse(init.body);
+		const context = request.context;
+		const attachment = this.attachments.get(context.requestId);
+		if (!attachment) return void 0;
+		this.attachments.delete(context.requestId);
+		if (context.operationId === "studio.operation/preview.render") request.arguments["kumwe.app/canvas"] = attachment;
+		const body = JSON.stringify(request);
+		const headers = new Headers(init.headers);
+		const sequence = this.sequence;
+		for (const [key, value] of Object.entries(this.headers())) headers.set(key, value);
+		const deadline = AbortSignal.timeout(2e4);
+		const signal = init.signal ? AbortSignal.any([init.signal, deadline]) : deadline;
+		return fetch(input, {
+			...init,
+			headers,
+			body,
+			signal,
+			mode: "same-origin"
+		}).then((response) => {
+			if (response.status === 413 && response.headers.get("content-type")?.startsWith("application/problem+json") && this.sequence === sequence + 1) this.sequence = sequence;
+			return response;
+		});
+	}
+	async send(operation, attachment, send) {
+		const requestId = `canvas/${crypto.randomUUID()}`;
+		this.attachments.set(requestId, attachment);
+		try {
+			return await send({
+				operationId: `studio.operation/preview.${operation}`,
+				protocolVersion: this.session.protocolVersion,
+				requestId,
+				locale: this.session.locale.resolved,
+				resourceContextKey: this.session.resourceContext.key,
+				sessionGeneration: this.session.sessionGeneration
+			});
+		} finally {
+			this.attachments.delete(requestId);
+		}
+	}
+};
+/** A real responsive viewport. Only the frame is scaled, never the page's layout or its fonts. */
+function canvasSurface(shell, title) {
+	const holder = document.createElement("div");
+	holder.slot = "preview";
+	holder.style.display = "block";
+	holder.style.position = "relative";
+	holder.style.overflow = "hidden";
+	shell.append(holder);
+	let active;
+	let width = 0;
+	let scale = 1;
+	let offset = 0;
+	let animation;
+	const layout = () => {
+		const page = active?.contentDocument;
+		if (!active || !page?.body || !holder.clientWidth) return;
+		const available = holder.clientWidth;
+		scale = Math.min(1, available / width);
+		offset = (available - scale * width) / 2;
+		const height = Math.max(320, Math.ceil(page.body.getBoundingClientRect().height));
+		active.style.height = `${height}px`;
+		active.style.left = `${offset}px`;
+		active.style.transform = `scale(${scale})`;
+		holder.style.height = `${Math.ceil(height * scale)}px`;
+	};
+	const refresh = () => {
+		if (animation !== void 0) return;
+		animation = requestAnimationFrame(() => {
+			animation = void 0;
+			layout();
+			shell.blueprintElement?.refreshPreviewGeometry();
+		});
+	};
+	const resize = new ResizeObserver(refresh);
+	resize.observe(holder);
+	const load = async (url, result, viewport, signal) => {
+		const frame = document.createElement("iframe");
+		frame.setAttribute("sandbox", "allow-same-origin");
+		frame.title = title;
+		frame.tabIndex = -1;
+		frame.hidden = true;
+		const nextWidth = shell.viewports?.find((v) => v.id === viewport)?.previewWidth;
+		if (!nextWidth) throw new Error("Unrecognized Studio viewport.");
+		frame.width = String(nextWidth);
+		frame.height = "900";
+		frame.style.position = "absolute";
+		frame.style.top = "0";
+		frame.style.maxWidth = "none";
+		frame.style.border = "0";
+		frame.style.transformOrigin = "top left";
+		holder.append(frame);
+		try {
+			await loadPreviewFrame(frame, url, result, signal, true);
+			throwIfAborted(signal);
+			const doc = frame.contentDocument;
+			if (!doc?.body || !doc.querySelector("link[data-studio-composition]")?.sheet) throw new Error("The website stylesheet did not load.");
+			const prevent = (event) => event.preventDefault();
+			for (const event of [
+				"submit",
+				"auxclick",
+				"dragstart"
+			]) doc.addEventListener(event, prevent, true);
+			doc.addEventListener("click", (event) => {
+				const target = event.target;
+				if (target?.closest?.("a,button,input,form")) event.preventDefault();
+				const marker = target?.closest?.("[data-studio-preview-marker]")?.getAttribute("data-studio-preview-marker");
+				if (marker && frame === active && result.markerMap[marker]) surface.activate(marker);
+			}, true);
+			frame.hidden = false;
+			frame.style.visibility = "hidden";
+			doc.body.getBoundingClientRect();
+			const fonts = doc.fonts.ready.then(() => {
+				if (active === frame) refresh();
+			});
+			await Promise.race([fonts, new Promise((resolve) => window.setTimeout(resolve, 2e3))]);
+			throwIfAborted(signal);
+			const main = doc.querySelector("main.site-main");
+			if (main) main.style.minHeight = getComputedStyle(main).minHeight;
+			doc.body.style.minHeight = getComputedStyle(doc.body).minHeight;
+			doc.documentElement.style.overflow = "hidden";
+			if (active) {
+				if (active.contentDocument?.body) resize.unobserve(active.contentDocument.body);
+				active.remove();
+			}
+			active = frame;
+			width = nextWidth;
+			frame.dataset.studioCanvas = "";
+			frame.style.visibility = "visible";
+			resize.observe(doc.body);
+			layout();
+			refresh();
+		} catch (error) {
+			frame.remove();
+			throw error;
+		}
+	};
+	const surface = {
+		load,
+		activate: (_marker) => void 0,
+		reveal(marker) {
+			const element = active && previewMarkerElement(active, marker);
+			if (!element || !active) return;
+			const rect = element.getBoundingClientRect();
+			const bounds = active.getBoundingClientRect();
+			const pane = shell.blueprintElement?.shadowRoot?.querySelector("main.canvas");
+			if (pane) {
+				const top = bounds.top + rect.top * scale;
+				const area = pane.getBoundingClientRect();
+				if (top < area.top || top + rect.height * scale > area.bottom) pane.scrollBy({
+					top: top - area.top - 80,
+					behavior: "instant"
+				});
+			}
+		},
+		async measure(markers, signal) {
+			if (!active) throw new Error("The Studio canvas is unavailable.");
+			layout();
+			const measured = await measurePreviewFrame(active, markers, signal);
+			for (const fragments of Object.values(measured.rects)) for (const rect of fragments) {
+				rect.x = rect.x * scale + offset;
+				rect.y *= scale;
+				rect.width *= scale;
+				rect.height *= scale;
+			}
+			measured.viewport.width = holder.clientWidth || width;
+			measured.viewport.height = holder.clientHeight || Math.ceil(measured.viewport.height * scale);
+			return measured;
+		},
+		dispose() {
+			resize.disconnect();
+			if (animation !== void 0) cancelAnimationFrame(animation);
+			holder.remove();
+		}
+	};
+	return surface;
+}
+/** Bind one hosted editor to a script-free, same-origin document and its measured block markers. */
+function bindContentCanvas(shell, port, connection, title) {
+	const { channel, session } = connection;
+	const bridge = localPreviewBridge(channel.origin);
+	const shared = {
+		channelId: channel.channelId,
+		sessionGeneration: session.sessionGeneration,
+		targetOrigin: channel.origin
+	};
+	const client = new PreviewClient({
+		...shared,
+		timeoutMilliseconds: 3e4,
+		source: bridge.clientSource,
+		target: bridge.hostTarget
+	});
+	const surface = canvasSurface(shell, title);
+	let staged;
+	let current;
+	let unclaimedDigest;
+	const render = async (payload, signal) => {
+		const attempt = staged;
+		if (!attempt || attempt.digest !== payload.draftDigest) throw new Error("No matching Studio draft.");
+		return connection.ordered(async () => {
+			throwIfAborted(attempt.signal);
+			throwIfAborted(signal);
+			unclaimedDigest = payload.draftDigest;
+			const result = (await connection.send("render", attempt.input, (context) => port.render(payload, context))).value;
+			throwIfAborted(attempt.signal);
+			throwIfAborted(signal);
+			if (result.requestId !== payload.requestId || result.draftDigest !== payload.draftDigest) throw new Error("The preview does not match the current draft.");
+			const pending = AbortSignal.any([attempt.signal, signal]);
+			await surface.load(connection.documentUrl(payload.requestId), result, payload.viewport, pending);
+			throwIfAborted(pending);
+			unclaimedDigest = void 0;
+			current = result;
+			return result;
+		});
+	};
+	const host = new PreviewHost({
+		...shared,
+		source: bridge.hostSource,
+		target: bridge.clientTarget,
+		renderer: "core.renderer/layout",
+		viewports: [
+			"compact",
+			"medium",
+			"expanded"
+		],
+		render,
+		measure: surface.measure
+	});
+	surface.activate = (marker) => {
+		if (current?.markerMap[marker]) host.announceActivation({
+			interaction: "activate",
+			marker
+		});
+	};
+	host.onSelect(({ nodeId, reveal }) => {
+		if (!reveal || !current) return;
+		const marker = Object.keys(current.markerMap).find((key) => current?.markerMap[key] === nodeId);
+		if (marker) surface.reveal(marker);
+	});
+	host.onDispose(({ draftDigest }) => {
+		current = void 0;
+		if (draftDigest && draftDigest === unclaimedDigest) {
+			unclaimedDigest = void 0;
+			connection.ordered(() => connection.send("cancel", {}, (context) => port.cancel(draftDigest, context))).catch(() => void 0);
+		}
+	});
+	shell.addController({ hostDisconnected() {
+		host.dispose();
+		surface.dispose();
+	} });
+	host.announce();
+	return {
+		client,
+		editByDefault: true,
+		async stage(blueprint, { signal }) {
+			const snapshot = shell.snapshot;
+			const { siteDesign } = shell;
+			if (!snapshot) throw new Error("No live Content editor.");
+			const { model, entry } = snapshot.state;
+			const input = {
+				state: {
+					blueprint,
+					model,
+					entry
+				},
+				...siteDesign?.dirty ? { website: siteDesign.style } : {}
+			};
+			const digest = await computePreviewDraftDigest(blueprint);
+			throwIfAborted(signal);
+			staged = {
+				digest,
+				input,
+				signal
+			};
+			return {
+				artifactId: blueprint.id,
+				draftDigest: digest,
+				draftRevision: blueprint.revision
+			};
+		}
+	};
+}
 // assets/administrator/components/studio-workspace-styles.ts
 var workspaceStyles = i`
 :host([data-item-builder]) :is(.contextual-mode-tabs, .dirty-summary small, .content-panel .model-fields,
@@ -1167,8 +1492,8 @@ function connectContentEditor(host) {
 		preview.scrollIntoView({ block: "nearest" });
 	};
 	control("[data-item-preview]").addEventListener("click", showPreview);
-	frame.addEventListener("load", () => {
-		print.hidden = !frame.contentDocument?.body.hasAttribute("data-studio-document") || dirty();
+	frame.addEventListener("studio-preview-state", () => {
+		print.hidden = frame.hidden || !frame.contentDocument?.body.hasAttribute("data-studio-document") || dirty();
 	});
 	print.addEventListener("click", () => {
 		if (!dirty() && !frame.hidden) frame.contentWindow?.print();
@@ -1272,7 +1597,7 @@ var STUDIO_ELEMENT_SELECTOR = "kumwe-studio-hosted-start, kumwe-studio-contextua
 var MESSAGE_NAMESPACES = ["studio.shell", "studio.contextual"];
 /** The qualified `session.extensions` member PHP carries the preview channel coordinates in. */
 var PREVIEW_EXTENSION = "kumwe.app/preview";
-/** Prefix of a Blueprint that exists only in the browser session and cannot be previewed yet. */
+/** Prefix of a Blueprint that exists only in the browser session and has no saved preview. */
 var DRAFT_BLUEPRINT_PREFIX = "content-blueprint:draft/";
 function isStudioBrowserModule(candidate) {
 	return typeof candidate === "object" && candidate !== null && "StudioSiteDesign" in candidate && typeof candidate.StudioSiteDesign === "function" && typeof candidate.mountStudio === "function" && typeof candidate.parseStudioDeploymentConfiguration === "function" && typeof candidate.StudioAuthoringControlRegistry === "function";
@@ -1300,7 +1625,6 @@ var HostPortClient = class {
 	session;
 	endpoints;
 	csrf;
-	previewSequence = 0;
 	constructor(session, endpoints, csrf) {
 		this.session = session;
 		this.endpoints = endpoints;
@@ -1320,12 +1644,7 @@ var HostPortClient = class {
 			"content-type": "application/json",
 			[csrf.headerName]: csrf.token
 		};
-		if (preview !== void 0) {
-			headers["X-Kumwe-Studio-Preview-Channel"] = preview.channelId;
-			headers["X-Kumwe-Studio-Preview-Source"] = preview.sourceId;
-			headers["X-Kumwe-Studio-Preview-Sequence"] = String(this.previewSequence);
-			this.previewSequence += 1;
-		}
+		if (preview) Object.assign(headers, preview.headers());
 		const response = await fetch(endpoint, {
 			body: JSON.stringify({
 				arguments: args,
@@ -1342,7 +1661,8 @@ var HostPortClient = class {
 			headers,
 			method: "POST",
 			mode: "same-origin",
-			redirect: "error"
+			redirect: "error",
+			signal: preview ? AbortSignal.timeout(2e4) : void 0
 		});
 		let body;
 		try {
@@ -1429,13 +1749,8 @@ async function shellMessages(client) {
 	return messages;
 }
 /**
-* The host-owned authenticated preview beside the shell.
-*
-* It renders the item's last accepted composition through the origin-pinned, replay-resistant
-* preview channel and loads the single-use document into a same-origin frame, validating that the
-* frame really shows that document before revealing it. The pinned Studio hosted runtime cannot
-* stage the live draft for its in-shell preview, so this surface deliberately previews accepted
-* revisions only: unsaved work is named as such rather than rendered from the browser's own state.
+* Content's separate saved-revision preview. Printing and publication continue to read
+* the accepted item, never a pending canvas render.
 */
 function setupPreview(region, shell, client, channel) {
 	const button = region.querySelector("[data-studio-preview-action]");
@@ -1452,11 +1767,11 @@ function setupPreview(region, shell, client, channel) {
 		stale: status.dataset.messageStale ?? "The item changed since this preview; preview it again.",
 		unsaved: status.dataset.messageUnsaved ?? "Save the item before previewing it."
 	};
-	let documentSequence = 0;
 	let generation = 0;
 	const setState = (state, text) => {
 		status.dataset.studioPreviewState = state;
 		status.textContent = text;
+		frame.dispatchEvent(new Event("studio-preview-state"));
 	};
 	button.hidden = false;
 	setState("idle", "");
@@ -1472,26 +1787,20 @@ function setupPreview(region, shell, client, channel) {
 		frame.hidden = true;
 		setState("rendering", messages.rendering);
 		try {
-			const requestId = `requests/preview-${crypto.randomUUID()}`;
-			const markers = (await client.call("preview/render", { payload: {
-				artifactId: blueprint.id,
-				draftDigest: await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle }),
-				draftRevision: blueprint.revision,
-				requestId,
-				viewport: "expanded"
-			} }, channel)).value.markers;
-			if (attempt !== generation) return;
-			const url = new URL(channel.documentPath, channel.origin);
-			url.search = new URLSearchParams({
-				channel: channel.channelId,
-				context: client.session.resourceContext.key,
-				generation: client.session.sessionGeneration,
-				render: requestId,
-				sequence: String(documentSequence),
-				source: channel.sourceId
-			}).toString();
-			documentSequence += 1;
-			await loadPreviewDocument(frame, url, requestId, Array.isArray(markers) ? markers.length : 0);
+			await channel.ordered(async () => {
+				if (attempt !== generation) return;
+				const requestId = `requests/preview-${crypto.randomUUID()}`;
+				const markers = (await client.call("preview/render", { payload: {
+					artifactId: blueprint.id,
+					draftDigest: await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle }),
+					draftRevision: blueprint.revision,
+					requestId,
+					viewport: "expanded"
+				} }, channel)).value.markers;
+				if (attempt !== generation) return;
+				const url = channel.documentUrl(requestId);
+				await loadPreviewDocument(frame, url, requestId, Array.isArray(markers) ? markers.length : 0);
+			});
 			if (attempt !== generation) return;
 			frame.hidden = false;
 			setState("ready", messages.ready);
@@ -1509,7 +1818,7 @@ function setupPreview(region, shell, client, channel) {
 	return { markStale: () => {
 		generation += 1;
 		button.disabled = false;
-		if (!frame.hidden || status.dataset.studioPreviewState === "ready") {
+		if (!frame.hidden || status.dataset.studioPreviewState === "rendering") {
 			frame.hidden = true;
 			setState("stale", messages.stale);
 		}
@@ -1655,6 +1964,9 @@ async function setupStudioLaunch() {
 			if (targets.length !== 1 || targets[0] !== mount) throw new TypeError("The Content deployment must target this mount.");
 			const { routing, authentication } = configuration.transport;
 			if (routing.kind === "operation-map" && authentication.kind === "same-origin-session") client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
+			const channel = client && previewChannelOf(client.session);
+			const connection = channel && client && client.supports("preview/render") && client.supports("preview/cancel") ? new ContentPreviewChannel(client.session, channel) : void 0;
+			const frameTitle = region.querySelector("[data-studio-contextual-preview]")?.title;
 			const registry = new imported.StudioAuthoringControlRegistry({
 				strictContentSecurityPolicy: true,
 				extensionControls: studioFieldControls(configuration)
@@ -1669,7 +1981,8 @@ async function setupStudioLaunch() {
 			const handle = await imported.mountStudio(mount, configuration, {
 				root: region,
 				hosted: () => ({
-					adapter: { fetchImplementation: (input, init) => editorControls?.transport(input, init) ?? fetch(input, init) },
+					adapter: { fetchImplementation: (input, init) => connection?.transport(input, init) ?? editorControls?.transport(input, init) ?? fetch(input, init) },
+					createPreviewBinding: connection ? (element, port) => bindContentCanvas(element, port, connection, frameTitle || "Studio") : void 0,
 					authoringControlRegistry: registry,
 					messages: {
 						...messages,
@@ -1684,7 +1997,7 @@ async function setupStudioLaunch() {
 			connectWorkspace(shell, website?.style);
 			mount.setAttribute("data-studio-workspace", "");
 			bindPresentation(mount, shell);
-			if (client !== void 0) preview = setupPreview(region, shell, client, previewChannelOf(client.session));
+			if (client !== void 0) preview = setupPreview(region, shell, client, connection);
 			reveal();
 			editorControls = connectContentEditor({
 				region,

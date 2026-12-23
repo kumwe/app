@@ -18,6 +18,7 @@ use Kumwe\Content\Domain\InvalidContentData;
 use Kumwe\Content\Domain\PublicationWindow;
 use Kumwe\Content\Domain\VersionConflict;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionLockMismatch;
+use Kumwe\App\Studio\Application\Composition\StudioCompositionModelMismatch;
 use Kumwe\App\Studio\Application\Composition\StudioCompositionThemeMismatch;
 use Kumwe\App\Studio\Application\Composition\StudioContentComposition;
 use Kumwe\App\Studio\Application\Composition\StudioContentCompositionService;
@@ -29,6 +30,8 @@ use Kumwe\App\Studio\Application\Composition\StudioPublishedTheme;
 use Kumwe\App\Studio\Application\Host\StudioHostSessionSnapshot;
 use Kumwe\App\Studio\Application\Host\StudioPersistenceRace;
 use Kumwe\App\Studio\Application\Host\StudioProducerError;
+use Kumwe\App\Studio\Application\Preview\StudioPreviewBindingValues;
+use Kumwe\App\Studio\Application\Preview\StudioPreviewRefused;
 use Kumwe\App\Studio\Application\Preview\StudioPublishedBlockRendererUnavailable;
 use Kumwe\App\Studio\Application\Projection\ContentProjectionBindingRepository;
 use Kumwe\App\Studio\Application\Projection\ContentStudioProjector;
@@ -40,11 +43,13 @@ use Kumwe\App\Studio\Application\Projection\StudioProjectionRejected;
 use Kumwe\App\Studio\Domain\Artifact\StoredStudioArtifact;
 use Kumwe\App\Studio\Domain\Authoring\StudioAuthoringIntent;
 use Kumwe\App\Studio\Domain\Host\StudioResourceKind;
+use Kumwe\App\Studio\Domain\Preview\StudioPreviewDraft;
 use Kumwe\Content\Workflow\Domain\WorkflowDefinition;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Localization\Application\Translator;
 use Kumwe\Producer\Canonical\CanonicalEncodingException;
 use Kumwe\Producer\Canonical\CanonicalJson;
+use Kumwe\Producer\Error\HostRefusal;
 use Kumwe\Producer\Schema\StudioDocumentSchemaRegistry;
 use stdClass;
 
@@ -460,6 +465,181 @@ final readonly class ContentStudioAuthoringService
             $presentation,
             $session->returnContext($this->returnLabel()),
         );
+    }
+
+    /**
+     * Admit a detached editor snapshot for this render only. No save plan, provision, context advance
+     * or item mutation takes place. Only the host session chooses the record and the reusable type.
+     *
+     * @param   ExecutionContext           $context   Authenticated browser request.
+     * @param   StudioHostSessionSnapshot  $snapshot  Authorized preview dispatch.
+     * @param   stdClass                   $payload   Current Blueprint, Model and Entry documents.
+     *
+     * @return  ContentStudioPreviewState  The exact layout and values to render.
+     *
+     * @throws  StudioPreviewRefused  When the working draft no longer belongs to this session.
+     *
+     * @since   2.0.0
+     */
+    public function previewDraft(
+        ExecutionContext $context,
+        StudioHostSessionSnapshot $snapshot,
+        stdClass $payload,
+    ): ContentStudioPreviewState {
+        try {
+            return $this->catalog->consistently(
+                fn (): ContentStudioPreviewState => $this->admitPreview($context, $snapshot, $payload),
+            );
+        } catch (HostRefusal $refusal) {
+            throw new StudioPreviewRefused($refusal->error()->category(), 'studio.preview/draft-refused');
+        } catch (AuthorizationDenied) {
+            throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
+        } catch (StudioCompositionThemeMismatch) {
+            throw new StudioPreviewRefused('conflict', 'studio.preview/theme-lock-mismatch');
+        } catch (StudioCompositionModelMismatch | StudioPublishedModelMismatch) {
+            throw new StudioPreviewRefused('conflict', 'studio.preview/model-binding-mismatch');
+        } catch (
+            InvalidArgumentException | InvalidContentData | CanonicalEncodingException
+            | StudioCompositionLockMismatch | StudioPublishedBlueprintMismatch | StudioPublishedBlockRendererUnavailable
+        ) {
+            throw new StudioPreviewRefused('validation-failed', 'studio.preview/invalid-draft');
+        }
+    }
+
+    /**
+     * Reproduce the working copy the editor opened. Only block commands, new fields on an editable
+     * model and the submitted entry values may affect the render. Never merge stored undisclosed data.
+     *
+     * @param   ExecutionContext           $context   Authenticated browser request.
+     * @param   StudioHostSessionSnapshot  $snapshot  Authorized preview dispatch.
+     * @param   stdClass                   $payload   Current editor documents.
+     *
+     * @return  ContentStudioPreviewState  Live canvas input.
+     *
+     * @since   2.0.0
+     */
+    private function admitPreview(
+        ExecutionContext $context,
+        StudioHostSessionSnapshot $snapshot,
+        stdClass $payload,
+    ): ContentStudioPreviewState {
+        $session = $this->session($context, $snapshot, false);
+        if (!in_array('studio.permission/read', $session->permissions, true)) {
+            throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
+        }
+        $start = $this->recordedStart($context, $session);
+        $blueprint = $payload->blueprint ?? null;
+        $model = $payload->model ?? null;
+        $entry = $payload->entry ?? null;
+        if (
+            count(get_object_vars($payload)) !== 3
+            || !$blueprint instanceof stdClass || !is_array($blueprint->roots ?? null)
+            || !$model instanceof stdClass || !$this->schemas->validate('content-model', $model)->valid()
+            || !$entry instanceof stdClass || !$this->schemas->validate('entry', $entry)->valid()
+            || !($entry->values ?? null) instanceof stdClass
+        ) {
+            throw new StudioPreviewRefused('validation-failed', 'studio.preview/invalid-draft');
+        }
+
+        // A type save may have advanced the target since the original blank or typed start.
+        $target = $session->target;
+        if ($target->entryId !== null) {
+            $state = $this->existingState($context, $session, provision: false);
+        } else {
+            $type = $this->typeReferenceOf((object) [
+                'id' => $target->modelId, 'version' => $target->modelVersion, 'revision' => $target->modelRevision,
+            ]) ?? $start->type ?? null;
+            $state = $type === null
+                ? $this->blankState($context, $session)
+                : $this->typeState(
+                    $context,
+                    $session,
+                    $this->definitionFromReference($context, $type),
+                    provision: false,
+                );
+        }
+        $this->assertHandedType($context, $session, $state);
+        $layout = $this->catalog->editingBlueprint($state->blueprint, $session->permissions);
+        $base = $this->editingModel($context, $session, $state);
+        $lock = $layout->dependencyLock ?? null;
+        $values = $entry->values;
+        if (
+            !$lock instanceof stdClass || !is_array($lock->blocks ?? null)
+            || !is_array($base->fields ?? null) || !is_array($model->fields ?? null)
+            || $entry->id !== $state->entry->id || $entry->revision !== $state->entry->revision
+            || CanonicalJson::stringify($entry->model) !== CanonicalJson::stringify($state->entry->model)
+            || !self::sameExcept($layout, $blueprint, ['roots', 'typography'])
+            || !self::sameExcept($base, $model, ['fields'])
+        ) {
+            throw new StudioPreviewRefused('conflict', 'studio.preview/draft-identity-mismatch');
+        }
+        $design = in_array(self::EDIT_BLUEPRINT, $session->permissions, true);
+        if (
+            (!$design && CanonicalJson::stringify($layout) !== CanonicalJson::stringify($blueprint))
+            || (!in_array('studio.permission/edit-content', $session->permissions, true)
+                && CanonicalJson::stringify($values) !== CanonicalJson::stringify($state->entry->values))
+        ) {
+            throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
+        }
+
+        // Existing field definitions are immutable. New fields have no stored values to look up.
+        $original = array_column($base->fields, null, 'id');
+        foreach ($model->fields as $field) {
+            if (!$field instanceof stdClass) {
+                throw new StudioPreviewRefused('validation-failed', 'studio.preview/invalid-draft');
+            }
+            $id = self::fieldIdentity($field);
+            if (isset($original[$id])) {
+                if (CanonicalJson::stringify($original[$id]) !== CanonicalJson::stringify($field)) {
+                    throw new StudioPreviewRefused('conflict', 'studio.preview/model-binding-mismatch');
+                }
+                unset($original[$id]);
+            } elseif (!$design || $base->status !== 'draft' || isset($field->extensions)) {
+                throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
+            }
+        }
+        if ($original !== []) {
+            throw new StudioPreviewRefused('conflict', 'studio.preview/model-binding-mismatch');
+        }
+
+        // Check the exact live locks for the composed nodes. The complete editor palette stays in
+        // the original document for the preview identity, including unused blocks and their ordering.
+        $checked = clone $blueprint;
+        $checked->dependencyLock = clone $lock;
+        $page = StudioContentCompositionService::sitePage($layout);
+        $checked->dependencyLock->blocks = self::lockedBlocks($blueprint->roots, $lock->blocks);
+        $this->catalog->assertPreview($context->site(), $checked, $model);
+        $this->contentValues($context, $entry, $model, preview: true);
+        if ($page) {
+            // Reconcile Inspector destinations on a copy. Leave the submitted entry untouched.
+            $values = (new StudioPreviewBindingValues($values, new stdClass()))->entry();
+            StudioPageLinks::reconcile($layout, $blueprint, (object) ['values' => $values]);
+        }
+
+        return new ContentStudioPreviewState(
+            new StudioPreviewDraft($context->site()->identifier(), $blueprint),
+            new StudioPreviewBindingValues($values, new stdClass()),
+            $state->record,
+        );
+    }
+
+    /**
+     * Compare immutable session metadata without touching either input.
+     *
+     * @param   stdClass      $base       Host document.
+     * @param   stdClass      $candidate  Current editor document.
+     * @param   list<string>  $editable   Properties changed by Studio commands.
+     *
+     * @return  bool  True when all other properties match exactly.
+     *
+     * @since   2.0.0
+     */
+    private static function sameExcept(stdClass $base, stdClass $candidate, array $editable): bool
+    {
+        $skip = array_flip($editable);
+
+        return CanonicalJson::stringify((object) array_diff_key(get_object_vars($base), $skip))
+            === CanonicalJson::stringify((object) array_diff_key(get_object_vars($candidate), $skip));
     }
 
     /**
@@ -973,6 +1153,7 @@ final readonly class ContentStudioAuthoringService
      *
      * @param   ExecutionContext               $context  Authenticated administrator request.
      * @param   ContentStudioAuthoringSession  $session  Trusted edit session.
+     * @param   bool  $provision  Allow a missing type composition to be provisioned on launch.
      *
      * @return  ContentStudioAuthoringState  Exact coordinated projection.
      *
@@ -981,6 +1162,7 @@ final readonly class ContentStudioAuthoringService
     private function existingState(
         ExecutionContext $context,
         ContentStudioAuthoringSession $session,
+        bool $provision = true,
     ): ContentStudioAuthoringState {
         $target = $session->target;
         $entryId = $target->entryId === null ? null : ContentStudioProjector::contentEntryId($target->entryId);
@@ -1003,7 +1185,7 @@ final readonly class ContentStudioAuthoringService
             StudioProducerError::refuse('forbidden', 'studio.authoring/item-refused');
         }
 
-        return $this->stateOf($context, $session, $definition, $record, $workflow);
+        return $this->stateOf($context, $session, $definition, $record, $workflow, $provision);
     }
 
     /**
@@ -1012,6 +1194,7 @@ final readonly class ContentStudioAuthoringService
      * @param   ExecutionContext               $context     Authenticated administrator request.
      * @param   ContentStudioAuthoringSession  $session     Trusted create session.
      * @param   ContentTypeDefinition          $definition  Exact authorized type version.
+     * @param   bool  $provision  Allow a missing type composition to be provisioned on launch.
      *
      * @return  ContentStudioAuthoringState  Exact coordinated projection.
      *
@@ -1021,12 +1204,13 @@ final readonly class ContentStudioAuthoringService
         ExecutionContext $context,
         ContentStudioAuthoringSession $session,
         ContentTypeDefinition $definition,
+        bool $provision = true,
     ): ContentStudioAuthoringState {
         if (!$this->contexts->admitsType($context, $session, $definition->id)) {
             StudioProducerError::refuse('forbidden', 'studio.authoring/start-unavailable');
         }
 
-        return $this->stateOf($context, $session, $definition, null, null);
+        return $this->stateOf($context, $session, $definition, null, null, $provision);
     }
 
     /**
@@ -1046,6 +1230,7 @@ final readonly class ContentStudioAuthoringService
      * @param   ContentTypeDefinition          $definition  Exact type version.
      * @param   ?ContentRecord                 $record      Persisted item, or null.
      * @param   ?WorkflowDefinition            $workflow    Custom workflow, or null.
+     * @param   bool  $provision  False for read-only previews, which cannot create a composition.
      *
      * @return  ContentStudioAuthoringState  Exact coordinated projection.
      *
@@ -1057,12 +1242,23 @@ final readonly class ContentStudioAuthoringService
         ContentTypeDefinition $definition,
         ?ContentRecord $record,
         ?WorkflowDefinition $workflow,
+        bool $provision,
     ): ContentStudioAuthoringState {
         $overrides = null;
         $itemLayout = null;
         try {
-            $composition = $this->compositions->find($context, $definition->id, $definition->version)
-                ?? $this->compositions->provision($context, $definition->id, $definition->version, self::RENDERERS);
+            $composition = $this->compositions->find($context, $definition->id, $definition->version);
+            if ($composition === null) {
+                if (!$provision) {
+                    throw new StudioPreviewRefused('conflict', 'studio.preview/draft-not-found');
+                }
+                $composition = $this->compositions->provision(
+                    $context,
+                    $definition->id,
+                    $definition->version,
+                    self::RENDERERS,
+                );
+            }
             $model = $this->projector->contentModel(
                 $context,
                 $definition,
@@ -1665,20 +1861,9 @@ final readonly class ContentStudioAuthoringService
             $document->type = $state->type;
         }
         $reusable = $session->binding === null && !$session->target->sitePage;
-        $model = $state->model;
-        if (
-            $reusable && $state->definition !== null
-            && in_array(self::EDIT_BLUEPRINT, $session->permissions, true)
-            && $this->models->mayUpdateContentType($context, $state->definition)
-        ) {
-            // Studio adds fields only to drafts. Keep the published coordinates for the Entry and Blueprint
-            // and let only a confirmed type save persist the editor's changes to this working copy.
-            $model = clone $model;
-            $model->status = 'draft';
-        }
         $document->state = (object) [
             'coordinates' => $state->coordinates,
-            'model' => $model,
+            'model' => $this->editingModel($context, $session, $state),
             'blueprint' => $this->catalog->editingBlueprint($state->blueprint, $session->permissions),
             'entry' => $state->entry,
             'dirty' => $state->pendingMigration ? ['blueprint'] : [],
@@ -1710,6 +1895,36 @@ final readonly class ContentStudioAuthoringService
         }
 
         return $this->validated('authoring-session', 'snapshot', $document);
+    }
+
+    /**
+     * Studio adds fields only to drafts. Keep the published coordinates for the Entry and Blueprint
+     * and let only a confirmed type save persist the editor's changes to this working copy.
+     *
+     * @param   ExecutionContext               $context  Authenticated editor and site.
+     * @param   ContentStudioAuthoringSession  $session  Trusted session.
+     * @param   ContentStudioAuthoringState    $state    Live projection.
+     *
+     * @return  stdClass  Authorized working model.
+     *
+     * @since   2.0.0
+     */
+    private function editingModel(
+        ExecutionContext $context,
+        ContentStudioAuthoringSession $session,
+        ContentStudioAuthoringState $state,
+    ): stdClass {
+        $model = $state->model;
+        if (
+            $session->binding === null && !$session->target->sitePage && $state->definition !== null
+            && in_array(self::EDIT_BLUEPRINT, $session->permissions, true)
+            && $this->models->mayUpdateContentType($context, $state->definition)
+        ) {
+            $model = clone $model;
+            $model->status = 'draft';
+        }
+
+        return $model;
     }
 
     /**
@@ -1956,7 +2171,7 @@ final readonly class ContentStudioAuthoringService
         }
         // The browser's draft may carry the narrower lock of the Blueprint it started from, so the stored
         // lock is rebuilt from the session catalog the author composed against.
-        $stored->dependencyLock->blocks = $this->lockedBlocks(is_array($roots) ? $roots : []);
+        $stored->dependencyLock->blocks = self::lockedBlocks(is_array($roots) ? $roots : [], $this->blockLocks());
         try {
             $this->compositions->adopt(
                 $context,
@@ -1979,19 +2194,20 @@ final readonly class ContentStudioAuthoringService
      * A composed block the catalogue no longer offers (its extension was disabled or removed) cannot be
      * locked, so the save is refused rather than storing a layout whose lock does not cover it.
      *
-     * @param   array<mixed>  $roots     Authored root nodes.
-     * @param   bool          $sitePage  Resolve locks against Studio's native page catalogue.
+     * @param   array<mixed>  $roots      Authored root nodes.
+     * @param   array<mixed>  $available  Exact host-approved catalogue or session locks.
      *
      * @return  list<stdClass>  One catalogue lock per composed block type, in catalogue order.
      *
      * @since   2.0.0
      */
-    private function lockedBlocks(array $roots, bool $sitePage = false): array
+    private static function lockedBlocks(array $roots, array $available): array
     {
         $used = self::usedBlockTypes($roots);
         $locks = array_values(array_filter(
-            $this->catalog->blockLocks($sitePage),
-            static fn (stdClass $lock): bool => is_string($lock->type ?? null) && isset($used[$lock->type]),
+            $available,
+            static fn (mixed $lock): bool => $lock instanceof stdClass
+                && is_string($lock->type ?? null) && isset($used[$lock->type]),
         ));
         if (count($locks) !== count($used)) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/unlocked-block');
@@ -2069,7 +2285,7 @@ final readonly class ContentStudioAuthoringService
             StudioProducerError::refuse('internal', 'studio.authoring/invalid-identity');
         }
         $sitePage = StudioContentCompositionService::sitePage($state->blueprint);
-        $locks = $this->lockedBlocks($roots, $sitePage);
+        $locks = self::lockedBlocks($roots, $this->catalog->blockLocks($sitePage));
         try {
             $layout = $this->compositions->admitItemLayout(
                 $context,
@@ -2394,13 +2610,18 @@ final readonly class ContentStudioAuthoringService
      * @param   ExecutionContext  $context  Authenticated actor and site for Media.
      * @param   stdClass          $entry    Entry document.
      * @param   stdClass          $model    Type the values must satisfy.
+     * @param   bool              $preview  Also check new controls without a persisted schema, allowing empty inputs.
      *
      * @return  array{0: string, 1: string, 2: array<string, mixed>}  Title, slug and data.
      *
      * @since   2.0.0
      */
-    private function contentValues(ExecutionContext $context, stdClass $entry, stdClass $model): array
-    {
+    private function contentValues(
+        ExecutionContext $context,
+        stdClass $entry,
+        stdClass $model,
+        bool $preview = false,
+    ): array {
         $values = $entry->values ?? null;
         if (!$values instanceof stdClass) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/invalid-values');
@@ -2415,8 +2636,9 @@ final readonly class ContentStudioAuthoringService
             $extensions = $field->extensions ?? null;
             $source = $extensions instanceof stdClass ? ($extensions->{'kumwe.app/source-field'} ?? null) : null;
             $schema = $source instanceof stdClass ? ($source->schema ?? null) : null;
+            $storedObject = $schema instanceof stdClass && ($schema->type ?? null) === 'object';
             if (
-                $schema instanceof stdClass && ($schema->type ?? null) === 'object'
+                ($storedObject || ($preview && $source === null))
                 && is_string($field->kind ?? null) && StudioBlockValue::property($field) !== null
             ) {
                 $structured[$id] = $field->kind;
@@ -2435,7 +2657,7 @@ final readonly class ContentStudioAuthoringService
             if (!isset($known[$member])) {
                 StudioProducerError::refuse('validation-failed', 'studio.authoring/unknown-field');
             }
-            if (isset($structured[$member])) {
+            if (isset($structured[$member]) && !($preview && ($value === null || $value === ''))) {
                 $value = StudioBlockValue::store(
                     $structured[$member],
                     $value,

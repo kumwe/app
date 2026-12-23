@@ -544,8 +544,8 @@ test('an existing item whose type has no layout opens with its blocks in the Out
   if (workspace === null || footer === null) throw new Error('Studio must expose its workspace and status.');
   expect(workspace.y + workspace.height, 'The status area must not cover authoring controls.').toBeLessThanOrEqual(footer.y + 1);
   // Read the rendered page, independently of the Outline labels and Inspector's form controls.
-  const fieldOnPage = (field: string) => shell.locator(
-    `.canvas-page [data-studio-node="default/field/${field}"] [data-studio-part="value"]`,
+  const fieldOnPage = (field: string) => shell.frameLocator('iframe[data-studio-canvas]').locator(
+    `main [data-studio-node="default/field/${field}"] [data-studio-part="value"]`,
   );
   await openStudioPanel(shell, 'canvas', journeyLocale);
   await expect(fieldOnPage('title')).toBeVisible();
@@ -1086,8 +1086,9 @@ test('a new Article mixes fields, visual patterns and media across save and prev
   const assertLayout = async (): Promise<void> => {
     await openStudioPanel(shell, 'canvas', journeyLocale);
     await expect.poll(() => rootTypes(shell)).toEqual(['studio.core/heading', 'studio.core/section', 'studio.core/image']);
-    await expect(shell.locator('.canvas-page')).toContainText(title);
-    await expect(shell.locator('.canvas-page')).toContainText('A portable Studio page.');
+    const rendered = shell.frameLocator('iframe[data-studio-canvas]').locator('main .studio-page');
+    await expect(rendered).toContainText(title);
+    await expect(rendered).toContainText('A portable Studio page.');
     expect(await shell.evaluate((element) =>
       (element as HTMLElement & { blueprintElement: { diagnostics: unknown[] } }).blueprintElement.diagnostics,
     )).toEqual([]);
@@ -1139,6 +1140,13 @@ test('an Article draft can change Website layout without publishing the draft', 
   await title.fill(draft);
   await title.press('Tab');
   await mode(shell, 'blueprint');
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  const canvas = shell.locator('iframe[data-studio-canvas]');
+  await expect(canvas).toHaveAttribute('sandbox', 'allow-same-origin');
+  await expect(canvas.contentFrame().locator('main .studio-page')).toBeAttached();
+  await expect(canvas.contentFrame().locator('main [data-studio-node]')).toHaveCount(0);
+  const initialWidth = await canvas.contentFrame().locator('body')
+    .evaluate((body) => getComputedStyle(body).getPropertyValue('--site-width').trim());
   await openStudioPanel(shell, 'outline', journeyLocale);
   await shell.getByRole('button', { name: text('core.studio.shell.site-website'), exact: true }).click();
   await shell.getByRole('button', { name: text('core.studio.shell.site-layout'), exact: true }).click();
@@ -1156,6 +1164,9 @@ test('an Article draft can change Website layout without publishing the draft', 
     await width.fill(value);
     await width.press('Tab');
     await expect(saveDesign).toBeEnabled();
+    // Website changes must be visible in this draft before saving them for visitors.
+    const expectedWidth = value === original ? initialWidth : `${value}px`;
+    await expect(canvas.contentFrame().locator('body')).toHaveCSS('--site-width', expectedWidth, { timeout: 20_000 });
     const saved = page.waitForResponse((response) =>
       response.url().endsWith('/administrator/studio/website') && response.request().method() === 'POST');
     await saveDesign.click();
@@ -1276,6 +1287,10 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   await shell.locator('button[data-pattern-id="kumwe.contract-manifest-seven/two-columns"]').click();
   const layout = ['core/field-text', 'kumwe.contract-manifest-seven/grid'];
   await expect.poll(() => rootTypes(shell)).toEqual(layout);
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  const draft = shell.frameLocator('iframe[data-studio-canvas]');
+  await expect(draft.locator('.studio-preview-field-text')).toHaveText(value);
+  await expect(draft.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
   await save(page, 'save-item', ['kumwe.app/item-created', 'kumwe.app/item-layout-kept']);
   await revealContentControls(page);
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
@@ -1434,6 +1449,9 @@ test('a Document connects two blocks to a new dynamic value and saves the item s
   await expect(value).toHaveValue('INV-101');
   await value.fill('INV-102');
   await value.blur();
+  await openStudioPanel(shell, 'canvas', journeyLocale);
+  const invoice = shell.frameLocator('iframe[data-studio-canvas]').locator('main .studio-page');
+  await expect(invoice.getByText('INV-102', { exact: true })).toHaveCount(2);
   await save(page, 'save-new-type-version', ['kumwe.app/dependent-entries-remain'], true);
   await save(page, 'save-item');
   await revealContentControls(page);
@@ -1441,8 +1459,8 @@ test('a Document connects two blocks to a new dynamic value and saves the item s
   await expect(page.locator('[data-item-title]')).toHaveValue(name);
   await page.locator('[data-open-studio]').click();
   await openStudioPanel(shell, 'canvas', journeyLocale);
-  await expect(shell.locator('.canvas-page')).toContainText('Acme');
-  await expect(shell.locator('.canvas-page').getByText('INV-102', { exact: true })).toHaveCount(2);
+  await expect(invoice).toContainText('Acme');
+  await expect(invoice.getByText('INV-102', { exact: true })).toHaveCount(2);
   await shell.locator('[data-dynamic-content]').click();
   await expect(shell.getByRole('textbox', { name: 'Invoice number', exact: true })).toHaveValue('INV-102');
 });

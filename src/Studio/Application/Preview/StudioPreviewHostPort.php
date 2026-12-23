@@ -12,6 +12,7 @@ use Kumwe\App\Studio\Application\Host\StudioHostSessionSnapshot;
 use Kumwe\App\Studio\Application\Host\StudioProducerError;
 use Kumwe\App\Studio\Application\Host\StudioProducerRequestAuthority;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewGrant;
+use Kumwe\App\Studio\Domain\Preview\StudioPreviewRenderedDocument;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewRenderRequest;
 use Kumwe\App\Studio\Domain\Preview\StudioPreviewTransport;
 use Kumwe\Producer\Wire\HostResult;
@@ -48,6 +49,8 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
      * @param  ClockInterface                       $clock      Trusted expiry clock.
      * @param  StudioProducerRequestAuthority|null  $authority  Authorized Producer request scope, when bound.
      *
+     * @param  ?ContentStudioCanvas  $canvas  Optional contextual editor draft renderer.
+     *
      * @since  2.0.0
      */
     public function __construct(
@@ -59,6 +62,7 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
         private StudioPreviewActivityRecorder $activity,
         private ClockInterface $clock,
         private ?StudioProducerRequestAuthority $authority = null,
+        private ?ContentStudioCanvas $canvas = null,
     ) {
     }
 
@@ -82,6 +86,7 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
             $this->activity,
             $this->clock,
             $authority,
+            $this->canvas,
         );
     }
 
@@ -153,7 +158,13 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
         StudioHostSessionSnapshot $snapshot,
         StudioPreviewTransport $transport,
     ): stdClass {
-        $arguments = self::exactArguments($arguments, ['payload']);
+        // The Studio message stays closed. Its optional App attachment travels only in the
+        // authenticated host request, never in a preview message, link or persisted artifact.
+        $live = $arguments instanceof stdClass && property_exists($arguments, 'kumwe.app/canvas');
+        $arguments = self::exactArguments($arguments, $live ? ['payload', 'kumwe.app/canvas'] : ['payload']);
+        if ($live && $this->canvas === null) {
+            throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
+        }
         try {
             $request = StudioPreviewRenderRequest::fromPayload($arguments->payload);
         } catch (InvalidArgumentException) {
@@ -164,22 +175,6 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
         ) {
             throw new StudioPreviewRefused('forbidden', 'studio.preview/resource-refused');
         }
-        $draft = $this->drafts->find($snapshot, $request);
-        if ($draft === null) {
-            throw new StudioPreviewRefused('not-found', 'studio.preview/draft-not-found');
-        }
-        // A contextual session may have been handed a derived default for a stored empty draft (App ADR 0024).
-        if (!hash_equals($request->draftDigest, $draft->digest())) {
-            $draft = $this->bindings->present($context, $snapshot, $draft);
-        }
-        if (
-            !hash_equals($request->artifactId, $draft->artifactId())
-            || !hash_equals($request->draftRevision, $draft->revision())
-            || !hash_equals($request->draftDigest, $draft->digest())
-        ) {
-            throw new StudioPreviewRefused('conflict', 'studio.preview/draft-identity-mismatch');
-        }
-        $values = $this->bindings->resolve($context, $snapshot, $draft);
         $expiresAt = $this->clock->now()->add(new DateInterval(self::GRANT_LIFETIME));
         $admission = $this->grants->begin($snapshot, $request, $transport, $expiresAt);
         if ($admission === StudioPreviewRenderAdmission::Replayed) {
@@ -189,7 +184,12 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
             throw new StudioPreviewRefused('cancelled', 'studio.preview/render-cancelled');
         }
         try {
-            $rendered = $this->renderer->render($snapshot, $draft, $request, $values);
+            $rendered = $live && $this->canvas !== null
+                ? $this->canvas->render($context, $snapshot, $request, $arguments->{'kumwe.app/canvas'})
+                : $this->renderSaved($context, $snapshot, $request);
+        } catch (StudioPreviewRefused $refused) {
+            $this->grants->abandon($snapshot->session->resourceContextKey, $request->requestId);
+            throw $refused;
         } catch (StudioCompositionThemeMismatch) {
             $this->grants->abandon($snapshot->session->resourceContextKey, $request->requestId);
             throw new StudioPreviewRefused('conflict', 'studio.preview/theme-lock-mismatch');
@@ -208,6 +208,32 @@ final readonly class StudioPreviewHostPort implements PreviewPortInterface, Stud
             'diagnostics' => $rendered->diagnostics,
             'requestId' => $request->requestId,
         ];
+    }
+
+    /** Resolve the accepted revision for the separate Content preview and artifact editor. */
+    private function renderSaved(
+        ExecutionContext $context,
+        StudioHostSessionSnapshot $snapshot,
+        StudioPreviewRenderRequest $request,
+    ): StudioPreviewRenderedDocument {
+        $draft = $this->drafts->find($snapshot, $request);
+        if ($draft === null) {
+            throw new StudioPreviewRefused('not-found', 'studio.preview/draft-not-found');
+        }
+        // A contextual session may have been handed a derived default for a stored empty draft (App ADR 0024).
+        if (!hash_equals($request->draftDigest, $draft->digest())) {
+            $draft = $this->bindings->present($context, $snapshot, $draft);
+        }
+        if (
+            !hash_equals($request->artifactId, $draft->artifactId())
+            || !hash_equals($request->draftRevision, $draft->revision())
+            || !hash_equals($request->draftDigest, $draft->digest())
+        ) {
+            throw new StudioPreviewRefused('conflict', 'studio.preview/draft-identity-mismatch');
+        }
+        $values = $this->bindings->resolve($context, $snapshot, $draft);
+
+        return $this->renderer->render($snapshot, $draft, $request, $values);
     }
 
     /**

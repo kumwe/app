@@ -16,6 +16,10 @@ the exact commit and packages in each candidate.
 
 ### Studio workspace in Content
 
+- Edit the current draft in the website's real layout. The Studio canvas uses the site's templates,
+  navigation, fonts, colours, links and spacing for every content type. Select, move and edit blocks
+  directly in the desktop, tablet and mobile views. The Content preview still shows the saved revision.
+
 - Manage Title and Alias above Content, Publishing and Options for every content type.
   **Open Studio** designs the item in the same draft. **Edit Page** still opens its canvas directly.
 - Replace the Fields tab with a Studio content source picker. Use direct values, connect
@@ -27,7 +31,7 @@ the exact commit and packages in each candidate.
   The pattern supplies layout only. Invoice calculations and record lookup stay in the business application.
 - Mix Studio blocks, patterns and Kumwe fields in one layout. Existing managed pages keep their own
   Blueprints. Site managers can design shared headers, footers, menus and styles in Studio.
-- Pin Studio beta.25, Producer 0.11.0 and Extension SDK 0.4.4. Rebuild the browser assets and run
+- Pin Studio beta.26, Producer 0.12.0 and Extension SDK 0.4.5. Rebuild the browser assets and run
   database migrations when updating an existing installation.
 
 ### Upgrade policy and Studio roadmap

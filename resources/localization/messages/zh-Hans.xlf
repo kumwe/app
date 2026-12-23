@@ -21379,7 +21379,7 @@
     </unit>
     <unit id="core.studio.shell.canvas-empty">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/canvas-empty.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/canvas-empty.</note>
       </notes>
       <segment>
         <source>Or choose a block to start from scratch.</source>
@@ -21712,7 +21712,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-binding-no-compatible-fields">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-binding-no-compatible-fields.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-binding-no-compatible-fields.</note>
       </notes>
       <segment>
         <source>No matching fields available</source>
@@ -21721,7 +21721,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-binding-non-field-source">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-binding-non-field-source.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-binding-non-field-source.</note>
       </notes>
       <segment>
         <source>Choosing a field replaces the current content source.</source>
@@ -21874,7 +21874,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-layout-fallback-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-layout-fallback-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-layout-fallback-hint.</note>
       </notes>
       <segment>
         <source>This theme lists no size options. Only enter a size name if your site defines it. Press Enter to apply or Escape to cancel.</source>
@@ -22234,7 +22234,7 @@
     </unit>
     <unit id="core.studio.shell.outline-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/outline-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/outline-hint.</note>
       </notes>
       <segment>
         <source>Enter edits the block. Space selects it. Arrow keys move focus. Alt+Arrow moves the block. Delete removes it. Ctrl+D or Cmd+D duplicates it. Arrow Right opens a container or block details. Arrow Left, Back or Escape returns.</source>
@@ -22873,7 +22873,7 @@
     </unit>
     <unit id="core.studio.shell.block-animation">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/block-animation.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/block-animation.</note>
       </notes>
       <segment>
         <source>Animation</source>
@@ -22882,7 +22882,7 @@
     </unit>
     <unit id="core.studio.shell.block-animation-fade">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/block-animation-fade.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/block-animation-fade.</note>
       </notes>
       <segment>
         <source>Fade</source>
@@ -22891,7 +22891,7 @@
     </unit>
     <unit id="core.studio.shell.block-animation-none">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/block-animation-none.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/block-animation-none.</note>
       </notes>
       <segment>
         <source>None</source>
@@ -22900,7 +22900,7 @@
     </unit>
     <unit id="core.studio.shell.block-animation-parallax">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/block-animation-parallax.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/block-animation-parallax.</note>
       </notes>
       <segment>
         <source>Parallax</source>
@@ -22909,7 +22909,7 @@
     </unit>
     <unit id="core.studio.shell.block-animation-scale">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/block-animation-scale.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/block-animation-scale.</note>
       </notes>
       <segment>
         <source>Scale</source>
@@ -22918,7 +22918,7 @@
     </unit>
     <unit id="core.studio.shell.block-animation-slide">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/block-animation-slide.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/block-animation-slide.</note>
       </notes>
       <segment>
         <source>Slide</source>
@@ -22927,7 +22927,7 @@
     </unit>
     <unit id="core.studio.shell.canvas-edit-block">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/canvas-edit-block.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/canvas-edit-block.</note>
       </notes>
       <segment>
         <source>Edit {label}</source>
@@ -22936,7 +22936,7 @@
     </unit>
     <unit id="core.studio.shell.canvas-edit-guide">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/canvas-edit-guide.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/canvas-edit-guide.</note>
       </notes>
       <segment>
         <source>Select a block to edit it. Drag to move it.</source>
@@ -22945,7 +22945,7 @@
     </unit>
     <unit id="core.studio.shell.canvas-start">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/canvas-start.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/canvas-start.</note>
       </notes>
       <segment>
         <source>Start with a layout</source>
@@ -22954,7 +22954,7 @@
     </unit>
     <unit id="core.studio.shell.canvas-start-with">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/canvas-start-with.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/canvas-start-with.</note>
       </notes>
       <segment>
         <source>Start with {label}</source>
@@ -22963,7 +22963,7 @@
     </unit>
     <unit id="core.studio.shell.card-arrow">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-arrow.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-arrow.</note>
       </notes>
       <segment>
         <source>Arrow</source>
@@ -22972,7 +22972,7 @@
     </unit>
     <unit id="core.studio.shell.card-boxes">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-boxes.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-boxes.</note>
       </notes>
       <segment>
         <source>Boxes</source>
@@ -22981,7 +22981,7 @@
     </unit>
     <unit id="core.studio.shell.card-check">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-check.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-check.</note>
       </notes>
       <segment>
         <source>Check</source>
@@ -22990,7 +22990,7 @@
     </unit>
     <unit id="core.studio.shell.card-code">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-code.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-code.</note>
       </notes>
       <segment>
         <source>Code</source>
@@ -22999,7 +22999,7 @@
     </unit>
     <unit id="core.studio.shell.card-cube">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-cube.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-cube.</note>
       </notes>
       <segment>
         <source>Cube</source>
@@ -23008,7 +23008,7 @@
     </unit>
     <unit id="core.studio.shell.card-globe">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-globe.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-globe.</note>
       </notes>
       <segment>
         <source>Globe</source>
@@ -23017,7 +23017,7 @@
     </unit>
     <unit id="core.studio.shell.card-heart">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-heart.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-heart.</note>
       </notes>
       <segment>
         <source>Heart</source>
@@ -23026,7 +23026,7 @@
     </unit>
     <unit id="core.studio.shell.card-no-icon">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-no-icon.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-no-icon.</note>
       </notes>
       <segment>
         <source>No icon</source>
@@ -23035,7 +23035,7 @@
     </unit>
     <unit id="core.studio.shell.card-puzzle">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-puzzle.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-puzzle.</note>
       </notes>
       <segment>
         <source>Puzzle</source>
@@ -23044,7 +23044,7 @@
     </unit>
     <unit id="core.studio.shell.card-star">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/card-star.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/card-star.</note>
       </notes>
       <segment>
         <source>Star</source>
@@ -23053,7 +23053,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-basic">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-basic.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-basic.</note>
       </notes>
       <segment>
         <source>Content</source>
@@ -23062,7 +23062,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-close">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-close.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-close.</note>
       </notes>
       <segment>
         <source>Close block chooser</source>
@@ -23071,7 +23071,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-common">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-common.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-common.</note>
       </notes>
       <segment>
         <source>Essentials</source>
@@ -23080,7 +23080,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-count">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-count.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-count.</note>
       </notes>
       <segment>
         <source>{count} results</source>
@@ -23089,7 +23089,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-dock">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-dock.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-dock.</note>
       </notes>
       <segment>
         <source>Dock in sidebar</source>
@@ -23098,7 +23098,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-expand">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-expand.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-expand.</note>
       </notes>
       <segment>
         <source>Browse all blocks</source>
@@ -23107,7 +23107,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-groups">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-groups.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-groups.</note>
       </notes>
       <segment>
         <source>Collections</source>
@@ -23116,7 +23116,7 @@
     </unit>
     <unit id="core.studio.shell.chooser-page">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/chooser-page.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/chooser-page.</note>
       </notes>
       <segment>
         <source>the page</source>
@@ -23125,7 +23125,7 @@
     </unit>
     <unit id="core.studio.shell.columns-add">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-add.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-add.</note>
       </notes>
       <segment>
         <source>Add column</source>
@@ -23134,7 +23134,7 @@
     </unit>
     <unit id="core.studio.shell.columns-cell">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-cell.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-cell.</note>
       </notes>
       <segment>
         <source>Column {number}</source>
@@ -23143,7 +23143,7 @@
     </unit>
     <unit id="core.studio.shell.columns-changed">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-changed.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-changed.</note>
       </notes>
       <segment>
         <source>Layout updated to fit {count} across.</source>
@@ -23152,7 +23152,7 @@
     </unit>
     <unit id="core.studio.shell.columns-first">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-first.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-first.</note>
       </notes>
       <segment>
         <source>Choose up to 12 columns. Existing blocks stay together in the first column.</source>
@@ -23161,7 +23161,7 @@
     </unit>
     <unit id="core.studio.shell.columns-full">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-full.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-full.</note>
       </notes>
       <segment>
         <source>This section has too many blocks to wrap in a single edit. Group some blocks first.</source>
@@ -23170,7 +23170,7 @@
     </unit>
     <unit id="core.studio.shell.columns-group">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-group.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-group.</note>
       </notes>
       <segment>
         <source>Column group {number}</source>
@@ -23179,7 +23179,7 @@
     </unit>
     <unit id="core.studio.shell.columns-per-row">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-per-row.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-per-row.</note>
       </notes>
       <segment>
         <source>Columns per row</source>
@@ -23188,7 +23188,7 @@
     </unit>
     <unit id="core.studio.shell.columns-wrap">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/columns-wrap.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/columns-wrap.</note>
       </notes>
       <segment>
         <source>Up to 12 across. Fewer columns move the extra items to the next row.</source>
@@ -23197,7 +23197,7 @@
     </unit>
     <unit id="core.studio.shell.fields-help">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/fields-help.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/fields-help.</note>
       </notes>
       <segment>
         <source>Link a field to show its value from Kumwe. Changes to the source will follow automatically.</source>
@@ -23206,7 +23206,7 @@
     </unit>
     <unit id="core.studio.shell.grid-across">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/grid-across.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/grid-across.</note>
       </notes>
       <segment>
         <source>Items per row</source>
@@ -23215,7 +23215,7 @@
     </unit>
     <unit id="core.studio.shell.grid-arrange">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/grid-arrange.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/grid-arrange.</note>
       </notes>
       <segment>
         <source>Arrange items</source>
@@ -23224,7 +23224,7 @@
     </unit>
     <unit id="core.studio.shell.heading-level">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/heading-level.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/heading-level.</note>
       </notes>
       <segment>
         <source>Heading level</source>
@@ -23233,7 +23233,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-add-action">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-add-action.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-add-action.</note>
       </notes>
       <segment>
         <source>Add action</source>
@@ -23242,7 +23242,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-add-item">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-add-item.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-add-item.</note>
       </notes>
       <segment>
         <source>Add item</source>
@@ -23251,7 +23251,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-advanced-short">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-advanced-short.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-advanced-short.</note>
       </notes>
       <segment>
         <source>Advanced</source>
@@ -23260,7 +23260,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-binding-static">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-binding-static.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-binding-static.</note>
       </notes>
       <segment>
         <source>Linking replaces the current value.</source>
@@ -23269,7 +23269,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-clear-label">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-clear-label.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-clear-label.</note>
       </notes>
       <segment>
         <source>Clear content for {port}</source>
@@ -23278,7 +23278,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-clear-value">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-clear-value.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-clear-value.</note>
       </notes>
       <segment>
         <source>Clear content</source>
@@ -23287,7 +23287,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-content">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-content.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-content.</note>
       </notes>
       <segment>
         <source>Content</source>
@@ -23296,7 +23296,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-devices">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-devices.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-devices.</note>
       </notes>
       <segment>
         <source>Screen size overrides</source>
@@ -23305,7 +23305,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-devices-help">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-devices-help.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-devices-help.</note>
       </notes>
       <segment>
         <source>Change a setting for this screen size only. Remove an override to use the default again.</source>
@@ -23314,7 +23314,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-dynamic">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-dynamic.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-dynamic.</note>
       </notes>
       <segment>
         <source>Dynamic content</source>
@@ -23323,7 +23323,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-field-details">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-field-details.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-field-details.</note>
       </notes>
       <segment>
         <source>Field details</source>
@@ -23332,7 +23332,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-items">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-items.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-items.</note>
       </notes>
       <segment>
         <source>Items</source>
@@ -23341,7 +23341,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-settings">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-settings.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-settings.</note>
       </notes>
       <segment>
         <source>Settings</source>
@@ -23350,7 +23350,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-technical">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-technical.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-technical.</note>
       </notes>
       <segment>
         <source>Block details and code</source>
@@ -23359,7 +23359,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-unlink">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-unlink.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-unlink.</note>
       </notes>
       <segment>
         <source>Unlink field</source>
@@ -23368,7 +23368,7 @@
     </unit>
     <unit id="core.studio.shell.inspector-unlink-label">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/inspector-unlink-label.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/inspector-unlink-label.</note>
       </notes>
       <segment>
         <source>Unlink field for {port}</source>
@@ -23377,7 +23377,7 @@
     </unit>
     <unit id="core.studio.shell.library-all">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-all.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-all.</note>
       </notes>
       <segment>
         <source>All</source>
@@ -23386,7 +23386,7 @@
     </unit>
     <unit id="core.studio.shell.library-button-keywords">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-button-keywords.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-button-keywords.</note>
       </notes>
       <segment>
         <source>button link</source>
@@ -23395,7 +23395,7 @@
     </unit>
     <unit id="core.studio.shell.library-filter">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-filter.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-filter.</note>
       </notes>
       <segment>
         <source>Filter the library</source>
@@ -23404,7 +23404,7 @@
     </unit>
     <unit id="core.studio.shell.library-hide">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-hide.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-hide.</note>
       </notes>
       <segment>
         <source>Hide blocks</source>
@@ -23413,7 +23413,7 @@
     </unit>
     <unit id="core.studio.shell.library-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-hint.</note>
       </notes>
       <segment>
         <source>Drag onto the page or click to add.</source>
@@ -23422,7 +23422,7 @@
     </unit>
     <unit id="core.studio.shell.library-hint-small">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-hint-small.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-hint-small.</note>
       </notes>
       <segment>
         <source>Choose a card to add it to the page.</source>
@@ -23431,7 +23431,7 @@
     </unit>
     <unit id="core.studio.shell.library-image-keywords">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-image-keywords.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-image-keywords.</note>
       </notes>
       <segment>
         <source>photo picture</source>
@@ -23440,7 +23440,7 @@
     </unit>
     <unit id="core.studio.shell.library-layout">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-layout.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-layout.</note>
       </notes>
       <segment>
         <source>Layout</source>
@@ -23449,7 +23449,7 @@
     </unit>
     <unit id="core.studio.shell.library-media">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-media.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-media.</note>
       </notes>
       <segment>
         <source>Media</source>
@@ -23458,7 +23458,7 @@
     </unit>
     <unit id="core.studio.shell.library-no-results">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-no-results.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-no-results.</note>
       </notes>
       <segment>
         <source>No matches. Try another word or clear the search.</source>
@@ -23467,7 +23467,7 @@
     </unit>
     <unit id="core.studio.shell.library-reset">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-reset.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-reset.</note>
       </notes>
       <segment>
         <source>Show all</source>
@@ -23476,7 +23476,7 @@
     </unit>
     <unit id="core.studio.shell.library-rich-text-keywords">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/library-rich-text-keywords.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/library-rich-text-keywords.</note>
       </notes>
       <segment>
         <source>paragraph body copy</source>
@@ -23485,7 +23485,7 @@
     </unit>
     <unit id="core.studio.shell.map-drag">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/map-drag.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/map-drag.</note>
       </notes>
       <segment>
         <source>Drag to move</source>
@@ -23494,7 +23494,7 @@
     </unit>
     <unit id="core.studio.shell.map-linked">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/map-linked.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/map-linked.</note>
       </notes>
       <segment>
         <source>Uses dynamic content</source>
@@ -23503,7 +23503,7 @@
     </unit>
     <unit id="core.studio.shell.media-service-required">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/media-service-required.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/media-service-required.</note>
       </notes>
       <segment>
         <source>To choose media, open Studio with a connected media library.</source>
@@ -23512,7 +23512,7 @@
     </unit>
     <unit id="core.studio.shell.missing-content">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/missing-content.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/missing-content.</note>
       </notes>
       <segment>
         <source>{block} needs a value for “{field}”.</source>
@@ -23521,7 +23521,7 @@
     </unit>
     <unit id="core.studio.shell.motion-delay">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-delay.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-delay.</note>
       </notes>
       <segment>
         <source>Start delay (ms)</source>
@@ -23530,7 +23530,7 @@
     </unit>
     <unit id="core.studio.shell.motion-direction">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-direction.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-direction.</note>
       </notes>
       <segment>
         <source>Move toward</source>
@@ -23539,7 +23539,7 @@
     </unit>
     <unit id="core.studio.shell.motion-distance">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-distance.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-distance.</note>
       </notes>
       <segment>
         <source>Distance (px)</source>
@@ -23548,7 +23548,7 @@
     </unit>
     <unit id="core.studio.shell.motion-duration">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-duration.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-duration.</note>
       </notes>
       <segment>
         <source>Duration (ms)</source>
@@ -23557,7 +23557,7 @@
     </unit>
     <unit id="core.studio.shell.motion-ease">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-ease.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-ease.</note>
       </notes>
       <segment>
         <source>Smooth</source>
@@ -23566,7 +23566,7 @@
     </unit>
     <unit id="core.studio.shell.motion-easing">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-easing.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-easing.</note>
       </notes>
       <segment>
         <source>Speed curve</source>
@@ -23575,7 +23575,7 @@
     </unit>
     <unit id="core.studio.shell.motion-in">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-in.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-in.</note>
       </notes>
       <segment>
         <source>Start slowly</source>
@@ -23584,7 +23584,7 @@
     </unit>
     <unit id="core.studio.shell.motion-in-out">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-in-out.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-in-out.</note>
       </notes>
       <segment>
         <source>Start and finish slowly</source>
@@ -23593,7 +23593,7 @@
     </unit>
     <unit id="core.studio.shell.motion-linear">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-linear.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-linear.</note>
       </notes>
       <segment>
         <source>Constant speed</source>
@@ -23602,7 +23602,7 @@
     </unit>
     <unit id="core.studio.shell.motion-movement">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-movement.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-movement.</note>
       </notes>
       <segment>
         <source>Movement</source>
@@ -23611,7 +23611,7 @@
     </unit>
     <unit id="core.studio.shell.motion-out">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-out.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-out.</note>
       </notes>
       <segment>
         <source>Finish slowly</source>
@@ -23620,7 +23620,7 @@
     </unit>
     <unit id="core.studio.shell.motion-reduced">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-reduced.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-reduced.</note>
       </notes>
       <segment>
         <source>Your device is set to reduce motion.</source>
@@ -23629,7 +23629,7 @@
     </unit>
     <unit id="core.studio.shell.motion-replay">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-replay.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-replay.</note>
       </notes>
       <segment>
         <source>Replay animation</source>
@@ -23638,7 +23638,7 @@
     </unit>
     <unit id="core.studio.shell.motion-scroll">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-scroll.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-scroll.</note>
       </notes>
       <segment>
         <source>Parallax follows the page as you scroll. Replay previews the movement.</source>
@@ -23647,7 +23647,7 @@
     </unit>
     <unit id="core.studio.shell.motion-timing">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-timing.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-timing.</note>
       </notes>
       <segment>
         <source>Timing</source>
@@ -23656,7 +23656,7 @@
     </unit>
     <unit id="core.studio.shell.motion-updated">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/motion-updated.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/motion-updated.</note>
       </notes>
       <segment>
         <source>Animation updated.</source>
@@ -23665,7 +23665,7 @@
     </unit>
     <unit id="core.studio.shell.move-downward">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/move-downward.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/move-downward.</note>
       </notes>
       <segment>
         <source>Down</source>
@@ -23674,7 +23674,7 @@
     </unit>
     <unit id="core.studio.shell.move-leftward">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/move-leftward.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/move-leftward.</note>
       </notes>
       <segment>
         <source>Left</source>
@@ -23683,7 +23683,7 @@
     </unit>
     <unit id="core.studio.shell.move-rightward">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/move-rightward.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/move-rightward.</note>
       </notes>
       <segment>
         <source>Right</source>
@@ -23692,7 +23692,7 @@
     </unit>
     <unit id="core.studio.shell.move-upward">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/move-upward.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/move-upward.</note>
       </notes>
       <segment>
         <source>Up</source>
@@ -23701,7 +23701,7 @@
     </unit>
     <unit id="core.studio.shell.outline-keys">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/outline-keys.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/outline-keys.</note>
       </notes>
       <segment>
         <source>Keyboard shortcuts</source>
@@ -23710,7 +23710,7 @@
     </unit>
     <unit id="core.studio.shell.page-only">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/page-only.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/page-only.</note>
       </notes>
       <segment>
         <source>This page only</source>
@@ -23719,7 +23719,7 @@
     </unit>
     <unit id="core.studio.shell.page-style-help">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/page-style-help.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/page-style-help.</note>
       </notes>
       <segment>
         <source>Applies to this page, including new blocks. Styles set on individual blocks take priority.</source>
@@ -23728,7 +23728,7 @@
     </unit>
     <unit id="core.studio.shell.page-styles">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/page-styles.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/page-styles.</note>
       </notes>
       <segment>
         <source>Typography</source>
@@ -23737,7 +23737,7 @@
     </unit>
     <unit id="core.studio.shell.page-styles-updated">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/page-styles-updated.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/page-styles-updated.</note>
       </notes>
       <segment>
         <source>Page typography updated.</source>
@@ -23746,7 +23746,7 @@
     </unit>
     <unit id="core.studio.shell.region-add-footer">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-add-footer.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-add-footer.</note>
       </notes>
       <segment>
         <source>Add to footer</source>
@@ -23755,7 +23755,7 @@
     </unit>
     <unit id="core.studio.shell.region-add-header">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-add-header.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-add-header.</note>
       </notes>
       <segment>
         <source>Add to header</source>
@@ -23764,7 +23764,7 @@
     </unit>
     <unit id="core.studio.shell.region-discard">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-discard.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-discard.</note>
       </notes>
       <segment>
         <source>Leave without the last edit</source>
@@ -23773,7 +23773,7 @@
     </unit>
     <unit id="core.studio.shell.region-done">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-done.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-done.</note>
       </notes>
       <segment>
         <source>Back to page</source>
@@ -23782,7 +23782,7 @@
     </unit>
     <unit id="core.studio.shell.region-empty">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-empty.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-empty.</note>
       </notes>
       <segment>
         <source>Choose a layout on the canvas or add your first block here.</source>
@@ -23791,7 +23791,7 @@
     </unit>
     <unit id="core.studio.shell.region-footer-starter">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-footer-starter.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-footer-starter.</note>
       </notes>
       <segment>
         <source>Copyright and link</source>
@@ -23800,7 +23800,7 @@
     </unit>
     <unit id="core.studio.shell.region-guide">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-guide.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-guide.</note>
       </notes>
       <segment>
         <source>Shared across all pages</source>
@@ -23809,7 +23809,7 @@
     </unit>
     <unit id="core.studio.shell.region-header-starter">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-header-starter.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-header-starter.</note>
       </notes>
       <segment>
         <source>Site title and link</source>
@@ -23818,7 +23818,7 @@
     </unit>
     <unit id="core.studio.shell.region-home">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-home.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-home.</note>
       </notes>
       <segment>
         <source>Home</source>
@@ -23827,7 +23827,7 @@
     </unit>
     <unit id="core.studio.shell.region-invalid">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-invalid.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-invalid.</note>
       </notes>
       <segment>
         <source>This edit could not be added to the website. Undo it or correct the block before leaving.</source>
@@ -23836,7 +23836,7 @@
     </unit>
     <unit id="core.studio.shell.region-one">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-one.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-one.</note>
       </notes>
       <segment>
         <source>1 column</source>
@@ -23845,7 +23845,7 @@
     </unit>
     <unit id="core.studio.shell.region-site-name">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-site-name.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-site-name.</note>
       </notes>
       <segment>
         <source>Site name</source>
@@ -23854,7 +23854,7 @@
     </unit>
     <unit id="core.studio.shell.region-unsupported">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/region-unsupported.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/region-unsupported.</note>
       </notes>
       <segment>
         <source>This website design requires a host that supports shared layouts.</source>
@@ -23863,7 +23863,7 @@
     </unit>
     <unit id="core.studio.shell.selection-actions">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/selection-actions.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/selection-actions.</note>
       </notes>
       <segment>
         <source>Edit selected block</source>
@@ -23872,7 +23872,7 @@
     </unit>
     <unit id="core.studio.shell.selection-add-after">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/selection-add-after.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/selection-add-after.</note>
       </notes>
       <segment>
         <source>Add after</source>
@@ -23881,7 +23881,7 @@
     </unit>
     <unit id="core.studio.shell.selection-add-before">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/selection-add-before.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/selection-add-before.</note>
       </notes>
       <segment>
         <source>Add before</source>
@@ -23890,7 +23890,7 @@
     </unit>
     <unit id="core.studio.shell.side-hide">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/side-hide.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/side-hide.</note>
       </notes>
       <segment>
         <source>Hide sidebar</source>
@@ -23899,7 +23899,7 @@
     </unit>
     <unit id="core.studio.shell.side-show">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/side-show.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/side-show.</note>
       </notes>
       <segment>
         <source>Show sidebar</source>
@@ -23908,7 +23908,7 @@
     </unit>
     <unit id="core.studio.shell.site-all">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-all.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-all.</note>
       </notes>
       <segment>
         <source>Defaults for every page. Local choices take priority.</source>
@@ -23917,7 +23917,7 @@
     </unit>
     <unit id="core.studio.shell.site-build-footer">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-build-footer.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-build-footer.</note>
       </notes>
       <segment>
         <source>Build footer</source>
@@ -23926,7 +23926,7 @@
     </unit>
     <unit id="core.studio.shell.site-build-header">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-build-header.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-build-header.</note>
       </notes>
       <segment>
         <source>Build header</source>
@@ -23935,7 +23935,7 @@
     </unit>
     <unit id="core.studio.shell.site-builder">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-builder.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-builder.</note>
       </notes>
       <segment>
         <source>Builder</source>
@@ -23944,7 +23944,7 @@
     </unit>
     <unit id="core.studio.shell.site-buttons">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-buttons.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-buttons.</note>
       </notes>
       <segment>
         <source>Buttons</source>
@@ -23953,7 +23953,7 @@
     </unit>
     <unit id="core.studio.shell.site-cards">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-cards.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-cards.</note>
       </notes>
       <segment>
         <source>Cards</source>
@@ -23962,7 +23962,7 @@
     </unit>
     <unit id="core.studio.shell.site-changed">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-changed.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-changed.</note>
       </notes>
       <segment>
         <source>Website design changed</source>
@@ -23971,7 +23971,7 @@
     </unit>
     <unit id="core.studio.shell.site-components">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-components.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-components.</note>
       </notes>
       <segment>
         <source>Components</source>
@@ -23980,7 +23980,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-add">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-add.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-add.</note>
       </notes>
       <segment>
         <source>Add link</source>
@@ -23989,7 +23989,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-addresses">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-addresses.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-addresses.</note>
       </notes>
       <segment>
         <source>Use a path like /news, a section like #contact or a full HTTPS address.</source>
@@ -23998,7 +23998,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-advanced">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-advanced.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-advanced.</note>
       </notes>
       <segment>
         <source>Text and alignment</source>
@@ -24007,7 +24007,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-align">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-align.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-align.</note>
       </notes>
       <segment>
         <source>Alignment</source>
@@ -24016,7 +24016,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-auto">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-auto.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-auto.</note>
       </notes>
       <segment>
         <source>Auto</source>
@@ -24025,7 +24025,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-background">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-background.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-background.</note>
       </notes>
       <segment>
         <source>Background</source>
@@ -24034,7 +24034,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-border">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-border.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-border.</note>
       </notes>
       <segment>
         <source>Border color</source>
@@ -24043,7 +24043,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-border-style">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-border-style.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-border-style.</note>
       </notes>
       <segment>
         <source>Border style</source>
@@ -24052,7 +24052,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-both">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-both.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-both.</note>
       </notes>
       <segment>
         <source>Both</source>
@@ -24061,7 +24061,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-bottom">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-bottom.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-bottom.</note>
       </notes>
       <segment>
         <source>Footer</source>
@@ -24070,7 +24070,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-button">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-button.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-button.</note>
       </notes>
       <segment>
         <source>Button</source>
@@ -24079,7 +24079,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-capitalize">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-capitalize.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-capitalize.</note>
       </notes>
       <segment>
         <source>Capitalize words</source>
@@ -24088,7 +24088,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-case">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-case.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-case.</note>
       </notes>
       <segment>
         <source>Text case</source>
@@ -24097,7 +24097,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-center">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-center.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-center.</note>
       </notes>
       <segment>
         <source>Center</source>
@@ -24106,7 +24106,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-chrome">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-chrome.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-chrome.</note>
       </notes>
       <segment>
         <source>Appearance</source>
@@ -24115,7 +24115,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-collapse">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-collapse.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-collapse.</note>
       </notes>
       <segment>
         <source>Collapse</source>
@@ -24124,7 +24124,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-colors">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-colors.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-colors.</note>
       </notes>
       <segment>
         <source>Colors</source>
@@ -24133,7 +24133,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-corners">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-corners.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-corners.</note>
       </notes>
       <segment>
         <source>Corner radius (px)</source>
@@ -24142,7 +24142,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-dashed">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-dashed.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-dashed.</note>
       </notes>
       <segment>
         <source>Dashed</source>
@@ -24151,7 +24151,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-divider">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-divider.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-divider.</note>
       </notes>
       <segment>
         <source>Divider</source>
@@ -24160,7 +24160,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-dotted">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-dotted.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-dotted.</note>
       </notes>
       <segment>
         <source>Dotted</source>
@@ -24169,7 +24169,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-edges">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-edges.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-edges.</note>
       </notes>
       <segment>
         <source>Borders and shadow</source>
@@ -24178,7 +24178,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-end">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-end.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-end.</note>
       </notes>
       <segment>
         <source>End</source>
@@ -24187,7 +24187,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-footer">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-footer.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-footer.</note>
       </notes>
       <segment>
         <source>Text above footer blocks</source>
@@ -24196,7 +24196,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-gap-help">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-gap-help.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-gap-help.</note>
       </notes>
       <segment>
         <source>The gap separates columns, grid items and stacked blocks.</source>
@@ -24205,7 +24205,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-header">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-header.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-header.</note>
       </notes>
       <segment>
         <source>Text above header blocks</source>
@@ -24214,7 +24214,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-heading">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-heading.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-heading.</note>
       </notes>
       <segment>
         <source>Heading</source>
@@ -24223,7 +24223,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-invalid">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-invalid.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-invalid.</note>
       </notes>
       <segment>
         <source>Enter plain text without angle brackets.</source>
@@ -24232,7 +24232,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-label">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-label.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-label.</note>
       </notes>
       <segment>
         <source>Link text</source>
@@ -24241,7 +24241,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-limit">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-limit.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-limit.</note>
       </notes>
       <segment>
         <source>You can add up to 32 items.</source>
@@ -24250,7 +24250,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-link">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-link.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-link.</note>
       </notes>
       <segment>
         <source>Link</source>
@@ -24259,7 +24259,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-links">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-links.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-links.</note>
       </notes>
       <segment>
         <source>Link color</source>
@@ -24268,7 +24268,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-lower">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-lower.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-lower.</note>
       </notes>
       <segment>
         <source>Lowercase</source>
@@ -24277,7 +24277,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-menu">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-menu.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-menu.</note>
       </notes>
       <segment>
         <source>Menu location</source>
@@ -24286,7 +24286,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-mobile">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-mobile.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-mobile.</note>
       </notes>
       <segment>
         <source>Mobile menu</source>
@@ -24295,7 +24295,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-module-help">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-module-help.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-module-help.</note>
       </notes>
       <segment>
         <source>Changes to an item shown in both places affect the header and footer. Use blocks for new content.</source>
@@ -24304,7 +24304,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-motion">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-motion.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-motion.</note>
       </notes>
       <segment>
         <source>These settings apply to blocks with an animation. Only slide and parallax use movement.</source>
@@ -24313,7 +24313,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-no-menu">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-no-menu.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-no-menu.</note>
       </notes>
       <segment>
         <source>Add a link to choose where the menu appears.</source>
@@ -24322,7 +24322,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-padding">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-padding.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-padding.</note>
       </notes>
       <segment>
         <source>Inner spacing (px)</source>
@@ -24331,7 +24331,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-position">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-position.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-position.</note>
       </notes>
       <segment>
         <source>Show in</source>
@@ -24340,7 +24340,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-shadow">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-shadow.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-shadow.</note>
       </notes>
       <segment>
         <source>Shadow</source>
@@ -24349,7 +24349,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-soft">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-soft.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-soft.</note>
       </notes>
       <segment>
         <source>Soft</source>
@@ -24358,7 +24358,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-solid">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-solid.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-solid.</note>
       </notes>
       <segment>
         <source>Solid</source>
@@ -24367,7 +24367,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-spacing">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-spacing.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-spacing.</note>
       </notes>
       <segment>
         <source>Layout gap (px)</source>
@@ -24376,7 +24376,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-spacing-title">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-spacing-title.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-spacing-title.</note>
       </notes>
       <segment>
         <source>Spacing</source>
@@ -24385,7 +24385,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-start">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-start.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-start.</note>
       </notes>
       <segment>
         <source>Start</source>
@@ -24394,7 +24394,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-strong">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-strong.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-strong.</note>
       </notes>
       <segment>
         <source>Strong</source>
@@ -24403,7 +24403,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-text">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-text.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-text.</note>
       </notes>
       <segment>
         <source>Text</source>
@@ -24412,7 +24412,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-thickness">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-thickness.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-thickness.</note>
       </notes>
       <segment>
         <source>Border width (px)</source>
@@ -24421,7 +24421,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-top">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-top.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-top.</note>
       </notes>
       <segment>
         <source>Header</source>
@@ -24430,7 +24430,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-tracking">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-tracking.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-tracking.</note>
       </notes>
       <segment>
         <source>Letter spacing (px)</source>
@@ -24439,7 +24439,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-upper">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-upper.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-upper.</note>
       </notes>
       <segment>
         <source>Uppercase</source>
@@ -24448,7 +24448,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-url">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-url.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-url.</note>
       </notes>
       <segment>
         <source>Destination</source>
@@ -24457,7 +24457,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-width">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-width.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-width.</note>
       </notes>
       <segment>
         <source>Max width (px)</source>
@@ -24466,7 +24466,7 @@
     </unit>
     <unit id="core.studio.shell.site-control-wrap">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-control-wrap.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-control-wrap.</note>
       </notes>
       <segment>
         <source>Wrap links</source>
@@ -24475,7 +24475,7 @@
     </unit>
     <unit id="core.studio.shell.site-current">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-current.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-current.</note>
       </notes>
       <segment>
         <source>Edit current page</source>
@@ -24484,7 +24484,7 @@
     </unit>
     <unit id="core.studio.shell.site-current-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-current-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-current-hint.</note>
       </notes>
       <segment>
         <source>Typography for this page</source>
@@ -24493,7 +24493,7 @@
     </unit>
     <unit id="core.studio.shell.site-design-file">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-design-file.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-design-file.</note>
       </notes>
       <segment>
         <source>Website design file</source>
@@ -24502,7 +24502,7 @@
     </unit>
     <unit id="core.studio.shell.site-download">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-download.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-download.</note>
       </notes>
       <segment>
         <source>Download website design</source>
@@ -24511,7 +24511,7 @@
     </unit>
     <unit id="core.studio.shell.site-draft">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-draft.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-draft.</note>
       </notes>
       <segment>
         <source>Unsaved website changes</source>
@@ -24520,7 +24520,7 @@
     </unit>
     <unit id="core.studio.shell.site-failed">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-failed.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-failed.</note>
       </notes>
       <segment>
         <source>Save failed. Your website changes are still in this draft.</source>
@@ -24529,7 +24529,7 @@
     </unit>
     <unit id="core.studio.shell.site-forms">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-forms.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-forms.</note>
       </notes>
       <segment>
         <source>Forms</source>
@@ -24538,7 +24538,7 @@
     </unit>
     <unit id="core.studio.shell.site-general">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-general.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-general.</note>
       </notes>
       <segment>
         <source>General</source>
@@ -24547,7 +24547,7 @@
     </unit>
     <unit id="core.studio.shell.site-global">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-global.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-global.</note>
       </notes>
       <segment>
         <source>Global colors and spacing</source>
@@ -24556,7 +24556,7 @@
     </unit>
     <unit id="core.studio.shell.site-import">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-import.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-import.</note>
       </notes>
       <segment>
         <source>Import website design</source>
@@ -24565,7 +24565,7 @@
     </unit>
     <unit id="core.studio.shell.site-invalid">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-invalid.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-invalid.</note>
       </notes>
       <segment>
         <source>Could not open this design. Choose a valid Studio site style JSON file.</source>
@@ -24574,7 +24574,7 @@
     </unit>
     <unit id="core.studio.shell.site-layout">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-layout.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-layout.</note>
       </notes>
       <segment>
         <source>Layout</source>
@@ -24583,7 +24583,7 @@
     </unit>
     <unit id="core.studio.shell.site-layout-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-layout-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-layout-hint.</note>
       </notes>
       <segment>
         <source>Header, footer and width</source>
@@ -24592,7 +24592,7 @@
     </unit>
     <unit id="core.studio.shell.site-loaded">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-loaded.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-loaded.</note>
       </notes>
       <segment>
         <source>Website design imported.</source>
@@ -24601,7 +24601,7 @@
     </unit>
     <unit id="core.studio.shell.site-menus">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-menus.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-menus.</note>
       </notes>
       <segment>
         <source>Menus</source>
@@ -24610,7 +24610,7 @@
     </unit>
     <unit id="core.studio.shell.site-menus-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-menus-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-menus-hint.</note>
       </notes>
       <segment>
         <source>Manage navigation links</source>
@@ -24619,7 +24619,7 @@
     </unit>
     <unit id="core.studio.shell.site-motion">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-motion.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-motion.</note>
       </notes>
       <segment>
         <source>Animations</source>
@@ -24628,7 +24628,7 @@
     </unit>
     <unit id="core.studio.shell.site-navigation">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-navigation.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-navigation.</note>
       </notes>
       <segment>
         <source>Navigation</source>
@@ -24637,7 +24637,7 @@
     </unit>
     <unit id="core.studio.shell.site-no-pages">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-no-pages.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-no-pages.</note>
       </notes>
       <segment>
         <source>No pages found. Try another name.</source>
@@ -24646,7 +24646,7 @@
     </unit>
     <unit id="core.studio.shell.site-pages">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-pages.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-pages.</note>
       </notes>
       <segment>
         <source>Pages</source>
@@ -24655,7 +24655,7 @@
     </unit>
     <unit id="core.studio.shell.site-pages-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-pages-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-pages-hint.</note>
       </notes>
       <segment>
         <source>Switch pages</source>
@@ -24664,7 +24664,7 @@
     </unit>
     <unit id="core.studio.shell.site-redo">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-redo.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-redo.</note>
       </notes>
       <segment>
         <source>Redo website change</source>
@@ -24673,7 +24673,7 @@
     </unit>
     <unit id="core.studio.shell.site-region-info">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-region-info.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-region-info.</note>
       </notes>
       <segment>
         <source>Arrange sections, columns and blocks once for every page.</source>
@@ -24682,7 +24682,7 @@
     </unit>
     <unit id="core.studio.shell.site-reset">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-reset.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-reset.</note>
       </notes>
       <segment>
         <source>Reset website design</source>
@@ -24691,7 +24691,7 @@
     </unit>
     <unit id="core.studio.shell.site-reset-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-reset-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-reset-hint.</note>
       </notes>
       <segment>
         <source>Remove shared styles, header, footer and menus. Page content stays in place.</source>
@@ -24700,7 +24700,7 @@
     </unit>
     <unit id="core.studio.shell.site-save">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-save.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-save.</note>
       </notes>
       <segment>
         <source>Save website design</source>
@@ -24709,7 +24709,7 @@
     </unit>
     <unit id="core.studio.shell.site-saved">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-saved.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-saved.</note>
       </notes>
       <segment>
         <source>Website design up to date</source>
@@ -24718,7 +24718,7 @@
     </unit>
     <unit id="core.studio.shell.site-saving">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-saving.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-saving.</note>
       </notes>
       <segment>
         <source>Saving website design…</source>
@@ -24727,7 +24727,7 @@
     </unit>
     <unit id="core.studio.shell.site-search">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-search.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-search.</note>
       </notes>
       <segment>
         <source>Search pages</source>
@@ -24736,7 +24736,7 @@
     </unit>
     <unit id="core.studio.shell.site-settings">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-settings.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-settings.</note>
       </notes>
       <segment>
         <source>Settings</source>
@@ -24745,7 +24745,7 @@
     </unit>
     <unit id="core.studio.shell.site-settings-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-settings-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-settings-hint.</note>
       </notes>
       <segment>
         <source>Import, export or reset</source>
@@ -24754,7 +24754,7 @@
     </unit>
     <unit id="core.studio.shell.site-shared-items">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-shared-items.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-shared-items.</note>
       </notes>
       <segment>
         <source>Shared items</source>
@@ -24763,7 +24763,7 @@
     </unit>
     <unit id="core.studio.shell.site-style">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-style.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-style.</note>
       </notes>
       <segment>
         <source>Style</source>
@@ -24772,7 +24772,7 @@
     </unit>
     <unit id="core.studio.shell.site-style-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-style-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-style-hint.</note>
       </notes>
       <segment>
         <source>Fonts, colors and effects</source>
@@ -24781,7 +24781,7 @@
     </unit>
     <unit id="core.studio.shell.site-templates">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-templates.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-templates.</note>
       </notes>
       <segment>
         <source>Templates</source>
@@ -24790,7 +24790,7 @@
     </unit>
     <unit id="core.studio.shell.site-templates-hint">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-templates-hint.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-templates-hint.</note>
       </notes>
       <segment>
         <source>Insert a ready-made layout</source>
@@ -24799,7 +24799,7 @@
     </unit>
     <unit id="core.studio.shell.site-typography">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-typography.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-typography.</note>
       </notes>
       <segment>
         <source>Typography</source>
@@ -24808,7 +24808,7 @@
     </unit>
     <unit id="core.studio.shell.site-undo">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-undo.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-undo.</note>
       </notes>
       <segment>
         <source>Undo website change</source>
@@ -24817,7 +24817,7 @@
     </unit>
     <unit id="core.studio.shell.site-website">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/site-website.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/site-website.</note>
       </notes>
       <segment>
         <source>Website</source>
@@ -24826,7 +24826,7 @@
     </unit>
     <unit id="core.studio.shell.size-roles">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/size-roles.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/size-roles.</note>
       </notes>
       <segment>
         <source>Theme size roles</source>
@@ -24835,7 +24835,7 @@
     </unit>
     <unit id="core.studio.shell.stack-block">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/stack-block.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/stack-block.</note>
       </notes>
       <segment>
         <source>One below another</source>
@@ -24844,7 +24844,7 @@
     </unit>
     <unit id="core.studio.shell.stack-flow">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/stack-flow.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/stack-flow.</note>
       </notes>
       <segment>
         <source>Arrange blocks</source>
@@ -24853,7 +24853,7 @@
     </unit>
     <unit id="core.studio.shell.stack-inline">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/stack-inline.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/stack-inline.</note>
       </notes>
       <segment>
         <source>Side by side</source>
@@ -24862,7 +24862,7 @@
     </unit>
     <unit id="core.studio.shell.style-headings">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/style-headings.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/style-headings.</note>
       </notes>
       <segment>
         <source>Headings</source>
@@ -24871,7 +24871,7 @@
     </unit>
     <unit id="core.studio.shell.style-other-text">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/style-other-text.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/style-other-text.</note>
       </notes>
       <segment>
         <source>Other text</source>
@@ -24880,7 +24880,7 @@
     </unit>
     <unit id="core.studio.shell.style-page">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/style-page.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/style-page.</note>
       </notes>
       <segment>
         <source>Page</source>
@@ -24889,7 +24889,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-body">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-body.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-body.</note>
       </notes>
       <segment>
         <source>Body</source>
@@ -24898,7 +24898,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-bold">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-bold.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-bold.</note>
       </notes>
       <segment>
         <source>Bold</source>
@@ -24907,7 +24907,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-classic">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-classic.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-classic.</note>
       </notes>
       <segment>
         <source>Times New Roman</source>
@@ -24916,7 +24916,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-clear">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-clear.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-clear.</note>
       </notes>
       <segment>
         <source>Use theme color</source>
@@ -24925,7 +24925,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-color">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-color.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-color.</note>
       </notes>
       <segment>
         <source>Text color</source>
@@ -24934,7 +24934,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-decoration">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-decoration.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-decoration.</note>
       </notes>
       <segment>
         <source>Decoration</source>
@@ -24943,7 +24943,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-font">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-font.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-font.</note>
       </notes>
       <segment>
         <source>Font</source>
@@ -24952,7 +24952,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-heading">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-heading.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-heading.</note>
       </notes>
       <segment>
         <source>Text style</source>
@@ -24961,7 +24961,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-hex">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-hex.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-hex.</note>
       </notes>
       <segment>
         <source>Hex color</source>
@@ -24970,7 +24970,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-invalid">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-invalid.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-invalid.</note>
       </notes>
       <segment>
         <source>Use a hex color such as #2670CA.</source>
@@ -24979,7 +24979,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-italic">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-italic.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-italic.</note>
       </notes>
       <segment>
         <source>Italic</source>
@@ -24988,7 +24988,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-link">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-link.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-link.</note>
       </notes>
       <segment>
         <source>Font, color &amp; decoration</source>
@@ -24997,7 +24997,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-medium">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-medium.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-medium.</note>
       </notes>
       <segment>
         <source>Medium</source>
@@ -25006,7 +25006,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-mono">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-mono.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-mono.</note>
       </notes>
       <segment>
         <source>Monospace</source>
@@ -25015,7 +25015,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-none">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-none.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-none.</note>
       </notes>
       <segment>
         <source>None</source>
@@ -25024,7 +25024,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-normal">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-normal.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-normal.</note>
       </notes>
       <segment>
         <source>Normal</source>
@@ -25033,7 +25033,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-overline">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-overline.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-overline.</note>
       </notes>
       <segment>
         <source>Overline</source>
@@ -25042,7 +25042,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-regular">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-regular.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-regular.</note>
       </notes>
       <segment>
         <source>Regular</source>
@@ -25051,7 +25051,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-reset">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-reset.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-reset.</note>
       </notes>
       <segment>
         <source>Reset</source>
@@ -25060,7 +25060,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-sans">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-sans.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-sans.</note>
       </notes>
       <segment>
         <source>Arial</source>
@@ -25069,7 +25069,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-serif">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-serif.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-serif.</note>
       </notes>
       <segment>
         <source>Georgia</source>
@@ -25078,7 +25078,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-strike">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-strike.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-strike.</note>
       </notes>
       <segment>
         <source>Strikethrough</source>
@@ -25087,7 +25087,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-style">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-style.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-style.</note>
       </notes>
       <segment>
         <source>Style</source>
@@ -25096,7 +25096,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-summary">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-summary.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-summary.</note>
       </notes>
       <segment>
         <source>Summary</source>
@@ -25105,7 +25105,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-system">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-system.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-system.</note>
       </notes>
       <segment>
         <source>System UI</source>
@@ -25114,7 +25114,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-theme">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-theme.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-theme.</note>
       </notes>
       <segment>
         <source>Theme</source>
@@ -25123,7 +25123,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-title">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-title.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-title.</note>
       </notes>
       <segment>
         <source>Title</source>
@@ -25132,7 +25132,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-underline">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-underline.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-underline.</note>
       </notes>
       <segment>
         <source>Underline</source>
@@ -25141,7 +25141,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-updated">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-updated.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-updated.</note>
       </notes>
       <segment>
         <source>Text style updated.</source>
@@ -25150,7 +25150,7 @@
     </unit>
     <unit id="core.studio.shell.text-style-weight">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/text-style-weight.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/text-style-weight.</note>
       </notes>
       <segment>
         <source>Weight</source>
@@ -25159,7 +25159,7 @@
     </unit>
     <unit id="core.studio.shell.type-appearance">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-appearance.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-appearance.</note>
       </notes>
       <segment>
         <source>Size and weight</source>
@@ -25168,7 +25168,7 @@
     </unit>
     <unit id="core.studio.shell.type-base">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-base.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-base.</note>
       </notes>
       <segment>
         <source>Base style</source>
@@ -25177,7 +25177,7 @@
     </unit>
     <unit id="core.studio.shell.type-browse">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-browse.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-browse.</note>
       </notes>
       <segment>
         <source>Browse fonts</source>
@@ -25186,7 +25186,7 @@
     </unit>
     <unit id="core.studio.shell.type-bullet">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-bullet.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-bullet.</note>
       </notes>
       <segment>
         <source>Bullet</source>
@@ -25195,7 +25195,7 @@
     </unit>
     <unit id="core.studio.shell.type-custom">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-custom.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-custom.</note>
       </notes>
       <segment>
         <source>Custom</source>
@@ -25204,7 +25204,7 @@
     </unit>
     <unit id="core.studio.shell.type-custom-color">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-custom-color.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-custom-color.</note>
       </notes>
       <segment>
         <source>Custom color</source>
@@ -25213,7 +25213,7 @@
     </unit>
     <unit id="core.studio.shell.type-default">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-default.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-default.</note>
       </notes>
       <segment>
         <source>Default</source>
@@ -25222,7 +25222,7 @@
     </unit>
     <unit id="core.studio.shell.type-edit">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-edit.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-edit.</note>
       </notes>
       <segment>
         <source>Edit global typography</source>
@@ -25231,7 +25231,7 @@
     </unit>
     <unit id="core.studio.shell.type-empty">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-empty.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-empty.</note>
       </notes>
       <segment>
         <source>No matching fonts.</source>
@@ -25240,7 +25240,7 @@
     </unit>
     <unit id="core.studio.shell.type-faces">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-faces.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-faces.</note>
       </notes>
       <segment>
         <source>Fonts must be installed or supplied by your site. The preview uses the same fallback as the page.</source>
@@ -25249,7 +25249,7 @@
     </unit>
     <unit id="core.studio.shell.type-gap">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-gap.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-gap.</note>
       </notes>
       <segment>
         <source>Gap (px)</source>
@@ -25258,7 +25258,7 @@
     </unit>
     <unit id="core.studio.shell.type-height">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-height.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-height.</note>
       </notes>
       <segment>
         <source>Line height</source>
@@ -25267,7 +25267,7 @@
     </unit>
     <unit id="core.studio.shell.type-length">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-length.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-length.</note>
       </notes>
       <segment>
         <source>Length (%)</source>
@@ -25276,7 +25276,7 @@
     </unit>
     <unit id="core.studio.shell.type-letter">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-letter.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-letter.</note>
       </notes>
       <segment>
         <source>Letter spacing (px)</source>
@@ -25285,7 +25285,7 @@
     </unit>
     <unit id="core.studio.shell.type-level">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-level.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-level.</note>
       </notes>
       <segment>
         <source>Text level</source>
@@ -25294,7 +25294,7 @@
     </unit>
     <unit id="core.studio.shell.type-levels">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-levels.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-levels.</note>
       </notes>
       <segment>
         <source>Each heading level</source>
@@ -25303,7 +25303,7 @@
     </unit>
     <unit id="core.studio.shell.type-line">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-line.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-line.</note>
       </notes>
       <segment>
         <source>Line</source>
@@ -25312,7 +25312,7 @@
     </unit>
     <unit id="core.studio.shell.type-mobile">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-mobile.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-mobile.</note>
       </notes>
       <segment>
         <source>Mobile (px)</source>
@@ -25321,7 +25321,7 @@
     </unit>
     <unit id="core.studio.shell.type-reset-color">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-reset-color.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-reset-color.</note>
       </notes>
       <segment>
         <source>Clear color override</source>
@@ -25330,7 +25330,7 @@
     </unit>
     <unit id="core.studio.shell.type-roles">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-roles.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-roles.</note>
       </notes>
       <segment>
         <source>Default applies across the site. Choose Secondary or Tertiary on individual blocks.</source>
@@ -25339,7 +25339,7 @@
     </unit>
     <unit id="core.studio.shell.type-rule">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-rule.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-rule.</note>
       </notes>
       <segment>
         <source>Line and bullet</source>
@@ -25348,7 +25348,7 @@
     </unit>
     <unit id="core.studio.shell.type-rule-color">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-rule-color.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-rule-color.</note>
       </notes>
       <segment>
         <source>Line color</source>
@@ -25357,7 +25357,7 @@
     </unit>
     <unit id="core.studio.shell.type-rule-help">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-rule-help.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-rule-help.</note>
       </notes>
       <segment>
         <source>Line fills the space beside the text. Center the text for a line on both sides. Bullet adds a vertical bar.</source>
@@ -25366,7 +25366,7 @@
     </unit>
     <unit id="core.studio.shell.type-search">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-search.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-search.</note>
       </notes>
       <segment>
         <source>Search fonts</source>
@@ -25375,7 +25375,7 @@
     </unit>
     <unit id="core.studio.shell.type-secondary">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-secondary.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-secondary.</note>
       </notes>
       <segment>
         <source>Secondary</source>
@@ -25384,7 +25384,7 @@
     </unit>
     <unit id="core.studio.shell.type-site">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-site.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-site.</note>
       </notes>
       <segment>
         <source>Site</source>
@@ -25393,7 +25393,7 @@
     </unit>
     <unit id="core.studio.shell.type-size">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-size.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-size.</note>
       </notes>
       <segment>
         <source>Size (px)</source>
@@ -25402,7 +25402,7 @@
     </unit>
     <unit id="core.studio.shell.type-spacing">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-spacing.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-spacing.</note>
       </notes>
       <segment>
         <source>Spacing and screen sizes</source>
@@ -25411,7 +25411,7 @@
     </unit>
     <unit id="core.studio.shell.type-tablet">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-tablet.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-tablet.</note>
       </notes>
       <segment>
         <source>Tablet (px)</source>
@@ -25420,7 +25420,7 @@
     </unit>
     <unit id="core.studio.shell.type-tertiary">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-tertiary.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-tertiary.</note>
       </notes>
       <segment>
         <source>Tertiary</source>
@@ -25429,7 +25429,7 @@
     </unit>
     <unit id="core.studio.shell.type-width">
       <notes>
-        <note category="context">Exact @kumwe/studio 0.1.0-beta.25 authoring message studio.shell/type-width.</note>
+        <note category="context">Exact @kumwe/studio 0.1.0-beta.26 authoring message studio.shell/type-width.</note>
       </notes>
       <segment>
         <source>Thickness (px)</source>

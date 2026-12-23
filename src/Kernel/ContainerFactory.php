@@ -421,6 +421,7 @@ use Kumwe\App\Studio\Application\Host\StudioRecoveryRepository;
 use Kumwe\App\Studio\Application\Host\StudioResourceContextKeyFactory;
 use Kumwe\App\Studio\Application\Host\StudioResourceHostPort;
 use Kumwe\App\Studio\Presentation\Preview\CanonicalStudioPreviewRenderer;
+use Kumwe\App\Studio\Application\Preview\ContentStudioCanvas;
 use Kumwe\App\Studio\Application\Preview\ContentStudioPreviewBindingSource;
 use Kumwe\App\Studio\Application\Preview\StudioPreviewActivityRecorder;
 use Kumwe\App\Studio\Application\Preview\StudioContentCollection;
@@ -2502,15 +2503,30 @@ final class ContainerFactory
         ): StudioPreviewActivityRecorder => new StructuredLogStudioPreviewActivityRecorder(
             self::service($container, LoggerInterface::class),
         ), true);
-        $container->share(StudioPreviewRenderer::class, static fn (
+        $container->share(CanonicalStudioPreviewRenderer::class, static fn (
             Container $container,
-        ): StudioPreviewRenderer => new CanonicalStudioPreviewRenderer(
+        ): CanonicalStudioPreviewRenderer => new CanonicalStudioPreviewRenderer(
             self::service($container, ContentPageRenderService::class),
             self::service($container, StudioBlockRendererRuntime::class),
             self::service($container, StudioPreviewBindingResolver::class),
             self::service($container, StudioPublishedTheme::class),
             $configuration->publicSite,
             self::service($container, StudioWebsite::class),
+            self::service($container, PublicPageLocator::class),
+            self::service($container, TranslationGroupPresenter::class),
+            self::service($container, ActiveLocale::class),
+        ), true);
+        $container->share(StudioPreviewRenderer::class, static fn (
+            Container $container,
+        ): StudioPreviewRenderer => self::service($container, CanonicalStudioPreviewRenderer::class), true);
+        $container->share(ContentStudioCanvas::class, static fn (
+            Container $container,
+        ): ContentStudioCanvas => new ContentStudioCanvas(
+            self::service($container, ContentStudioAuthoringService::class),
+            self::service($container, CanonicalStudioPreviewRenderer::class),
+            self::service($container, StudioWebsite::class),
+            self::service($container, StudioDocumentSchemaRegistry::class),
+            self::service($container, StudioCoreCatalog::class),
         ), true);
         $container->share(StudioPreviewTransportGuard::class, static fn (
             Container $container,
@@ -2529,6 +2545,7 @@ final class ContainerFactory
             self::service($container, StudioPreviewTransportGuard::class),
             self::service($container, StudioPreviewActivityRecorder::class),
             self::service($container, ClockInterface::class),
+            canvas: self::service($container, ContentStudioCanvas::class),
         ), true);
         $container->share(StudioModelHostPort::class, static fn (
             Container $container,
@@ -7803,11 +7820,11 @@ final class ContainerFactory
     private static function studioContextualAuthoringQualification(): StudioContextualAuthoringQualification
     {
         return new StudioContextualAuthoringQualification(
-            '0.1.0-beta.25',
-            '66e37127c77c848aba678ad0b5ebbf582d64257d8ecb0936cb82086938e6b6f1',
-            'e3db8beac1b849592d13861afa2b551dfa7a06aaa9e5d3ed284e84c191d3cae4',
-            '7d487bff819f186848091c17b1cf59cd14f1c9e388744231b6a7a9a65dcf5b4a',
-            'sha256-FYpHJNitnHsvobjClCOdNoCV+BKoDwufyHvlX+/OUNo=',
+            '0.1.0-beta.26',
+            '8791a418b3c6510a7323634cfe45e020dccf35a6b2835481ff0ab670e982c5da',
+            '1688f2fc8e19d7835df711f7944f55abc651b8b23cc95cad102d96cfe35bd6e7',
+            '12188cac332a5b6f4a6dee493b1b578d444a5627be7e5589f8d2ae2c8d7ff546',
+            'sha256-NTYlTcLDMZ6EZ9UFgOfhJrYlYFwcEPv+kHP72BSMWis=',
         );
     }
 

@@ -171,6 +171,76 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
         if (!$this->locksLiveTheme($site, $blueprint)) {
             throw new StudioCompositionThemeMismatch();
         }
+        $this->assertLayout(
+            $blueprint,
+            $this->fieldPaths($definition, StudioContentCompositionService::sitePage($blueprint)),
+        );
+
+        return $definition;
+    }
+
+    /**
+     * Validate a working layout against the editor's current fields, including unsaved additions.
+     * No persisted type exists for a blank start. Every block still needs its live renderer and schema.
+     *
+     * @param   SiteContext  $site       Site owning this authoring session.
+     * @param   stdClass     $blueprint  Layout with its host-verified locks.
+     * @param   stdClass     $model      Authorized Studio working model.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function assertPreview(SiteContext $site, stdClass $blueprint, stdClass $model): void
+    {
+        $artifact = $this->admission->admit($site->identifier(), $blueprint);
+        if (
+            $artifact->kind !== 'blueprint' || !self::appOwned($blueprint)
+            || !$this->locksLiveTheme($site, $blueprint)
+        ) {
+            throw new StudioPublishedBlueprintMismatch();
+        }
+        $this->assertLayout($blueprint, self::previewPaths($model));
+    }
+
+    /**
+     * The working model already exposes page rows as named children.
+     *
+     * @param   stdClass  $group  Model or object field.
+     *
+     * @return  array<string, mixed>  Addressable paths using Studio field IDs.
+     *
+     * @since   2.0.0
+     */
+    private static function previewPaths(stdClass $group): array
+    {
+        $paths = [];
+        $fields = $group->fields ?? [];
+        if (!is_array($fields)) {
+            throw new StudioPublishedBlueprintMismatch();
+        }
+        foreach ($fields as $field) {
+            if (!$field instanceof stdClass || !is_string($field->id ?? null) || isset($paths[$field->id])) {
+                throw new StudioPublishedBlueprintMismatch();
+            }
+            $paths[$field->id] = ($field->kind ?? null) === 'object' ? self::previewPaths($field) : [];
+        }
+
+        return ['type' => 'object', 'properties' => $paths];
+    }
+
+    /**
+     * Check the complete block tree with the same policy for authoring and publication.
+     *
+     * @param   stdClass              $blueprint   Schema-admitted layout.
+     * @param   array<string, mixed>  $fieldPaths  Available field paths at this revision.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    private function assertLayout(stdClass $blueprint, array $fieldPaths): void
+    {
         $dependencyLock = $blueprint->dependencyLock ?? null;
         $sitePage = StudioContentCompositionService::sitePage($blueprint);
         $definitions = $this->liveDefinitions($sitePage);
@@ -186,12 +256,9 @@ final readonly class StudioPublishedCompositionGuard implements StudioArtifactPu
         }
         $identifiers = [];
         $validators = [];
-        $fieldPaths = $this->fieldPaths($definition, $sitePage);
         foreach ($roots as $root) {
             self::assertNode($root, $locks, $definitions, $fieldPaths, $identifiers, $validators);
         }
-
-        return $definition;
     }
 
     /**

@@ -90,6 +90,47 @@ final class StudioWebsiteRendererTest extends TestCase
         }
     }
 
+    /**
+     * An editor can preview a Website change alongside the real public menu without publishing it.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testCanvasUsesThePublicMenuAndAnUnsavedWebsiteStyleWithoutChangingThePublicSite(): void
+    {
+        $service = $this->pages(new StudioWebsiteProfile());
+        $style = StudioWebsiteProfile::checked(
+            1,
+            (object) ['footer' => 'Draft footer', 'background' => '#fef0ed'],
+            StudioDocumentSchemaRegistry::fromVendoredCorpus(),
+            StudioCoreCatalog::bundled(),
+        )->style;
+        $navigation = [['title' => 'Studio & Content', 'href' => '/content', 'children' => []]];
+        $entry = ['title' => 'Guide', 'body_html' => '<p>Getting started</p>'];
+        $preview = $service->renderPreview(
+            'page',
+            $entry,
+            '/content',
+            '/content',
+            null,
+            'core.public.page',
+            '/review.css',
+            $navigation,
+            siteStyle: $style,
+        );
+        $public = $service->render('page', $entry, '/content', '/content', null, 'core.public.page', $navigation);
+        foreach ([$public, $preview['html']] as $page) {
+            self::assertStringContainsString('href="/content" aria-current="page">Studio &amp; Content', $page);
+        }
+        self::assertStringContainsString('data-site-navigation-enhanced', $preview['html']);
+        self::assertStringNotContainsString('<script', $preview['html']);
+        self::assertStringContainsString('Draft footer', $preview['html']);
+        self::assertStringContainsString('background:#fef0ed', $preview['themeStylesheet']);
+        self::assertStringNotContainsString('Draft footer', $public);
+        self::assertStringNotContainsString('background:#fef0ed', $service->themeStylesheet(null));
+    }
+
     public function testInteractiveRegionsShareOnePinnedRuntimeEvenOnAStandardPage(): void
     {
         $dialog = (object) [
