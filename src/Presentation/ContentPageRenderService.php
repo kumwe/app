@@ -10,6 +10,7 @@ use Kumwe\App\Studio\Application\Website\StudioWebsite;
 use Kumwe\App\Studio\Application\Website\StudioWebsiteRenderer;
 use Kumwe\App\Studio\Application\Website\StudioWebsiteView;
 use Kumwe\Producer\Deployment\StudioBrowserAssetLocation;
+use stdClass;
 
 /**
  * Canonical site-template and theme path shared by published and unpublished content rendering.
@@ -79,13 +80,15 @@ final readonly class ContentPageRenderService
     /**
      * Render shared blocks once per response. The HTML and the linked CSS digest use the same snapshot.
      *
+     * @param   ?stdClass  $style  Already admitted Website design, when previewing a draft.
+     *
      * @return  ?StudioWebsiteView  No changes to the installed theme before the first design is saved.
      *
      * @since   2.0.0
      */
-    private function design(): ?StudioWebsiteView
+    private function design(?stdClass $style = null): ?StudioWebsiteView
     {
-        $style = $this->website?->current()->style;
+        $style ??= $this->website?->current()->style;
 
         return $style === null || get_object_vars($style) === [] ? null : $this->websiteRenderer?->render($style);
     }
@@ -261,6 +264,9 @@ final readonly class ContentPageRenderService
      * @param   string|null                $schemeOverride  Optional menu-bound colour scheme.
      * @param   string                     $surfaceId       Stable interface surface identity.
      * @param   string                     $stylesheetHref  Trusted combined stylesheet sentinel.
+     * @param   list<array<string, mixed>> $navigation      Resolved public menu.
+     * @param   array<string, mixed>       $languages       Published language alternates.
+     * @param   ?stdClass                  $siteStyle       Validated Website draft shared with the page blocks.
      *
      * @return  array{html: string, themeStylesheet: string}  Complete HTML and its closed theme stylesheet.
      *
@@ -274,6 +280,9 @@ final readonly class ContentPageRenderService
         ?string $schemeOverride,
         string $surfaceId,
         string $stylesheetHref,
+        array $navigation = [],
+        array $languages = [],
+        ?stdClass $siteStyle = null,
     ): array {
         if (
             preg_match('/^\/[A-Za-z0-9._\/-]{1,255}$/D', $stylesheetHref) !== 1
@@ -285,20 +294,22 @@ final readonly class ContentPageRenderService
         $presentation = SitePresentation::from(
             $settings['presentation'] ?? SitePresentation::defaults(),
         )->withSchemeOverride($schemeOverride)->toView();
-        $design = $this->design();
+        $design = $this->design($siteStyle);
         $themeStylesheet = self::themeDeclarations($presentation['css_variables']) . ($design->css ?? '');
         $presentation['css_variables'] = [];
         $variables = [
             'site_name' => $settings['site_name'],
             'studio_website' => $design,
             'studio_page' => true,
-            'navigation' => [],
+            'navigation' => $navigation,
+            // The public module normally collapses the mobile menu. The preview runs without scripts.
+            'preview_navigation' => $navigation !== [],
             'current_path' => $currentPath,
             'canonical_url' => $canonicalUrl,
             'site_logo' => $presentation['logo'],
             'presentation' => $presentation,
             'surface_id' => $surfaceId,
-            'languages' => [],
+            'languages' => $languages,
         ];
         if ($entry !== null) {
             $variables['entry'] = $entry;

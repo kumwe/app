@@ -257,6 +257,7 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
 
   // Keep the channel and the PHP-issued permissions. Neither can supply an omitted operation.
   const endpoints = { ...routing.endpoints };
+  deployment.session.preview.enabled = false;
   delete endpoints['preview/render'];
   delete endpoints['preview/cancel'];
   routing.endpoints = endpoints;

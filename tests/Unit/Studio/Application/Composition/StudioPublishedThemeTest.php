@@ -334,6 +334,7 @@ final class StudioPublishedThemeTest extends TestCase
             'published-c99177467f5eea99c0703fa2264bafcfcf582168034b9051463640b46921e32b',
             'published-8b4b09574173487b89bb3b2d67d5d34be650e03d0989ea903b27b2c37ba7433c',
             'published-eb5e757d892d4e91348f3e4f6df38da1b049811ecea3686ef493a2a719653eb6',
+            'published-f6d2469368aeb117676ea7c14f02b3a5d09f12612233d2995f13d751b89a85a3',
         ];
         foreach ($revisions as $revision) {
             $lock = (object) ['id' => 'core.theme/site', 'version' => '1.0.0', 'revision' => $revision];

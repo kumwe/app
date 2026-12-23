@@ -23,7 +23,7 @@ test('a Document starts blank, saves an editable invoice and prints the reopened
   await openStudioPanel(shell, 'blocks');
   await shell.locator('button[data-pattern-id="core/pattern-invoice"]').click();
   await openStudioPanel(shell, 'canvas');
-  const items = shell.locator('.canvas-page table', { hasText: 'Unit price' });
+  const items = shell.frameLocator('iframe[data-studio-canvas]').locator('main table', { hasText: 'Unit price' });
   await expect(items).toContainText('Description');
   const node = await items.evaluate((table) => table.closest<HTMLElement>('[data-studio-node]')?.dataset.studioNode);
   expect(node).toBeTruthy();

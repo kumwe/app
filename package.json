@@ -27,13 +27,13 @@
     "test:browser:update": "playwright test --update-snapshots"
   },
   "dependencies": {
-    "@kumwe/studio": "0.1.0-beta.25",
-    "@kumwe/studio-core": "0.1.0-beta.25",
-    "@kumwe/studio-media": "0.1.0-beta.25",
-    "@kumwe/studio-preview": "0.1.0-beta.25",
-    "@kumwe/studio-protocol": "0.1.0-beta.25",
-    "@kumwe/studio-renderer-web": "0.1.0-beta.25",
-    "@kumwe/studio-rich-text": "0.1.0-beta.25",
+    "@kumwe/studio": "0.1.0-beta.26",
+    "@kumwe/studio-core": "0.1.0-beta.26",
+    "@kumwe/studio-media": "0.1.0-beta.26",
+    "@kumwe/studio-preview": "0.1.0-beta.26",
+    "@kumwe/studio-protocol": "0.1.0-beta.26",
+    "@kumwe/studio-renderer-web": "0.1.0-beta.26",
+    "@kumwe/studio-rich-text": "0.1.0-beta.26",
     "lit": "3.3.3"
   },
   "devDependencies": {
@@ -48,7 +48,7 @@
     "@fontsource/lato": "5.3.1",
     "@fontsource/poppins": "5.3.1",
     "@axe-core/playwright": "4.14.1",
-    "@kumwe/studio-testkit": "0.1.0-beta.25",
+    "@kumwe/studio-testkit": "0.1.0-beta.26",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
     "ajv": "^8.17.1",

@@ -32,9 +32,10 @@ import type { KumweStudioContextualElement, StudioHostedHostErrorDetail } from '
 import type { ResolvedWebMedia } from '@kumwe/studio-renderer-web';
 import { computePreviewDraftDigest } from '@kumwe/studio-preview';
 import type {
-  MediaAsset, StudioConfiguration, StudioDeploymentOperationEndpoints,
+  MediaAsset, PreviewPort, StudioConfiguration, StudioDeploymentOperationEndpoints,
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
+import { bindContentCanvas, ContentPreviewChannel, type PreviewChannel } from './studio-canvas';
 import { connectWorkspace, loadWebsite, styleChooser } from './studio-workspace';
 import { connectContentEditor } from './content-editor';
 import { studioFieldControls } from './studio-field-controls';
@@ -50,7 +51,7 @@ const MESSAGE_NAMESPACES = ['studio.shell', 'studio.contextual'];
 /** The qualified `session.extensions` member PHP carries the preview channel coordinates in. */
 const PREVIEW_EXTENSION = 'kumwe.app/preview';
 
-/** Prefix of a Blueprint that exists only in the browser session and cannot be previewed yet. */
+/** Prefix of a Blueprint that exists only in the browser session and has no saved preview. */
 const DRAFT_BLUEPRINT_PREFIX = 'content-blueprint:draft/';
 
 type StudioBrowserModule = Pick<
@@ -68,13 +69,6 @@ interface SaveCompleteDetail {
       readonly extensions?: Record<string, unknown>;
     };
   };
-}
-
-interface PreviewChannel {
-  readonly channelId: string;
-  readonly documentPath: string;
-  readonly origin: string;
-  readonly sourceId: string;
 }
 
 interface HostResult {
@@ -130,8 +124,6 @@ function hostErrorMessage(body: unknown): string | undefined {
 
 /** One exact host port call over the endpoint the deployment routes for that operation. */
 class HostPortClient {
-  private previewSequence = 0;
-
   constructor(
     readonly session: StudioConfiguration,
     private readonly endpoints: StudioDeploymentOperationEndpoints,
@@ -149,18 +141,13 @@ class HostPortClient {
   async call(
     route: StudioDeploymentOperationRoute,
     args: Record<string, unknown>,
-    preview?: PreviewChannel,
+    preview?: ContentPreviewChannel,
   ): Promise<HostResult> {
     const endpoint = this.endpoints[route];
     if (endpoint === undefined) throw new Error(`The deployment routes no ${route} operation.`);
     const { csrf } = this;
     const headers: Record<string, string> = { 'content-type': 'application/json', [csrf.headerName]: csrf.token };
-    if (preview !== undefined) {
-      headers['X-Kumwe-Studio-Preview-Channel'] = preview.channelId;
-      headers['X-Kumwe-Studio-Preview-Source'] = preview.sourceId;
-      headers['X-Kumwe-Studio-Preview-Sequence'] = String(this.previewSequence);
-      this.previewSequence += 1;
-    }
+    if (preview) Object.assign(headers, preview.headers());
     const response = await fetch(endpoint, {
       body: JSON.stringify({
         arguments: args,
@@ -178,6 +165,7 @@ class HostPortClient {
       method: 'POST',
       mode: 'same-origin',
       redirect: 'error',
+      signal: preview ? AbortSignal.timeout(20_000) : undefined,
     });
     let body: unknown;
     try {
@@ -271,19 +259,14 @@ async function shellMessages(client: HostPortClient): Promise<ShellMessages | un
 }
 
 /**
- * The host-owned authenticated preview beside the shell.
- *
- * It renders the item's last accepted composition through the origin-pinned, replay-resistant
- * preview channel and loads the single-use document into a same-origin frame, validating that the
- * frame really shows that document before revealing it. The pinned Studio hosted runtime cannot
- * stage the live draft for its in-shell preview, so this surface deliberately previews accepted
- * revisions only: unsaved work is named as such rather than rendered from the browser's own state.
+ * Content's separate saved-revision preview. Printing and publication continue to read
+ * the accepted item, never a pending canvas render.
  */
 function setupPreview(
   region: HTMLElement,
   shell: KumweStudioContextualElement,
   client: HostPortClient,
-  channel: PreviewChannel | undefined,
+  channel: ContentPreviewChannel | undefined,
 ): { markStale(): void } {
   const button = region.querySelector<HTMLButtonElement>('[data-studio-preview-action]');
   const frame = region.querySelector<HTMLIFrameElement>('[data-studio-contextual-preview]');
@@ -299,11 +282,11 @@ function setupPreview(
     stale: status.dataset.messageStale ?? 'The item changed since this preview; preview it again.',
     unsaved: status.dataset.messageUnsaved ?? 'Save the item before previewing it.',
   };
-  let documentSequence = 0;
   let generation = 0;
   const setState = (state: PreviewState, text: string): void => {
     status.dataset.studioPreviewState = state;
     status.textContent = text;
+    frame.dispatchEvent(new Event('studio-preview-state'));
   };
   button.hidden = false;
   setState('idle', '');
@@ -320,29 +303,23 @@ function setupPreview(
     frame.hidden = true;
     setState('rendering', messages.rendering);
     try {
-      const requestId = `requests/preview-${crypto.randomUUID()}`;
-      const result = await client.call('preview/render', {
-        payload: {
-          artifactId: blueprint.id,
-          draftDigest: await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle }),
-          draftRevision: blueprint.revision,
-          requestId,
-          viewport: 'expanded',
-        },
-      }, channel);
-      const markers = (result.value as { markers?: unknown }).markers;
-      if (attempt !== generation) return;
-      const url = new URL(channel.documentPath, channel.origin);
-      url.search = new URLSearchParams({
-        channel: channel.channelId,
-        context: client.session.resourceContext.key,
-        generation: client.session.sessionGeneration,
-        render: requestId,
-        sequence: String(documentSequence),
-        source: channel.sourceId,
-      }).toString();
-      documentSequence += 1;
-      await loadPreviewDocument(frame, url, requestId, Array.isArray(markers) ? markers.length : 0);
+      await channel.ordered(async () => {
+        if (attempt !== generation) return;
+        const requestId = `requests/preview-${crypto.randomUUID()}`;
+        const result = await client.call('preview/render', {
+          payload: {
+            artifactId: blueprint.id,
+            draftDigest: await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle }),
+            draftRevision: blueprint.revision,
+            requestId,
+            viewport: 'expanded',
+          },
+        }, channel);
+        const markers = (result.value as { markers?: unknown }).markers;
+        if (attempt !== generation) return;
+        const url = channel.documentUrl(requestId);
+        await loadPreviewDocument(frame, url, requestId, Array.isArray(markers) ? markers.length : 0);
+      });
       if (attempt !== generation) return;
       frame.hidden = false;
       setState('ready', messages.ready);
@@ -360,7 +337,7 @@ function setupPreview(
     markStale: () => {
       generation += 1;
       button.disabled = false;
-      if (!frame.hidden || status.dataset.studioPreviewState === 'ready') {
+      if (!frame.hidden || status.dataset.studioPreviewState === 'rendering') {
         frame.hidden = true;
         setState('stale', messages.stale);
       }
@@ -540,6 +517,11 @@ export async function setupStudioLaunch(): Promise<void> {
       if (routing.kind === 'operation-map' && authentication.kind === 'same-origin-session') {
         client = new HostPortClient(configuration.session, routing.endpoints, authentication.csrf);
       }
+      const channel = client && previewChannelOf(client.session);
+      const connection = channel && client && client.supports('preview/render') && client.supports('preview/cancel')
+        ? new ContentPreviewChannel(client.session, channel)
+        : undefined;
+      const frameTitle = region.querySelector<HTMLIFrameElement>('[data-studio-contextual-preview]')?.title;
       const registry = new imported.StudioAuthoringControlRegistry({
         strictContentSecurityPolicy: true,
         extensionControls: studioFieldControls(configuration),
@@ -568,8 +550,13 @@ export async function setupStudioLaunch(): Promise<void> {
         root: region,
         hosted: () => ({
           adapter: {
-            fetchImplementation: (input, init) => editorControls?.transport(input, init) ?? fetch(input, init),
+            fetchImplementation: (input, init) =>
+              connection?.transport(input, init) ?? editorControls?.transport(input, init) ?? fetch(input, init),
           },
+          createPreviewBinding: connection
+            ? (element: KumweStudioContextualElement, port: PreviewPort) =>
+              bindContentCanvas(element, port, connection, frameTitle || 'Studio')
+            : undefined,
           authoringControlRegistry: registry,
           messages: { ...messages, 'studio.contextual/start': { defaultMessage: region.dataset.next ?? 'Next' } },
           siteDesign: website?.design,
@@ -582,7 +569,7 @@ export async function setupStudioLaunch(): Promise<void> {
       mount.setAttribute('data-studio-workspace', '');
       bindPresentation(mount, shell);
       if (client !== undefined) {
-        preview = setupPreview(region, shell, client, previewChannelOf(client.session));
+        preview = setupPreview(region, shell, client, connection);
       }
       reveal();
       editorControls = connectContentEditor({

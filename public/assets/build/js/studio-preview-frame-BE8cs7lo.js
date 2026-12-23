@@ -62,17 +62,17 @@ function cloneContractValue(e) {
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
 	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], f = cloneContractValue(o.model), m = t$1(o, c, u), h = /* @__PURE__ */ new Map();
-	for (let e of l) h.set(p$8(e.type, e.version), e);
+	for (let e of l) h.set(p$9(e.type, e.version), e);
 	let g = {
 		blueprintId: o.id,
 		definitions: h,
 		diagnostics: u,
-		fields: m ? s$6(c.fields) : [],
+		fields: m ? s$7(c.fields) : [],
 		modelCompatible: m,
 		modelReference: f
 	}, _ = [];
-	return d$8(o.roots, (e) => {
-		_.push(n$4(e, g));
+	return d$9(o.roots, (e) => {
+		_.push(n$5(e, g));
 	}), cloneContractValue({
 		diagnostics: u,
 		model: f,
@@ -100,25 +100,25 @@ function t$1(e, t, n) {
 			expected: e.model.revision,
 			member: `revision`
 		}
-	]) i.actual !== i.expected && (r = !1, n.push(f$8(i.code, `The projected model ${i.member} {actual} does not match the Blueprint lock {expected}.`, `error`, {
+	]) i.actual !== i.expected && (r = !1, n.push(f$9(i.code, `The projected model ${i.member} {actual} does not match the Blueprint lock {expected}.`, `error`, {
 		actual: i.actual,
 		expected: i.expected,
 		member: i.member
 	}, { artifactId: e.id })));
 	return r;
 }
-function n$4(e, t) {
-	let n = t.definitions.get(p$8(e.type, e.version))?.ports ?? [], a = new Set(n.map((e) => e.id)), o = Object.keys(e.bindings).filter((e) => !a.has(e)).sort(m$7), s = [...n.map((n) => r$5(e, n, t)), ...o.map((n) => i$5(e, n, t))];
+function n$5(e, t) {
+	let n = t.definitions.get(p$9(e.type, e.version))?.ports ?? [], a = new Set(n.map((e) => e.id)), o = Object.keys(e.bindings).filter((e) => !a.has(e)).sort(m$8), s = [...n.map((n) => r$7(e, n, t)), ...o.map((n) => i$6(e, n, t))];
 	return {
 		nodeId: e.id,
 		ports: s
 	};
 }
-function r$5(t, n, r) {
+function r$7(t, n, r) {
 	let i = r.modelCompatible ? r.fields.filter((e) => e.field.authoring?.hidden !== !0 && function(e, t) {
-		return c$7(e) === t.multiple && l$7(e, t.valueType);
-	}(e.field, n)).map(({ field: e, fieldPath: t }) => o$5(e, t)) : [], s = t.bindings[n.id];
-	if (s === void 0) return n.required && r.diagnostics.push(f$8(`studio.binding/required-port-unbound`, `Required block port {port} is not bound to a source.`, `warning`, { port: n.id }, {
+		return c$8(e) === t.multiple && l$8(e, t.valueType);
+	}(e.field, n)).map(({ field: e, fieldPath: t }) => o$7(e, t)) : [], s = t.bindings[n.id];
+	if (s === void 0) return n.required && r.diagnostics.push(f$9(`studio.binding/required-port-unbound`, `Required block port {port} is not bound to a source.`, `warning`, { port: n.id }, {
 		artifactId: r.blueprintId,
 		nodeId: t.id
 	})), {
@@ -139,20 +139,20 @@ function r$5(t, n, r) {
 		valueType: n.valueType
 	};
 	let d = [...s.source.fieldPath];
-	if (!r.modelCompatible) return a$5(n, s, d, i);
+	if (!r.modelCompatible) return a$6(n, s, d, i);
 	let p = function(e, t) {
 		return e.find((e) => function(e, t) {
 			return e.length === t.length && e.every((e, n) => e === t[n]);
 		}(e.fieldPath, t));
 	}(r.fields, d);
-	return p === void 0 ? (r.diagnostics.push(f$8(`studio.binding/field-missing`, `Binding port {port} addresses field path {fieldPath}, which the locked model no longer declares.`, `error`, {
+	return p === void 0 ? (r.diagnostics.push(f$9(`studio.binding/field-missing`, `Binding port {port} addresses field path {fieldPath}, which the locked model no longer declares.`, `error`, {
 		fieldPath: d.join(`.`),
 		port: n.id
 	}, {
 		artifactId: r.blueprintId,
 		fieldPath: d,
 		nodeId: t.id
-	})), a$5(n, s, d, i)) : c$7(p.field) === n.multiple ? l$7(p.field, n.valueType) ? {
+	})), a$6(n, s, d, i)) : c$8(p.field) === n.multiple ? l$8(p.field, n.valueType) ? {
 		binding: cloneContractValue(s),
 		boundFieldPath: d,
 		candidates: i,
@@ -161,8 +161,8 @@ function r$5(t, n, r) {
 		required: n.required,
 		status: `resolved`,
 		valueType: n.valueType
-	} : (r.diagnostics.push(f$8(`studio.binding/field-kind-incompatible`, `Binding port {port} expects {valueType}, but field {fieldPath} now projects as {fieldKind}.`, `error`, {
-		fieldKind: u$8(p.field),
+	} : (r.diagnostics.push(f$9(`studio.binding/field-kind-incompatible`, `Binding port {port} expects {valueType}, but field {fieldPath} now projects as {fieldKind}.`, `error`, {
+		fieldKind: u$9(p.field),
 		fieldPath: d.join(`.`),
 		port: n.id,
 		valueType: n.valueType
@@ -170,22 +170,22 @@ function r$5(t, n, r) {
 		artifactId: r.blueprintId,
 		fieldPath: d,
 		nodeId: t.id
-	})), a$5(n, s, d, i)) : (r.diagnostics.push(f$8(`studio.binding/field-cardinality-incompatible`, `Binding port {port} and field {fieldPath} no longer have compatible cardinality.`, `error`, {
+	})), a$6(n, s, d, i)) : (r.diagnostics.push(f$9(`studio.binding/field-cardinality-incompatible`, `Binding port {port} and field {fieldPath} no longer have compatible cardinality.`, `error`, {
 		fieldPath: d.join(`.`),
 		port: n.id
 	}, {
 		artifactId: r.blueprintId,
 		fieldPath: d,
 		nodeId: t.id
-	})), a$5(n, s, d, i));
+	})), a$6(n, s, d, i));
 }
-function i$5(t, n, r) {
+function i$6(t, n, r) {
 	let i = t.bindings[n];
 	return i === void 0 ? {
 		candidates: [],
 		port: n,
 		status: `invalid`
-	} : (r.diagnostics.push(f$8(`studio.binding/port-missing`, `Binding port {port} is not declared by the locked block definition.`, `error`, { port: n }, {
+	} : (r.diagnostics.push(f$9(`studio.binding/port-missing`, `Binding port {port} is not declared by the locked block definition.`, `error`, { port: n }, {
 		artifactId: r.blueprintId,
 		nodeId: t.id
 	})), {
@@ -196,7 +196,7 @@ function i$5(t, n, r) {
 		status: `invalid`
 	});
 }
-function a$5(t, n, r, i) {
+function a$6(t, n, r, i) {
 	return {
 		binding: cloneContractValue(n),
 		boundFieldPath: [...r],
@@ -208,7 +208,7 @@ function a$5(t, n, r, i) {
 		valueType: t.valueType
 	};
 }
-function o$5(t, n) {
+function o$7(t, n) {
 	return {
 		cardinality: t.cardinality,
 		...t.authoring?.control === void 0 ? {} : { control: t.authoring.control },
@@ -218,7 +218,7 @@ function o$5(t, n) {
 		label: cloneContractValue(t.label)
 	};
 }
-function s$6(e) {
+function s$7(e) {
 	let t = [], n = (e, r) => {
 		let i = e.map((e, t) => ({
 			field: e,
@@ -234,23 +234,23 @@ function s$6(e) {
 	};
 	return n(e, []), t;
 }
-function c$7(e) {
+function c$8(e) {
 	return e.cardinality === `many`;
 }
-function l$7(e, t) {
-	let n = u$8(e);
+function l$8(e, t) {
+	let n = u$9(e);
 	return n === t ? !0 : t === `text` ? n === `string` || n === `enum` : t === `number` ? n === `decimal` || n === `integer` : !1;
 }
-function u$8(e) {
+function u$9(e) {
 	return e.kind === `collection` ? e.itemKind ?? `object` : e.kind;
 }
-function d$8(e, t) {
+function d$9(e, t) {
 	for (let n of e) {
 		t(n);
-		for (let e of Object.keys(n.slots).sort(m$7)) d$8(n.slots[e] ?? [], t);
+		for (let e of Object.keys(n.slots).sort(m$8)) d$9(n.slots[e] ?? [], t);
 	}
 }
-function f$8(e, t, n, r, i) {
+function f$9(e, t, n, r, i) {
 	return {
 		code: e,
 		...i === void 0 ? {} : { location: i },
@@ -262,16 +262,267 @@ function f$8(e, t, n, r, i) {
 		severity: n
 	};
 }
-function p$8(e, t) {
+function p$9(e, t) {
 	return `${e}@${t}`;
 }
-function m$7(e, t) {
+function m$8(e, t) {
 	return e < t ? -1 : +(e > t);
 }
 // node_modules/@kumwe/studio-protocol/dist/types.js
 var STUDIO_CONTRACT_VERSION = `0.1-draft`;
 var STUDIO_WIRE_PROTOCOL_VERSION = `0.1.0-draft.2`;
 var STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE = `studio.host/stale-session-generation`;
+// node_modules/@kumwe/studio-protocol/dist/guards.js
+var n$4 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
+var r$6 = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u;
+var i$5 = /^[a-f0-9]{64}$/u;
+var a$5 = /^studio\.preview\/node\/([a-f0-9]{64})\/(0|[1-9][0-9]{0,4})$/u;
+var o$6 = /* @__PURE__ */ new Set([
+	`cancelled`,
+	`conflict`,
+	`forbidden`,
+	`incompatible`,
+	`internal`,
+	`invalid-request`,
+	`limit-exceeded`,
+	`not-found`,
+	`rate-limited`,
+	`unauthenticated`,
+	`unavailable`,
+	`validation-failed`
+]);
+function isHostPortError(t) {
+	return E$6(t) && T$6(t, [
+		`contractVersion`,
+		`kind`,
+		`category`,
+		`message`,
+		`retryable`
+	], [
+		`correlationId`,
+		`diagnostics`,
+		`retryAfterMilliseconds`,
+		`revision`
+	]) && t.contractVersion === "0.1-draft" && t.kind === `host-error` && typeof t.category == `string` && o$6.has(t.category) && w$6(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$3(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$2(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$6(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$1(t.diagnostics, S$6, 1e3));
+}
+function isPreviewMessage(t) {
+	if (!E$6(t) || !T$6(t, [
+		`contractVersion`,
+		`kind`,
+		`channelId`,
+		`sessionGeneration`,
+		`sequence`,
+		`type`,
+		`payload`
+	]) || t.contractVersion !== "0.1-draft" || t.kind !== `preview-message` || !N$3(t.channelId) || !P$2(t.sessionGeneration) || !D$6(t.sequence) || typeof t.type != `string` || !E$6(t.payload)) return !1;
+	switch (t.type) {
+		case `studio.preview/ready`: return f$8(t.payload);
+		case `studio.preview/render`: return p$8(t.payload);
+		case `studio.preview/rendered`: return isPreviewRenderedPayload(t.payload);
+		case `studio.preview/select`: return b$6(t.payload);
+		case `studio.preview/measure`: return h$7(t.payload);
+		case `studio.preview/measurements`: return g$7(t.payload);
+		case `studio.preview/error`: return x$6(t.payload);
+		case `studio.preview/reload`:
+		case `studio.preview/teardown`: return d$8(t.payload);
+		case `studio.preview/activated`: return s$6(t.payload);
+		case `studio.preview/viewport`: return c$7(t.payload);
+		case `studio.preview/dispose`: return u$8(t.payload);
+		default: return !1;
+	}
+}
+function s$6(e) {
+	return T$6(e, [`interaction`, `marker`]) && isPreviewMarker(e.marker) && (e.interaction === `activate` || e.interaction === `context-menu` || e.interaction === `focus`);
+}
+function c$7(e) {
+	let t = Object.keys(e);
+	if (t.length === 0 || t.some((e) => ![
+		`height`,
+		`viewport`,
+		`width`
+	].includes(e))) return !1;
+	let n = Object.hasOwn(e, `viewport`), r = Object.hasOwn(e, `width`), i = Object.hasOwn(e, `height`);
+	return n === (r || i) ? !1 : n ? M$3(e.viewport) : (!r || l$7(e.width)) && (!i || l$7(e.height));
+}
+function l$7(e) {
+	return typeof e == `number` && Number.isSafeInteger(e) && e >= 240 && e <= 1e4;
+}
+function u$8(e) {
+	return !j$3(e.reason) || Object.keys(e).some((e) => e !== `draftDigest` && e !== `reason`) ? !1 : e.draftDigest === void 0 || typeof e.draftDigest == `string` && i$5.test(e.draftDigest);
+}
+function d$8(e) {
+	return T$6(e, [`reason`]) && j$3(e.reason);
+}
+function f$8(e) {
+	return T$6(e, [
+		`protocolVersion`,
+		`renderer`,
+		`viewports`
+	]) && e.protocolVersion === "0.1.0-draft.2" && j$3(e.renderer) && F$1(e.viewports, M$3, 20);
+}
+function p$8(e) {
+	return T$6(e, [
+		`artifactId`,
+		`draftDigest`,
+		`draftRevision`,
+		`requestId`,
+		`viewport`
+	]) && N$3(e.artifactId) && typeof e.draftDigest == `string` && i$5.test(e.draftDigest) && P$2(e.draftRevision) && N$3(e.requestId) && M$3(e.viewport);
+}
+function isPreviewRenderedPayload(e) {
+	if (!E$6(e) || !T$6(e, [
+		`requestId`,
+		`draftDigest`,
+		`markers`,
+		`markerMap`,
+		`diagnostics`
+	]) || !N$3(e.requestId) || typeof e.draftDigest != `string` || !i$5.test(e.draftDigest) || !F$1(e.markers, isPreviewMarker, 1e5) || new Set(e.markers).size !== e.markers.length || !I$1(e.diagnostics, S$6, 1e4) || !m$7(e.markerMap)) return !1;
+	let t = e.markerMap;
+	if (Object.keys(t).length !== e.markers.length) return !1;
+	let n = Object.values(t);
+	return new Set(n).size === n.length && e.markers.every((n, r) => {
+		let i = a$5.exec(n);
+		return i !== null && i[1] === e.draftDigest && Number(i[2]) === r && Object.hasOwn(t, n);
+	});
+}
+function m$7(e) {
+	if (!E$6(e)) return !1;
+	let t = Object.entries(e);
+	return t.length <= 1e5 && t.every(([e, t]) => isPreviewMarker(e) && N$3(t));
+}
+function h$7(e) {
+	return T$6(e, [`requestId`, `markers`]) && N$3(e.requestId) && F$1(e.markers, isPreviewMarker, 1e3) && e.markers.length >= 1 && new Set(e.markers).size === e.markers.length;
+}
+function g$7(e) {
+	if (!T$6(e, [
+		`requestId`,
+		`draftDigest`,
+		`measurements`,
+		`unknown`,
+		`viewport`
+	]) || !N$3(e.requestId) || typeof e.draftDigest != `string` || !i$5.test(e.draftDigest) || !_$6(e.measurements) || !F$1(e.unknown, isPreviewMarker, 1e3) || new Set(e.unknown).size !== e.unknown.length || !y$6(e.viewport)) return !1;
+	let t = [...Object.keys(e.measurements), ...e.unknown];
+	return new Set(t).size === t.length && t.every((t) => a$5.exec(t)?.[1] === e.draftDigest);
+}
+function _$6(e) {
+	if (!E$6(e)) return !1;
+	let t = Object.entries(e);
+	return t.length <= 1e3 && t.every(([e, t]) => isPreviewMarker(e) && I$1(t, v$6, 1e3) && t.length >= 1);
+}
+function v$6(e) {
+	return E$6(e) && T$6(e, [
+		`x`,
+		`y`,
+		`width`,
+		`height`
+	]) && k$6(e.x) && k$6(e.y) && A$5(e.width) && A$5(e.height);
+}
+function y$6(e) {
+	return E$6(e) && T$6(e, [
+		`width`,
+		`height`,
+		`scrollX`,
+		`scrollY`,
+		`devicePixelRatio`
+	]) && A$5(e.width) && A$5(e.height) && k$6(e.scrollX) && k$6(e.scrollY) && typeof e.devicePixelRatio == `number` && Number.isFinite(e.devicePixelRatio) && e.devicePixelRatio > 0 && e.devicePixelRatio <= 100;
+}
+function b$6(e) {
+	return T$6(e, [`nodeId`], [`reveal`]) && N$3(e.nodeId) && (e.reveal === void 0 || typeof e.reveal == `boolean`);
+}
+function x$6(e) {
+	return T$6(e, [
+		`code`,
+		`message`,
+		`retryable`
+	], [`correlationId`]) && j$3(e.code) && w$6(e.message) && typeof e.retryable == `boolean` && (e.correlationId === void 0 || N$3(e.correlationId));
+}
+function S$6(e) {
+	return !E$6(e) || !T$6(e, [
+		`code`,
+		`severity`,
+		`message`
+	], [
+		`location`,
+		`parameters`,
+		`remediations`
+	]) || !j$3(e.code) || typeof e.severity != `string` || ![
+		`information`,
+		`warning`,
+		`error`,
+		`blocking`
+	].includes(e.severity) || !w$6(e.message) || e.location !== void 0 && !C$6(e.location) || e.parameters !== void 0 && (!E$6(e.parameters) || Object.keys(e.parameters).length > 20 || !Object.keys(e.parameters).every((e) => R$1(e)) || !Object.values(e.parameters).every((e) => e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) ? !1 : e.remediations === void 0 || F$1(e.remediations, j$3, 10);
+}
+function C$6(e) {
+	return !E$6(e) || !T$6(e, [], [
+		`artifactId`,
+		`nodeId`,
+		`fieldPath`,
+		`jsonPointer`
+	]) ? !1 : (e.artifactId === void 0 || N$3(e.artifactId)) && (e.nodeId === void 0 || N$3(e.nodeId)) && (e.fieldPath === void 0 || F$1(e.fieldPath, M$3, 32)) && (e.jsonPointer === void 0 || typeof e.jsonPointer == `string` && e.jsonPointer.length <= 1e3);
+}
+function w$6(e) {
+	return E$6(e) && T$6(e, [`key`], [`defaultMessage`]) && j$3(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length > 0 && e.defaultMessage.length <= 500);
+}
+function T$6(e, t, n = []) {
+	let r = /* @__PURE__ */ new Set([...t, ...n]);
+	return t.every((t) => Object.hasOwn(e, t)) && Object.keys(e).every((e) => r.has(e));
+}
+function E$6(e) {
+	if (typeof e != `object` || !e || Array.isArray(e)) return !1;
+	let t = Object.getPrototypeOf(e);
+	return t === Object.prototype || t === null;
+}
+function D$6(e) {
+	return typeof e == `number` && Number.isSafeInteger(e) && e >= 0;
+}
+var O$6 = 1e8;
+function k$6(e) {
+	return typeof e == `number` && Number.isFinite(e) && Math.abs(e) <= O$6;
+}
+function A$5(e) {
+	return typeof e == `number` && Number.isFinite(e) && e >= 0 && e <= O$6;
+}
+function j$3(e) {
+	return typeof e == `string` && e.length <= 160 && n$4.test(e);
+}
+function M$3(e) {
+	return typeof e == `string` && e.length <= 100 && !z$1(e) && r$6.test(e);
+}
+function N$3(e) {
+	return typeof e == `string` && e.length <= 240 && !z$1(e) && /^[A-Za-z0-9][A-Za-z0-9._:/-]*$/u.test(e);
+}
+function isPreviewMarker(e, t) {
+	if (typeof e != `string`) return !1;
+	let n = a$5.exec(e);
+	return n !== null && (t === void 0 || n[1] === t);
+}
+function P$2(e) {
+	return typeof e == `string` && e.length >= 1 && e.length <= 200;
+}
+function F$1(e, t, n) {
+	return I$1(e, t, n);
+}
+function I$1(e, t, n) {
+	if (!Array.isArray(e) || e.length > n || !L$1(e)) return !1;
+	for (let n of e) if (!t(n)) return !1;
+	return !0;
+}
+function L$1(e) {
+	if (Object.getPrototypeOf(e) !== Array.prototype || Object.getOwnPropertySymbols(e).length) return !1;
+	let t = Object.getOwnPropertyNames(e);
+	return t.length === e.length + 1 && t[e.length] === `length` && t.slice(0, -1).every((e, t) => e === String(t));
+}
+function R$1(e) {
+	if (e.length === 0 || e.length > 200 || z$1(e)) return !1;
+	for (let t = 0; t < e.length; t += 1) {
+		let n = e.charCodeAt(t);
+		if (n <= 31 || n === 127) return !1;
+	}
+	return !0;
+}
+function z$1(e) {
+	return e === `__proto__` || e === `prototype` || e === `constructor`;
+}
 var authoring_http_schema_default = {
 	$schema: "https://json-schema.org/draft/2020-12/schema",
 	$id: "https://schemas.kumwe.org/studio/v1/authoring-http.schema.json",
@@ -9644,7 +9895,7 @@ function compileProfileSchema(e, t = {}) {
 	}
 	let s = /* @__PURE__ */ new WeakMap(), c = /* @__PURE__ */ new WeakMap(), l = [];
 	for (let e of r) n$3(e, s, l);
-	for (let e of l) c.set(e.node, o$4(e, i));
+	for (let e of l) c.set(e.node, o$5(e, i));
 	return new CompiledSchemaValidator({
 		patterns: s,
 		references: c,
@@ -9735,7 +9986,7 @@ function n$3(e, n, o) {
 					if (typeof p != `number` || !Number.isFinite(p) || p <= 0) throw TypeError(`${m} must be a finite number greater than zero.`);
 					break;
 				case `pattern`:
-					n.set(c, r$4(p, m));
+					n.set(c, r$5(p, m));
 					break;
 				case `readOnly`:
 				case `uniqueItems`:
@@ -9762,7 +10013,7 @@ function n$3(e, n, o) {
 	};
 	c(e.root, ``);
 }
-function r$4(e, t) {
+function r$5(e, t) {
 	if (typeof e != `string` || x$5(e) > 500) throw TypeError(`${t} must be a lexical pattern of at most 500 characters.`);
 	try {
 		return new RegExp(e, `u`);
@@ -9790,7 +10041,7 @@ function a$4(e, t) {
 		n.add(r);
 	}
 }
-function o$4(e, t) {
+function o$5(e, t) {
 	let n = `${A$4(e.document, e.pointer)}/$ref`, r = e.reference.indexOf(`#`), i = r === -1 ? e.reference : e.reference.slice(0, r), a = r === -1 ? `` : e.reference.slice(r + 1), o;
 	if (i === ``) o = e.document;
 	else {
@@ -10030,16 +10281,16 @@ function A$4(e, t) {
 }
 // node_modules/@kumwe/studio-core/dist/schema-profile.js
 var n$2 = 1e4;
-var r$3 = 1024;
+var r$4 = 1024;
 var i$3 = 1e4;
 var a$3 = 1e3;
-var o$3 = 262144;
+var o$4 = 262144;
 var s$4 = 1024;
 var c$5 = 1e3;
 Object.freeze({
 	maxAlternatives: 64,
 	maxDescriptionLength: n$2,
-	maxEnumMembers: r$3,
+	maxEnumMembers: r$4,
 	maxExamples: 100,
 	maxJsonDepth: 64,
 	maxJsonItems: i$3,
@@ -10048,7 +10299,7 @@ Object.freeze({
 	maxPropertyNames: 512,
 	maxReferenceLength: 500,
 	maxReferences: 128,
-	maxSchemaBytes: o$3,
+	maxSchemaBytes: o$4,
 	maxSchemaDepth: 32,
 	maxSchemaMapProperties: 512,
 	maxSchemaNodes: s$4,
@@ -10087,7 +10338,7 @@ function compileStudioPropertySchema(e) {
 	try {
 		H(e);
 	} catch (e) {
-		e instanceof d$6 && I(`limit-exceeded`, ``, `Studio property schema exceeds ${o$3} canonical UTF-8 bytes.`), e instanceof f$6 || I(`invalid-root`, ``, `Studio property schema must be a bounded canonical JSON document.`, e);
+		e instanceof d$6 && I(`limit-exceeded`, ``, `Studio property schema exceeds ${o$4} canonical UTF-8 bytes.`), e instanceof f$6 || I(`invalid-root`, ``, `Studio property schema must be a bounded canonical JSON document.`, e);
 	}
 	let n = {
 		references: 0,
@@ -10206,7 +10457,7 @@ function v$4(e, t, n) {
 	B(e) || I(`invalid-reference`, t, `${R(t)} must be a bounded local JSON Pointer reference.`), n.references += 1, n.references > 128 && I(`limit-exceeded`, t, `Studio property schema exceeds 128 references.`);
 }
 function y$4(t, n, i, a) {
-	Array.isArray(t) && G(t) || I(`invalid-keyword-value`, n, `${R(n)} must be a dense JSON array.`), t.length === 0 && I(`invalid-keyword-value`, n, `${R(n)} must contain at least one value.`), t.length > r$3 && I(`limit-exceeded`, n, `${R(n)} exceeds ${r$3} members.`), q(t, n, a);
+	Array.isArray(t) && G(t) || I(`invalid-keyword-value`, n, `${R(n)} must be a dense JSON array.`), t.length === 0 && I(`invalid-keyword-value`, n, `${R(n)} must contain at least one value.`), t.length > r$4 && I(`limit-exceeded`, n, `${R(n)} exceeds ${r$4} members.`), q(t, n, a);
 	let o = /* @__PURE__ */ new Set();
 	for (let [r, s] of t.entries()) {
 		D$4(s, L(n, String(r)), i, a);
@@ -10501,7 +10752,7 @@ function V(e) {
 }
 function H(e) {
 	let t = [e], n = /* @__PURE__ */ new WeakSet(), r = 0, i = (e) => {
-		if ((r += e) > o$3) throw new d$6();
+		if ((r += e) > o$4) throw new d$6();
 	};
 	for (; t.length > 0;) {
 		let e = t.pop();
@@ -10646,7 +10897,7 @@ var a$2 = [
 	`grid`,
 	`columns`
 ];
-var o$2 = [
+var o$3 = [
 	`center`,
 	`end`,
 	`start`,
@@ -10754,7 +11005,7 @@ function d$5(t, r, i, a) {
 }
 function f$5(e) {
 	let t = {
-		alignment: { enum: [...o$2] },
+		alignment: { enum: [...o$3] },
 		spacing: { enum: [...l$4] },
 		visibility: { enum: [...u$5] }
 	};
@@ -11996,7 +12247,7 @@ function N(e, t) {
 }
 // node_modules/@kumwe/studio-core/dist/production-values.js
 var STUDIO_SITE_STYLE_MAX_BYTES = 524288;
-var r$2 = /* @__PURE__ */ new Set([
+var r$3 = /* @__PURE__ */ new Set([
 	`bar`,
 	`doughnut`,
 	`line`,
@@ -12004,7 +12255,7 @@ var r$2 = /* @__PURE__ */ new Set([
 ]);
 var i$1 = /^-?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?$/u;
 var a$1 = /^[A-Z]{3}$/u;
-var o$1 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
+var o$2 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
 function parseStudioChartSpec(e) {
 	let t = d$2(e, [
 		`datasets`,
@@ -12012,7 +12263,7 @@ function parseStudioChartSpec(e) {
 		`title`,
 		`type`
 	], `Chart`);
-	if (typeof t.type != `string` || !r$2.has(t.type)) throw TypeError(`Chart type must be bar, doughnut, line, or pie.`);
+	if (typeof t.type != `string` || !r$3.has(t.type)) throw TypeError(`Chart type must be bar, doughnut, line, or pie.`);
 	let n = f$2(t.labels, 200, 500, `Chart labels`);
 	if (!Array.isArray(t.datasets) || t.datasets.length < 1 || t.datasets.length > 20) throw RangeError(`Chart datasets must contain between 1 and 20 datasets.`);
 	let i = {
@@ -12054,7 +12305,7 @@ function parseStudioDrawingDocument(e) {
 			`points`,
 			`width`
 		], `Drawing stroke ${t}`);
-		if (typeof i.color != `string` || !o$1.test(i.color)) throw TypeError(`Drawing stroke ${t} uses an invalid color token.`);
+		if (typeof i.color != `string` || !o$2.test(i.color)) throw TypeError(`Drawing stroke ${t} uses an invalid color token.`);
 		if (typeof i.width != `number` || !Number.isFinite(i.width) || i.width < .25 || i.width > 64) throw RangeError(`Drawing stroke ${t} width is outside 0.25 through 64.`);
 		if (!Array.isArray(i.points) || i.points.length < 1 || i.points.length > 1e4) throw RangeError(`Drawing stroke ${t} must contain 1 through 10000 points.`);
 		let a = i.points.map((e, t) => {
@@ -12505,14 +12756,14 @@ var StudioCommandError = class extends Error {
 function applyCommand(t, n) {
 	if (n.artifactId !== t.id) throw new StudioCommandError(`node-not-found`, `Command targets ${n.artifactId}, not Blueprint ${t.id}.`);
 	let i = cloneContractValue(t);
-	if (n.type === `studio.command/batch`) for (let e of r$1(n.payload.operations)) applyOperation(i, e);
+	if (n.type === `studio.command/batch`) for (let e of r$2(n.payload.operations)) applyOperation(i, e);
 	else n.type === `studio.command/apply-pattern` ? h(i, n.payload) : n.type === `studio.command/reset-inherited-property` ? function(e, t) {
 		let { node: n, responsive: r } = g(e, t);
 		w(r, t.property), Object.keys(r).length === 0 && delete n.responsive;
 	}(i, n.payload) : applyOperation(i, n);
 	return i;
 }
-function r$1(e) {
+function r$2(e) {
 	if (e.length === 0 || e.length > 100) throw new StudioCommandError(`invalid-batch`, `A batch must contain between 1 and 100 operations, not ${e.length}.`);
 	for (let t of e) {
 		let e = t.type;
@@ -12824,7 +13075,7 @@ var n = [
 	`studio.command/unset-property`,
 	`studio.command/unset-size-role`
 ];
-var r = [
+var r$1 = [
 	`studio.command/duplicate-node`,
 	`studio.command/insert-node`,
 	`studio.command/move-node`,
@@ -12837,13 +13088,13 @@ var i = Object.freeze({
 	content: p([`studio.command/set-field-value`]),
 	hybrid: p([
 		`studio.command/batch`,
-		...r,
+		...r$1,
 		`studio.command/set-field-value`
 	]),
 	model: p([`studio.command/add-model-field`]),
 	"read-only": p([])
 });
-var a = p(r);
+var a = p(r$1);
 function permittedCommandTypes(e) {
 	return i[e];
 }
@@ -12865,7 +13116,7 @@ function assertHybridCommandInBounds(n, r) {
 				let r = i.type;
 				if (r === `studio.command/batch` || r === `studio.command/apply-pattern` || r === `studio.command/reset-inherited-property`) return;
 				if (!a.has(i.type)) throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${i.type} is not permitted in hybrid mode.`);
-				o(n, i);
+				o$1(n, i);
 				try {
 					applyOperation(n, i);
 				} catch {
@@ -12875,10 +13126,10 @@ function assertHybridCommandInBounds(n, r) {
 			return;
 		case `studio.command/apply-pattern`:
 		case `studio.command/reset-inherited-property`: throw new StudioCommandError(`mode-forbidden`, `Command type ${r.type} is not permitted in hybrid mode.`);
-		default: o(n, r);
+		default: o$1(n, r);
 	}
 }
-function o(e, n) {
+function o$1(e, n) {
 	switch (n.type) {
 		case `studio.command/insert-node`:
 		case `studio.command/restore-node`:
@@ -12960,6 +13211,653 @@ function p(e) {
 		delete: n
 	}));
 }
+// node_modules/@kumwe/studio-preview/dist/preview-client.js
+var PreviewChannelError = class extends Error {
+	code;
+	retryable;
+	constructor(e, t, n = !1) {
+		super(t), this.name = `PreviewChannelError`, this.code = e, this.retryable = n;
+	}
+};
+function r(e) {
+	try {
+		return structuredClone(e);
+	} catch {
+		throw new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`);
+	}
+}
+var PreviewClient = class {
+	#e = /* @__PURE__ */ new Set();
+	#t;
+	#n;
+	#r = /* @__PURE__ */ new Set();
+	#i = /* @__PURE__ */ new Set();
+	#a = /* @__PURE__ */ new Map();
+	#o = /* @__PURE__ */ new Map();
+	#s = /* @__PURE__ */ new Set();
+	#c;
+	#l;
+	#u;
+	#d;
+	#f;
+	#p = /* @__PURE__ */ new Set();
+	#m = !1;
+	#h = -1;
+	#g;
+	#_;
+	#v;
+	#y = 0;
+	constructor(e) {
+		this.#d = normalizeOrigin(e.targetOrigin), this.#t = e.channelId, this.#c = e.sessionGeneration, this.#l = e.source, this.#u = e.target, this.#f = e.timeoutMilliseconds ?? 1e4, this.#n = (e) => {
+			this.#T(e);
+		}, this.#l.addEventListener(`message`, this.#n);
+	}
+	dispose() {
+		if (!this.#m) {
+			this.#m = !0, this.#l.removeEventListener(`message`, this.#n);
+			for (let e of this.#a.values()) clearTimeout(e.timeout), e.cleanup(), e.reject(Error(`Preview client was disposed.`));
+			this.#a.clear();
+			for (let e of this.#o.values()) clearTimeout(e.timeout), e.cleanup(), e.reject(Error(`Preview client was disposed.`));
+			this.#o.clear();
+			for (let e of this.#s) clearTimeout(e.timeout), e.cleanup(), e.reject(Error(`Preview client was disposed.`));
+			this.#s.clear(), this.#e.clear(), this.#r.clear(), this.#g = void 0, this.#_ = void 0, this.#i.clear();
+		}
+	}
+	onMessage(e) {
+		return this.#r.add(e), () => {
+			this.#r.delete(e);
+		};
+	}
+	ready(e = {}) {
+		return this.#m ? Promise.reject(Error(`Preview client was disposed.`)) : e.signal?.aborted === !0 ? Promise.reject(Error(`Preview ready wait was aborted.`, { cause: e.signal.reason })) : this.#v === void 0 ? new Promise((t, n) => {
+			let r = () => {
+				this.#s.delete(i) && (clearTimeout(i.timeout), i.cleanup(), i.reject(Error(`Preview ready wait was aborted.`)));
+			}, i = {
+				cleanup: () => {
+					e.signal?.removeEventListener(`abort`, r);
+				},
+				reject: n,
+				resolve: t,
+				timeout: setTimeout(() => {
+					this.#s.delete(i) && (i.cleanup(), i.reject(Error(`Preview ready wait timed out.`)));
+				}, this.#f)
+			};
+			this.#s.add(i), e.signal?.addEventListener(`abort`, r, { once: !0 });
+		}) : Promise.resolve(this.#v);
+	}
+	render(e, t = {}) {
+		if (this.#m) return Promise.reject(Error(`Preview client was disposed.`));
+		if (t.signal?.aborted === !0) return Promise.reject(Error(`Preview render was aborted.`, { cause: t.signal.reason }));
+		let i;
+		try {
+			i = r(e);
+		} catch (e) {
+			return Promise.reject(e instanceof Error ? e : new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`));
+		}
+		let a = {
+			channelId: this.#t,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: i,
+			sequence: this.#y,
+			sessionGeneration: this.#c,
+			type: `studio.preview/render`
+		};
+		try {
+			this.#x(a);
+		} catch (e) {
+			return Promise.reject(e instanceof Error ? e : new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`));
+		}
+		if (this.#p.has(i.requestId)) return Promise.reject(new PreviewChannelError(`studio.preview/request-id-reused`, `Preview request ${i.requestId} was already used in this session.`));
+		for (let [e, t] of this.#a) clearTimeout(t.timeout), t.cleanup(), t.reject(Error(`Preview render ${e} was superseded by ${i.requestId}.`));
+		return this.#a.clear(), this.#C(Error(`Preview measurements were superseded by render ${i.requestId}.`)), this.#p.add(i.requestId), this.#g = i.requestId, this.#_ = void 0, this.#i.clear(), new Promise((e, n) => {
+			let r = () => {
+				let e = this.#a.get(i.requestId);
+				e !== void 0 && (clearTimeout(e.timeout), this.#a.delete(i.requestId), e.cleanup(), this.#g === i.requestId && (this.#g = void 0), e.reject(Error(`Preview render was aborted.`)), this.#w(i.draftDigest, `studio.preview/client-aborted`));
+			}, o = () => {
+				t.signal?.removeEventListener(`abort`, r);
+			}, s = setTimeout(() => {
+				let e = this.#a.get(i.requestId);
+				e !== void 0 && (this.#a.delete(i.requestId), e.cleanup(), this.#g === i.requestId && (this.#g = void 0), e.reject(Error(`Preview render ${i.requestId} timed out.`)), this.#w(i.draftDigest, `studio.preview/client-timeout`));
+			}, this.#f);
+			this.#a.set(i.requestId, {
+				cleanup: o,
+				payload: i,
+				reject: n,
+				resolve: e,
+				timeout: s
+			}), t.signal?.addEventListener(`abort`, r, { once: !0 });
+			try {
+				this.#S(a);
+			} catch (e) {
+				clearTimeout(s), o(), this.#a.delete(i.requestId), this.#g === i.requestId && (this.#g = void 0), n(e instanceof Error ? e : Error(`Preview transport failed.`));
+			}
+		});
+	}
+	measure(t, i = {}) {
+		if (this.#m) return Promise.reject(Error(`Preview client was disposed.`));
+		if (i.signal?.aborted === !0) return Promise.reject(Error(`Preview measure was aborted.`, { cause: i.signal.reason }));
+		let a;
+		try {
+			a = r(t);
+		} catch (e) {
+			return Promise.reject(e instanceof Error ? e : new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`));
+		}
+		if (this.#_ === void 0) return Promise.reject(Error(`Preview measure requires a completed render.`));
+		let o = {
+			channelId: this.#t,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: a,
+			sequence: this.#y,
+			sessionGeneration: this.#c,
+			type: `studio.preview/measure`
+		};
+		try {
+			this.#x(o);
+		} catch (e) {
+			return Promise.reject(e instanceof Error ? e : new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`));
+		}
+		if (this.#p.has(a.requestId)) return Promise.reject(new PreviewChannelError(`studio.preview/request-id-reused`, `Preview request ${a.requestId} was already used in this session.`));
+		if (a.markers.some((t) => !this.#i.has(t) || !isPreviewMarker(t, this.#_))) return Promise.reject(new PreviewChannelError(`studio.preview/measure-stale-marker`, `Preview measurement markers must belong to the current render inventory.`, !0));
+		for (let [e, t] of this.#o) clearTimeout(t.timeout), t.cleanup(), t.reject(Error(`Preview measure ${e} was superseded by ${a.requestId}.`));
+		return this.#o.clear(), this.#p.add(a.requestId), new Promise((e, t) => {
+			let n = () => {
+				let e = this.#o.get(a.requestId);
+				e !== void 0 && (clearTimeout(e.timeout), this.#o.delete(a.requestId), e.cleanup(), e.reject(Error(`Preview measure was aborted.`)));
+			}, r = () => {
+				i.signal?.removeEventListener(`abort`, n);
+			}, s = setTimeout(() => {
+				let e = this.#o.get(a.requestId);
+				e !== void 0 && (this.#o.delete(a.requestId), e.cleanup(), e.reject(Error(`Preview measure ${a.requestId} timed out.`)));
+			}, this.#f);
+			this.#o.set(a.requestId, {
+				cleanup: r,
+				payload: a,
+				reject: t,
+				resolve: e,
+				timeout: s
+			}), i.signal?.addEventListener(`abort`, n, { once: !0 });
+			try {
+				this.#S(o);
+			} catch (e) {
+				clearTimeout(s), r(), this.#o.delete(a.requestId), t(e instanceof Error ? e : Error(`Preview transport failed.`));
+			}
+		});
+	}
+	setViewport(e) {
+		if (this.#b(), e.viewport !== void 0 == (e.width !== void 0 || e.height !== void 0)) throw RangeError(`A viewport message carries either a semantic role or explicit dimensions, never both.`);
+		let t = {
+			channelId: this.#t,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: e,
+			sequence: this.#y,
+			sessionGeneration: this.#c,
+			type: `studio.preview/viewport`
+		};
+		this.#x(t), this.#C(new PreviewChannelError(`studio.preview/measure-viewport-changed`, `Preview measurement was invalidated by a viewport change.`, !0)), this.#S(t);
+	}
+	disposeDraft(e) {
+		this.#b();
+		let t = {
+			channelId: this.#t,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: e,
+			sequence: this.#y,
+			sessionGeneration: this.#c,
+			type: `studio.preview/dispose`
+		};
+		this.#x(t);
+		for (let [t, n] of this.#a) (e.draftDigest === void 0 || n.payload.draftDigest === e.draftDigest) && (clearTimeout(n.timeout), n.cleanup(), n.reject(new PreviewChannelError(`studio.preview/render-disposed`, `Preview render ${t} was disposed before completion.`)), this.#a.delete(t), this.#g === t && (this.#g = void 0));
+		(e.draftDigest === void 0 || e.draftDigest === this.#_) && (this.#_ = void 0, this.#i.clear(), this.#C(new PreviewChannelError(`studio.preview/measure-disposed`, `Preview measurement was disposed with its render.`))), this.#S(t);
+	}
+	onActivated(e) {
+		return this.#e.add(e), () => {
+			this.#e.delete(e);
+		};
+	}
+	select(e) {
+		this.#b(), this.#S({
+			channelId: this.#t,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: e,
+			sequence: this.#y,
+			sessionGeneration: this.#c,
+			type: `studio.preview/select`
+		});
+	}
+	#b() {
+		if (this.#m) throw Error(`Preview client was disposed.`);
+	}
+	#x(e) {
+		if (!isPreviewMessage(e)) throw new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`);
+	}
+	#S(e) {
+		this.#x(e), this.#y += 1, this.#u.postMessage(e, this.#d);
+	}
+	#C(e) {
+		for (let t of this.#o.values()) clearTimeout(t.timeout), t.cleanup(), t.reject(e);
+		this.#o.clear();
+	}
+	#w(e, t) {
+		if (!this.#m) try {
+			this.#S({
+				channelId: this.#t,
+				contractVersion: STUDIO_CONTRACT_VERSION,
+				kind: `preview-message`,
+				payload: {
+					draftDigest: e,
+					reason: t
+				},
+				sequence: this.#y,
+				sessionGeneration: this.#c,
+				type: `studio.preview/dispose`
+			});
+		} catch {}
+	}
+	#T(n) {
+		if (n.origin !== this.#d || n.source !== this.#u || !isPreviewMessage(n.data) || n.data.channelId !== this.#t || n.data.sessionGeneration !== this.#c || n.data.sequence <= this.#h) return;
+		if (this.#h = n.data.sequence, n.data.type === `studio.preview/activated`) {
+			if (!this.#i.has(n.data.payload.marker) || !isPreviewMarker(n.data.payload.marker, this.#_)) return;
+			for (let e of this.#e) e(n.data.payload);
+			return;
+		}
+		if (n.data.type === `studio.preview/rendered`) {
+			if (n.data.payload.requestId !== this.#g) return;
+			let e = this.#a.get(n.data.payload.requestId);
+			if (e !== void 0 && n.data.payload.draftDigest !== e.payload.draftDigest) {
+				clearTimeout(e.timeout), e.cleanup(), this.#a.delete(n.data.payload.requestId), this.#g = void 0, e.reject(new PreviewChannelError(`studio.preview/render-correlation-mismatch`, `Preview response digest did not match its render request.`));
+				return;
+			}
+			if (e !== void 0) {
+				clearTimeout(e.timeout), e.cleanup(), this.#a.delete(n.data.payload.requestId), this.#g = void 0, this.#_ = n.data.payload.draftDigest, this.#i.clear();
+				for (let e of n.data.payload.markers) this.#i.add(e);
+				e.resolve(n.data.payload);
+			}
+		} else if (n.data.type === `studio.preview/measurements`) {
+			let e = this.#o.get(n.data.payload.requestId);
+			if (e !== void 0) {
+				let t = [...Object.keys(n.data.payload.measurements), ...n.data.payload.unknown];
+				if (t.length !== e.payload.markers.length || e.payload.markers.some((e) => !t.includes(e))) {
+					clearTimeout(e.timeout), e.cleanup(), this.#o.delete(n.data.payload.requestId), e.reject(new PreviewChannelError(`studio.preview/invalid-measurements`, `Preview measurements did not exactly partition the requested marker inventory.`));
+					return;
+				}
+				clearTimeout(e.timeout), e.cleanup(), this.#o.delete(n.data.payload.requestId), n.data.payload.draftDigest === this.#_ ? e.resolve({
+					geometry: n.data.payload,
+					status: `measured`
+				}) : e.resolve({
+					measuredDigest: n.data.payload.draftDigest,
+					status: `stale`
+				});
+			}
+		} else if (n.data.type === `studio.preview/error`) {
+			let e = n.data.payload.message.defaultMessage ?? n.data.payload.message.key, t = n.data.payload.correlationId;
+			if (t !== void 0) {
+				let r = this.#a.get(t), i = this.#o.get(t);
+				if (r === void 0 && i === void 0) return;
+				r !== void 0 && (clearTimeout(r.timeout), r.cleanup(), r.reject(new PreviewChannelError(n.data.payload.code, e, n.data.payload.retryable)), this.#a.delete(t), this.#g === t && (this.#g = void 0, this.#i.clear())), i !== void 0 && (clearTimeout(i.timeout), i.cleanup(), i.reject(new PreviewChannelError(n.data.payload.code, e, n.data.payload.retryable)), this.#o.delete(t));
+			} else {
+				for (let t of this.#a.values()) clearTimeout(t.timeout), t.cleanup(), t.reject(Error(e));
+				this.#a.clear();
+				for (let t of this.#o.values()) clearTimeout(t.timeout), t.cleanup(), t.reject(Error(e));
+				this.#o.clear(), this.#g = void 0, this.#_ = void 0, this.#i.clear();
+			}
+		} else if (n.data.type === `studio.preview/ready`) {
+			this.#v = n.data.payload;
+			let e = [...this.#s];
+			this.#s.clear();
+			for (let t of e) clearTimeout(t.timeout), t.cleanup(), t.resolve(n.data.payload);
+		} else if (n.data.type === `studio.preview/reload` || n.data.type === `studio.preview/teardown`) {
+			let e = n.data.type === `studio.preview/reload` ? `Preview renderer reloaded before responding.` : `Preview channel was torn down.`;
+			for (let t of this.#a.values()) clearTimeout(t.timeout), t.cleanup(), t.reject(Error(e));
+			this.#a.clear();
+			for (let t of this.#o.values()) clearTimeout(t.timeout), t.cleanup(), t.reject(Error(e));
+			this.#o.clear(), this.#g = void 0, this.#_ = void 0, this.#i.clear(), this.#v = void 0;
+		}
+		let r = n.data.type === `studio.preview/teardown`;
+		for (let e of this.#r) e(n.data);
+		r && this.dispose();
+	}
+	teardown(e) {
+		this.#b(), this.#S({
+			channelId: this.#t,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: { reason: e },
+			sequence: this.#y,
+			sessionGeneration: this.#c,
+			type: `studio.preview/teardown`
+		}), this.dispose();
+	}
+};
+function normalizeOrigin(e) {
+	if (e === `*`) throw TypeError(`Preview target origin must be exact; wildcard origins are forbidden.`);
+	let t = new URL(e);
+	if (t.origin === `null`) throw TypeError(`Preview target origin must use a network origin.`);
+	return t.origin;
+}
+// node_modules/@kumwe/studio-preview/dist/preview-host.js
+var PreviewHost = class {
+	#e;
+	#t;
+	#n;
+	#r;
+	#i;
+	#a = /* @__PURE__ */ new Set();
+	#o = /* @__PURE__ */ new Set();
+	#s = /* @__PURE__ */ new Set();
+	#c = /* @__PURE__ */ new Set();
+	#l;
+	#u;
+	#d;
+	#f;
+	#p = /* @__PURE__ */ new Set();
+	#m;
+	#h;
+	#g;
+	#_ = !1;
+	#v = -1;
+	#y = 0;
+	#b;
+	#x = 0;
+	#S = 0;
+	constructor(e) {
+		this.#f = normalizeOrigin(e.targetOrigin), this.#e = e.channelId, this.#l = e.sessionGeneration, this.#u = e.source, this.#d = e.target, this.#n = e.measure, this.#r = e.render, this.#i = e.renderer, this.#m = [...e.viewports], this.#t = (e) => {
+			this.#D(e);
+		}, this.#u.addEventListener(`message`, this.#t);
+	}
+	announce() {
+		this.#C(), this.#E({
+			channelId: this.#e,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: {
+				protocolVersion: STUDIO_WIRE_PROTOCOL_VERSION,
+				renderer: this.#i,
+				viewports: [...this.#m]
+			},
+			sequence: this.#S,
+			sessionGeneration: this.#l,
+			type: `studio.preview/ready`
+		});
+	}
+	dispose() {
+		this.#_ || (this.#_ = !0, this.#u.removeEventListener(`message`, this.#t), this.#s.clear(), this.#a.clear(), this.#o.clear(), this.#N(`Preview host was disposed.`), this.#P(`Preview host was disposed.`), this.#b = void 0, this.#c.clear());
+	}
+	announceActivation(t) {
+		if (this.#C(), !this.#c.has(t.marker) || !isPreviewMarker(t.marker, this.#b)) throw RangeError(`Preview activation marker is not in the current render inventory.`);
+		this.#E({
+			channelId: this.#e,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: t,
+			sequence: this.#S,
+			sessionGeneration: this.#l,
+			type: `studio.preview/activated`
+		});
+	}
+	onViewport(e) {
+		return this.#a.add(e), () => {
+			this.#a.delete(e);
+		};
+	}
+	onDispose(e) {
+		return this.#o.add(e), () => {
+			this.#o.delete(e);
+		};
+	}
+	onSelect(e) {
+		return this.#s.add(e), () => {
+			this.#s.delete(e);
+		};
+	}
+	reload(e) {
+		this.#C(), this.#N(`Preview renderer reloaded.`), this.#P(`Preview renderer reloaded.`), this.#b = void 0, this.#c.clear(), this.#E({
+			channelId: this.#e,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: { reason: e },
+			sequence: this.#S,
+			sessionGeneration: this.#l,
+			type: `studio.preview/reload`
+		}), this.announce();
+	}
+	teardown(e) {
+		this.#C(), this.#E({
+			channelId: this.#e,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: { reason: e },
+			sequence: this.#S,
+			sessionGeneration: this.#l,
+			type: `studio.preview/teardown`
+		}), this.dispose();
+	}
+	#C() {
+		if (this.#_) throw Error(`Preview host was disposed.`);
+	}
+	#w(t) {
+		let n = t.requestId;
+		if (this.#p.has(n)) {
+			this.#k(n, {
+				code: `studio.preview/request-id-reused`,
+				defaultMessage: `The preview request identifier was already used in this session.`,
+				retryable: !1
+			});
+			return;
+		}
+		if (this.#p.add(n), this.#b === void 0) {
+			this.#k(n, {
+				code: `studio.preview/measure-unavailable`,
+				defaultMessage: `Preview measurement is unavailable.`,
+				retryable: !0
+			});
+			return;
+		}
+		let r = this.#b;
+		if (t.markers.some((t) => !this.#c.has(t) || !isPreviewMarker(t, r))) {
+			this.#k(n, {
+				code: `studio.preview/measure-stale-marker`,
+				defaultMessage: `Preview measurement markers are not in the current render inventory.`,
+				retryable: !0
+			});
+			return;
+		}
+		if (this.#n === void 0) {
+			this.#k(n, {
+				code: `studio.preview/measure-unavailable`,
+				defaultMessage: `Preview measurement is unavailable.`,
+				retryable: !1
+			});
+			return;
+		}
+		this.#N(`Preview measurement was superseded.`);
+		let i = {
+			controller: new AbortController(),
+			draftDigest: r,
+			generation: this.#y,
+			requestId: n
+		};
+		this.#h = i;
+		let a = [...t.markers], s;
+		try {
+			s = this.#n(a, i.controller.signal);
+		} catch {
+			this.#O(i, o());
+			return;
+		}
+		Promise.resolve(s).then((e) => {
+			try {
+				this.#A(i, a, e);
+			} catch {
+				this.#O(i, o());
+			}
+		}, () => {
+			this.#O(i, o());
+		});
+	}
+	#T(e) {
+		if (this.#p.has(e.requestId)) {
+			this.#k(e.requestId, {
+				code: `studio.preview/request-id-reused`,
+				defaultMessage: `The preview request identifier was already used in this session.`,
+				retryable: !1
+			});
+			return;
+		}
+		this.#p.add(e.requestId), this.#N(`Preview measurement was superseded by a render.`), this.#P(`Preview render was superseded.`), this.#b = void 0, this.#c.clear();
+		let t = {
+			controller: new AbortController(),
+			draftDigest: e.draftDigest,
+			generation: this.#x,
+			requestId: e.requestId
+		}, n;
+		this.#g = t;
+		try {
+			n = this.#r(e, t.controller.signal);
+		} catch {
+			this.#j(t);
+			return;
+		}
+		Promise.resolve(n).then((e) => {
+			try {
+				this.#M(t, e);
+			} catch {
+				this.#j(t);
+			}
+		}, () => {
+			this.#j(t);
+		});
+	}
+	#E(e) {
+		if (!isPreviewMessage(e)) throw TypeError(`Refused an invalid outbound preview message.`);
+		this.#S += 1, this.#d.postMessage(e, this.#f);
+	}
+	#D(e) {
+		if (!(e.origin !== this.#f || e.source !== this.#d || !isPreviewMessage(e.data) || e.data.channelId !== this.#e || e.data.sessionGeneration !== this.#l || e.data.sequence <= this.#v)) {
+			if (this.#v = e.data.sequence, e.data.type === `studio.preview/render`) this.#T(e.data.payload);
+			else if (e.data.type === `studio.preview/measure`) this.#w(e.data.payload);
+			else if (e.data.type === `studio.preview/select`) for (let t of this.#s) t(e.data.payload);
+			else if (e.data.type === `studio.preview/viewport`) {
+				this.#N(`Preview viewport changed.`);
+				for (let t of this.#a) t(e.data.payload);
+			} else if (e.data.type === `studio.preview/dispose`) {
+				(e.data.payload.draftDigest === void 0 || e.data.payload.draftDigest === this.#g?.draftDigest) && this.#P(`Preview render was disposed.`), (e.data.payload.draftDigest === void 0 || e.data.payload.draftDigest === this.#b) && (this.#N(`Preview measurement was disposed.`), this.#b = void 0, this.#c.clear());
+				for (let t of this.#o) t(e.data.payload);
+			} else e.data.type === `studio.preview/teardown` && this.dispose();
+		}
+	}
+	#O(e, t) {
+		this.#F(e) && (this.#h = void 0, this.#k(e.requestId, t));
+	}
+	#k(e, t) {
+		this.#_ || this.#E({
+			channelId: this.#e,
+			contractVersion: "0.1-draft",
+			kind: `preview-message`,
+			payload: {
+				code: t.code,
+				correlationId: e,
+				message: {
+					defaultMessage: t.defaultMessage,
+					key: t.code
+				},
+				retryable: t.retryable
+			},
+			sequence: this.#S,
+			sessionGeneration: this.#l,
+			type: `studio.preview/error`
+		});
+	}
+	#A(e, n, i) {
+		if (!this.#F(e)) return;
+		let a = {}, s = [];
+		for (let e of n) {
+			let t = Object.hasOwn(i.rects, e) ? i.rects[e] : void 0;
+			t === void 0 || t.length === 0 ? s.push(e) : a[e] = t.map((e) => ({
+				height: e.height,
+				width: e.width,
+				x: e.x,
+				y: e.y
+			}));
+		}
+		let c = {
+			channelId: this.#e,
+			contractVersion: STUDIO_CONTRACT_VERSION,
+			kind: `preview-message`,
+			payload: {
+				draftDigest: e.draftDigest,
+				measurements: a,
+				requestId: e.requestId,
+				unknown: s,
+				viewport: {
+					devicePixelRatio: i.viewport.devicePixelRatio,
+					height: i.viewport.height,
+					scrollX: i.viewport.scrollX,
+					scrollY: i.viewport.scrollY,
+					width: i.viewport.width
+				}
+			},
+			sequence: this.#S,
+			sessionGeneration: this.#l,
+			type: `studio.preview/measurements`
+		};
+		isPreviewMessage(c) ? (this.#h = void 0, this.#E(c)) : this.#O(e, o());
+	}
+	#j(e) {
+		this.#I(e) && (this.#g = void 0, this.#k(e.requestId, {
+			code: `studio.preview/render-failed`,
+			defaultMessage: `Preview rendering failed.`,
+			retryable: !0
+		}));
+	}
+	#M(e, t) {
+		if (this.#I(e)) {
+			if (!isPreviewRenderedPayload(t) || t.draftDigest !== e.draftDigest || t.requestId !== e.requestId) this.#j(e);
+			else {
+				this.#g = void 0, this.#b = e.draftDigest, this.#c.clear();
+				for (let e of t.markers) this.#c.add(e);
+				this.#E({
+					channelId: this.#e,
+					contractVersion: STUDIO_CONTRACT_VERSION,
+					kind: `preview-message`,
+					payload: {
+						diagnostics: t.diagnostics,
+						draftDigest: e.draftDigest,
+						markers: t.markers,
+						markerMap: t.markerMap,
+						requestId: e.requestId
+					},
+					sequence: this.#S,
+					sessionGeneration: this.#l,
+					type: `studio.preview/rendered`
+				});
+			}
+		}
+	}
+	#N(e) {
+		this.#y += 1, this.#h?.controller.abort(e), this.#h = void 0;
+	}
+	#P(e) {
+		this.#x += 1, this.#g?.controller.abort(e), this.#g = void 0;
+	}
+	#F(e) {
+		return !this.#_ && this.#h === e && e.generation === this.#y && e.draftDigest === this.#b;
+	}
+	#I(e) {
+		return !this.#_ && this.#g === e && e.generation === this.#x;
+	}
+};
+function o() {
+	return {
+		code: `studio.preview/measure-failed`,
+		defaultMessage: `Preview measurement failed.`,
+		retryable: !0
+	};
+}
 // node_modules/@kumwe/studio-preview/dist/preview-identity.js
 function canonicalPreviewDraftBytes(t, n = {}) {
 	return canonicalUtf8Bytes(t, n);
@@ -12968,4 +13866,124 @@ async function computePreviewDraftDigest(e, t = {}) {
 	let n = t.subtle ?? globalThis.crypto.subtle, r = t.maximumDepth === void 0 ? {} : { maximumDepth: t.maximumDepth }, i = Uint8Array.from(canonicalPreviewDraftBytes(e, r)), a = await n.digest(`SHA-256`, i);
 	return [...new Uint8Array(a)].map((e) => e.toString(16).padStart(2, `0`)).join(``);
 }
-export { BlockRegistry as A, inspectorSchema as B, createCoreProductionBlockDefinitions as C, CORE_LAYOUT_THEME_CONTROLS as D, CORE_LAYOUT_BLOCK_TYPES as E, blueprintSchema as F, STUDIO_WIRE_PROTOCOL_VERSION as G, patternSchema as H, commonSchema as I, canonicalStringify as J, projectBlueprintFieldBindings as K, contentModelSchema as L, compileProfileSchema as M, authoringTargetSchema as N, coreLayoutInitialProperties as O, blockDefinitionSchema as P, designVocabularySchema as R, coreProductionInitialProperties as S, isCoreProductionBlockType as T, STUDIO_CONTRACT_VERSION as U, migrationSchema as V, STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as W, utf8ByteLength as Y, parseStudioTableDocument as _, resolveSessionMode as a, CORE_PRODUCTION_BLOCK_TYPES as b, applyOperation as c, parseStudioChartSpec as d, parseStudioDrawingDocument as f, parseStudioSiteStyle as g, parseStudioPresentationIntent as h, permittedCommandTypes as i, assertStudioPropertySchema as j, isCoreLayoutBlockType as k, STUDIO_FONTS as l, parseStudioMotion as m, assertHybridCommandInBounds as n, StudioCommandError as o, parseStudioMoneyValue as p, cloneContractValue as q, assertModePermitsCommandType as r, applyCommand as s, computePreviewDraftDigest as t, STUDIO_SITE_STYLE_MAX_BYTES as u, parseStudioTypography as v, createCoreProductionPatterns as w, CORE_PRODUCTION_CONTROL_IDS as x, validateBlueprint as y, fieldAdapterSchema as z };
+// assets/administrator/components/studio-preview-frame.ts
+/** Accept only the complete single-use document and its approved inventory before swapping frames. */
+async function loadPreviewFrame(frame, url, rendered, signal, canvas = false) {
+	await new Promise((resolve, reject) => {
+		let settled = false;
+		const finish = (error) => {
+			if (settled) return;
+			settled = true;
+			window.clearTimeout(timeout);
+			frame.removeEventListener("load", onLoad);
+			if (error === void 0) resolve();
+			else reject(error);
+		};
+		const onLoad = () => {
+			try {
+				throwIfAborted(signal);
+				const document = frame.contentDocument;
+				const location = frame.contentWindow?.location;
+				if (document === null || location === void 0 || location.origin !== window.location.origin || location.pathname !== url.pathname || new URLSearchParams(location.search).get("render") !== rendered.requestId || document.contentType !== "text/html" || document.querySelector(canvas ? "main .studio-page" : "[data-kis-surface=\"core.administrator.content-editor\"]") === null) throw new Error("The Studio preview document did not load its same-origin HTML contract.");
+				const actual = Array.from(document.querySelectorAll("[data-studio-preview-marker]")).map((element) => element.getAttribute("data-studio-preview-marker"));
+				if (actual.some((marker) => marker === null) || actual.length !== rendered.markers.length || rendered.markers.some((marker) => !actual.includes(marker))) throw new Error("The Studio preview marker inventory does not match the rendered response.");
+				finish();
+			} catch (error) {
+				finish(error instanceof Error ? error : /* @__PURE__ */ new Error("The Studio preview document was invalid."));
+			}
+		};
+		const timeout = window.setTimeout(() => finish(/* @__PURE__ */ new Error("The Studio preview document did not finish loading.")), 1e4);
+		frame.addEventListener("load", onLoad);
+		frame.src = url.toString();
+	});
+}
+async function measurePreviewFrame(frame, markers, signal) {
+	throwIfAborted(signal);
+	const document = frame.contentDocument;
+	const previewWindow = frame.contentWindow;
+	if (document === null || previewWindow === null || previewWindow.location.origin !== window.location.origin) throw new Error("The Studio preview frame is not available for same-origin measurement.");
+	const requested = new Set(markers);
+	const rects = Object.create(null);
+	const elements = document.querySelectorAll("[data-studio-preview-marker]");
+	if (elements.length > 1e5) throw new Error("The Studio preview marker inventory is too large.");
+	for (const element of elements) {
+		const marker = element.getAttribute("data-studio-preview-marker");
+		if (marker === null || !requested.has(marker)) continue;
+		const fragments = element.getClientRects();
+		if (fragments.length > 1e3) throw new Error("A Studio preview marker has too many rectangles.");
+		for (const rect of fragments) {
+			const member = {
+				height: cssExtent(rect.height),
+				width: cssExtent(rect.width),
+				x: cssCoordinate(rect.x),
+				y: cssCoordinate(rect.y)
+			};
+			(rects[marker] ??= []).push(member);
+		}
+	}
+	throwIfAborted(signal);
+	return {
+		rects,
+		viewport: {
+			devicePixelRatio: positiveRatio(previewWindow.devicePixelRatio),
+			height: cssExtent(previewWindow.innerHeight),
+			scrollX: cssCoordinate(previewWindow.scrollX),
+			scrollY: cssCoordinate(previewWindow.scrollY),
+			width: cssExtent(previewWindow.innerWidth)
+		}
+	};
+}
+function previewMarkerElement(frame, marker) {
+	for (const element of frame.contentDocument?.querySelectorAll("[data-studio-preview-marker]") ?? []) if (element.getAttribute("data-studio-preview-marker") === marker) return element;
+}
+function cssCoordinate(value) {
+	if (!Number.isFinite(value) || Math.abs(value) > 1e8) throw new Error("A Studio preview coordinate is outside the protocol bounds.");
+	return value;
+}
+function cssExtent(value) {
+	if (!Number.isFinite(value) || value < 0 || value > 1e8) throw new Error("A Studio preview extent is outside the protocol bounds.");
+	return value;
+}
+function positiveRatio(value) {
+	if (!Number.isFinite(value) || value <= 0 || value > 100) throw new Error("The Studio preview pixel ratio is outside the protocol bounds.");
+	return value;
+}
+function throwIfAborted(signal) {
+	if (signal.aborted) throw abortError();
+}
+function abortError() {
+	return new DOMException("The Studio preview operation was aborted.", "AbortError");
+}
+function localPreviewBridge(origin) {
+	const clientSource = new LocalMessageSource();
+	const hostSource = new LocalMessageSource();
+	const clientTarget = { postMessage: (data) => clientSource.emit({
+		data,
+		origin,
+		source: hostTarget
+	}) };
+	const hostTarget = { postMessage: (data) => hostSource.emit({
+		data,
+		origin,
+		source: clientTarget
+	}) };
+	return {
+		clientSource,
+		clientTarget,
+		hostSource,
+		hostTarget
+	};
+}
+var LocalMessageSource = class {
+	listeners = /* @__PURE__ */ new Set();
+	addEventListener(_type, listener) {
+		this.listeners.add(listener);
+	}
+	removeEventListener(_type, listener) {
+		this.listeners.delete(listener);
+	}
+	emit(event) {
+		queueMicrotask(() => this.listeners.forEach((listener) => listener(event)));
+	}
+};
+export { STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as $, coreProductionInitialProperties as A, compileProfileSchema as B, parseStudioPresentationIntent as C, validateBlueprint as D, parseStudioTypography as E, CORE_LAYOUT_THEME_CONTROLS as F, contentModelSchema as G, blockDefinitionSchema as H, coreLayoutInitialProperties as I, inspectorSchema as J, designVocabularySchema as K, isCoreLayoutBlockType as L, createCoreProductionPatterns as M, isCoreProductionBlockType as N, CORE_PRODUCTION_BLOCK_TYPES as O, CORE_LAYOUT_BLOCK_TYPES as P, STUDIO_CONTRACT_VERSION as Q, BlockRegistry as R, parseStudioMotion as S, parseStudioTableDocument as T, blueprintSchema as U, authoringTargetSchema as V, commonSchema as W, patternSchema as X, migrationSchema as Y, isHostPortError as Z, STUDIO_FONTS as _, previewMarkerElement as a, parseStudioDrawingDocument as b, PreviewHost as c, assertModePermitsCommandType as d, STUDIO_WIRE_PROTOCOL_VERSION as et, permittedCommandTypes as f, applyOperation as g, applyCommand as h, measurePreviewFrame as i, utf8ByteLength as it, createCoreProductionBlockDefinitions as j, CORE_PRODUCTION_CONTROL_IDS as k, PreviewClient as l, StudioCommandError as m, loadPreviewFrame as n, cloneContractValue as nt, throwIfAborted as o, resolveSessionMode as p, fieldAdapterSchema as q, localPreviewBridge as r, canonicalStringify as rt, computePreviewDraftDigest as s, abortError as t, projectBlueprintFieldBindings as tt, assertHybridCommandInBounds as u, STUDIO_SITE_STYLE_MAX_BYTES as v, parseStudioSiteStyle as w, parseStudioMoneyValue as x, parseStudioChartSpec as y, assertStudioPropertySchema as z };

@@ -39,10 +39,10 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 
 ## Current App truth
 
-App pins Studio `0.1.0-beta.25` across all eight packages in
+App pins Studio `0.1.0-beta.26` across all eight packages in
 [`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json).
-The Composer lock selects the published [Producer 0.11.0](https://github.com/kumwe/producer/releases/tag/v0.11.0)
-and [Extension SDK 0.4.4](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.4) packages.
+The Composer lock selects the published [Producer 0.12.0](https://github.com/kumwe/producer/releases/tag/v0.12.0)
+and [Extension SDK 0.4.5](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.5) packages.
 Run `composer install` to install the matching PHP renderer and extension contracts.
 
 ### Creating and editing content in Studio
@@ -108,13 +108,12 @@ authorized Studio modes and save outcomes.
 
 Native page layouts use Studio's production catalog. Hosted field layouts use the separate section,
 stack, grid and columns revisions that accept Kumwe fields alongside Studio blocks and patterns.
-The page projection preserves existing
-Markdown, using literal Markdown links in the editor and clickable links in preview and on the public
-page. Formatting without a lossless Content representation is refused on save.
+The rich-text input preserves existing Markdown. The canvas shows formatted links with
+the site's styling. Selecting a link edits its block and keeps the editor on the page. Formatting without a lossless Content representation is refused on save.
 
 On an installed documentation profile, set `KUMWE_BROWSER_BASE_URL`, `KUMWE_BROWSER_ADMIN_EMAIL` and
 `KUMWE_BROWSER_ADMIN_PASSWORD`. Run `node tools/verify-studio-pages.mjs` to check every front-end link and
-compare block identities in Studio and the public page. Add `--edit-disposable` only on a disposable
+compare the public layout, styles, links and ordered blocks with the Studio canvas. Add `--edit-disposable` only on a disposable
 loopback installation. This option changes and saves the homepage and FAQ.
 
 ### Host operations
@@ -199,10 +198,10 @@ closed capability projection and return context, and answers every operation thr
 - keyboard-only operation from the Content editor's skip link through the start chooser, the start, the
   presentations, the mode tabs, field definition and non-drag block insertion, with focus returned to the Studio
   region's heading when the shell replaces the chooser;
-- a host-owned authenticated preview in a closed disclosure below the shell, over the origin-pinned,
-  replay-resistant preview port, resolving the saved item's own values behind the opaque context and
-  rendering the same default composition the shell was handed, and trusted public rendering through PHP
-  and Twig once the workflow publishes the item;
+- an authenticated draft canvas inside the shell and a separate saved preview in Content. Both
+  use the same session, ordered preview port and one-use document grants. The host checks the
+  model, entry, Blueprint, site permissions and released dependencies before rendering the draft
+  with PHP and Twig. Neither operation writes an entry, changes the website or publishes content.
 - the structured form as the explicitly labelled `STUDIO-PROD-014` fallback when the runtime or configuration
   is unavailable, when the author requests `?surface=form`, or when a rejected form submission needs correction.
 
@@ -268,14 +267,21 @@ published site. These two edits stay in that database. This option requires a lo
 
 ### Editing on the canvas and returning to the form
 
-The Blueprint canvas displays current values of bound Content fields, including unsaved changes.
-It shows text for rich content and available labels or identifiers for media and resource references.
-The local renderer does not fetch those resources or run authored markup. Use the authenticated
-preview after saving to inspect the actual PHP rendering of the accepted revision.
+Open Studio to see the current design inside the website template. A new item can start
+with an empty design. The canvas renders unsaved block changes, linked values and authorized
+style changes without replacing the public page. Select a block directly on the page or in the
+outline. Its highlight and drag controls sit above the rendered content without adding spacing.
+Desktop, Tablet and Mobile use the configured viewport widths. A wide page scales down to fit
+beside the inspector while keeping its line breaks and responsive layout.
 
-Return from Studio to the same item for its title, alias and publishing settings. Preview uses the
-last saved item revision. Saving a reusable design leaves the item's values in its draft, so save
-the item before previewing those changes or submitting it for review.
+The website frame runs without scripts. Navigation and form submission are disabled so that
+selecting a button keeps the draft open. Blocks with entrance effects are shown in their final
+position. The public administrator shortcut stays outside this visitor view. If a render fails,
+Studio marks the preview stale. Correct the draft using the outline and inspector.
+
+Return to the content editor for title, alias, publishing and the last saved preview. Save the
+item to update that preview. Document authors can print the accepted design from there without
+website navigation. Saving a reusable design is a separate action from saving the item.
 
 ### When a saved layout depends on an unavailable block
 
@@ -297,10 +303,9 @@ replaces the checks on save, preview and publication.
   the default section's field blocks can be reordered inside the section, while root nodes stay fixed. A
   per-type switch, staging a published item's layout and purging the layouts of removed entries are left to
   later decisions (ADR 0025).
-- **Live-draft preview.** The hosted in-shell preview cannot stage a live draft, so the App preview shows accepted
-  revisions only. Studio beta.7 fixes repeated-save continuity and accepts localized messages for the chooser and
-  save confirmation; App supplies those messages at mount time. App also preserves authored field identities across
-  its model/projector boundary. These fixes do not add live-draft preview support.
+- **Draft scope.** The hosted item canvas sends the new model, values and design with
+  each render. The separate Content preview and print view read accepted revisions only.
+  A detached shared-region editor uses Studio's local renderer while editing that region.
 - **Extension field adapters and block migration.** An admitted extension block
   is used, saved, previewed and rendered, and on every engine a disabled extension withdraws its block from the
   contextual catalogue while an item composing it still opens with the unresolved block preserved, its values

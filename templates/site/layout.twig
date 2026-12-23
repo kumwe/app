@@ -28,7 +28,7 @@
   {{ website.(area)|raw }}
 {% endmacro %}
 <!doctype html>
-<html lang="{{ locale_tag() }}" dir="{{ text_direction() }}">
+<html lang="{{ locale_tag() }}" dir="{{ text_direction() }}"{% if preview_navigation|default(false) %} data-site-navigation-enhanced{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

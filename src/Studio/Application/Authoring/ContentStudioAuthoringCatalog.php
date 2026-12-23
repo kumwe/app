@@ -47,7 +47,7 @@ final readonly class ContentStudioAuthoringCatalog
      *         contribution projection reads; the same shared instance, so one decision pins both.
      * @param  Translator                            $translator     Interface-locale text for the App's own
      *         palette labels.
-     * @param  ?StudioPublishedCompositionGuard  $guard  Required to propose an item migration.
+     * @param  ?StudioPublishedCompositionGuard  $guard  Required for canvas drafts and item migrations.
      *
      * @since  2.0.0
      */
@@ -79,6 +79,25 @@ final readonly class ContentStudioAuthoringCatalog
     public function consistently(callable $operation): mixed
     {
         return $this->runtime->consistently($operation);
+    }
+
+    /**
+     * Require live renderer and field compatibility for every block sent to the canvas.
+     *
+     * @param   SiteContext  $site       Authorized site.
+     * @param   stdClass     $blueprint  Layout with only its composed locks.
+     * @param   stdClass     $model      Authorized working model.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function assertPreview(SiteContext $site, stdClass $blueprint, stdClass $model): void
+    {
+        if ($this->guard === null) {
+            throw new StudioPublishedBlueprintMismatch();
+        }
+        $this->guard->assertPreview($site, $blueprint, $model);
     }
 
     /**

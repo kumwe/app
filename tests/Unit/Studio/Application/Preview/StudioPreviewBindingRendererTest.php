@@ -188,6 +188,38 @@ final class StudioPreviewBindingRendererTest extends TestCase
     }
 
     /**
+     * A new item has no published record or menu binding. Its current fields and draft markers still render.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testCanvasRendersNewItemDraftValuesAndAllowsAnEmptyLayout(): void
+    {
+        [$renderer, $theme] = $this->canonicalRuntime();
+        $document = self::lockTheme(self::document('core/field-text', (object) [
+            'source' => (object) ['kind' => 'entry-field', 'fieldPath' => ['field']],
+            'transforms' => [],
+            'onNull' => 'empty',
+            'onError' => 'error',
+        ]), $theme);
+        $draft = new StudioPreviewDraft('default', $document);
+        $values = new StudioPreviewBindingValues((object) ['title' => 'Draft', 'field' => 'A & B'], new stdClass());
+        $rendered = $renderer->renderCanvas(self::snapshot($draft), $draft, 'compact', $values, null);
+        self::assertStringContainsString('<title>Draft</title>', $rendered->html);
+        self::assertStringContainsString('A &amp; B', $rendered->html);
+        self::assertStringContainsString('|core.public.page', $rendered->html);
+        self::assertSame(['studio.preview/node/' . $draft->digest() . '/0' => 'field-node'], $rendered->markerMap);
+
+        $document->roots = [];
+        $blank = new StudioPreviewDraft('default', $document);
+        $empty = $renderer->renderCanvas(self::snapshot($blank), $blank, 'expanded', $values, null);
+        self::assertSame([], $empty->markers);
+        self::assertStringContainsString('<title>Draft</title>', $empty->html);
+        self::assertStringNotContainsString('A &amp; B', $empty->html);
+    }
+
+    /**
      * Prove placeholder activation substitutes only a same-origin URL and strips nothing when inactive.
      *
      * @return  void
