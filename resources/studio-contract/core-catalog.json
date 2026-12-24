@@ -1,6 +1,6 @@
 {
   "kind": "studio-core-catalog",
-  "release": "0.1.0-beta.26",
+  "release": "0.1.0-beta.27",
   "coreLayout": {
     "includeProductionContent": true,
     "includeProductionPresentation": true,

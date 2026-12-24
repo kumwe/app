@@ -1,0 +1,116 @@
+name: Propose Studio updates
+
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: studio-update
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.repository == 'kumwe/app' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.update.outputs.version }}
+      translations: ${{ steps.update.outputs.translations }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check for an eligible SDK and Producer pair
+        id: check
+        run: node tools/update-studio.mjs --check-available
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        if: steps.check.outputs.available == 'true'
+        with:
+          php-version: '8.5'
+          extensions: json, mbstring, sodium, zip, apcu, ctype, fileinfo, filter, intl, openssl, pcntl, pdo, pdo_mysql, pdo_pgsql, redis
+          coverage: none
+          tools: composer:v2
+      - uses: ./.github/actions/native-runtime
+        if: steps.check.outputs.available == 'true'
+      - run: npm install --global npm@11.21.3
+        if: steps.check.outputs.available == 'true'
+      - name: Check published dependencies and regenerate pins
+        if: steps.check.outputs.available == 'true'
+        id: update
+        run: node tools/update-studio.mjs --prepare-pr
+      - name: Collect the reviewed file set
+        if: steps.update.outputs.version
+        run: |
+          git add -A -- composer.json composer.lock package.json package-lock.json resources/studio-contract resources/localization src/Kernel/ContainerFactory.php src/Studio/Application/Composition/StudioBuiltInThemeRelease.php public/assets/build public/assets/site.css docs CHANGELOG.md
+          git diff --cached --binary > "$RUNNER_TEMP/studio.patch"
+          test -s "$RUNNER_TEMP/studio.patch"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.update.outputs.version
+        with:
+          name: studio-update
+          path: ${{ runner.temp }}/studio.patch
+          retention-days: 3
+          overwrite: true
+      - name: Explain a blocked update
+        if: failure()
+        run: |
+          echo 'No PR was opened. Check the SDK and Producer locks, core catalogue, site theme, host binding and translation diagnostics. Resolve any incompatible host change before retrying.' >> "$GITHUB_STEP_SUMMARY"
+
+  # Keep credentials out of dependency downloads, build tools and generated code.
+  propose:
+    needs: prepare
+    if: needs.prepare.outputs.version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: studio-update
+          path: ${{ runner.temp }}
+      - name: Open a new proposal without overwriting reviewed changes
+        env:
+          GH_TOKEN: ${{ secrets.STUDIO_UPDATE_TOKEN || github.token }}
+          VERSION: ${{ needs.prepare.outputs.version }}
+          TRANSLATIONS: ${{ needs.prepare.outputs.translations }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^0\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
+          branch="automation/studio-$VERSION"
+          existing="$(gh pr list --state all --head "$branch" --json number --jq 'length')"
+          if [[ "$existing" != 0 ]]; then
+            echo "A proposal for $VERSION already exists. Leaving it untouched."
+            exit 0
+          fi
+          git apply --index --binary "$RUNNER_TEMP/studio.patch"
+          git diff --cached --quiet -- .github
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          title="Update Kumwe to Studio $VERSION"
+          git commit -m "$title"
+          gh auth setup-git
+          if ! git push origin "HEAD:refs/heads/$branch" --force-with-lease="refs/heads/$branch:"; then
+            # A prior run may have pushed successfully but lacked permission to open a PR.
+            git fetch origin "refs/heads/$branch"
+            test "$(git rev-parse FETCH_HEAD^{tree})" = "$(git rev-parse HEAD^{tree})"
+          fi
+          args=()
+          body='Check the stock theme revision, translated catalogues, generated assets and upgrade rehearsal. Require all normal PR checks before merging.'
+          if [[ "$TRANSLATIONS" == true ]]; then
+            args+=(--draft)
+            body='**Translation review required.** Studio messages changed. Update all translated XLIFF catalogues under `resources/localization/messages`, run `composer translation:compile`, `composer translation:check` and `composer translation:quality`, then commit the results before marking this draft ready. '"$body"
+          fi
+          gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "$title" --body "$body" "${args[@]}"

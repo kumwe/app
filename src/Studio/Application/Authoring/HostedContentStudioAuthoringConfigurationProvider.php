@@ -376,7 +376,8 @@ final readonly class HostedContentStudioAuthoringConfigurationProvider implement
             $ports[] = (object) ['id' => $id, 'version' => '1.0.0', 'operations' => $operations];
         }
         $capabilities = [
-            (object) ['id' => 'studio.renderer/motion', 'version' => '1.0.0'],
+            (object) ['id' => 'studio.renderer/motion', 'version' => '1.1.0'],
+            (object) ['id' => 'studio.renderer/tracks', 'version' => '1.0.0'],
             (object) ['id' => 'studio.renderer/typography', 'version' => '1.0.0'],
             (object) ['id' => 'studio.renderer/page-typography', 'version' => '1.0.0'],
             (object) ['id' => 'studio.renderer/semantic-web', 'version' => '1.0.0'],

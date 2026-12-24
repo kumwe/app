@@ -67,6 +67,9 @@ final class StudioLayoutBlockRendererTest extends TestCase
         $markup = self::render($node, null);
 
         self::assertStringStartsWith('<div class="studio-preview-columns" ', $markup);
+        self::assertStringNotContainsString(' data-studio-layout="columns"', $markup);
+        $node->tracks = (object) ['expanded' => (object) ['widths' => [2, 1, 1]]];
+        self::assertStringContainsString(' data-studio-layout="columns"', self::render($node, null));
         self::assertStringContainsString('data-studio-layout-compact-columns="1"', $markup);
         self::assertStringContainsString('data-studio-layout-medium-columns="3"', $markup);
         self::assertStringContainsString('data-studio-layout-expanded-columns="3"', $markup);
@@ -90,9 +93,11 @@ final class StudioLayoutBlockRendererTest extends TestCase
         );
 
         self::assertStringStartsWith('<section class="studio-preview-section" ', $section);
+        self::assertStringContainsString(' data-studio-layout="section"', $section);
         self::assertStringEndsWith('></section>', $section);
         self::assertStringNotContainsString('data-studio-layout-columns', $section);
         self::assertStringContainsString('class="studio-preview-stack"', $stack);
+        self::assertStringContainsString(' data-studio-layout="stack"', $stack);
         self::assertStringContainsString('data-studio-layout-direction="inline"', $stack);
     }
 

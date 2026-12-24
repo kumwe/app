@@ -39,10 +39,10 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 
 ## Current App truth
 
-App pins Studio `0.1.0-beta.26` across all eight packages in
+App pins Studio `0.1.0-beta.27` across all eight packages in
 [`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json).
-The Composer lock selects the published [Producer 0.12.0](https://github.com/kumwe/producer/releases/tag/v0.12.0)
-and [Extension SDK 0.4.5](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.5) packages.
+The Composer lock selects the published [Producer 0.13.0](https://github.com/kumwe/producer/releases/tag/v0.13.0)
+and [Extension SDK 0.4.6](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.6) packages.
 Run `composer install` to install the matching PHP renderer and extension contracts.
 
 ### Creating and editing content in Studio
@@ -89,6 +89,23 @@ header and footer blocks. The Pages panel opens other editable items. Saving a w
 applies it to the public site independently of saving or publishing the item. Concurrent website
 edits are checked against the opened revision. If another editor has saved first, the local draft
 remains open and the conflicting write is refused.
+
+### Combining rows, columns and scroll effects
+
+1. Choose **Add blocks → Add columns**. Pick the two-thirds and one-third layout.
+2. Select the wider column in the outline. Choose **Add row**, then pick three equal columns.
+   The upper row keeps its content, the lower row has three cells, and the right-hand column
+   stays intact. Use **Split into columns** to divide a cell in place.
+3. Switch between Desktop, Tablet and Mobile to adjust widths and visual order. Keep the
+   reading order meaningful for keyboard users. Reversing the display leaves the source order intact.
+4. Select a heading and choose **Settings → Animation → Parallax → Edit parallax**. Enable
+   opacity and blur. Start at 0% opacity and 12 pixels of blur, ending at 100% opacity and 0 pixels.
+   Scroll the canvas down and back up to see the effect. Use **Add stop** for an intermediate value.
+   Each effect has its own positions. A scale of 100% keeps the original size.
+
+The canvas previews unsaved changes. The Content preview shows the last saved revision.
+Scroll effects need room to scroll and only run at or above the chosen minimum width. Printing and
+the device's reduced-motion setting show the layout at rest.
 
 ### Editing the bundled website
 

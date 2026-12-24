@@ -78,7 +78,13 @@ final readonly class StudioLayoutBlockRenderer implements BlockRenderer
             throw new RenderException('The App layout renderer received an unregistered block type.');
         }
         $kind = substr($type, strlen('studio.core/'));
-        $attributes = '';
+        // Producer scopes alignment, spacing and widths to the direct layout element.
+        // Keep the host's auto-fit and wrap rules for grids and untracked column groups.
+        $attributes = match ($kind) {
+            'section', 'stack' => ' data-studio-layout="' . $kind . '"',
+            'columns' => isset($node->tracks) ? ' data-studio-layout="columns"' : '',
+            default => '',
+        };
         foreach ($this->layoutAttributes($node, $type) as $name => $value) {
             $attributes .= ' ' . $name . '="' . SafeMarkup::escapeAttribute($value) . '"';
         }

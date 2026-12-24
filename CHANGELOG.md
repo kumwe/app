@@ -16,6 +16,14 @@ the exact commit and packages in each candidate.
 
 ### Studio workspace in Content
 
+- Choose from 28 layouts, split a column into rows and set proportions, fixed widths and visual
+  order for each screen size. The outline mirrors the nested layout.
+- Edit motion directly in the scrolling website canvas. Combine translation, scale, rotation,
+  opacity and blur with independent stops. The published runtime uses the same scroll calculations.
+  Print and reduced-motion views keep the content at rest.
+- Prepare coordinated Studio upgrades in scheduled, reviewable pull requests. Updated packages,
+  catalogue changes and website assets still pass the normal review and test process.
+
 - Edit the current draft in the website's real layout. The Studio canvas uses the site's templates,
   navigation, fonts, colours, links and spacing for every content type. Select, move and edit blocks
   directly in the desktop, tablet and mobile views. The Content preview still shows the saved revision.
@@ -31,7 +39,7 @@ the exact commit and packages in each candidate.
   The pattern supplies layout only. Invoice calculations and record lookup stay in the business application.
 - Mix Studio blocks, patterns and Kumwe fields in one layout. Existing managed pages keep their own
   Blueprints. Site managers can design shared headers, footers, menus and styles in Studio.
-- Pin Studio beta.26, Producer 0.12.0 and Extension SDK 0.4.5. Rebuild the browser assets and run
+- Pin Studio beta.27, Producer 0.13.0 and Extension SDK 0.4.6. Rebuild the browser assets and run
   database migrations when updating an existing installation.
 
 ### Upgrade policy and Studio roadmap

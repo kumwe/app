@@ -1248,6 +1248,11 @@
   .studio-page h3 { font-size: 1.22rem; letter-spacing: -.025em; }
   .studio-page :is([data-studio-inverse="true"], [data-studio-cover]) :is(h1, h2, h3, a) { color: inherit; }
   .studio-page [data-studio-block="rich-text"] > [data-studio-part="content"] { max-inline-size: var(--site-reading-width); }
+  /* The reading measure is narrower than the block. Move it with its text. */
+  .studio-page [data-studio-align="center"] > h1,
+  .studio-page [data-studio-block="rich-text"][data-studio-align="center"] > [data-studio-part="content"] { margin-inline: auto; }
+  .studio-page [data-studio-align="end"] > h1,
+  .studio-page [data-studio-block="rich-text"][data-studio-align="end"] > [data-studio-part="content"] { margin-inline-start: auto; }
   .studio-page [data-studio-part="content"] > :first-child { margin-block-start: 0; }
   .studio-page [data-studio-part="content"] > :last-child { margin-block-end: 0; }
   .studio-page [data-studio-part="content"] :is(h2, h3) { margin-block: 1.5rem .8rem; }
@@ -1284,8 +1289,8 @@
   }
   .studio-page [data-studio-block="accordion-item"] summary { padding: 1rem; cursor: pointer; font-weight: 700; }
   .studio-page [data-studio-block="accordion-item"] details > [data-studio-part="content"] { padding: 0 1rem 1rem; }
-  /* Preview's sandbox disables the motion enhancement script. Show the settled state there. */
-  .studio-page[data-kis-surface="core.administrator.content-editor"] [data-studio-motion] {
+  /* The parent updates scroll effects. Keep unplayed entrance effects readable in the sandbox. */
+  .studio-page[data-kis-surface="core.administrator.content-editor"] [data-studio-motion]:not([data-studio-parallax]) {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;

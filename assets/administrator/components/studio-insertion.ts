@@ -4,10 +4,11 @@ import {
   coreLayoutInitialProperties,
   isCoreLayoutBlockType,
   planColumnsInsertion,
+  parseStudioTracks,
 } from '@kumwe/studio-core';
 import type { BlueprintNode, CommandDestination } from '@kumwe/studio-protocol';
 
-function findNode(nodes: readonly BlueprintNode[], id: string): BlueprintNode | undefined {
+export function findNode(nodes: readonly BlueprintNode[], id: string): BlueprintNode | undefined {
   for (const node of nodes) {
     if (node.id === id) return node;
     for (const children of Object.values(node.slots)) {
@@ -64,7 +65,6 @@ export function insertStudioBlock(
     const first = stacks[0];
     if (definition.type !== CORE_LAYOUT_BLOCK_TYPES.columns
       || root?.type !== 'studio.command/insert-node' || root.payload.node.type !== definition.type
-      || root.payload.node.properties.columns !== stacks.length
       || first?.type !== 'studio.command/insert-node'
       || stacks.some((child, index) => child.type !== 'studio.command/insert-node'
         || child.payload.node.type !== CORE_LAYOUT_BLOCK_TYPES.stack
@@ -81,6 +81,32 @@ export function insertStudioBlock(
       stackVersion: first.payload.node.version,
       version: definition.version,
     });
+    const inserted = plan.command.payload.operations[0];
+    if (inserted?.type !== 'studio.command/insert-node') throw new Error('Missing columns root.');
+    const source = root.payload.node;
+    const target = inserted.payload.node;
+    const columns = source.responsive?.columns;
+    const viewport = columns?.expanded !== undefined ? 'expanded' : columns?.medium !== undefined ? 'medium' : 'compact';
+    if (viewport !== 'compact') {
+      if (source.properties.columns !== 1 || columns?.[viewport] !== stacks.length) {
+        throw new Error('Inconsistent responsive column count.');
+      }
+      target.properties.columns = 1;
+      target.responsive = {
+        columns: viewport === 'expanded'
+          ? { expanded: stacks.length, medium: Math.min(2, stacks.length) }
+          : { medium: stacks.length },
+      };
+    } else if (source.properties.columns !== stacks.length) {
+      throw new Error('Inconsistent column count.');
+    }
+    if (source.tracks !== undefined) {
+      const tracks = parseStudioTracks(source.tracks);
+      if (Object.keys(tracks).length !== 1 || tracks[viewport]?.widths.length !== stacks.length) {
+        throw new Error('Inconsistent column widths.');
+      }
+      target.tracks = tracks;
+    }
     canvas.execute({ ...envelope, ...plan.command });
     canvas.selectNode(plan.columnsNodeId);
     return;

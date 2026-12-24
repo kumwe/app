@@ -866,6 +866,37 @@ final class StudioPublishedContentRendererTest extends TestCase
     }
 
     /**
+     * A published scroll effect needs the same typed tracks and pinned runtime as the canvas.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testPublishedScrollEffectsRetainTheParallaxEnhancement(): void
+    {
+        [$registries] = self::manifestSixRegistries(static function (stdClass $definition): void {
+            $definition->propertySchema->properties->design = (object) ['type' => 'object'];
+        });
+        $theme = $this->theme();
+        $blueprint = $this->extensionGridBlueprint($theme);
+        $blueprint->roots[0]->properties->design = (object) ['animation' => 'parallax'];
+        $blueprint->roots[0]->motion = (object) ['parallax' => (object) [
+            'opacity' => [(object) ['position' => 0, 'value' => 20], (object) ['position' => 100, 'value' => 100]],
+            'blur' => [(object) ['position' => 0, 'value' => 8], (object) ['position' => 100, 'value' => 0]],
+        ]];
+        $artifact = self::admission()->admit(SiteContext::DEFAULT, $blueprint);
+
+        $rendered = $this->renderer($this->binding(), $artifact, $theme, $registries)->render($this->record());
+
+        self::assertNotNull($rendered);
+        self::assertSame(['parallax'], $rendered->enhancementNames());
+        self::assertStringContainsString('data-studio-parallax=', $rendered->html);
+        self::assertStringContainsString('"opacity":[{"position":0,"value":20}', html_entity_decode($rendered->html));
+        self::assertStringContainsString('"blur":[{"position":0,"value":8}', html_entity_decode($rendered->html));
+        self::assertStringNotContainsString('animation-timeline:view()', $rendered->css);
+    }
+
+    /**
      * A registry composition failure refuses publication instead of publishing a partial dependency set.
      *
      * @return  void

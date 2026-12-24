@@ -30,9 +30,9 @@ final class StudioRenderResultAdmission
     private static ?array $families = null;
 
     /**
-     * Studio publishes motion through scoped CSS with reduced-motion protection. The editor runtime
-     * can replay it, but a public page needs no script to do so. Only discharge a typed motion
-     * request that Producer actually compiled for this node. All other requests must be published.
+     * Timed entrance effects use scoped CSS with reduced-motion protection.
+     * Scroll-linked effects require the separate pinned parallax enhancement.
+     * Only discharge a timed request that Producer actually compiled for this node.
      *
      * @param   RenderResult  $result  Exact Producer output before script admission.
      *
@@ -54,7 +54,7 @@ final class StudioRenderResultAdmission
                     && isset($compiled[$request->scope])
                     && CompositionRenderer::scopeFor($request->nodeId) === $request->scope
                     && array_keys($request->details) === ['animation']
-                    && in_array($request->details['animation'], ['fade', 'slide', 'scale', 'parallax'], true)
+                    && in_array($request->details['animation'], ['fade', 'slide', 'scale'], true)
                 ) {
                     continue;
                 }

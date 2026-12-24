@@ -1,6 +1,6 @@
-import { a as previewMarkerElement, c as PreviewHost, f as permittedCommandTypes, i as measurePreviewFrame, l as PreviewClient, n as loadPreviewFrame, o as throwIfAborted, r as localPreviewBridge, s as computePreviewDraftDigest, tt as projectBlueprintFieldBindings } from "./studio-preview-frame-BE8cs7lo.js";
+import { K as parseStudioMotion, a as localPreviewBridge, c as throwIfAborted, f as computePreviewDraftDigest, i as loadPreviewFrame, l as createStudioParallax, m as PreviewClient, o as measurePreviewFrame, p as PreviewHost, s as previewMarkerElement, st as projectBlueprintFieldBindings, t as findNode, v as permittedCommandTypes } from "./studio-insertion-CyA3kRQq.js";
 import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-3onsqjWH.js";
+import { n as suggestAlias } from "./administrator-Z6Xds8Wz.js";
 // assets/administrator/components/studio-canvas.ts
 /**
 * Both Content and Studio use the same authenticated session and two monotonic sequences.
@@ -98,6 +98,17 @@ function canvasSurface(shell, title) {
 	let scale = 1;
 	let offset = 0;
 	let animation;
+	let pane;
+	let parallax;
+	const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+	const updateMotion = () => {
+		if (!parallax || !active || !pane || !pane.clientHeight) return;
+		parallax.update({
+			top: (pane.getBoundingClientRect().top + pane.clientTop - active.getBoundingClientRect().top) / scale,
+			height: pane.clientHeight / scale,
+			width
+		});
+	};
 	const layout = () => {
 		const page = active?.contentDocument;
 		if (!active || !page?.body || !holder.clientWidth) return;
@@ -109,6 +120,19 @@ function canvasSurface(shell, title) {
 		active.style.left = `${offset}px`;
 		active.style.transform = `scale(${scale})`;
 		holder.style.height = `${Math.ceil(height * scale)}px`;
+		const nextPane = parallax ? shell.blueprintElement?.shadowRoot?.querySelector("main.canvas") ?? void 0 : void 0;
+		if (pane !== nextPane) {
+			if (pane) {
+				pane.removeEventListener("scroll", refresh);
+				resize.unobserve(pane);
+			}
+			pane = nextPane;
+			if (pane) {
+				pane.addEventListener("scroll", refresh, { passive: true });
+				resize.observe(pane);
+			}
+		}
+		updateMotion();
 	};
 	const refresh = () => {
 		if (animation !== void 0) return;
@@ -118,8 +142,46 @@ function canvasSurface(shell, title) {
 			shell.blueprintElement?.refreshPreviewGeometry();
 		});
 	};
+	let settleAfter = 0;
+	let preserveScrollFor;
+	const adjustMotion = (event) => {
+		const detail = event.detail;
+		if (event.target !== shell || detail?.artifact !== "blueprint") return;
+		settleAfter = 0;
+		preserveScrollFor = void 0;
+		const { command, snapshot } = detail;
+		if (command?.type !== "studio.command/set-motion" && !((command?.type === "studio.command/set-property" || command?.type === "studio.command/unset-property") && command.payload.property === "design")) return;
+		const doc = active?.contentDocument;
+		if (!doc) return;
+		const node = findNode(snapshot.state.blueprint.roots, command.payload.nodeId);
+		if (!node) return;
+		const marker = doc.querySelector(`[data-studio-preview-marker][data-studio-node="${CSS.escape(node.id)}"]`);
+		if (!marker) return;
+		const design = node.properties.design;
+		const enabled = design && typeof design === "object" && !Array.isArray(design) && design.animation === "parallax";
+		if (!enabled && !marker.hasAttribute("data-studio-parallax")) return;
+		parallax?.dispose();
+		if (enabled) {
+			const motion = parseStudioMotion(node.motion ?? {});
+			marker.dataset.studioAnimation = "parallax";
+			marker.dataset.studioParallax = JSON.stringify({
+				...shell.siteDesign?.style.motion,
+				...motion
+			});
+		} else {
+			delete marker.dataset.studioAnimation;
+			delete marker.dataset.studioParallax;
+		}
+		parallax = doc.querySelector("[data-studio-parallax]") ? createStudioParallax(doc) : void 0;
+		layout();
+		refresh();
+		preserveScrollFor = node.id;
+		if (command.type === "studio.command/set-motion") settleAfter = performance.now() + 120;
+	};
+	shell.addEventListener("studio-contextual-change", adjustMotion);
 	const resize = new ResizeObserver(refresh);
 	resize.observe(holder);
+	reduced.addEventListener("change", refresh);
 	const load = async (url, result, viewport, signal) => {
 		const frame = document.createElement("iframe");
 		frame.setAttribute("sandbox", "allow-same-origin");
@@ -166,10 +228,12 @@ function canvasSurface(shell, title) {
 			doc.body.style.minHeight = getComputedStyle(doc.body).minHeight;
 			doc.documentElement.style.overflow = "hidden";
 			if (active) {
+				parallax?.dispose();
 				if (active.contentDocument?.body) resize.unobserve(active.contentDocument.body);
 				active.remove();
 			}
 			active = frame;
+			parallax = doc.querySelector("[data-studio-parallax]") ? createStudioParallax(doc) : void 0;
 			width = nextWidth;
 			frame.dataset.studioCanvas = "";
 			frame.style.visibility = "visible";
@@ -183,10 +247,18 @@ function canvasSurface(shell, title) {
 	};
 	const surface = {
 		load,
+		async settle(signal) {
+			const delay = settleAfter - performance.now();
+			if (delay > 0) await new Promise((resolve) => window.setTimeout(resolve, delay));
+			throwIfAborted(signal);
+		},
 		activate: (_marker) => void 0,
 		reveal(marker) {
 			const element = active && previewMarkerElement(active, marker);
 			if (!element || !active) return;
+			const preserve = preserveScrollFor !== void 0 && element.getAttribute("data-studio-node") === preserveScrollFor;
+			preserveScrollFor = void 0;
+			if (preserve) return;
 			const rect = element.getBoundingClientRect();
 			const bounds = active.getBoundingClientRect();
 			const pane = shell.blueprintElement?.shadowRoot?.querySelector("main.canvas");
@@ -214,6 +286,10 @@ function canvasSurface(shell, title) {
 			return measured;
 		},
 		dispose() {
+			pane?.removeEventListener("scroll", refresh);
+			shell.removeEventListener("studio-contextual-change", adjustMotion);
+			reduced.removeEventListener("change", refresh);
+			parallax?.dispose();
 			resize.disconnect();
 			if (animation !== void 0) cancelAnimationFrame(animation);
 			holder.remove();
@@ -299,6 +375,7 @@ function bindContentCanvas(shell, port, connection, title) {
 		client,
 		editByDefault: true,
 		async stage(blueprint, { signal }) {
+			await surface.settle(signal);
 			const snapshot = shell.snapshot;
 			const { siteDesign } = shell;
 			if (!snapshot) throw new Error("No live Content editor.");
@@ -1748,6 +1825,67 @@ async function shellMessages(client) {
 	for (const [key, pattern] of Object.entries(result.value)) if (typeof pattern === "string") messages[key] = { defaultMessage: pattern };
 	return messages;
 }
+/** The saved preview scrolls inside its script-free frame. Its printout must always be at rest. */
+function previewScrollEffects(frame) {
+	const doc = frame.contentDocument;
+	const view = doc?.defaultView;
+	if (!doc || !view) return;
+	const markers = doc.querySelectorAll("[data-studio-animation=\"parallax\"][data-studio-parallax]");
+	if (!markers.length) return;
+	for (const marker of markers) marker.style.animation = "none";
+	const events = new AbortController();
+	const { signal } = events;
+	const print = view.matchMedia("print");
+	let motion;
+	let pending;
+	let printing = false;
+	const update = () => {
+		if (printing || print.matches || signal.aborted) {
+			motion?.dispose();
+			motion = void 0;
+			return;
+		}
+		motion ??= createStudioParallax(doc);
+		motion.update({
+			top: 0,
+			width: view.innerWidth,
+			height: view.innerHeight
+		});
+	};
+	const schedule = () => {
+		pending ??= requestAnimationFrame(() => {
+			pending = void 0;
+			update();
+		});
+	};
+	view.addEventListener("scroll", schedule, {
+		capture: true,
+		passive: true,
+		signal
+	});
+	view.addEventListener("resize", schedule, { signal });
+	view.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", update, { signal });
+	print.addEventListener("change", update, { signal });
+	view.addEventListener("beforeprint", () => {
+		printing = true;
+		update();
+	}, { signal });
+	view.addEventListener("afterprint", () => {
+		printing = false;
+		update();
+	}, { signal });
+	const resize = new ResizeObserver(schedule);
+	resize.observe(doc.body);
+	resize.observe(frame);
+	update();
+	return () => {
+		events.abort();
+		resize.disconnect();
+		if (pending !== void 0) cancelAnimationFrame(pending);
+		motion?.dispose();
+		for (const marker of markers) marker.style.removeProperty("animation");
+	};
+}
 /**
 * Content's separate saved-revision preview. Printing and publication continue to read
 * the accepted item, never a pending canvas render.
@@ -1768,6 +1906,11 @@ function setupPreview(region, shell, client, channel) {
 		unsaved: status.dataset.messageUnsaved ?? "Save the item before previewing it."
 	};
 	let generation = 0;
+	let disposeEffects;
+	const clearEffects = () => {
+		disposeEffects?.();
+		disposeEffects = void 0;
+	};
 	const setState = (state, text) => {
 		status.dataset.studioPreviewState = state;
 		status.textContent = text;
@@ -1785,6 +1928,7 @@ function setupPreview(region, shell, client, channel) {
 		const attempt = ++generation;
 		button.disabled = true;
 		frame.hidden = true;
+		clearEffects();
 		setState("rendering", messages.rendering);
 		try {
 			await channel.ordered(async () => {
@@ -1803,6 +1947,7 @@ function setupPreview(region, shell, client, channel) {
 			});
 			if (attempt !== generation) return;
 			frame.hidden = false;
+			disposeEffects = previewScrollEffects(frame);
 			setState("ready", messages.ready);
 		} catch (error) {
 			if (attempt !== generation) return;
@@ -1812,11 +1957,18 @@ function setupPreview(region, shell, client, channel) {
 			if (attempt === generation) button.disabled = false;
 		}
 	};
-	button.addEventListener("click", () => {
+	const requestPreview = () => {
 		render();
-	});
+	};
+	button.addEventListener("click", requestPreview);
+	shell.addController({ hostDisconnected() {
+		generation += 1;
+		button.removeEventListener("click", requestPreview);
+		clearEffects();
+	} });
 	return { markStale: () => {
 		generation += 1;
+		clearEffects();
 		button.disabled = false;
 		if (!frame.hidden || status.dataset.studioPreviewState === "rendering") {
 			frame.hidden = true;

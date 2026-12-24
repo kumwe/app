@@ -54,13 +54,50 @@ until then, which is why every version below is exact.
 
 ## Current App pin
 
-App pins the eight-package Studio `0.1.0-beta.26` family with `kumwe/producer` `0.12.0` and
-`kumwe/extension-sdk` `0.4.5`. The exact Studio bytes are recorded in
+App pins the eight-package Studio `0.1.0-beta.27` family with `kumwe/producer` `0.13.0` and
+`kumwe/extension-sdk` `0.4.6`. The exact Studio bytes are recorded in
 [`resources/studio-contract/PIN.json`](../../resources/studio-contract/PIN.json); the package locks and
 `ContainerFactory::studioContextualAuthoringQualification()` bind the coordinated implementation.
 The [App host record](../studio-composition-authoring.md#current-app-truth) describes the implemented
 contextual journey and its packaged browser check and remaining preview and extension boundaries.
 See the [current roadmap](STATUS.md#work-towards-stable) for when to advance this pin.
+
+## Automatic Studio update proposals
+
+The **Propose Studio updates** workflows run daily on each repository's default branch. A maintainer
+can also use **Run workflow** there after a release. Each step opens a separate PR for review.
+
+1. [Producer](https://github.com/kumwe/producer/actions/workflows/update-studio.yml) checks the npm
+   beta channel and the matching Studio GitHub prerelease. It verifies the signed eight-package
+   family, browser archive and source before generating a Producer minor release proposal.
+2. [Extension SDK](https://github.com/kumwe/extension-sdk/actions/workflows/update-studio.yml) waits
+   until Producer's GitHub release and Packagist record agree, then proposes an SDK patch release
+   using the same Producer commit in source CI and published package consumers.
+3. [App](../../.github/workflows/update-studio.yml) waits for the SDK and Producer to agree. It
+   regenerates the two dependency locks, Studio release record, core catalogue, host qualification,
+   public theme revision and browser assets together. Review the retained theme lock and run the
+   populated upgrade rehearsal. The normal App checks cover rendering, persistence and browser editing.
+
+Each upstream merge goes through that repository's existing release checks and publication process.
+The updater never merges a PR or deploys an installation. After merging App, update the installation
+as usual. A published Studio beta alone cannot switch the editor in an existing deployment.
+
+If source messages change, the App workflow opens a draft. Translate the changed units in
+`resources/localization/messages`, then run `composer translation:compile`, `composer translation:check`
+and `composer translation:quality`. Commit the XLIFF and compiled catalogues before marking the draft ready.
+Missing evidence, unsupported release lines or a failed build stop preparation. Inspect the failing
+workflow step, resolve the incompatibility and rerun it. Existing proposal branches and closed PRs
+are preserved. Reopen a closed proposal to continue work on that version.
+
+Allow Actions to create PRs in each repository. With the default `GITHUB_TOKEN`, a maintainer may need
+to select **Approve workflows to run** on the generated PR. For automatic checks, configure a
+repository-scoped `STUDIO_UPDATE_TOKEN` with Contents and Pull requests write access. The separate
+proposal job uses that credential only to push the new branch and open the PR.
+
+To reproduce App preparation, start from a clean contributor checkout with the native runtime,
+Node 24 and npm 11.21.3. Run `node tools/update-studio.mjs --check-available` to check eligibility,
+or `node tools/update-studio.mjs` to prepare a change locally. Inspect the diff, then run the normal
+App quality checks. The scripts never change Git history.
 
 ## Historical pin and release assessment — 2026-09-24 to 2026-09-28
 
