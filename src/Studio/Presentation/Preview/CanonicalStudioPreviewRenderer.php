@@ -225,10 +225,11 @@ final readonly class CanonicalStudioPreviewRenderer implements StudioPreviewRend
             $siteStyle,
         );
 
-        // Match the public cascade. A sandboxed document has no motion observer to reveal its blocks.
+        // The parent controls scroll effects and measures transformed markers.
+        // Only dormant entrance effects need a fallback in the sandbox.
         $css = $page['themeStylesheet'] . "\n" . $result->css;
         if ($canvas) {
-            $css .= "\n[data-studio-motion]:not([data-studio-play]){opacity:1!important;"
+            $css .= "\n[data-studio-motion]:not([data-studio-play],[data-studio-parallax]){opacity:1!important;"
                 . 'transform:none!important;animation:none!important}';
         }
 

@@ -1,5 +1,8 @@
-import type { KumweStudioContextualElement, StudioPreviewBinding } from '@kumwe/studio';
+import { findNode } from './studio-insertion';
+import { parseStudioMotion } from '@kumwe/studio-core';
+import type { KumweStudioContextualElement, StudioContextualChangeDetail, StudioPreviewBinding } from '@kumwe/studio';
 import { computePreviewDraftDigest, PreviewClient, PreviewHost } from '@kumwe/studio-preview';
+import { createStudioParallax, type StudioParallaxHandle } from '@kumwe/studio-renderer-web';
 import type {
   HostRequestContext, PreviewPort, PreviewRenderedPayload, PreviewRenderPayload, StudioConfiguration,
 } from '@kumwe/studio-protocol';
@@ -111,6 +114,20 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
   let scale = 1;
   let offset = 0;
   let animation: number | undefined;
+  let pane: HTMLElement | undefined;
+  let parallax: StudioParallaxHandle | undefined;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // In the script-free preview only the outer pane scrolls. Convert its bounds
+  // into the same CSS pixel space the public runtime sees inside a real window.
+  const updateMotion = (): void => {
+    if (!parallax || !active || !pane || !pane.clientHeight) return;
+    parallax.update({
+      top: (pane.getBoundingClientRect().top + pane.clientTop - active.getBoundingClientRect().top) / scale,
+      height: pane.clientHeight / scale,
+      width,
+    });
+  };
 
   const layout = (): void => {
     const page = active?.contentDocument;
@@ -123,6 +140,21 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
     active.style.left = `${offset}px`;
     active.style.transform = `scale(${scale})`;
     holder.style.height = `${Math.ceil(height * scale)}px`;
+    const nextPane = parallax
+      ? shell.blueprintElement?.shadowRoot?.querySelector<HTMLElement>('main.canvas') ?? undefined
+      : undefined;
+    if (pane !== nextPane) {
+      if (pane) {
+        pane.removeEventListener('scroll', refresh);
+        resize.unobserve(pane);
+      }
+      pane = nextPane;
+      if (pane) {
+        pane.addEventListener('scroll', refresh, { passive: true });
+        resize.observe(pane);
+      }
+    }
+    updateMotion();
   };
   const refresh = (): void => {
     if (animation !== undefined) return;
@@ -132,8 +164,51 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
       shell.blueprintElement?.refreshPreviewGeometry();
     });
   };
+  // Give continuous slider feedback while the authoritative draft is being rendered.
+  // A command can only alter the motion of its already admitted, marked block.
+  let settleAfter = 0;
+  let preserveScrollFor: string | undefined;
+  const adjustMotion = (event: Event): void => {
+    const detail = (event as CustomEvent<StudioContextualChangeDetail>).detail;
+    if (event.target !== shell || detail?.artifact !== 'blueprint') return;
+    settleAfter = 0;
+    preserveScrollFor = undefined;
+    const { command, snapshot } = detail;
+    if (command?.type !== 'studio.command/set-motion' && !(
+      (command?.type === 'studio.command/set-property' || command?.type === 'studio.command/unset-property')
+      && command.payload.property === 'design'
+    )) return;
+    const doc = active?.contentDocument;
+    if (!doc) return;
+    // Undo and redo carry the originating command. Read the resulting document.
+    const node = findNode(snapshot.state.blueprint.roots, command.payload.nodeId);
+    if (!node) return;
+    const marker = doc.querySelector<HTMLElement>(
+      `[data-studio-preview-marker][data-studio-node="${CSS.escape(node.id)}"]`,
+    );
+    if (!marker) return;
+    const design = node.properties.design;
+    const enabled = design && typeof design === 'object' && !Array.isArray(design) && design.animation === 'parallax';
+    if (!enabled && !marker.hasAttribute('data-studio-parallax')) return;
+    parallax?.dispose();
+    if (enabled) {
+      const motion = parseStudioMotion(node.motion ?? {});
+      marker.dataset.studioAnimation = 'parallax';
+      marker.dataset.studioParallax = JSON.stringify({ ...shell.siteDesign?.style.motion, ...motion });
+    } else {
+      delete marker.dataset.studioAnimation;
+      delete marker.dataset.studioParallax;
+    }
+    parallax = doc.querySelector('[data-studio-parallax]') ? createStudioParallax(doc) : undefined;
+    layout();
+    refresh();
+    preserveScrollFor = node.id;
+    if (command.type === 'studio.command/set-motion') settleAfter = performance.now() + 120;
+  };
+  shell.addEventListener('studio-contextual-change', adjustMotion);
   const resize = new ResizeObserver(refresh);
   resize.observe(holder);
+  reduced.addEventListener('change', refresh);
 
   const load = async (url: URL, result: PreviewRenderedPayload, viewport: string, signal: AbortSignal): Promise<void> => {
     const frame = document.createElement('iframe');
@@ -182,10 +257,12 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
       doc.body.style.minHeight = getComputedStyle(doc.body).minHeight;
       doc.documentElement.style.overflow = 'hidden';
       if (active) {
+        parallax?.dispose();
         if (active.contentDocument?.body) resize.unobserve(active.contentDocument.body);
         active.remove();
       }
       active = frame;
+      parallax = doc.querySelector('[data-studio-parallax]') ? createStudioParallax(doc) : undefined;
       width = nextWidth;
       frame.dataset.studioCanvas = '';
       frame.style.visibility = 'visible';
@@ -199,10 +276,21 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
   };
   const surface = {
     load,
+    async settle(signal: AbortSignal) {
+      // Superseded intermediate stops need no preview grants or frame navigations.
+      const delay = settleAfter - performance.now();
+      if (delay > 0) await new Promise<void>((resolve) => window.setTimeout(resolve, delay));
+      throwIfAborted(signal);
+    },
     activate: (_marker: string): void => undefined,
     reveal(marker: string) {
       const element = active && previewMarkerElement(active, marker);
       if (!element || !active) return;
+      // The host reselects the same node after rendering. Keep the author at
+      // the scroll position where they are comparing the edited effect.
+      const preserve = preserveScrollFor !== undefined && element.getAttribute('data-studio-node') === preserveScrollFor;
+      preserveScrollFor = undefined;
+      if (preserve) return;
       const rect = element.getBoundingClientRect();
       const bounds = active.getBoundingClientRect();
       const pane = shell.blueprintElement?.shadowRoot?.querySelector<HTMLElement>('main.canvas');
@@ -231,6 +319,10 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
       return measured;
     },
     dispose() {
+      pane?.removeEventListener('scroll', refresh);
+      shell.removeEventListener('studio-contextual-change', adjustMotion);
+      reduced.removeEventListener('change', refresh);
+      parallax?.dispose();
       resize.disconnect();
       if (animation !== undefined) cancelAnimationFrame(animation);
       holder.remove();
@@ -310,6 +402,7 @@ export function bindContentCanvas(
     client,
     editByDefault: true,
     async stage(blueprint, { signal }) {
+      await surface.settle(signal);
       const snapshot = shell.snapshot;
       const { siteDesign } = shell;
       if (!snapshot) throw new Error('No live Content editor.');

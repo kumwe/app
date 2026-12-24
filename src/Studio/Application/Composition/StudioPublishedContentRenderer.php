@@ -19,8 +19,8 @@ interface StudioPublishedContentRenderer
      *
      * @param   ContentRecord  $record  Published record selected by the public Content boundary.
      *
-     * @return  ?RenderResult  Canonical Producer HTML, complete CSS and zero enhancements, or null when no
-     *          published composition applies.
+     * @return  ?RenderResult  Canonical Producer HTML, scoped CSS and admitted runtime enhancements,
+     *          or null when no published composition applies.
      *
      * @since   2.0.0
      */

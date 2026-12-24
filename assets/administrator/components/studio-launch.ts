@@ -29,7 +29,7 @@
 
 import '../../interface-standard/studio-fonts.css';
 import type { KumweStudioContextualElement, StudioHostedHostErrorDetail } from '@kumwe/studio';
-import type { ResolvedWebMedia } from '@kumwe/studio-renderer-web';
+import { createStudioParallax, type ResolvedWebMedia } from '@kumwe/studio-renderer-web';
 import { computePreviewDraftDigest } from '@kumwe/studio-preview';
 import type {
   MediaAsset, PreviewPort, StudioConfiguration, StudioDeploymentOperationEndpoints,
@@ -258,6 +258,57 @@ async function shellMessages(client: HostPortClient): Promise<ShellMessages | un
   return messages;
 }
 
+/** The saved preview scrolls inside its script-free frame. Its printout must always be at rest. */
+function previewScrollEffects(frame: HTMLIFrameElement): (() => void) | undefined {
+  const doc = frame.contentDocument;
+  const view = doc?.defaultView;
+  if (!doc || !view) return;
+  const markers = doc.querySelectorAll<HTMLElement>('[data-studio-animation="parallax"][data-studio-parallax]');
+  if (!markers.length) return;
+
+  // Suppress the simple CSS fallback even while the evaluator is suspended for print.
+  for (const marker of markers) marker.style.animation = 'none';
+  const events = new AbortController();
+  const { signal } = events;
+  const print = view.matchMedia('print');
+  let motion: ReturnType<typeof createStudioParallax> | undefined;
+  let pending: number | undefined;
+  let printing = false;
+  const update = (): void => {
+    if (printing || print.matches || signal.aborted) {
+      motion?.dispose();
+      motion = undefined;
+      return;
+    }
+    motion ??= createStudioParallax(doc);
+    motion.update({ top: 0, width: view.innerWidth, height: view.innerHeight });
+  };
+  const schedule = (): void => {
+    pending ??= requestAnimationFrame(() => {
+      pending = undefined;
+      update();
+    });
+  };
+  view.addEventListener('scroll', schedule, { capture: true, passive: true, signal });
+  view.addEventListener('resize', schedule, { signal });
+  view.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', update, { signal });
+  print.addEventListener('change', update, { signal });
+  // A print dialog can freeze animation frames before the print media query changes.
+  view.addEventListener('beforeprint', () => { printing = true; update(); }, { signal });
+  view.addEventListener('afterprint', () => { printing = false; update(); }, { signal });
+  const resize = new ResizeObserver(schedule);
+  resize.observe(doc.body);
+  resize.observe(frame);
+  update();
+  return () => {
+    events.abort();
+    resize.disconnect();
+    if (pending !== undefined) cancelAnimationFrame(pending);
+    motion?.dispose();
+    for (const marker of markers) marker.style.removeProperty('animation');
+  };
+}
+
 /**
  * Content's separate saved-revision preview. Printing and publication continue to read
  * the accepted item, never a pending canvas render.
@@ -283,6 +334,11 @@ function setupPreview(
     unsaved: status.dataset.messageUnsaved ?? 'Save the item before previewing it.',
   };
   let generation = 0;
+  let disposeEffects: (() => void) | undefined;
+  const clearEffects = (): void => {
+    disposeEffects?.();
+    disposeEffects = undefined;
+  };
   const setState = (state: PreviewState, text: string): void => {
     status.dataset.studioPreviewState = state;
     status.textContent = text;
@@ -301,6 +357,7 @@ function setupPreview(
     const attempt = ++generation;
     button.disabled = true;
     frame.hidden = true;
+    clearEffects();
     setState('rendering', messages.rendering);
     try {
       await channel.ordered(async () => {
@@ -322,6 +379,7 @@ function setupPreview(
       });
       if (attempt !== generation) return;
       frame.hidden = false;
+      disposeEffects = previewScrollEffects(frame);
       setState('ready', messages.ready);
     } catch (error) {
       if (attempt !== generation) return;
@@ -331,11 +389,20 @@ function setupPreview(
       if (attempt === generation) button.disabled = false;
     }
   };
-  button.addEventListener('click', () => { void render(); });
+  const requestPreview = (): void => { void render(); };
+  button.addEventListener('click', requestPreview);
+  shell.addController({
+    hostDisconnected() {
+      generation += 1;
+      button.removeEventListener('click', requestPreview);
+      clearEffects();
+    },
+  });
 
   return {
     markStale: () => {
       generation += 1;
+      clearEffects();
       button.disabled = false;
       if (!frame.hidden || status.dataset.studioPreviewState === 'rendering') {
         frame.hidden = true;

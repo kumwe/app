@@ -20,7 +20,7 @@ and [how to handle a failed rehearsal](../development.md#upgrade-rehearsals).
 ### Work towards stable
 
 1. **Verify Studio in App.** The [current integration](studio-integration.md#current-app-pin) uses
-   Studio beta.26 for Content New and Edit and for Edit Page on the bundled website. Run the
+   Studio beta.27 for Content New and Edit and for Edit Page on the bundled website. Run the
    [28-page check](../studio-composition-authoring.md#editing-the-bundled-website) to compare the live
    draft canvas with public rendering, including the three responsive widths on the Content page.
 2. **Continue maintenance in parallel.** Use the [App #176](https://github.com/kumwe/app/pull/176)

@@ -44,7 +44,7 @@ function e$1(n, r, i) {
 	}).join(`,`)}]`;
 	let a = Object.getPrototypeOf(n);
 	if (a !== Object.prototype && a !== null) throw TypeError(`Canonical JSON only serializes plain objects and arrays.`);
-	let o = Object.keys(n).sort(t$2), s = [];
+	let o = Object.keys(n).sort(t$3), s = [];
 	for (let t of o) {
 		if (t === `__proto__` || t === `prototype` || t === `constructor`) throw TypeError(`Canonical JSON forbids the object member name ${t}.`);
 		let a = n[t];
@@ -52,7 +52,7 @@ function e$1(n, r, i) {
 	}
 	return `{${s.join(`,`)}}`;
 }
-function t$2(e, t) {
+function t$3(e, t) {
 	return e < t ? -1 : +(e > t);
 }
 // node_modules/@kumwe/studio-core/dist/clone.js
@@ -61,7 +61,7 @@ function cloneContractValue(e) {
 }
 // node_modules/@kumwe/studio-core/dist/binding-projection.js
 function projectBlueprintFieldBindings(r, i, a) {
-	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], f = cloneContractValue(o.model), m = t$1(o, c, u), h = /* @__PURE__ */ new Map();
+	let o = cloneContractValue(r), c = cloneContractValue(i), l = cloneContractValue(a), u = [], f = cloneContractValue(o.model), m = t$2(o, c, u), h = /* @__PURE__ */ new Map();
 	for (let e of l) h.set(p$9(e.type, e.version), e);
 	let g = {
 		blueprintId: o.id,
@@ -72,14 +72,14 @@ function projectBlueprintFieldBindings(r, i, a) {
 		modelReference: f
 	}, _ = [];
 	return d$9(o.roots, (e) => {
-		_.push(n$5(e, g));
+		_.push(n$6(e, g));
 	}), cloneContractValue({
 		diagnostics: u,
 		model: f,
 		nodes: _
 	});
 }
-function t$1(e, t, n) {
+function t$2(e, t, n) {
 	let r = !0;
 	for (let i of [
 		{
@@ -107,8 +107,8 @@ function t$1(e, t, n) {
 	}, { artifactId: e.id })));
 	return r;
 }
-function n$5(e, t) {
-	let n = t.definitions.get(p$9(e.type, e.version))?.ports ?? [], a = new Set(n.map((e) => e.id)), o = Object.keys(e.bindings).filter((e) => !a.has(e)).sort(m$8), s = [...n.map((n) => r$7(e, n, t)), ...o.map((n) => i$6(e, n, t))];
+function n$6(e, t) {
+	let n = t.definitions.get(p$9(e.type, e.version))?.ports ?? [], a = new Set(n.map((e) => e.id)), o = Object.keys(e.bindings).filter((e) => !a.has(e)).sort(m$8), s = [...n.map((n) => r$7(e, n, t)), ...o.map((n) => i$7(e, n, t))];
 	return {
 		nodeId: e.id,
 		ports: s
@@ -117,7 +117,7 @@ function n$5(e, t) {
 function r$7(t, n, r) {
 	let i = r.modelCompatible ? r.fields.filter((e) => e.field.authoring?.hidden !== !0 && function(e, t) {
 		return c$8(e) === t.multiple && l$8(e, t.valueType);
-	}(e.field, n)).map(({ field: e, fieldPath: t }) => o$7(e, t)) : [], s = t.bindings[n.id];
+	}(e.field, n)).map(({ field: e, fieldPath: t }) => o$6(e, t)) : [], s = t.bindings[n.id];
 	if (s === void 0) return n.required && r.diagnostics.push(f$9(`studio.binding/required-port-unbound`, `Required block port {port} is not bound to a source.`, `warning`, { port: n.id }, {
 		artifactId: r.blueprintId,
 		nodeId: t.id
@@ -162,7 +162,7 @@ function r$7(t, n, r) {
 		status: `resolved`,
 		valueType: n.valueType
 	} : (r.diagnostics.push(f$9(`studio.binding/field-kind-incompatible`, `Binding port {port} expects {valueType}, but field {fieldPath} now projects as {fieldKind}.`, `error`, {
-		fieldKind: u$9(p.field),
+		fieldKind: u$8(p.field),
 		fieldPath: d.join(`.`),
 		port: n.id,
 		valueType: n.valueType
@@ -179,7 +179,7 @@ function r$7(t, n, r) {
 		nodeId: t.id
 	})), a$6(n, s, d, i));
 }
-function i$6(t, n, r) {
+function i$7(t, n, r) {
 	let i = t.bindings[n];
 	return i === void 0 ? {
 		candidates: [],
@@ -208,7 +208,7 @@ function a$6(t, n, r, i) {
 		valueType: t.valueType
 	};
 }
-function o$7(t, n) {
+function o$6(t, n) {
 	return {
 		cardinality: t.cardinality,
 		...t.authoring?.control === void 0 ? {} : { control: t.authoring.control },
@@ -238,10 +238,10 @@ function c$8(e) {
 	return e.cardinality === `many`;
 }
 function l$8(e, t) {
-	let n = u$9(e);
+	let n = u$8(e);
 	return n === t ? !0 : t === `text` ? n === `string` || n === `enum` : t === `number` ? n === `decimal` || n === `integer` : !1;
 }
-function u$9(e) {
+function u$8(e) {
 	return e.kind === `collection` ? e.itemKind ?? `object` : e.kind;
 }
 function d$9(e, t) {
@@ -273,11 +273,11 @@ var STUDIO_CONTRACT_VERSION = `0.1-draft`;
 var STUDIO_WIRE_PROTOCOL_VERSION = `0.1.0-draft.2`;
 var STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE = `studio.host/stale-session-generation`;
 // node_modules/@kumwe/studio-protocol/dist/guards.js
-var n$4 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
+var n$5 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
 var r$6 = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u;
-var i$5 = /^[a-f0-9]{64}$/u;
+var i$6 = /^[a-f0-9]{64}$/u;
 var a$5 = /^studio\.preview\/node\/([a-f0-9]{64})\/(0|[1-9][0-9]{0,4})$/u;
-var o$6 = /* @__PURE__ */ new Set([
+var o$5 = /* @__PURE__ */ new Set([
 	`cancelled`,
 	`conflict`,
 	`forbidden`,
@@ -303,7 +303,7 @@ function isHostPortError(t) {
 		`diagnostics`,
 		`retryAfterMilliseconds`,
 		`revision`
-	]) && t.contractVersion === "0.1-draft" && t.kind === `host-error` && typeof t.category == `string` && o$6.has(t.category) && w$6(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$3(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$2(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$6(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$1(t.diagnostics, S$6, 1e3));
+	]) && t.contractVersion === "0.1-draft" && t.kind === `host-error` && typeof t.category == `string` && o$5.has(t.category) && w$6(t.message) && typeof t.retryable == `boolean` && (t.correlationId === void 0 || N$3(t.correlationId)) && (t.revision === void 0 || t.category === `conflict` && P$2(t.revision)) && (t.retryAfterMilliseconds === void 0 || (t.category === `rate-limited` || t.category === `unavailable`) && t.retryable && D$6(t.retryAfterMilliseconds) && t.retryAfterMilliseconds <= 864e5) && (t.diagnostics === void 0 || I$1(t.diagnostics, S$6, 1e3));
 }
 function isPreviewMessage(t) {
 	if (!E$6(t) || !T$6(t, [
@@ -327,7 +327,7 @@ function isPreviewMessage(t) {
 		case `studio.preview/teardown`: return d$8(t.payload);
 		case `studio.preview/activated`: return s$6(t.payload);
 		case `studio.preview/viewport`: return c$7(t.payload);
-		case `studio.preview/dispose`: return u$8(t.payload);
+		case `studio.preview/dispose`: return u$7(t.payload);
 		default: return !1;
 	}
 }
@@ -347,18 +347,18 @@ function c$7(e) {
 function l$7(e) {
 	return typeof e == `number` && Number.isSafeInteger(e) && e >= 240 && e <= 1e4;
 }
-function u$8(e) {
-	return !j$3(e.reason) || Object.keys(e).some((e) => e !== `draftDigest` && e !== `reason`) ? !1 : e.draftDigest === void 0 || typeof e.draftDigest == `string` && i$5.test(e.draftDigest);
+function u$7(e) {
+	return !j$4(e.reason) || Object.keys(e).some((e) => e !== `draftDigest` && e !== `reason`) ? !1 : e.draftDigest === void 0 || typeof e.draftDigest == `string` && i$6.test(e.draftDigest);
 }
 function d$8(e) {
-	return T$6(e, [`reason`]) && j$3(e.reason);
+	return T$6(e, [`reason`]) && j$4(e.reason);
 }
 function f$8(e) {
 	return T$6(e, [
 		`protocolVersion`,
 		`renderer`,
 		`viewports`
-	]) && e.protocolVersion === "0.1.0-draft.2" && j$3(e.renderer) && F$1(e.viewports, M$3, 20);
+	]) && e.protocolVersion === "0.1.0-draft.2" && j$4(e.renderer) && F$1(e.viewports, M$3, 20);
 }
 function p$8(e) {
 	return T$6(e, [
@@ -367,7 +367,7 @@ function p$8(e) {
 		`draftRevision`,
 		`requestId`,
 		`viewport`
-	]) && N$3(e.artifactId) && typeof e.draftDigest == `string` && i$5.test(e.draftDigest) && P$2(e.draftRevision) && N$3(e.requestId) && M$3(e.viewport);
+	]) && N$3(e.artifactId) && typeof e.draftDigest == `string` && i$6.test(e.draftDigest) && P$2(e.draftRevision) && N$3(e.requestId) && M$3(e.viewport);
 }
 function isPreviewRenderedPayload(e) {
 	if (!E$6(e) || !T$6(e, [
@@ -376,7 +376,7 @@ function isPreviewRenderedPayload(e) {
 		`markers`,
 		`markerMap`,
 		`diagnostics`
-	]) || !N$3(e.requestId) || typeof e.draftDigest != `string` || !i$5.test(e.draftDigest) || !F$1(e.markers, isPreviewMarker, 1e5) || new Set(e.markers).size !== e.markers.length || !I$1(e.diagnostics, S$6, 1e4) || !m$7(e.markerMap)) return !1;
+	]) || !N$3(e.requestId) || typeof e.draftDigest != `string` || !i$6.test(e.draftDigest) || !F$1(e.markers, isPreviewMarker, 1e5) || new Set(e.markers).size !== e.markers.length || !I$1(e.diagnostics, S$6, 1e4) || !m$7(e.markerMap)) return !1;
 	let t = e.markerMap;
 	if (Object.keys(t).length !== e.markers.length) return !1;
 	let n = Object.values(t);
@@ -400,7 +400,7 @@ function g$7(e) {
 		`measurements`,
 		`unknown`,
 		`viewport`
-	]) || !N$3(e.requestId) || typeof e.draftDigest != `string` || !i$5.test(e.draftDigest) || !_$6(e.measurements) || !F$1(e.unknown, isPreviewMarker, 1e3) || new Set(e.unknown).size !== e.unknown.length || !y$6(e.viewport)) return !1;
+	]) || !N$3(e.requestId) || typeof e.draftDigest != `string` || !i$6.test(e.draftDigest) || !_$6(e.measurements) || !F$1(e.unknown, isPreviewMarker, 1e3) || new Set(e.unknown).size !== e.unknown.length || !y$6(e.viewport)) return !1;
 	let t = [...Object.keys(e.measurements), ...e.unknown];
 	return new Set(t).size === t.length && t.every((t) => a$5.exec(t)?.[1] === e.draftDigest);
 }
@@ -415,7 +415,7 @@ function v$6(e) {
 		`y`,
 		`width`,
 		`height`
-	]) && k$6(e.x) && k$6(e.y) && A$5(e.width) && A$5(e.height);
+	]) && k$6(e.x) && k$6(e.y) && A$6(e.width) && A$6(e.height);
 }
 function y$6(e) {
 	return E$6(e) && T$6(e, [
@@ -424,7 +424,7 @@ function y$6(e) {
 		`scrollX`,
 		`scrollY`,
 		`devicePixelRatio`
-	]) && A$5(e.width) && A$5(e.height) && k$6(e.scrollX) && k$6(e.scrollY) && typeof e.devicePixelRatio == `number` && Number.isFinite(e.devicePixelRatio) && e.devicePixelRatio > 0 && e.devicePixelRatio <= 100;
+	]) && A$6(e.width) && A$6(e.height) && k$6(e.scrollX) && k$6(e.scrollY) && typeof e.devicePixelRatio == `number` && Number.isFinite(e.devicePixelRatio) && e.devicePixelRatio > 0 && e.devicePixelRatio <= 100;
 }
 function b$6(e) {
 	return T$6(e, [`nodeId`], [`reveal`]) && N$3(e.nodeId) && (e.reveal === void 0 || typeof e.reveal == `boolean`);
@@ -434,7 +434,7 @@ function x$6(e) {
 		`code`,
 		`message`,
 		`retryable`
-	], [`correlationId`]) && j$3(e.code) && w$6(e.message) && typeof e.retryable == `boolean` && (e.correlationId === void 0 || N$3(e.correlationId));
+	], [`correlationId`]) && j$4(e.code) && w$6(e.message) && typeof e.retryable == `boolean` && (e.correlationId === void 0 || N$3(e.correlationId));
 }
 function S$6(e) {
 	return !E$6(e) || !T$6(e, [
@@ -445,12 +445,12 @@ function S$6(e) {
 		`location`,
 		`parameters`,
 		`remediations`
-	]) || !j$3(e.code) || typeof e.severity != `string` || ![
+	]) || !j$4(e.code) || typeof e.severity != `string` || ![
 		`information`,
 		`warning`,
 		`error`,
 		`blocking`
-	].includes(e.severity) || !w$6(e.message) || e.location !== void 0 && !C$6(e.location) || e.parameters !== void 0 && (!E$6(e.parameters) || Object.keys(e.parameters).length > 20 || !Object.keys(e.parameters).every((e) => R$1(e)) || !Object.values(e.parameters).every((e) => e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) ? !1 : e.remediations === void 0 || F$1(e.remediations, j$3, 10);
+	].includes(e.severity) || !w$6(e.message) || e.location !== void 0 && !C$6(e.location) || e.parameters !== void 0 && (!E$6(e.parameters) || Object.keys(e.parameters).length > 20 || !Object.keys(e.parameters).every((e) => R$1(e)) || !Object.values(e.parameters).every((e) => e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) ? !1 : e.remediations === void 0 || F$1(e.remediations, j$4, 10);
 }
 function C$6(e) {
 	return !E$6(e) || !T$6(e, [], [
@@ -461,7 +461,7 @@ function C$6(e) {
 	]) ? !1 : (e.artifactId === void 0 || N$3(e.artifactId)) && (e.nodeId === void 0 || N$3(e.nodeId)) && (e.fieldPath === void 0 || F$1(e.fieldPath, M$3, 32)) && (e.jsonPointer === void 0 || typeof e.jsonPointer == `string` && e.jsonPointer.length <= 1e3);
 }
 function w$6(e) {
-	return E$6(e) && T$6(e, [`key`], [`defaultMessage`]) && j$3(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length > 0 && e.defaultMessage.length <= 500);
+	return E$6(e) && T$6(e, [`key`], [`defaultMessage`]) && j$4(e.key) && (e.defaultMessage === void 0 || typeof e.defaultMessage == `string` && e.defaultMessage.length > 0 && e.defaultMessage.length <= 500);
 }
 function T$6(e, t, n = []) {
 	let r = /* @__PURE__ */ new Set([...t, ...n]);
@@ -479,11 +479,11 @@ var O$6 = 1e8;
 function k$6(e) {
 	return typeof e == `number` && Number.isFinite(e) && Math.abs(e) <= O$6;
 }
-function A$5(e) {
+function A$6(e) {
 	return typeof e == `number` && Number.isFinite(e) && e >= 0 && e <= O$6;
 }
-function j$3(e) {
-	return typeof e == `string` && e.length <= 160 && n$4.test(e);
+function j$4(e) {
+	return typeof e == `string` && e.length <= 160 && n$5.test(e);
 }
 function M$3(e) {
 	return typeof e == `string` && e.length <= 100 && !z$1(e) && r$6.test(e);
@@ -2291,7 +2291,7 @@ var blueprint_schema_default = {
 		"motion": {
 			"type": "object",
 			"additionalProperties": false,
-			"maxProperties": 5,
+			"maxProperties": 6,
 			"properties": {
 				"delay": {
 					"type": "integer",
@@ -2320,11 +2320,49 @@ var blueprint_schema_default = {
 					"ease-in",
 					"ease-out",
 					"ease-in-out"
-				] }
+				] },
+				"parallax": { "$ref": "#/$defs/parallax" }
+			}
+		},
+		"trackPlan": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["widths"],
+			"properties": {
+				"widths": {
+					"type": "array",
+					"minItems": 1,
+					"maxItems": 12,
+					"items": { "anyOf": [{
+						"type": "integer",
+						"minimum": 1,
+						"maximum": 100
+					}, {
+						"type": "integer",
+						"minimum": -960,
+						"maximum": -64
+					}] }
+				},
+				"reverse": { "type": "boolean" }
+			}
+		},
+		"tracks": {
+			"type": "object",
+			"additionalProperties": false,
+			"minProperties": 1,
+			"properties": {
+				"compact": { "$ref": "#/$defs/trackPlan" },
+				"medium": { "$ref": "#/$defs/trackPlan" },
+				"expanded": { "$ref": "#/$defs/trackPlan" }
 			}
 		},
 		"node": {
 			"type": "object",
+			"if": {
+				"required": ["tracks"],
+				"properties": { "tracks": {} }
+			},
+			"then": { "properties": { "type": { "const": "studio.core/columns" } } },
 			"additionalProperties": false,
 			"required": [
 				"id",
@@ -2373,6 +2411,7 @@ var blueprint_schema_default = {
 					}
 				},
 				"typography": { "$ref": "#/$defs/typography" },
+				"tracks": { "$ref": "#/$defs/tracks" },
 				"motion": { "$ref": "#/$defs/motion" },
 				"sizeRoles": {
 					"type": "object",
@@ -2551,6 +2590,202 @@ var blueprint_schema_default = {
 					"additionalProperties": { "$ref": "common.schema.json#/$defs/jsonValue" }
 				}
 			}
+		},
+		"scrollOffset": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"px": {
+					"type": "integer",
+					"minimum": -4096,
+					"maximum": 4096
+				},
+				"vh": {
+					"type": "integer",
+					"minimum": -200,
+					"maximum": 200
+				},
+				"percent": {
+					"type": "integer",
+					"minimum": -200,
+					"maximum": 200
+				}
+			}
+		},
+		"translation": {
+			"type": "array",
+			"minItems": 2,
+			"maxItems": 12,
+			"items": {
+				"type": "object",
+				"additionalProperties": false,
+				"properties": {
+					"position": {
+						"type": "integer",
+						"minimum": 0,
+						"maximum": 100
+					},
+					"value": {
+						"type": "integer",
+						"minimum": -4096,
+						"maximum": 4096
+					},
+					"unit": { "enum": [
+						"px",
+						"%",
+						"vw",
+						"vh"
+					] }
+				},
+				"required": ["position", "value"]
+			}
+		},
+		"parallax": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"x": { "$ref": "#/$defs/translation" },
+				"y": { "$ref": "#/$defs/translation" },
+				"scale": {
+					"type": "array",
+					"minItems": 2,
+					"maxItems": 12,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"position": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 100
+							},
+							"value": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 1e3
+							}
+						},
+						"required": ["position", "value"]
+					}
+				},
+				"rotate": {
+					"type": "array",
+					"minItems": 2,
+					"maxItems": 12,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"position": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 100
+							},
+							"value": {
+								"type": "integer",
+								"minimum": -3600,
+								"maximum": 3600
+							}
+						},
+						"required": ["position", "value"]
+					}
+				},
+				"opacity": {
+					"type": "array",
+					"minItems": 2,
+					"maxItems": 12,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"position": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 100
+							},
+							"value": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 100
+							}
+						},
+						"required": ["position", "value"]
+					}
+				},
+				"blur": {
+					"type": "array",
+					"minItems": 2,
+					"maxItems": 12,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"properties": {
+							"position": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 100
+							},
+							"value": {
+								"type": "integer",
+								"minimum": 0,
+								"maximum": 100
+							}
+						},
+						"required": ["position", "value"]
+					}
+				},
+				"origin": { "enum": [
+					"top left",
+					"top center",
+					"top right",
+					"center left",
+					"center center",
+					"center right",
+					"bottom left",
+					"bottom center",
+					"bottom right"
+				] },
+				"easing": {
+					"type": "integer",
+					"minimum": -100,
+					"maximum": 100
+				},
+				"target": { "enum": ["element", "parent"] },
+				"start": { "$ref": "#/$defs/scrollOffset" },
+				"end": { "$ref": "#/$defs/scrollOffset" },
+				"zIndex": { "type": "boolean" },
+				"breakpoint": {
+					"type": "integer",
+					"minimum": 0,
+					"maximum": 4096
+				}
+			},
+			"anyOf": [
+				{
+					"required": ["x"],
+					"properties": { "x": true }
+				},
+				{
+					"required": ["y"],
+					"properties": { "y": true }
+				},
+				{
+					"required": ["scale"],
+					"properties": { "scale": true }
+				},
+				{
+					"required": ["rotate"],
+					"properties": { "rotate": true }
+				},
+				{
+					"required": ["opacity"],
+					"properties": { "opacity": true }
+				},
+				{
+					"required": ["blur"],
+					"properties": { "blur": true }
+				}
+			]
 		}
 	}
 };
@@ -2630,6 +2865,10 @@ var command_schema_default = {
 		{
 			"if": { "properties": { "type": { "const": "studio.command/set-motion" } } },
 			"then": { "properties": { "payload": { "$ref": "#/$defs/setMotion" } } }
+		},
+		{
+			"if": { "properties": { "type": { "const": "studio.command/set-tracks" } } },
+			"then": { "properties": { "payload": { "$ref": "#/$defs/setTracks" } } }
 		},
 		{
 			"if": { "properties": { "type": { "const": "studio.command/set-page-typography" } } },
@@ -2801,6 +3040,15 @@ var command_schema_default = {
 			"properties": {
 				"nodeId": { "$ref": "common.schema.json#/$defs/stableId" },
 				"motion": { "$ref": "blueprint.schema.json#/$defs/motion" }
+			}
+		},
+		"setTracks": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["nodeId"],
+			"properties": {
+				"nodeId": { "$ref": "common.schema.json#/$defs/stableId" },
+				"tracks": { "$ref": "blueprint.schema.json#/$defs/tracks" }
 			}
 		},
 		"setPageTypography": {
@@ -2997,6 +3245,10 @@ var command_schema_default = {
 				{
 					"if": { "properties": { "type": { "const": "studio.command/set-motion" } } },
 					"then": { "properties": { "payload": { "$ref": "#/$defs/setMotion" } } }
+				},
+				{
+					"if": { "properties": { "type": { "const": "studio.command/set-tracks" } } },
+					"then": { "properties": { "payload": { "$ref": "#/$defs/setTracks" } } }
 				},
 				{
 					"if": { "properties": { "type": { "const": "studio.command/set-page-typography" } } },
@@ -6453,6 +6705,7 @@ var renderer_web_vector_schema_default = {
 						"lightbox",
 						"navigation-disclosure",
 						"notice-dismiss",
+						"parallax",
 						"popover",
 						"slideshow",
 						"tabs"
@@ -6714,6 +6967,7 @@ var renderer_web_vector_schema_default = {
 						"motion",
 						"navigation",
 						"notice",
+						"parallax",
 						"popover",
 						"slideshow",
 						"tabs"
@@ -8165,8 +8419,8 @@ var studio_browser_assets_schema_default = {
 				"loading": { "const": "defer" },
 				"enhancements": {
 					"type": "array",
-					"minItems": 8,
-					"maxItems": 8,
+					"minItems": 9,
+					"maxItems": 9,
 					"uniqueItems": true,
 					"prefixItems": [
 						{ "const": "countdown" },
@@ -8174,6 +8428,7 @@ var studio_browser_assets_schema_default = {
 						{ "const": "lightbox" },
 						{ "const": "navigation" },
 						{ "const": "notice" },
+						{ "const": "parallax" },
 						{ "const": "popover" },
 						{ "const": "slideshow" },
 						{ "const": "tabs" }
@@ -9848,6 +10103,130 @@ Object.freeze([
 	theme_schema_default,
 	unresolved_contribution_schema_default
 ]);
+// node_modules/@kumwe/studio-core/dist/bounded-values.js
+function exactRecord(e, t, n) {
+	if (typeof e != `object` || !e || Array.isArray(e) || Object.getPrototypeOf(e) !== Object.prototype) throw TypeError(`${n} must be a plain JSON object.`);
+	let r = e, i = new Set(t), a = Object.keys(r).find((e) => !i.has(e));
+	if (a !== void 0) throw TypeError(`${n} contains unknown member ${a}.`);
+	return r;
+}
+function integer(e, t, n, r) {
+	if (typeof e != `number` || !Number.isInteger(e) || e < t || e > n) throw RangeError(`${r} must be an integer from ${t} through ${n}.`);
+	return e;
+}
+function optionalEnum(e, t, n) {
+	if (e !== void 0) {
+		if (typeof e != `string` || !t.some((t) => t === e)) throw TypeError(`${n} is not an allowed presentation value.`);
+		return e;
+	}
+}
+// node_modules/@kumwe/studio-core/dist/motion.js
+function r$5(r) {
+	let i = {
+		x: [-4096, 4096],
+		y: [-4096, 4096],
+		rotate: [-3600, 3600],
+		scale: [0, 1e3],
+		opacity: [0, 100],
+		blur: [0, 100]
+	}, a = Object.keys(i), o = exactRecord(r, [
+		...a,
+		`origin`,
+		`easing`,
+		`target`,
+		`start`,
+		`end`,
+		`zIndex`,
+		`breakpoint`
+	], `Parallax`), s = {};
+	for (let r of a) {
+		let a = o[r];
+		if (a === void 0) continue;
+		if (!Array.isArray(a) || a.length < 2 || a.length > 12) throw RangeError(`Each parallax effect needs two to twelve stops.`);
+		let [c, l] = i[r], u = -1;
+		s[r] = Array.from(a, (i) => {
+			let a = exactRecord(i, r === `x` || r === `y` ? [
+				`position`,
+				`value`,
+				`unit`
+			] : [`position`, `value`], `Scroll stop`), o = integer(a.position, u + 1, 100, `Scroll position`);
+			u = o;
+			let s = integer(a.value, c, l, `Scroll value`), d = optionalEnum(a.unit, [
+				`px`,
+				`%`,
+				`vw`,
+				`vh`
+			], `Translation unit`);
+			return d === void 0 ? {
+				position: o,
+				value: s
+			} : {
+				position: o,
+				value: s,
+				unit: d
+			};
+		});
+	}
+	if (Object.keys(s).length === 0) throw TypeError(`Parallax needs at least one effect.`);
+	let c = optionalEnum(o.origin, [
+		`top left`,
+		`top center`,
+		`top right`,
+		`center left`,
+		`center center`,
+		`center right`,
+		`bottom left`,
+		`bottom center`,
+		`bottom right`
+	], `Transform origin`), l = optionalEnum(o.target, [`element`, `parent`], `Scroll target`);
+	if (c !== void 0 && (s.origin = c), l !== void 0 && (s.target = l), o.easing !== void 0 && (s.easing = integer(o.easing, -100, 100, `Scroll easing`)), o.breakpoint !== void 0 && (s.breakpoint = integer(o.breakpoint, 0, 4096, `Scroll breakpoint`)), o.zIndex !== void 0) {
+		if (typeof o.zIndex != `boolean`) throw TypeError(`zIndex must be a boolean.`);
+		s.zIndex = o.zIndex;
+	}
+	for (let n of [`start`, `end`]) {
+		if (o[n] === void 0) continue;
+		let r = [
+			`px`,
+			`vh`,
+			`percent`
+		], i = exactRecord(o[n], r, `Scroll offset`), a = {};
+		for (let e of r) {
+			let n = e === `px` ? 4096 : 200;
+			i[e] !== void 0 && (a[e] = integer(i[e], -n, n, `Scroll offset`));
+		}
+		s[n] = a;
+	}
+	return s;
+}
+function parseStudioMotion(i) {
+	let a = exactRecord(i, [
+		`delay`,
+		`direction`,
+		`distance`,
+		`duration`,
+		`easing`,
+		`parallax`
+	], `Motion`), o = optionalEnum(a.direction, [
+		`down`,
+		`left`,
+		`right`,
+		`up`
+	], `direction`), s = optionalEnum(a.easing, [
+		`linear`,
+		`ease`,
+		`ease-in`,
+		`ease-out`,
+		`ease-in-out`
+	], `easing`);
+	return {
+		...a.delay === void 0 ? {} : { delay: integer(a.delay, 0, 5e3, `Delay`) },
+		...o === void 0 ? {} : { direction: o },
+		...a.distance === void 0 ? {} : { distance: integer(a.distance, 1, 150, `Distance`) },
+		...a.duration === void 0 ? {} : { duration: integer(a.duration, 100, 5e3, `Duration`) },
+		...s === void 0 ? {} : { easing: s },
+		...a.parallax === void 0 ? {} : { parallax: r$5(a.parallax) }
+	};
+}
 // node_modules/@kumwe/studio-core/dist/profile-validator.js
 var e = /* @__PURE__ */ new Set([
 	`array`,
@@ -9858,7 +10237,7 @@ var e = /* @__PURE__ */ new Set([
 	`object`,
 	`string`
 ]);
-var t = new Set(`$defs.$id.$ref.$schema.additionalProperties.allOf.anyOf.const.contains.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxContains.maxLength.maxProperties.maximum.minItems.minContains.minLength.minProperties.minimum.multipleOf.not.oneOf.pattern.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
+var t$1 = new Set(`$defs.$id.$ref.$schema.additionalProperties.allOf.anyOf.const.contains.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxContains.maxLength.maxProperties.maximum.minItems.minContains.minLength.minProperties.minimum.multipleOf.not.oneOf.pattern.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
 var CompiledSchemaValidator = class {
 	errors = null;
 	#e;
@@ -9894,23 +10273,23 @@ function compileProfileSchema(e, t = {}) {
 		a(e, !0);
 	}
 	let s = /* @__PURE__ */ new WeakMap(), c = /* @__PURE__ */ new WeakMap(), l = [];
-	for (let e of r) n$3(e, s, l);
-	for (let e of l) c.set(e.node, o$5(e, i));
+	for (let e of r) n$4(e, s, l);
+	for (let e of l) c.set(e.node, o$4(e, i));
 	return new CompiledSchemaValidator({
 		patterns: s,
 		references: c,
 		root: e
 	});
 }
-function n$3(e, n, o) {
+function n$4(e, n, o) {
 	let s = /* @__PURE__ */ new WeakSet(), c = (c, f) => {
-		let p = A$4(e, f);
+		let p = A$5(e, f);
 		if (!C$5(c)) throw TypeError(`${p} must be a plain JSON Schema object.`);
 		if (s.has(c)) throw TypeError(`${p} reuses or cycles a schema object.`);
 		s.add(c), e.schemaPointers.add(f);
 		for (let [s, p] of T$5(c)) {
-			let m = A$4(e, O$5(f, s));
-			if (!t.has(s)) throw TypeError(`${m} uses keyword ${JSON.stringify(s)}, which the Studio schema interpreter does not support.`);
+			let m = A$5(e, O$5(f, s));
+			if (!t$1.has(s)) throw TypeError(`${m} uses keyword ${JSON.stringify(s)}, which the Studio schema interpreter does not support.`);
 			switch (s) {
 				case `$id`:
 					if (f !== ``) throw TypeError(`${m} may only appear at the document root.`);
@@ -9948,7 +10327,7 @@ function n$3(e, n, o) {
 					d(p, O$5(f, s));
 					break;
 				case `type`:
-					i$4(p, m);
+					i$5(p, m);
 					break;
 				case `enum`:
 					if (!w$5(p) || p.length === 0) throw TypeError(`${m} must be a dense, non-empty JSON array.`);
@@ -9986,7 +10365,7 @@ function n$3(e, n, o) {
 					if (typeof p != `number` || !Number.isFinite(p) || p <= 0) throw TypeError(`${m} must be a finite number greater than zero.`);
 					break;
 				case `pattern`:
-					n.set(c, r$5(p, m));
+					n.set(c, r$4(p, m));
 					break;
 				case `readOnly`:
 				case `uniqueItems`:
@@ -10005,15 +10384,15 @@ function n$3(e, n, o) {
 	}, l = (t, n) => {
 		typeof t == `boolean` ? e.schemaPointers.add(n) : c(t, n);
 	}, u = (t, n) => {
-		if (!C$5(t)) throw TypeError(`${A$4(e, n)} must be an object of schemas.`);
+		if (!C$5(t)) throw TypeError(`${A$5(e, n)} must be an object of schemas.`);
 		for (let [e, r] of T$5(t)) l(r, O$5(n, e));
 	}, d = (t, n) => {
-		if (!w$5(t) || t.length === 0) throw TypeError(`${A$4(e, n)} must be a dense, non-empty array of schemas.`);
+		if (!w$5(t) || t.length === 0) throw TypeError(`${A$5(e, n)} must be a dense, non-empty array of schemas.`);
 		for (let [e, r] of t.entries()) l(r, O$5(n, String(e)));
 	};
 	c(e.root, ``);
 }
-function r$5(e, t) {
+function r$4(e, t) {
 	if (typeof e != `string` || x$5(e) > 500) throw TypeError(`${t} must be a lexical pattern of at most 500 characters.`);
 	try {
 		return new RegExp(e, `u`);
@@ -10021,7 +10400,7 @@ function r$5(e, t) {
 		throw TypeError(`${t} is not a valid Unicode regular expression.`, { cause: e });
 	}
 }
-function i$4(t, n) {
+function i$5(t, n) {
 	if (typeof t == `string`) {
 		if (!e.has(t)) throw TypeError(`${n} names an unknown JSON Schema type.`);
 		return;
@@ -10041,8 +10420,8 @@ function a$4(e, t) {
 		n.add(r);
 	}
 }
-function o$5(e, t) {
-	let n = `${A$4(e.document, e.pointer)}/$ref`, r = e.reference.indexOf(`#`), i = r === -1 ? e.reference : e.reference.slice(0, r), a = r === -1 ? `` : e.reference.slice(r + 1), o;
+function o$4(e, t) {
+	let n = `${A$5(e.document, e.pointer)}/$ref`, r = e.reference.indexOf(`#`), i = r === -1 ? e.reference : e.reference.slice(0, r), a = r === -1 ? `` : e.reference.slice(r + 1), o;
 	if (i === ``) o = e.document;
 	else {
 		let r = s$5(e.document.baseUri, i, n), a = t.get(r);
@@ -10113,9 +10492,9 @@ function l$6(e, t, n, r, i, a, o) {
 		c$6(l, t, n, r, i, a, o) || (s = !1);
 	}
 	let p = e.type;
-	return typeof p == `string` ? v$5(p, t) || l(`type`, `must be ${p}`) : Array.isArray(p) && (p.some((e) => typeof e == `string` && v$5(e, t)) || l(`type`, `must be ${p.join(`,`)}`)), e.enum !== void 0 && Array.isArray(e.enum) && (e.enum.some((e) => b$5(e, t)) || l(`enum`, `must be equal to one of the allowed values`)), Object.hasOwn(e, `const`) && !b$5(e.const, t) && l(`const`, `must be equal to constant`), u$7(e, t, n, r, i, a, o, l), typeof t == `string` ? d$7(e, t, l, i) : typeof t == `number` && Number.isFinite(t) ? f$7(e, t, l) : Array.isArray(t) ? m$6(e, t, n, r, i, o, l) || (s = !1) : S$5(t) && (h$6(e, t, n, r, i, o, l) || (s = !1)), s;
+	return typeof p == `string` ? v$5(p, t) || l(`type`, `must be ${p}`) : Array.isArray(p) && (p.some((e) => typeof e == `string` && v$5(e, t)) || l(`type`, `must be ${p.join(`,`)}`)), e.enum !== void 0 && Array.isArray(e.enum) && (e.enum.some((e) => b$5(e, t)) || l(`enum`, `must be equal to one of the allowed values`)), Object.hasOwn(e, `const`) && !b$5(e.const, t) && l(`const`, `must be equal to constant`), u$6(e, t, n, r, i, a, o, l), typeof t == `string` ? d$7(e, t, l, i) : typeof t == `number` && Number.isFinite(t) ? f$7(e, t, l) : Array.isArray(t) ? m$6(e, t, n, r, i, o, l) || (s = !1) : S$5(t) && (h$6(e, t, n, r, i, o, l) || (s = !1)), s;
 }
-function u$7(e, t, n, r, i, a, o, s) {
+function u$6(e, t, n, r, i, a, o, s) {
 	let l = (e) => c$6(e, t, n, [], i, a, o);
 	if (Array.isArray(e.allOf)) for (let l of e.allOf) c$6(l, t, n, r, i, a, o) || s(`allOf`, `must match all schemas in allOf`);
 	if (Array.isArray(e.anyOf) && (e.anyOf.some((e) => l(e)) || s(`anyOf`, `must match a schema in anyOf`)), Array.isArray(e.oneOf)) {
@@ -10276,30 +10655,30 @@ function O$5(e, t) {
 function k$5(e) {
 	return e.replaceAll(`~`, `~0`).replaceAll(`/`, `~1`);
 }
-function A$4(e, t) {
+function A$5(e, t) {
 	return `${e.baseUri ?? `schema`}#${t}`;
 }
 // node_modules/@kumwe/studio-core/dist/schema-profile.js
-var n$2 = 1e4;
-var r$4 = 1024;
-var i$3 = 1e4;
+var n$3 = 1e4;
+var r$3 = 1024;
+var i$4 = 1e4;
 var a$3 = 1e3;
-var o$4 = 262144;
+var o$3 = 262144;
 var s$4 = 1024;
 var c$5 = 1e3;
 Object.freeze({
 	maxAlternatives: 64,
-	maxDescriptionLength: n$2,
-	maxEnumMembers: r$4,
+	maxDescriptionLength: n$3,
+	maxEnumMembers: r$3,
 	maxExamples: 100,
 	maxJsonDepth: 64,
-	maxJsonItems: i$3,
+	maxJsonItems: i$4,
 	maxJsonProperties: a$3,
 	maxObjectKeyLength: 200,
 	maxPropertyNames: 512,
 	maxReferenceLength: 500,
 	maxReferences: 128,
-	maxSchemaBytes: o$4,
+	maxSchemaBytes: o$3,
 	maxSchemaDepth: 32,
 	maxSchemaMapProperties: 512,
 	maxSchemaNodes: s$4,
@@ -10322,7 +10701,7 @@ var StudioSchemaProfileError = class extends TypeError {
 	}
 };
 var l$5 = new Set(`$defs.$ref.$schema.additionalProperties.allOf.anyOf.const.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxLength.maxProperties.maximum.minItems.minLength.minProperties.minimum.multipleOf.not.oneOf.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
-var u$6 = /* @__PURE__ */ new Set([
+var u$5 = /* @__PURE__ */ new Set([
 	`array`,
 	`boolean`,
 	`integer`,
@@ -10338,7 +10717,7 @@ function compileStudioPropertySchema(e) {
 	try {
 		H(e);
 	} catch (e) {
-		e instanceof d$6 && I(`limit-exceeded`, ``, `Studio property schema exceeds ${o$4} canonical UTF-8 bytes.`), e instanceof f$6 || I(`invalid-root`, ``, `Studio property schema must be a bounded canonical JSON document.`, e);
+		e instanceof d$6 && I(`limit-exceeded`, ``, `Studio property schema exceeds ${o$3} canonical UTF-8 bytes.`), e instanceof f$6 || I(`invalid-root`, ``, `Studio property schema must be a bounded canonical JSON document.`, e);
 	}
 	let n = {
 		references: 0,
@@ -10405,7 +10784,7 @@ function p$6(e, t, r, i) {
 				C$4(o, e, i);
 				break;
 			case `description`:
-				w$4(o, e, n$2);
+				w$4(o, e, n$3);
 				break;
 			case `title`:
 				w$4(o, e, c$5);
@@ -10457,7 +10836,7 @@ function v$4(e, t, n) {
 	B(e) || I(`invalid-reference`, t, `${R(t)} must be a bounded local JSON Pointer reference.`), n.references += 1, n.references > 128 && I(`limit-exceeded`, t, `Studio property schema exceeds 128 references.`);
 }
 function y$4(t, n, i, a) {
-	Array.isArray(t) && G(t) || I(`invalid-keyword-value`, n, `${R(n)} must be a dense JSON array.`), t.length === 0 && I(`invalid-keyword-value`, n, `${R(n)} must contain at least one value.`), t.length > r$4 && I(`limit-exceeded`, n, `${R(n)} exceeds ${r$4} members.`), q(t, n, a);
+	Array.isArray(t) && G(t) || I(`invalid-keyword-value`, n, `${R(n)} must be a dense JSON array.`), t.length === 0 && I(`invalid-keyword-value`, n, `${R(n)} must contain at least one value.`), t.length > r$3 && I(`limit-exceeded`, n, `${R(n)} exceeds ${r$3} members.`), q(t, n, a);
 	let o = /* @__PURE__ */ new Set();
 	for (let [r, s] of t.entries()) {
 		D$4(s, L(n, String(r)), i, a);
@@ -10482,12 +10861,12 @@ function S$4(e, t, n, r) {
 }
 function C$4(e, t, n) {
 	if (typeof e == `string`) {
-		u$6.has(e) || I(`invalid-keyword-value`, t, `${R(t)} names an unknown JSON Schema type.`);
+		u$5.has(e) || I(`invalid-keyword-value`, t, `${R(t)} names an unknown JSON Schema type.`);
 		return;
 	}
 	(!Array.isArray(e) || !G(e) || e.length === 0 || e.length > 7) && I(`invalid-keyword-value`, t, `${R(t)} must be a type name or a non-empty array of at most seven names.`), q(e, t, n);
 	let r = /* @__PURE__ */ new Set();
-	for (let [n, i] of e.entries()) (typeof i != `string` || !u$6.has(i) || r.has(i)) && I(`invalid-keyword-value`, L(t, String(n)), `${R(t)} must list unique, known JSON Schema type names.`), r.add(i);
+	for (let [n, i] of e.entries()) (typeof i != `string` || !u$5.has(i) || r.has(i)) && I(`invalid-keyword-value`, L(t, String(n)), `${R(t)} must list unique, known JSON Schema type names.`), r.add(i);
 }
 function w$4(e, t, n) {
 	typeof e != `string` && I(`invalid-keyword-value`, t, `${R(t)} must be a string.`), V(e) > n && I(`limit-exceeded`, t, `${R(t)} exceeds ${n} characters.`);
@@ -10501,7 +10880,7 @@ function E$4(e, t) {
 function D$4(e, t, n, r) {
 	if (!(e === null || typeof e == `boolean` || typeof e == `string` || typeof e == `number` && Number.isFinite(e))) {
 		if (n > 64 && I(`limit-exceeded`, t, `${R(t)} exceeds the Studio Schema Profile JSON depth limit.`), Array.isArray(e)) {
-			G(e) || I(`invalid-keyword-value`, t, `${R(t)} must be a dense JSON array.`), q(e, t, r), e.length > i$3 && I(`limit-exceeded`, t, `${R(t)} exceeds ${i$3} JSON items.`);
+			G(e) || I(`invalid-keyword-value`, t, `${R(t)} must be a dense JSON array.`), q(e, t, r), e.length > i$4 && I(`limit-exceeded`, t, `${R(t)} exceeds ${i$4} JSON items.`);
 			for (let [i, a] of e.entries()) D$4(a, L(t, String(i)), n + 1, r);
 		} else if (J(e)) {
 			q(e, t, r);
@@ -10524,11 +10903,11 @@ function O$4(e, t) {
 }
 function k$4(e, t) {
 	let n;
-	for (let r of t) (n === void 0 || A$3(e, r.schemaPath, n.schemaPath) < 0) && (n = r);
+	for (let r of t) (n === void 0 || A$4(e, r.schemaPath, n.schemaPath) < 0) && (n = r);
 	return n;
 }
-function A$3(e, t, n) {
-	let r = j$2(t), i = j$2(n), a = e, o = Math.min(r.length, i.length);
+function A$4(e, t, n) {
+	let r = j$3(t), i = j$3(n), a = e, o = Math.min(r.length, i.length);
 	for (let e = 0; e < o; e += 1) {
 		let t = r[e], n = i[e];
 		if (t === void 0 || n === void 0) break;
@@ -10543,7 +10922,7 @@ function A$3(e, t, n) {
 	}
 	return r.length - i.length;
 }
-function j$2(e) {
+function j$3(e) {
 	return e === `` ? [] : e.slice(1).split(`/`).map((e) => e.replaceAll(`~1`, `/`).replaceAll(`~0`, `~`));
 }
 function M$2(e, t, n = L(t, e)) {
@@ -10752,7 +11131,7 @@ function V(e) {
 }
 function H(e) {
 	let t = [e], n = /* @__PURE__ */ new WeakSet(), r = 0, i = (e) => {
-		if ((r += e) > o$4) throw new d$6();
+		if ((r += e) > o$3) throw new d$6();
 	};
 	for (; t.length > 0;) {
 		let e = t.pop();
@@ -10840,7 +11219,7 @@ var BlockRegistry = class {
 		for (let t of e) this.register(t);
 	}
 	register(r, i = {}) {
-		if (assertStudioPropertySchema(r.propertySchema), i.verifiedIntegrity !== void 0 && !n$1(i.verifiedIntegrity)) throw TypeError(`Host-verified block integrity must be a canonical SRI sha256/384/512 value.`);
+		if (assertStudioPropertySchema(r.propertySchema), i.verifiedIntegrity !== void 0 && !n$2(i.verifiedIntegrity)) throw TypeError(`Host-verified block integrity must be a canonical SRI sha256/384/512 value.`);
 		let a = this.#e.get(r.type);
 		if (a === void 0 && (a = /* @__PURE__ */ new Map(), this.#e.set(r.type, a)), a.has(r.version)) throw Error(`Block ${r.type}@${r.version} is already registered.`);
 		let o = { definition: cloneContractValue(r) };
@@ -10859,7 +11238,7 @@ var BlockRegistry = class {
 		return [...this.#e.values()].flatMap((e) => [...e.values()]).map((t) => cloneContractValue(t.definition));
 	}
 };
-function n$1(e) {
+function n$2(e) {
 	return /^(?:sha256-[A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=|sha384-[A-Za-z0-9+/]{64}|sha512-[A-Za-z0-9+/]{85}[AQgw]==)(?![\s\S])/u.test(e);
 }
 // node_modules/@kumwe/studio-core/dist/fnv.js
@@ -10882,7 +11261,7 @@ var CORE_LAYOUT_THEME_CONTROLS = Object.freeze({
 	spacing: `layout-spacing`,
 	visibility: `layout-visibility`
 });
-var i$2 = Object.freeze([{
+var i$3 = Object.freeze([{
 	capability: `studio.renderer/layout`,
 	surface: `preview`,
 	versions: `^1.0.0`
@@ -10897,7 +11276,7 @@ var a$2 = [
 	`grid`,
 	`columns`
 ];
-var o$3 = [
+var o$2 = [
 	`center`,
 	`end`,
 	`start`,
@@ -10915,12 +11294,12 @@ var l$4 = [
 	`none`,
 	`spacious`
 ];
-var u$5 = [`hidden`, `visible`];
+var u$4 = [`hidden`, `visible`];
 function isCoreLayoutBlockType(e) {
 	return Object.values(CORE_LAYOUT_BLOCK_TYPES).includes(e);
 }
 function deriveCoreLayoutBlockDefinitions(e, n, a) {
-	let o = buildCoreLayoutFamily([...m$4(e.acceptedChildTypes ?? []), ...n], e.rendererRequirements ?? i$2, (e) => `layout-${e}`), s = e.includeProductionPresentation === !0 ? o.map(a) : o, l = fnv1a64Hex(canonicalUtf8Bytes(s.map((e) => {
+	let o = buildCoreLayoutFamily([...m$4(e.acceptedChildTypes ?? []), ...n], e.rendererRequirements ?? i$3, (e) => `layout-${e}`), s = e.includeProductionPresentation === !0 ? o.map(a) : o, l = fnv1a64Hex(canonicalUtf8Bytes(s.map((e) => {
 		let t = { ...e };
 		return delete t.revision, t;
 	})));
@@ -11005,9 +11384,9 @@ function d$5(t, r, i, a) {
 }
 function f$5(e) {
 	let t = {
-		alignment: { enum: [...o$3] },
+		alignment: { enum: [...o$2] },
 		spacing: { enum: [...l$4] },
-		visibility: { enum: [...u$5] }
+		visibility: { enum: [...u$4] }
 	};
 	return e === `stack` && (t.direction = { enum: [...c$4] }), (e === `grid` || e === `columns`) && (t.collapse = { enum: [...s$3] }, t.columns = {
 		maximum: 12,
@@ -11120,7 +11499,7 @@ var l$3 = Object.freeze({
 	id: `studio.core/blocks`,
 	version: c$3
 });
-var u$4 = Object.freeze([{
+var u$3 = Object.freeze([{
 	capability: `studio.renderer/semantic-web`,
 	surface: `preview`,
 	versions: `^1.0.0`
@@ -11746,12 +12125,12 @@ function createCoreLayoutBlockDefinitions(e = {}) {
 	return deriveCoreLayoutBlockDefinitions(e, e.includeProductionContent === !0 ? f$4 : [], E$3);
 }
 function createCoreProductionBlockDefinitions() {
-	let e = buildCoreLayoutFamily(f$4, u$4, (e) => `layout-${e}-r1`).map(E$3), t = Object.keys(w$3).map((e) => T$3(e, w$3[e]));
+	let e = buildCoreLayoutFamily(f$4, u$3, (e) => `layout-${e}-r1`).map(E$3), t = Object.keys(w$3).map((e) => T$3(e, w$3[e]));
 	return [...e, ...t];
 }
 function coreProductionInitialProperties(e) {
 	if (isCoreLayoutBlockType(e)) return coreLayoutInitialProperties(e);
-	return cloneContractValue(w$3[j$1(e)].defaults);
+	return cloneContractValue(w$3[j$2(e)].defaults);
 }
 function isCoreProductionBlockType(e) {
 	return d$4.includes(e);
@@ -11759,7 +12138,7 @@ function isCoreProductionBlockType(e) {
 function createCoreProductionPatterns(e = {}) {
 	let t = e.includeProductionContent === !0 ? createCoreLayoutBlockDefinitions(e) : [], n = new Map([...createCoreProductionBlockDefinitions(), ...t].map((e) => [e.type, e])), r = t[0]?.revision.split(`-`).at(-1), i = (e, t) => D$3(e, t, n, r);
 	return [
-		i(`article`, [O$3(`article`, `stack`, {}, [O$3(`article-title`, `heading`, { text: `Article title` }), O$3(`article-body`, `richText`, { content: A$2(`Start writing…`) })])]),
+		i(`article`, [O$3(`article`, `stack`, {}, [O$3(`article-title`, `heading`, { text: `Article title` }), O$3(`article-body`, `richText`, { content: A$3(`Start writing…`) })])]),
 		i(`collection-index`, [O$3(`collection-index`, `section`, {}, [O$3(`collection-heading`, `heading`, { text: `Latest content` }), O$3(`collection`, `contentCollection`, {}, void 0, { items: {
 			kind: `query-reference`,
 			parameters: {},
@@ -11767,7 +12146,7 @@ function createCoreProductionPatterns(e = {}) {
 			version: c$3
 		} })])]),
 		i(`document-header`, [O$3(`document-header`, `columns`, {}, [O$3(`document-logo`, `image`), O$3(`document-title`, `heading`, { text: `Document title` })])]),
-		i(`faq`, [O$3(`faq`, `accordion`, {}, [O$3(`faq-item`, `accordionItem`, { title: `Question` }, [O$3(`faq-answer`, `richText`, { content: A$2(`Answer`) })])])]),
+		i(`faq`, [O$3(`faq`, `accordion`, {}, [O$3(`faq-item`, `accordionItem`, { title: `Question` }, [O$3(`faq-answer`, `richText`, { content: A$3(`Answer`) })])])]),
 		i(`feature-grid`, [O$3(`features`, `grid`, {}, [
 			O$3(`feature-one`, `card`, { title: `Feature one` }),
 			O$3(`feature-two`, `card`, { title: `Feature two` }),
@@ -11775,7 +12154,7 @@ function createCoreProductionPatterns(e = {}) {
 		])]),
 		i(`hero`, [O$3(`hero`, `section`, {}, [O$3(`hero-stack`, `stack`, {}, [
 			O$3(`hero-title`, `heading`, { text: `Build something meaningful` }),
-			O$3(`hero-copy`, `richText`, { content: A$2(`A portable Studio page.`) }),
+			O$3(`hero-copy`, `richText`, { content: A$3(`A portable Studio page.`) }),
 			O$3(`hero-action`, `callToAction`, { label: `Get started` })
 		])])]),
 		i(`media-gallery`, [O$3(`media-gallery`, `gallery`)]),
@@ -11785,14 +12164,14 @@ function createCoreProductionPatterns(e = {}) {
 		} }), O$3(`price-action`, `callToAction`, { label: `Choose plan` })])]),
 		i(`product`, [O$3(`product`, `columns`, {}, [O$3(`product-media`, `gallery`), O$3(`product-copy`, `stack`, {}, [
 			O$3(`product-title`, `heading`, { text: `Product` }),
-			O$3(`product-description`, `richText`, { content: A$2(`Product description`) }),
+			O$3(`product-description`, `richText`, { content: A$3(`Product description`) }),
 			O$3(`product-price`, `money`, {}, void 0, { amount: {
 				id: `catalog/product-price`,
 				kind: `resource-reference`,
 				resourceType: `studio.resource/money`
 			} })
 		])])]),
-		i(`tabbed-content`, [O$3(`tabbed-content`, `tabs`, {}, [O$3(`tab-one`, `tab`, { title: `First` }, [O$3(`tab-one-copy`, `richText`, { content: A$2(`First panel`) })]), O$3(`tab-two`, `tab`, { title: `Second` }, [O$3(`tab-two-copy`, `richText`, { content: A$2(`Second panel`) })])])])
+		i(`tabbed-content`, [O$3(`tabbed-content`, `tabs`, {}, [O$3(`tab-one`, `tab`, { title: `First` }, [O$3(`tab-one-copy`, `richText`, { content: A$3(`First panel`) })]), O$3(`tab-two`, `tab`, { title: `Second` }, [O$3(`tab-two-copy`, `richText`, { content: A$3(`Second panel`) })])])])
 	];
 }
 function T$3(t, r) {
@@ -11837,7 +12216,7 @@ function T$3(t, r) {
 			...r.required === void 0 ? {} : { required: [...r.required] },
 			type: `object`
 		},
-		rendererRequirements: cloneContractValue([...u$4]),
+		rendererRequirements: cloneContractValue([...u$3]),
 		revision: `production-${P(t)}-r1`,
 		slots: (r.slots ?? []).map((e) => ({
 			accepts: { types: cloneContractValue([...e.accepts]) },
@@ -11925,7 +12304,7 @@ function k$3(e) {
 		transforms: []
 	};
 }
-function A$2(e) {
+function A$3(e) {
 	return {
 		content: [{
 			content: [{
@@ -11937,7 +12316,7 @@ function A$2(e) {
 		type: `doc`
 	};
 }
-function j$1(e) {
+function j$2(e) {
 	let t = Object.entries(CORE_PRODUCTION_BLOCK_TYPES).find(([, t]) => t === e);
 	if (t === void 0 || isCoreLayoutBlockType(e)) throw TypeError(`Unsupported production block ${e}.`);
 	return t[0];
@@ -11958,7 +12337,7 @@ function P(e) {
 var s$2 = compileProfileSchema(blueprintSchema, { schemas: [commonSchema] });
 var c$2 = /* @__PURE__ */ new WeakMap();
 var l$2 = 16777216;
-var u$3 = 1e6;
+var u$2 = 1e6;
 var d$3 = 1e4;
 function validateBlueprint(e, t, n = {}) {
 	let r = [], i = x$2(n.maximumDepth, 32, `maximumDepth`), a = x$2(n.maximumNodes, 5e3, `maximumNodes`), o = h$2(e, i, a);
@@ -11990,7 +12369,7 @@ function validateBlueprint(e, t, n = {}) {
 		}
 		u.has(s.id) && r.push(M(`duplicate-node-id`, `Node identifier ${s.id} is not unique.`, s.id)), u.add(s.id);
 		let c = t.resolveRegistration(s.type, s.version);
-		c === void 0 ? r.push(M(`block-unavailable`, `Block ${s.type}@${s.version} is not registered.`, s.id)) : (O$2(s, c.definition, c.verifiedIntegrity, d.get(k$2(s.type, s.version)), r), w$2(s, c.definition, t, r), A$1(s, c.definition, r)), j(s, n.fieldPaths, r);
+		c === void 0 ? r.push(M(`block-unavailable`, `Block ${s.type}@${s.version} is not registered.`, s.id)) : (O$2(s, c.definition, c.verifiedIntegrity, d.get(k$2(s.type, s.version)), r), w$2(s, c.definition, t, r), A$2(s, c.definition, r)), j$1(s, n.fieldPaths, r);
 		let l = Object.values(s.slots);
 		for (let e = l.length - 1; e >= 0; --e) {
 			let t = l[e];
@@ -12025,7 +12404,7 @@ function parseSiteBlocks(s) {
 		u.add(e.id);
 		let t = f$3.resolve(e.type, e.version);
 		if (!t) throw TypeError(`Unsupported shared block.`);
-		if (w$2(e, t, f$3, _), A$1(e, t, _), _.length) throw TypeError(_[0]?.message.defaultMessage);
+		if (w$2(e, t, f$3, _), A$2(e, t, _), _.length) throw TypeError(_[0]?.message.defaultMessage);
 		if (Object.keys(e.bindings).some((e) => !t.ports.some((t) => t.id === e))) throw TypeError(`Unknown shared block binding.`);
 		if (e.extensions && Object.keys(e.extensions).length) {
 			let t = e.extensions[`studio.pattern/source`];
@@ -12071,7 +12450,7 @@ function g$2(e) {
 	for (; n.length > 0;) {
 		let e = n.pop();
 		if (e === void 0) break;
-		if ((i += 1) > u$3) return M(`maximum-json-values`, `Blueprint exceeds the fixed alpha limit of ${u$3} JSON values.`);
+		if ((i += 1) > u$2) return M(`maximum-json-values`, `Blueprint exceeds the fixed alpha limit of ${u$2} JSON values.`);
 		if (e.depth > 64) return M(`maximum-value-depth`, `Blueprint JSON value depth exceeds the fixed alpha limit of 64.`);
 		let { value: a } = e;
 		if (a === null) r += 4;
@@ -12212,7 +12591,7 @@ function O$2(e, t, n, r, i) {
 function k$2(e, t) {
 	return `${e}@${t}`;
 }
-function A$1(e, t, n) {
+function A$2(e, t, n) {
 	let r = new Map(t.slots.map((e) => [e.id, e]));
 	for (let [t, i] of Object.entries(e.slots)) {
 		let a = r.get(t);
@@ -12224,7 +12603,7 @@ function A$1(e, t, n) {
 	}
 	for (let t of r.values()) (Object.hasOwn(e.slots, t.id) ? e.slots[t.id]?.length ?? 0 : 0) < t.minimum && n.push(M(`slot-minimum`, `Slot ${t.id} requires at least ${t.minimum} children.`, e.id));
 }
-function j(e, t, n) {
+function j$1(e, t, n) {
 	if (t !== void 0) for (let r of Object.values(e.bindings)) {
 		if (r.source.kind !== `entry-field`) continue;
 		let i = r.source.fieldPath.join(`.`);
@@ -12247,41 +12626,41 @@ function N(e, t) {
 }
 // node_modules/@kumwe/studio-core/dist/production-values.js
 var STUDIO_SITE_STYLE_MAX_BYTES = 524288;
-var r$3 = /* @__PURE__ */ new Set([
+var s$1 = /* @__PURE__ */ new Set([
 	`bar`,
 	`doughnut`,
 	`line`,
 	`pie`
 ]);
-var i$1 = /^-?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?$/u;
-var a$1 = /^[A-Z]{3}$/u;
-var o$2 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
+var c$1 = /^-?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?$/u;
+var l$1 = /^[A-Z]{3}$/u;
+var u$1 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
 function parseStudioChartSpec(e) {
-	let t = d$2(e, [
+	let t = exactRecord(e, [
 		`datasets`,
 		`labels`,
 		`title`,
 		`type`
 	], `Chart`);
-	if (typeof t.type != `string` || !r$3.has(t.type)) throw TypeError(`Chart type must be bar, doughnut, line, or pie.`);
-	let n = f$2(t.labels, 200, 500, `Chart labels`);
+	if (typeof t.type != `string` || !s$1.has(t.type)) throw TypeError(`Chart type must be bar, doughnut, line, or pie.`);
+	let r = h$1(t.labels, 200, 500, `Chart labels`);
 	if (!Array.isArray(t.datasets) || t.datasets.length < 1 || t.datasets.length > 20) throw RangeError(`Chart datasets must contain between 1 and 20 datasets.`);
 	let i = {
 		datasets: t.datasets.map((e, t) => {
-			let r = d$2(e, [`label`, `values`], `Chart dataset ${t}`);
-			if (typeof r.label != `string` || r.label.length > 500) throw TypeError(`Chart dataset ${t} label must be a bounded string.`);
-			if (!Array.isArray(r.values) || r.values.length > 200) throw RangeError(`Chart dataset ${t} values exceed the 200-value limit.`);
-			let i = r.values.map((e) => {
+			let i = exactRecord(e, [`label`, `values`], `Chart dataset ${t}`);
+			if (typeof i.label != `string` || i.label.length > 500) throw TypeError(`Chart dataset ${t} label must be a bounded string.`);
+			if (!Array.isArray(i.values) || i.values.length > 200) throw RangeError(`Chart dataset ${t} values exceed the 200-value limit.`);
+			let a = i.values.map((e) => {
 				if (typeof e != `number` || !Number.isFinite(e) || Math.abs(e) > 1e15) throw TypeError(`Chart dataset ${t} contains an invalid finite number.`);
 				return e;
 			});
-			if (i.length !== n.length) throw RangeError(`Chart dataset ${t} must have one value per label.`);
+			if (a.length !== r.length) throw RangeError(`Chart dataset ${t} must have one value per label.`);
 			return {
-				label: r.label,
-				values: i
+				label: i.label,
+				values: a
 			};
 		}),
-		labels: n,
+		labels: r,
 		type: t.type
 	};
 	if (t.title !== void 0) {
@@ -12291,47 +12670,47 @@ function parseStudioChartSpec(e) {
 	return i;
 }
 function parseStudioDrawingDocument(e) {
-	let t = d$2(e, [
+	let t = exactRecord(e, [
 		`alt`,
 		`height`,
 		`strokes`,
 		`width`
-	], `Drawing`), n = p$2(t.width, 1, 4096, `Drawing width`), r = p$2(t.height, 1, 4096, `Drawing height`);
+	], `Drawing`), i = integer(t.width, 1, 4096, `Drawing width`), a = integer(t.height, 1, 4096, `Drawing height`);
 	if (typeof t.alt != `string` || t.alt.length < 1 || t.alt.length > 5e3) throw TypeError(`Drawing alternative text must contain between 1 and 5000 characters.`);
 	if (!Array.isArray(t.strokes) || t.strokes.length > 5e3) throw RangeError(`Drawing strokes exceed the 5000-stroke limit.`);
-	let i = t.strokes.map((e, t) => {
-		let i = d$2(e, [
+	let o = t.strokes.map((e, t) => {
+		let r = exactRecord(e, [
 			`color`,
 			`points`,
 			`width`
 		], `Drawing stroke ${t}`);
-		if (typeof i.color != `string` || !o$2.test(i.color)) throw TypeError(`Drawing stroke ${t} uses an invalid color token.`);
-		if (typeof i.width != `number` || !Number.isFinite(i.width) || i.width < .25 || i.width > 64) throw RangeError(`Drawing stroke ${t} width is outside 0.25 through 64.`);
-		if (!Array.isArray(i.points) || i.points.length < 1 || i.points.length > 1e4) throw RangeError(`Drawing stroke ${t} must contain 1 through 10000 points.`);
-		let a = i.points.map((e, t) => {
-			let i = d$2(e, [`x`, `y`], `Drawing point ${t}`);
+		if (typeof r.color != `string` || !u$1.test(r.color)) throw TypeError(`Drawing stroke ${t} uses an invalid color token.`);
+		if (typeof r.width != `number` || !Number.isFinite(r.width) || r.width < .25 || r.width > 64) throw RangeError(`Drawing stroke ${t} width is outside 0.25 through 64.`);
+		if (!Array.isArray(r.points) || r.points.length < 1 || r.points.length > 1e4) throw RangeError(`Drawing stroke ${t} must contain 1 through 10000 points.`);
+		let o = r.points.map((e, t) => {
+			let r = exactRecord(e, [`x`, `y`], `Drawing point ${t}`);
 			return {
-				x: m$1(i.x, n, `Drawing point ${t} x`),
-				y: m$1(i.y, r, `Drawing point ${t} y`)
+				x: g$1(r.x, i, `Drawing point ${t} x`),
+				y: g$1(r.y, a, `Drawing point ${t} y`)
 			};
 		});
 		return {
-			color: i.color,
-			points: a,
-			width: i.width
+			color: r.color,
+			points: o,
+			width: r.width
 		};
 	});
 	return {
 		alt: t.alt,
-		height: r,
-		strokes: i,
-		width: n
+		height: a,
+		strokes: o,
+		width: i
 	};
 }
 function parseStudioMoneyValue(e) {
-	let t = d$2(e, [`amount`, `currency`], `Money`);
-	if (typeof t.amount != `string` || !i$1.test(t.amount)) throw TypeError(`Money amount must be a canonical decimal string with at most six places.`);
-	if (typeof t.currency != `string` || !a$1.test(t.currency)) throw TypeError(`Money currency must be an uppercase ISO-style three-letter code.`);
+	let t = exactRecord(e, [`amount`, `currency`], `Money`);
+	if (typeof t.amount != `string` || !c$1.test(t.amount)) throw TypeError(`Money amount must be a canonical decimal string with at most six places.`);
+	if (typeof t.currency != `string` || !l$1.test(t.currency)) throw TypeError(`Money currency must be an uppercase ISO-style three-letter code.`);
 	return {
 		amount: t.amount,
 		currency: t.currency
@@ -12358,7 +12737,7 @@ var STUDIO_FONTS = Object.freeze([
 	`tahoma`,
 	`garamond`
 ]);
-var s$1 = [
+var d$2 = [
 	`none`,
 	`underline`,
 	`line-through`,
@@ -12366,67 +12745,59 @@ var s$1 = [
 	`line`,
 	`bullet`
 ];
-var c$1 = [
+var f$2 = [
 	`default`,
 	`secondary`,
 	`tertiary`
 ];
-var l$1 = /^#[0-9A-Fa-f]{6}$/u;
+var p$2 = /^#[0-9A-Fa-f]{6}$/u;
 function parseStudioTypography(e) {
-	let t = d$2(e, [`body`, `heading`], `Typography`), n = {};
-	return t.body !== void 0 && (n.body = u$2(t.body)), t.heading !== void 0 && (n.heading = u$2(t.heading)), n;
+	let t = exactRecord(e, [`body`, `heading`], `Typography`), r = {};
+	return t.body !== void 0 && (r.body = m$1(t.body)), t.heading !== void 0 && (r.heading = m$1(t.heading)), r;
 }
-function u$2(e) {
-	let t = d$2(e, [
+function m$1(e) {
+	let t = exactRecord(e, [
 		`color`,
 		`decoration`,
 		`font`,
 		`style`,
 		`weight`
-	], `Text style`), { color: n } = t;
-	if (n !== void 0 && (typeof n != `string` || !(l$1.test(n) || c$1.some((e) => e === n)))) throw TypeError(`Expected an RGB color or a named site role.`);
-	let r = h$1(t.decoration, [...s$1, ...c$1], `decoration`), i = h$1(t.font, [...STUDIO_FONTS, ...c$1], `font`), a = h$1(t.style, [`normal`, `italic`], `style`), o = h$1(t.weight, [
+	], `Text style`), { color: r } = t;
+	if (r !== void 0 && (typeof r != `string` || !(p$2.test(r) || f$2.some((e) => e === r)))) throw TypeError(`Expected an RGB color or a named site role.`);
+	let a = optionalEnum(t.decoration, [...d$2, ...f$2], `decoration`), o = optionalEnum(t.font, [...STUDIO_FONTS, ...f$2], `font`), s = optionalEnum(t.style, [`normal`, `italic`], `style`), c = optionalEnum(t.weight, [
 		`regular`,
 		`medium`,
 		`bold`
 	], `weight`);
 	return {
-		...n === void 0 ? {} : { color: n },
-		...r === void 0 ? {} : { decoration: r },
-		...i === void 0 ? {} : { font: i },
-		...a === void 0 ? {} : { style: a },
-		...o === void 0 ? {} : { weight: o }
+		...r === void 0 ? {} : { color: r },
+		...a === void 0 ? {} : { decoration: a },
+		...o === void 0 ? {} : { font: o },
+		...s === void 0 ? {} : { style: s },
+		...c === void 0 ? {} : { weight: c }
 	};
 }
-function parseStudioMotion(e) {
-	let t = d$2(e, [
-		`delay`,
-		`direction`,
-		`distance`,
-		`duration`,
-		`easing`
-	], `Motion`), n = h$1(t.direction, [
-		`down`,
-		`left`,
-		`right`,
-		`up`
-	], `direction`), r = h$1(t.easing, [
-		`linear`,
-		`ease`,
-		`ease-in`,
-		`ease-out`,
-		`ease-in-out`
-	], `easing`);
-	return {
-		...t.delay === void 0 ? {} : { delay: p$2(t.delay, 0, 5e3, `Delay`) },
-		...n === void 0 ? {} : { direction: n },
-		...t.distance === void 0 ? {} : { distance: p$2(t.distance, 1, 150, `Distance`) },
-		...t.duration === void 0 ? {} : { duration: p$2(t.duration, 100, 5e3, `Duration`) },
-		...r === void 0 ? {} : { easing: r }
-	};
+function parseStudioTracks(e) {
+	let t = [
+		`compact`,
+		`medium`,
+		`expanded`
+	], i = exactRecord(e, t, `Tracks`), a = {};
+	for (let e of t) {
+		if (!Object.hasOwn(i, e)) continue;
+		let { widths: t, reverse: o } = exactRecord(i[e], [`widths`, `reverse`], `Track plan`);
+		if (!Array.isArray(t) || !t.length || t.length > 12) throw RangeError(`A row requires 1–12 tracks.`);
+		if (o !== void 0 && typeof o != `boolean`) throw TypeError(`Track reversal must be boolean.`);
+		a[e] = {
+			widths: Array.from(t, (e) => typeof e == `number` && e < 0 ? integer(e, -960, -64, `Fixed width`) : integer(e, 1, 100, `Share`)),
+			...o === void 0 ? {} : { reverse: o }
+		};
+	}
+	if (!Object.keys(a).length) throw RangeError(`Tracks require a viewport.`);
+	return a;
 }
 function parseStudioPresentationIntent(e) {
-	let t = d$2(e, [
+	let t = exactRecord(e, [
 		`align`,
 		`animation`,
 		`height`,
@@ -12439,310 +12810,294 @@ function parseStudioPresentationIntent(e) {
 		`scrolling`,
 		`visibility`,
 		`width`
-	], `Presentation intent`), n = h$1(t.align, [
+	], `Presentation intent`), r = optionalEnum(t.align, [
 		`center`,
 		`end`,
 		`start`,
 		`stretch`
-	], `align`), r = h$1(t.animation, [
+	], `align`), a = optionalEnum(t.animation, [
 		`fade`,
 		`none`,
 		`parallax`,
 		`scale`,
 		`slide`
-	], `animation`), i = h$1(t.height, [
+	], `animation`), o = optionalEnum(t.height, [
 		`auto`,
 		`content`,
 		`full`,
 		`viewport`
-	], `height`), a;
+	], `height`), s;
 	if (t.inverse !== void 0) {
 		if (typeof t.inverse != `boolean`) throw TypeError(`inverse must be a boolean.`);
-		a = t.inverse;
+		s = t.inverse;
 	}
-	let o = h$1(t.margin, [
+	let c = optionalEnum(t.margin, [
 		`comfortable`,
 		`compact`,
 		`none`,
 		`spacious`
-	], `margin`), s = h$1(t.marker, [
+	], `margin`), l = optionalEnum(t.marker, [
 		`check`,
 		`decimal`,
 		`disc`,
 		`none`
-	], `marker`), c = h$1(t.padding, [
+	], `marker`), u = optionalEnum(t.padding, [
 		`comfortable`,
 		`compact`,
 		`none`,
 		`spacious`
-	], `padding`), l = h$1(t.position, [
+	], `padding`), d = optionalEnum(t.position, [
 		`flow`,
 		`relative`,
 		`sticky`
-	], `position`), u = h$1(t.print, [
+	], `position`), f = optionalEnum(t.print, [
 		`hide`,
 		`only`,
 		`show`
-	], `print`), f = h$1(t.scrolling, [
+	], `print`), p = optionalEnum(t.scrolling, [
 		`auto`,
 		`clip`,
 		`snap`,
 		`visible`
-	], `scrolling`), p = h$1(t.width, [
+	], `scrolling`), m = optionalEnum(t.width, [
 		`auto`,
 		`content`,
 		`full`
-	], `width`), m;
+	], `width`), h;
 	if (t.visibility !== void 0) {
-		let e = d$2(t.visibility, [
+		let e = exactRecord(t.visibility, [
 			`compact`,
 			`expanded`,
 			`medium`
-		], `Presentation visibility`), n = h$1(e.compact, [`hidden`, `visible`], `compact visibility`), r = h$1(e.expanded, [`hidden`, `visible`], `expanded visibility`), i = h$1(e.medium, [`hidden`, `visible`], `medium visibility`);
-		m = {
-			...n === void 0 ? {} : { compact: n },
-			...r === void 0 ? {} : { expanded: r },
-			...i === void 0 ? {} : { medium: i }
+		], `Presentation visibility`), r = optionalEnum(e.compact, [`hidden`, `visible`], `compact visibility`), a = optionalEnum(e.expanded, [`hidden`, `visible`], `expanded visibility`), o = optionalEnum(e.medium, [`hidden`, `visible`], `medium visibility`);
+		h = {
+			...r === void 0 ? {} : { compact: r },
+			...a === void 0 ? {} : { expanded: a },
+			...o === void 0 ? {} : { medium: o }
 		};
 	}
 	return {
-		...n === void 0 ? {} : { align: n },
-		...r === void 0 ? {} : { animation: r },
-		...i === void 0 ? {} : { height: i },
-		...a === void 0 ? {} : { inverse: a },
-		...o === void 0 ? {} : { margin: o },
-		...s === void 0 ? {} : { marker: s },
-		...c === void 0 ? {} : { padding: c },
-		...l === void 0 ? {} : { position: l },
-		...u === void 0 ? {} : { print: u },
-		...f === void 0 ? {} : { scrolling: f },
-		...m === void 0 ? {} : { visibility: m },
-		...p === void 0 ? {} : { width: p }
+		...r === void 0 ? {} : { align: r },
+		...a === void 0 ? {} : { animation: a },
+		...o === void 0 ? {} : { height: o },
+		...s === void 0 ? {} : { inverse: s },
+		...c === void 0 ? {} : { margin: c },
+		...l === void 0 ? {} : { marker: l },
+		...u === void 0 ? {} : { padding: u },
+		...d === void 0 ? {} : { position: d },
+		...f === void 0 ? {} : { print: f },
+		...p === void 0 ? {} : { scrolling: p },
+		...h === void 0 ? {} : { visibility: h },
+		...m === void 0 ? {} : { width: m }
 	};
 }
 function parseStudioTableDocument(e) {
-	let t = d$2(e, [
+	let t = exactRecord(e, [
 		`caption`,
 		`columns`,
 		`rows`
-	], `Table`), n = f$2(t.columns, 50, 500, `Table columns`);
-	if (n.length === 0) throw RangeError(`Table must declare at least one column.`);
+	], `Table`), r = h$1(t.columns, 50, 500, `Table columns`);
+	if (r.length === 0) throw RangeError(`Table must declare at least one column.`);
 	if (!Array.isArray(t.rows) || t.rows.length > 1e3) throw RangeError(`Table rows exceed the 1000-row limit.`);
-	let r = t.rows.map((e, t) => {
-		let r = f$2(e, 50, 5e3, `Table row ${t}`);
-		if (r.length !== n.length) throw RangeError(`Table row ${t} must contain one cell per column.`);
-		return r;
-	}), i;
+	let i = t.rows.map((e, t) => {
+		let n = h$1(e, 50, 5e3, `Table row ${t}`);
+		if (n.length !== r.length) throw RangeError(`Table row ${t} must contain one cell per column.`);
+		return n;
+	}), a;
 	if (t.caption !== void 0) {
 		if (typeof t.caption != `string` || t.caption.length > 500) throw TypeError(`Table caption must be a bounded string.`);
-		i = t.caption;
+		a = t.caption;
 	}
 	return {
-		...i === void 0 ? {} : { caption: i },
-		columns: n,
-		rows: r
+		...a === void 0 ? {} : { caption: a },
+		columns: r,
+		rows: i
 	};
 }
-function d$2(e, t, n) {
-	if (typeof e != `object` || !e || Array.isArray(e) || Object.getPrototypeOf(e) !== Object.prototype) throw TypeError(`${n} must be a plain JSON object.`);
-	let r = e, i = new Set(t), a = Object.keys(r).find((e) => !i.has(e));
-	if (a !== void 0) throw TypeError(`${n} contains unknown member ${a}.`);
-	return r;
-}
-function f$2(e, t, n, r) {
+function h$1(e, t, n, r) {
 	if (!Array.isArray(e) || e.length > t) throw RangeError(`${r} exceed their item limit.`);
 	return e.map((e) => {
 		if (typeof e != `string` || e.length > n) throw TypeError(`${r} must be bounded strings.`);
 		return e;
 	});
 }
-function p$2(e, t, n, r) {
-	if (typeof e != `number` || !Number.isInteger(e) || e < t || e > n) throw RangeError(`${r} must be an integer from ${t} through ${n}.`);
-	return e;
-}
-function m$1(e, t, n) {
+function g$1(e, t, n) {
 	if (typeof e != `number` || !Number.isFinite(e) || e < 0 || e > t) throw RangeError(`${n} must be a finite coordinate inside the drawing bounds.`);
 	return e;
 }
-function h$1(e, t, n) {
-	if (e !== void 0) {
-		if (typeof e != `string` || !t.some((t) => t === e)) throw TypeError(`${n} is not an allowed presentation value.`);
-		return e;
-	}
-}
-function g$1(e) {
+function _$1(e) {
 	let t = Object.keys(e);
-	return (n) => {
-		let r = d$2(n, t, `Site style`), i = {};
-		for (let t of Object.keys(r)) i[t] = e[t](r[t]);
+	return (r) => {
+		let i = exactRecord(r, t, `Site style`), a = {};
+		for (let t of Object.keys(i)) a[t] = e[t](i[t]);
+		return a;
+	};
+}
+function v$1(e, t, n = !1) {
+	return (i) => {
+		if (!n) return integer(i, e, t, `Site style`);
+		if (typeof i != `number` || !Number.isFinite(i) || i < e || i > t) throw RangeError(`Site value must be between ${e} and ${t}.`);
 		return i;
 	};
 }
-function _$1(e, t, n = !1) {
-	return (r) => {
-		if (!n) return p$2(r, e, t, `Site style`);
-		if (typeof r != `number` || !Number.isFinite(r) || r < e || r > t) throw RangeError(`Site value must be between ${e} and ${t}.`);
-		return r;
-	};
-}
-function v$1(e) {
+function y$1(e) {
 	return (t) => {
-		let n = h$1(t, e, `Site style`);
+		let n = optionalEnum(t, e, `Site style`);
 		if (n === void 0) throw TypeError(`Missing site choice.`);
 		return n;
 	};
 }
-function y$1(e) {
-	if (typeof e != `string` || !l$1.test(e)) throw TypeError(`Invalid RGB color.`);
+function b$1(e) {
+	if (typeof e != `string` || !p$2.test(e)) throw TypeError(`Invalid RGB color.`);
 	return e;
 }
-var b$1 = g$1({
-	color: y$1,
-	font: v$1(STUDIO_FONTS),
-	decoration: v$1(s$1)
+var x$1 = _$1({
+	color: b$1,
+	font: y$1(STUDIO_FONTS),
+	decoration: y$1(d$2)
 });
-var x$1 = _$1(8, 256);
-var S$1 = g$1({
-	default: b$1,
-	secondary: b$1,
-	tertiary: b$1,
-	size: x$1,
-	mobileSize: x$1,
-	tabletSize: x$1,
-	weight: v$1([
+var S$1 = v$1(8, 256);
+var C$1 = _$1({
+	default: x$1,
+	secondary: x$1,
+	tertiary: x$1,
+	size: S$1,
+	mobileSize: S$1,
+	tabletSize: S$1,
+	weight: y$1([
 		`regular`,
 		`medium`,
 		`bold`
 	]),
-	style: v$1([`italic`, `normal`]),
-	lineHeight: _$1(.8, 4, !0),
-	letterSpacing: _$1(-5, 30, !0),
-	ruleColor: y$1,
-	ruleWidth: _$1(1, 16),
-	ruleGap: _$1(0, 100),
-	ruleLength: _$1(1, 100)
+	style: y$1([`italic`, `normal`]),
+	lineHeight: v$1(.8, 4, !0),
+	letterSpacing: v$1(-5, 30, !0),
+	ruleColor: b$1,
+	ruleWidth: v$1(1, 16),
+	ruleGap: v$1(0, 100),
+	ruleLength: v$1(1, 100)
 });
-var C$1 = g$1({
-	color: y$1,
-	background: y$1,
-	radius: _$1(0, 100),
-	borderColor: y$1,
-	borderWidth: _$1(0, 12),
-	borderStyle: v$1([
+var w$1 = _$1({
+	color: b$1,
+	background: b$1,
+	radius: v$1(0, 100),
+	borderColor: b$1,
+	borderWidth: v$1(0, 12),
+	borderStyle: y$1([
 		`solid`,
 		`dashed`,
 		`dotted`
 	]),
-	transform: v$1([
+	transform: y$1([
 		`none`,
 		`uppercase`,
 		`lowercase`,
 		`capitalize`
 	]),
-	align: v$1([
+	align: y$1([
 		`start`,
 		`center`,
 		`end`
 	]),
-	letterSpacing: _$1(-5, 30, !0),
-	shadow: v$1([
+	letterSpacing: v$1(-5, 30, !0),
+	shadow: y$1([
 		`none`,
 		`soft`,
 		`strong`
 	]),
-	padding: _$1(0, 128)
+	padding: v$1(0, 128)
 });
-function w$1(e, t = !1) {
+function T$1(e, t = !1) {
 	if (typeof e != `string` || t && !e || e.length > 1e3 || Array.from(e).length > (t ? 120 : 500) || /[^ -~\u0080-\u{10ffff}]|[<>]/u.test(e)) throw TypeError(`Expected a bounded plain text label.`);
 	return e;
 }
-var T$1 = /^(?:https:\/\/[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]{1,5})?(?:[/?#]|$)|\/(?!\/)|#)[^\s\\<>"']*$/u;
-function E$1(e) {
-	if (typeof e != `string` || e.length > 4096 || Array.from(e).length > 2048 || /[^ -~\u0080-\u{10ffff}]/u.test(e) || !T$1.test(e)) throw TypeError(`Expected a secure address, site path or fragment.`);
+var E$1 = /^(?:https:\/\/[a-zA-Z0-9](?:[a-zA-Z0-9.-]*[a-zA-Z0-9])?(?::[0-9]{1,5})?(?:[/?#]|$)|\/(?!\/)|#)[^\s\\<>"']*$/u;
+function D$1(e) {
+	if (typeof e != `string` || e.length > 4096 || Array.from(e).length > 2048 || /[^ -~\u0080-\u{10ffff}]/u.test(e) || !E$1.test(e)) throw TypeError(`Expected a secure address, site path or fragment.`);
 	return e;
 }
-var D$1 = v$1([
+var O$1 = y$1([
 	`header`,
 	`footer`,
 	`both`
 ]);
-var O$1 = v$1([
+var k$1 = y$1([
 	`heading`,
 	`text`,
 	`link`,
 	`button`,
 	`divider`
 ]);
-var k$1 = g$1({
-	typography: g$1({
-		body: S$1,
-		h1: S$1,
-		h2: S$1,
-		h3: S$1,
-		h4: S$1,
-		h5: S$1,
-		h6: S$1
+var A$1 = _$1({
+	typography: _$1({
+		body: C$1,
+		h1: C$1,
+		h2: C$1,
+		h3: C$1,
+		h4: C$1,
+		h5: C$1,
+		h6: C$1
 	}),
-	background: y$1,
-	link: y$1,
-	button: C$1,
-	card: C$1,
-	form: C$1,
-	navigation: C$1,
-	spacing: _$1(0, 128),
+	background: b$1,
+	link: b$1,
+	button: w$1,
+	card: w$1,
+	form: w$1,
+	navigation: w$1,
+	spacing: v$1(0, 128),
 	motion: parseStudioMotion,
-	header: w$1,
-	footer: w$1,
+	header: T$1,
+	footer: T$1,
 	headerBlocks: parseSiteBlocks,
 	footerBlocks: parseSiteBlocks,
 	menu: function(e) {
 		if (!Array.isArray(e) || e.length > 32) throw RangeError(`A menu can contain at most 32 links.`);
 		return Array.from(e, (e) => {
-			let { label: t, url: n } = d$2(e, [`label`, `url`], `Menu link`);
+			let { label: t, url: r } = exactRecord(e, [`label`, `url`], `Menu link`);
 			return {
-				label: w$1(t, !0),
-				url: E$1(n)
+				label: T$1(t, !0),
+				url: D$1(r)
 			};
 		});
 	},
-	menuPosition: D$1,
-	headerStyle: C$1,
-	footerStyle: C$1,
+	menuPosition: O$1,
+	headerStyle: w$1,
+	footerStyle: w$1,
 	modules: function(e) {
 		if (!Array.isArray(e) || e.length > 32) throw RangeError(`A site can contain at most 32 modules.`);
 		return Array.from(e, (e) => {
-			let t = d$2(e, [
+			let t = exactRecord(e, [
 				`kind`,
 				`position`,
 				`label`,
 				`url`
-			], `Site module`), n = O$1(t.kind), r = D$1(t.position);
-			if (n === `link` || n === `button`) return {
-				kind: n,
-				position: r,
-				label: w$1(t.label, !0),
-				url: E$1(t.url)
+			], `Site module`), r = k$1(t.kind), i = O$1(t.position);
+			if (r === `link` || r === `button`) return {
+				kind: r,
+				position: i,
+				label: T$1(t.label, !0),
+				url: D$1(t.url)
 			};
 			if (Object.hasOwn(t, `url`)) throw TypeError(`Only links and buttons take a URL.`);
-			if (n === `divider`) {
+			if (r === `divider`) {
 				if (Object.hasOwn(t, `label`)) throw TypeError(`A divider has no label.`);
 				return {
-					kind: n,
-					position: r
+					kind: r,
+					position: i
 				};
 			}
 			return {
-				kind: n,
-				position: r,
-				label: w$1(t.label, !0)
+				kind: r,
+				position: i,
+				label: T$1(t.label, !0)
 			};
 		});
 	},
-	mobileMenu: v$1([`collapse`, `wrap`]),
-	contentWidth: _$1(320, 2560)
+	mobileMenu: y$1([`collapse`, `wrap`]),
+	contentWidth: v$1(320, 2560)
 });
 function parseStudioSiteStyle(n) {
-	let r = k$1(n);
+	let r = A$1(n);
 	if ((r.headerBlocks || r.footerBlocks) && utf8ByteLength(canonicalStringify(r, { maximumDepth: 64 })) > 524288) throw RangeError(`Website design exceeds 512 KiB.`);
 	return r;
 }
@@ -12755,15 +13110,15 @@ var StudioCommandError = class extends Error {
 };
 function applyCommand(t, n) {
 	if (n.artifactId !== t.id) throw new StudioCommandError(`node-not-found`, `Command targets ${n.artifactId}, not Blueprint ${t.id}.`);
-	let i = cloneContractValue(t);
-	if (n.type === `studio.command/batch`) for (let e of r$2(n.payload.operations)) applyOperation(i, e);
-	else n.type === `studio.command/apply-pattern` ? h(i, n.payload) : n.type === `studio.command/reset-inherited-property` ? function(e, t) {
-		let { node: n, responsive: r } = g(e, t);
-		w(r, t.property), Object.keys(r).length === 0 && delete n.responsive;
-	}(i, n.payload) : applyOperation(i, n);
-	return i;
+	let r = cloneContractValue(t);
+	if (n.type === `studio.command/batch`) for (let e of i$2(n.payload.operations)) applyOperation(r, e);
+	else n.type === `studio.command/apply-pattern` ? g(r, n.payload) : n.type === `studio.command/reset-inherited-property` ? function(e, t) {
+		let { node: n, responsive: r } = _(e, t);
+		T(r, t.property), Object.keys(r).length === 0 && delete n.responsive;
+	}(r, n.payload) : applyOperation(r, n);
+	return r;
 }
-function r$2(e) {
+function i$2(e) {
 	if (e.length === 0 || e.length > 100) throw new StudioCommandError(`invalid-batch`, `A batch must contain between 1 and 100 operations, not ${e.length}.`);
 	for (let t of e) {
 		let e = t.type;
@@ -12771,39 +13126,39 @@ function r$2(e) {
 	}
 	return e;
 }
-function applyOperation(r, i) {
-	switch (i.type) {
+function applyOperation(i, a) {
+	switch (a.type) {
 		case `studio.command/insert-node`:
 		case `studio.command/restore-node`:
-			p$1(r, i.payload.node), T(x(r, i.payload.destination), i.payload.destination.position, cloneContractValue(i.payload.node));
+			m(i, a.payload.node), E(S(i, a.payload.destination), a.payload.destination.position, cloneContractValue(a.payload.node));
 			break;
 		case `studio.command/remove-node`: {
-			let e = E(r.roots, i.payload.nodeId);
-			if (e === void 0) throw D(i.payload.nodeId);
-			e.collection.splice(e.index, 1), _(r, e);
+			let e = D(i.roots, a.payload.nodeId);
+			if (e === void 0) throw O(a.payload.nodeId);
+			e.collection.splice(e.index, 1), v(i, e);
 			break;
 		}
 		case `studio.command/move-node`: {
-			let e = E(r.roots, i.payload.nodeId);
-			if (e === void 0) throw D(i.payload.nodeId);
-			let t = i.payload.destination.parentNodeId;
-			if (t === i.payload.nodeId || t !== void 0 && E([e.node], t) !== void 0) throw new StudioCommandError(`illegal-move`, `A node cannot be moved into itself.`);
+			let e = D(i.roots, a.payload.nodeId);
+			if (e === void 0) throw O(a.payload.nodeId);
+			let t = a.payload.destination.parentNodeId;
+			if (t === a.payload.nodeId || t !== void 0 && D([e.node], t) !== void 0) throw new StudioCommandError(`illegal-move`, `A node cannot be moved into itself.`);
 			let [n] = e.collection.splice(e.index, 1);
-			if (n === void 0) throw D(i.payload.nodeId);
-			_(r, e), T(x(r, i.payload.destination), i.payload.destination.position, n);
+			if (n === void 0) throw O(a.payload.nodeId);
+			v(i, e), E(S(i, a.payload.destination), a.payload.destination.position, n);
 			break;
 		}
 		case `studio.command/duplicate-node`: {
-			let t = E(r.roots, i.payload.nodeId);
-			if (t === void 0) throw D(i.payload.nodeId);
-			let n = u$1(r, t.node, i.payload.idMap), a = m(cloneContractValue(t.node), n);
-			i.payload.destination === void 0 ? T(t.collection, t.index + 1, a) : T(x(r, i.payload.destination), i.payload.destination.position, a);
+			let t = D(i.roots, a.payload.nodeId);
+			if (t === void 0) throw O(a.payload.nodeId);
+			let n = d$1(i, t.node, a.payload.idMap), r = h(cloneContractValue(t.node), n);
+			a.payload.destination === void 0 ? E(t.collection, t.index + 1, r) : E(S(i, a.payload.destination), a.payload.destination.position, r);
 			break;
 		}
 		case `studio.command/reorder-children`: {
-			let e = y(r, i.payload.parentNodeId, i.payload.slot);
-			if (!v(e.map((e) => e.id), i.payload.order)) throw new StudioCommandError(`invalid-order`, `The requested order is not a permutation of the current children.`);
-			let t = new Map(e.map((e) => [e.id, e])), n = i.payload.order.map((e) => {
+			let e = b(i, a.payload.parentNodeId, a.payload.slot);
+			if (!y(e.map((e) => e.id), a.payload.order)) throw new StudioCommandError(`invalid-order`, `The requested order is not a permutation of the current children.`);
+			let t = new Map(e.map((e) => [e.id, e])), n = a.payload.order.map((e) => {
 				let n = t.get(e);
 				if (n === void 0) throw new StudioCommandError(`invalid-order`, `The requested order is not a permutation of the current children.`);
 				return n;
@@ -12812,102 +13167,109 @@ function applyOperation(r, i) {
 			break;
 		}
 		case `studio.command/set-property`: {
-			let t = E(r.roots, i.payload.nodeId);
-			if (t === void 0) throw D(i.payload.nodeId);
-			if (i.payload.viewport === void 0) C(t.node.properties, i.payload.property, cloneContractValue(i.payload.value));
+			let t = D(i.roots, a.payload.nodeId);
+			if (t === void 0) throw O(a.payload.nodeId);
+			if (a.payload.viewport === void 0) w(t.node.properties, a.payload.property, cloneContractValue(a.payload.value));
 			else {
-				let n = t.node.responsive ??= {}, r = S(n, i.payload.property);
-				r === void 0 && (r = {}, C(n, i.payload.property, r)), C(r, i.payload.viewport, cloneContractValue(i.payload.value));
+				let n = t.node.responsive ??= {}, r = C(n, a.payload.property);
+				r === void 0 && (r = {}, w(n, a.payload.property, r)), w(r, a.payload.viewport, cloneContractValue(a.payload.value));
 			}
 			break;
 		}
 		case `studio.command/unset-property`: {
-			let e = E(r.roots, i.payload.nodeId);
-			if (e === void 0) throw D(i.payload.nodeId);
-			if (i.payload.viewport === void 0) {
-				if (S(e.node.properties, i.payload.property) === void 0) throw O(i.payload.nodeId, i.payload.property);
-				w(e.node.properties, i.payload.property);
+			let e = D(i.roots, a.payload.nodeId);
+			if (e === void 0) throw O(a.payload.nodeId);
+			if (a.payload.viewport === void 0) {
+				if (C(e.node.properties, a.payload.property) === void 0) throw k(a.payload.nodeId, a.payload.property);
+				T(e.node.properties, a.payload.property);
 			} else {
-				let t = e.node.responsive, n = t === void 0 ? void 0 : S(t, i.payload.property);
-				if (t === void 0 || n === void 0 || S(n, i.payload.viewport) === void 0) throw O(i.payload.nodeId, i.payload.property, i.payload.viewport);
-				w(n, i.payload.viewport), Object.keys(n).length === 0 && w(t, i.payload.property), Object.keys(t).length === 0 && delete e.node.responsive;
+				let t = e.node.responsive, n = t === void 0 ? void 0 : C(t, a.payload.property);
+				if (t === void 0 || n === void 0 || C(n, a.payload.viewport) === void 0) throw k(a.payload.nodeId, a.payload.property, a.payload.viewport);
+				T(n, a.payload.viewport), Object.keys(n).length === 0 && T(t, a.payload.property), Object.keys(t).length === 0 && delete e.node.responsive;
 			}
 			break;
 		}
 		case `studio.command/set-motion`: {
-			let { nodeId: e, motion: n } = i.payload, a = E(r.roots, e);
-			if (a === void 0) throw D(e);
-			n === void 0 ? delete a.node.motion : a.node.motion = parseStudioMotion(n);
+			let { nodeId: e, motion: t } = a.payload, r = D(i.roots, e);
+			if (r === void 0) throw O(e);
+			t === void 0 ? delete r.node.motion : r.node.motion = parseStudioMotion(t);
+			break;
+		}
+		case `studio.command/set-tracks`: {
+			let { nodeId: e, tracks: n } = a.payload, r = D(i.roots, e);
+			if (r === void 0) throw O(e);
+			if (r.node.type !== `studio.core/columns`) throw new StudioCommandError(`unsupported-command`, `Tracks require a Columns block.`);
+			n === void 0 ? delete r.node.tracks : r.node.tracks = parseStudioTracks(n);
 			break;
 		}
 		case `studio.command/set-page-typography`: {
-			let { typography: e } = i.payload;
-			e === void 0 ? delete r.typography : r.typography = parseStudioTypography(e);
+			let { typography: e } = a.payload;
+			e === void 0 ? delete i.typography : i.typography = parseStudioTypography(e);
 			break;
 		}
 		case `studio.command/set-typography`: {
-			let { nodeId: e, typography: t } = i.payload, a = E(r.roots, e);
-			if (a === void 0) throw D(e);
-			t === void 0 ? delete a.node.typography : a.node.typography = parseStudioTypography(t);
+			let { nodeId: e, typography: t } = a.payload, n = D(i.roots, e);
+			if (n === void 0) throw O(e);
+			t === void 0 ? delete n.node.typography : n.node.typography = parseStudioTypography(t);
 			break;
 		}
 		case `studio.command/set-size-role`: {
-			let e = E(r.roots, i.payload.nodeId);
-			if (e === void 0) throw D(i.payload.nodeId);
-			if (i.payload.viewport === void 0) C(e.node.sizeRoles ??= {}, i.payload.axis, i.payload.role);
+			let e = D(i.roots, a.payload.nodeId);
+			if (e === void 0) throw O(a.payload.nodeId);
+			if (a.payload.viewport === void 0) w(e.node.sizeRoles ??= {}, a.payload.axis, a.payload.role);
 			else {
-				let t = e.node.responsiveSizeRoles ??= {}, n = S(t, i.payload.axis);
-				n === void 0 && (n = {}, C(t, i.payload.axis, n)), C(n, i.payload.viewport, i.payload.role);
+				let t = e.node.responsiveSizeRoles ??= {}, n = C(t, a.payload.axis);
+				n === void 0 && (n = {}, w(t, a.payload.axis, n)), w(n, a.payload.viewport, a.payload.role);
 			}
 			break;
 		}
 		case `studio.command/unset-size-role`: {
-			let e = E(r.roots, i.payload.nodeId);
-			if (e === void 0) throw D(i.payload.nodeId);
-			if (i.payload.viewport === void 0) {
+			let e = D(i.roots, a.payload.nodeId);
+			if (e === void 0) throw O(a.payload.nodeId);
+			if (a.payload.viewport === void 0) {
 				let t = e.node.sizeRoles;
-				if (t === void 0 || S(t, i.payload.axis) === void 0) throw k(i.payload.nodeId, i.payload.axis);
-				w(t, i.payload.axis), Object.keys(t).length === 0 && delete e.node.sizeRoles;
+				if (t === void 0 || C(t, a.payload.axis) === void 0) throw A(a.payload.nodeId, a.payload.axis);
+				T(t, a.payload.axis), Object.keys(t).length === 0 && delete e.node.sizeRoles;
 			} else {
-				let t = e.node.responsiveSizeRoles, n = t === void 0 ? void 0 : S(t, i.payload.axis);
-				if (t === void 0 || n === void 0 || S(n, i.payload.viewport) === void 0) throw k(i.payload.nodeId, i.payload.axis, i.payload.viewport);
-				w(n, i.payload.viewport), Object.keys(n).length === 0 && w(t, i.payload.axis), Object.keys(t).length === 0 && delete e.node.responsiveSizeRoles;
+				let t = e.node.responsiveSizeRoles, n = t === void 0 ? void 0 : C(t, a.payload.axis);
+				if (t === void 0 || n === void 0 || C(n, a.payload.viewport) === void 0) throw A(a.payload.nodeId, a.payload.axis, a.payload.viewport);
+				T(n, a.payload.viewport), Object.keys(n).length === 0 && T(t, a.payload.axis), Object.keys(t).length === 0 && delete e.node.responsiveSizeRoles;
 			}
 			break;
 		}
 		case `studio.command/set-binding`: {
-			let t = E(r.roots, i.payload.nodeId);
-			if (t === void 0) throw D(i.payload.nodeId);
-			C(t.node.bindings, i.payload.port, cloneContractValue(i.payload.binding));
+			let t = D(i.roots, a.payload.nodeId);
+			if (t === void 0) throw O(a.payload.nodeId);
+			w(t.node.bindings, a.payload.port, cloneContractValue(a.payload.binding));
 			break;
 		}
 		case `studio.command/remove-binding`: {
-			let e = E(r.roots, i.payload.nodeId);
-			if (e === void 0) throw D(i.payload.nodeId);
-			if (S(e.node.bindings, i.payload.port) === void 0) throw A(i.payload.nodeId, i.payload.port);
-			w(e.node.bindings, i.payload.port);
+			let e = D(i.roots, a.payload.nodeId);
+			if (e === void 0) throw O(a.payload.nodeId);
+			if (C(e.node.bindings, a.payload.port) === void 0) throw j(a.payload.nodeId, a.payload.port);
+			T(e.node.bindings, a.payload.port);
 			break;
 		}
-		default: b(i);
+		default: x(a);
 	}
 }
-function u$1(e, t, n) {
-	let r = f$1(t), i = /* @__PURE__ */ new Map();
+function d$1(e, t, n) {
+	let r = p$1(t), i = /* @__PURE__ */ new Map();
 	for (let [e, t] of Object.entries(n)) i.set(e, t);
-	if (i.size !== r.size) throw d$1();
+	if (i.size !== r.size) throw f$1();
 	let a = /* @__PURE__ */ new Set();
 	for (let t of r) {
 		let n = i.get(t);
-		if (n === void 0) throw d$1();
+		if (n === void 0) throw f$1();
 		if (a.has(n)) throw new StudioCommandError(`invalid-id-map`, `The identifier map assigns ${n} more than once.`);
-		if (a.add(n), E(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
+		if (a.add(n), D(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 	}
 	return i;
 }
-function d$1() {
+function f$1() {
 	return new StudioCommandError(`invalid-id-map`, `The identifier map must remap every node of the duplicated subtree exactly once.`);
 }
-function f$1(e) {
+function p$1(e) {
 	let t = /* @__PURE__ */ new Set(), n = [e];
 	for (; n.length > 0;) {
 		let e = n.pop();
@@ -12917,48 +13279,48 @@ function f$1(e) {
 	}
 	return t;
 }
-function p$1(e, t) {
-	for (let n of f$1(t)) if (E(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
-}
 function m(e, t) {
+	for (let n of p$1(t)) if (D(e.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
+}
+function h(e, t) {
 	let n = [e];
 	for (; n.length > 0;) {
 		let e = n.pop();
 		if (e === void 0) break;
 		let r = t.get(e.id);
-		if (r === void 0) throw d$1();
+		if (r === void 0) throw f$1();
 		e.id = r;
 		for (let t of Object.values(e.slots)) n.push(...t);
 	}
 	return e;
 }
-function h(t, n) {
+function g(t, n) {
 	let r = /* @__PURE__ */ new Set();
-	for (let e of n.nodes) for (let t of f$1(e)) r.add(t);
+	for (let e of n.nodes) for (let t of p$1(e)) r.add(t);
 	let i = /* @__PURE__ */ new Map();
 	for (let [e, t] of Object.entries(n.idMap)) i.set(e, t);
-	if (i.size !== r.size) throw d$1();
+	if (i.size !== r.size) throw f$1();
 	let a = /* @__PURE__ */ new Set();
 	for (let e of r) {
 		let n = i.get(e);
-		if (n === void 0) throw d$1();
+		if (n === void 0) throw f$1();
 		if (a.has(n)) throw new StudioCommandError(`invalid-id-map`, `The identifier map assigns ${n} more than once.`);
-		if (a.add(n), E(t.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
+		if (a.add(n), D(t.roots, n) !== void 0) throw new StudioCommandError(`duplicate-node`, `Node identifier ${n} is already present.`);
 	}
-	let o = x(t, n.destination);
+	let o = S(t, n.destination);
 	for (let [t, r] of n.nodes.entries()) {
-		let a = m(cloneContractValue(r), i);
-		C(a.extensions ??= {}, `studio.pattern/source`, {
+		let a = h(cloneContractValue(r), i);
+		w(a.extensions ??= {}, `studio.pattern/source`, {
 			id: n.pattern.id,
 			revision: n.pattern.revision,
 			version: n.pattern.version
-		}), T(o, n.destination.position + t, a);
+		}), E(o, n.destination.position + t, a);
 	}
 }
-function g(e, t) {
-	let n = E(e.roots, t.nodeId);
-	if (n === void 0) throw D(t.nodeId);
-	let r = n.node.responsive, i = r === void 0 ? void 0 : S(r, t.property);
+function _(e, t) {
+	let n = D(e.roots, t.nodeId);
+	if (n === void 0) throw O(t.nodeId);
+	let r = n.node.responsive, i = r === void 0 ? void 0 : C(r, t.property);
 	if (r === void 0 || i === void 0 || Object.keys(i).length === 0) throw new StudioCommandError(`property-not-found`, `Property ${t.property} has no responsive overrides on node ${t.nodeId}.`);
 	return {
 		node: n.node,
@@ -12966,12 +13328,12 @@ function g(e, t) {
 		values: i
 	};
 }
-function _(e, t) {
-	if (t.collection.length > 0 || t.parentNodeId === void 0 || t.slot === void 0) return;
-	let n = E(e.roots, t.parentNodeId)?.node;
-	n !== void 0 && S(n.slots, t.slot) === t.collection && w(n.slots, t.slot);
-}
 function v(e, t) {
+	if (t.collection.length > 0 || t.parentNodeId === void 0 || t.slot === void 0) return;
+	let n = D(e.roots, t.parentNodeId)?.node;
+	n !== void 0 && C(n.slots, t.slot) === t.collection && T(n.slots, t.slot);
+}
+function y(e, t) {
 	if (e.length !== t.length) return !1;
 	let n = /* @__PURE__ */ new Map();
 	for (let t of e) n.set(t, (n.get(t) ?? 0) + 1);
@@ -12982,30 +13344,30 @@ function v(e, t) {
 	}
 	return !0;
 }
-function y(e, t, n) {
+function b(e, t, n) {
 	if (t === void 0) return e.roots;
 	if (n === void 0) throw new StudioCommandError(`parent-not-found`, `A parent destination requires a named slot.`);
-	let r = E(e.roots, t)?.node;
+	let r = D(e.roots, t)?.node;
 	if (r === void 0) throw new StudioCommandError(`parent-not-found`, `Parent node ${t} was not found.`);
-	let i = S(r.slots, n);
+	let i = C(r.slots, n);
 	if (i === void 0) throw new StudioCommandError(`invalid-order`, `Slot ${n} on node ${t} has no children to reorder.`);
 	return i;
 }
-function b(e) {
+function x(e) {
 	throw new StudioCommandError(`unsupported-command`, `Unsupported Blueprint command type: ${typeof e == `object` && e && `type` in e && typeof e.type == `string` && e.type.length <= 160 && /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u.test(e.type) ? e.type : `unknown`}.`);
 }
-function x(e, t) {
+function S(e, t) {
 	if (t.parentNodeId === void 0) return e.roots;
 	if (t.slot === void 0) throw new StudioCommandError(`parent-not-found`, `A parent destination requires a named slot.`);
-	let n = E(e.roots, t.parentNodeId)?.node;
+	let n = D(e.roots, t.parentNodeId)?.node;
 	if (n === void 0) throw new StudioCommandError(`parent-not-found`, `Parent node ${t.parentNodeId} was not found.`);
-	let r = S(n.slots, t.slot);
-	return r === void 0 && (r = [], C(n.slots, t.slot, r)), r;
+	let r = C(n.slots, t.slot);
+	return r === void 0 && (r = [], w(n.slots, t.slot, r)), r;
 }
-function S(e, t) {
+function C(e, t) {
 	return Object.hasOwn(e, t) ? e[t] : void 0;
 }
-function C(e, t, n) {
+function w(e, t, n) {
 	Object.defineProperty(e, t, {
 		configurable: !0,
 		enumerable: !0,
@@ -13013,14 +13375,14 @@ function C(e, t, n) {
 		writable: !0
 	});
 }
-function w(e, t) {
+function T(e, t) {
 	Object.hasOwn(e, t) && delete e[t];
 }
-function T(e, t, n) {
+function E(e, t, n) {
 	if (!Number.isInteger(t) || t < 0 || t > e.length) throw new StudioCommandError(`invalid-index`, `Insertion index ${t} is outside the slot.`);
 	e.splice(t, 0, n);
 }
-function E(e, t, n, r) {
+function D(e, t, n, r) {
 	for (let [i, a] of e.entries()) {
 		if (a.id === t) {
 			let t = {
@@ -13031,21 +13393,21 @@ function E(e, t, n, r) {
 			return n !== void 0 && r !== void 0 && (t.parentNodeId = n, t.slot = r), t;
 		}
 		for (let [e, n] of Object.entries(a.slots)) {
-			let r = E(n, t, a.id, e);
+			let r = D(n, t, a.id, e);
 			if (r !== void 0) return r;
 		}
 	}
 }
-function D(e) {
+function O(e) {
 	return new StudioCommandError(`node-not-found`, `Node ${e} was not found.`);
 }
-function O(e, t, n) {
+function k(e, t, n) {
 	return new StudioCommandError(`property-not-found`, `Property ${n === void 0 ? t : `${t} for viewport ${n}`} is not set on node ${e}.`);
 }
-function k(e, t, n) {
+function A(e, t, n) {
 	return new StudioCommandError(`property-not-found`, `No size role is set on node ${e} for ${n === void 0 ? `axis ${t}` : `axis ${t} for viewport ${n}`}.`);
 }
-function A(e, t) {
+function j(e, t) {
 	return new StudioCommandError(`binding-not-found`, `Binding ${t} is not present on node ${e}.`);
 }
 Object.freeze([
@@ -13055,7 +13417,7 @@ Object.freeze([
 	`model`,
 	`read-only`
 ]);
-var n = [
+var n$1 = [
 	`studio.command/apply-pattern`,
 	`studio.command/batch`,
 	`studio.command/duplicate-node`,
@@ -13071,11 +13433,12 @@ var n = [
 	`studio.command/set-page-typography`,
 	`studio.command/set-property`,
 	`studio.command/set-size-role`,
+	`studio.command/set-tracks`,
 	`studio.command/set-typography`,
 	`studio.command/unset-property`,
 	`studio.command/unset-size-role`
 ];
-var r$1 = [
+var r$2 = [
 	`studio.command/duplicate-node`,
 	`studio.command/insert-node`,
 	`studio.command/move-node`,
@@ -13083,20 +13446,20 @@ var r$1 = [
 	`studio.command/reorder-children`,
 	`studio.command/restore-node`
 ];
-var i = Object.freeze({
-	blueprint: p(n),
+var i$1 = Object.freeze({
+	blueprint: p(n$1),
 	content: p([`studio.command/set-field-value`]),
 	hybrid: p([
 		`studio.command/batch`,
-		...r$1,
+		...r$2,
 		`studio.command/set-field-value`
 	]),
 	model: p([`studio.command/add-model-field`]),
 	"read-only": p([])
 });
-var a = p(r$1);
+var a$1 = p(r$2);
 function permittedCommandTypes(e) {
-	return i[e];
+	return i$1[e];
 }
 function resolveSessionMode(e) {
 	if (e.sessionState === `read-only`) return `read-only`;
@@ -13107,7 +13470,7 @@ function resolveSessionMode(e) {
 	return e.mode;
 }
 function assertModePermitsCommandType(e, n) {
-	if (!i[e].has(n)) throw new StudioCommandError(`mode-forbidden`, `Command type ${n} is not permitted in ${e} mode.`);
+	if (!i$1[e].has(n)) throw new StudioCommandError(`mode-forbidden`, `Command type ${n} is not permitted in ${e} mode.`);
 }
 function assertHybridCommandInBounds(n, r) {
 	switch (r.type) {
@@ -13115,7 +13478,7 @@ function assertHybridCommandInBounds(n, r) {
 			for (let i of r.payload.operations) {
 				let r = i.type;
 				if (r === `studio.command/batch` || r === `studio.command/apply-pattern` || r === `studio.command/reset-inherited-property`) return;
-				if (!a.has(i.type)) throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${i.type} is not permitted in hybrid mode.`);
+				if (!a$1.has(i.type)) throw new StudioCommandError(`mode-forbidden`, `Batch operation type ${i.type} is not permitted in hybrid mode.`);
 				o$1(n, i);
 				try {
 					applyOperation(n, i);
@@ -13211,6 +13574,47 @@ function p(e) {
 		delete: n
 	}));
 }
+// node_modules/@kumwe/studio-core/dist/layout-operations.js
+function planColumnsInsertion(n) {
+	let { count: r, destination: i } = n;
+	if (!Number.isInteger(r) || r < 1 || r > 12) throw RangeError(`Columns count must be an integer 1..12, not ${r}.`);
+	if (!Number.isInteger(i.position) || i.position < 0) throw RangeError(`Columns position must be a non-negative integer, not ${i.position}.`);
+	let a = n.version ?? `1.0.0`, o = /* @__PURE__ */ new Set(), s = [], c = (r, i, a, c = coreLayoutInitialProperties(r)) => {
+		let l = n.allocateId(r === CORE_LAYOUT_BLOCK_TYPES.columns ? `columns` : `stack`);
+		if (o.has(l)) throw RangeError(`Columns id ${l} was allocated twice.`);
+		return o.add(l), s.push({
+			payload: {
+				destination: { ...i },
+				node: {
+					authoring: { mode: `structural` },
+					bindings: {},
+					id: l,
+					properties: c,
+					slots: { items: [] },
+					type: r,
+					version: a
+				}
+			},
+			type: `studio.command/insert-node`
+		}), l;
+	}, l = c(CORE_LAYOUT_BLOCK_TYPES.columns, i, a, {
+		...coreLayoutInitialProperties(CORE_LAYOUT_BLOCK_TYPES.columns),
+		columns: r
+	}), u = [];
+	for (let t = 0; t < r; t += 1) u.push(c(CORE_LAYOUT_BLOCK_TYPES.stack, {
+		parentNodeId: l,
+		position: t,
+		slot: `items`
+	}, n.stackVersion ?? a));
+	return {
+		columnsNodeId: l,
+		command: {
+			payload: { operations: s },
+			type: `studio.command/batch`
+		},
+		stackNodeIds: u
+	};
+}
 // node_modules/@kumwe/studio-preview/dist/preview-client.js
 var PreviewChannelError = class extends Error {
 	code;
@@ -13219,7 +13623,7 @@ var PreviewChannelError = class extends Error {
 		super(t), this.name = `PreviewChannelError`, this.code = e, this.retryable = n;
 	}
 };
-function r(e) {
+function r$1(e) {
 	try {
 		return structuredClone(e);
 	} catch {
@@ -13290,7 +13694,7 @@ var PreviewClient = class {
 		if (t.signal?.aborted === !0) return Promise.reject(Error(`Preview render was aborted.`, { cause: t.signal.reason }));
 		let i;
 		try {
-			i = r(e);
+			i = r$1(e);
 		} catch (e) {
 			return Promise.reject(e instanceof Error ? e : new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`));
 		}
@@ -13339,7 +13743,7 @@ var PreviewClient = class {
 		if (i.signal?.aborted === !0) return Promise.reject(Error(`Preview measure was aborted.`, { cause: i.signal.reason }));
 		let a;
 		try {
-			a = r(t);
+			a = r$1(t);
 		} catch (e) {
 			return Promise.reject(e instanceof Error ? e : new PreviewChannelError(`studio.preview/invalid-outbound-message`, `Refused an invalid outbound preview message.`));
 		}
@@ -13866,6 +14270,129 @@ async function computePreviewDraftDigest(e, t = {}) {
 	let n = t.subtle ?? globalThis.crypto.subtle, r = t.maximumDepth === void 0 ? {} : { maximumDepth: t.maximumDepth }, i = Uint8Array.from(canonicalPreviewDraftBytes(e, r)), a = await n.digest(`SHA-256`, i);
 	return [...new Uint8Array(a)].map((e) => e.toString(16).padStart(2, `0`)).join(``);
 }
+// node_modules/@kumwe/studio-renderer-web/dist/parallax.js
+function resolveStudioParallax(e) {
+	if (e.parallax) return e.parallax;
+	let { direction: t = `up`, distance: n = 24 } = e, r = t === `down` || t === `right` ? -n : n, i = [{
+		position: 0,
+		value: r
+	}, {
+		position: 100,
+		value: -r
+	}];
+	return t === `down` || t === `up` ? { y: i } : { x: i };
+}
+function t(e, t, n) {
+	return (e?.px ?? 0) + ((e?.vh ?? 0) * n + (e?.percent ?? 0) * t) / 100;
+}
+function n(e, n, r) {
+	let { top: i, height: a, scale: o = 1 } = r, s = n.height / o, c = t(e.start, s, a), l = a + s - c - t(e.end, s, a), u = a - (n.top - i) / o - c, d = l <= 0 ? Number(u >= 0) : Math.min(1, Math.max(0, u / l)), f = e.easing ?? 0;
+	return 100 * (f < 0 ? 1 - (1 - d) ** (1 - f / 25) : d ** (1 + f / 25));
+}
+function r(e, t, n, r = 0) {
+	let i = ({ value: e, unit: t }) => t === `vw` ? e * n.width / 100 : t === `vh` ? e * n.height / 100 : t === `%` ? e * r / 100 : e, a = e[0];
+	if (!a) return 0;
+	if (t <= a.position) return i(a);
+	for (let n of e.slice(1)) {
+		if (t <= n.position) {
+			let e = i(a);
+			return e + (i(n) - e) * (t - a.position) / (n.position - a.position);
+		}
+		a = n;
+	}
+	return i(a);
+}
+function i(t) {
+	let n = t.dataset.studioParallax, r;
+	if (!n || n.length > 8192 || !t.dataset.studioScope || !(t.dataset.studioNode || t.dataset.studioRegionNode)) return;
+	try {
+		r = resolveStudioParallax(parseStudioMotion(JSON.parse(n)));
+	} catch {
+		return;
+	}
+	let { style: i } = t, a = [
+		`transform`,
+		`transformOrigin`,
+		`filter`,
+		`opacity`,
+		`zIndex`,
+		`position`,
+		`animation`,
+		`transition`
+	].map((e) => [e, i[e]]), o = r.zIndex === !0 && t.ownerDocument.defaultView?.getComputedStyle(t).position === `static`;
+	return {
+		element: t,
+		effect: r,
+		raise: o,
+		target: r.target === `parent` ? t.parentElement ?? t : t,
+		restore: () => {
+			for (let [e, t] of a) i[e] !== t && (i[e] = t);
+		}
+	};
+}
+function a({ element: e, effect: t, raise: n }, i, a, o) {
+	let { style: s } = e, { x: c, y: l, scale: u, rotate: d, opacity: f, blur: p, origin: m, zIndex: h } = t, g = [], _ = a.scale ?? 1;
+	c && g.push(`translateX(${r(c, i, a, o.width / _)}px)`), l && g.push(`translateY(${r(l, i, a, o.height / _)}px)`), d && g.push(`rotate(${r(d, i, a)}deg)`), u && g.push(`scale(${r(u, i, a) / 100})`), g.length && (s.transform = g.join(` `)), m && (s.transformOrigin = m), f && (s.opacity = String(r(f, i, a) / 100)), p && (s.filter = `blur(${r(p, i, a)}px)`), h && (n && (s.position = `relative`), s.zIndex = `100`);
+}
+function createStudioParallax(e) {
+	let t = [];
+	for (let n of e.querySelectorAll(`[data-studio-animation="parallax"][data-studio-parallax]`)) {
+		let e = i(n);
+		e && t.push(e);
+	}
+	let r = t[0]?.element.ownerDocument.defaultView, o = r?.matchMedia?.(`(prefers-reduced-motion: reduce)`), s = r?.matchMedia?.(`print`), c = /* @__PURE__ */ new Set(), l = () => {
+		for (let e of c) e.restore();
+		c.clear();
+	};
+	return {
+		update(e) {
+			if (!t.length) return;
+			if (o?.matches || s?.matches || e.width <= 0 || e.height <= 0 || (e.scale ?? 1) <= 0) {
+				l();
+				return;
+			}
+			for (let n of t) {
+				if (e.width < (n.effect.breakpoint ?? 0)) {
+					c.delete(n) && n.restore();
+					continue;
+				}
+				let t = n.element.style;
+				c.add(n), t.animation = `none`, t.transition = `none`, t.transform = `none`;
+			}
+			let r = Array.from(c, (t) => {
+				let r = t.element.getBoundingClientRect(), i = t.target === t.element ? r : t.target.getBoundingClientRect();
+				return {
+					item: t,
+					rect: r,
+					at: n(t.effect, i, e)
+				};
+			});
+			for (let { item: t, at: n, rect: i } of r) a(t, n, e, i);
+		},
+		dispose() {
+			l(), t.length = 0;
+		}
+	};
+}
+function observeParallax(e) {
+	let t = e.querySelector(`[data-studio-parallax]`)?.ownerDocument.defaultView;
+	if (!t) return () => void 0;
+	let n = createStudioParallax(e), r, i = () => {
+		r = void 0, n.update({
+			top: 0,
+			width: t.innerWidth,
+			height: t.innerHeight
+		});
+	}, a = () => {
+		r ??= t.requestAnimationFrame(i);
+	}, o = t.matchMedia?.(`(prefers-reduced-motion: reduce)`), s = t.matchMedia?.(`print`);
+	o?.addEventListener?.(`change`, a), s?.addEventListener?.(`change`, a), t.addEventListener(`scroll`, a, !0), t.addEventListener(`resize`, a), t.addEventListener(`load`, a, !0);
+	let c = typeof ResizeObserver == `function` ? new ResizeObserver(a) : void 0;
+	if (c) for (let t of e.querySelectorAll(`[data-studio-parallax]`)) c.observe(t), t.parentElement && c.observe(t.parentElement);
+	return i(), () => {
+		o?.removeEventListener?.(`change`, a), s?.removeEventListener?.(`change`, a), t.removeEventListener(`scroll`, a, !0), t.removeEventListener(`resize`, a), t.removeEventListener(`load`, a, !0), c?.disconnect(), r !== void 0 && t.cancelAnimationFrame(r), n.dispose();
+	};
+}
 // assets/administrator/components/studio-preview-frame.ts
 /** Accept only the complete single-use document and its approved inventory before swapping frames. */
 async function loadPreviewFrame(frame, url, rendered, signal, canvas = false) {
@@ -13986,4 +14513,104 @@ var LocalMessageSource = class {
 		queueMicrotask(() => this.listeners.forEach((listener) => listener(event)));
 	}
 };
-export { STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as $, coreProductionInitialProperties as A, compileProfileSchema as B, parseStudioPresentationIntent as C, validateBlueprint as D, parseStudioTypography as E, CORE_LAYOUT_THEME_CONTROLS as F, contentModelSchema as G, blockDefinitionSchema as H, coreLayoutInitialProperties as I, inspectorSchema as J, designVocabularySchema as K, isCoreLayoutBlockType as L, createCoreProductionPatterns as M, isCoreProductionBlockType as N, CORE_PRODUCTION_BLOCK_TYPES as O, CORE_LAYOUT_BLOCK_TYPES as P, STUDIO_CONTRACT_VERSION as Q, BlockRegistry as R, parseStudioMotion as S, parseStudioTableDocument as T, blueprintSchema as U, authoringTargetSchema as V, commonSchema as W, patternSchema as X, migrationSchema as Y, isHostPortError as Z, STUDIO_FONTS as _, previewMarkerElement as a, parseStudioDrawingDocument as b, PreviewHost as c, assertModePermitsCommandType as d, STUDIO_WIRE_PROTOCOL_VERSION as et, permittedCommandTypes as f, applyOperation as g, applyCommand as h, measurePreviewFrame as i, utf8ByteLength as it, createCoreProductionBlockDefinitions as j, CORE_PRODUCTION_CONTROL_IDS as k, PreviewClient as l, StudioCommandError as m, loadPreviewFrame as n, cloneContractValue as nt, throwIfAborted as o, resolveSessionMode as p, fieldAdapterSchema as q, localPreviewBridge as r, canonicalStringify as rt, computePreviewDraftDigest as s, abortError as t, projectBlueprintFieldBindings as tt, assertHybridCommandInBounds as u, STUDIO_SITE_STYLE_MAX_BYTES as v, parseStudioSiteStyle as w, parseStudioMoneyValue as x, parseStudioChartSpec as y, assertStudioPropertySchema as z };
+// assets/administrator/components/studio-insertion.ts
+function findNode(nodes, id) {
+	for (const node of nodes) {
+		if (node.id === id) return node;
+		for (const children of Object.values(node.slots)) {
+			const found = findNode(children, id);
+			if (found !== void 0) return found;
+		}
+	}
+}
+/** A missing index means append. A stale slot must never redirect an insert to the page. */
+function destinationFor(roots, detail) {
+	const { parentId, slot, position } = detail;
+	const index = (length) => position === void 0 || !Number.isFinite(position) ? length : Math.max(0, Math.min(length, Math.trunc(position)));
+	if (parentId === null && slot === void 0) return { position: index(roots.length) };
+	const parent = parentId === null ? void 0 : findNode(roots, parentId);
+	if (parent === void 0 || slot === void 0) throw new Error("The Studio insertion destination is unavailable.");
+	return {
+		parentNodeId: parent.id,
+		slot,
+		position: index(parent.slots[slot]?.length ?? 0)
+	};
+}
+function allocateId() {
+	return `nodes/${crypto.randomUUID()}`;
+}
+/**
+* The standalone Blueprint administrator supplies its own identities and revision. Studio's command
+* session validates the result and records a single undo step, including for a whole columns preset.
+*/
+function insertStudioBlock(canvas, detail, sessionGeneration, expectedRevision = canvas.document?.revision) {
+	const document = canvas.document;
+	if (document === void 0) throw new Error("The Studio document is unavailable.");
+	const { definition, operations } = detail;
+	const destination = destinationFor(document.roots, detail);
+	const envelope = {
+		artifactId: document.id,
+		baseStateVersion: canvas.stateVersion,
+		contractVersion: document.contractVersion,
+		expectedRevision,
+		id: `commands/insert-${crypto.randomUUID()}`,
+		kind: "command",
+		sessionGeneration
+	};
+	if (operations !== void 0) {
+		const [root, ...stacks] = operations;
+		const first = stacks[0];
+		if (definition.type !== CORE_LAYOUT_BLOCK_TYPES.columns || root?.type !== "studio.command/insert-node" || root.payload.node.type !== definition.type || first?.type !== "studio.command/insert-node" || stacks.some((child, index) => child.type !== "studio.command/insert-node" || child.payload.node.type !== CORE_LAYOUT_BLOCK_TYPES.stack || child.payload.node.version !== first.payload.node.version || child.payload.destination.slot !== "items" || child.payload.destination.position !== index || child.payload.destination.parentNodeId !== root.payload.node.id)) throw new Error("Unsupported Studio composite insertion.");
+		const plan = planColumnsInsertion({
+			allocateId,
+			count: stacks.length,
+			destination,
+			stackVersion: first.payload.node.version,
+			version: definition.version
+		});
+		const inserted = plan.command.payload.operations[0];
+		if (inserted?.type !== "studio.command/insert-node") throw new Error("Missing columns root.");
+		const source = root.payload.node;
+		const target = inserted.payload.node;
+		const columns = source.responsive?.columns;
+		const viewport = columns?.expanded !== void 0 ? "expanded" : columns?.medium !== void 0 ? "medium" : "compact";
+		if (viewport !== "compact") {
+			if (source.properties.columns !== 1 || columns?.[viewport] !== stacks.length) throw new Error("Inconsistent responsive column count.");
+			target.properties.columns = 1;
+			target.responsive = { columns: viewport === "expanded" ? {
+				expanded: stacks.length,
+				medium: Math.min(2, stacks.length)
+			} : { medium: stacks.length } };
+		} else if (source.properties.columns !== stacks.length) throw new Error("Inconsistent column count.");
+		if (source.tracks !== void 0) {
+			const tracks = parseStudioTracks(source.tracks);
+			if (Object.keys(tracks).length !== 1 || tracks[viewport]?.widths.length !== stacks.length) throw new Error("Inconsistent column widths.");
+			target.tracks = tracks;
+		}
+		canvas.execute({
+			...envelope,
+			...plan.command
+		});
+		canvas.selectNode(plan.columnsNodeId);
+		return;
+	}
+	const nodeId = allocateId();
+	canvas.execute({
+		...envelope,
+		type: "studio.command/insert-node",
+		payload: {
+			destination,
+			node: {
+				authoring: { mode: isCoreLayoutBlockType(definition.type) ? "structural" : "content" },
+				bindings: {},
+				id: nodeId,
+				properties: isCoreLayoutBlockType(definition.type) ? coreLayoutInitialProperties(definition.type) : {},
+				slots: Object.fromEntries(definition.slots.map(({ id }) => [id, []])),
+				type: definition.type,
+				version: definition.version
+			}
+		}
+	});
+	canvas.selectNode(nodeId);
+}
+export { fieldAdapterSchema as $, parseStudioTableDocument as A, CORE_LAYOUT_BLOCK_TYPES as B, STUDIO_FONTS as C, parseStudioMoneyValue as D, parseStudioDrawingDocument as E, CORE_PRODUCTION_CONTROL_IDS as F, compileProfileSchema as G, coreLayoutInitialProperties as H, coreProductionInitialProperties as I, blockDefinitionSchema as J, parseStudioMotion as K, createCoreProductionBlockDefinitions as L, parseStudioTypography as M, validateBlueprint as N, parseStudioPresentationIntent as O, CORE_PRODUCTION_BLOCK_TYPES as P, designVocabularySchema as Q, createCoreProductionPatterns as R, applyOperation as S, parseStudioChartSpec as T, BlockRegistry as U, CORE_LAYOUT_THEME_CONTROLS as V, assertStudioPropertySchema as W, commonSchema as X, blueprintSchema as Y, contentModelSchema as Z, assertModePermitsCommandType as _, localPreviewBridge as a, STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as at, StudioCommandError as b, throwIfAborted as c, cloneContractValue as ct, resolveStudioParallax as d, inspectorSchema as et, computePreviewDraftDigest as f, assertHybridCommandInBounds as g, planColumnsInsertion as h, loadPreviewFrame as i, STUDIO_CONTRACT_VERSION as it, parseStudioTracks as j, parseStudioSiteStyle as k, createStudioParallax as l, canonicalStringify as lt, PreviewClient as m, insertStudioBlock as n, patternSchema as nt, measurePreviewFrame as o, STUDIO_WIRE_PROTOCOL_VERSION as ot, PreviewHost as p, authoringTargetSchema as q, abortError as r, isHostPortError as rt, previewMarkerElement as s, projectBlueprintFieldBindings as st, findNode as t, migrationSchema as tt, observeParallax as u, utf8ByteLength as ut, permittedCommandTypes as v, STUDIO_SITE_STYLE_MAX_BYTES as w, applyCommand as x, resolveSessionMode as y, isCoreProductionBlockType as z };

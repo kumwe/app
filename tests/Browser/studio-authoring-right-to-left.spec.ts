@@ -116,6 +116,15 @@ test('the contextual Studio shell runs right-to-left with localized names and ke
     await expect(palette.getByRole('button', { name, exact: true })).toBeVisible();
   }
 
+  const addColumns = palette.getByRole('button', { name: message(locale, 'core.studio.shell.layout-add'), exact: true });
+  await addColumns.press('Enter');
+  const picker = shell.getByRole('dialog', { name: message(locale, 'core.studio.shell.layout-heading') });
+  await expect(picker).toBeVisible();
+  await expect(picker.locator('button[data-layout]')).toHaveCount(28);
+  await expect(picker.getByRole('button', { name: message(locale, 'core.studio.shell.layout-fixed-left') })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(addColumns).toBeFocused();
+
   await expectNoDocumentOverflow(page, { root: '#administrator-content', detectControlOverlaps: false });
   await expectAccessible(page);
 });

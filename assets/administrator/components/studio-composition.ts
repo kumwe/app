@@ -351,7 +351,7 @@ function fullCapabilities(opened: OpenSessionDocument): HostCapabilities {
     grouped.set(id, [...(grouped.get(id) ?? []), capability]);
   }
   return {
-    capabilities: [],
+    capabilities: [{ id: 'studio.renderer/tracks', version: '1.0.0' }],
     contractVersion: '0.1-draft',
     host: { generation: opened.sessionGeneration, id: 'kumwe.app/studio-host', version: '2.0.0' },
     kind: 'host-capabilities',
