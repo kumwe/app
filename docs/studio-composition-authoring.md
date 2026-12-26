@@ -300,6 +300,11 @@ Return to the content editor for title, alias, publishing and the last saved pre
 item to update that preview. Document authors can print the accepted design from there without
 website navigation. Saving a reusable design is a separate action from saving the item.
 
+Refreshing the saved preview opens a new sandboxed frame. The browser sends the administrator's
+origin for each single-use document request, while the preview itself keeps its no-referrer
+policy. The editor checks the requested revision and the complete set of block markers before
+showing the result. The print action follows the latest verified preview.
+
 ### When a saved layout depends on an unavailable block
 
 The Content editor checks the authorized layout before mounting Studio. If a stored block is missing,

@@ -11,6 +11,7 @@
     "policy-denial",
     "no-javascript",
     "website",
+    "studio-authoring",
     "nightly-breadth"
   ],
   "journeys": [
@@ -52,6 +53,26 @@
     {
       "title": "database-backed public presentation is responsive and ready",
       "obligations": ["website"],
+      "projects": ["desktop-firefox", "desktop-webkit"]
+    },
+    {
+      "title": "the Studio page builder mounts on Content New and swaps with the structured form",
+      "obligations": ["studio-authoring"],
+      "projects": ["desktop-firefox", "desktop-webkit"]
+    },
+    {
+      "title": "blank creation defines a typed field, saves a reusable type and saves its item in one session",
+      "obligations": ["studio-authoring"],
+      "projects": ["desktop-firefox", "desktop-webkit"]
+    },
+    {
+      "title": "the accepted item previews through the authenticated channel and renders publicly once published",
+      "obligations": ["studio-authoring"],
+      "projects": ["desktop-firefox", "desktop-webkit"]
+    },
+    {
+      "title": "a signed Studio target only offers its mapped type and saves its item under the same owner",
+      "obligations": ["studio-authoring"],
       "projects": ["desktop-firefox", "desktop-webkit"]
     },
     {

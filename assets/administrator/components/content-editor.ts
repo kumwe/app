@@ -35,7 +35,8 @@ export function connectContentEditor(host: EditorHost) {
   const close = control<HTMLButtonElement>('[data-item-save-close]');
   const preview = control<HTMLDetailsElement>('[data-studio-preview-region]');
   const render = control<HTMLButtonElement>('[data-studio-preview-action]');
-  const frame = control<HTMLIFrameElement>('[data-studio-contextual-preview]');
+  // Each preview owns a fresh browsing context, including the document used for printing.
+  const previewFrame = () => control<HTMLIFrameElement>('[data-studio-contextual-preview]');
   const print = control<HTMLButtonElement>('[data-item-print]');
   const tabs = [...desk.querySelectorAll<HTMLButtonElement>('[role=tab]')];
   const workflow = document.getElementById('content-workflow');
@@ -238,14 +239,16 @@ export function connectContentEditor(host: EditorHost) {
   const showPreview = (): void => {
     showTab('content');
     preview.open = true;
-    if (frame.hidden) render.click();
+    if (previewFrame().hidden) render.click();
     preview.scrollIntoView({ block: 'nearest' });
   };
   control('[data-item-preview]').addEventListener('click', showPreview);
-  frame.addEventListener('studio-preview-state', () => {
+  render.addEventListener('studio-preview-state', () => {
+    const frame = previewFrame();
     print.hidden = frame.hidden || !frame.contentDocument?.body.hasAttribute('data-studio-document') || dirty();
   });
   print.addEventListener('click', () => {
+    const frame = previewFrame();
     if (!dirty() && !frame.hidden) frame.contentWindow?.print();
   });
 

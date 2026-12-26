@@ -36,6 +36,7 @@ import type {
   StudioDeploymentOperationRoute, StudioDeploymentSameOriginSessionAuthentication,
 } from '@kumwe/studio-protocol';
 import { bindContentCanvas, ContentPreviewChannel, type PreviewChannel } from './studio-canvas';
+import { createStagingPreviewFrame, loadPreviewFrame } from './studio-preview-frame';
 import { connectWorkspace, loadWebsite, styleChooser } from './studio-workspace';
 import { connectContentEditor } from './content-editor';
 import { studioFieldControls } from './studio-field-controls';
@@ -320,9 +321,9 @@ function setupPreview(
   channel: ContentPreviewChannel | undefined,
 ): { markStale(): void } {
   const button = region.querySelector<HTMLButtonElement>('[data-studio-preview-action]');
-  const frame = region.querySelector<HTMLIFrameElement>('[data-studio-contextual-preview]');
+  const initialFrame = region.querySelector<HTMLIFrameElement>('[data-studio-contextual-preview]');
   const status = region.querySelector<HTMLElement>('[data-studio-preview-status]');
-  if (button === null || frame === null || status === null || channel === undefined || !client.supports('preview/render')) {
+  if (button === null || initialFrame === null || status === null || channel === undefined || !client.supports('preview/render')) {
     region.querySelector('[data-studio-preview-region]')?.setAttribute('hidden', '');
     return { markStale: () => undefined };
   }
@@ -333,6 +334,8 @@ function setupPreview(
     stale: status.dataset.messageStale ?? 'The item changed since this preview; preview it again.',
     unsaved: status.dataset.messageUnsaved ?? 'Save the item before previewing it.',
   };
+  let frame = initialFrame;
+  const lifetime = new AbortController();
   let generation = 0;
   let disposeEffects: (() => void) | undefined;
   const clearEffects = (): void => {
@@ -342,7 +345,7 @@ function setupPreview(
   const setState = (state: PreviewState, text: string): void => {
     status.dataset.studioPreviewState = state;
     status.textContent = text;
-    frame.dispatchEvent(new Event('studio-preview-state'));
+    button.dispatchEvent(new Event('studio-preview-state'));
   };
   button.hidden = false;
   setState('idle', '');
@@ -363,19 +366,28 @@ function setupPreview(
       await channel.ordered(async () => {
         if (attempt !== generation) return;
         const requestId = `requests/preview-${crypto.randomUUID()}`;
+        const draftDigest = await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle });
         const result = await client.call('preview/render', {
           payload: {
             artifactId: blueprint.id,
-            draftDigest: await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle }),
+            draftDigest,
             draftRevision: blueprint.revision,
             requestId,
             viewport: 'expanded',
           },
         }, channel);
-        const markers = (result.value as { markers?: unknown }).markers;
         if (attempt !== generation) return;
-        const url = channel.documentUrl(requestId);
-        await loadPreviewDocument(frame, url, requestId, Array.isArray(markers) ? markers.length : 0);
+        const value = result.value as { requestId?: unknown; draftDigest?: unknown; markers?: unknown } | null;
+        if (value?.requestId !== requestId || value.draftDigest !== draftDigest || !Array.isArray(value.markers)
+          || !value.markers.every((marker): marker is string => typeof marker === 'string')) {
+          throw new Error('The preview does not match the saved revision.');
+        }
+        // WebKit applies the old document's no-referrer policy when navigating the same frame.
+        // Start from the administrator for every grant. Never move the frame after claiming it.
+        const candidate = createStagingPreviewFrame(frame);
+        frame.replaceWith(candidate);
+        frame = candidate;
+        await loadPreviewFrame(frame, channel.documentUrl(requestId), { requestId, markers: value.markers }, lifetime.signal);
       });
       if (attempt !== generation) return;
       frame.hidden = false;
@@ -394,6 +406,7 @@ function setupPreview(
   shell.addController({
     hostDisconnected() {
       generation += 1;
+      lifetime.abort();
       button.removeEventListener('click', requestPreview);
       clearEffects();
     },
@@ -410,45 +423,6 @@ function setupPreview(
       }
     },
   };
-}
-
-/** Load one single-use preview document and prove the frame shows exactly that same-origin document. */
-function loadPreviewDocument(frame: HTMLIFrameElement, url: URL, requestId: string, markerCount: number): Promise<void> {
-  return new Promise<void>((resolve, reject) => {
-    let settled = false;
-    const finish = (error?: Error): void => {
-      if (settled) return;
-      settled = true;
-      window.clearTimeout(timeout);
-      frame.removeEventListener('load', onLoad);
-      if (error === undefined) resolve();
-      else reject(error);
-    };
-    const onLoad = (): void => {
-      try {
-        const loaded = frame.contentDocument;
-        const location = frame.contentWindow?.location;
-        if (
-          loaded === null
-          || location === undefined
-          || location.origin !== window.location.origin
-          || location.pathname !== url.pathname
-          || new URLSearchParams(location.search).get('render') !== requestId
-          || loaded.contentType !== 'text/html'
-          || loaded.querySelector('[data-kis-surface="core.administrator.content-editor"]') === null
-          || loaded.querySelectorAll('[data-studio-preview-marker]').length !== markerCount
-        ) {
-          throw new Error('The preview document did not load its same-origin HTML contract.');
-        }
-        finish();
-      } catch (error) {
-        finish(error instanceof Error ? error : new Error('The preview document was invalid.'));
-      }
-    };
-    const timeout = window.setTimeout(() => finish(new Error('The preview document did not finish loading.')), 10_000);
-    frame.addEventListener('load', onLoad);
-    frame.src = url.toString();
-  });
 }
 
 /** Keep the administrator behind fullscreen Studio out of the tab order, preserving any pre-existing inert state. */

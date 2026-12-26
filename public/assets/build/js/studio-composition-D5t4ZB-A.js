@@ -1,6 +1,6 @@
 import { c as A$4, d as b$8, f as j$5, g as r$18, h as i$20, l as D$4, p as w$8, s as i$21, u as E$6 } from "./reveal-validation-D6Ok7_Mn.js";
-import { $ as fieldAdapterSchema, A as parseStudioTableDocument, B as CORE_LAYOUT_BLOCK_TYPES, C as STUDIO_FONTS, D as parseStudioMoneyValue, E as parseStudioDrawingDocument, F as CORE_PRODUCTION_CONTROL_IDS, G as compileProfileSchema, H as coreLayoutInitialProperties, I as coreProductionInitialProperties, J as blockDefinitionSchema, K as parseStudioMotion, L as createCoreProductionBlockDefinitions, M as parseStudioTypography, N as validateBlueprint, O as parseStudioPresentationIntent, P as CORE_PRODUCTION_BLOCK_TYPES, Q as designVocabularySchema, R as createCoreProductionPatterns, S as applyOperation, T as parseStudioChartSpec, U as BlockRegistry, V as CORE_LAYOUT_THEME_CONTROLS, W as assertStudioPropertySchema, X as commonSchema, Y as blueprintSchema, Z as contentModelSchema, _ as assertModePermitsCommandType, a as localPreviewBridge, b as StudioCommandError, c as throwIfAborted, ct as cloneContractValue, d as resolveStudioParallax, et as inspectorSchema, f as computePreviewDraftDigest, g as assertHybridCommandInBounds, h as planColumnsInsertion, i as loadPreviewFrame, it as STUDIO_CONTRACT_VERSION, j as parseStudioTracks, k as parseStudioSiteStyle, l as createStudioParallax, lt as canonicalStringify, m as PreviewClient, n as insertStudioBlock, nt as patternSchema, o as measurePreviewFrame, p as PreviewHost, q as authoringTargetSchema, r as abortError, rt as isHostPortError, s as previewMarkerElement, st as projectBlueprintFieldBindings, tt as migrationSchema, u as observeParallax, ut as utf8ByteLength, v as permittedCommandTypes, x as applyCommand, y as resolveSessionMode, z as isCoreProductionBlockType } from "./studio-insertion-CyA3kRQq.js";
-import { t as __vitePreload } from "./administrator-Z6Xds8Wz.js";
+import { $ as designVocabularySchema, A as parseStudioSiteStyle, B as isCoreProductionBlockType, C as applyOperation, D as parseStudioDrawingDocument, E as parseStudioChartSpec, F as CORE_PRODUCTION_BLOCK_TYPES, G as assertStudioPropertySchema, H as CORE_LAYOUT_THEME_CONTROLS, I as CORE_PRODUCTION_CONTROL_IDS, J as authoringTargetSchema, K as compileProfileSchema, L as coreProductionInitialProperties, M as parseStudioTracks, N as parseStudioTypography, O as parseStudioMoneyValue, P as validateBlueprint, Q as contentModelSchema, R as createCoreProductionBlockDefinitions, S as applyCommand, U as coreLayoutInitialProperties, V as CORE_LAYOUT_BLOCK_TYPES, W as BlockRegistry, X as blueprintSchema, Y as blockDefinitionSchema, Z as commonSchema, _ as assertHybridCommandInBounds, a as loadPreviewFrame, at as STUDIO_CONTRACT_VERSION, b as resolveSessionMode, c as previewMarkerElement, ct as projectBlueprintFieldBindings, d as observeParallax, dt as utf8ByteLength, et as fieldAdapterSchema, f as resolveStudioParallax, g as planColumnsInsertion, h as PreviewClient, i as createStagingPreviewFrame, it as isHostPortError, j as parseStudioTableDocument, k as parseStudioPresentationIntent, l as throwIfAborted, lt as cloneContractValue, m as PreviewHost, n as insertStudioBlock, nt as migrationSchema, o as localPreviewBridge, p as computePreviewDraftDigest, q as parseStudioMotion, r as abortError, rt as patternSchema, s as measurePreviewFrame, tt as inspectorSchema, u as createStudioParallax, ut as canonicalStringify, v as assertModePermitsCommandType, w as STUDIO_FONTS, x as StudioCommandError, y as permittedCommandTypes, z as createCoreProductionPatterns } from "./studio-insertion-B-MBSFkw.js";
+import { t as __vitePreload } from "./administrator-G0_gKvaG.js";
 // node_modules/lit-html/directive-helpers.js
 /**
 * @license
@@ -19087,20 +19087,6 @@ function previewBinding(frame, metadata, opened, previewPort, handle, shell, sav
 			host.teardown("studio.preview/session-ended");
 		}
 	};
-}
-function createStagingPreviewFrame(active) {
-	const candidate = document.createElement("iframe");
-	const omitted = /* @__PURE__ */ new Set([
-		"data-studio-preview",
-		"hidden",
-		"slot",
-		"src",
-		"style"
-	]);
-	for (const attribute of active.attributes) if (!omitted.has(attribute.name)) candidate.setAttribute(attribute.name, attribute.value);
-	for (const property of Array.from(active.style)) candidate.style.setProperty(property, active.style.getPropertyValue(property), active.style.getPropertyPriority(property));
-	candidate.hidden = true;
-	return candidate;
 }
 /**
 * Coalesce volatile same-origin layout signals into the Studio shell's explicit remeasurement seam.

@@ -214,7 +214,9 @@ function canvasSurface(shell: KumweStudioContextualElement, title: string) {
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', 'allow-same-origin');
     frame.title = title;
-    frame.tabIndex = -1;
+    // Website navigation can contain focusable controls. Keep the named frame in the
+    // keyboard order even though its sandbox prevents the public scripts from running.
+    frame.tabIndex = 0;
     frame.hidden = true;
     const nextWidth = shell.viewports?.find((v) => v.id === viewport)?.previewWidth;
     if (!nextWidth) throw new Error('Unrecognized Studio viewport.');
