@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Unit\Demo\Infrastructure;
 
+use Kumwe\BusinessDefinition\Domain\CanonicalDefinitionJson;
+use Kumwe\App\Tests\Support\DeterministicCanonicalEncoder;
 use Kumwe\App\Demo\Infrastructure\FilesystemDemoManifestCatalog;
 use PHPUnit\Framework\Attributes\CoversClass;
 use FilesystemIterator;
@@ -22,6 +24,15 @@ use SplFileInfo;
 #[CoversClass(FilesystemDemoManifestCatalog::class)]
 final class FilesystemDemoManifestCatalogTest extends TestCase
 {
+    public function testContentDigestsKeepTheReleasedProfileChecksums(): void
+    {
+        $catalog = $this->catalog();
+        foreach ($catalog->contentProfiles() as $profile) {
+            $loaded = $catalog->content($profile, new DeterministicCanonicalEncoder());
+            self::assertSame(CanonicalDefinitionJson::checksum($loaded['manifest']), $loaded['checksum'], $profile);
+        }
+    }
+
     /**
      * Documented fields every page of one layout must author, keyed by content-type identity.
      *
@@ -51,7 +62,7 @@ final class FilesystemDemoManifestCatalogTest extends TestCase
      */
     public function testDocumentationProfileProvidesTwentyEightLinkedGuides(): void
     {
-        $loaded = $this->catalog()->content('documentation');
+        $loaded = $this->catalog()->content('documentation', new DeterministicCanonicalEncoder());
         $manifest = $loaded['manifest'];
         $content = $this->list($manifest['content'] ?? null, 'documentation content');
         $menus = $this->list($manifest['menus'] ?? null, 'documentation menus');
@@ -164,7 +175,7 @@ final class FilesystemDemoManifestCatalogTest extends TestCase
      */
     public function testPlaceholderProfileRetainsTheReleasedFixtureIdentities(): void
     {
-        $manifest = $this->catalog()->content('placeholder')['manifest'];
+        $manifest = $this->catalog()->content('placeholder', new DeterministicCanonicalEncoder())['manifest'];
         $content = $this->list($manifest['content'] ?? null, 'placeholder content');
         $menus = $this->list($manifest['menus'] ?? null, 'placeholder menus');
         $page = $this->map($content[0] ?? null, 'placeholder page');
@@ -201,7 +212,7 @@ final class FilesystemDemoManifestCatalogTest extends TestCase
      */
     public function testBlankProfileContainsNoExampleEntriesOrMenuItems(): void
     {
-        $manifest = $this->catalog()->content('blank')['manifest'];
+        $manifest = $this->catalog()->content('blank', new DeterministicCanonicalEncoder())['manifest'];
         $menus = $this->list($manifest['menus'] ?? null, 'blank menus');
         $menu = $this->map($menus[0] ?? null, 'blank menu');
         $settings = $this->map($manifest['settings'] ?? null, 'blank settings');
@@ -493,7 +504,7 @@ final class FilesystemDemoManifestCatalogTest extends TestCase
         $this->expectException(RuntimeException::class);
         $this->expectExceptionMessage('unsupported');
 
-        $this->catalog()->content('../vdm');
+        $this->catalog()->content('../vdm', new DeterministicCanonicalEncoder());
     }
 
     /**

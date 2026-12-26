@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Delivery\Console\Command;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use InvalidArgumentException;
 use Kumwe\App\Delivery\Console\Command;
 use Kumwe\App\Delivery\Console\Output;
@@ -39,6 +40,7 @@ final readonly class DemoExportCommand implements Command
      * @param  ApplicationConfiguration      $configuration  Validated process profile selectors.
      * @param  AdministratorIdentityGateway  $identities     Password verifier for the acting administrator.
      * @param  DemoProfileExporter           $exporter       Site-content-to-manifest projector.
+     * @param  CanonicalEncoder  $contentEncoder  Generic JSON encoder for finite site-content numbers.
      * @param  DemoBusinessProfileExporter   $business       Business-dataset-to-manifest projector.
      *
      * @since  2.0.0
@@ -47,6 +49,7 @@ final readonly class DemoExportCommand implements Command
         private ApplicationConfiguration $configuration,
         private AdministratorIdentityGateway $identities,
         private DemoProfileExporter $exporter,
+        private CanonicalEncoder $contentEncoder,
         private DemoBusinessProfileExporter $business,
     ) {
     }
@@ -123,7 +126,10 @@ final readonly class DemoExportCommand implements Command
             $this->refuseBeyondEnvelope($business);
             $checksums = $this->exporter->writePackage($directory, $profile, $documents);
             $catalog = new FilesystemDemoManifestCatalog($directory);
-            $verified = $catalog->content($profile);
+            $verified = $catalog->content($profile, $this->contentEncoder);
+            if ($checksums[sprintf('content/%s.json', $profile)] !== $verified['checksum']) {
+                throw new RuntimeException('The exported content differs from its checksum.');
+            }
             $content = $manifest['content'];
             $menus = $manifest['menus'];
             $output->message('core.console.demo_export_profile.exported_content_entries_and_menus_as', [

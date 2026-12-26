@@ -101,8 +101,9 @@ final readonly class OpenApiContractService implements OpenApiContractProvider
         }
         ksort($merged, SORT_STRING);
         $definitions = array_values($merged);
+        // A deployment may retain the cache and the same permissions while the REST schemas change.
         $generation = hash('sha256', implode(':', [
-            'operator-diagnostics-v1',
+            json_encode($this->core['x-kumwe-business-generation'] ?? null, JSON_THROW_ON_ERROR),
             $this->catalog->generation($definitions),
             $context->authorizationFingerprint(),
             hash('sha256', json_encode($definitions, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES)),

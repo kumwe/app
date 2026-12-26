@@ -213,8 +213,8 @@ result JSON schemas. The schema subset rejects references, floats, open objects,
 and unbounded arrays. A definition view or action opts in by naming both references; definitions that name neither
 retain the generated behavior and their legacy canonical bytes. The runtime validates input before invoking the
 typed handler and validates its bounded result afterwards. Handlers implement the canonical
-`Kumwe\Extension\Spi\BusinessSurface\Application\Custom` interfaces and receive `CustomBusinessViewQuery` or
-`CustomBusinessActionCommand`, including `ExecutionContext`; they never receive PSR requests, a container, a DBAL
+`Kumwe\BusinessSurface\Contract\Application\Custom` interfaces and receive `CustomBusinessViewQuery` or
+`CustomBusinessActionCommand`, with a detached `CustomBusinessContext`. They never receive PSR requests, a container, a DBAL
 connection, or a repository for core tables. Action commands also carry expected version, idempotency key,
 organization scope, and approval identity.
 
@@ -224,9 +224,11 @@ the same unavailable definition, and asserts an action's declared capability bef
 facade invokes it for custom views and custom actions; generated actions without a handler continue through
 `BusinessRecordService`. A custom action handler must compose the same authorized, audited, transactional,
 concurrency-safe, approval-aware, and idempotent application services for its domain mutation. Schema validation is
-an input/output integrity boundary, not an authorization substitute. Trusted providers may resolve
-`BusinessRecordService` from their restricted extension container for this purpose. The host container, DBAL
-connection, and core repositories remain unavailable.
+an input/output integrity boundary. The restricted container exposes the SDK `BusinessRecordReader`.
+Pass the exact `$query->context` or `$command->context` to `BusinessRecordReadRequest` while the handler
+is running. The host applies row and field policy. Copying the coordinates, keeping the context after return
+or presenting it during another invocation cannot authorize a read. The host retains its execution context,
+`BusinessRecordService`, DBAL connection and core repositories.
 
 Package definitions are synchronized transactionally on install and upgrade, become available only while the package is active and trusted, and preserve their catalog/version history through disable, quarantine, trust revocation, and uninstall. See [Business definitions](business-definitions.md) for the complete schema, compatibility, and lifecycle contract.
 
@@ -294,7 +296,7 @@ collections, arbitrary additional properties, and references to fields/actions/r
 all fail reconciliation or activation.
 
 Custom application code implements the interfaces under `BusinessSurface/Application/Custom`. A view receives an
-immutable validated query and `ExecutionContext`; an action receives an immutable validated command and context.
+immutable validated query and an action receives an immutable validated command. Both carry a detached context.
 Results are bounded typed values. Handlers obtain records only from policy-filtered application services and return
 only caller-visible values; the signed result schema validates structure but cannot grant field disclosure.
 These handlers never receive a PSR request, form, console options, MCP object, service container, DBAL connection,
@@ -476,6 +478,13 @@ roll back or outrun committed registry state: startup reconciliation remateriali
 and readiness stays unhealthy until the process has loaded that exact trusted generation. A pre-commit failure
 compensates newly applied migrations and removes staging without replacing the active version; interrupted
 install records are reconciled to committed or rolled-back state on startup.
+
+When replacing an active Studio block provider, installation checks published item layouts and shared
+type bindings across every site before applying migrations. It checks again under the runtime generation
+lock before switching releases. A conflicting block keeps the old release active. The refusal names the
+block and reports how many published layouts depend on it. Follow the
+[Studio upgrade procedure](studio-composition-authoring.md#planned-block-upgrades) before retrying.
+Explicit withdrawal, quarantine and key revocation remain available immediately.
 
 Active plugin and module upgrades keep the old version root until the replacement generation has converged and the retention lease expires. Disable and uninstall follow the same retained-root rule, so old replicas never point at prematurely deleted code. Restart workers and schedulers after installing, activating, disabling, or removing extension code.
 

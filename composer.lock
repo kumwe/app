@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "df1e9d8217c543f328b16b55f2b5a130",
+    "content-hash": "6325afbc4fea412cf41f1ca5c9a2e510",
     "packages": [
         {
             "name": "brick/math",
@@ -733,16 +733,16 @@
         },
         {
             "name": "kumwe/business-surface-contract",
-            "version": "v0.1.4",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/business-surface-contract.git",
-                "reference": "c948cd42972f57c3975888c846a54f6630fd4805"
+                "reference": "23466387019dd3b9a58f6cf0002eba89d2e62c7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/business-surface-contract/zipball/c948cd42972f57c3975888c846a54f6630fd4805",
-                "reference": "c948cd42972f57c3975888c846a54f6630fd4805",
+                "url": "https://api.github.com/repos/kumwe/business-surface-contract/zipball/23466387019dd3b9a58f6cf0002eba89d2e62c7c",
+                "reference": "23466387019dd3b9a58f6cf0002eba89d2e62c7c",
                 "shasum": ""
             },
             "require": {
@@ -778,9 +778,10 @@
             "homepage": "https://github.com/kumwe/business-surface-contract",
             "support": {
                 "issues": "https://github.com/kumwe/business-surface-contract/issues",
-                "source": "https://github.com/kumwe/business-surface-contract/tree/v0.1.4"
+                "source": "https://github.com/kumwe/business-surface-contract/tree/v0.2.0"
             },
-            "time": "2026-09-23T15:01:55+00:00"
+            "time": "2026-12-26T23:35:28+00:00",
+            "published-time": "2026-12-26T23:36:22+00:00"
         },
         {
             "name": "kumwe/canonical-json",
@@ -1001,16 +1002,16 @@
         },
         {
             "name": "kumwe/extension-sdk",
-            "version": "v0.4.6",
+            "version": "v0.4.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kumwe/extension-sdk.git",
-                "reference": "ac264034d9004716f9f3eaa4d88221f9b6d8f451"
+                "reference": "b0dc1d9d209e9f089043b75a9e7002dabb645fca"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/ac264034d9004716f9f3eaa4d88221f9b6d8f451",
-                "reference": "ac264034d9004716f9f3eaa4d88221f9b6d8f451",
+                "url": "https://api.github.com/repos/kumwe/extension-sdk/zipball/b0dc1d9d209e9f089043b75a9e7002dabb645fca",
+                "reference": "b0dc1d9d209e9f089043b75a9e7002dabb645fca",
                 "shasum": ""
             },
             "require": {
@@ -1023,7 +1024,7 @@
                 "kumwe/administrator-contract": "0.2.2",
                 "kumwe/automation": "0.2.2",
                 "kumwe/business-policy": "0.1.1",
-                "kumwe/business-surface-contract": "0.1.4",
+                "kumwe/business-surface-contract": "0.2.0",
                 "kumwe/canonical-json": "0.1.1",
                 "kumwe/contribution": "0.1.1",
                 "kumwe/conversion": "0.1.5",
@@ -1067,8 +1068,8 @@
                 "issues": "https://github.com/kumwe/extension-sdk/issues",
                 "source": "https://github.com/kumwe/extension-sdk"
             },
-            "time": "2026-12-24T12:39:42+00:00",
-            "published-time": "2026-12-24T12:41:47+00:00"
+            "time": "2026-12-26T23:43:45+00:00",
+            "published-time": "2026-12-26T23:46:41+00:00"
         },
         {
             "name": "kumwe/idempotency",

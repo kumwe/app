@@ -30,6 +30,12 @@ use Kumwe\Record\Value\ZonedDateTimeValue;
  * `value` and the `converted` marker is unconditional — so no consumer of this projection can mistake
  * one for the other, and none of them has to know it was converted to render it correctly.
  *
+ * @phpstan-type ProjectedRecord array{
+ *             definition_version: int, record_id: string, version: int, workflow_state: ?string,
+ *             values: array<array-key, mixed>, created_at: string, updated_at: string,
+ *             archived_at: ?string, deleted_at: ?string, includes: array<string, list<array<string, mixed>>>
+ *         }
+ *
  * @since  2.0.0
  */
 final readonly class BusinessRecordProjector
@@ -39,7 +45,7 @@ final readonly class BusinessRecordProjector
      *
      * @param   BusinessRecordView  $record  Application read result.
      *
-     * @return  array<string, mixed>  Public identity, version, state, safe values and includes.
+     * @return  ProjectedRecord  Public identity, version, state, safe values and includes.
      *
      * @since   2.0.0
      */
@@ -69,7 +75,7 @@ final readonly class BusinessRecordProjector
      *
      * @param   RecordBrowseResult  $result  Application browse result.
      *
-     * @return  array<string, mixed>  Records, opaque next cursor and exact aggregates.
+     * @return  array{items: list<ProjectedRecord>, next_cursor: ?string, aggregates: array<array-key, mixed>}
      *
      * @since   2.0.0
      */
@@ -109,7 +115,7 @@ final readonly class BusinessRecordProjector
      *
      * @param   RecordHistoryResult  $result  Disclosure-filtered application history result.
      *
-     * @return  array<string, mixed>  Revisions and continuation metadata.
+     * @return  array{items: list<array<string, mixed>>, has_more: bool, next_before_version: ?int}
      *
      * @since   2.0.0
      */

@@ -647,6 +647,8 @@ final readonly class BusinessSurfaceCatalog implements BusinessApprovalExposureC
             $actions[] = $item;
         }
 
+        $postingField = $definition->postingDateField()?->handle;
+
         return [
             'id' => $definition->id,
             'handle' => $definition->handle,
@@ -668,7 +670,9 @@ final readonly class BusinessSurfaceCatalog implements BusinessApprovalExposureC
                 ),
                 'immutable_states' => $definition->workflow->immutableStates,
             ],
-            'posting_date_field' => $definition->postingDateField()?->handle,
+            'posting_date_field' => $postingField !== null && isset($allowedHandles[$postingField])
+                ? $postingField
+                : null,
             'operation' => $operation->value,
             'fields' => $fields,
             'views' => $views,

@@ -83,6 +83,7 @@ final readonly class CustomBusinessActionExecutor
     /**
      * Execute or replay one custom action under its exact immutable request and authority binding.
      *
+     * @param   ExecutionContext             $context  Authority retained by the host.
      * @param   CustomBusinessActionCommand  $command  Validated typed action command.
      *
      * @return  CustomBusinessActionResult  Fresh registry result or exact durable replay.
@@ -95,9 +96,10 @@ final readonly class CustomBusinessActionExecutor
      *
      * @since   2.0.0
      */
-    public function execute(CustomBusinessActionCommand $command): CustomBusinessActionResult
-    {
-        $context = $command->context;
+    public function execute(
+        ExecutionContext $context,
+        CustomBusinessActionCommand $command,
+    ): CustomBusinessActionResult {
         if (
             !$this->runtime->trusted
             || $this->runtime->generation < 0
@@ -201,7 +203,7 @@ final readonly class CustomBusinessActionExecutor
                         $command->organizationIdentifier,
                         $command->approvalRequestId,
                     ), $generation);
-                    $result = $this->dispatcher->action($resolved->definition, $command);
+                    $result = $this->dispatcher->action($context, $resolved->definition, $command);
                     if ($result->recordVersion < $command->expectedVersion) {
                         throw new BusinessRecordActionRejected(
                             'A custom action returned a record version older than its precondition.',

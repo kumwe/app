@@ -41,11 +41,15 @@ final readonly class DoctrineStudioHostStorage implements
      *
      * @param  Connection  $database  Authoritative application database.
      * @param  TableNames  $tables    Installation table-name compiler.
+     * @param  ?StudioPublicationFence  $publication  Runtime generation fence when serving installed extensions.
      *
      * @since  2.0.0
      */
-    public function __construct(private Connection $database, private TableNames $tables)
-    {
+    public function __construct(
+        private Connection $database,
+        private TableNames $tables,
+        private ?StudioPublicationFence $publication = null,
+    ) {
     }
 
     /**
@@ -109,6 +113,9 @@ final readonly class DoctrineStudioHostStorage implements
     public function store(StoredStudioArtifact $artifact, ?string $expectedCurrent): bool
     {
         $this->assertTransaction();
+        if ($artifact->kind === 'blueprint' && $artifact->status === 'published') {
+            $this->publication?->acquire();
+        }
         $values = [
             'site_identifier' => $artifact->siteIdentifier,
             'artifact_id' => $artifact->id,

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Demo\Infrastructure;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use Kumwe\App\Application\Authorization\SystemPrincipal;
 use Kumwe\BusinessDefinition\Domain\CanonicalDefinitionJson;
 use Kumwe\App\Demo\Application\DemoProfileLedger;
@@ -36,6 +37,7 @@ final readonly class DemoProfileInstaller implements DemoProfileReconciler
      * @param  DemoContentProfileInstaller    $content        Managed site-content reconciler.
      * @param  VdmBusinessDemoInstaller       $business       VDM business runtime reconciler.
      * @param  DemoProfileLedger              $ledger         Durable selector and restart state.
+     * @param  CanonicalEncoder  $contentEncoder  Generic JSON encoder for finite site-content numbers.
      * @param  SystemPrincipal                $system         Purpose-bound profile-installer authority.
      *
      * @since  2.0.0
@@ -46,6 +48,7 @@ final readonly class DemoProfileInstaller implements DemoProfileReconciler
         private DemoContentProfileInstaller $content,
         private VdmBusinessDemoInstaller $business,
         private DemoProfileLedger $ledger,
+        private CanonicalEncoder $contentEncoder,
         private SystemPrincipal $system,
     ) {
     }
@@ -88,7 +91,7 @@ final readonly class DemoProfileInstaller implements DemoProfileReconciler
     private function content(\Kumwe\Context\Value\ExecutionContext $context): array
     {
         $profile = $this->configuration->siteContentProfile;
-        $loaded = $this->catalog->content($profile);
+        $loaded = $this->catalog->content($profile, $this->contentEncoder);
         $manifest = $loaded['manifest'];
         $manifestVersion = $this->manifestVersion($manifest);
         if (
@@ -103,7 +106,7 @@ final readonly class DemoProfileInstaller implements DemoProfileReconciler
             return [];
         }
         try {
-            $placeholder = $this->catalog->content('placeholder')['manifest'];
+            $placeholder = $this->catalog->content('placeholder', $this->contentEncoder)['manifest'];
             $messages = $this->content->install($context, $manifest, $placeholder);
             $this->ledger->complete($context->site()->identifier(), DemoContentProfileInstaller::DATASET);
             array_unshift($messages, sprintf('Reconciled site content profile %s.', $profile));

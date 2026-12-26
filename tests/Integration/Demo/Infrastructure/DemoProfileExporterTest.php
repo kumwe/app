@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Integration\Demo\Infrastructure;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use FilesystemIterator;
+use Kumwe\App\Content\Application\ContentModelService;
 use Kumwe\App\Content\Application\ContentService;
 use Kumwe\App\Demo\Infrastructure\DemoProfileExporter;
 use Kumwe\App\Demo\Infrastructure\FilesystemDemoManifestCatalog;
@@ -46,11 +48,31 @@ final class DemoProfileExporterTest extends TestCase
         self::assertInstanceOf(DemoProfileExporter::class, $exporter);
 
         $suffix = strtolower(substr(str_replace('-', '', Uuid::uuid7()->toString()), -12));
+        $models = $container->get(ContentModelService::class);
+        self::assertInstanceOf(ContentModelService::class, $models);
+        $schema = [
+            'type' => 'object',
+            'additionalProperties' => false,
+            'properties' => [
+                'body' => ['type' => 'string'],
+                // Studio owns the media-reference document nested inside this object.
+                'photo' => ['type' => 'object'],
+            ],
+        ];
+        $type = $models->createContentType(
+            $context,
+            'export-photo-' . $suffix,
+            'Photo page',
+            ContentService::CORE_WORKFLOW_ID,
+            $schema,
+        );
+        $point = ['x' => 0.2, 'y' => 0.8];
         $page = $content->create(
             $context,
             'Export test page ' . $suffix,
             'export-test-page-' . $suffix,
-            ['body' => '<p>Exported body.</p>'],
+            ['body' => '<p>Exported body.</p>', 'photo' => ['focalPoint' => $point]],
+            contentTypeIdentifier: $type->id,
         );
         $menu = $navigation->createMenu($context, 'export_test_' . $suffix, 'Export test menu ' . $suffix);
         $item = $navigation->createItem(
@@ -74,7 +96,9 @@ final class DemoProfileExporterTest extends TestCase
             $checksums = $exporter->writePackage($directory, $profile, [
                 sprintf('content/%s.json', $profile) => $manifest,
             ]);
-            $verified = new FilesystemDemoManifestCatalog($directory)->content($profile);
+            $encoder = $container->get(CanonicalEncoder::class);
+            self::assertInstanceOf(CanonicalEncoder::class, $encoder);
+            $verified = new FilesystemDemoManifestCatalog($directory)->content($profile, $encoder);
 
             self::assertSame($checksums[sprintf('content/%s.json', $profile)], $verified['checksum']);
             $declaredPage = null;
@@ -88,6 +112,7 @@ final class DemoProfileExporterTest extends TestCase
             self::assertIsArray($declaredPage);
             self::assertSame('Export test page ' . $suffix, $declaredPage['title']);
             self::assertSame('export-test-page-' . $suffix, $declaredPage['slug']);
+            self::assertSame($point, $declaredPage['data']['photo']['focalPoint'] ?? null);
 
             $declaredItem = null;
             self::assertIsArray($verified['manifest']['menus']);

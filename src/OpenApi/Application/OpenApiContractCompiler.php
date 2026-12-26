@@ -1557,7 +1557,8 @@ final readonly class OpenApiContractCompiler
             'additionalProperties' => false,
             'required' => [
                 'id', 'handle', 'singular_label', 'plural_label', 'version', 'checksum', 'owner', 'scope',
-                'soft_delete', 'workflow', 'operation', 'fields', 'views', 'actions', 'relationships',
+                'soft_delete', 'workflow', 'posting_date_field', 'operation', 'fields', 'views', 'actions',
+                'relationships',
             ],
             'properties' => [
                 'id' => ['type' => 'string', 'format' => 'uuid'],
@@ -1581,6 +1582,7 @@ final readonly class OpenApiContractCompiler
                 ],
                 'soft_delete' => ['type' => 'boolean'],
                 'workflow' => $this->workflowMetadataSchema(),
+                'posting_date_field' => ['oneOf' => [$identifier, ['type' => 'null']]],
                 'operation' => ['type' => 'string', 'maxLength' => 32],
                 'fields' => [
                     'type' => 'array',
@@ -1648,9 +1650,10 @@ final readonly class OpenApiContractCompiler
         return ['oneOf' => [[
             'type' => 'object',
             'additionalProperties' => false,
-            'required' => ['initial_state', 'states'],
+            'required' => ['initial_state', 'states', 'immutable_states'],
             'properties' => [
                 'initial_state' => ['type' => 'string', 'maxLength' => 63],
+                'immutable_states' => $this->identifierList(63),
                 'states' => [
                     'type' => 'array',
                     'maxItems' => 128,

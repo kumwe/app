@@ -1,6 +1,6 @@
 # REST API
 
-The versioned API is rooted at `/api/v1`. Its authoritative machine-readable contract is the current generation named by [api/openapi/generations.json](../api/openapi/generations.json), now [1.2.0](../api/openapi/generations/1.2.0/openapi.json). The retained [1.1.0](../api/openapi/generations/1.1.0/openapi.json) and [1.0.0](../api/openapi/kumwe-v1.json) artifacts remain unchanged. Generate clients and validation fixtures from that document rather than scraping this guide.
+The versioned API is rooted at `/api/v1`. Its authoritative machine-readable contract is the current generation named by [api/openapi/generations.json](../api/openapi/generations.json), now [1.3.0](../api/openapi/generations/1.3.0/openapi.json). The retained [1.2.0](../api/openapi/generations/1.2.0/openapi.json), [1.1.0](../api/openapi/generations/1.1.0/openapi.json) and [1.0.0](../api/openapi/kumwe-v1.json) artifacts remain unchanged. Generate clients and validation fixtures from that document rather than scraping this guide.
 
 ## Authentication
 
@@ -50,6 +50,14 @@ denial is omission; missing and denied record, relation target, approval, and op
 | `GET` | `/api/v1/business/approvals`, `/api/v1/business/approvals/{approval}` | List/read scoped redacted approval projections |
 | `GET` | `/api/v1/business/operations/{operation}` | Read the caller-bound completed mutation result |
 | `GET` | `/api/v1/openapi.json` | Read the deterministic current OpenAPI 3.1 contract |
+
+Generation 1.3.0 describes the lock hints in discovery. `posting_date_field` is the visible date field handle
+or `null`. A non-null workflow includes `immutable_states`. Clients can use these hints when presenting a record.
+The server still checks authorization, workflow and posting periods on each write.
+
+Record and related-row `values`, record `includes`, browse `aggregates` and history `snapshot` are JSON objects
+even when every field is redacted. Empty relationship rows and `changed_fields` are arrays. The
+[wire examples](../api/openapi/generations/1.3.0/business-wire.json) cover both shapes.
 
 Browse query parameters cover the small graphical case. `POST .../search` accepts the closed
 `GeneratedBusinessQuery` schema for recursive filters, search, sorts, opaque cursor, page size, projections,
@@ -261,7 +269,7 @@ replay key: an identical retry returns the stored result with `Idempotency-Repla
 other input is `studio-authoring-idempotency-key-reused` (422). Refusals use the `studio-authoring-*` problem types
 and carry `studio_category`, `studio_diagnostics` and, for conflicts, `studio_revision`.
 
-REST generation 1.1.0 introduced these operations and generation 1.2.0 retains them unchanged.
+REST generation 1.1.0 introduced these operations and generations 1.2.0 and 1.3.0 retain them unchanged.
 
 ## Studio compositions
 

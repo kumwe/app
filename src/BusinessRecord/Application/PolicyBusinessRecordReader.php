@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\BusinessRecord\Application;
 
-use Kumwe\Context\Value\ExecutionContext;
+use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext;
 use Kumwe\App\BusinessRecord\Application\Query\BrowseRecordsQuery;
 use Kumwe\App\BusinessSurface\Application\Custom\CustomBusinessInvocationScope;
 use Kumwe\Extension\Spi\BusinessRecord\Application\BusinessRecordPage;
@@ -22,10 +22,8 @@ use Kumwe\App\Extension\Runtime\ExtensionExecutionContext;
  * paths — the port narrows the surface, it never adds authority. The SDK contract requires proof that
  * the request carries the concrete host-issued execution context, because implementing the public
  * context interface is not authority: a context minted by extension code is refused here before any
- * policy work begins. The one context an extension may name itself is the host context of the custom
- * business invocation it is executing, which `kumwe/business-surface-contract` hands to the handler as the
- * host value: the invocation scope resolves a request naming that context's coordinates to the host context
- * the dispatcher registered, for exactly the duration of that invocation.
+ * policy work begins. A custom handler can also pass its exact detached projection while
+ * the host is executing that callback. Copies and retained projections confer no authority.
  *
  * @since  2.0.0
  */
@@ -54,15 +52,22 @@ final readonly class PolicyBusinessRecordReader implements BusinessRecordReader
      * @return  BusinessRecordPage  Bounded page of disclosure-safe record views.
      *
      * @throws  RuntimeException  When the request carries neither the concrete host-issued execution
-     *          context nor a context naming the custom business invocation currently executing.
+     *          context nor the exact context issued for the active custom callback.
      *
      * @since   2.0.0
      */
     public function readPage(BusinessRecordReadRequest $query): BusinessRecordPage
     {
-        $context = ExtensionExecutionContext::host($query->context)
-            ?? $this->invocations?->hostFor($query->context)
-            ?? throw new RuntimeException('Business-record disclosure requires the host-issued execution context.');
+        if ($query->context instanceof CustomBusinessContext) {
+            $context = $this->invocations?->hostFor($query->context);
+        } else {
+            $context = $this->invocations?->active() === true
+                ? null
+                : ExtensionExecutionContext::host($query->context);
+        }
+        if ($context === null) {
+            throw new RuntimeException('Business-record disclosure requires the host-issued execution context.');
+        }
 
         return $this->records->browse(new BrowseRecordsQuery(
             $context,

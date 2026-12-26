@@ -1343,7 +1343,7 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   }
 });
 
-/** Recover the old public page after a refused package, then accept a signed lossless step on the same item. */
+/** Protect a live public page on planned replacement and recover a separately withdrawn owner. */
 async function verifyPackagedUpgrade(
   page: Page, editPath: string, slug: string, value: string, control: string,
 ): Promise<void> {
@@ -1386,6 +1386,18 @@ async function verifyPackagedUpgrade(
   await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
   await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
 
+  // A signed successor with a lossless migration still requires editor consent. The planned install
+  // must stop before taking the old renderer offline or changing the published item's pointer.
+  fixture('preflight');
+  expect(fixture('layout', entry)).toBe(stored);
+  const preserved = await page.goto(`/${slug}`);
+  expect(preserved?.status()).toBe(200);
+  await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
+  await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
+
+  // Explicit operator withdrawal is separate from a planned live upgrade. Recovery of a disabled
+  // package remains fail-closed until an editor has accepted the exact signed migration.
+  fixture('withdraw');
   fixture('upgrade');
   await assertUnavailable();
   await openEditor(page, editPath);

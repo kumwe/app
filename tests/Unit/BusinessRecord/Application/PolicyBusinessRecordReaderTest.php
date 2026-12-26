@@ -9,6 +9,8 @@ use Kumwe\App\Application\Authorization\SystemIdentity;
 use Kumwe\App\BusinessRecord\Application\PolicyBusinessRecordReader;
 use Kumwe\App\BusinessSurface\Application\Custom\CustomBusinessInvocationScope;
 use Kumwe\App\Tests\Support\CoordinateExecutionContext;
+use Kumwe\App\Extension\Runtime\ExtensionExecutionContext;
+use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext;
 use Kumwe\Context\Value\ExecutionContext as HostExecutionContext;
 use Kumwe\Context\Value\SiteContext;
 use Kumwe\Extension\Spi\Application\ExecutionContext;
@@ -163,29 +165,39 @@ final class PolicyBusinessRecordReaderTest extends TestCase
     }
 
     /**
-     * Prove a context naming another request than the executing invocation is refused inside the scope.
+     * Prove an SDK context naming the exact same request is refused inside the scope.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testAContextNamingAnotherInvocationIsRefusedInsideTheScope(): void
+    public function testAnSdkImpersonationOfTheCurrentInvocationIsRefusedInsideTheScope(): void
     {
         $service = (new ReflectionClass(BusinessRecordService::class))->newInstanceWithoutConstructor();
         $invocations = new CustomBusinessInvocationScope();
         $reader = new PolicyBusinessRecordReader($service, $invocations);
-        $request = new BusinessRecordReadRequest(
-            new CoordinateExecutionContext(self::host('request-2')),
-            'acme.assets.item',
-            new RecordQuerySpecification(),
-        );
-
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionMessage('host-issued execution context');
-
-        $invocations->enter(self::host('request-1'));
+        $host = self::host('request-1');
+        $issued = new CustomBusinessContext($host);
+        $invocations->enter($host, $issued);
         try {
-            $reader->readPage($request);
+            foreach (
+                [
+                new CoordinateExecutionContext($host),
+                ExtensionExecutionContext::of(self::host('request-2')),
+                clone $issued,
+                ] as $foreign
+            ) {
+                try {
+                    $reader->readPage(new BusinessRecordReadRequest(
+                        $foreign,
+                        'acme.assets.item',
+                        new RecordQuerySpecification(),
+                    ));
+                    self::fail('A foreign request reached the record service.');
+                } catch (RuntimeException $exception) {
+                    self::assertStringContainsString('host-issued execution context', $exception->getMessage());
+                }
+            }
         } finally {
             $invocations->leave();
         }

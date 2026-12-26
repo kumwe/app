@@ -40,11 +40,15 @@ final readonly class DoctrineContentProjectionBindingRepository implements
      *
      * @param  Connection  $connection  Installation database.
      * @param  TableNames  $tables      Prefix-aware physical table names.
+     * @param  ?StudioPublicationFence  $publication  Runtime generation fence when serving installed extensions.
      *
      * @since  2.0.0
      */
-    public function __construct(private Connection $connection, private TableNames $tables)
-    {
+    public function __construct(
+        private Connection $connection,
+        private TableNames $tables,
+        private ?StudioPublicationFence $publication = null,
+    ) {
     }
 
     /**
@@ -109,6 +113,7 @@ final readonly class DoctrineContentProjectionBindingRepository implements
         if (!$this->connection->isTransactionActive()) {
             throw new \LogicException('A Studio Content binding write requires an active transaction.');
         }
+        $this->publication?->acquire();
         try {
             $this->connection->insert($this->tables->raw('studio_content_blueprint_bindings'), [
                 'site_identifier' => $binding->site->identifier(),
@@ -150,6 +155,7 @@ final readonly class DoctrineContentProjectionBindingRepository implements
         if (!$this->connection->isTransactionActive()) {
             throw new \LogicException('A Studio entry override write requires an active transaction.');
         }
+        $this->publication?->acquire();
         if ($expectedRevision === null) {
             try {
                 $this->connection->insert($this->tables->raw('studio_entry_composition_overrides'), [

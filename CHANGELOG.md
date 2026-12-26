@@ -14,6 +14,21 @@ the exact commit and packages in each candidate.
 
 ## [Unreleased]
 
+### RC12 integration fixes
+
+- Restore keyboard navigation into the Studio draft and open each saved preview in a fresh
+  frame. WebKit can submit the single-use request with the same origin checks as other browsers.
+- Refuse a planned extension upgrade before switching releases if published Studio layouts would
+  lose a required block or break a pinned dependency. Emergency withdrawal still takes effect immediately.
+- Preserve empty maps and publish immutable state and posting date metadata in business REST responses.
+  The Dart SDK checks the same OpenAPI 1.3.0 examples.
+- Export and reinstall Studio content with fractional image focal points while preserving the
+  existing checksum rules for business definitions.
+- **Extension upgrade required for custom business handlers.** Business Surface Contract 0.2.0 and
+  Extension SDK 0.4.7 give handlers a detached context. Pass it unchanged to the SDK record reader
+  inside the callback. The restricted container no longer exposes the host record service.
+  See [custom handler integration](docs/extensions.md).
+
 ### Studio workspace in Content
 
 - Choose from 28 layouts, split a column into rows and set proportions, fixed widths and visual

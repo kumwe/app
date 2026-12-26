@@ -38,12 +38,14 @@ use Kumwe\App\Identity\Application\Authentication\AccessTokenVerifier;
 use Kumwe\App\Identity\Application\Authentication\AuthenticatedPrincipal;
 use Kumwe\App\Infrastructure\Mcp\BusinessMcpHandlers;
 use Kumwe\App\Infrastructure\Persistence\TableNames;
+use Kumwe\App\OpenApi\Application\OpenApiContractService;
 use Kumwe\App\Shared\Infrastructure\Configuration\Environment;
 use Kumwe\App\Tests\Support\GeneratedBusinessParityOutput;
 use Kumwe\App\Tests\Support\NeutralBusinessFixture;
 use Kumwe\App\Tests\Support\TestKernelFactory;
 use Laminas\Diactoros\ServerRequestFactory;
 use Laminas\Diactoros\StreamFactory;
+use Opis\JsonSchema\Validator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
@@ -623,6 +625,15 @@ final class GeneratedBusinessAdapterParityTest extends TestCase
             $definition,
         ));
         self::assertSame(200, $apiMetadataResponse->getStatusCode());
+        $contract = $this->service($container, OpenApiContractService::class)
+            ->contract($contexts[BusinessSurface::Api->value]);
+        $spec = json_decode($contract->json, false, 128, JSON_THROW_ON_ERROR);
+        $discovered = json_decode((string) $apiMetadataResponse->getBody(), false, 128, JSON_THROW_ON_ERROR);
+        $validation = (new Validator())->validate($discovered, (object) [
+            'components' => $spec->components,
+            '$ref' => '#/components/schemas/GeneratedBusinessDefinitionDocument',
+        ]);
+        self::assertTrue($validation->isValid(), (string) $validation->error());
         $apiMetadata = $this->response($apiMetadataResponse)['data'];
         $cliMetadata = $this->execute($cli, [
             'schema',

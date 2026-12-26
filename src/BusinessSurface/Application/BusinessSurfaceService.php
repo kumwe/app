@@ -162,7 +162,7 @@ final readonly class BusinessSurfaceService implements BusinessHistoryUseCase, B
             $resolved->definition,
             $view,
         );
-        $result = $this->customBusiness->view($resolved->definition, new CustomBusinessViewQuery(
+        $result = $this->customBusiness->view($context, $resolved->definition, new CustomBusinessViewQuery(
             $context,
             $definition,
             $view,
@@ -1257,7 +1257,7 @@ final readonly class BusinessSurfaceService implements BusinessHistoryUseCase, B
         $this->metadataItem($metadata, 'actions', $action);
         $resolved = $this->definitions->forCreate($context, $definition);
         if ($this->customBusiness->handlesAction($resolved->definition, $action)) {
-            $result = $this->customActions->execute(new CustomBusinessActionCommand(
+            $result = $this->customActions->execute($context, new CustomBusinessActionCommand(
                 $context,
                 $definition,
                 $record,

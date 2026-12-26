@@ -6,7 +6,7 @@ namespace Kumwe\App\Tests\Unit\BusinessSurface\Application\Custom;
 
 use Kumwe\App\Application\Authorization\SystemIdentity;
 use Kumwe\App\BusinessSurface\Application\Custom\CustomBusinessInvocationScope;
-use Kumwe\App\Tests\Support\CoordinateExecutionContext;
+use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext;
 use Kumwe\Context\Value\ExecutionContext;
 use Kumwe\Context\Value\SiteContext;
 use LogicException;
@@ -34,27 +34,31 @@ final class CustomBusinessInvocationScopeTest extends TestCase
         $scope = new CustomBusinessInvocationScope();
         $host = self::context('request-1');
 
-        self::assertNull($scope->hostFor(new CoordinateExecutionContext($host)));
+        self::assertNull($scope->hostFor(new CustomBusinessContext($host)));
     }
 
     /**
-     * Prove the running invocation resolves for a context naming its coordinates and stops once left.
+     * Prove the running invocation resolves for the exact issued object and stops once left.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testTheRunningInvocationResolvesForAContextNamingItsCoordinates(): void
+    public function testTheRunningInvocationResolvesOnlyForTheIssuedContext(): void
     {
         $scope = new CustomBusinessInvocationScope();
         $host = self::context('request-1');
 
-        $scope->enter($host);
-        $resolved = $scope->hostFor(new CoordinateExecutionContext($host));
+        $issued = new CustomBusinessContext($host);
+        $scope->enter($host, $issued);
+        self::assertSame($host, $scope->hostFor($issued));
+        self::assertNull($scope->hostFor(clone $issued));
+        self::assertNull($scope->hostFor(new CustomBusinessContext($host)));
         $scope->leave();
-
-        self::assertSame($host, $resolved);
-        self::assertNull($scope->hostFor(new CoordinateExecutionContext($host)));
+        self::assertNull($scope->hostFor($issued));
+        $scope->enter($host, new CustomBusinessContext($host));
+        self::assertNull($scope->hostFor($issued));
+        $scope->leave();
     }
 
     /**
@@ -70,11 +74,14 @@ final class CustomBusinessInvocationScopeTest extends TestCase
         $running = self::context('request-1');
         $other = self::context('request-2');
 
-        $scope->enter($running);
-        $resolved = $scope->hostFor(new CoordinateExecutionContext($other));
+        $scope->enter($running, new CustomBusinessContext($running));
+        $resolved = $scope->hostFor(new CustomBusinessContext($other));
         $scope->leave();
 
         self::assertNull($resolved);
+
+        $this->expectException(LogicException::class);
+        $scope->enter($running, new CustomBusinessContext($other));
     }
 
     /**
@@ -90,19 +97,21 @@ final class CustomBusinessInvocationScopeTest extends TestCase
         $outer = self::context('request-outer');
         $inner = self::context('request-inner');
 
-        $scope->enter($outer);
-        $scope->enter($inner);
+        $outerIssued = new CustomBusinessContext($outer);
+        $scope->enter($outer, $outerIssued);
+        $innerIssued = new CustomBusinessContext($inner);
+        $scope->enter($inner, $innerIssued);
         $insideInner = [
-            $scope->hostFor(new CoordinateExecutionContext($inner)),
-            $scope->hostFor(new CoordinateExecutionContext($outer)),
+            $scope->hostFor($innerIssued),
+            $scope->hostFor($outerIssued),
         ];
         $scope->leave();
-        $afterInner = $scope->hostFor(new CoordinateExecutionContext($outer));
+        $afterInner = $scope->hostFor($outerIssued);
         $scope->leave();
 
         self::assertSame([$inner, null], $insideInner);
         self::assertSame($outer, $afterInner);
-        self::assertNull($scope->hostFor(new CoordinateExecutionContext($outer)));
+        self::assertNull($scope->hostFor($outerIssued));
     }
 
     /**

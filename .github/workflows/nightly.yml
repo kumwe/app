@@ -26,7 +26,10 @@ concurrency:
 jobs:
   performance:
     name: Nightly performance breakpoint
-    if: github.event_name != 'pull_request'
+    if: >-
+      github.event_name != 'pull_request' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       contains(github.event.pull_request.body, '- [x] Run full release qualification'))
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     services:
@@ -112,7 +115,8 @@ jobs:
     if: >-
       github.event_name != 'pull_request' ||
       (github.event.pull_request.head.repo.full_name == github.repository &&
-       contains(github.event.pull_request.body, '- [x] Run nightly browser checks'))
+       (contains(github.event.pull_request.body, '- [x] Run nightly browser checks') ||
+        contains(github.event.pull_request.body, '- [x] Run full release qualification')))
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     strategy:

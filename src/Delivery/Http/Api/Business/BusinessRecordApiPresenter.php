@@ -13,9 +13,10 @@ use Kumwe\App\BusinessSurface\Application\BusinessRecordProjector;
 /**
  * Adapts the shared generated-business projection to REST response methods.
  *
- * REST deliberately owns no second serialization policy. The shared projector removes internal keys,
- * omits denied field handles recursively, preserves exact values, and supplies the same stable shape to
- * browser, CLI, MCP, and REST adapters.
+ * The shared projector owns disclosure and exact values. Only the REST envelope knows which empty PHP
+ * arrays represent JSON objects. Preserve lists, including empty relationships and nested field data.
+ *
+ * @phpstan-import-type ProjectedRecord from BusinessRecordProjector
  *
  * @since  2.0.0
  */
@@ -43,7 +44,7 @@ final readonly class BusinessRecordApiPresenter
      */
     public function record(BusinessRecordView $record): array
     {
-        return $this->projector->record($record);
+        return self::recordEnvelope($this->projector->record($record));
     }
 
     /**
@@ -57,7 +58,41 @@ final readonly class BusinessRecordApiPresenter
      */
     public function browse(RecordBrowseResult $result): array
     {
-        return $this->projector->browse($result);
+        $page = $this->projector->browse($result);
+        $page['items'] = array_map(self::recordEnvelope(...), $page['items']);
+        if ($page['aggregates'] === []) {
+            $page['aggregates'] = (object) [];
+        }
+
+        return $page;
+    }
+
+    /**
+     * Keep an empty field selection distinct from an empty list of related records.
+     *
+     * @param   ProjectedRecord  $record  Policy-filtered record and related rows.
+     *
+     * @return  array<string, mixed>  JSON-ready record envelope.
+     *
+     * @since   2.0.0
+     */
+    private static function recordEnvelope(array $record): array
+    {
+        if ($record['values'] === []) {
+            $record['values'] = (object) [];
+        }
+        foreach ($record['includes'] as $handle => $rows) {
+            foreach ($rows as $position => $row) {
+                if ($row['values'] === []) {
+                    $record['includes'][$handle][$position]['values'] = (object) [];
+                }
+            }
+        }
+        if ($record['includes'] === []) {
+            $record['includes'] = (object) [];
+        }
+
+        return $record;
     }
 
     /**
@@ -88,7 +123,14 @@ final readonly class BusinessRecordApiPresenter
      */
     public function history(RecordHistoryResult $result): array
     {
-        return $this->projector->history($result);
+        $page = $this->projector->history($result);
+        foreach ($page['items'] as $index => $revision) {
+            if ($revision['snapshot'] === []) {
+                $page['items'][$index]['snapshot'] = (object) [];
+            }
+        }
+
+        return $page;
     }
 
     /**

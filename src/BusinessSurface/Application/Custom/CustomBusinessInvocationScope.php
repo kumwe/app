@@ -5,21 +5,14 @@ declare(strict_types=1);
 namespace Kumwe\App\BusinessSurface\Application\Custom;
 
 use Kumwe\Context\Value\ExecutionContext;
-use Kumwe\Extension\Spi\Application\ExecutionContext as ExtensionContext;
+use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessContext;
 use LogicException;
 
 /**
- * Names the host-issued execution context of the custom business invocation currently executing.
+ * Bind a detached callback context to host authority for the lifetime of one dispatch.
  *
- * `kumwe/business-surface-contract` hands a custom view or action handler the host execution context
- * itself, while the SDK business-record reader port accepts only the SDK context interface and the host
- * honours no context it did not issue. This scope is how the host issues one for exactly the duration of a
- * custom invocation without the handler holding an App type: the dispatcher enters the scope with the
- * query's or command's host context before extension code runs and leaves it afterwards, and the reader
- * resolves a request whose context names the same seven coordinates to that host context. Authority never
- * comes from the handler's object: it comes from the host context the dispatcher registered, so a context
- * an extension presents outside its own invocation, or naming other coordinates, resolves to nothing and
- * is refused by the reader as before.
+ * A new projection with equal coordinates never inherits the binding. Nested dispatch
+ * suspends the outer context until the inner handler returns or throws.
  *
  * @since  2.0.0
  */
@@ -28,7 +21,7 @@ final class CustomBusinessInvocationScope
     /**
      * Host contexts of the invocations currently executing, innermost last.
      *
-     * @var    list<ExecutionContext>
+     * @var    list<array{host: ExecutionContext, issued: CustomBusinessContext}>
      * @since  2.0.0
      */
     private array $active = [];
@@ -38,15 +31,21 @@ final class CustomBusinessInvocationScope
      *
      * The caller leaves the scope in a `finally` block, so a failing handler cannot leave its context behind.
      *
-     * @param   ExecutionContext  $context  Host-issued context the invocation executes under.
+     * @param   ExecutionContext       $context  Host-issued context the invocation executes under.
+     * @param   CustomBusinessContext  $issued   Exact projection issued to this handler.
+     *
+     * @throws  LogicException  When the host and callback describe different requests.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function enter(ExecutionContext $context): void
+    public function enter(ExecutionContext $context, CustomBusinessContext $issued): void
     {
-        $this->active[] = $context;
+        if ((array) $issued !== (array) new CustomBusinessContext($context)) {
+            throw new LogicException('Callback coordinates do not match the host invocation.');
+        }
+        $this->active[] = ['host' => $context, 'issued' => $issued];
     }
 
     /**
@@ -67,30 +66,34 @@ final class CustomBusinessInvocationScope
     }
 
     /**
-     * Resolve the active invocation's host context for an SDK context naming its coordinates.
+     * Tell the reader when it must reject ordinary SDK envelopes.
      *
-     * @param   ExtensionContext  $context  Context an extension placed in an SDK request.
-     *
-     * @return  ?ExecutionContext  The active invocation's host context when every coordinate matches,
-     *          otherwise null.
+     * @return  bool  Whether a custom handler currently owns the call.
      *
      * @since   2.0.0
      */
-    public function hostFor(ExtensionContext $context): ?ExecutionContext
+    public function active(): bool
     {
-        $innermost = array_key_last($this->active);
-        if ($innermost === null) {
+        return $this->active !== [];
+    }
+
+    /**
+     * Resolve only the exact object issued to the innermost active handler.
+     *
+     * @param   CustomBusinessContext  $context  Projection supplied to the record reader.
+     *
+     * @return  ?ExecutionContext  Host authority or null for a copied, suspended or expired context.
+     *
+     * @since   2.0.0
+     */
+    public function hostFor(CustomBusinessContext $context): ?ExecutionContext
+    {
+        $last = array_key_last($this->active);
+        if ($last === null) {
             return null;
         }
-        $host = $this->active[$innermost];
-        $matches = $context->siteIdentifier() === $host->siteIdentifier()
-            && $context->actorId() === $host->actorId()
-            && $context->organizationIdentifier() === $host->organizationIdentifier()
-            && $context->workspaceIdentifier() === $host->workspaceIdentifier()
-            && $context->requestId() === $host->requestId()
-            && $context->correlationId() === $host->correlationId()
-            && $context->deliverySurface() === $host->deliverySurface();
+        $current = $this->active[$last];
 
-        return $matches ? $host : null;
+        return $current['issued'] === $context ? $current['host'] : null;
     }
 }

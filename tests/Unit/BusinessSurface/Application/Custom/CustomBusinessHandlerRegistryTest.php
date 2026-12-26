@@ -19,7 +19,6 @@ use Kumwe\App\BusinessSurface\Application\Custom\CustomBusinessSurfaceDispatcher
 use Kumwe\App\BusinessSurface\Application\Custom\CustomBusinessViewHandlerRegistry;
 use Kumwe\App\BusinessSurface\Application\BusinessSurfaceOperation;
 use Kumwe\App\Extension\Application\ExtensionExecutionGate;
-use Kumwe\App\Tests\Support\CoordinateExecutionContext;
 use Kumwe\Idempotency\IdempotencyKey;
 use Kumwe\Record\Query\RecordQuerySpecification;
 use Kumwe\BusinessSurface\Contract\Application\Custom\CustomBusinessActionCommand;
@@ -310,8 +309,7 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
              */
             public function handle(CustomBusinessViewQuery $query): CustomBusinessViewResult
             {
-                $named = new CoordinateExecutionContext($query->context);
-                if ($this->invocations->hostFor($named) !== $query->context) {
+                if ($this->invocations->hostFor($query->context) === null) {
                     throw new LogicException('The view ran outside its invocation scope.');
                 }
 
@@ -345,8 +343,7 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
              */
             public function handle(CustomBusinessActionCommand $command): CustomBusinessActionResult
             {
-                $named = new CoordinateExecutionContext($command->context);
-                if ($this->invocations->hostFor($named) !== $command->context) {
+                if ($this->invocations->hostFor($command->context) === null) {
                     throw new LogicException('The action ran outside its invocation scope.');
                 }
 
@@ -369,8 +366,9 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
             $invocations,
         );
         $definition = self::definition();
+        $host = self::context();
         $viewQuery = new CustomBusinessViewQuery(
-            self::context(),
+            $host,
             $definition->handle,
             'summary',
             new RecordQuerySpecification(pageSize: 10),
@@ -378,7 +376,7 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
         );
         $operation = IdempotencyKey::fromString('operation:dispatch-0001');
         $actionCommand = new CustomBusinessActionCommand(
-            self::context(),
+            $host,
             $definition->handle,
             'asset-1',
             1,
@@ -399,13 +397,13 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
             'command_schema' => self::actionContract()->commandSchema->toArray(),
             'result_schema' => self::actionContract()->resultSchema->toArray(),
         ], $dispatcher->actionContractSchemas($definition, 'recalculate'));
-        self::assertSame('north', $dispatcher->view($definition, $viewQuery)->data['items'][0]['label']);
+        self::assertSame('north', $dispatcher->view($host, $definition, $viewQuery)->data['items'][0]['label']);
         self::assertTrue($dispatcher->handlesAction($definition, 'recalculate'));
-        $result = $dispatcher->action($definition, $actionCommand);
+        $result = $dispatcher->action($host, $definition, $actionCommand);
         self::assertSame('done', $result->data['status']);
         self::assertSame('ready', $result->workflowState);
         self::assertTrue($result->operationId->equals($operation));
-        self::assertNull($invocations->hostFor(new CoordinateExecutionContext($viewQuery->context)));
+        self::assertNull($invocations->hostFor($viewQuery->context));
 
         $inactive = new CustomBusinessSurfaceDispatcher(
             new CustomBusinessViewHandlerRegistry(),
@@ -441,8 +439,9 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
             $invocations,
         );
         $definition = self::definition();
+        $host = self::context();
         $query = new CustomBusinessViewQuery(
-            self::context(),
+            $host,
             $definition->handle,
             'summary',
             new RecordQuerySpecification(pageSize: 10),
@@ -450,10 +449,10 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
         );
 
         try {
-            $dispatcher->view($definition, $query);
+            $dispatcher->view($host, $definition, $query);
             self::fail('The failing handler did not surface as a handler failure.');
         } catch (CustomBusinessHandlerFailed) {
-            self::assertNull($invocations->hostFor(new CoordinateExecutionContext($query->context)));
+            self::assertNull($invocations->hostFor($query->context));
         }
     }
 
@@ -490,9 +489,10 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
         );
         $definition = self::definition();
 
+        $host = self::context();
         try {
-            $dispatcher->view($definition, new CustomBusinessViewQuery(
-                self::context(),
+            $dispatcher->view($host, $definition, new CustomBusinessViewQuery(
+                $host,
                 $definition->handle,
                 'summary',
                 new RecordQuerySpecification(pageSize: 10),
@@ -504,8 +504,8 @@ final class CustomBusinessHandlerRegistryTest extends TestCase
         }
 
         try {
-            $dispatcher->action($definition, new CustomBusinessActionCommand(
-                self::context(),
+            $dispatcher->action($host, $definition, new CustomBusinessActionCommand(
+                $host,
                 $definition->handle,
                 'asset-1',
                 1,

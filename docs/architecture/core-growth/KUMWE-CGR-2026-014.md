@@ -70,6 +70,10 @@ decided_on: "2026-09-23"
 pull_request: null
 ---
 
+> **RC12 update.** This records the original adapter design. Business Surface Contract 0.2.0 and
+> Extension SDK 0.4.7 supersede coordinate matching. The host now binds the exact detached callback
+> object to the innermost invocation. See [custom handlers](../../extensions.md).
+
 ## Capability required
 
 A custom business view or action handler must be able to read business records through the SDK reader
