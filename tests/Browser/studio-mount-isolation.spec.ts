@@ -5,7 +5,7 @@ import type { KumweStudioStandaloneElement } from '@kumwe/studio';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
 import { message } from './support/interface-catalogue';
 import { signInAdministrator } from './support/locale-qualification';
-import { openAdvancedStudio, publishContentDraft, readAcceptedPreview, revealContentControls } from './support/studio-authoring';
+import { awaitStudioLaunchSettled, openAdvancedStudio, publishContentDraft, readAcceptedPreview, revealContentControls } from './support/studio-authoring';
 import { insertBoundField, openStudioPanel } from './support/studio-navigation';
 
 const root = resolve(import.meta.dirname, '../..');
@@ -13,10 +13,13 @@ const appRoot = process.env.KUMWE_BROWSER_APP_ROOT ?? root;
 const manifest = JSON.parse(readFileSync(resolve(appRoot, 'public/assets/build/.vite/manifest.json'), 'utf8')) as
   Record<string, { file: string; css?: string[]; assets?: string[] }>;
 const launch = manifest['assets/administrator/main.ts'];
-if (launch === undefined) throw new Error('The production Studio launch chunk is missing.');
+if (!launch?.css?.length) throw new Error('The production administrator entry or its styles are missing.');
 const workspace = manifest['assets/administrator/components/studio-launch.ts'];
 if (!workspace?.css?.length || !workspace.assets?.length) throw new Error('Missing Studio workspace styles or fonts.');
-const stylesheets = new Set(workspace.css.map((file) => `/assets/build/${file}`));
+// The administrator stylesheet hides the inactive editor and pins the fullscreen mount.
+// Without it, opening a model resizes an already visible local canvas in the same layout pass.
+const administratorStyles = launch.css.map((file) => `/assets/build/${file}`);
+const stylesheets = new Set([...administratorStyles, ...workspace.css.map((file) => `/assets/build/${file}`)]);
 const fonts = new Set(workspace.assets.filter((file) => file.endsWith('.woff2')).map((file) => `/assets/build/${file}`));
 const browserRoot = resolve(root, 'node_modules/@kumwe/studio/dist/browser');
 const browserManifest = JSON.parse(readFileSync(resolve(browserRoot, 'studio-assets.json'), 'utf8')) as {
@@ -52,17 +55,18 @@ async function openMountDocument(
       await route.fulfill({ contentType: 'text/html', headers: { 'Content-Security-Policy': policy }, body: `
         <!doctype html><html lang="en"><head><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1"><title>Studio mount isolation</title>
+        ${administratorStyles.map((href) => `<link rel="stylesheet" href="${href}">`).join('')}
         <link rel="modulepreload" href="${modulePath}" integrity="${moduleIntegrity}" crossorigin="anonymous"></head><body>
         <div id="local" data-kumwe-studio></div>
         <div id="unrelated" data-kumwe-studio="missing-configuration"></div>
-        <section data-studio-authoring-region aria-labelledby="studio-title">
+        <section class="panel panel-body stack studio-authoring-region" data-studio-authoring-region aria-labelledby="studio-title">
           <h1 id="studio-title">Content authoring</h1>
           <p data-studio-launch-status data-studio-launch-state="pending">Loading</p>
           <button data-studio-surface-toggle hidden>Use the structured form</button>
           ${editor}
-          <div id="hosted" data-kumwe-studio="host-config" data-studio-module-url="${modulePath}"></div>
+          <div id="hosted" class="studio-authoring-mount" data-kumwe-studio="host-config" data-studio-module-url="${modulePath}"></div>
           <script id="host-config" type="application/json">${deployment}</script>
-          <details data-studio-preview-region open>
+          <details class="studio-authoring-preview" data-studio-preview-region open>
             <summary>Preview</summary>
             <button data-studio-preview-action hidden>Preview this item</button>
             <p data-studio-preview-status></p>
@@ -273,8 +277,10 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
   await blank.check();
   await hosted.locator('button.primary').click();
   await expect(page.locator('[data-item-title]')).toBeVisible();
-  await openAdvancedStudio(page);
   const shell = hosted.locator('kumwe-studio-contextual');
+  await expect(shell).toBeAttached();
+  await expect(shell).toBeHidden();
+  await openAdvancedStudio(page);
   await expect(shell).toBeVisible();
   await expect(page.locator('[data-studio-preview-region]')).toHaveAttribute('hidden', '');
   await expect(page.locator('[data-studio-preview-action]')).toBeHidden();
@@ -333,6 +339,7 @@ test('PHP saves, reopens, previews and publishes a hosted item beside standalone
   expect(moduleUrl).toContain(browserManifest.module.entryPoint);
   await expect(page.locator(`link[rel="modulepreload"][href="${moduleUrl}"]`)).toHaveAttribute('integrity', moduleIntegrity);
   // The new session has the full PHP operation map and previews the accepted revision on load.
+  expect(await awaitStudioLaunchSettled(page)).toBe('ready');
   await expect(page.locator('#item-tab-content')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('[data-studio-preview-region]')).toHaveJSProperty('open', true);
   const preview = await render;
