@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Demo\Infrastructure;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use JsonException;
 use Kumwe\BusinessDefinition\Domain\CanonicalDefinitionJson;
 use RuntimeException;
@@ -149,13 +150,14 @@ final readonly class FilesystemDemoManifestCatalog
     /**
      * Load one discovered site-content profile.
      *
-     * @param   string  $profile  Discovered profile name, for example `documentation`.
+     * @param   string            $profile  Discovered profile name, for example `documentation`.
+     * @param   CanonicalEncoder  $encoder  Generic JSON encoder supporting finite Content numbers.
      *
      * @return  array{manifest: array<string, mixed>, checksum: string}  Validated document and canonical digest.
      *
      * @since   2.0.0
      */
-    public function content(string $profile): array
+    public function content(string $profile, CanonicalEncoder $encoder): array
     {
         if (
             preg_match(self::PROFILE_NAME_PATTERN, $profile) !== 1
@@ -164,11 +166,13 @@ final readonly class FilesystemDemoManifestCatalog
             throw new RuntimeException('The selected site-content demo profile is unsupported.');
         }
 
-        return $this->load(
-            sprintf('%s/resources/demo/content/%s.json', $this->root, $profile),
-            'kumwe.demo-content/v1',
-            $profile,
-        );
+        $path = sprintf('%s/resources/demo/content/%s.json', $this->root, $profile);
+        $manifest = $this->versionedDocument($path);
+        if (($manifest['format'] ?? null) !== 'kumwe.demo-content/v1' || ($manifest['profile'] ?? null) !== $profile) {
+            throw new RuntimeException(sprintf('Demo manifest %s has an invalid contract.', basename($path)));
+        }
+
+        return ['manifest' => $manifest, 'checksum' => $encoder->digest($manifest)];
     }
 
     /**
@@ -625,30 +629,6 @@ final readonly class FilesystemDemoManifestCatalog
     }
 
     /**
-     * Read and validate one bounded manifest file.
-     *
-     * @param   string  $path             Absolute JSON file path.
-     * @param   string  $expectedFormat   Exact format discriminator.
-     * @param   string  $expectedProfile  Exact selected profile name.
-     *
-     * @return  array{manifest: array<string, mixed>, checksum: string}  Document and canonical digest.
-     *
-     * @throws  RuntimeException  When bytes are unavailable, oversized, malformed, or contradict selection.
-     *
-     * @since   2.0.0
-     */
-    private function load(string $path, string $expectedFormat, string $expectedProfile): array
-    {
-        $loaded = $this->loadDocument($path);
-        $manifest = $loaded['manifest'];
-        if (($manifest['format'] ?? null) !== $expectedFormat || ($manifest['profile'] ?? null) !== $expectedProfile) {
-            throw new RuntimeException(sprintf('Demo manifest %s has an invalid contract.', basename($path)));
-        }
-
-        return $loaded;
-    }
-
-    /**
      * Read one bounded manifest object and compute its canonical checksum.
      *
      * @param   string  $path  Absolute JSON file path.
@@ -661,6 +641,24 @@ final readonly class FilesystemDemoManifestCatalog
      */
     private function loadDocument(string $path): array
     {
+        $manifest = $this->versionedDocument($path);
+
+        return ['manifest' => $manifest, 'checksum' => CanonicalDefinitionJson::checksum($manifest)];
+    }
+
+    /**
+     * Require a positive manifest version before choosing the dataset's checksum profile.
+     *
+     * @param   string  $path  Absolute JSON file path.
+     *
+     * @return  array<string, mixed>  Versioned manifest.
+     *
+     * @throws  RuntimeException  When the document has no valid version.
+     *
+     * @since   2.0.0
+     */
+    private function versionedDocument(string $path): array
+    {
         $manifest = $this->decodeDocument($path);
         if (
             !is_int($manifest['version'] ?? null)
@@ -669,11 +667,7 @@ final readonly class FilesystemDemoManifestCatalog
             throw new RuntimeException(sprintf('Demo manifest %s has an invalid contract.', basename($path)));
         }
 
-        /** @var array<string, mixed> $manifest */
-        return [
-            'manifest' => $manifest,
-            'checksum' => CanonicalDefinitionJson::checksum($manifest),
-        ];
+        return $manifest;
     }
 
     /**

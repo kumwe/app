@@ -14394,6 +14394,21 @@ function observeParallax(e) {
 	};
 }
 // assets/administrator/components/studio-preview-frame.ts
+/** Build a hidden frame without copying a single-use document URL or sharing its referrer policy. */
+function createStagingPreviewFrame(active) {
+	const candidate = document.createElement("iframe");
+	const omitted = /* @__PURE__ */ new Set([
+		"data-studio-preview",
+		"hidden",
+		"slot",
+		"src",
+		"style"
+	]);
+	for (const attribute of active.attributes) if (!omitted.has(attribute.name)) candidate.setAttribute(attribute.name, attribute.value);
+	for (const property of Array.from(active.style)) candidate.style.setProperty(property, active.style.getPropertyValue(property), active.style.getPropertyPriority(property));
+	candidate.hidden = true;
+	return candidate;
+}
 /** Accept only the complete single-use document and its approved inventory before swapping frames. */
 async function loadPreviewFrame(frame, url, rendered, signal, canvas = false) {
 	await new Promise((resolve, reject) => {
@@ -14613,4 +14628,4 @@ function insertStudioBlock(canvas, detail, sessionGeneration, expectedRevision =
 	});
 	canvas.selectNode(nodeId);
 }
-export { fieldAdapterSchema as $, parseStudioTableDocument as A, CORE_LAYOUT_BLOCK_TYPES as B, STUDIO_FONTS as C, parseStudioMoneyValue as D, parseStudioDrawingDocument as E, CORE_PRODUCTION_CONTROL_IDS as F, compileProfileSchema as G, coreLayoutInitialProperties as H, coreProductionInitialProperties as I, blockDefinitionSchema as J, parseStudioMotion as K, createCoreProductionBlockDefinitions as L, parseStudioTypography as M, validateBlueprint as N, parseStudioPresentationIntent as O, CORE_PRODUCTION_BLOCK_TYPES as P, designVocabularySchema as Q, createCoreProductionPatterns as R, applyOperation as S, parseStudioChartSpec as T, BlockRegistry as U, CORE_LAYOUT_THEME_CONTROLS as V, assertStudioPropertySchema as W, commonSchema as X, blueprintSchema as Y, contentModelSchema as Z, assertModePermitsCommandType as _, localPreviewBridge as a, STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as at, StudioCommandError as b, throwIfAborted as c, cloneContractValue as ct, resolveStudioParallax as d, inspectorSchema as et, computePreviewDraftDigest as f, assertHybridCommandInBounds as g, planColumnsInsertion as h, loadPreviewFrame as i, STUDIO_CONTRACT_VERSION as it, parseStudioTracks as j, parseStudioSiteStyle as k, createStudioParallax as l, canonicalStringify as lt, PreviewClient as m, insertStudioBlock as n, patternSchema as nt, measurePreviewFrame as o, STUDIO_WIRE_PROTOCOL_VERSION as ot, PreviewHost as p, authoringTargetSchema as q, abortError as r, isHostPortError as rt, previewMarkerElement as s, projectBlueprintFieldBindings as st, findNode as t, migrationSchema as tt, observeParallax as u, utf8ByteLength as ut, permittedCommandTypes as v, STUDIO_SITE_STYLE_MAX_BYTES as w, applyCommand as x, resolveSessionMode as y, isCoreProductionBlockType as z };
+export { designVocabularySchema as $, parseStudioSiteStyle as A, isCoreProductionBlockType as B, applyOperation as C, parseStudioDrawingDocument as D, parseStudioChartSpec as E, CORE_PRODUCTION_BLOCK_TYPES as F, assertStudioPropertySchema as G, CORE_LAYOUT_THEME_CONTROLS as H, CORE_PRODUCTION_CONTROL_IDS as I, authoringTargetSchema as J, compileProfileSchema as K, coreProductionInitialProperties as L, parseStudioTracks as M, parseStudioTypography as N, parseStudioMoneyValue as O, validateBlueprint as P, contentModelSchema as Q, createCoreProductionBlockDefinitions as R, applyCommand as S, STUDIO_SITE_STYLE_MAX_BYTES as T, coreLayoutInitialProperties as U, CORE_LAYOUT_BLOCK_TYPES as V, BlockRegistry as W, blueprintSchema as X, blockDefinitionSchema as Y, commonSchema as Z, assertHybridCommandInBounds as _, loadPreviewFrame as a, STUDIO_CONTRACT_VERSION as at, resolveSessionMode as b, previewMarkerElement as c, projectBlueprintFieldBindings as ct, observeParallax as d, utf8ByteLength as dt, fieldAdapterSchema as et, resolveStudioParallax as f, planColumnsInsertion as g, PreviewClient as h, createStagingPreviewFrame as i, isHostPortError as it, parseStudioTableDocument as j, parseStudioPresentationIntent as k, throwIfAborted as l, cloneContractValue as lt, PreviewHost as m, insertStudioBlock as n, migrationSchema as nt, localPreviewBridge as o, STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE as ot, computePreviewDraftDigest as p, parseStudioMotion as q, abortError as r, patternSchema as rt, measurePreviewFrame as s, STUDIO_WIRE_PROTOCOL_VERSION as st, findNode as t, inspectorSchema as tt, createStudioParallax as u, canonicalStringify as ut, assertModePermitsCommandType as v, STUDIO_FONTS as w, StudioCommandError as x, permittedCommandTypes as y, createCoreProductionPatterns as z };

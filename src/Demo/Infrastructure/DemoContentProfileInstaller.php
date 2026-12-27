@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Demo\Infrastructure;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use Kumwe\Transaction\Contract\TransactionManager;
 use Kumwe\Context\Value\ExecutionContext;
-use Kumwe\BusinessDefinition\Domain\CanonicalDefinitionJson;
 use Kumwe\Content\Application\ContentNotFound;
 use Kumwe\Content\Application\ContentRecord;
 use Kumwe\App\Content\Application\ContentService;
@@ -45,6 +45,7 @@ final readonly class DemoContentProfileInstaller
      * @param  SiteSettings        $settings      Canonical settings document service.
      * @param  DemoProfileLedger   $ledger        Stable fixture mapping and divergence baseline.
      * @param  TransactionManager  $transactions  Atomic service-mutation and provenance boundary.
+     * @param  CanonicalEncoder  $contentEncoder  Generic JSON encoder for finite site-content numbers.
      * @param  ?DemoStudioPage     $studio        Per-entry visual layout installer when Studio is available.
      *
      * @since  2.0.0
@@ -55,6 +56,7 @@ final readonly class DemoContentProfileInstaller
         private SiteSettings $settings,
         private DemoProfileLedger $ledger,
         private TransactionManager $transactions,
+        private CanonicalEncoder $contentEncoder,
         private ?DemoStudioPage $studio = null,
     ) {
     }
@@ -137,7 +139,7 @@ final readonly class DemoContentProfileInstaller
             $baseline,
         ): array {
             $desired = $this->pageState($page);
-            $desiredChecksum = CanonicalDefinitionJson::checksum($desired);
+            $desiredChecksum = $this->contentEncoder->digest($desired);
             $asset = $this->ledger->asset($context->site()->identifier(), self::DATASET, $fixtureKey);
             $preferredId = $this->requiredString($page, 'resource_id');
             $record = is_string($asset['resource_id'] ?? null)
@@ -156,10 +158,10 @@ final readonly class DemoContentProfileInstaller
                     $record = $this->content->restore($context, $record->entry->id(), $record->entry->version());
                 }
                 $current = $this->pageRecordState($record);
-                $currentChecksum = CanonicalDefinitionJson::checksum($current);
+                $currentChecksum = $this->contentEncoder->digest($current);
                 $baselineChecksum = $baseline === null
                     ? null
-                    : CanonicalDefinitionJson::checksum($this->pageState($baseline));
+                    : $this->contentEncoder->digest($this->pageState($baseline));
                 $lastApplied = is_string($asset['last_applied_checksum'] ?? null)
                     ? $asset['last_applied_checksum']
                     : null;
@@ -275,8 +277,8 @@ final readonly class DemoContentProfileInstaller
                 continue;
             }
             $current = $this->pageRecordState($record);
-            $currentChecksum = CanonicalDefinitionJson::checksum($current);
-            $allowed = [CanonicalDefinitionJson::checksum($this->candidatePageState($page))];
+            $currentChecksum = $this->contentEncoder->digest($current);
+            $allowed = [$this->contentEncoder->digest($this->candidatePageState($page))];
             if (is_string($asset['last_applied_checksum'] ?? null)) {
                 $allowed[] = $asset['last_applied_checksum'];
             }
@@ -297,7 +299,7 @@ final readonly class DemoContentProfileInstaller
                     $fixtureKey,
                     'content',
                     $record->entry->id(),
-                    CanonicalDefinitionJson::checksum($removed),
+                    $this->contentEncoder->digest($removed),
                     $record->entry->version(),
                     $removed,
                 );
@@ -363,7 +365,7 @@ final readonly class DemoContentProfileInstaller
                 $fixtureKey,
                 'menu',
                 $stored->id,
-                CanonicalDefinitionJson::checksum($desiredMenu),
+                $this->contentEncoder->digest($desiredMenu),
                 $stored->version,
                 $desiredMenu,
             );
@@ -503,7 +505,7 @@ final readonly class DemoContentProfileInstaller
                 $fixtureKey,
                 'menu_item',
                 $stored->id,
-                CanonicalDefinitionJson::checksum($desired),
+                $this->contentEncoder->digest($desired),
                 $stored->version,
                 $desired,
             );
@@ -582,7 +584,7 @@ final readonly class DemoContentProfileInstaller
                     $fixtureKey,
                     'menu_item',
                     $stored->id,
-                    CanonicalDefinitionJson::checksum($removed),
+                    $this->contentEncoder->digest($removed),
                     $stored->version,
                     $removed,
                 );
@@ -633,7 +635,7 @@ final readonly class DemoContentProfileInstaller
                 'settings.default',
                 'site_settings',
                 $context->site()->identifier(),
-                CanonicalDefinitionJson::checksum($desired),
+                $this->contentEncoder->digest($desired),
                 1,
                 $desired,
             );
@@ -658,13 +660,13 @@ final readonly class DemoContentProfileInstaller
         ?array $asset,
         ?array $baseline,
     ): bool {
-        $checksum = CanonicalDefinitionJson::checksum($current);
-        $allowed = [CanonicalDefinitionJson::checksum($desired)];
+        $checksum = $this->contentEncoder->digest($current);
+        $allowed = [$this->contentEncoder->digest($desired)];
         if (is_string($asset['last_applied_checksum'] ?? null)) {
             $allowed[] = $asset['last_applied_checksum'];
         }
         if ($baseline !== null) {
-            $allowed[] = CanonicalDefinitionJson::checksum($baseline);
+            $allowed[] = $this->contentEncoder->digest($baseline);
         }
 
         return in_array($checksum, $allowed, true);

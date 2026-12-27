@@ -2,7 +2,7 @@ import { defineKumweStudio, type KumweStudioElement, type StudioDocumentChangeDe
 import { openStudioSession, type StudioHostSessionHandle } from '@kumwe/studio-core';
 import { PreviewClient, PreviewHost, computePreviewDraftDigest } from '@kumwe/studio-preview';
 import { STUDIO_WIRE_PROTOCOL_VERSION, isHostPortFailure, type BlueprintDocument, type ContentModelDocument, type HostCapabilities, type HostRequestContext, type PreviewRenderedPayload, type QualifiedName, type StudioConfiguration, type StudioWireProtocolVersion } from '@kumwe/studio-protocol';
-import { abortError, loadPreviewFrame, localPreviewBridge, measurePreviewFrame, previewMarkerElement, throwIfAborted } from './studio-preview-frame';
+import { abortError, createStagingPreviewFrame, loadPreviewFrame, localPreviewBridge, measurePreviewFrame, previewMarkerElement, throwIfAborted } from './studio-preview-frame';
 export { measurePreviewFrame } from './studio-preview-frame';
 import { insertStudioBlock } from './studio-insertion';
 import { activateHostContributions, activateStudioContributions, coreStudioTheme } from './studio-contributions';
@@ -620,26 +620,6 @@ interface PreviewRenderAttempt {
   accepted: boolean;
   cancellation?: Promise<void>;
   digest: string;
-}
-
-function createStagingPreviewFrame(active: HTMLIFrameElement): HTMLIFrameElement {
-  const candidate = document.createElement('iframe');
-  // The frame's viewport size lives in its inline style, which the shell writes through the CSSOM.
-  // Copying it as a `style` attribute would be refused by `style-src-attr 'none'`, leaving the swapped
-  // frame at its stylesheet width, so the declarations are carried across through the CSSOM instead.
-  const omitted = new Set(['data-studio-preview', 'hidden', 'slot', 'src', 'style']);
-  for (const attribute of active.attributes) {
-    if (!omitted.has(attribute.name)) candidate.setAttribute(attribute.name, attribute.value);
-  }
-  for (const property of Array.from(active.style)) {
-    candidate.style.setProperty(
-      property,
-      active.style.getPropertyValue(property),
-      active.style.getPropertyPriority(property),
-    );
-  }
-  candidate.hidden = true;
-  return candidate;
 }
 
 /**

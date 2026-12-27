@@ -7,6 +7,11 @@ namespace Kumwe\App\Tests\Unit\Delivery\Http\Api\Business;
 use InvalidArgumentException;
 use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordIdempotencyConflict;
 use DateTimeImmutable;
+use Kumwe\App\BusinessRecord\Application\BusinessRecordRelationView;
+use Kumwe\App\BusinessRecord\Application\BusinessRecordRevisionView;
+use Kumwe\App\BusinessRecord\Application\BusinessRecordView;
+use Kumwe\App\BusinessRecord\Application\RecordBrowseResult;
+use Kumwe\App\BusinessRecord\Application\RecordHistoryResult;
 use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordImmutable;
 use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordNotFound;
 use Kumwe\App\BusinessRecord\Application\Exception\BusinessRecordPostingPeriodClosed;
@@ -22,6 +27,7 @@ use Kumwe\Approval\ApprovalDenied;
 use Kumwe\App\Delivery\Http\Api\Business\BusinessRecordApiPresenter;
 use Kumwe\App\Delivery\Http\Api\Business\BusinessRecordApiResponder;
 use Kumwe\App\Delivery\Http\Api\ProblemDetailsResponseFactory;
+use Opis\JsonSchema\Validator;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ResponseInterface;
@@ -57,6 +63,87 @@ final class BusinessRecordApiResponderTest extends TestCase
      * @since  2.0.0
      */
     private const INSTANCE = 'https://kumwe.test/api/v1/business/records/core.invoice/INV-0001';
+
+    /**
+     * Match the exact HTTP bodies consumed by the Dart SDK. Associative decoding would hide [] versus {}.
+     *
+     * @return  void
+     *
+     * @since   2.0.0
+     */
+    public function testSerializedBusinessResultsMatchTheClientExamplesAndOpenApi(): void
+    {
+        $directory = dirname(__DIR__, 6) . '/api/openapi/generations/1.3.0/';
+        $bytes = file_get_contents($directory . 'business-wire.json');
+        self::assertIsString($bytes);
+        // The Dart consumer pins these same bytes. Publish changed examples under a new generation.
+        self::assertSame(
+            'd6cdab0fb31a4485398b19d86d419c6af7fc6a9b637e05e6ed5268ca1ce36580',
+            hash('sha256', $bytes),
+        );
+        $fixture = json_decode($bytes, false, 32, JSON_THROW_ON_ERROR);
+        $spec = json_decode(file_get_contents($directory . 'openapi.json'), false, 128, JSON_THROW_ON_ERROR);
+        $at = new DateTimeImmutable('2026-12-24T08:00:00Z');
+        $record = new BusinessRecordView(
+            self::DEFINITION,
+            2,
+            self::RECORD_KEY,
+            'INV-0001',
+            4,
+            'default',
+            null,
+            'posted',
+            [],
+            self::RECORD_KEY,
+            $at,
+            self::RECORD_KEY,
+            $at,
+            null,
+            null,
+            null,
+            null,
+        );
+        $included = $record->withIncludes([
+            'lines' => [new BusinessRecordRelationView(self::DEFINITION, 2, self::RECORD_KEY, 'LINE-1', 1, 0, [])],
+            'payments' => [],
+        ]);
+        $revision = new BusinessRecordRevisionView(
+            self::RECORD_KEY,
+            self::DEFINITION,
+            2,
+            self::RECORD_KEY,
+            4,
+            4,
+            'update',
+            [],
+            ['private_note'],
+            self::RECORD_KEY,
+            $at,
+            str_repeat('a', 64),
+        );
+        $responder = $this->responder();
+        $responses = [
+            'record' => $responder->record($record),
+            'browse' => $responder->browse(new RecordBrowseResult([$included])),
+            'history' => $responder->history(new RecordHistoryResult([$revision], false)),
+        ];
+        foreach ($responses as $name => $response) {
+            self::assertSame(json_encode($fixture->{$name}, JSON_THROW_ON_ERROR), (string) $response->getBody());
+        }
+        $schemas = [
+            'record' => 'Record',
+            'browse' => 'Browse',
+            'history' => 'History',
+            'definition' => 'DefinitionDocument',
+        ];
+        foreach ($schemas as $name => $schema) {
+            $result = (new Validator())->validate($fixture->{$name}, (object) [
+                'components' => $spec->components,
+                '$ref' => '#/components/schemas/GeneratedBusiness' . $schema,
+            ]);
+            self::assertTrue($result->isValid(), $schema);
+        }
+    }
 
     /**
      * Proves a replay is marked without disclosing ledger or storage identities.

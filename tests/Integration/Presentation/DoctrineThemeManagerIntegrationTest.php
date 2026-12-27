@@ -22,6 +22,7 @@ use Kumwe\App\Extension\Application\Trust\ExtensionArtifactVerifier;
 use Kumwe\App\Extension\Application\Trust\TrustStore;
 use Kumwe\App\Extension\Application\Trust\TrustStoreRepository;
 use Kumwe\App\Extension\Infrastructure\DoctrineExtensionManager;
+use Kumwe\App\Extension\Infrastructure\StudioLayoutUpgradeGuard;
 use Kumwe\App\Extension\Infrastructure\ExtensionRegistryFenceAllocator;
 use Kumwe\Extension\Package\PackageCodeConformance;
 use Kumwe\Extension\Package\PackageEvidenceInspector;
@@ -696,6 +697,7 @@ final class DoctrineThemeManagerIntegrationTest extends TestCase
             $trust,
             $authorization,
             AuthorizationContext::ownershipWriter(),
+            new StudioLayoutUpgradeGuard($this->database, $this->tables),
             null,
             $activationAdmission,
         );

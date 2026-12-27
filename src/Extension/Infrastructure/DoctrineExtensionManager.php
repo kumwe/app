@@ -144,6 +144,7 @@ final readonly class DoctrineExtensionManager
      *         the extension collection or one extension.
      * @param  ResourceSiteOwnershipWriter     $ownership             Writer recording and removing the site
      *         that owns an extension resource.
+     * @param  StudioLayoutUpgradeGuard       $studioLayouts         Checks published layouts before active upgrades.
      * @param  ?PackageDefinitionSynchronizer  $businessDefinitions   Synchronizer for the field types and
      *         business definitions a package contributes; null when the installation ships none.
      * @param  ?ExtensionActivationAdmission   $activationAdmission   Declarative public-contract admission
@@ -173,6 +174,7 @@ final readonly class DoctrineExtensionManager
         private TrustStore $trust,
         private AuthorizationGateway $authorization,
         private ResourceSiteOwnershipWriter $ownership,
+        private StudioLayoutUpgradeGuard $studioLayouts,
         private ?PackageDefinitionSynchronizer $businessDefinitions = null,
         private ?ExtensionActivationAdmission $activationAdmission = null,
     ) {
@@ -634,6 +636,12 @@ final readonly class DoctrineExtensionManager
             );
         }
 
+        $active = ($previous['status'] ?? null) === 'active'
+            ? $this->installedManifest($manifest->identifier()->value()) : null;
+        if ($active !== null) {
+            $this->studioLayouts->assertCompatible($active, $manifest);
+        }
+
         $operation = $this->beginInstallOperation(
             $operationId,
             $manifest,
@@ -738,6 +746,7 @@ final readonly class DoctrineExtensionManager
                 $finalDirectory,
                 $deployedTreeDigest,
                 $previous,
+                $active,
                 $lease,
                 $mysql,
                 $package,
@@ -769,6 +778,10 @@ final readonly class DoctrineExtensionManager
                     ...$admission->auditMetadata(),
                 ]);
                 $generation = $this->compiler->stage('extension.install');
+                if ($active !== null) {
+                    // The generation lock now excludes competing Studio publications until commit.
+                    $this->studioLayouts->assertCompatible($active, $manifest);
+                }
                 $previousRuntime = $previous['runtime_path'] ?? null;
                 if (is_string($previousRuntime) && $previousRuntime !== $relativeRuntime) {
                     $this->compiler->scheduleRetirement($previousRuntime, $generation);

@@ -29,7 +29,7 @@ use Kumwe\Access\Capability;
  * inactive handlers, wrong owners, and mismatched schemas all collapse to the same non-enumerating
  * definition failure. The action's own capability is asserted before extension application code runs, and
  * every handler runs inside the custom business invocation scope, so the SDK record reader can resolve the
- * host context the handler was handed for exactly that invocation.
+ * handler’s detached context for exactly that invocation.
  *
  * @since  2.0.0
  */
@@ -210,6 +210,7 @@ final readonly class CustomBusinessSurfaceDispatcher
     /**
      * Execute one schema-validated custom view under its exact published owner and references.
      *
+     * @param   ExecutionContext         $context     Authority retained by the host.
      * @param   EntityTypeDefinition     $definition  Active installed definition carrying the view.
      * @param   CustomBusinessViewQuery  $query       Delivery-neutral bounded query and context.
      *
@@ -222,6 +223,7 @@ final readonly class CustomBusinessSurfaceDispatcher
      * @since   2.0.0
      */
     public function view(
+        ExecutionContext $context,
         EntityTypeDefinition $definition,
         CustomBusinessViewQuery $query,
     ): CustomBusinessViewResult {
@@ -233,7 +235,7 @@ final readonly class CustomBusinessSurfaceDispatcher
             throw new BusinessRecordDefinitionUnavailable();
         }
 
-        $this->invocations->enter($query->context);
+        $this->invocations->enter($context, $query->context);
         try {
             return $this->views->execute($definition->owner, $handler, $schema, $query);
         } finally {
@@ -248,6 +250,7 @@ final readonly class CustomBusinessSurfaceDispatcher
      * its domain mutation and uses the command's version, approval, and idempotency values. This dispatcher
      * guarantees that no delivery adapter can select executable code outside the signed definition tuple.
      *
+     * @param   ExecutionContext             $context     Authority retained by the host.
      * @param   EntityTypeDefinition         $definition  Active installed definition carrying the action.
      * @param   CustomBusinessActionCommand  $command     Delivery-neutral guarded command and context.
      *
@@ -261,11 +264,11 @@ final readonly class CustomBusinessSurfaceDispatcher
      * @since   2.0.0
      */
     public function action(
+        ExecutionContext $context,
         EntityTypeDefinition $definition,
         CustomBusinessActionCommand $command,
     ): CustomBusinessActionResult {
         $this->assertCurrentOwner($definition->owner);
-        $context = $command->context;
         $action = $this->actionDefinition($definition, $command->action);
         $handler = (string) $action->handler;
         $schema = (string) $action->schema;
@@ -278,7 +281,7 @@ final readonly class CustomBusinessSurfaceDispatcher
             AuthorizationResource::collection('business_record'),
         );
 
-        $this->invocations->enter($context);
+        $this->invocations->enter($context, $command->context);
         try {
             return $this->actions->execute($definition->owner, $handler, $schema, $command);
         } finally {

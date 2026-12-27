@@ -60,7 +60,7 @@ final readonly class InspectionSummaryViewHandler implements CustomBusinessViewH
             $requested->includeDeleted,
         );
         $page = $this->records->readPage(new BusinessRecordReadRequest(
-            InvocationExecutionContext::of($query->context),
+            $query->context,
             $query->definitionIdentifier,
             $specification,
             $query->organizationIdentifier,

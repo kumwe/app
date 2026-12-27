@@ -228,7 +228,7 @@ final class AssetInspectionCustomViewIntegrationTest extends TestCase
         } catch (RuntimeException $exception) {
             self::assertStringContainsString('host-issued execution context', $exception->getMessage());
         }
-        $invocations->enter($viewer);
+        $invocations->enter($viewer, $query->context);
         try {
             $result = $handler->handle($query);
         } finally {

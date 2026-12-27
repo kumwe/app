@@ -76,18 +76,20 @@ final class ExtensionContributionBoundaryTest extends TestCase
     }
 
     /**
-     * Trusted custom handlers receive the canonical record boundary without privileged infrastructure.
+     * Custom handlers receive only the policy-bound reader for records. The host retains execution authority.
      *
      * @return  void
      *
      * @since   2.0.0
      */
-    public function testRuntimeAllowlistExposesCanonicalBusinessServiceOnly(): void
+    public function testRuntimeAllowlistExposesOnlyThePolicyBoundBusinessRecordReader(): void
     {
         $container = $this->contents('src/Kernel/ContainerFactory.php');
         $allowlist = $this->runtimeAllowlist($container);
 
-        self::assertStringContainsString('BusinessRecordService::class =>', $allowlist);
+        self::assertStringContainsString('BusinessRecordReader::class => new PolicyBusinessRecordReader(', $allowlist);
+        self::assertStringNotContainsString('BusinessRecordService::class =>', $allowlist);
+        self::assertStringNotContainsString('CustomBusinessInvocationScope::class =>', $allowlist);
         self::assertStringNotContainsString('Connection::class =>', $allowlist);
         self::assertStringNotContainsString('Repository::class =>', $allowlist);
         self::assertStringNotContainsString('Container::class =>', $allowlist);

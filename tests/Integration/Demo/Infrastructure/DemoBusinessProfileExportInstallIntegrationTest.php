@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Tests\Integration\Demo\Infrastructure;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\PostgreSQLPlatform;
 use FilesystemIterator;
@@ -237,12 +238,16 @@ final class DemoBusinessProfileExportInstallIntegrationTest extends TestCase
         $system = (new ReflectionProperty(DemoProfileInstaller::class, 'system'))->getValue($installer);
         self::assertInstanceOf(SystemPrincipal::class, $system);
 
+        $encoder = $target->get(CanonicalEncoder::class);
+        self::assertInstanceOf(CanonicalEncoder::class, $encoder);
+
         return new DemoProfileInstaller(
             $configuration,
             new FilesystemDemoManifestCatalog($exportRoot),
             $content,
             $business,
             $ledger,
+            $encoder,
             $system,
         );
     }

@@ -42,7 +42,7 @@ configuration, or HTML is not an App contract and does not cross the host bounda
 App pins Studio `0.1.0-beta.27` across all eight packages in
 [`resources/studio-contract/PIN.json`](../resources/studio-contract/PIN.json).
 The Composer lock selects the published [Producer 0.13.0](https://github.com/kumwe/producer/releases/tag/v0.13.0)
-and [Extension SDK 0.4.6](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.6) packages.
+and [Extension SDK 0.4.7](https://github.com/kumwe/extension-sdk/releases/tag/v0.4.7) packages.
 Run `composer install` to install the matching PHP renderer and extension contracts.
 
 ### Creating and editing content in Studio
@@ -300,6 +300,11 @@ Return to the content editor for title, alias, publishing and the last saved pre
 item to update that preview. Document authors can print the accepted design from there without
 website navigation. Saving a reusable design is a separate action from saving the item.
 
+Refreshing the saved preview opens a new sandboxed frame. The browser sends the administrator's
+origin for each single-use document request, while the preview itself keeps its no-referrer
+policy. The editor checks the requested revision and the complete set of block markers before
+showing the result. The print action follows the latest verified preview.
+
 ### When a saved layout depends on an unavailable block
 
 The Content editor checks the authorized layout before mounting Studio. If a stored block is missing,
@@ -476,9 +481,29 @@ disclosed, unformatted strings at the top level. Focus alone leaves the item cle
 line breaks. Removing the mapping restores the ordinary string editor after reopening the item.
 The portable document contains no executable extension code.
 
+### Planned block upgrades
+
+Rehearse installation on a staging copy. Keep the trusted release active during a planned change.
+The installer refuses a candidate that would invalidate a published block lock. It checks item
+pointers, shared layouts that follow a head and those pinned to an exact revision across all sites.
+The refusal reports an affected layout count and block names without disclosing other sites' entries.
+Drafts and unreferenced revisions remain in storage.
+
+1. For a compatible update, preserve the block definition and renderer binding. The package version
+   can advance independently. An integrity pin still requires the exact signed block bytes.
+2. For a breaking change, use a transitional release that keeps the old block and adds the new one
+   under a distinct type. Alternatively, replace the affected blocks with built-in blocks while the
+   old release is active. An editor with Blueprint permission previews the result, uses **Save item**
+   and checks the public page.
+3. For shared layouts, use **Save new type version** and verify the result. Entries left on older
+   versions still need their original block. Keep the transitional release until those entries have
+   moved to compatible layouts and type versions.
+4. Retry the signed install and reopen Studio. A save racing the switch may need to be repeated in
+   a fresh session. Verify the public pages before retiring the transitional release.
+
 ### Signed item block upgrades
 
-For a compatible block replacement, ship a canonical `migration` document and a matching
+When recovering an already withdrawn owner, ship a canonical `migration` document and a matching
 `contributions.composition.host_bindings` entry in the signed successor package. The active
 package must own the mapped target, migration and live block definition. The following members of
 the migration document select the Content profile for the product fixture.
@@ -500,11 +525,11 @@ the migration document select the Content profile for the product fixture.
 }
 ```
 
-Rehearse the upgrade on a staging copy first. Disabling the owner leaves the structured Content
-editor available. If installation fails before replacing the release, reactivate the previous
-trusted package and reopen the item. Studio HTML revalidates on each request. An unavailable
-pinned renderer causes an uncacheable HTTP 503, including after a version change until a compatible
-layout has been approved. Plan a maintenance window for affected public pages.
+An emergency withdrawal takes effect even when a published layout depends on the owner.
+The structured Content editor remains available. Studio HTML revalidates on each request.
+An unavailable pinned renderer causes an uncacheable HTTP 503 until a trusted compatible release
+is restored or an editor approves the replacement layout. A signed migration never authorizes an
+extension installer to rewrite content on the editor's behalf.
 
 An editor with Blueprint permission reopens the item and reviews the proposed layout. The host
 requires one exact forward step for each changed lock. It updates nested node versions and checks

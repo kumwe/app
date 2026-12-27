@@ -96,7 +96,7 @@ if ($action === 'withdraw') {
     if (($release['installed_version'] ?? null) !== '1.0.0') {
         throw new RuntimeException('The failed upgrade displaced the last working package.');
     }
-} elseif ($action === 'reject' || $action === 'upgrade') {
+} elseif (in_array($action, ['reject', 'preflight', 'upgrade'], true)) {
     // No signing material persists between PHP processes.
     $pair = sodium_crypto_sign_keypair();
     $key = 'browser.contract-manifest-seven.' . $action;
@@ -116,7 +116,7 @@ if ($action === 'withdraw') {
             $key,
             ManifestSixExtensionFixture::signature($archive, sodium_crypto_sign_secretkey($pair)),
         );
-        if ($action === 'reject' || ($release['installed_version'] ?? null) !== '1.1.0') {
+        if ($action !== 'upgrade' || ($release['installed_version'] ?? null) !== '1.1.0') {
             throw new RuntimeException('The installer accepted an unexpected extension version.');
         }
         if (($release['status'] ?? null) !== 'active') {
@@ -124,7 +124,16 @@ if ($action === 'withdraw') {
         }
     } catch (InvalidArgumentException $error) {
         $incompatible = str_contains($error->getMessage(), 'incompatible with this Kumwe or PHP version');
-        if ($action !== 'reject' || !$incompatible) {
+        if ($action === 'preflight') {
+            if (!str_contains($error->getMessage(), 'Upgrade blocked: 1 published Studio layout')) {
+                throw $error;
+            }
+            $old = array_find($manager->installed($context), static fn (array $row): bool =>
+                ($row['identifier'] ?? null) === $id);
+            if (($old['status'] ?? null) !== 'active' || ($old['installed_version'] ?? null) !== '1.0.0') {
+                throw new RuntimeException('The preflight displaced the live Studio release.');
+            }
+        } elseif ($action !== 'reject' || !$incompatible) {
             throw $error;
         }
     } finally {

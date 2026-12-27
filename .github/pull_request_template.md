@@ -43,6 +43,9 @@ A reviewer must be able to reproduce the decision from this section alone, witho
 
 ## Evidence
 
+<!-- For same-repository candidates, select before opening the PR or pushing the next commit. -->
+- [ ] Run full release qualification
+
 <!-- Commands run and results; add the cross-engine lane (DB_DRIVER=pgsql DB_PORT=5432) if persistence changed. -->
 
 ## Acceptance

@@ -1,0 +1,131 @@
+{
+    "record": {
+        "definition_version": 2,
+        "record_id": "INV-0001",
+        "version": 4,
+        "workflow_state": "posted",
+        "values": {},
+        "created_at": "2026-12-24T08:00:00+00:00",
+        "updated_at": "2026-12-24T08:00:00+00:00",
+        "archived_at": null,
+        "deleted_at": null,
+        "includes": {}
+    },
+    "browse": {
+        "items": [
+            {
+                "definition_version": 2,
+                "record_id": "INV-0001",
+                "version": 4,
+                "workflow_state": "posted",
+                "values": {},
+                "created_at": "2026-12-24T08:00:00+00:00",
+                "updated_at": "2026-12-24T08:00:00+00:00",
+                "archived_at": null,
+                "deleted_at": null,
+                "includes": {
+                    "lines": [
+                        {
+                            "definition_version": 2,
+                            "record_id": "LINE-1",
+                            "version": 1,
+                            "position": 0,
+                            "values": {}
+                        }
+                    ],
+                    "payments": []
+                }
+            }
+        ],
+        "next_cursor": null,
+        "aggregates": {}
+    },
+    "history": {
+        "items": [
+            {
+                "definition_version": 2,
+                "record_version": 4,
+                "revision_number": 4,
+                "operation": "update",
+                "snapshot": {},
+                "changed_fields": [],
+                "occurred_at": "2026-12-24T08:00:00+00:00"
+            }
+        ],
+        "has_more": false,
+        "next_before_version": null
+    },
+    "definition": {
+        "data": {
+            "id": "018f22e2-7c8b-7ab0-8f3a-88e8026bb601",
+            "handle": "site.default.invoice",
+            "singular_label": "Invoice",
+            "plural_label": "Invoices",
+            "version": 2,
+            "checksum": "70f24d6cffa4203825d4027ddf83d7a2017ecf9cc2038fe2fcb6b5ad93a4f2a0",
+            "owner": {
+                "type": "site",
+                "identifier": "default"
+            },
+            "scope": "site",
+            "soft_delete": false,
+            "workflow": {
+                "initial_state": "draft",
+                "states": [
+                    {
+                        "handle": "draft",
+                        "label": "Draft"
+                    },
+                    {
+                        "handle": "posted",
+                        "label": "Posted"
+                    }
+                ],
+                "immutable_states": [
+                    "posted"
+                ]
+            },
+            "posting_date_field": "posted_on",
+            "operation": "read",
+            "fields": [
+                {
+                    "handle": "posted_on",
+                    "label": "Posting date",
+                    "description": "",
+                    "help_text": "",
+                    "type": "core.date",
+                    "value_type": "string",
+                    "required": true,
+                    "nullable": false,
+                    "read_only": false,
+                    "write_only": false,
+                    "immutable_after_create": false,
+                    "conditional": false,
+                    "form_group": "general",
+                    "order": 0,
+                    "placements": [
+                        "detail"
+                    ],
+                    "uses": {
+                        "create": true,
+                        "update": true,
+                        "detail": true,
+                        "list": false,
+                        "filter": false,
+                        "search": false,
+                        "sort": false,
+                        "report": false,
+                        "export": false
+                    },
+                    "schema": {
+                        "type": "string",
+                        "format": "date"
+                    }
+                }
+            ],
+            "views": [],
+            "actions": [],
+            "relationships": []
+        }
+    }
+}

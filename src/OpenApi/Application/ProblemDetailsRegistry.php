@@ -10,7 +10,7 @@ use InvalidArgumentException;
  * Finite registry of the core problem codes public REST clients may branch on.
  *
  * This is the runtime source for the current checked-in registry generation
- * (`api/problem-details/generations/1.2.0.json`). The earlier 1.0.0 and 1.1.0 registries retain all
+ * (`api/problem-details/generations/1.3.0.json`). The earlier registries retain all
  * their original rows. The generated OpenAPI problem union uses the same rows to keep statuses, retries
  * and extension semantics consistent between handler validation, the standalone registry and REST.
  *

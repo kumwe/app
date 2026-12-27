@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Kumwe\App\Demo\Infrastructure;
 
+use Kumwe\CanonicalJson\CanonicalEncoder;
 use InvalidArgumentException;
 use JsonException;
 use Kumwe\BusinessDefinition\Domain\CanonicalDefinitionJson;
@@ -48,6 +49,7 @@ final readonly class DemoProfileExporter
      * @param  NavigationService  $navigation  Authorized reader for menus and their items.
      * @param  SiteSettings       $settings    Authorized reader for the managed settings document.
      * @param  DemoProfileLedger  $ledger      Provenance ledger holding installed fixture identities.
+     * @param  CanonicalEncoder  $contentEncoder  Generic JSON encoder for finite site-content numbers.
      * @param  ClockInterface     $clock       Trusted timestamp source for the integrity index.
      *
      * @since  2.0.0
@@ -57,6 +59,7 @@ final readonly class DemoProfileExporter
         private NavigationService $navigation,
         private SiteSettings $settings,
         private DemoProfileLedger $ledger,
+        private CanonicalEncoder $contentEncoder,
         private ClockInterface $clock,
     ) {
     }
@@ -172,8 +175,12 @@ final readonly class DemoProfileExporter
             if (!is_dir($parent) && !mkdir($parent, 0o700, true)) {
                 throw new RuntimeException(sprintf('Export directory %s could not be created.', $parent));
             }
+            // Media focal points and numeric Content fields are JSON numbers. Business definitions
+            // retain their exact decimal-string contract and may never admit floating-point values.
+            $checksums[$relative] = $relative === sprintf('content/%s.json', $profile)
+                ? $this->contentEncoder->digest($document)
+                : CanonicalDefinitionJson::checksum($document);
             $this->writeDocument($path, $document);
-            $checksums[$relative] = CanonicalDefinitionJson::checksum($document);
         }
         $this->writeDocument($directory . '/export.json', [
             'format' => 'kumwe.demo-export/v1',
@@ -431,7 +438,8 @@ final readonly class DemoProfileExporter
         try {
             $encoded = json_encode(
                 $document,
-                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
+                JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+                    | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR,
             );
         } catch (JsonException $exception) {
             throw new RuntimeException(

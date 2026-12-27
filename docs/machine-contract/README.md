@@ -137,7 +137,7 @@ profile and reapply the intended change before retrying.
 |---|---|---|---|
 | CLI | `cli-v3` with 56 commands in `src/Delivery/Console/Contract/cli-v3.json`, mirrored in `docs/machine-contract/cli-v3.json` | `cli-v1` with 44 commands and `cli-v2` with 54 | `composer cli:contract` |
 | MCP | `mcp-v3` with 127 tools in `docs/machine-contract/mcp-v3.json` | `mcp-v1` with 75 tools and `mcp-v2` with 125 | `composer mcp:contract` |
-| REST | `1.2.0` with 145 operations in `api/openapi/generations/1.2.0/` | `1.0.0` in `api/openapi/kumwe-v1.json` and `1.1.0` in `api/openapi/generations/1.1.0/` | `composer openapi:check` |
+| REST | `1.3.0` with 145 operations in `api/openapi/generations/1.3.0/` | `1.0.0` in `api/openapi/kumwe-v1.json` and `1.1.0`–`1.2.0` in `api/openapi/generations/` | `composer openapi:check` |
 
 Keep generation-owned artifacts and ledger rows intact. Follow the [compatibility rule](#compatibility-rule)
 when adding a successor and document the migration path.

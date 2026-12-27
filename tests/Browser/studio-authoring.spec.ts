@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import AxeBuilder from '@axe-core/playwright';
 import type { StudioHostedDeploymentConfiguration } from '@kumwe/studio-protocol';
-import { expect, test, type Locator, type Page, type Request } from '@playwright/test';
+import { expect, test, type Browser, type Locator, type Page, type Request } from '@playwright/test';
 import { expectNoDocumentOverflow } from './support/interface-diagnostics';
 import {
   awaitStudioLaunchSettled,
@@ -92,6 +92,12 @@ test('the Studio page builder mounts on Content New and swaps with the structure
   const initial = await expectStudioWorkspace(page);
   await expect(page.locator('[data-studio-form-sections]')).toHaveJSProperty('inert', initial === 'fullscreen');
   await expect(page.locator('[data-content-type-selector]')).toBeHidden();
+  // Wait for the real website canvas before scanning it. A pending render would hide focus violations.
+  await openStudioPanel(shellOf(page), 'canvas', journeyLocale);
+  const canvas = mount.locator('iframe[data-studio-canvas]');
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAttribute('sandbox', 'allow-same-origin');
+  await expect(canvas).toHaveJSProperty('tabIndex', 0);
   await expect(page.getByRole('heading', { name: 'Choose how to start' })).toBeHidden();
   await expect(page.locator('[data-studio-launch-status]')).toHaveText('The Studio page builder is ready.');
   await expectNoDocumentOverflow(page, { root: '#administrator-content', detectControlOverlaps: false });
@@ -160,7 +166,16 @@ interface JourneyState {
 
 const journey: JourneyState = {};
 
-test.describe.configure({ mode: 'serial' });
+// Only these seven steps share the same type and item. Other Studio sessions must still run if one fails.
+test.describe.serial('Reusable Content type and its first item', () => {
+  test('blank creation defines a typed field, saves a reusable type and saves its item in one session', createReusableType);
+  test('the existing item reopens with its exact revisions, saves, and refuses a stale concurrent save', reopenItemAndVerifyConflict);
+  test('a new item from the reusable type receives its fields with empty values', createWithEmptyFields);
+  test('an existing item whose type has no layout opens with its blocks in the Outline and its title in the Inspector', editDefaultLayout);
+  test('a layout change with an extension block saves an immutable successor type version', composeSuccessor);
+  test('the accepted item previews through the authenticated channel and renders publicly once published', previewAndPublish);
+  test('an item keeps its own layout through Save item', saveItemOverride);
+});
 
 /**
  * Record every request the page makes, so the journey can prove its runtime topology.
@@ -324,9 +339,7 @@ async function blueprintStatus(shell: Locator): Promise<string | undefined> {
  * presentation without losing unsaved work, enters the item's values before saving the design as a new
  * reusable type, then saves the retained item draft, all without leaving the session.
  */
-test('blank creation defines a typed field, saves a reusable type and saves its item in one session', async ({
-  page,
-}) => {
+async function createReusableType({ page }: { page: Page }): Promise<void> {
   test.slow();
   test.info().annotations.push({ type: 'locale', description: journeyLocale });
   const requests = recordRequests(page);
@@ -423,7 +436,7 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
   await expect(page).toHaveURL(/\/administrator\/content\/[0-9a-f-]{36}\/edit/u);
   journey.editPath = new URL(page.url()).pathname;
   await expectPhpOnlyTopology(page, requests);
-});
+}
 
 /**
  * Existing-item round trip, reopen and stale-revision conflict.
@@ -432,10 +445,7 @@ test('blank creation defines a typed field, saves a reusable type and saves its 
  * the item's own values; an edit saves through PHP and reopens as the accepted revision; a second editor
  * holding the older revision is refused with a conflict and nothing it typed overwrites the accepted value.
  */
-test('the existing item reopens with its exact revisions, saves, and refuses a stale concurrent save', async ({
-  page,
-  browser,
-}) => {
+async function reopenItemAndVerifyConflict({ page, browser }: { page: Page; browser: Browser }): Promise<void> {
   test.slow();
   const editPath = journey.editPath;
   const modelId = journey.modelId;
@@ -486,7 +496,7 @@ test('the existing item reopens with its exact revisions, saves, and refuses a s
   await expect(shellOf(page).getByRole('textbox', { name: 'Summary', exact: true }))
     .toHaveValue('Accepted by the first editor.');
   await expectAccessible(page);
-});
+}
 
 /**
  * Creation from the reusable type with empty values.
@@ -494,7 +504,7 @@ test('the existing item reopens with its exact revisions, saves, and refuses a s
  * STUDIO-PROD-002 and 004: the type saved from the blank canvas is offered on Content New, and starting from
  * it hydrates its exact Model with the typed field and no value from any earlier item.
  */
-test('a new item from the reusable type receives its fields with empty values', async ({ page }) => {
+async function createWithEmptyFields({ page }: { page: Page }): Promise<void> {
   test.slow();
   const modelId = journey.modelId;
   expect(modelId !== undefined, 'The blank-creation step must have accepted its item.').toBe(true);
@@ -509,7 +519,7 @@ test('a new item from the reusable type receives its fields with empty values', 
   await expect(shell.getByRole('spinbutton', { name: 'Tickets', exact: true })).toHaveValue('');
   await expect(shell.getByRole('checkbox', { name: 'Verified', exact: true })).not.toBeChecked();
   await expectAccessible(page);
-});
+}
 
 /**
  * An existing item whose type has no layout opens with the default composition derived from its model.
@@ -524,9 +534,7 @@ test('a new item from the reusable type receives its fields with empty values', 
  * changes neither the Model nor the layout; the database journey covers a type save that adds a field. The layout
  * journey that follows therefore starts from an untouched default too.
  */
-test('an existing item whose type has no layout opens with its blocks in the Outline and its title in the Inspector', async ({
-  page,
-}) => {
+async function editDefaultLayout({ page }: { page: Page }): Promise<void> {
   test.slow();
   const editPath = journey.editPath;
   expect(editPath !== undefined, 'The blank-creation step must have accepted its item.').toBe(true);
@@ -611,7 +619,7 @@ test('an existing item whose type has no layout opens with its blocks in the Out
     await expect(successor.locator(`button.outline-entry[data-node-id="${node}"]`)).toBeVisible();
   }
   await expect(successor.locator('.dirty-summary')).toHaveAttribute('data-dirty', 'false');
-});
+}
 
 /**
  * A layout change with an admitted extension block becomes an immutable successor type version.
@@ -621,7 +629,7 @@ test('an existing item whose type has no layout opens with its blocks in the Out
  * outcome may carry, and the host shows the dependent-entry and adoption consequences before it publishes
  * the successor type, Model and Blueprint revisions that the item adopts.
  */
-test('a layout change with an extension block saves an immutable successor type version', async ({ page }) => {
+async function composeSuccessor({ page }: { page: Page }): Promise<void> {
   test.slow();
   const editPath = journey.editPath;
   expect(editPath !== undefined, 'The blank-creation step must have accepted its item.').toBe(true);
@@ -661,7 +669,7 @@ test('a layout change with an extension block saves an immutable successor type 
 
   await openEditor(page, editPath ?? '');
   await expect(shellOf(page).locator('.contextual-identity p')).toHaveText(after);
-});
+}
 
 /** Inspect the saved revision in the authenticated PHP preview. */
 async function previewAcceptedItem(page: Page) {
@@ -670,9 +678,24 @@ async function previewAcceptedItem(page: Page) {
   await page.locator('[data-item-preview]').click();
   const preview = page.getByRole('button', { name: text('core.administrator.content_form.preview_this_item') });
   await expect(preview).toBeVisible();
-  await preview.click();
   const status = page.locator('[data-studio-preview-status]');
   await expect(status).toHaveAttribute('data-studio-preview-state', 'ready', { timeout: 20_000 });
+  // Existing items have already previewed once. Refreshing must claim a new document
+  // from the administrator even when the previous document forbids referrer sharing.
+  const frame = page.locator('iframe[data-studio-contextual-preview]');
+  const previous = await frame.getAttribute('src');
+  expect(previous).toBeTruthy();
+  const refreshed = page.waitForResponse((response) => {
+    const url = new URL(response.url());
+    return url.pathname === '/administrator/studio/preview'
+      && url.searchParams.get('render')?.startsWith('requests/preview-') === true;
+  });
+  await preview.click();
+  const document = await refreshed;
+  expect(document.status()).toBe(200);
+  expect(document.headers()['referrer-policy']).toBe('no-referrer');
+  await expect(status).toHaveAttribute('data-studio-preview-state', 'ready', { timeout: 20_000 });
+  expect(await frame.getAttribute('src')).not.toBe(previous);
   return readAcceptedPreview(page);
 }
 
@@ -693,9 +716,7 @@ async function publishAcceptedItem(page: Page, slug: string): Promise<void> {
  * authenticated, origin-pinned channel into a same-origin frame; after the workflow publishes the item, the
  * public site renders it through PHP and Twig with no authoring runtime.
  */
-test('the accepted item previews through the authenticated channel and renders publicly once published', async ({
-  page,
-}) => {
+async function previewAndPublish({ page }: { page: Page }): Promise<void> {
   test.slow();
   const editPath = journey.editPath;
   const slug = journey.slug;
@@ -765,7 +786,7 @@ test('the accepted item previews through the authenticated channel and renders p
   await expectStudioWorkspace(page);
   await expect(shellOf(page).locator('.contextual-workspace')).toHaveAttribute('data-start', 'existing');
   await expect(shellOf(page).locator('.contextual-identity p')).toHaveText(identity);
-});
+}
 
 /**
  * An item keeps its own layout through Save item, and another item of the same type is unaffected.
@@ -776,7 +797,7 @@ test('the accepted item previews through the authenticated channel and renders p
  * asks for confirmation. The reopened item keeps the moved order without a new type version, and its public page
  * renders the summary first. A new item started from the same type still receives the type's order.
  */
-test('an item keeps its own layout through Save item', async ({ page }) => {
+async function saveItemOverride({ page }: { page: Page }): Promise<void> {
   test.slow();
   const editPath = journey.editPath;
   const slug = journey.slug;
@@ -848,7 +869,7 @@ test('an item keeps its own layout through Save item', async ({ page }) => {
   expect(await rootTypes(sibling)).toEqual(TYPE_ROOTS);
   expect(await slotChildIds(sibling, 0, 'content')).toEqual(DEFAULT_ORDER);
   await expectAccessible(page);
-});
+}
 
 /**
  * Keyboard-only operation, accessible names and focus order of the contextual shell.
@@ -1322,7 +1343,7 @@ test('a signed Studio target only offers its mapped type and saves its item unde
   }
 });
 
-/** Recover the old public page after a refused package, then accept a signed lossless step on the same item. */
+/** Protect a live public page on planned replacement and recover a separately withdrawn owner. */
 async function verifyPackagedUpgrade(
   page: Page, editPath: string, slug: string, value: string, control: string,
 ): Promise<void> {
@@ -1365,6 +1386,18 @@ async function verifyPackagedUpgrade(
   await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
   await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
 
+  // A signed successor with a lossless migration still requires editor consent. The planned install
+  // must stop before taking the old renderer offline or changing the published item's pointer.
+  fixture('preflight');
+  expect(fixture('layout', entry)).toBe(stored);
+  const preserved = await page.goto(`/${slug}`);
+  expect(preserved?.status()).toBe(200);
+  await expect(page.locator('.studio-preview-field-text', { hasText: value })).toBeVisible();
+  await expect(page.locator('.studio-preview-extension-grid')).toContainText('Contributed grid: 2 columns');
+
+  // Explicit operator withdrawal is separate from a planned live upgrade. Recovery of a disabled
+  // package remains fail-closed until an editor has accepted the exact signed migration.
+  fixture('withdraw');
   fixture('upgrade');
   await assertUnavailable();
   await openEditor(page, editPath);

@@ -465,6 +465,7 @@ use Kumwe\App\Studio\Infrastructure\Authoring\ExtensionContentStudioTargetBindin
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentStudioAuthoringContextRepository;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineContentStudioAuthoringContextPurger;
 use Kumwe\App\Studio\Infrastructure\Persistence\DoctrineStudioHostStorage;
+use Kumwe\App\Studio\Infrastructure\Persistence\StudioPublicationFence;
 use Kumwe\App\Studio\Infrastructure\Media\FilesystemStudioMediaStagingStorage;
 use Kumwe\App\Studio\Infrastructure\Media\FinfoStudioMediaSignatureVerifier;
 use Kumwe\App\Studio\Infrastructure\Media\NativeStudioExternalAddressResolver;
@@ -511,6 +512,7 @@ use Kumwe\App\Extension\Application\Trust\TrustRuntimeInvalidator;
 use Kumwe\App\Extension\Application\Trust\TrustStore;
 use Kumwe\App\Extension\Application\Trust\TrustStoreRepository;
 use Kumwe\App\Extension\Infrastructure\DoctrineExtensionManager;
+use Kumwe\App\Extension\Infrastructure\StudioLayoutUpgradeGuard;
 use Kumwe\Extension\Package\ZipArchiveContentReader;
 use Kumwe\App\Extension\Infrastructure\ExtensionRegistryFenceAllocator;
 use Kumwe\App\Extension\Infrastructure\RedisLockedExtensionManager;
@@ -2155,12 +2157,23 @@ final class ContainerFactory
                 self::service($container, TranslationGroupRepository::class),
                 self::service($container, ExtensionContributionRegistrySet::class)->contentTranslationGroups(),
             ), true);
+        $container->share(StudioPublicationFence::class, static function (
+            Container $container,
+        ): StudioPublicationFence {
+            $runtime = self::service($container, RuntimeMaterializationState::class);
+            return new StudioPublicationFence(
+                self::service($container, Connection::class),
+                self::service($container, TableNames::class),
+                ($runtime->publication?->document['extensions'] ?? []) === [] ? null : $runtime->generation,
+            );
+        }, true);
         $container->share(
             ContentProjectionBindingRepository::class,
             static fn (Container $container): ContentProjectionBindingRepository =>
                 new DoctrineContentProjectionBindingRepository(
                     self::service($container, Connection::class),
                     self::service($container, TableNames::class),
+                    self::service($container, StudioPublicationFence::class),
                 ),
             true,
         );
@@ -2398,6 +2411,7 @@ final class ContainerFactory
         ): DoctrineStudioHostStorage => new DoctrineStudioHostStorage(
             self::service($container, Connection::class),
             self::service($container, TableNames::class),
+            self::service($container, StudioPublicationFence::class),
         ), true);
         $container->alias(StudioArtifactRepository::class, DoctrineStudioHostStorage::class);
         $container->alias(StudioMutationReplayRepository::class, DoctrineStudioHostStorage::class);
@@ -3980,6 +3994,10 @@ final class ContainerFactory
                     self::service($container, TrustStore::class),
                     self::service($container, AuthorizationGateway::class),
                     self::service($container, ResourceSiteOwnershipWriter::class),
+                    new StudioLayoutUpgradeGuard(
+                        self::service($container, Connection::class),
+                        self::service($container, TableNames::class),
+                    ),
                     self::service($container, PackageDefinitionSynchronizer::class),
                     self::service($container, ExtensionActivationAdmission::class),
                 ),
@@ -4011,7 +4029,6 @@ final class ContainerFactory
                     self::service($container, BusinessRecordService::class),
                     $invocations,
                 ),
-                BusinessRecordService::class => self::service($container, BusinessRecordService::class),
                 ContentService::class => self::service($container, ContentService::class),
                 NavigationService::class => self::service($container, NavigationService::class),
                 SiteSettings::class => self::service($container, SiteSettings::class),
@@ -7059,6 +7076,7 @@ final class ContainerFactory
             self::service($container, SiteSettings::class),
             self::service($container, DemoProfileLedger::class),
             self::service($container, TransactionManager::class),
+            self::service($container, CanonicalEncoder::class),
             new DemoStudioPage(
                 self::service($container, StudioContentCompositionService::class),
                 self::service($container, ContentProjectionBindingRepository::class),
@@ -7088,6 +7106,7 @@ final class ContainerFactory
             self::service($container, DemoContentProfileInstaller::class),
             self::service($container, VdmBusinessDemoInstaller::class),
             self::service($container, DemoProfileLedger::class),
+            self::service($container, CanonicalEncoder::class),
             SystemPrincipal::issue($provenance, SystemIdentity::ProfileInstaller),
         ), true);
         $container->alias(DemoProfileReconciler::class, DemoProfileInstaller::class);
@@ -7208,6 +7227,7 @@ final class ContainerFactory
             self::service($container, NavigationService::class),
             self::service($container, SiteSettings::class),
             self::service($container, DemoProfileLedger::class),
+            self::service($container, CanonicalEncoder::class),
             self::service($container, ClockInterface::class),
         ), true);
         $container->share(DemoBusinessProfileExporter::class, static fn (
@@ -7227,6 +7247,7 @@ final class ContainerFactory
             self::service($container, ApplicationConfiguration::class),
             self::service($container, AdministratorIdentityGateway::class),
             self::service($container, DemoProfileExporter::class),
+            self::service($container, CanonicalEncoder::class),
             self::service($container, DemoBusinessProfileExporter::class),
         ), true);
         $container->share(CreateAccessTokenCommand::class, static fn (

@@ -1978,6 +1978,18 @@ final class ContentStudioAuthoringJourneyIntegrationTest extends TestCase
             $returnPath = $saved->session->extensions->{'kumwe.app/return'}->path;
             $entryId = substr($returnPath, strlen('/administrator/content/'), 36);
 
+            // A signed live replacement preserving the grid contract needs no per-item approval.
+            $archives[] = $patch = ManifestSixExtensionFixture::package($identifier, '1.0.1');
+            $compatible = $manager->install(
+                $patch,
+                $owner,
+                $keyId,
+                ManifestSixExtensionFixture::signature($patch, $secretKey),
+            );
+            self::assertSame('1.0.1', $compatible['installed_version'] ?? null);
+            self::assertSame('active', $compatible['status'] ?? null);
+            $trust->synchronizeRuntimeMaterialization();
+
             // Disabled: the grid leaves the catalogue. The item still opens with the unresolved grid preserved in
             // its layout and lock, its values still save, and no type save may store a layout its lock no
             // longer covers.

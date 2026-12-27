@@ -11,15 +11,10 @@ use Kumwe\Extension\Spi\Application\ExecutionContext as ExtensionContext;
  * Presents the host's execution context to extension code through the SDK's read-only contract.
  *
  * `Kumwe\Context\Value\ExecutionContext` is the package value every App use case reads, and it deliberately
- * implements no host or SDK interface. Extension handlers, custom business views and actions, contributed jobs
- * and integration-event consumers are typed against `Kumwe\Extension\Spi\Application\ExecutionContext`, so the
- * host wraps its context in this adapter at every boundary where control passes to package code, and unwraps
- * it again where package code hands the same envelope back. The adapter discloses exactly the seven scope
- * coordinates the SPI names and nothing else: no provenance, principal, session, proof or fingerprint reaches
- * an extension, and only an envelope this class built yields a host context again, so a foreign implementation
- * of the SPI recovers nothing. Recovering the context proves who wrapped it, not what it may do: authority is
- * still established by the gateway's provenance check on the recovered context, exactly as for every other
- * context the host handles.
+ * implements no host or SDK interface. Ordinary handlers, jobs and integration-event consumers use
+ * this read-only adapter. The authorization gateway verifies host provenance on every disclosure.
+ * Custom business views and actions instead receive a detached CustomBusinessContext and cannot
+ * use an ordinary envelope to select another request while a callback runs.
  *
  * @since  2.0.0
  */

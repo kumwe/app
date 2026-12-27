@@ -77,10 +77,10 @@ final class CustomBusinessActionExecutorTest extends TestCase
      */
     public function testReplaysTheExactCustomResultThroughTheCanonicalLedger(): void
     {
-        [$executor, $command, $entry] = $this->fixture(2);
+        [$executor, $command, $entry, $context] = $this->fixture(2);
 
-        $fresh = $executor->execute($command);
-        $replay = $executor->execute($command);
+        $fresh = $executor->execute($context, $command);
+        $replay = $executor->execute($context, $command);
 
         self::assertSame(['status' => 'done'], $fresh->data);
         self::assertFalse($fresh->replayed);
@@ -133,12 +133,12 @@ final class CustomBusinessActionExecutorTest extends TestCase
      */
     public function testRejectsAKeyReusedWithDifferentCustomInput(): void
     {
-        [$executor, $command] = $this->fixture(2);
-        $executor->execute($command);
+        [$executor, $command, , $context] = $this->fixture(2);
+        $executor->execute($context, $command);
 
         try {
-            $executor->execute(new CustomBusinessActionCommand(
-                $command->context,
+            $executor->execute($context, new CustomBusinessActionCommand(
+                $context,
                 $command->definitionIdentifier,
                 $command->recordId,
                 $command->expectedVersion,
@@ -161,7 +161,8 @@ final class CustomBusinessActionExecutorTest extends TestCase
      * @return  array{
      *              CustomBusinessActionExecutor,
      *              CustomBusinessActionCommand,
-     *              \Closure(): array<string, mixed>
+     *              \Closure(): array<string, mixed>,
+     *              ExecutionContext
      *          }
      *          Configured executor, exact command, and stored-document reader.
      *
@@ -244,7 +245,7 @@ final class CustomBusinessActionExecutorTest extends TestCase
             ['mode' => 'full'],
         );
 
-        return [$executor, $command, $entry];
+        return [$executor, $command, $entry, $context];
     }
 
     /**

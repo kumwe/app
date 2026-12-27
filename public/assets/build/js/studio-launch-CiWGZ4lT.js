@@ -1,6 +1,6 @@
-import { K as parseStudioMotion, a as localPreviewBridge, c as throwIfAborted, f as computePreviewDraftDigest, i as loadPreviewFrame, l as createStudioParallax, m as PreviewClient, o as measurePreviewFrame, p as PreviewHost, s as previewMarkerElement, st as projectBlueprintFieldBindings, t as findNode, v as permittedCommandTypes } from "./studio-insertion-CyA3kRQq.js";
+import { a as loadPreviewFrame, c as previewMarkerElement, ct as projectBlueprintFieldBindings, h as PreviewClient, i as createStagingPreviewFrame, l as throwIfAborted, m as PreviewHost, o as localPreviewBridge, p as computePreviewDraftDigest, q as parseStudioMotion, s as measurePreviewFrame, t as findNode, u as createStudioParallax, y as permittedCommandTypes } from "./studio-insertion-B-MBSFkw.js";
 import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-Z6Xds8Wz.js";
+import { n as suggestAlias } from "./administrator-G0_gKvaG.js";
 // assets/administrator/components/studio-canvas.ts
 /**
 * Both Content and Studio use the same authenticated session and two monotonic sequences.
@@ -186,7 +186,7 @@ function canvasSurface(shell, title) {
 		const frame = document.createElement("iframe");
 		frame.setAttribute("sandbox", "allow-same-origin");
 		frame.title = title;
-		frame.tabIndex = -1;
+		frame.tabIndex = 0;
 		frame.hidden = true;
 		const nextWidth = shell.viewports?.find((v) => v.id === viewport)?.previewWidth;
 		if (!nextWidth) throw new Error("Unrecognized Studio viewport.");
@@ -1376,7 +1376,7 @@ function connectContentEditor(host) {
 	const close = control("[data-item-save-close]");
 	const preview = control("[data-studio-preview-region]");
 	const render = control("[data-studio-preview-action]");
-	const frame = control("[data-studio-contextual-preview]");
+	const previewFrame = () => control("[data-studio-contextual-preview]");
 	const print = control("[data-item-print]");
 	const tabs = [...desk.querySelectorAll("[role=tab]")];
 	const workflow = document.getElementById("content-workflow");
@@ -1565,14 +1565,16 @@ function connectContentEditor(host) {
 	const showPreview = () => {
 		showTab("content");
 		preview.open = true;
-		if (frame.hidden) render.click();
+		if (previewFrame().hidden) render.click();
 		preview.scrollIntoView({ block: "nearest" });
 	};
 	control("[data-item-preview]").addEventListener("click", showPreview);
-	frame.addEventListener("studio-preview-state", () => {
+	render.addEventListener("studio-preview-state", () => {
+		const frame = previewFrame();
 		print.hidden = frame.hidden || !frame.contentDocument?.body.hasAttribute("data-studio-document") || dirty();
 	});
 	print.addEventListener("click", () => {
+		const frame = previewFrame();
 		if (!dirty() && !frame.hidden) frame.contentWindow?.print();
 	});
 	const fromHash = () => {
@@ -1892,9 +1894,9 @@ function previewScrollEffects(frame) {
 */
 function setupPreview(region, shell, client, channel) {
 	const button = region.querySelector("[data-studio-preview-action]");
-	const frame = region.querySelector("[data-studio-contextual-preview]");
+	const initialFrame = region.querySelector("[data-studio-contextual-preview]");
 	const status = region.querySelector("[data-studio-preview-status]");
-	if (button === null || frame === null || status === null || channel === void 0 || !client.supports("preview/render")) {
+	if (button === null || initialFrame === null || status === null || channel === void 0 || !client.supports("preview/render")) {
 		region.querySelector("[data-studio-preview-region]")?.setAttribute("hidden", "");
 		return { markStale: () => void 0 };
 	}
@@ -1905,6 +1907,8 @@ function setupPreview(region, shell, client, channel) {
 		stale: status.dataset.messageStale ?? "The item changed since this preview; preview it again.",
 		unsaved: status.dataset.messageUnsaved ?? "Save the item before previewing it."
 	};
+	let frame = initialFrame;
+	const lifetime = new AbortController();
 	let generation = 0;
 	let disposeEffects;
 	const clearEffects = () => {
@@ -1914,7 +1918,7 @@ function setupPreview(region, shell, client, channel) {
 	const setState = (state, text) => {
 		status.dataset.studioPreviewState = state;
 		status.textContent = text;
-		frame.dispatchEvent(new Event("studio-preview-state"));
+		button.dispatchEvent(new Event("studio-preview-state"));
 	};
 	button.hidden = false;
 	setState("idle", "");
@@ -1934,16 +1938,24 @@ function setupPreview(region, shell, client, channel) {
 			await channel.ordered(async () => {
 				if (attempt !== generation) return;
 				const requestId = `requests/preview-${crypto.randomUUID()}`;
-				const markers = (await client.call("preview/render", { payload: {
+				const draftDigest = await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle });
+				const result = await client.call("preview/render", { payload: {
 					artifactId: blueprint.id,
-					draftDigest: await computePreviewDraftDigest(blueprint, { subtle: crypto.subtle }),
+					draftDigest,
 					draftRevision: blueprint.revision,
 					requestId,
 					viewport: "expanded"
-				} }, channel)).value.markers;
+				} }, channel);
 				if (attempt !== generation) return;
-				const url = channel.documentUrl(requestId);
-				await loadPreviewDocument(frame, url, requestId, Array.isArray(markers) ? markers.length : 0);
+				const value = result.value;
+				if (value?.requestId !== requestId || value.draftDigest !== draftDigest || !Array.isArray(value.markers) || !value.markers.every((marker) => typeof marker === "string")) throw new Error("The preview does not match the saved revision.");
+				const candidate = createStagingPreviewFrame(frame);
+				frame.replaceWith(candidate);
+				frame = candidate;
+				await loadPreviewFrame(frame, channel.documentUrl(requestId), {
+					requestId,
+					markers: value.markers
+				}, lifetime.signal);
 			});
 			if (attempt !== generation) return;
 			frame.hidden = false;
@@ -1963,6 +1975,7 @@ function setupPreview(region, shell, client, channel) {
 	button.addEventListener("click", requestPreview);
 	shell.addController({ hostDisconnected() {
 		generation += 1;
+		lifetime.abort();
 		button.removeEventListener("click", requestPreview);
 		clearEffects();
 	} });
@@ -1975,33 +1988,6 @@ function setupPreview(region, shell, client, channel) {
 			setState("stale", messages.stale);
 		}
 	} };
-}
-/** Load one single-use preview document and prove the frame shows exactly that same-origin document. */
-function loadPreviewDocument(frame, url, requestId, markerCount) {
-	return new Promise((resolve, reject) => {
-		let settled = false;
-		const finish = (error) => {
-			if (settled) return;
-			settled = true;
-			window.clearTimeout(timeout);
-			frame.removeEventListener("load", onLoad);
-			if (error === void 0) resolve();
-			else reject(error);
-		};
-		const onLoad = () => {
-			try {
-				const loaded = frame.contentDocument;
-				const location = frame.contentWindow?.location;
-				if (loaded === null || location === void 0 || location.origin !== window.location.origin || location.pathname !== url.pathname || new URLSearchParams(location.search).get("render") !== requestId || loaded.contentType !== "text/html" || loaded.querySelector("[data-kis-surface=\"core.administrator.content-editor\"]") === null || loaded.querySelectorAll("[data-studio-preview-marker]").length !== markerCount) throw new Error("The preview document did not load its same-origin HTML contract.");
-				finish();
-			} catch (error) {
-				finish(error instanceof Error ? error : /* @__PURE__ */ new Error("The preview document was invalid."));
-			}
-		};
-		const timeout = window.setTimeout(() => finish(/* @__PURE__ */ new Error("The preview document did not finish loading.")), 1e4);
-		frame.addEventListener("load", onLoad);
-		frame.src = url.toString();
-	});
 }
 /** Keep the administrator behind fullscreen Studio out of the tab order, preserving any pre-existing inert state. */
 function bindPresentation(mount, shell) {
