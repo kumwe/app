@@ -41,6 +41,9 @@ const policy = [
 async function openMountDocument(
   page: Page, configuration: unknown, host: 'php' | 401 | 403 = 403,
 ): Promise<string[]> {
+  // Firefox may request the stylesheet while page.url() still names about:blank.
+  // Check every intercepted request against the configured destination, even before navigation commits.
+  const mountUrl = new URL('/studio-mount.html?surface=studio', test.info().project.use.baseURL);
   const requests: string[] = [];
   const deployment = JSON.stringify(configuration).replaceAll('<', '\\u003c');
   // Reuse the authenticated editor's controls without borrowing its mount or its operation map.
@@ -49,6 +52,7 @@ async function openMountDocument(
     : '';
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
+    expect(url.origin).toBe(mountUrl.origin);
     const path = url.pathname;
     requests.push(path);
     if (path === '/studio-mount.html') {
@@ -84,16 +88,13 @@ async function openMountDocument(
     } else if (path.startsWith('/assets/build/js/') && /^\/assets\/build\/js\/[\w.-]+\.js$/u.test(path)) {
       await route.fulfill({ path: resolve(appRoot, `public${path}`), contentType: 'text/javascript' });
     } else if (stylesheets.has(path) || fonts.has(path)) {
-      expect(url.origin).toBe(new URL(page.url()).origin);
       expect(route.request().method()).toBe('GET');
       await route.fulfill({ path: resolve(appRoot, `public${path}`), contentType: fonts.has(path) ? 'font/woff2' : 'text/css' });
     } else if (path === websitePath) {
-      expect(url.origin).toBe(new URL(page.url()).origin);
       expect(route.request().method()).toBe('GET');
       if (host === 'php') await route.continue();
       else await route.fulfill({ status: host });
     } else if (host === 'php' && path.startsWith(portPath)) {
-      expect(url.origin).toBe(new URL(page.url()).origin);
       expect(route.request().method()).toBe('POST');
       expect(route.request().headers()['x-csrf-token']).toBeTruthy();
       await route.continue();
@@ -110,7 +111,7 @@ async function openMountDocument(
       throw new Error(`Unexpected mount request: ${path}`);
     }
   });
-  await page.goto('/studio-mount.html?surface=studio');
+  await page.goto(mountUrl.href);
   await expect(page.locator('[data-studio-launch-status]'))
     .toHaveAttribute('data-studio-launch-state', host === 'php' ? 'ready' : 'failed');
   // Complete the hosted workspace's font loads before measuring standalone network isolation.
