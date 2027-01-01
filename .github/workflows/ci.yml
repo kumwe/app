@@ -153,8 +153,8 @@ jobs:
       - frontend
       - changes
     runs-on: ubuntu-24.04
-    # The complete desktop/mobile evidence matrix includes native no-JavaScript mutation lifecycles.
-    timeout-minutes: 45
+    # Leave time for provisioning, cold Chromium downloads and uploads outside the hour of tests.
+    timeout-minutes: 90
     # Daily/manual runs cover all databases and locales; ordinary changes use desktop/mobile Chromium.
     strategy:
       fail-fast: false
@@ -302,10 +302,11 @@ jobs:
         env:
           ALL_LOCALES: ${{ needs.changes.outputs.all-locales }}
         run: |
+          timeout_ms=$((60 * 60 * 1000))
           if [[ "$ALL_LOCALES" == true ]]; then
-            npm run test:browser
+            npm run test:browser -- --global-timeout="$timeout_ms"
           else
-            npx playwright test --project=desktop-chromium --project=mobile-chromium
+            npx playwright test --project=desktop-chromium --project=mobile-chromium --global-timeout="$timeout_ms"
           fi
 
       # A journey that only passes on its retry is not a passing journey, and reporting the two together
@@ -319,7 +320,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p test-results
-          node tools/summarize-browser-attempts.mjs | tee test-results/browser-attempts.md
+          node tools/summarize-browser-attempts.mjs 2>&1 | tee test-results/browser-attempts.md
 
       - name: Upload the browser results separately from the traces
         if: always()
