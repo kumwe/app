@@ -14,6 +14,15 @@ the exact commit and packages in each candidate.
 
 ## [Unreleased]
 
+### Runtime and browser dependencies
+
+- Update the development and production images to PHP 8.5.14 and PhpRedis 6.4.0. The production
+  image also uses APCu 5.2.0. Update Doctrine DBAL to 4.4.5 and refresh the locked dependencies for
+  Laminas and Mezzio. Stay on the DBAL 4.4 line because 4.5 deprecates schema operations used by
+  shipped migrations.
+- Rebuild the browser assets with Vite 8.4.6. Studio pages published on RC12 keep their theme
+  locks when the site presentation is unchanged.
+
 ### RC12 integration fixes
 
 - Restore keyboard navigation into the Studio draft and open each saved preview in a fresh

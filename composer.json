@@ -35,7 +35,7 @@
     "ext-redis": "*",
     "ext-sodium": "*",
     "ext-zip": "*",
-    "doctrine/dbal": "^4.4",
+    "doctrine/dbal": "~4.4.5",
     "kumwe/access-context": "0.1.2",
     "kumwe/access-control": "0.1.2",
     "kumwe/administrator-contract": "0.2.2",

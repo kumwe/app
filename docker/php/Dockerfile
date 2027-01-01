@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
-# PHP 8.5.10 FPM on Debian Trixie supplies glibc; the released native engine builds with GCC 13.
-ARG PHP_IMAGE=php:8.5.10-fpm-trixie@sha256:70076c1cae0cd0ba6761832417e3a1df3e5560f0544eb0fe40357373e54420fe
+# PHP 8.5.14 FPM on Debian Trixie supplies glibc; the released native engine builds with GCC 13.
+ARG PHP_IMAGE=php:8.5.14-fpm-trixie@sha256:e4a0ce80fc551507e3cd4181d23bb29f6fcc7dd1e03421126abe57a5603320a2
 ARG COMPOSER_IMAGE=composer:2
 ARG NGINX_IMAGE=nginx:1.30.9-alpine3.24
 
@@ -29,7 +29,7 @@ RUN set -eux; \
         $PHPIZE_DEPS \
         cmake gcc-13 g++-13 libicu-dev libonig-dev libpq-dev libzip-dev; \
     docker-php-ext-install -j"$(getconf _NPROCESSORS_ONLN)" intl mbstring pcntl pdo_mysql pdo_pgsql zip; \
-    pecl install redis-6.3.0 apcu-5.1.28; \
+    pecl install redis-6.4.0 apcu-5.2.0; \
     docker-php-ext-enable redis apcu; \
     CC=gcc-13 CXX=g++-13 bash /tmp/kumwe-install/tools/install-native-engine.sh /usr/local/lib/kumwe-native; \
     install -m 0644 /usr/local/lib/kumwe-native/kumwe_engine.ini "$PHP_INI_DIR/conf.d/kumwe_engine.ini"; \

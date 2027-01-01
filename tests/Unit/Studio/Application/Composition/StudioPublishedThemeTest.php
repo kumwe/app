@@ -326,7 +326,7 @@ final class StudioPublishedThemeTest extends TestCase
         $presentation['active_scheme'] = 'ocean';
         $otherPalette = $candidate->reference($site);
 
-        // Default-site locks from RC1–3, Vite 8.4.2 and 8.4.4, and the first Content workspace.
+        // Default-site locks from earlier candidates, including RC12 before the Vite 8.4.6 rebuild.
         $revisions = [
             'published-1b642d5ac2dba2bb23fcffb88b61952afc9802ba5da90c4848d3b3d57c0450f6',
             'published-fbaddf99e46367c82183313775ebfb0784102cf1d2012dbce5f5740f7f3d5ac2',
@@ -335,6 +335,7 @@ final class StudioPublishedThemeTest extends TestCase
             'published-8b4b09574173487b89bb3b2d67d5d34be650e03d0989ea903b27b2c37ba7433c',
             'published-eb5e757d892d4e91348f3e4f6df38da1b049811ecea3686ef493a2a719653eb6',
             'published-f6d2469368aeb117676ea7c14f02b3a5d09f12612233d2995f13d751b89a85a3',
+            'published-666d338360bb29b7338c1b5a52fd66f62289b95df2fba13d4880f9b9a5a3a289',
         ];
         foreach ($revisions as $revision) {
             $lock = (object) ['id' => 'core.theme/site', 'version' => '1.0.0', 'revision' => $revision];

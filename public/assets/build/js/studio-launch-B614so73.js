@@ -1,6 +1,6 @@
-import { a as loadPreviewFrame, c as previewMarkerElement, ct as projectBlueprintFieldBindings, h as PreviewClient, i as createStagingPreviewFrame, l as throwIfAborted, m as PreviewHost, o as localPreviewBridge, p as computePreviewDraftDigest, q as parseStudioMotion, s as measurePreviewFrame, t as findNode, u as createStudioParallax, y as permittedCommandTypes } from "./studio-insertion-B-MBSFkw.js";
-import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-D6Ok7_Mn.js";
-import { n as suggestAlias } from "./administrator-G0_gKvaG.js";
+import { a as loadPreviewFrame, c as previewMarkerElement, ct as projectBlueprintFieldBindings, h as PreviewClient, i as createStagingPreviewFrame, l as throwIfAborted, m as PreviewHost, o as localPreviewBridge, p as computePreviewDraftDigest, q as parseStudioMotion, s as measurePreviewFrame, t as findNode, u as createStudioParallax, y as permittedCommandTypes } from "./studio-insertion-OqK_1VP1.js";
+import { c as A, d as b, h as i, l as D, m as S } from "./reveal-validation-dUyuwmbk.js";
+import { n as suggestAlias } from "./administrator-DB9z4Jv4.js";
 // assets/administrator/components/studio-canvas.ts
 /**
 * Both Content and Studio use the same authenticated session and two monotonic sequences.

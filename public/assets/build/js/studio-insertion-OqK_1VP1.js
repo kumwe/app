@@ -273,11 +273,7 @@ var STUDIO_CONTRACT_VERSION = `0.1-draft`;
 var STUDIO_WIRE_PROTOCOL_VERSION = `0.1.0-draft.2`;
 var STUDIO_STALE_SESSION_GENERATION_DIAGNOSTIC_CODE = `studio.host/stale-session-generation`;
 // node_modules/@kumwe/studio-protocol/dist/guards.js
-var n$5 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u;
-var r$6 = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u;
-var i$6 = /^[a-f0-9]{64}$/u;
-var a$5 = /^studio\.preview\/node\/([a-f0-9]{64})\/(0|[1-9][0-9]{0,4})$/u;
-var o$5 = /* @__PURE__ */ new Set([
+var n$5 = /^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*\/[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*$/u, r$6 = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/u, i$6 = /^[a-f0-9]{64}$/u, a$5 = /^studio\.preview\/node\/([a-f0-9]{64})\/(0|[1-9][0-9]{0,4})$/u, o$5 = /* @__PURE__ */ new Set([
 	`cancelled`,
 	`conflict`,
 	`forbidden`,
@@ -529,7 +525,7 @@ var authoring_http_schema_default = {
 	title: "Studio contextual authoring HTTP exchange",
 	description: "The language-neutral HTTP/AJAX binding for one contextual authoring operation. Each exchange fixes the route, exact request argument, capability identifier, idempotency boundary, and normalized result without prescribing a server implementation language.",
 	$ref: "#/$defs/exchange",
-	$defs: /* @__PURE__ */ JSON.parse("{\"exchange\":{\"oneOf\":[{\"$ref\":\"#/$defs/resolveTargetExchange\"},{\"$ref\":\"#/$defs/listTypesExchange\"},{\"$ref\":\"#/$defs/startExchange\"},{\"$ref\":\"#/$defs/planSaveExchange\"},{\"$ref\":\"#/$defs/saveItemExchange\"},{\"$ref\":\"#/$defs/saveNewTypeVersionExchange\"},{\"$ref\":\"#/$defs/saveAsNewTypeExchange\"}]},\"resolveTargetExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/resolve-target\"},\"request\":{\"$ref\":\"#/$defs/resolveTargetRequest\"},\"response\":{\"$ref\":\"#/$defs/resolveTargetResponse\"}}},\"listTypesExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/list-types\"},\"request\":{\"$ref\":\"#/$defs/listTypesRequest\"},\"response\":{\"$ref\":\"#/$defs/listTypesResponse\"}}},\"startExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/start\"},\"request\":{\"$ref\":\"#/$defs/startRequest\"},\"response\":{\"$ref\":\"#/$defs/startResponse\"}}},\"planSaveExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/plan-save\"},\"request\":{\"$ref\":\"#/$defs/planSaveRequest\"},\"response\":{\"$ref\":\"#/$defs/planSaveResponse\"}}},\"saveItemExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/save-item\"},\"request\":{\"$ref\":\"#/$defs/saveItemRequest\"},\"response\":{\"$ref\":\"#/$defs/saveItemResponse\"}}},\"saveNewTypeVersionExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/save-new-type-version\"},\"request\":{\"$ref\":\"#/$defs/saveNewTypeVersionRequest\"},\"response\":{\"$ref\":\"#/$defs/saveNewTypeVersionResponse\"}}},\"saveAsNewTypeExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/save-as-new-type\"},\"request\":{\"$ref\":\"#/$defs/saveAsNewTypeRequest\"},\"response\":{\"$ref\":\"#/$defs/saveAsNewTypeResponse\"}}},\"operationExchange\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"route\",\"request\",\"response\"],\"properties\":{\"kind\":{\"const\":\"authoring-http-exchange\"},\"route\":{\"type\":\"string\"},\"request\":true,\"response\":true}},\"resolveTargetRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-target.schema.json#/$defs/resolveRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"operationId\":{\"const\":\"studio.operation/authoring.resolve-target\"},\"expectedRevision\":false,\"idempotencyKey\":false}}}}]},\"listTypesRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"query\"],\"properties\":{\"query\":{\"$ref\":\"reusable-content-type.schema.json#/$defs/listQuery\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"operationId\":{\"const\":\"studio.operation/authoring.list-types\"},\"expectedRevision\":false,\"idempotencyKey\":false}}}}]},\"startRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-session.schema.json#/$defs/startRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.start\"},\"expectedRevision\":false}}}}]},\"planSaveRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"intent\"],\"properties\":{\"intent\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveIntent\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"operationId\":{\"const\":\"studio.operation/authoring.plan-save\"},\"expectedRevision\":false,\"idempotencyKey\":false}}}}]},\"saveItemRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveItemRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.save-item\"},\"expectedRevision\":false}}}}]},\"saveNewTypeVersionRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveNewTypeVersionRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.save-new-type-version\"},\"expectedRevision\":false}}}}]},\"saveAsNewTypeRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveAsNewTypeRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.save-as-new-type\"},\"expectedRevision\":false}}}}]},\"resolveTargetResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"authoring-target.schema.json#/$defs/resolution\"}}},\"listTypesResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"reusable-content-type.schema.json#/$defs/listPage\"}}},\"startResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"authoring-session.schema.json#/$defs/snapshot\"}}},\"planSaveResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"authoring-save.schema.json#/$defs/savePlan\"}}},\"saveItemResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"allOf\":[{\"$ref\":\"authoring-save.schema.json#/$defs/saveResult\"},{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"outcome\":{\"const\":\"save-item\"}}}]}}},\"saveNewTypeVersionResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"allOf\":[{\"$ref\":\"authoring-save.schema.json#/$defs/saveResult\"},{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"outcome\":{\"const\":\"save-new-type-version\"}}}]}}},\"saveAsNewTypeResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"allOf\":[{\"$ref\":\"authoring-save.schema.json#/$defs/saveResult\"},{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"outcome\":{\"const\":\"save-as-new-type\"}}}]}}},\"operationResult\":{\"allOf\":[{\"$ref\":\"host-result.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"value\"],\"properties\":{\"revision\":false,\"value\":true}}]},\"resolveTargetResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/resolveTargetSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"resolveTargetSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/resolveTargetResult\"}}},\"listTypesResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/listTypesSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"listTypesSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/listTypesResult\"}}},\"startResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/startSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"startSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/startResult\"}}},\"planSaveResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/planSaveSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"planSaveSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/planSaveResult\"}}},\"saveItemResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/saveItemSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"saveItemSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/saveItemResult\"}}},\"saveNewTypeVersionResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/saveNewTypeVersionSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"saveNewTypeVersionSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/saveNewTypeVersionResult\"}}},\"saveAsNewTypeResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/saveAsNewTypeSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"saveAsNewTypeSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/saveAsNewTypeResult\"}}},\"successResponse\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"status\",\"body\"],\"properties\":{\"status\":{\"const\":200},\"body\":{\"$ref\":\"host-result.schema.json\"}}},\"errorResponse\":{\"oneOf\":[{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"status\",\"body\"],\"properties\":{\"status\":{\"enum\":[400,401,403,404,409,413,422,429,500,502,503,504]},\"body\":{\"$ref\":\"host-error.schema.json\"}}}]}}")
+	$defs: /*#__PURE__*/ JSON.parse("{\"exchange\":{\"oneOf\":[{\"$ref\":\"#/$defs/resolveTargetExchange\"},{\"$ref\":\"#/$defs/listTypesExchange\"},{\"$ref\":\"#/$defs/startExchange\"},{\"$ref\":\"#/$defs/planSaveExchange\"},{\"$ref\":\"#/$defs/saveItemExchange\"},{\"$ref\":\"#/$defs/saveNewTypeVersionExchange\"},{\"$ref\":\"#/$defs/saveAsNewTypeExchange\"}]},\"resolveTargetExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/resolve-target\"},\"request\":{\"$ref\":\"#/$defs/resolveTargetRequest\"},\"response\":{\"$ref\":\"#/$defs/resolveTargetResponse\"}}},\"listTypesExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/list-types\"},\"request\":{\"$ref\":\"#/$defs/listTypesRequest\"},\"response\":{\"$ref\":\"#/$defs/listTypesResponse\"}}},\"startExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/start\"},\"request\":{\"$ref\":\"#/$defs/startRequest\"},\"response\":{\"$ref\":\"#/$defs/startResponse\"}}},\"planSaveExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/plan-save\"},\"request\":{\"$ref\":\"#/$defs/planSaveRequest\"},\"response\":{\"$ref\":\"#/$defs/planSaveResponse\"}}},\"saveItemExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/save-item\"},\"request\":{\"$ref\":\"#/$defs/saveItemRequest\"},\"response\":{\"$ref\":\"#/$defs/saveItemResponse\"}}},\"saveNewTypeVersionExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/save-new-type-version\"},\"request\":{\"$ref\":\"#/$defs/saveNewTypeVersionRequest\"},\"response\":{\"$ref\":\"#/$defs/saveNewTypeVersionResponse\"}}},\"saveAsNewTypeExchange\":{\"$ref\":\"#/$defs/operationExchange\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"route\":{\"const\":\"authoring/save-as-new-type\"},\"request\":{\"$ref\":\"#/$defs/saveAsNewTypeRequest\"},\"response\":{\"$ref\":\"#/$defs/saveAsNewTypeResponse\"}}},\"operationExchange\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"kind\",\"route\",\"request\",\"response\"],\"properties\":{\"kind\":{\"const\":\"authoring-http-exchange\"},\"route\":{\"type\":\"string\"},\"request\":true,\"response\":true}},\"resolveTargetRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-target.schema.json#/$defs/resolveRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"operationId\":{\"const\":\"studio.operation/authoring.resolve-target\"},\"expectedRevision\":false,\"idempotencyKey\":false}}}}]},\"listTypesRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"query\"],\"properties\":{\"query\":{\"$ref\":\"reusable-content-type.schema.json#/$defs/listQuery\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"operationId\":{\"const\":\"studio.operation/authoring.list-types\"},\"expectedRevision\":false,\"idempotencyKey\":false}}}}]},\"startRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-session.schema.json#/$defs/startRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.start\"},\"expectedRevision\":false}}}}]},\"planSaveRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"intent\"],\"properties\":{\"intent\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveIntent\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"operationId\":{\"const\":\"studio.operation/authoring.plan-save\"},\"expectedRevision\":false,\"idempotencyKey\":false}}}}]},\"saveItemRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveItemRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.save-item\"},\"expectedRevision\":false}}}}]},\"saveNewTypeVersionRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveNewTypeVersionRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.save-new-type-version\"},\"expectedRevision\":false}}}}]},\"saveAsNewTypeRequest\":{\"allOf\":[{\"$ref\":\"host-request.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"arguments\",\"context\"],\"properties\":{\"arguments\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"request\"],\"properties\":{\"request\":{\"$ref\":\"authoring-save.schema.json#/$defs/saveAsNewTypeRequest\"}}},\"context\":{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"required\":[\"idempotencyKey\"],\"properties\":{\"idempotencyKey\":{\"$ref\":\"common.schema.json#/$defs/stableId\"},\"operationId\":{\"const\":\"studio.operation/authoring.save-as-new-type\"},\"expectedRevision\":false}}}}]},\"resolveTargetResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"authoring-target.schema.json#/$defs/resolution\"}}},\"listTypesResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"reusable-content-type.schema.json#/$defs/listPage\"}}},\"startResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"authoring-session.schema.json#/$defs/snapshot\"}}},\"planSaveResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"$ref\":\"authoring-save.schema.json#/$defs/savePlan\"}}},\"saveItemResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"allOf\":[{\"$ref\":\"authoring-save.schema.json#/$defs/saveResult\"},{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"outcome\":{\"const\":\"save-item\"}}}]}}},\"saveNewTypeVersionResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"allOf\":[{\"$ref\":\"authoring-save.schema.json#/$defs/saveResult\"},{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"outcome\":{\"const\":\"save-new-type-version\"}}}]}}},\"saveAsNewTypeResult\":{\"$ref\":\"#/$defs/operationResult\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"value\":{\"allOf\":[{\"$ref\":\"authoring-save.schema.json#/$defs/saveResult\"},{\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"outcome\":{\"const\":\"save-as-new-type\"}}}]}}},\"operationResult\":{\"allOf\":[{\"$ref\":\"host-result.schema.json\"},{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"value\"],\"properties\":{\"revision\":false,\"value\":true}}]},\"resolveTargetResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/resolveTargetSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"resolveTargetSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/resolveTargetResult\"}}},\"listTypesResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/listTypesSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"listTypesSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/listTypesResult\"}}},\"startResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/startSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"startSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/startResult\"}}},\"planSaveResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/planSaveSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"planSaveSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/planSaveResult\"}}},\"saveItemResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/saveItemSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"saveItemSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/saveItemResult\"}}},\"saveNewTypeVersionResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/saveNewTypeVersionSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"saveNewTypeVersionSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/saveNewTypeVersionResult\"}}},\"saveAsNewTypeResponse\":{\"oneOf\":[{\"$ref\":\"#/$defs/saveAsNewTypeSuccessResponse\"},{\"$ref\":\"#/$defs/errorResponse\"}]},\"saveAsNewTypeSuccessResponse\":{\"$ref\":\"#/$defs/successResponse\",\"type\":\"object\",\"propertyNames\":{\"$ref\":\"common.schema.json#/$defs/safeJsonMemberName\"},\"properties\":{\"body\":{\"$ref\":\"#/$defs/saveAsNewTypeResult\"}}},\"successResponse\":{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"status\",\"body\"],\"properties\":{\"status\":{\"const\":200},\"body\":{\"$ref\":\"host-result.schema.json\"}}},\"errorResponse\":{\"oneOf\":[{\"type\":\"object\",\"additionalProperties\":false,\"required\":[\"status\",\"body\"],\"properties\":{\"status\":{\"enum\":[400,401,403,404,409,413,422,429,500,502,503,504]},\"body\":{\"$ref\":\"host-error.schema.json\"}}}]}}")
 };
 var authoring_http_vector_schema_default = {
 	$schema: "https://json-schema.org/draft/2020-12/schema",
@@ -10236,8 +10232,7 @@ var e = /* @__PURE__ */ new Set([
 	`number`,
 	`object`,
 	`string`
-]);
-var t$1 = new Set(`$defs.$id.$ref.$schema.additionalProperties.allOf.anyOf.const.contains.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxContains.maxLength.maxProperties.maximum.minItems.minContains.minLength.minProperties.minimum.multipleOf.not.oneOf.pattern.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
+]), t$1 = new Set(`$defs.$id.$ref.$schema.additionalProperties.allOf.anyOf.const.contains.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxContains.maxLength.maxProperties.maximum.minItems.minContains.minLength.minProperties.minimum.multipleOf.not.oneOf.pattern.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
 var CompiledSchemaValidator = class {
 	errors = null;
 	#e;
@@ -10659,13 +10654,7 @@ function A$5(e, t) {
 	return `${e.baseUri ?? `schema`}#${t}`;
 }
 // node_modules/@kumwe/studio-core/dist/schema-profile.js
-var n$3 = 1e4;
-var r$3 = 1024;
-var i$4 = 1e4;
-var a$3 = 1e3;
-var o$3 = 262144;
-var s$4 = 1024;
-var c$5 = 1e3;
+var n$3 = 1e4, r$3 = 1024, i$4 = 1e4, a$3 = 1e3, o$3 = 262144, s$4 = 1024, c$5 = 1e3;
 Object.freeze({
 	maxAlternatives: 64,
 	maxDescriptionLength: n$3,
@@ -10700,8 +10689,7 @@ var StudioSchemaProfileError = class extends TypeError {
 		super(n, r), this.name = `StudioSchemaProfileError`, this.code = e, this.schemaPath = t;
 	}
 };
-var l$5 = new Set(`$defs.$ref.$schema.additionalProperties.allOf.anyOf.const.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxLength.maxProperties.maximum.minItems.minLength.minProperties.minimum.multipleOf.not.oneOf.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`));
-var u$5 = /* @__PURE__ */ new Set([
+var l$5 = new Set(`$defs.$ref.$schema.additionalProperties.allOf.anyOf.const.default.dependentRequired.description.else.enum.examples.exclusiveMaximum.exclusiveMinimum.if.items.maxItems.maxLength.maxProperties.maximum.minItems.minLength.minProperties.minimum.multipleOf.not.oneOf.prefixItems.properties.propertyNames.readOnly.required.then.title.type.uniqueItems.writeOnly`.split(`.`)), u$5 = /* @__PURE__ */ new Set([
 	`array`,
 	`boolean`,
 	`integer`,
@@ -11269,32 +11257,26 @@ var i$3 = Object.freeze([{
 	capability: `studio.renderer/layout`,
 	surface: `web`,
 	versions: `^1.0.0`
-}]);
-var a$2 = [
+}]), a$2 = [
 	`section`,
 	`stack`,
 	`grid`,
 	`columns`
-];
-var o$2 = [
+], o$2 = [
 	`center`,
 	`end`,
 	`start`,
 	`stretch`
-];
-var s$3 = [
+], s$3 = [
 	`preserve`,
 	`stack`,
 	`wrap`
-];
-var c$4 = [`block`, `inline`];
-var l$4 = [
+], c$4 = [`block`, `inline`], l$4 = [
 	`comfortable`,
 	`compact`,
 	`none`,
 	`spacious`
-];
-var u$4 = [`hidden`, `visible`];
+], u$4 = [`hidden`, `visible`];
 function isCoreLayoutBlockType(e) {
 	return Object.values(CORE_LAYOUT_BLOCK_TYPES).includes(e);
 }
@@ -11494,12 +11476,10 @@ Object.freeze([
 	`studio.pattern/product`,
 	`studio.pattern/tabbed-content`
 ]);
-var c$3 = `1.0.0`;
-var l$3 = Object.freeze({
+var c$3 = `1.0.0`, l$3 = Object.freeze({
 	id: `studio.core/blocks`,
 	version: c$3
-});
-var u$3 = Object.freeze([{
+}), u$3 = Object.freeze([{
 	capability: `studio.renderer/semantic-web`,
 	surface: `preview`,
 	versions: `^1.0.0`
@@ -11507,26 +11487,21 @@ var u$3 = Object.freeze([{
 	capability: `studio.renderer/semantic-web`,
 	surface: `web`,
 	versions: `^1.0.0`
-}]);
-var d$4 = Object.freeze(Object.values(CORE_PRODUCTION_BLOCK_TYPES));
-var f$4 = Object.freeze(d$4.filter((e) => e !== CORE_PRODUCTION_BLOCK_TYPES.accordionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.descriptionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.navigationItem && e !== CORE_PRODUCTION_BLOCK_TYPES.tab));
-var p$4 = (e, t = !1) => ({
+}]), d$4 = Object.freeze(Object.values(CORE_PRODUCTION_BLOCK_TYPES)), f$4 = Object.freeze(d$4.filter((e) => e !== CORE_PRODUCTION_BLOCK_TYPES.accordionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.descriptionItem && e !== CORE_PRODUCTION_BLOCK_TYPES.navigationItem && e !== CORE_PRODUCTION_BLOCK_TYPES.tab)), p$4 = (e, t = !1) => ({
 	authoring: { control: `studio.control/single-line-text` },
 	id: e,
 	label: M$1(`port-${e}`, N$1(e)),
 	multiple: !1,
 	required: t,
 	valueType: `text`
-});
-var m$3 = (e, t = !1) => ({
+}), m$3 = (e, t = !1) => ({
 	authoring: { control: `studio.control/integer` },
 	id: e,
 	label: M$1(`port-${e}`, N$1(e)),
 	multiple: !1,
 	required: t,
 	valueType: `integer`
-});
-var h$3 = (e = `content`) => ({
+}), h$3 = (e = `content`) => ({
 	authoring: {
 		control: CORE_PRODUCTION_CONTROL_IDS.richText,
 		profile: `studio.rich-text/marketing`
@@ -11536,16 +11511,14 @@ var h$3 = (e = `content`) => ({
 	multiple: !1,
 	required: !1,
 	valueType: `rich-text`
-});
-var g$3 = (e, t = !1) => ({
+}), g$3 = (e, t = !1) => ({
 	authoring: { control: t ? CORE_PRODUCTION_CONTROL_IDS.mediaCollection : CORE_PRODUCTION_CONTROL_IDS.mediaReference },
 	id: e,
 	label: M$1(`port-${e}`, N$1(e)),
 	multiple: t,
 	required: !1,
 	valueType: `media`
-});
-var _$3 = (e) => ({
+}), _$3 = (e) => ({
 	authoring: {
 		control: CORE_PRODUCTION_CONTROL_IDS.source,
 		profile: e
@@ -11555,31 +11528,24 @@ var _$3 = (e) => ({
 	multiple: !1,
 	required: !0,
 	valueType: `text`
-});
-var v$3 = (e, t) => ({
+}), v$3 = (e, t) => ({
 	authoring: { readOnly: !0 },
 	id: e,
 	label: M$1(`port-${e}`, N$1(e)),
 	multiple: t,
 	required: !0,
 	valueType: `resource`
-});
-var y$3 = (e = 2e4) => ({
+}), y$3 = (e = 2e4) => ({
 	maxLength: e,
 	type: `string`
-});
-var b$3 = () => ({ type: `boolean` });
-var x$3 = (...e) => ({ enum: e });
-var S$3 = (e, t) => ({
+}), b$3 = () => ({ type: `boolean` }), x$3 = (...e) => ({ enum: e }), S$3 = (e, t) => ({
 	maximum: t,
 	minimum: e,
 	type: `integer`
-});
-var C$3 = function() {
+}), C$3 = function() {
 	let e = cloneContractValue(studioPresentationSchema);
 	return delete e.$id, delete e.$schema, delete e.title, e;
-}();
-var w$3 = Object.freeze({
+}(), w$3 = Object.freeze({
 	accordion: {
 		accessibility: `composite`,
 		controls: { "allow-multiple": `studio.control/switch` },
@@ -12334,11 +12300,7 @@ function P(e) {
 	return e.replace(/([a-z])([A-Z])/gu, `$1-$2`).toLowerCase();
 }
 // node_modules/@kumwe/studio-core/dist/validation.js
-var s$2 = compileProfileSchema(blueprintSchema, { schemas: [commonSchema] });
-var c$2 = /* @__PURE__ */ new WeakMap();
-var l$2 = 16777216;
-var u$2 = 1e6;
-var d$3 = 1e4;
+var s$2 = compileProfileSchema(blueprintSchema, { schemas: [commonSchema] }), c$2 = /* @__PURE__ */ new WeakMap(), l$2 = 16777216, u$2 = 1e6, d$3 = 1e4;
 function validateBlueprint(e, t, n = {}) {
 	let r = [], i = x$2(n.maximumDepth, 32, `maximumDepth`), a = x$2(n.maximumNodes, 5e3, `maximumNodes`), o = h$2(e, i, a);
 	if (o.length > 0) return {
@@ -12387,9 +12349,7 @@ function validateBlueprint(e, t, n = {}) {
 		valid: r.every((e) => e.severity !== `blocking` && e.severity !== `error`)
 	};
 }
-var f$3;
-var p$3;
-var m$2;
+var f$3, p$3, m$2;
 function parseSiteBlocks(s) {
 	let c = { roots: s };
 	if (!Array.isArray(s) || h$2(c, 32, 5e3).length || g$2(c)) throw TypeError(`Invalid shared block tree.`);
@@ -12631,10 +12591,7 @@ var s$1 = /* @__PURE__ */ new Set([
 	`doughnut`,
 	`line`,
 	`pie`
-]);
-var c$1 = /^-?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?$/u;
-var l$1 = /^[A-Z]{3}$/u;
-var u$1 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
+]), c$1 = /^-?(?:0|[1-9][0-9]{0,17})(?:\.[0-9]{1,6})?$/u, l$1 = /^[A-Z]{3}$/u, u$1 = /^(?:#[0-9A-Fa-f]{6}|[a-z][a-z0-9-]{0,62}\/[a-z][a-z0-9-]{0,62})$/u;
 function parseStudioChartSpec(e) {
 	let t = exactRecord(e, [
 		`datasets`,
@@ -12744,13 +12701,11 @@ var d$2 = [
 	`overline`,
 	`line`,
 	`bullet`
-];
-var f$2 = [
+], f$2 = [
 	`default`,
 	`secondary`,
 	`tertiary`
-];
-var p$2 = /^#[0-9A-Fa-f]{6}$/u;
+], p$2 = /^#[0-9A-Fa-f]{6}$/u;
 function parseStudioTypography(e) {
 	let t = exactRecord(e, [`body`, `heading`], `Typography`), r = {};
 	return t.body !== void 0 && (r.body = m$1(t.body)), t.heading !== void 0 && (r.heading = m$1(t.heading)), r;
@@ -12955,9 +12910,7 @@ var x$1 = _$1({
 	color: b$1,
 	font: y$1(STUDIO_FONTS),
 	decoration: y$1(d$2)
-});
-var S$1 = v$1(8, 256);
-var C$1 = _$1({
+}), S$1 = v$1(8, 256), C$1 = _$1({
 	default: x$1,
 	secondary: x$1,
 	tertiary: x$1,
@@ -12976,8 +12929,7 @@ var C$1 = _$1({
 	ruleWidth: v$1(1, 16),
 	ruleGap: v$1(0, 100),
 	ruleLength: v$1(1, 100)
-});
-var w$1 = _$1({
+}), w$1 = _$1({
 	color: b$1,
 	background: b$1,
 	radius: v$1(0, 100),
@@ -13020,15 +12972,13 @@ var O$1 = y$1([
 	`header`,
 	`footer`,
 	`both`
-]);
-var k$1 = y$1([
+]), k$1 = y$1([
 	`heading`,
 	`text`,
 	`link`,
 	`button`,
 	`divider`
-]);
-var A$1 = _$1({
+]), A$1 = _$1({
 	typography: _$1({
 		body: C$1,
 		h1: C$1,
@@ -13437,16 +13387,14 @@ var n$1 = [
 	`studio.command/set-typography`,
 	`studio.command/unset-property`,
 	`studio.command/unset-size-role`
-];
-var r$2 = [
+], r$2 = [
 	`studio.command/duplicate-node`,
 	`studio.command/insert-node`,
 	`studio.command/move-node`,
 	`studio.command/remove-node`,
 	`studio.command/reorder-children`,
 	`studio.command/restore-node`
-];
-var i$1 = Object.freeze({
+], i$1 = Object.freeze({
 	blueprint: p(n$1),
 	content: p([`studio.command/set-field-value`]),
 	hybrid: p([
@@ -13456,8 +13404,7 @@ var i$1 = Object.freeze({
 	]),
 	model: p([`studio.command/add-model-field`]),
 	"read-only": p([])
-});
-var a$1 = p(r$2);
+}), a$1 = p(r$2);
 function permittedCommandTypes(e) {
 	return i$1[e];
 }

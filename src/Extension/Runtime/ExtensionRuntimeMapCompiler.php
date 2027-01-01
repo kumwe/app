@@ -515,7 +515,7 @@ final readonly class ExtensionRuntimeMapCompiler implements TrustRuntimeInvalida
             if (function_exists('apcu_enabled') && apcu_enabled()) {
                 $success = false;
                 $cached = apcu_fetch($cacheKey, $success);
-                if ($success && is_array($cached) && !array_is_list($cached)) {
+                if ($success === true && is_array($cached) && !array_is_list($cached)) {
                     /** @var array<string, mixed> $cached */
                     return $this->materializationState($cached);
                 }
