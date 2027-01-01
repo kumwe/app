@@ -118,7 +118,9 @@ jobs:
        (contains(github.event.pull_request.body, '- [x] Run nightly browser checks') ||
         contains(github.event.pull_request.body, '- [x] Run full release qualification')))
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Allow 90 minutes for the four serial projects, plus setup and evidence upload.
+    # The bounded dependency and browser downloads alone can use 36 minutes on a cold runner.
+    timeout-minutes: 135
     strategy:
       fail-fast: false
       matrix:
@@ -292,8 +294,9 @@ jobs:
       # against a Chromium baseline produces a failure about font hinting rather than about the product.
       # Desktop carries the complete journey set; the bounded mobile cells prove the responsive touch,
       # keyboard, focus, forced-colour, zoom and reflow contract without doubling the nightly job budget.
+      # Let Playwright finish its reporters before the runner can cancel the entire job.
       - name: Exercise desktop and mobile breadth on Firefox and WebKit
-        run: npm run test:browser:breadth
+        run: npm run test:browser:breadth -- --global-timeout=$((90 * 60 * 1000))
 
       - name: Summarize first-attempt and retried results
         if: always()
@@ -304,7 +307,7 @@ jobs:
           set -euo pipefail
           mkdir -p test-results
           node tools/summarize-browser-attempts.mjs --critical=tests/Browser/nightly-critical-journeys.json \
-            | tee test-results/browser-attempts.md
+            2>&1 | tee test-results/browser-attempts.md
 
       - name: Enforce the nightly browser acceptance figures
         if: always()
