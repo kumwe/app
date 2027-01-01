@@ -24,8 +24,8 @@ final class ProductionArtifactsTest extends TestCase
 
         self::assertStringContainsString('FROM php-base AS runtime', $dockerfile);
         self::assertStringContainsString('pdo_mysql pdo_pgsql', $dockerfile);
-        self::assertStringContainsString('pecl install redis-6.3.0', $dockerfile);
-        self::assertStringContainsString('apcu-5.1.28', $dockerfile);
+        self::assertStringContainsString('pecl install redis-6.4.0', $dockerfile);
+        self::assertStringContainsString('apcu-5.2.0', $dockerfile);
         self::assertStringContainsString('mbstring pcntl pdo_mysql', $dockerfile);
         self::assertStringContainsString('USER www-data', $dockerfile);
         self::assertStringContainsString(

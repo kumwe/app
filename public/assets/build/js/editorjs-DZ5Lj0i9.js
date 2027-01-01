@@ -99,8 +99,7 @@ var y = {
 	DELETE: 46,
 	META: 91,
 	SLASH: 191
-};
-var qn = {
+}, qn = {
 	LEFT: 0,
 	WHEEL: 1,
 	RIGHT: 2,
@@ -144,8 +143,7 @@ Ie.logLevel = "VERBOSE";
 function Zn(n) {
 	Ie.logLevel = n;
 }
-var S = Ie.bind(window, !1);
-var X = Ie.bind(window, !0);
+var S = Ie.bind(window, !1), X = Ie.bind(window, !0);
 function le(n) {
 	return Object.prototype.toString.call(n).match(/\s([a-zA-Z]+)/)[1].toLowerCase();
 }
@@ -750,8 +748,7 @@ var Fo = {
 		moveUp: { "Move up": "" },
 		moveDown: { "Move down": "" }
 	}
-};
-var jo = class he {
+}, jo = class he {
 	/**
 	* Type-safe translation for internal UI texts:
 	* Perform translation of the string by namespace and a key
@@ -1411,7 +1408,11 @@ var b = class b {
 	findParentTag(e, t, o = 10) {
 		const i = window.getSelection();
 		let s = null;
-		return !i || !i.anchorNode || !i.focusNode ? null : ([i.anchorNode, i.focusNode].forEach((a) => {
+		return !i || !i.anchorNode || !i.focusNode ? null : ([
+		/** the Node in which the selection begins */
+		i.anchorNode, 
+		/** the Node in which the selection ends */
+		i.focusNode].forEach((a) => {
 			let l = o;
 			for (; l > 0 && a.parentNode && !(a.tagName === e && (s = a, t && a.classList && !a.classList.contains(t) && (s = null), s));) a = a.parentNode, l--;
 		}), s);
@@ -1432,11 +1433,7 @@ function pi(n, e) {
 	const { type: t, target: o, addedNodes: i, removedNodes: s } = n;
 	return n.type === "attributes" && n.attributeName === "data-empty" ? !1 : !!(e.contains(o) || t === "childList" && (Array.from(i).some((l) => l === e) || Array.from(s).some((l) => l === e)));
 }
-var ft = "redactor dom changed";
-var $o = "block changed";
-var zo = "fake cursor is about to be toggled";
-var Uo = "fake cursor have been set";
-var Te = "editor mobile layout toggled";
+var ft = "redactor dom changed", $o = "block changed", zo = "fake cursor is about to be toggled", Uo = "fake cursor have been set", Te = "editor mobile layout toggled";
 function gt(n, e) {
 	if (!n.conversionConfig) return !1;
 	const t = n.conversionConfig[e];
@@ -1476,8 +1473,7 @@ function Bo(n, e, t) {
 	const o = e == null ? void 0 : e.import;
 	return A(o) ? o(n, t) : te(o) ? { [o]: n } : (o !== void 0 && S("Conversion «import» property must be a string or function. String means key of tool data to import. Function accepts a imported string and return composed tool data."), {});
 }
-var _ = /* @__PURE__ */ ((n) => (n.Default = "default", n.Separator = "separator", n.Html = "html", n))(_ || {});
-var ee = /* @__PURE__ */ ((n) => (n.APPEND_CALLBACK = "appendCallback", n.RENDERED = "rendered", n.MOVED = "moved", n.UPDATED = "updated", n.REMOVED = "removed", n.ON_PASTE = "onPaste", n))(ee || {});
+var _ = /* @__PURE__ */ ((n) => (n.Default = "default", n.Separator = "separator", n.Html = "html", n))(_ || {}), ee = /* @__PURE__ */ ((n) => (n.APPEND_CALLBACK = "appendCallback", n.RENDERED = "rendered", n.MOVED = "moved", n.UPDATED = "updated", n.REMOVED = "removed", n.ON_PASTE = "onPaste", n))(ee || {});
 var R = class R extends Oe {
 	/**
 	* @param options - block constructor options
@@ -2363,11 +2359,10 @@ var Ko = { exports: {} };
 			}, i.p = "/", i(i.s = 0);
 		}([
 			function(t, o, i) {
-				i(1), t.exports = function() {
-					/*!
-					* Codex JavaScript Notification module
-					* https://github.com/codex-team/js-notifier
-					*/
+				i(1) /*!
+				* Codex JavaScript Notification module
+				* https://github.com/codex-team/js-notifier
+				*/, t.exports = function() {
 					var s = i(6), r = "cdx-notify--bounce-in", a = null;
 					return { show: function(l) {
 						if (l.message) {
@@ -3253,7 +3248,9 @@ var Wi = class extends E {
 	* Available methods / getters
 	*/
 	get methods() {
-		return { nodes: this.editorNodes };
+		return { nodes: this.editorNodes /**
+		* There can be added some UI methods, like toggleThinMode() etc
+		*/ };
 	}
 	/**
 	* Exported classes
@@ -3502,28 +3499,11 @@ var ce = class ce {
 		this.iterator.currentItem && this.iterator.currentItem.scrollIntoViewIfNeeded(), this.flipCallbacks.forEach((e) => e());
 	}
 };
-var Ki = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M9 12L9 7.1C9 7.04477 9.04477 7 9.1 7H10.4C11.5 7 14 7.1 14 9.5C14 9.5 14 12 11 12M9 12V16.8C9 16.9105 9.08954 17 9.2 17H12.5C14 17 15 16 15 14.5C15 11.7046 11 12 11 12M9 12H11\"/></svg>";
-var Xi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M7 10L11.8586 14.8586C11.9367 14.9367 12.0633 14.9367 12.1414 14.8586L17 10\"/></svg>";
-var Vi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M14.5 17.5L9.64142 12.6414C9.56331 12.5633 9.56331 12.4367 9.64142 12.3586L14.5 7.5\"/></svg>";
-var qi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M9.58284 17.5L14.4414 12.6414C14.5195 12.5633 14.5195 12.4367 14.4414 12.3586L9.58284 7.5\"/></svg>";
-var Zi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M7 15L11.8586 10.1414C11.9367 10.0633 12.0633 10.0633 12.1414 10.1414L17 15\"/></svg>";
-var Gi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M8 8L12 12M12 12L16 16M12 12L16 8M12 12L8 16\"/></svg>";
-var Qi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>";
-var Ji = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M13.34 10C12.4223 12.7337 11 17 11 17\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M14.21 7H14.2\"/></svg>";
-var Co = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M7.69998 12.6L7.67896 12.62C6.53993 13.7048 6.52012 15.5155 7.63516 16.625V16.625C8.72293 17.7073 10.4799 17.7102 11.5712 16.6314L13.0263 15.193C14.0703 14.1609 14.2141 12.525 13.3662 11.3266L13.22 11.12\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M16.22 11.12L16.3564 10.9805C17.2895 10.0265 17.3478 8.5207 16.4914 7.49733V7.49733C15.5691 6.39509 13.9269 6.25143 12.8271 7.17675L11.3901 8.38588C10.0935 9.47674 9.95706 11.4241 11.0888 12.6852L11.12 12.72\"/></svg>";
-var es = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M9.40999 7.29999H9.4\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M14.6 7.29999H14.59\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M9.30999 12H9.3\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M14.6 12H14.59\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M9.40999 16.7H9.4\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M14.6 16.7H14.59\"/></svg>";
-var ts = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M12 7V12M12 17V12M17 12H12M12 12H7\"/></svg>";
-var Go = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M11.5 17.5L5 11M5 11V15.5M5 11H9.5\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M12.5 6.5L19 13M19 13V8.5M19 13H14.5\"/></svg>";
-var os = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><circle cx=\"10.5\" cy=\"10.5\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"15.4142\" x2=\"19\" y1=\"15\" y2=\"18.5858\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"/></svg>";
-var ns = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M15.7795 11.5C15.7795 11.5 16.053 11.1962 16.5497 10.6722C17.4442 9.72856 17.4701 8.2475 16.5781 7.30145V7.30145C15.6482 6.31522 14.0873 6.29227 13.1288 7.25073L11.8796 8.49999\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M8.24517 12.3883C8.24517 12.3883 7.97171 12.6922 7.47504 13.2161C6.58051 14.1598 6.55467 15.6408 7.44666 16.5869V16.5869C8.37653 17.5731 9.93744 17.5961 10.8959 16.6376L12.1452 15.3883\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M17.7802 15.1032L16.597 14.9422C16.0109 14.8624 15.4841 15.3059 15.4627 15.8969L15.4199 17.0818\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M6.39064 9.03238L7.58432 9.06668C8.17551 9.08366 8.6522 8.58665 8.61056 7.99669L8.5271 6.81397\"/><line x1=\"12.1142\" x2=\"11.7\" y1=\"12.2\" y2=\"11.7858\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"/></svg>";
-var is = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><rect width=\"14\" height=\"14\" x=\"5\" y=\"5\" stroke=\"currentColor\" stroke-width=\"2\" rx=\"4\"/><line x1=\"12\" x2=\"12\" y1=\"9\" y2=\"12\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M12 15.02V15.01\"/></svg>";
-var ss = "__";
-var rs = "--";
+var Ki = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M9 12L9 7.1C9 7.04477 9.04477 7 9.1 7H10.4C11.5 7 14 7.1 14 9.5C14 9.5 14 12 11 12M9 12V16.8C9 16.9105 9.08954 17 9.2 17H12.5C14 17 15 16 15 14.5C15 11.7046 11 12 11 12M9 12H11\"/></svg>", Xi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M7 10L11.8586 14.8586C11.9367 14.9367 12.0633 14.9367 12.1414 14.8586L17 10\"/></svg>", Vi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M14.5 17.5L9.64142 12.6414C9.56331 12.5633 9.56331 12.4367 9.64142 12.3586L14.5 7.5\"/></svg>", qi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M9.58284 17.5L14.4414 12.6414C14.5195 12.5633 14.5195 12.4367 14.4414 12.3586L9.58284 7.5\"/></svg>", Zi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M7 15L11.8586 10.1414C11.9367 10.0633 12.0633 10.0633 12.1414 10.1414L17 15\"/></svg>", Gi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M8 8L12 12M12 12L16 16M12 12L16 8M12 12L8 16\"/></svg>", Qi = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"4\" stroke=\"currentColor\" stroke-width=\"2\"/></svg>", Ji = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M13.34 10C12.4223 12.7337 11 17 11 17\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M14.21 7H14.2\"/></svg>", Co = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M7.69998 12.6L7.67896 12.62C6.53993 13.7048 6.52012 15.5155 7.63516 16.625V16.625C8.72293 17.7073 10.4799 17.7102 11.5712 16.6314L13.0263 15.193C14.0703 14.1609 14.2141 12.525 13.3662 11.3266L13.22 11.12\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M16.22 11.12L16.3564 10.9805C17.2895 10.0265 17.3478 8.5207 16.4914 7.49733V7.49733C15.5691 6.39509 13.9269 6.25143 12.8271 7.17675L11.3901 8.38588C10.0935 9.47674 9.95706 11.4241 11.0888 12.6852L11.12 12.72\"/></svg>", es = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M9.40999 7.29999H9.4\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M14.6 7.29999H14.59\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M9.30999 12H9.3\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M14.6 12H14.59\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M9.40999 16.7H9.4\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2.6\" d=\"M14.6 16.7H14.59\"/></svg>", ts = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M12 7V12M12 17V12M17 12H12M12 12H7\"/></svg>", Go = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M11.5 17.5L5 11M5 11V15.5M5 11H9.5\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M12.5 6.5L19 13M19 13V8.5M19 13H14.5\"/></svg>", os = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><circle cx=\"10.5\" cy=\"10.5\" r=\"5.5\" stroke=\"currentColor\" stroke-width=\"2\"/><line x1=\"15.4142\" x2=\"19\" y1=\"15\" y2=\"18.5858\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"/></svg>", ns = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M15.7795 11.5C15.7795 11.5 16.053 11.1962 16.5497 10.6722C17.4442 9.72856 17.4701 8.2475 16.5781 7.30145V7.30145C15.6482 6.31522 14.0873 6.29227 13.1288 7.25073L11.8796 8.49999\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M8.24517 12.3883C8.24517 12.3883 7.97171 12.6922 7.47504 13.2161C6.58051 14.1598 6.55467 15.6408 7.44666 16.5869V16.5869C8.37653 17.5731 9.93744 17.5961 10.8959 16.6376L12.1452 15.3883\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M17.7802 15.1032L16.597 14.9422C16.0109 14.8624 15.4841 15.3059 15.4627 15.8969L15.4199 17.0818\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M6.39064 9.03238L7.58432 9.06668C8.17551 9.08366 8.6522 8.58665 8.61056 7.99669L8.5271 6.81397\"/><line x1=\"12.1142\" x2=\"11.7\" y1=\"12.2\" y2=\"11.7858\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"/></svg>", is = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" fill=\"none\" viewBox=\"0 0 24 24\"><rect width=\"14\" height=\"14\" x=\"5\" y=\"5\" stroke=\"currentColor\" stroke-width=\"2\" rx=\"4\"/><line x1=\"12\" x2=\"12\" y1=\"9\" y2=\"12\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\"/><path stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"2\" d=\"M12 15.02V15.01\"/></svg>", ss = "__", rs = "--";
 function ne(n) {
 	return (e, t) => [[n, e].filter((i) => !!i).join(ss), t].filter((i) => !!i).join(rs);
 }
-var ye = ne("ce-hint");
-var we = {
+var ye = ne("ce-hint"), we = {
 	root: ye(),
 	alignedStart: ye(null, "align-left"),
 	alignedCenter: ye(null, "align-center"),
@@ -3650,8 +3630,7 @@ var xt = class {
 		return this.params === void 0 || !("isActive" in this.params) ? !1 : typeof this.params.isActive == "function" ? this.params.isActive() : this.params.isActive === !0;
 	}
 };
-var Y = ne("ce-popover-item");
-var L = {
+var Y = ne("ce-popover-item"), L = {
 	container: Y(),
 	active: Y(null, "active"),
 	disabled: Y(null, "disabled"),
@@ -3839,8 +3818,7 @@ var re = class extends xt {
 		(e = this.nodes.icon) != null && e.classList.contains(L.wobbleAnimation) || ((t = this.nodes.icon) == null || t.classList.add(L.wobbleAnimation), (o = this.nodes.icon) == null || o.addEventListener("animationend", this.onErrorAnimationEnd));
 	}
 };
-var nt = ne("ce-popover-item-separator");
-var it = {
+var nt = ne("ce-popover-item-separator"), it = {
 	container: nt(),
 	line: nt("line"),
 	hidden: nt(null, "hidden")
@@ -3872,8 +3850,7 @@ var Qo = class extends xt {
 	}
 };
 var G = /* @__PURE__ */ ((n) => (n.Closed = "closed", n.ClosedOnActivate = "closed-on-activate", n))(G || {});
-var $ = ne("ce-popover");
-var P = {
+var $ = ne("ce-popover"), P = {
 	popover: $(),
 	popoverContainer: $("container"),
 	popoverOpenTop: $(null, "open-top"),
@@ -3891,8 +3868,7 @@ var P = {
 	popoverHeader: $("header")
 };
 var fe = /* @__PURE__ */ ((n) => (n.NestingLevel = "--nesting-level", n.PopoverHeight = "--popover-height", n.InlinePopoverWidth = "--inline-popover-width", n.TriggerItemLeft = "--trigger-item-left", n.TriggerItemTop = "--trigger-item-top", n))(fe || {});
-var To = ne("ce-popover-item-html");
-var So = {
+var To = ne("ce-popover-item-html"), So = {
 	root: To(),
 	hidden: To(null, "hidden")
 };
@@ -4064,8 +4040,7 @@ var Jo = class extends Oe {
 	}
 };
 var Ue = /* @__PURE__ */ ((n) => (n.Search = "search", n))(Ue || {});
-var st = ne("cdx-search-field");
-var rt = {
+var st = ne("cdx-search-field"), rt = {
 	wrapper: st(),
 	icon: st("icon"),
 	input: st("input")
@@ -4138,9 +4113,7 @@ var ls = class extends Oe {
 		return o !== void 0 ? t.includes(o) : !1;
 	}
 };
-var cs = Object.defineProperty;
-var ds = Object.getOwnPropertyDescriptor;
-var us = (n, e, t, o) => {
+var cs = Object.defineProperty, ds = Object.getOwnPropertyDescriptor, us = (n, e, t, o) => {
 	for (var i = o > 1 ? void 0 : o ? ds(e, t) : e, s = n.length - 1, r; s >= 0; s--) (r = n[s]) && (i = (o ? r(e, t, i) : r(i)) || i);
 	return o && i && cs(e, t, i), i;
 };
@@ -4453,8 +4426,7 @@ on.CSS = {
 	scrollLockedHard: "ce-scroll-locked--hard"
 };
 var ps = on;
-var at = ne("ce-popover-header");
-var lt = {
+var at = ne("ce-popover-header"), lt = {
 	root: at(),
 	text: at("text"),
 	backButton: at("back-button")
@@ -4936,13 +4908,10 @@ var ks = class {
 	}
 };
 var ge = new ks();
-var ys = Object.defineProperty;
-var ws = Object.getOwnPropertyDescriptor;
-var rn = (n, e, t, o) => {
+var ys = Object.defineProperty, ws = Object.getOwnPropertyDescriptor, rn = (n, e, t, o) => {
 	for (var i = o > 1 ? void 0 : o ? ws(e, t) : e, s = n.length - 1, r; s >= 0; s--) (r = n[s]) && (i = (o ? r(e, t, i) : r(i)) || i);
 	return o && i && ys(e, t, i), i;
-};
-var Le = /* @__PURE__ */ ((n) => (n.Opened = "toolbox-opened", n.Closed = "toolbox-closed", n.BlockAdded = "toolbox-block-added", n))(Le || {});
+}, Le = /* @__PURE__ */ ((n) => (n.Opened = "toolbox-opened", n.Closed = "toolbox-closed", n.BlockAdded = "toolbox-block-added", n))(Le || {});
 var Ct = class an extends Oe {
 	/**
 	* Toolbox constructor
@@ -5373,12 +5342,7 @@ var Bs = class extends E {
 		this.removeAllNodes(), this.toolboxInstance && this.toolboxInstance.destroy();
 	}
 };
-var ae = /* @__PURE__ */ ((n) => (n[n.Block = 0] = "Block", n[n.Inline = 1] = "Inline", n[n.Tune = 2] = "Tune", n))(ae || {});
-var Pe = /* @__PURE__ */ ((n) => (n.Shortcut = "shortcut", n.Toolbox = "toolbox", n.EnabledInlineTools = "inlineToolbar", n.EnabledBlockTunes = "tunes", n.Config = "config", n))(Pe || {});
-var cn = /* @__PURE__ */ ((n) => (n.Shortcut = "shortcut", n.SanitizeConfig = "sanitize", n))(cn || {});
-var pe = /* @__PURE__ */ ((n) => (n.IsEnabledLineBreaks = "enableLineBreaks", n.Toolbox = "toolbox", n.ConversionConfig = "conversionConfig", n.IsReadOnlySupported = "isReadOnlySupported", n.PasteConfig = "pasteConfig", n))(pe || {});
-var We = /* @__PURE__ */ ((n) => (n.IsInline = "isInline", n.Title = "title", n.IsReadOnlySupported = "isReadOnlySupported", n))(We || {});
-var mt = /* @__PURE__ */ ((n) => (n.IsTune = "isTune", n))(mt || {});
+var ae = /* @__PURE__ */ ((n) => (n[n.Block = 0] = "Block", n[n.Inline = 1] = "Inline", n[n.Tune = 2] = "Tune", n))(ae || {}), Pe = /* @__PURE__ */ ((n) => (n.Shortcut = "shortcut", n.Toolbox = "toolbox", n.EnabledInlineTools = "inlineToolbar", n.EnabledBlockTunes = "tunes", n.Config = "config", n))(Pe || {}), cn = /* @__PURE__ */ ((n) => (n.Shortcut = "shortcut", n.SanitizeConfig = "sanitize", n))(cn || {}), pe = /* @__PURE__ */ ((n) => (n.IsEnabledLineBreaks = "enableLineBreaks", n.Toolbox = "toolbox", n.ConversionConfig = "conversionConfig", n.IsReadOnlySupported = "isReadOnlySupported", n.PasteConfig = "pasteConfig", n))(pe || {}), We = /* @__PURE__ */ ((n) => (n.IsInline = "isInline", n.Title = "title", n.IsReadOnlySupported = "isReadOnlySupported", n))(We || {}), mt = /* @__PURE__ */ ((n) => (n.IsTune = "isTune", n))(mt || {});
 var Tt = class {
 	/**
 	* @class
@@ -5720,12 +5684,7 @@ function Re(n) {
 	const [t, o] = dn();
 	return t === null ? !1 : un(n, t, o, "right");
 }
-var hn = {};
-var St = {};
-var Xe = {};
-var de = {};
-var It = {};
-var Ot = {};
+var hn = {}, St = {}, Xe = {}, de = {}, It = {}, Ot = {};
 Object.defineProperty(Ot, "__esModule", { value: !0 });
 Ot.allInputsSelector = Ts;
 function Ts() {
@@ -5751,8 +5710,7 @@ function Ts() {
 		}
 	});
 })(It);
-var ue = {};
-var _t = {};
+var ue = {}, _t = {};
 Object.defineProperty(_t, "__esModule", { value: !0 });
 _t.isNativeInput = Ss;
 function Ss(n) {
@@ -5768,8 +5726,7 @@ function Ss(n) {
 		}
 	});
 })(ue);
-var pn = {};
-var Mt = {};
+var pn = {}, Mt = {};
 Object.defineProperty(Mt, "__esModule", { value: !0 });
 Mt.append = Is;
 function Is(n, e) {
@@ -5787,8 +5744,7 @@ function Is(n, e) {
 		}
 	});
 })(pn);
-var At = {};
-var Lt = {};
+var At = {}, Lt = {};
 Object.defineProperty(Lt, "__esModule", { value: !0 });
 Lt.blockElements = Os;
 function Os() {
@@ -5844,8 +5800,7 @@ function Os() {
 		}
 	});
 })(At);
-var fn = {};
-var Pt = {};
+var fn = {}, Pt = {};
 Object.defineProperty(Pt, "__esModule", { value: !0 });
 Pt.calculateBaseline = _s;
 function _s(n) {
@@ -5862,10 +5817,7 @@ function _s(n) {
 		}
 	});
 })(fn);
-var gn = {};
-var Nt = {};
-var Rt = {};
-var Dt = {};
+var gn = {}, Nt = {}, Rt = {}, Dt = {};
 Object.defineProperty(Dt, "__esModule", { value: !0 });
 Dt.isContentEditable = Ms;
 function Ms(n) {
@@ -5883,8 +5835,7 @@ function Ms(n) {
 })(Rt);
 Object.defineProperty(Nt, "__esModule", { value: !0 });
 Nt.canSetCaret = Ps;
-var As = ue;
-var Ls = Rt;
+var As = ue, Ls = Rt;
 function Ps(n) {
 	var e = !0;
 	if ((0, As.isNativeInput)(n)) switch (n.type) {
@@ -5910,8 +5861,7 @@ function Ps(n) {
 		}
 	});
 })(gn);
-var Ve = {};
-var Ft = {};
+var Ve = {}, Ft = {};
 function Ns(n, e, t) {
 	const o = t.value !== void 0 ? "value" : "get", i = t[o], s = `#${e}Cache`;
 	if (t[o] = function(...r) {
@@ -6025,8 +5975,7 @@ var Gs = {
 	DELETE: 46,
 	META: 91,
 	SLASH: 191
-};
-var Qs = {
+}, Qs = {
 	LEFT: 0,
 	WHEEL: 1,
 	RIGHT: 2,
@@ -6091,8 +6040,7 @@ var Ht = /* @__PURE__ */ Xn(/* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object
 }, Symbol.toStringTag, { value: "Module" })));
 Object.defineProperty(Ft, "__esModule", { value: !0 });
 Ft.containsOnlyInlineElements = ir;
-var or = Ht;
-var nr = At;
+var or = Ht, nr = At;
 function ir(n) {
 	var e;
 	(0, or.isString)(n) ? (e = document.createElement("div"), e.innerHTML = n) : e = n;
@@ -6111,10 +6059,7 @@ function ir(n) {
 		}
 	});
 })(Ve);
-var vn = {};
-var $t = {};
-var qe = {};
-var zt = {};
+var vn = {}, $t = {}, qe = {}, zt = {};
 Object.defineProperty(zt, "__esModule", { value: !0 });
 zt.make = sr;
 function sr(n, e, t) {
@@ -6157,8 +6102,7 @@ function ar(n) {
 		}
 	});
 })(vn);
-var kn = {};
-var Ut = {};
+var kn = {}, Ut = {};
 Object.defineProperty(Ut, "__esModule", { value: !0 });
 Ut.getContentLength = cr;
 var lr = ue;
@@ -6176,9 +6120,7 @@ function cr(n) {
 		}
 	});
 })(kn);
-var Wt = {};
-var Yt = {};
-var Io = Ce && Ce.__spreadArray || function(n, e, t) {
+var Wt = {}, Yt = {}, Io = Ce && Ce.__spreadArray || function(n, e, t) {
 	if (t || arguments.length === 2) for (var o = 0, i = e.length, s; o < i; o++) (s || !(o in e)) && (s || (s = Array.prototype.slice.call(e, 0, o)), s[o] = e[o]);
 	return n.concat(s || Array.prototype.slice.call(e));
 };
@@ -6200,10 +6142,7 @@ function yn(n) {
 		}
 	});
 })(Wt);
-var wn = {};
-var Kt = {};
-var Ze = {};
-var Xt = {};
+var wn = {}, Kt = {}, Ze = {}, Xt = {};
 Object.defineProperty(Xt, "__esModule", { value: !0 });
 Xt.isLineBreakTag = ur;
 function ur(n) {
@@ -6219,8 +6158,7 @@ function ur(n) {
 		}
 	});
 })(Ze);
-var Ge = {};
-var Vt = {};
+var Ge = {}, Vt = {};
 Object.defineProperty(Vt, "__esModule", { value: !0 });
 Vt.isSingleTag = hr;
 function hr(n) {
@@ -6255,9 +6193,7 @@ function hr(n) {
 })(Ge);
 Object.defineProperty(Kt, "__esModule", { value: !0 });
 Kt.getDeepestNode = En;
-var pr = ue;
-var fr = Ze;
-var gr = Ge;
+var pr = ue, fr = Ze, gr = Ge;
 function En(n, e) {
 	e === void 0 && (e = !1);
 	var t = e ? "lastChild" : "firstChild", o = e ? "previousSibling" : "nextSibling";
@@ -6280,18 +6216,13 @@ function En(n, e) {
 		}
 	});
 })(wn);
-var xn = {};
-var qt = {};
-var Me = Ce && Ce.__spreadArray || function(n, e, t) {
+var xn = {}, qt = {}, Me = Ce && Ce.__spreadArray || function(n, e, t) {
 	if (t || arguments.length === 2) for (var o = 0, i = e.length, s; o < i; o++) (s || !(o in e)) && (s || (s = Array.prototype.slice.call(e, 0, o)), s[o] = e[o]);
 	return n.concat(s || Array.prototype.slice.call(e));
 };
 Object.defineProperty(qt, "__esModule", { value: !0 });
 qt.findAllInputs = yr;
-var mr = Ve;
-var br = Wt;
-var vr = It;
-var kr = ue;
+var mr = Ve, br = Wt, vr = It, kr = ue;
 function yr(n) {
 	return Array.from(n.querySelectorAll((0, vr.allInputsSelector)())).reduce(function(e, t) {
 		return (0, kr.isNativeInput)(t) || (0, mr.containsOnlyInlineElements)(t) ? Me(Me([], e, !0), [t], !1) : Me(Me([], e, !0), (0, br.getDeepestBlockElements)(t), !0);
@@ -6307,8 +6238,7 @@ function yr(n) {
 		}
 	});
 })(xn);
-var Bn = {};
-var Zt = {};
+var Bn = {}, Zt = {};
 Object.defineProperty(Zt, "__esModule", { value: !0 });
 Zt.isCollapsedWhitespaces = wr;
 function wr(n) {
@@ -6324,8 +6254,7 @@ function wr(n) {
 		}
 	});
 })(Bn);
-var Gt = {};
-var Qt = {};
+var Gt = {}, Qt = {};
 Object.defineProperty(Qt, "__esModule", { value: !0 });
 Qt.isElement = xr;
 var Er = Ht;
@@ -6342,10 +6271,7 @@ function xr(n) {
 		}
 	});
 })(Gt);
-var Cn = {};
-var Jt = {};
-var eo = {};
-var to = {};
+var Cn = {}, Jt = {}, eo = {}, to = {};
 Object.defineProperty(to, "__esModule", { value: !0 });
 to.isLeaf = Br;
 function Br(n) {
@@ -6361,14 +6287,10 @@ function Br(n) {
 		}
 	});
 })(eo);
-var oo = {};
-var no = {};
+var oo = {}, no = {};
 Object.defineProperty(no, "__esModule", { value: !0 });
 no.isNodeEmpty = Or;
-var Cr = Ze;
-var Tr = Gt;
-var Sr = ue;
-var Ir = Ge;
+var Cr = Ze, Tr = Gt, Sr = ue, Ir = Ge;
 function Or(n, e) {
 	var t = "";
 	return (0, Ir.isSingleTag)(n) && !(0, Cr.isLineBreakTag)(n) ? !1 : ((0, Tr.isElement)(n) && (0, Sr.isNativeInput)(n) ? t = n.value : n.textContent !== null && (t = n.textContent.replace("​", "")), e !== void 0 && (t = t.replace(new RegExp(e, "g"), "")), t.trim().length === 0);
@@ -6385,8 +6307,7 @@ function Or(n, e) {
 })(oo);
 Object.defineProperty(Jt, "__esModule", { value: !0 });
 Jt.isEmpty = Ar;
-var _r = eo;
-var Mr = oo;
+var _r = eo, Mr = oo;
 function Ar(n, e) {
 	n.normalize();
 	for (var t = [n]; t.length > 0;) {
@@ -6408,8 +6329,7 @@ function Ar(n, e) {
 		}
 	});
 })(Cn);
-var Tn = {};
-var io = {};
+var Tn = {}, io = {};
 Object.defineProperty(io, "__esModule", { value: !0 });
 io.isFragment = Pr;
 var Lr = Ht;
@@ -6426,8 +6346,7 @@ function Pr(n) {
 		}
 	});
 })(Tn);
-var Sn = {};
-var so = {};
+var Sn = {}, so = {};
 Object.defineProperty(so, "__esModule", { value: !0 });
 so.isHTMLString = Rr;
 var Nr = qe;
@@ -6445,8 +6364,7 @@ function Rr(n) {
 		}
 	});
 })(Sn);
-var In = {};
-var ro = {};
+var In = {}, ro = {};
 Object.defineProperty(ro, "__esModule", { value: !0 });
 ro.offset = Dr;
 function Dr(n) {
@@ -6468,8 +6386,7 @@ function Dr(n) {
 		}
 	});
 })(In);
-var On = {};
-var ao = {};
+var On = {}, ao = {};
 Object.defineProperty(ao, "__esModule", { value: !0 });
 ao.prepend = Fr;
 function Fr(n, e) {
@@ -6683,8 +6600,7 @@ function Hr(n, e, t, o, i) {
 }
 Object.defineProperty(Xe, "__esModule", { value: !0 });
 Xe.checkContenteditableSliceForEmptiness = Ur;
-var $r = de;
-var zr = Qe;
+var $r = de, zr = Qe;
 function Ur(n, e, t, o) {
 	var i = (0, zr.getContenteditableSlice)(n, e, t, o);
 	return (0, $r.isCollapsedWhitespaces)(i);
@@ -6710,8 +6626,7 @@ var _n = {};
 		}
 	});
 })(_n);
-var Mn = {};
-var lo = {};
+var Mn = {}, lo = {};
 Object.defineProperty(lo, "__esModule", { value: !0 });
 lo.focus = Yr;
 var Wr = de;
@@ -6750,8 +6665,7 @@ function Yr(n, e) {
 		}
 	});
 })(Mn);
-var co = {};
-var Je = {};
+var co = {}, Je = {};
 Object.defineProperty(Je, "__esModule", { value: !0 });
 Je.getCaretNodeAndOffset = Kr;
 function Kr() {
@@ -6770,8 +6684,7 @@ function Kr() {
 		}
 	});
 })(co);
-var An = {};
-var et = {};
+var An = {}, et = {};
 Object.defineProperty(et, "__esModule", { value: !0 });
 et.getRange = Xr;
 function Xr() {
@@ -6788,13 +6701,10 @@ function Xr() {
 		}
 	});
 })(An);
-var Ln = {};
-var uo = {};
+var Ln = {}, uo = {};
 Object.defineProperty(uo, "__esModule", { value: !0 });
 uo.isCaretAtEndOfInput = Zr;
-var Oo = de;
-var Vr = co;
-var qr = St;
+var Oo = de, Vr = co, qr = St;
 function Zr(n) {
 	var e = (0, Oo.getDeepestNode)(n, !0);
 	if (e === null) return !0;
@@ -6812,13 +6722,10 @@ function Zr(n) {
 		}
 	});
 })(Ln);
-var Pn = {};
-var ho = {};
+var Pn = {}, ho = {};
 Object.defineProperty(ho, "__esModule", { value: !0 });
 ho.isCaretAtStartOfInput = Jr;
-var Ae = de;
-var Gr = Je;
-var Qr = Xe;
+var Ae = de, Gr = Je, Qr = Xe;
 function Jr(n) {
 	var e = (0, Ae.getDeepestNode)(n);
 	if (e === null || (0, Ae.isEmpty)(n)) return !0;
@@ -6837,12 +6744,10 @@ function Jr(n) {
 		}
 	});
 })(Pn);
-var Nn = {};
-var po = {};
+var Nn = {}, po = {};
 Object.defineProperty(po, "__esModule", { value: !0 });
 po.save = oa;
-var ea = de;
-var ta = et;
+var ea = de, ta = et;
 function oa() {
 	var n = (0, ta.getRange)(), e = (0, ea.make)("span");
 	if (e.id = "cursor", e.hidden = !0, !!n) return n.insertNode(e), function() {
@@ -7375,10 +7280,7 @@ var ct = class {
 		return new CustomEvent(e, { detail: t });
 	}
 };
-var _o = "block-removed";
-var Mo = "block-added";
-var ia = "block-moved";
-var Ao = "block-changed";
+var _o = "block-removed", Mo = "block-added", ia = "block-moved", Ao = "block-changed";
 var sa = class {
 	constructor() {
 		this.completed = Promise.resolve();
@@ -8487,8 +8389,7 @@ var ca = class extends E {
 		e.preventDefault();
 	}
 };
-var da = 180;
-var ua = 400;
+var da = 180, ua = 400;
 var ha = class extends E {
 	/**
 	* Prepare the module
@@ -9942,9 +9843,7 @@ var j = class j extends Map {
 		return new j(e);
 	}
 };
-var wa = Object.defineProperty;
-var Ea = Object.getOwnPropertyDescriptor;
-var Hn = (n, e, t, o) => {
+var wa = Object.defineProperty, Ea = Object.getOwnPropertyDescriptor, Hn = (n, e, t, o) => {
 	for (var i = o > 1 ? void 0 : o ? Ea(e, t) : e, s = n.length - 1, r; s >= 0; s--) (r = n[s]) && (i = (o ? r(e, t, i) : r(i)) || i);
 	return o && i && wa(e, t, i), i;
 };
@@ -10182,9 +10081,7 @@ var Un = class {
 	}
 };
 Un.isTune = !0;
-var Ba = Object.defineProperty;
-var Ca = Object.getOwnPropertyDescriptor;
-var Ta = (n, e, t, o) => {
+var Ba = Object.defineProperty, Ca = Object.getOwnPropertyDescriptor, Ta = (n, e, t, o) => {
 	for (var i = o > 1 ? void 0 : o ? Ca(e, t) : e, s = n.length - 1, r; s >= 0; s--) (r = n[s]) && (i = (o ? r(e, t, i) : r(i)) || i);
 	return o && i && Ba(e, t, i), i;
 };

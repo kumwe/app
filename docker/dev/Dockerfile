@@ -1,5 +1,5 @@
-# PHP 8.5.10 CLI on Debian Trixie supplies glibc; the released native engine builds with GCC 13.
-FROM php:8.5.10-cli-trixie@sha256:9ebdf4c28ab12c02085e171c31e22ac5f7bbb6a9f6927e3bc3dfe7ee23df51e0
+# PHP 8.5.14 CLI on Debian Trixie supplies glibc; the released native engine builds with GCC 13.
+FROM php:8.5.14-cli-trixie@sha256:71fd4f9b2dfdc0d9398a8f5ee2318c71d94cbc5c21c4bb5f74e1d5e38732a807
 
 COPY tools/install-native-engine.sh /tmp/kumwe-install/tools/install-native-engine.sh
 COPY resources/native-runtime/source.json /tmp/kumwe-install/resources/native-runtime/source.json
@@ -21,7 +21,7 @@ RUN set -eux; \
         $PHPIZE_DEPS \
         cmake gcc-13 g++-13 libicu-dev libonig-dev libpq-dev libzip-dev; \
     docker-php-ext-install -j"$(getconf _NPROCESSORS_ONLN)" intl mbstring pcntl pdo_mysql pdo_pgsql zip; \
-    pecl install redis-6.3.0; \
+    pecl install redis-6.4.0; \
     docker-php-ext-enable redis; \
     CC=gcc-13 CXX=g++-13 bash /tmp/kumwe-install/tools/install-native-engine.sh /usr/local/lib/kumwe-native; \
     install -m 0644 /usr/local/lib/kumwe-native/kumwe_engine.ini "$PHP_INI_DIR/conf.d/kumwe_engine.ini"; \

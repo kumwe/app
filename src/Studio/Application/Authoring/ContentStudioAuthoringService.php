@@ -1748,7 +1748,7 @@ final readonly class ContentStudioAuthoringService
                 StudioProducerError::refuse('validation-failed', 'studio.authoring/unknown-consequence');
             }
         }
-        if ($plan->confirmationRequired && array_diff($codes, $accepted) !== []) {
+        if ($plan->confirmationRequired === true && array_diff($codes, $accepted) !== []) {
             StudioProducerError::refuse('validation-failed', 'studio.authoring/consequences-unaccepted');
         }
 
